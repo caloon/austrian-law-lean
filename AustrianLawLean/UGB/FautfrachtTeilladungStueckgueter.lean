@@ -58,7 +58,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 587 Satz 1 nennt ‚einen verhältnismäßigen Teil oder einen bestimmt bezeichneten Raum des Schiffes‘. Für die Verfrachtung des Schiffes im ganzen und für Stückgüter sagt § 587 nichts (`offen`). § 587 Z 1 Satz 1 nennt die ‚Fälle, in denen er sich nach diesen Vorschriften mit einem Teile der Fracht begnügen müßte‘ (Hälfte nach § 580 Abs 1, zwei Dritteile nach § 583, Abzug nach § 584): Welche Vorschrift im Einzelfall vorgeht, sagt der Text nicht (siehe Modul zur Fautfracht bei zusammengesetzten Reisen); das Modell nimmt den Betrag ‚nach den Vorschriften‘ als Spanne und die Frage, ob der Verfrachter sich mit einem Teil begnügen müsste, als Wertung der Eingabe.
 * § 587 Z 1 Satz 1 nennt zwei Ausnahmen: ‚sämtliche Befrachter zurücktreten oder keine Ladung liefern‘. Das Modell führt je Ausnahme eine Wertung (nicht eine Sammelwertung). Z 1 Satz 2 sagt nicht, ob der Abzug auch gilt, wenn die Ausnahme eingreift; das Modell rechnet den Abzug nur auf die volle Fracht.
 * § 587 Z 2 Satz 1 verweist auf ‚die Fälle der §§ 581, 582‘; § 589 Abs 1 verweist auf ‚§ 587 Nr. 2 Abs. 1‘ ohne den Zusatz, dass ein verhältnismäßiger Teil oder ein Raum verfrachtet sein müsse. **Lesart des Modells:** Die Sperre der Wiederausladung (Verzögerung der Reise oder Umladung, ohne Zustimmung der übrigen Befrachter) gilt in § 589 Abs 1 für den Rücktritt nach der Abladung ohne die Beschränkung auf Teil und Raum; in § 587 gilt sie nur dort (Sätze `sperre_587_gdw` und `ruecktritt_589_gdw`).
-* § 587 Z 2 Satz 3 sagt, es habe bei den §§ 581, 582 ‚sein Bewenden‘, wenn sämtliche Befrachter zurücktreten. Der Text nennt nicht ausdrücklich, dass dann auch der Ersatz nach Z 2 Satz 2 entfällt; das Modell liest ‚bei den Vorschriften der §§ 581, 582 sein Bewenden‘ als Rückfall auf diese Vorschriften insgesamt (Satz `ersatz_587_gdw`).
+* § 587 Z 2 Satz 3 sagt, es habe bei den §§ 581, 582 ‚sein Bewenden‘, wenn sämtliche Befrachter zurücktreten. Der Text nennt nicht ausdrücklich, dass dann auch der Ersatz nach Z 2 Satz 2 entfällt; **Lesart des Modells:** ‚bei den Vorschriften der §§ 581, 582 sein Bewenden‘ heißt Rückfall auf diese Vorschriften insgesamt: Die Sperre der Wiederausladung greift dann nicht, und die Ersatzpflicht steht nicht fest (`offen`, Sätze `ersatz_587_gdw` und `bewenden_587_gdw`); die engere Lesart (nur Satz 1 entfällt, Satz 2 gilt weiter) würde bei feststehender Wiederausladung zum Ersatz führen, `bewenden_587_lesart_beispiele` zeigt den Unterschied. Satz 2 knüpft mit der Wiederausladung an die Fälle der §§ 581, 582 an (Satz 1 steht davor); das Modell führt diese Voraussetzung als Eingabe (`ersatzpflicht587`).
 * § 588 Abs 1 verlangt die Abladung ‚ohne Verzug‘ ‚auf die Aufforderung des Schiffers‘; eine Frist nennt der Text nicht. Das Modell führt die Aufforderung als Tatsache und rechnet keine Frist. Wann der Befrachter ‚säumig‘ ist (Abs 2), ist eine Wertung der Eingabe.
 * § 588 Abs 3 Satz 1: ‚bei Verlust des Anspruchs‘ ist die Kundgabe ‚vor der Abreise‘ Voraussetzung des Anspruchs auf die volle Fracht; das Modell gibt ohne Kundgabe `nein` (der Anspruch ist verloren), mit Kundgabe `ja` (nur wenn Säumnis und Reiseantritt ohne die Güter feststehen). Ob der Anspruch aus anderen Gründen besteht, sagt § 588 nicht.
 * § 589 Abs 1 verlangt die Berichtigung ‚der vollen Fracht sowie aller sonstigen Forderungen des Verfrachters (§ 614) und … Berichtigung oder Sicherstellung der im § 615 bezeichneten Forderungen‘. Welche Forderungen das im Einzelnen sind, regeln die §§ 614 und 615 (Modul zur Frachtzahlung); das Modell nimmt die Erfüllung als Wertungen der Eingabe.
@@ -187,7 +187,7 @@ theorem fautfracht_teilraum_gdw (g : Vertragsgegenstand) (b : Nat × Nat) (v e :
   · cases g <;> cases t <;> cases z <;> simp [fautfrachtTeilraum, anwendbar587, h, Wertung.und, Wertung.nicht]
   · cases g <;> cases z <;> cases l <;> simp [fautfrachtTeilraum, anwendbar587, h, Wertung.und, Wertung.nicht]
 
-/-- Der Kern der Sperre in § 587 Z 2 Satz 1 und § 589 Abs 1: Die Wiederausladung hat eine Verzögerung der Reise zur Folge oder macht eine Umladung nötig, und nicht alle übrigen Befrachter stimmen zu (`ja`: die Sperre greift; `nein`: sie greift feststehend nicht; sonst `offen`). Treten sämtliche Befrachter zurück, greift sie nicht (Z 2 Satz 3).
+/-- Der Kern der Sperre in § 587 Z 2 Satz 1 und § 589 Abs 1: Die Wiederausladung hat eine Verzögerung der Reise zur Folge oder macht eine Umladung nötig, und nicht alle übrigen Befrachter stimmen zu (`ja`: die Sperre greift; `nein`: sie greift feststehend nicht; sonst `offen`). Treten sämtliche Befrachter zurück, greift sie nicht (Z 2 Satz 3; Lesart des Modells ‚sein Bewenden‘ als Rückfall auf die §§ 581, 582 insgesamt, siehe `bewendenBei581Und582`).
     @key p587/z2/satz1 -/
 def sperreWiederausladung (verzoegerung umladung alleUebrigenStimmenZu alleBefrachterTretenZurueck : Wertung) : Wertung :=
   Wertung.und (Wertung.oder verzoegerung umladung)
@@ -215,29 +215,30 @@ theorem sperre_587_gdw (g : Vertragsgegenstand) (f v u z a : Wertung) :
       simp [wiederausladungVerlangbar587, sperreWiederausladung, anwendbar587, Wertung.und, Wertung.oder, Wertung.nicht]
   · cases h : Wertung.und (anwendbar587 g) (Wertung.und f (sperreWiederausladung v u z a)) <;> simp [wiederausladungVerlangbar587, h]
 
-/-- § 587 Z 2 Satz 3: Machen sämtliche Befrachter von dem Recht des Rücktritts Gebrauch, so hat es bei den Vorschriften der §§ 581, 582 sein Bewenden: Bei Teil oder Raum und feststehendem Rücktritt sämtlicher Befrachter gelten allein die §§ 581, 582 (`ja`), die Abweichungen der Z 2 Satz 1 und 2 nicht; sonst `offen`.
+/-- § 587 Z 2 Satz 3: Machen sämtliche Befrachter von dem Recht des Rücktritts Gebrauch, so hat es bei den Vorschriften der §§ 581, 582 sein Bewenden: Bei Teil oder Raum und feststehendem Rücktritt sämtlicher Befrachter gelten allein die §§ 581, 582 (`ja`), die Abweichungen der Z 2 Satz 1 und 2 nicht; sonst `offen`. **Lesart des Modells:** ‚sein Bewenden‘ heißt Rückfall auf die §§ 581, 582 insgesamt: Die Sperre des Satzes 1 greift dann nicht (`sperreWiederausladung`), und die Ersatzpflicht des Satzes 2 steht nicht fest (`ersatzpflicht587` gibt `offen`, nicht `ja`). Die engere Lesart (nur Satz 1 entfällt, Satz 2 gilt weiter) würde bei feststehender Wiederausladung `ja` geben; `bewenden_587_lesart_beispiele` zeigt den Unterschied (Wortlautfragen).
     @key p587/z2/satz3 -/
 def bewendenBei581Und582 (g : Vertragsgegenstand) (alleBefrachterTretenZurueck : Wertung) : Wertung :=
   nurJa (Wertung.und (anwendbar587 g) alleBefrachterTretenZurueck)
 
-/-- § 587 Z 2 Satz 2: Der Befrachter ist verpflichtet, sowohl die Kosten als auch den Schaden zu ersetzen, welche durch die Wiederausladung entstehen: Die Pflicht besteht bei Teil oder Raum und feststehender Wiederausladung, es sei denn, sämtliche Befrachter treten zurück (dann bleibt es bei den §§ 581, 582, Satz 3); sonst `offen`.
+/-- § 587 Z 2 Satz 2: Der Befrachter ist verpflichtet, sowohl die Kosten als auch den Schaden zu ersetzen, welche durch die Wiederausladung entstehen: Die Pflicht besteht bei Teil oder Raum, in den Fällen der §§ 581, 582 (der Satz folgt der Sperre des Satzes 1 und knüpft an dieselben Fälle an) und feststehender Wiederausladung, es sei denn, sämtliche Befrachter treten zurück (dann bleibt es bei den §§ 581, 582, Satz 3); sonst `offen`.
     @key p587/z2/satz2 -/
-def ersatzpflicht587 (g : Vertragsgegenstand) (wiederausladung alleBefrachterTretenZurueck : Wertung) : Wertung :=
-  nurJa (Wertung.und (anwendbar587 g) (Wertung.und wiederausladung (Wertung.nicht alleBefrachterTretenZurueck)))
+def ersatzpflicht587 (g : Vertragsgegenstand) (fall581Oder582 wiederausladung alleBefrachterTretenZurueck : Wertung) : Wertung :=
+  nurJa (Wertung.und (anwendbar587 g) (Wertung.und fall581Oder582 (Wertung.und wiederausladung (Wertung.nicht alleBefrachterTretenZurueck))))
 
 /-- § 587 Z 2 Satz 2: Der Betrag, den der Befrachter zu ersetzen hat: Kosten und Schaden zusammen in Cent (keines ersetzt das andere).
     @key p587/z2/satz2 -/
 def ersatzBetrag587 (kostenCent schadenCent : Nat) : Nat := kostenCent + schadenCent
 
 /-- **Befund (§ 587 Z 2 Satz 2 und 3):** Der Ersatz besteht genau bei Teil oder Raum, feststehender Wiederausladung und keinem Rücktritt sämtlicher Befrachter, nie als `nein`; treten sämtliche Befrachter zurück, gelten allein die §§ 581, 582 (`bewendenBei581Und582`); der Betrag ist Kosten plus Schaden. -/
-theorem ersatz_587_gdw (g : Vertragsgegenstand) (w a : Wertung) (k s : Nat) :
-    (ersatzpflicht587 g w a = .ja ↔ (g = .verhaeltnismaessigerTeil ∨ g = .bestimmtBezeichneterRaum) ∧ w = .ja ∧ a = .nein) ∧
-    ersatzpflicht587 g w a ≠ .nein ∧ (a = .ja → ersatzpflicht587 g w a = .offen) ∧
+theorem ersatz_587_gdw (g : Vertragsgegenstand) (f w a : Wertung) (k s : Nat) :
+    (ersatzpflicht587 g f w a = .ja ↔ (g = .verhaeltnismaessigerTeil ∨ g = .bestimmtBezeichneterRaum) ∧ f = .ja ∧ w = .ja ∧ a = .nein) ∧
+    ersatzpflicht587 g f w a ≠ .nein ∧ (a = .ja → ersatzpflicht587 g f w a = .offen) ∧ (f ≠ .ja → ersatzpflicht587 g f w a = .offen) ∧
     ersatzBetrag587 k s = k + s ∧ k ≤ ersatzBetrag587 k s ∧ s ≤ ersatzBetrag587 k s := by
-  refine ⟨?_, ?_, fun h => ?_, rfl, ?_, ?_⟩
-  · cases g <;> cases w <;> cases a <;> simp [ersatzpflicht587, anwendbar587, nurJa, Wertung.und, Wertung.nicht]
-  · cases g <;> cases w <;> cases a <;> simp [ersatzpflicht587, anwendbar587, nurJa, Wertung.und, Wertung.nicht]
-  · cases g <;> cases w <;> simp [ersatzpflicht587, anwendbar587, nurJa, h, Wertung.und, Wertung.nicht]
+  refine ⟨?_, ?_, fun h => ?_, fun h => ?_, rfl, ?_, ?_⟩
+  · cases g <;> cases f <;> cases w <;> cases a <;> simp [ersatzpflicht587, anwendbar587, nurJa, Wertung.und, Wertung.nicht]
+  · cases g <;> cases f <;> cases w <;> cases a <;> simp [ersatzpflicht587, anwendbar587, nurJa, Wertung.und, Wertung.nicht]
+  · cases g <;> cases f <;> cases w <;> simp [ersatzpflicht587, anwendbar587, nurJa, h, Wertung.und, Wertung.nicht]
+  · cases g <;> cases f <;> cases w <;> cases a <;> simp_all [ersatzpflicht587, anwendbar587, nurJa, Wertung.und, Wertung.nicht]
   · unfold ersatzBetrag587; omega
   · unfold ersatzBetrag587; omega
 
@@ -408,8 +409,17 @@ theorem teilladung_586_beispiele :
     wiederausladungVerlangbar587 .bestimmtBezeichneterRaum .ja .ja .nein .ja .nein = .offen ∧
     wiederausladungVerlangbar587 .schiffImGanzen .ja .ja .nein .nein .nein = .offen ∧
     bewendenBei581Und582 .verhaeltnismaessigerTeil .ja = .ja ∧ bewendenBei581Und582 .verhaeltnismaessigerTeil .nein = .offen ∧
-    ersatzpflicht587 .verhaeltnismaessigerTeil .ja .nein = .ja ∧ ersatzpflicht587 .verhaeltnismaessigerTeil .ja .ja = .offen ∧
+    ersatzpflicht587 .verhaeltnismaessigerTeil .ja .ja .nein = .ja ∧ ersatzpflicht587 .verhaeltnismaessigerTeil .ja .ja .ja = .offen ∧
+    ersatzpflicht587 .verhaeltnismaessigerTeil .nein .ja .nein = .offen ∧ ersatzpflicht587 .verhaeltnismaessigerTeil .offen .ja .nein = .offen ∧
     ersatzBetrag587 700 300 = 1000 := by
+  decide +kernel
+
+/-- **Beispiele (§ 587 Z 2 Satz 3, Lesarten):** Bei Teil, einem Fall der §§ 581, 582 und feststehender Wiederausladung ist der Befrachter ersatzpflichtig (`ja`), wenn nicht sämtliche Befrachter zurücktreten. Treten alle zurück, bleibt es bei den §§ 581, 582 insgesamt (Lesart des Modells): kein Ersatz nach Satz 2 (`offen`) und keine Sperre; nach der engeren Lesart (nur Satz 1 entfällt) wäre der Ersatz `ja`. Fehlt der Fall der §§ 581, 582 feststehend, sagt Satz 2 nichts (`offen`). -/
+theorem bewenden_587_lesart_beispiele :
+    ersatzpflicht587 .verhaeltnismaessigerTeil .ja .ja .nein = .ja ∧ ersatzpflicht587 .verhaeltnismaessigerTeil .ja .ja .ja = .offen ∧
+    bewendenBei581Und582 .verhaeltnismaessigerTeil .ja = .ja ∧
+    sperreWiederausladung .ja .nein .nein .ja = .nein ∧ sperreWiederausladung .ja .nein .nein .nein = .ja ∧
+    ersatzpflicht587 .bestimmtBezeichneterRaum .nein .ja .nein = .offen := by
   decide +kernel
 
 /-- **Beispiele (§§ 588 und 589):** Abladung, Säumnis und volle Fracht mit und ohne Kundgabe; Rücktritt nach der Abladung mit und ohne Sperre. -/

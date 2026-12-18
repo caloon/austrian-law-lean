@@ -13,7 +13,7 @@ Zitate:
 * **§ 616 UGB:**
   * § 616 Abs 1: „Der Verfrachter ist nicht verpflichtet, die Güter, mögen sie verdorben oder beschädigt sein oder nicht, für die Fracht an Zahlung Statt anzunehmen.“
   * § 616 Abs 2: „Sind jedoch Behältnisse, die mit flüssigen Waren angefüllt waren, während der Reise ganz oder zum größeren Teile ausgelaufen, so können sie dem Verfrachter für die Fracht und seine übrigen Forderungen (§ 614) an Zahlung Statt überlassen werden.“
-  * § 616 Abs 3 Satz 1: „Durch die Vereinbarung, daß der Verfrachter nicht für Leckage haftet, oder durch die Klausel: … frei von Leckage … wird dieses Recht nicht ausgeschlossen.“
+  * § 616 Abs 3 Satz 1: „Durch die Vereinbarung, daß der Verfrachter nicht für Leckage haftet, oder durch die Klausel: „frei von Leckage“ wird dieses Recht nicht ausgeschlossen.“
   * § 616 Abs 3 Satz 2: „Das Recht erlischt, sobald die Behältnisse in den Gewahrsam des Abnehmers gelangt sind.“
   * § 616 Abs 4: „Ist die Fracht in Bausch und Bogen bedungen und sind nur einige Behältnisse ganz oder zum größeren Teile ausgelaufen, so können diese für einen verhältnismäßigen Teil der Fracht und der übrigen Forderungen des Verfrachters an Zahlung Statt überlassen werden.“
 * **§ 617 UGB:**
@@ -41,16 +41,16 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 616, § 6
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 616 Abs 2 sagt, die Behältnisse ‚können … überlassen werden‘, aber nicht, wer sie überlassen kann (Befrachter oder Empfänger); das Modell gibt nur das Bestehen des Rechts. ‚Ganz oder zum größeren Teile‘ ausgelaufen ist eine Angabe der Eingabe (`Auslauf`); wo die Grenze des ‚größeren Teils‘ liegt, sagt der Text nicht. Der RIS-Text des Abs 3 Satz 1 enthält an der Stelle der Klausel Auslassungspunkte (‚Klausel: … frei von Leckage …‘); das Modell nimmt jede Vereinbarung über die Haftung für Leckage als unerheblich für das Recht (`ueberlassung_616_gdw`). Der Maßstab des ‚verhältnismäßigen Teils‘ in Abs 4 (Zahl, Maß, Wert) wird nicht gesagt; das Modell gibt nur den Umfang der Überlassung (verhältnismäßiger Teil) und rechnet keinen Betrag.
-* § 617 Abs 1 nennt ‚irgendeinen Unfall‘, ohne ihn zu bestimmen; das Modell nimmt ‚Verlust durch Unfall‘ als Wertung. Ist das Gegenteil bedungen, sagt der Text nicht, was dann gilt (Fracht wie vereinbart); das Modell gibt dann `offen`. Der ‚verhältnismäßige Abzug‘ in Abs 2 Satz 2 hat im Text keinen Maßstab; **Lesart des Modells:** Abzug im Verhältnis der verlorenen zur gesamten Menge (`abzugCent617`). Die Anwendung auf Schiff im ganzen, Teil und Raum folgt aus Abs 2 Satz 1; der Wortlaut des Abs 1 nennt ‚Güter‘ ohne Einschränkung, so dass die Regel auch für Stückgüter gilt (`anwendbar_617_alle_gegenstaende`).
-* § 618 Abs 1 nennt ‚namentlich‘ innerer Verderb, Schwinden und gewöhnliche Leckage; die Aufzählung ist nicht abschließend, das Modell nimmt jede ‚natürliche Beschaffenheit‘ als Ursache der Eingabe. Der Text schränkt die Fracht auch bei gestorbenen Tieren nicht nach Verschulden ein; das Modell gibt keine Einschränkung. § 618 Abs 2 verweist auf die Vorschriften über die große Haverei (nicht modelliert).
-* § 619 Abs 1 lässt die ‚übliche Fracht‘ am Abladungsorte zur Abladungszeit gelten; deren Höhe ist eine Eingabe. Abs 2 sagt, die Fracht sei ‚nach dem Verhältnisse der bedungenen Fracht‘ zu zahlen; **Lesart des Modells:** Mehrfracht = bedungene Fracht mal Mehrmenge durch vereinbartes Maß (`mehrfracht`); bei vereinbartem Maß null ist das Verhältnis nicht bestimmt (`none`).
-* § 620 sagt ‚im Zweifel‘ und nicht, wann ein Zweifel besteht; das Modell gibt die abgelieferten Güter als maßgebend (`some`), wenn die Fracht nach Maß, Gewicht oder Menge bedungen ist und eine abweichende Vereinbarung feststehend fehlt, sonst nichts (`none`).
+* § 616 Abs 2 sagt, die Behältnisse ‚können … überlassen werden‘, aber nicht, wer sie überlassen kann (Befrachter oder Empfänger); das Modell gibt nur das Bestehen des Rechts. ‚Ganz oder zum größeren Teile‘ ausgelaufen ist eine Angabe der Eingabe (`Auslauf`); wo die Grenze des ‚größeren Teils‘ liegt, sagt der Text nicht. Abs 3 Satz 1 nennt zwei Arten von Abreden (Vereinbarung, dass der Verfrachter nicht für Leckage haftet, und die Klausel ‚frei von Leckage‘); das Modell nimmt beide als unerheblich für das Recht (`ueberlassung_616_gdw`). Der Maßstab des ‚verhältnismäßigen Teils‘ in Abs 4 (Zahl, Maß, Wert) wird nicht gesagt; das Modell gibt nur den Umfang der Überlassung (verhältnismäßiger Teil) und rechnet keinen Betrag.
+* § 617 Abs 1 nennt ‚irgendeinen Unfall‘, ohne ihn zu bestimmen; das Modell nimmt ‚Verlust durch Unfall‘ als Wertung. Ist das Gegenteil bedungen, so entfällt die Fracht nach der Regel nicht (das Modell gibt `nein`, `unfall_617_gdw`); was dann gilt (Fracht wie vereinbart), sagt der Text nicht. Der ‚verhältnismäßige Abzug‘ in Abs 2 Satz 2 hat im Text keinen Maßstab (Menge, Gewicht, Raum oder Wert der verlorenen Güter); das Modell legt keinen fest: `abzugCent617` nimmt das Verhältnis vom Aufrufer, ein Beispiel zeigt, dass verschiedene Maßstäbe verschiedene Beträge ergeben, und es rundet auf ganze Cent ab (Annahme: der Text sagt zur Rundung nichts). Satz 2 knüpft mit ‚in einem solchen Falle‘ an Abs 1 und damit an den Verlust durch Unfall an; `abzugVerhaeltnismaessig` verlangt ihn als Bedingung. Die Anwendung auf Schiff im ganzen, Teil und Raum folgt aus Abs 2 Satz 1; der Wortlaut des Abs 1 nennt ‚Güter‘ ohne Einschränkung, so dass die Regel auch für Stückgüter gilt (`anwendbar_617_alle_gegenstaende`).
+* § 618 Abs 1 nennt ‚namentlich‘ innerer Verderb, Schwinden und gewöhnliche Leckage; die Aufzählung ist nicht abschließend, das Modell nimmt jede ‚natürliche Beschaffenheit‘ als Ursache der Eingabe. Der Text schränkt die Fracht auch bei gestorbenen Tieren nicht nach Verschulden ein; das Modell gibt keine Einschränkung. **Verhältnis zu § 617:** Bei natürlicher Beschaffenheit ist ein Verlust durch Unfall im Sinne des § 617 nicht gegeben (Modell: `nein`). Ein Tier kann aber auch durch einen Unfall (etwa Schiffbruch) sterben; dann stünden § 617 Abs 1 und § 618 Abs 1 nebeneinander, und der Text sagt nicht, welche Vorschrift vorgeht; das Modell gibt dort `offen` (`abgrenzung_617_618`). § 618 Abs 2 verweist auf die Vorschriften über die große Haverei (nicht modelliert).
+* § 619 Abs 1 lässt die ‚übliche Fracht‘ am Abladungsorte zur Abladungszeit gelten; deren Höhe ist eine Eingabe. Abs 2 sagt, die Fracht sei ‚nach dem Verhältnisse der bedungenen Fracht‘ zu zahlen; **Lesart des Modells:** Mehrfracht = bedungene Fracht mal Mehrmenge durch vereinbartes Maß (`mehrfracht`), und zwar in der Einheit des vereinbarten Maßes, die der Aufrufer für beide Mengen verwendet (Raum, Gewicht oder Menge; eine andere Einheit kann einen anderen Betrag geben, wie das Beispiel zeigt); abgerundet auf ganze Cent (Annahme: zur Rundung sagt der Text nichts); bei vereinbartem Maß null ist das Verhältnis nicht bestimmt (`none`).
+* § 620 sagt ‚im Zweifel‘ und nicht, wann ein Zweifel besteht; das Modell gibt die abgelieferten Güter als maßgebend (`some`), wenn die Fracht nach Maß, Gewicht oder Menge bedungen ist und eine abweichende Vereinbarung feststehend fehlt, sonst nichts (`none`); die eingelieferten Güter nennt das Modell nie (eine abweichende Vereinbarung, die sie maßgebend macht, bleibt möglich, dann sagt § 620 nichts).
 
 ## Befunde
 
 * **Annahme an Zahlungs Statt (`ueberlassung_616_gdw`, `umfang_616_gdw`):** Der Verfrachter ist nicht verpflichtet, Güter an Zahlungs Statt anzunehmen, gleichgültig ob verdorben oder nicht; ausgelaufene Behältnisse mit flüssigen Waren können (ganz oder größerenteils ausgelaufen, während der Reise) überlassen werden, unabhängig von einer Leckageklausel, bis sie in den Gewahrsam des Abnehmers gelangen; bei Fracht in Bausch und Bogen und nur einigen ausgelaufenen Behältnissen für einen verhältnismäßigen Teil.
-* **Fracht bei Verlust (`unfall_617_gdw`, `abzug_617_gdw`, `abgrenzung_617_618`):** Für durch Unfall verlorene Güter entfällt die Fracht und die vorausbezahlte ist zu erstatten, sofern nicht das Gegenteil bedungen ist; bei Fracht in Bausch und Bogen berechtigt der Verlust eines Teils zum verhältnismäßigen Abzug; bei natürlichem Verlust ist dagegen die Fracht zu zahlen (§ 618).
+* **Fracht bei Verlust (`unfall_617_gdw`, `abzug_617_gdw`, `abgrenzung_617_618`):** Für durch Unfall verlorene Güter entfällt die Fracht und die vorausbezahlte ist zu erstatten, sofern nicht das Gegenteil bedungen ist; bei Fracht in Bausch und Bogen berechtigt der Verlust eines Teils durch Unfall zum verhältnismäßigen Abzug (der Maßstab ist Eingabe, abgerundet auf ganze Cent); bei natürlichem Verlust ist dagegen die Fracht zu zahlen (§ 618), und bei natürlicher Beschaffenheit kommt nie ‚Fracht entfällt‘ heraus; bei gestorbenen Tieren bleibt das Verhältnis der beiden Vorschriften offen.
 * **Fracht trotz fehlender Ablieferung (`natuerlich_618_gdw`):** Die Fracht ist zu zahlen für Güter, die durch natürliche Beschaffenheit verloren gingen, und für Tiere, die unterwegs gestorben sind.
 * **Höhe der Fracht (`uebliche_619_gdw`, `mehrfracht_619_gdw`, `menge_620_gdw`):** Ohne Abrede gilt die übliche Fracht; die Mehrmenge wird im Verhältnis der bedungenen Fracht bezahlt; im Zweifel entscheidet die abgelieferte Menge.
 
@@ -60,7 +60,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p618/abs2: Verweis auf die Vorschriften über die große Haverei; sie sind nicht gelesen und nicht Gegenstand dieses Moduls.
+* @nicht-modelliert p618/abs2: reiner Verweis auf die Vorschriften über die große Haverei (keine eigene Rechenregel); diese Vorschriften sind nicht gelesen und nicht Gegenstand dieses Moduls, der Verweis wird nachgetragen, sobald sie erfasst sind.
 * Die Höhe der Fracht im Einzelnen, die Höhe der übrigen Forderungen des Verfrachters (§ 614) und die Verwertung überlassener Behältnisse.
 
 Keine Rechtsauskunft. Siehe README.
@@ -148,17 +148,19 @@ def frachtEntfaelltBeiVerlust (_g : Vertragsgegenstand) (verlorenDurchUnfall geg
 def vorausbezahlteFrachtZuErstatten (g : Vertragsgegenstand) (verlorenDurchUnfall gegenteilBedungen vorausbezahlt : Wertung) : Wertung :=
   Wertung.und (frachtEntfaelltBeiVerlust g verlorenDurchUnfall gegenteilBedungen) vorausbezahlt
 
-/-- § 617 Abs 2 Satz 2: Sofern in einem solchen Falle (Schiff im ganzen, Teil oder Raum verfrachtet) das Frachtgeld in Bausch und Bogen bedungen ist, berechtigt der Verlust eines Teiles der Güter zu einem verhältnismäßigen Abzuge von der Fracht: Der Abzug ist berechtigt (`ja`), wenn Schiff, Teil oder Raum verfrachtet ist, die Fracht in Bausch und Bogen bedungen ist und ein Teil der Güter verlorenging; bei Stückgütern oder anderer Frachtvereinbarung sagt Satz 2 nichts (`offen`).
+/-- § 617 Abs 2 Satz 2: Sofern in einem solchen Falle (Verlust durch Unfall nach Abs 1; Schiff im ganzen, Teil oder Raum verfrachtet) das Frachtgeld in Bausch und Bogen bedungen ist, berechtigt der Verlust eines Teiles der Güter zu einem verhältnismäßigen Abzuge von der Fracht: Der Abzug ist berechtigt (`ja`), wenn Schiff, Teil oder Raum verfrachtet ist, die Fracht in Bausch und Bogen bedungen ist, ein Teil der Güter verlorenging und der Verlust durch Unfall eintrat; bei Stückgütern, anderer Frachtvereinbarung oder einem Verlust, der nicht feststehend durch Unfall eintrat (etwa natürliche Beschaffenheit, dann gilt § 618 Abs 1), gibt Satz 2 nichts (`offen`, nie `nein`).
     @key p617/abs2/satz2 -/
-def abzugVerhaeltnismaessig (g : Vertragsgegenstand) (frachtInBauschUndBogen : Bool) (verlustEinesTeilsDerGueter : Wertung) : Wertung :=
+def abzugVerhaeltnismaessig (g : Vertragsgegenstand) (frachtInBauschUndBogen : Bool) (verlustEinesTeilsDerGueter verlorenDurchUnfall : Wertung) : Wertung :=
   match g with
   | .stueckgueter => .offen
-  | _ => if frachtInBauschUndBogen then nurJa verlustEinesTeilsDerGueter else .offen
+  | _ => if frachtInBauschUndBogen then nurJa (Wertung.und verlustEinesTeilsDerGueter verlorenDurchUnfall) else .offen
 
-/-- § 617 Abs 2 Satz 2 (Betrag in Cent, Lesart des Modells: im Verhältnis der verlorenen zur gesamten Menge): Fracht in Bausch und Bogen mal verlorene Menge durch gesamte Menge; ist die gesamte Menge null, ist das Verhältnis nicht bestimmt (`none`).
+/-- § 617 Abs 2 Satz 2 (Betrag in Cent): Fracht in Bausch und Bogen mal das Verhältnis des verlorenen Teils (Zähler zu Nenner). Der Text nennt keinen Maßstab des ‚verhältnismäßigen‘ Abzugs; das Verhältnis (nach Menge, Gewicht, Raum oder Wert der verlorenen Güter) gibt der Aufrufer an, `none` heißt ‚Maßstab nicht angegeben‘ (kein Betrag). Ist der Nenner null, ist das Verhältnis nicht bestimmt (`none`). Rundung: auf ganze Cent abgerundet (Annahme des Modells; der Text sagt zur Rundung nichts).
     @key p617/abs2/satz2 -/
-def abzugCent617 (frachtBauschCent gesamteMenge verloreneMenge : Nat) : Option Nat :=
-  if gesamteMenge = 0 then none else some (frachtBauschCent * verloreneMenge / gesamteMenge)
+def abzugCent617 (frachtBauschCent : Nat) (verhaeltnis : Option (Nat × Nat)) : Option Nat :=
+  match verhaeltnis with
+  | none => none
+  | some (zaehler, nenner) => if nenner = 0 then none else some (frachtBauschCent * zaehler / nenner)
 
 /-- **Befund (§ 617 Abs 1):** Die Fracht entfällt genau, wenn der Verlust durch Unfall feststeht und das Gegenteil nicht bedungen ist; sie entfällt nicht genau, wenn kein Unfall feststeht (‚nein‘) oder das Gegenteil bedungen ist; die Erstattung ist genau dann geboten, wenn zudem Fracht vorausbezahlt ist, und nicht geboten, wenn nichts vorausbezahlt ist. -/
 theorem unfall_617_gdw (g : Vertragsgegenstand) (u c v : Wertung) :
@@ -177,14 +179,17 @@ theorem unfall_617_gdw (g : Vertragsgegenstand) (u c v : Wertung) :
 theorem anwendbar_617_alle_gegenstaende (g g' : Vertragsgegenstand) (u c : Wertung) :
     frachtEntfaelltBeiVerlust g u c = frachtEntfaelltBeiVerlust g' u c := rfl
 
-/-- **Befund (§ 617 Abs 2 Satz 2):** Der Abzug ist genau bei Schiff, Teil oder Raum mit Fracht in Bausch und Bogen und Verlust eines Teils berechtigt, sonst `offen`, nie `nein`; der Betrag ist null bei keinem Verlust, die volle Fracht bei Verlust der gesamten Menge, nie mehr als die Fracht, und nicht bestimmt, wenn die gesamte Menge null ist. -/
-theorem abzug_617_gdw (g : Vertragsgegenstand) (b : Bool) (v : Wertung) :
-    (abzugVerhaeltnismaessig g b v = .ja ↔ g ≠ .stueckgueter ∧ b = true ∧ v = .ja) ∧ abzugVerhaeltnismaessig g b v ≠ .nein ∧
-    (∀ f n : Nat, 0 < n → abzugCent617 f n 0 = some 0) ∧ (∀ f n : Nat, 0 < n → abzugCent617 f n n = some f) ∧
-    (∀ f n r : Nat, 0 < n → r ≤ n → ∃ x, abzugCent617 f n r = some x ∧ x ≤ f) ∧ (∀ f r : Nat, abzugCent617 f 0 r = none) := by
-  refine ⟨?_, ?_, fun f n hn => ?_, fun f n hn => ?_, fun f n r hn hr => ?_, fun f r => ?_⟩
-  · cases g <;> cases b <;> cases v <;> simp [abzugVerhaeltnismaessig, nurJa]
-  · cases g <;> cases b <;> cases v <;> simp [abzugVerhaeltnismaessig, nurJa]
+/-- **Befund (§ 617 Abs 2 Satz 2):** Der Abzug ist genau bei Schiff, Teil oder Raum mit Fracht in Bausch und Bogen, Verlust eines Teils und Verlust durch Unfall berechtigt, sonst `offen`, nie `nein`; ohne feststehenden Unfall (etwa bei natürlicher Beschaffenheit) kommt nie `ja` heraus. Der Betrag ist null bei Verhältnis null, die volle Fracht bei Verhältnis eins, nie mehr als die Fracht bei einem Verhältnis bis eins, nicht bestimmt bei fehlendem Maßstab oder Nenner null; ein anderer Maßstab (Wert statt Menge) kann einen anderen Betrag geben (`massstab_617_619_beispiele`). -/
+theorem abzug_617_gdw (g : Vertragsgegenstand) (b : Bool) (v u : Wertung) :
+    (abzugVerhaeltnismaessig g b v u = .ja ↔ g ≠ .stueckgueter ∧ b = true ∧ v = .ja ∧ u = .ja) ∧ abzugVerhaeltnismaessig g b v u ≠ .nein ∧
+    (u ≠ .ja → abzugVerhaeltnismaessig g b v u ≠ .ja) ∧
+    (∀ f n : Nat, 0 < n → abzugCent617 f (some (0, n)) = some 0) ∧ (∀ f n : Nat, 0 < n → abzugCent617 f (some (n, n)) = some f) ∧
+    (∀ f n r : Nat, 0 < n → r ≤ n → ∃ x, abzugCent617 f (some (r, n)) = some x ∧ x ≤ f) ∧ (∀ f r : Nat, abzugCent617 f (some (r, 0)) = none) ∧
+    (∀ f : Nat, abzugCent617 f none = none) := by
+  refine ⟨?_, ?_, fun h => ?_, fun f n hn => ?_, fun f n hn => ?_, fun f n r hn hr => ?_, fun f r => ?_, fun f => ?_⟩
+  · cases g <;> cases b <;> cases v <;> cases u <;> simp [abzugVerhaeltnismaessig, nurJa, Wertung.und]
+  · cases g <;> cases b <;> cases v <;> cases u <;> simp [abzugVerhaeltnismaessig, nurJa, Wertung.und]
+  · cases g <;> cases b <;> cases v <;> cases u <;> simp_all [abzugVerhaeltnismaessig, nurJa, Wertung.und]
   · have h : n ≠ 0 := by omega
     simp [abzugCent617, h]
   · have h : n ≠ 0 := by omega
@@ -192,6 +197,7 @@ theorem abzug_617_gdw (g : Vertragsgegenstand) (b : Bool) (v : Wertung) :
   · have h : n ≠ 0 := by omega
     refine ⟨f * r / n, by simp [abzugCent617, h], ?_⟩
     exact Nat.div_le_of_le_mul (by rw [Nat.mul_comm n f]; exact Nat.mul_le_mul_left f hr)
+  · simp [abzugCent617]
   · simp [abzugCent617]
 
 /-! ## § 618: Fracht trotz fehlender Ablieferung -/
@@ -211,23 +217,27 @@ def frachtZuZahlenTrotzVerlust (u : Verlustursache) : Wertung :=
   | .natuerlicheBeschaffenheit | .tierUnterwegsGestorben => .ja
   | .unfall | .sonstige => .offen
 
-/-- Ob der Verlust ein Unfall im Sinne des § 617 Abs 1 ist: bei Unfall ‚ja‘, bei natürlicher Beschaffenheit und unterwegs gestorbenen Tieren ‚nein‘ (§ 618 Abs 1 nennt sie gesondert), bei sonstiger Ursache `offen`. -/
+/-- Ob der Verlust ein Unfall im Sinne des § 617 Abs 1 ist: bei Unfall ‚ja‘, bei natürlicher Beschaffenheit ‚nein‘ (§ 618 Abs 1 nennt sie gesondert, sie ist kein Unfall), bei unterwegs gestorbenen Tieren und sonstiger Ursache `offen`: Ein Tier kann auch durch einen Unfall (etwa Schiffbruch) sterben, und der Text sagt nicht, ob dann § 617 Abs 1 oder § 618 Abs 1 vorgeht (Vorrang offen). -/
 def istUnfall (u : Verlustursache) : Wertung :=
   match u with
   | .unfall => .ja
-  | .natuerlicheBeschaffenheit | .tierUnterwegsGestorben => .nein
-  | .sonstige => .offen
+  | .natuerlicheBeschaffenheit => .nein
+  | .tierUnterwegsGestorben | .sonstige => .offen
 
 /-- **Befund (§ 618 Abs 1):** Die Fracht ist zu zahlen genau bei natürlicher Beschaffenheit oder unterwegs gestorbenen Tieren, sonst `offen`, nie `nein`. -/
 theorem natuerlich_618_gdw (u : Verlustursache) :
     (frachtZuZahlenTrotzVerlust u = .ja ↔ u = .natuerlicheBeschaffenheit ∨ u = .tierUnterwegsGestorben) ∧ frachtZuZahlenTrotzVerlust u ≠ .nein := by
   cases u <;> simp [frachtZuZahlenTrotzVerlust]
 
-/-- **Befund (§§ 617 und 618):** Die beiden Vorschriften widersprechen sich nicht: Wo § 618 Abs 1 die Fracht zu zahlen gibt, entfällt sie nach § 617 nicht (kein Unfall, ohne Gegenteil bedungen). -/
+/-- **Befund (§§ 617 und 618, Abgrenzung nach der Kodierung der Verlustursache):** Wo § 618 Abs 1 die Fracht zu zahlen gibt, steht nach § 617 nie fest, dass sie entfällt (kein `ja`); bei natürlicher Beschaffenheit entfällt sie nach § 617 nicht (`nein`); bei einem unterwegs gestorbenen Tier ist das Verhältnis der beiden Vorschriften offen (`offen`, wenn nicht das Gegenteil bedungen ist), weil das Tier auch durch einen Unfall gestorben sein kann. Das ist eine Eigenschaft der Kodierung der Verlustursache (`istUnfall`), keine Aussage des Gesetzes über den Vorrang. -/
 theorem abgrenzung_617_618 (u : Verlustursache) (g : Vertragsgegenstand) (c : Wertung) :
-    frachtZuZahlenTrotzVerlust u = .ja → frachtEntfaelltBeiVerlust g (istUnfall u) c = .nein := by
-  intro h
-  cases u <;> simp_all [frachtZuZahlenTrotzVerlust, istUnfall, frachtEntfaelltBeiVerlust, Wertung.und, Wertung.nicht]
+    (frachtZuZahlenTrotzVerlust u = .ja → frachtEntfaelltBeiVerlust g (istUnfall u) c ≠ .ja) ∧
+    frachtEntfaelltBeiVerlust g (istUnfall .natuerlicheBeschaffenheit) c = .nein ∧
+    (c ≠ .ja → frachtEntfaelltBeiVerlust g (istUnfall .tierUnterwegsGestorben) c = .offen) := by
+  refine ⟨fun h => ?_, ?_, fun h => ?_⟩
+  · cases u <;> cases c <;> simp_all [frachtZuZahlenTrotzVerlust, istUnfall, frachtEntfaelltBeiVerlust, Wertung.und, Wertung.nicht]
+  · simp [istUnfall, frachtEntfaelltBeiVerlust, Wertung.und]
+  · cases c <;> simp_all [istUnfall, frachtEntfaelltBeiVerlust, Wertung.und, Wertung.nicht]
 
 /-! ## § 619: Höhe der Fracht -/
 
@@ -278,7 +288,7 @@ def frachtNachMenge (satzCent abgeliefert eingeliefert : Nat) (m : Option Bezugs
   | some .abgelieferte => some (satzCent * abgeliefert)
   | some .eingelieferte => some (satzCent * eingeliefert)
 
-/-- **Befund (§ 620):** Maßgebend sind die abgelieferten Güter genau, wenn die Fracht nach Maß, Gewicht oder Menge bedungen ist und keine abweichende Vereinbarung besteht; die eingelieferten sind nie maßgebend; die Menge der eingelieferten Güter geht dann nicht in die Fracht ein (`rfl`). -/
+/-- **Befund (§ 620):** Maßgebend sind die abgelieferten Güter genau, wenn die Fracht nach Maß, Gewicht oder Menge bedungen ist und keine abweichende Vereinbarung besteht; das Modell nennt die eingelieferten Güter nie als maßgebend; die Menge der eingelieferten Güter geht dann nicht in die Fracht ein (`rfl`). -/
 theorem menge_620_gdw (b : Bool) (w : Wertung) (s a e e' : Nat) :
     (massgebendeMenge b w = some .abgelieferte ↔ b = true ∧ w = .nein) ∧ massgebendeMenge b w ≠ some .eingelieferte ∧
     frachtNachMenge s a e (some .abgelieferte) = some (s * a) ∧
@@ -287,7 +297,7 @@ theorem menge_620_gdw (b : Bool) (w : Wertung) (s a e e' : Nat) :
   · cases b <;> cases w <;> simp [massgebendeMenge]
   · cases b <;> cases w <;> simp [massgebendeMenge]
 
-/-- **Beispiele (§§ 616 und 617):** Überlassung (flüssige Waren ganz oder größerenteils ausgelaufen, während der Reise: Recht; kleinerer Teil, nicht ausgelaufen oder sonstige Güter: kein Recht; Gewahrsam des Abnehmers beendet es; Leckageklausel ohne Einfluss), Umfang, Fracht bei Verlust (Unfall: Fracht entfällt; Gegenteil bedungen: nicht), Abzug (Fracht 100000 Cent, Menge 10, verloren 3: 30000 Cent). -/
+/-- **Beispiele (§§ 616 und 617):** Überlassung (flüssige Waren ganz oder größerenteils ausgelaufen, während der Reise: Recht; kleinerer Teil, nicht ausgelaufen oder sonstige Güter: kein Recht; Gewahrsam des Abnehmers beendet es; Leckageklausel ohne Einfluss), Umfang, Fracht bei Verlust (Unfall: Fracht entfällt; Gegenteil bedungen: nicht), Abzug (Fracht 100000 Cent, Verhältnis 3 zu 10: 30000 Cent; ohne Maßstab nichts; ohne Unfall nie `ja`; Rundung ab: 100 Cent mal 1 zu 3 ergibt 33). -/
 theorem annahme_verlust_beispiele :
     ueberlassungsrechtEntstanden .fluessigeWarenInBehaeltnissen .ganz .ja = .ja ∧ ueberlassungsrechtEntstanden .fluessigeWarenInBehaeltnissen .groessererTeil .ja = .ja ∧
     ueberlassungsrechtEntstanden .fluessigeWarenInBehaeltnissen .kleinererTeil .ja = .nein ∧ ueberlassungsrechtEntstanden .fluessigeWarenInBehaeltnissen .nichtAusgelaufen .ja = .nein ∧
@@ -308,10 +318,21 @@ theorem annahme_verlust_beispiele :
     frachtEntfaelltBeiVerlust .schiffImGanzen .offen .nein = .offen ∧
     vorausbezahlteFrachtZuErstatten .schiffImGanzen .ja .nein .ja = .ja ∧ vorausbezahlteFrachtZuErstatten .schiffImGanzen .ja .nein .nein = .nein ∧
     vorausbezahlteFrachtZuErstatten .schiffImGanzen .ja .ja .ja = .nein ∧ vorausbezahlteFrachtZuErstatten .schiffImGanzen .offen .nein .ja = .offen ∧
-    abzugVerhaeltnismaessig .schiffImGanzen true .ja = .ja ∧ abzugVerhaeltnismaessig .verhaeltnismaessigerTeil true .ja = .ja ∧
-    abzugVerhaeltnismaessig .bestimmtBezeichneterRaum true .ja = .ja ∧ abzugVerhaeltnismaessig .schiffImGanzen false .ja = .offen ∧
-    abzugVerhaeltnismaessig .stueckgueter true .ja = .offen ∧ abzugVerhaeltnismaessig .schiffImGanzen true .offen = .offen ∧
-    abzugCent617 100000 10 3 = some 30000 ∧ abzugCent617 100000 10 10 = some 100000 ∧ abzugCent617 100000 10 0 = some 0 ∧ abzugCent617 100000 0 3 = none := by
+    abzugVerhaeltnismaessig .schiffImGanzen true .ja .ja = .ja ∧ abzugVerhaeltnismaessig .verhaeltnismaessigerTeil true .ja .ja = .ja ∧
+    abzugVerhaeltnismaessig .bestimmtBezeichneterRaum true .ja .ja = .ja ∧ abzugVerhaeltnismaessig .schiffImGanzen false .ja .ja = .offen ∧
+    abzugVerhaeltnismaessig .stueckgueter true .ja .ja = .offen ∧ abzugVerhaeltnismaessig .schiffImGanzen true .offen .ja = .offen ∧
+    abzugVerhaeltnismaessig .schiffImGanzen true .ja .offen = .offen ∧ abzugVerhaeltnismaessig .schiffImGanzen true .ja .nein = .offen ∧
+    abzugVerhaeltnismaessig .schiffImGanzen true .ja (istUnfall .natuerlicheBeschaffenheit) = .offen ∧
+    abzugCent617 100000 (some (3, 10)) = some 30000 ∧ abzugCent617 100000 (some (10, 10)) = some 100000 ∧ abzugCent617 100000 (some (0, 10)) = some 0 ∧
+    abzugCent617 100000 (some (3, 0)) = none ∧ abzugCent617 100000 none = none ∧ abzugCent617 100 (some (1, 3)) = some 33 := by
+  decide +kernel
+
+/-- **Beispiel (§ 617 Abs 2 Satz 2 und § 619 Abs 2: der Maßstab ändert den Betrag):** Fracht in Bausch und Bogen 100000 Cent; gehen 3 von 10 Stück verloren (Verhältnis 3 zu 10), die verlorenen Stücke haben aber ein Viertel des Wertes (Verhältnis 1 zu 4): Der Abzug nach Menge ist 30000 Cent, der nach Wert 25000 Cent. Ebenso bei der Mehrfracht (§ 619 Abs 2): bedungen 100000 Cent für 100 Stück, übernommen 150 Stück (Mehrfracht 50000 Cent), aber nach Gewicht (vereinbart 1000, übernommen 1100) nur 10000 Cent. Das Modell entscheidet den Maßstab nicht. -/
+theorem massstab_617_619_beispiele :
+    abzugCent617 100000 (some (3, 10)) = some 30000 ∧ abzugCent617 100000 (some (1, 4)) = some 25000 ∧
+    abzugCent617 100000 (some (3, 10)) ≠ abzugCent617 100000 (some (1, 4)) ∧
+    mehrfracht 100000 100 150 = some 50000 ∧ mehrfracht 100000 1000 1100 = some 10000 ∧
+    mehrfracht 100000 100 150 ≠ mehrfracht 100000 1000 1100 := by
   decide +kernel
 
 /-- **Beispiele (§§ 618 bis 620):** Natürlicher Verlust und gestorbene Tiere (Fracht zu zahlen), Unfall und sonstige Ursache (`offen`), Abgrenzung zu § 617, übliche Fracht (5000 Cent), Mehrfracht (bedungen 100000 Cent für Maß 100, übernommen 150: 50000 Cent), maßgebende Menge (200 Cent je Einheit, abgeliefert 90, eingeliefert 100: 18000 Cent). -/
@@ -319,7 +340,9 @@ theorem fracht_menge_beispiele :
     frachtZuZahlenTrotzVerlust .natuerlicheBeschaffenheit = .ja ∧ frachtZuZahlenTrotzVerlust .tierUnterwegsGestorben = .ja ∧
     frachtZuZahlenTrotzVerlust .unfall = .offen ∧ frachtZuZahlenTrotzVerlust .sonstige = .offen ∧
     istUnfall .unfall = .ja ∧ istUnfall .natuerlicheBeschaffenheit = .nein ∧ istUnfall .sonstige = .offen ∧
+    istUnfall .tierUnterwegsGestorben = .offen ∧
     frachtEntfaelltBeiVerlust .schiffImGanzen (istUnfall .natuerlicheBeschaffenheit) .nein = .nein ∧
+    frachtEntfaelltBeiVerlust .schiffImGanzen (istUnfall .tierUnterwegsGestorben) .nein = .offen ∧
     frachtEntfaelltBeiVerlust .schiffImGanzen (istUnfall .unfall) .nein = .ja ∧
     frachtOhneAbrede false (some 5000) = some 5000 ∧ frachtOhneAbrede true (some 5000) = none ∧ frachtOhneAbrede false none = none ∧
     mehrfracht 100000 100 150 = some 50000 ∧ mehrfracht 100000 100 100 = some 0 ∧ mehrfracht 100000 100 80 = some 0 ∧

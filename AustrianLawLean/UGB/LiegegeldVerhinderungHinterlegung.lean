@@ -45,14 +45,14 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 600 betrifft den Fall, dass der Verfrachter ausbedungen hat, die Löschung müsse bis zu einem bestimmten Tag beendet sein. Was ohne einen solchen Endtag gilt, sagt der Paragraph nicht; das Modell gibt dann `offen`.
 * § 601 Abs 1 spricht von Fristen, ‚die von ihm einzuhaltenden‘, ohne sie zu nennen (Löschzeit, Überliegezeit oder eine vereinbarte Frist); das Modell nimmt die Verzögerung als Wertung. ‚Unter Benachrichtigung des Empfängers‘ und ‚in sicherer Weise‘ sind Art und Weise der Hinterlegung: Das Modell verlangt beides als Voraussetzung der Befugnis (je eine Wertung). Wann der Empfänger ‚nicht zu ermitteln‘ ist, sagt der Text nicht; Wertung der Eingabe.
 * § 601 Abs 2 nennt drei Gründe (Weigerung, keine Erklärung auf die Anzeige nach § 594, Empfänger nicht zu ermitteln), die ‚oder‘ verbunden sind; jeder allein löst die Pflicht aus. Ob der Schiffer in den Fällen des Abs 1 auch verpflichtet sein kann, regelt der Text nicht; das Modell gibt für Abs 1 nur die Befugnis, für Abs 2 nur die Pflicht. Die Benachrichtigung des Befrachters gehört zu den Pflichten des Abs 2 (‚zugleich‘).
-* § 602 sagt, der Verfrachter habe ‚unbeschadet des Rechtes, für diese Zeit, soweit sie keine vertragsmäßige Überliegezeit ist, einen höheren Schaden geltend zu machen‘ Anspruch auf Liegegeld. **Lesart des Modells:** Für die Zeit innerhalb einer vertragsmäßigen Überliegezeit gebührt Liegegeld, für die übrige Zeit der höhere Betrag aus Liegegeld und nachgewiesenem Schaden (Satz `anspruch_602_gdw`); ob der höhere Schaden das Liegegeld ersetzt oder ergänzt, sagt der Text nicht (anders § 581 Abs 2 Satz 2 mit ‚soweit der letztere den Betrag dieses Liegegeldes übersteigt‘). Das Modell rechnet das Ersetzen, das heißt den größeren der beiden Beträge.
+* § 602 sagt, der Verfrachter habe ‚unbeschadet des Rechtes, für diese Zeit, soweit sie keine vertragsmäßige Überliegezeit ist, einen höheren Schaden geltend zu machen‘ Anspruch auf Liegegeld. **Lesart des Modells:** Für die Zeit innerhalb einer vertragsmäßigen Überliegezeit gebührt Liegegeld, für die übrige Zeit gibt es Liegegeld und, ‚unbeschadet‘, einen höheren Schaden (Satz `anspruch_602_gdw`). Ob der höhere Schaden das Liegegeld ersetzt (der größere der beiden Beträge) oder ergänzt (Liegegeld und Schaden nebeneinander), sagt der Text nicht (anders § 581 Abs 2 Satz 2 mit ‚soweit der letztere den Betrag dieses Liegegeldes übersteigt‘); das Modell entscheidet es nicht: Die Lesart (`Schadenslesart`) ist ein Pflichtparameter ohne Voreinstellung, und `lesarten_602_verschieden` zeigt, dass sie das Ergebnis ändert. Die §§ 598 bis 602 gelten nach ihrem Wortlaut nicht für Stückgüter, für die §§ 604 und 605 die Löschung gesondert regeln; die Funktionen dieses Moduls prüfen den Gegenstand nicht (anders `anzeigepflicht603`), der Aufrufer wendet sie nur auf das Schiff im ganzen, einen Teil oder einen Raum an.
 * § 603 sagt, die §§ 594 bis 602 kämen ‚auch‘ bei Verfrachtung eines Teils oder bestimmt bezeichneten Raumes zur Anwendung; für das Schiff im ganzen gelten sie nach ihrem Wortlaut unmittelbar (§ 594 Abs 1), für Stückgüter regeln die §§ 604 und 605 die Löschung gesondert (Modul zur Abnahme von Stückgütern). Das Modell führt die Ausdehnung an der Anzeigepflicht nach § 594 Abs 1 vor (`anzeigepflicht_603_gdw`).
 
 ## Befunde
 
 * **Verhinderung und Ortsrecht (`liegegeld_598_gdw`, `anwendung_599_gdw`, `warten_600_gdw`):** Bei Verhinderung der Beförderung jeder Art von Ladung an das Land gebührt Liegegeld, bei Verhinderung der Ausladung nicht, gleichgültig, ob die Verhinderung in die Löschzeit oder die Überliegezeit fällt; die §§ 597 und 598 weichen vor abweichenden Verordnungen und Ortsgebräuchen; bei ausbedungenem Endtag verpflichtet die Verhinderung der Beförderung nicht zum längeren Warten.
 * **Hinterlegung (`hinterlegung_601_gdw`, `befugnis_601_gdw`):** Der Schiffer darf bei Bereiterklärung und verzögerter Abnahme unter Benachrichtigung in sicherer Weise hinterlegen; er muss es bei Weigerung, fehlender Erklärung auf die Anzeige oder nicht zu ermittelndem Empfänger und zugleich den Befrachter verständigen.
-* **Überschreitung der Löschzeit (`liegegeld_602_gdw`, `anspruch_602_gdw`):** Bei Säumnis des Empfängers oder Hinterlegungsverfahren ohne Verschulden des Schiffers besteht Anspruch auf Liegegeld; außerhalb einer vertragsmäßigen Überliegezeit gebührt der höhere Betrag aus Liegegeld und Schaden.
+* **Überschreitung der Löschzeit (`liegegeld_602_gdw`, `anspruch_602_gdw`, `lesarten_602_verschieden`):** Bei Säumnis des Empfängers oder Hinterlegungsverfahren ohne Verschulden des Schiffers besteht Anspruch auf Liegegeld; außerhalb einer vertragsmäßigen Überliegezeit kommt ein höherer Schaden hinzu, ersetzend (der größere Betrag) oder ergänzend (Liegegeld und Schaden), je nach der vom Aufrufer gewählten Lesart.
 * **Teil und Raum (`anwendbar_603_gdw`, `anzeigepflicht_603_gdw`):** Die §§ 594 bis 602 gelten auch bei Verfrachtung eines Teils oder Raumes; die Anzeigepflicht besteht dann wie beim Schiff im ganzen.
 
 **Annahmen:**
@@ -84,7 +84,7 @@ inductive Zeitabschnitt where
   | ueberliegezeit
   deriving DecidableEq, Repr
 
-/-- § 598: Für die Tage, die der Verfrachter wegen Verhinderung der Beförderung jeder Art von Ladung von dem Schiffe an das Land länger warten muss, gebührt ihm Liegegeld, selbst wenn die Verhinderung während der Löschzeit eintritt (Satz 1: `ja`); für die Tage wegen Verhinderung der Ausladung aus dem Schiffe ist Liegegeld nicht zu entrichten, selbst wenn sie während der Überliegezeit eintritt (Satz 2: `nein`). Sind beide Verhinderungen oder keine feststehend, sagt der Text nichts (`offen`). Der Abschnitt (Löschzeit oder Überliegezeit) ist ohne Einfluss.
+/-- § 598: Für die Tage, die der Verfrachter wegen Verhinderung der Beförderung jeder Art von Ladung von dem Schiffe an das Land länger warten muss, gebührt ihm Liegegeld, selbst wenn die Verhinderung während der Löschzeit eintritt (Satz 1: `ja`); für die Tage wegen Verhinderung der Ausladung aus dem Schiffe ist Liegegeld nicht zu entrichten, selbst wenn sie während der Überliegezeit eintritt (Satz 2: `nein`). Sind beide Verhinderungen oder keine feststehend, sagt der Text nichts (`offen`). Der Abschnitt (Löschzeit oder Überliegezeit) ist ohne Einfluss. Für Stückgüter gilt nach dem Wortlaut nicht § 598, sondern § 604; der Gegenstand wird hier nicht geprüft.
     @key p598/t1/satz1, p598/t1/satz2 -/
 def liegegeldBeiVerhinderungLoeschen (befoerderungJederArt ausladung : Wertung) (_abschnitt : Zeitabschnitt) : Wertung :=
   match befoerderungJederArt, ausladung with
@@ -137,7 +137,7 @@ theorem warten_600_gdw (b : Bool) (w : Wertung) :
 
 /-! ## § 601: Hinterlegung -/
 
-/-- § 601 Abs 1: Wenn sich der Empfänger zur Abnahme der Güter bereit erklärt, die Abnahme aber über die von ihm einzuhaltenden Fristen verzögert, so ist der Schiffer befugt, die Güter unter Benachrichtigung des Empfängers in einem öffentlichen Lagerhaus oder sonst in sicherer Weise zu hinterlegen: Die Befugnis besteht (`ja`), wenn Bereiterklärung, Verzögerung, Benachrichtigung und sichere Weise feststehen; sonst `offen`, nie `nein` (Abs 2 und das Gesetz sagen anderswo mehr).
+/-- § 601 Abs 1: Wenn sich der Empfänger zur Abnahme der Güter bereit erklärt, die Abnahme aber über die von ihm einzuhaltenden Fristen verzögert, so ist der Schiffer befugt, die Güter unter Benachrichtigung des Empfängers in einem öffentlichen Lagerhaus oder sonst in sicherer Weise zu hinterlegen: Die Befugnis besteht (`ja`), wenn Bereiterklärung, Verzögerung, Benachrichtigung und sichere Weise feststehen; sonst `offen`, nie `nein` (Abs 2 und das Gesetz sagen anderswo mehr). Für Stückgüter gilt § 604 Abs 2; der Gegenstand wird hier nicht geprüft.
     @key p601/abs1 -/
 def hinterlegungBefugt (empfaengerBereit abnahmeVerzoegert benachrichtigtEmpfaenger sichereWeise : Wertung) : Wertung :=
   nurJa (Wertung.und empfaengerBereit (Wertung.und abnahmeVerzoegert (Wertung.und benachrichtigtEmpfaenger sichereWeise)))
@@ -178,16 +178,30 @@ theorem befugnis_601_gdw (a b c d : Wertung) :
 
 /-! ## § 602: Überschreitung der Löschzeit -/
 
-/-- § 602 (erster Teil): Soweit durch die Säumnis des Empfängers oder durch das Hinterlegungsverfahren die Löschzeit ohne Verschulden des Schiffers überschritten wird, hat der Verfrachter Anspruch auf Liegegeld (§ 594): Der Anspruch besteht (`ja`), wenn die Löschzeit überschritten ist, Säumnis oder Hinterlegungsverfahren die Ursache ist und ein Verschulden des Schiffers feststehend fehlt; sonst `offen`, nie `nein`.
+/-- § 602 (erster Teil): Soweit durch die Säumnis des Empfängers oder durch das Hinterlegungsverfahren die Löschzeit ohne Verschulden des Schiffers überschritten wird, hat der Verfrachter Anspruch auf Liegegeld (§ 594): Der Anspruch besteht (`ja`), wenn die Löschzeit überschritten ist, Säumnis oder Hinterlegungsverfahren die Ursache ist und ein Verschulden des Schiffers feststehend fehlt; sonst `offen`, nie `nein`. Für Stückgüter gilt § 604 Abs 3; der Gegenstand wird hier nicht geprüft.
     @key p602/t1 -/
 def liegegeldAnspruchUeberschreitung (loeschzeitUeberschritten saeumnisEmpfaenger hinterlegungsverfahren verschuldenSchiffer : Wertung) : Wertung :=
   nurJa (Wertung.und loeschzeitUeberschritten
     (Wertung.und (Wertung.oder saeumnisEmpfaenger hinterlegungsverfahren) (Wertung.nicht verschuldenSchiffer)))
 
-/-- § 602 (zweiter Teil): Der Verfrachter kann unbeschadet des Anspruchs auf Liegegeld für diese Zeit, soweit sie keine vertragsmäßige Überliegezeit ist, einen höheren Schaden geltend machen. Der Betrag in Cent: Für die Tage innerhalb einer vertragsmäßigen Überliegezeit das Liegegeld (Tage mal Tagessatz), für die übrigen Tage der größere der beiden Beträge Liegegeld (Tage mal Tagessatz) und nachgewiesener Schaden (Lesart des Modells: ersetzt, nicht ergänzt, siehe Wortlautfragen); ohne angegebenen Tagessatz nicht angegeben (`none`).
+/-- Wie ein höherer Schaden zum Liegegeld steht (§ 602 und § 604 Abs 3: ‚unbeschadet des Rechtes, einen höheren Schaden geltend zu machen‘): Der Text sagt nicht, ob der höhere Schaden das Liegegeld ersetzt (es gebührt der größere der beiden Beträge) oder ergänzt (Liegegeld und Schaden nebeneinander). Der Aufrufer wählt die Lesart; das Modell entscheidet sie nicht. -/
+inductive Schadenslesart where
+  /-- Der höhere Schaden ersetzt das Liegegeld: der größere der beiden Beträge. -/
+  | ersetzt
+  /-- Der Schaden ergänzt das Liegegeld: beide Beträge zusammen. -/
+  | ergaenzt
+  deriving DecidableEq, Repr
+
+/-- Der Betrag aus Liegegeld und Schaden nach der gewählten Lesart (Cent): ersetzend der größere, ergänzend die Summe. -/
+def liegegeldUndSchaden (l : Schadenslesart) (liegegeldCent schadenCent : Nat) : Nat :=
+  match l with
+  | .ersetzt => max liegegeldCent schadenCent
+  | .ergaenzt => liegegeldCent + schadenCent
+
+/-- § 602 (zweiter Teil): Der Verfrachter kann unbeschadet des Anspruchs auf Liegegeld für diese Zeit, soweit sie keine vertragsmäßige Überliegezeit ist, einen höheren Schaden geltend machen. Der Betrag in Cent: Für die Tage innerhalb einer vertragsmäßigen Überliegezeit das Liegegeld (Tage mal Tagessatz), für die übrigen Tage Liegegeld (Tage mal Tagessatz) und nachgewiesener Schaden nach der gewählten Lesart (`Schadenslesart`: ersetzt oder ergänzt, siehe Wortlautfragen); ohne angegebenen Tagessatz nicht angegeben (`none`).
     @key p602/t1 -/
-def anspruchUeberschreitung (tageVertraglicheUeberliegezeit tageAusserhalb : Nat) (tagessatzCent : Option Nat) (schadenAusserhalbCent : Nat) : Option Nat :=
-  tagessatzCent.map fun s => tageVertraglicheUeberliegezeit * s + max (tageAusserhalb * s) schadenAusserhalbCent
+def anspruchUeberschreitung (l : Schadenslesart) (tageVertraglicheUeberliegezeit tageAusserhalb : Nat) (tagessatzCent : Option Nat) (schadenAusserhalbCent : Nat) : Option Nat :=
+  tagessatzCent.map fun s => tageVertraglicheUeberliegezeit * s + liegegeldUndSchaden l (tageAusserhalb * s) schadenAusserhalbCent
 
 /-- **Befund (§ 602):** Der Anspruch auf Liegegeld besteht genau, wenn die Löschzeit überschritten ist, die Ursache feststeht (Säumnis oder Hinterlegungsverfahren) und kein Verschulden des Schiffers vorliegt; er ist nie `nein`. -/
 theorem liegegeld_602_gdw (u s h v : Wertung) :
@@ -197,22 +211,34 @@ theorem liegegeld_602_gdw (u s h v : Wertung) :
   · cases u <;> cases s <;> cases h <;> cases v <;> simp [liegegeldAnspruchUeberschreitung, nurJa, Wertung.und, Wertung.oder, Wertung.nicht]
   · cases u <;> cases s <;> cases h <;> cases v <;> simp [liegegeldAnspruchUeberschreitung, nurJa, Wertung.und, Wertung.oder, Wertung.nicht]
 
-/-- **Befund (§ 602):** Der Anspruch ist mindestens das Liegegeld für alle Tage; ist der Schaden außerhalb der vertragsmäßigen Überliegezeit nicht höher als das Liegegeld, bleibt es beim Liegegeld; ein höherer Schaden erhöht den Anspruch genau auf diesen Betrag für die Tage außerhalb; ohne Tagessatz ist der Betrag nicht angegeben. -/
-theorem anspruch_602_gdw (tv ta s x : Nat) :
-    (∀ r, anspruchUeberschreitung tv ta (some s) x = some r → (tv + ta) * s ≤ r) ∧
-    (x ≤ ta * s → anspruchUeberschreitung tv ta (some s) x = some ((tv + ta) * s)) ∧
-    (ta * s ≤ x → anspruchUeberschreitung tv ta (some s) x = some (tv * s + x)) ∧
-    anspruchUeberschreitung tv ta none x = none := by
-  refine ⟨fun r hr => ?_, fun h => ?_, fun h => ?_, rfl⟩
-  · simp only [anspruchUeberschreitung, Option.map_some, Option.some.injEq] at hr
-    rw [Nat.add_mul, ← hr]
-    omega
-  · simp only [anspruchUeberschreitung, Option.map_some, Option.some.injEq]
+/-- **Befund (§ 602):** Nach beiden Lesarten ist der Anspruch mindestens das Liegegeld für alle Tage; ersetzend bleibt es beim Liegegeld, wenn der Schaden außerhalb der vertragsmäßigen Überliegezeit nicht höher ist, und ein höherer Schaden gibt genau diesen Betrag für die Tage außerhalb; ergänzend kommt der Schaden zum Liegegeld hinzu; ohne Tagessatz ist der Betrag nicht angegeben. -/
+theorem anspruch_602_gdw (l : Schadenslesart) (tv ta s x : Nat) :
+    (∀ r, anspruchUeberschreitung l tv ta (some s) x = some r → (tv + ta) * s ≤ r) ∧
+    (x ≤ ta * s → anspruchUeberschreitung .ersetzt tv ta (some s) x = some ((tv + ta) * s)) ∧
+    (ta * s ≤ x → anspruchUeberschreitung .ersetzt tv ta (some s) x = some (tv * s + x)) ∧
+    anspruchUeberschreitung .ergaenzt tv ta (some s) x = some ((tv + ta) * s + x) ∧
+    anspruchUeberschreitung l tv ta none x = none := by
+  refine ⟨fun r hr => ?_, fun h => ?_, fun h => ?_, ?_, rfl⟩
+  · cases l <;> simp only [anspruchUeberschreitung, liegegeldUndSchaden, Option.map_some, Option.some.injEq] at hr <;> rw [Nat.add_mul] <;> omega
+  · simp only [anspruchUeberschreitung, liegegeldUndSchaden, Option.map_some, Option.some.injEq]
     rw [Nat.add_mul]
     congr 1
     omega
-  · simp only [anspruchUeberschreitung, Option.map_some, Option.some.injEq]
+  · simp only [anspruchUeberschreitung, liegegeldUndSchaden, Option.map_some, Option.some.injEq]
     congr 1
+    omega
+  · simp only [anspruchUeberschreitung, liegegeldUndSchaden, Option.map_some, Option.some.injEq]
+    rw [Nat.add_mul]
+    omega
+
+/-- **Befund (§ 602 und § 604 Abs 3, Lesarten):** Ersetzend und ergänzend ergeben denselben Betrag genau, wenn Liegegeld oder Schaden null ist; sind beide größer als null, ist die ergänzende Lesart strikt höher. Der Text entscheidet nicht; das Modell lässt die Lesart als Pflichtparameter. -/
+theorem lesarten_602_verschieden (g x : Nat) :
+    (liegegeldUndSchaden .ersetzt g x = liegegeldUndSchaden .ergaenzt g x ↔ g = 0 ∨ x = 0) ∧
+    (0 < g → 0 < x → liegegeldUndSchaden .ersetzt g x < liegegeldUndSchaden .ergaenzt g x) := by
+  refine ⟨?_, fun hg hx => ?_⟩
+  · simp only [liegegeldUndSchaden]
+    omega
+  · simp only [liegegeldUndSchaden]
     omega
 
 /-! ## § 603: Ausdehnung auf Teil und Raum -/
@@ -250,7 +276,7 @@ theorem anzeigepflicht_603_gdw :
     anzeigepflicht603 .stueckgueter true = .offen := by
   decide
 
-/-- **Beispiele (§§ 598 bis 603):** Liegegeld bei Verhinderung; Verordnung und Ortsgebrauch; ausbedungener Endtag; Hinterlegung mit und ohne Voraussetzungen, Pflicht bei Weigerung; Anspruch bei Überschreitung (5 Tage, davon 2 in vertragsmäßiger Überliegezeit, Tagessatz 1000 Cent: ohne höheren Schaden 5000 Cent, bei 4000 Cent Schaden außerhalb 6000 Cent, bei 2500 Cent Schaden 5000 Cent); Teil und Raum. -/
+/-- **Beispiele (§§ 598 bis 603):** Liegegeld bei Verhinderung; Verordnung und Ortsgebrauch; ausbedungener Endtag; Hinterlegung mit und ohne Voraussetzungen, Pflicht bei Weigerung; Anspruch bei Überschreitung (5 Tage, davon 2 in vertragsmäßiger Überliegezeit, Tagessatz 1000 Cent: ohne höheren Schaden 5000 Cent; bei 4000 Cent Schaden außerhalb ersetzend 6000 Cent, ergänzend 9000 Cent; bei 2500 Cent Schaden ersetzend 5000 Cent, ergänzend 7500 Cent); Teil und Raum. -/
 theorem liegegeld_hinterlegung_beispiele :
     liegegeldBeiVerhinderungLoeschen .ja .nein .loeschzeit = .ja ∧ liegegeldBeiVerhinderungLoeschen .nein .ja .ueberliegezeit = .nein ∧
     liegegeldBeiVerhinderungLoeschen .offen .nein .loeschzeit = .offen ∧ liegegeldBeiVerhinderungLoeschen .nein .nein .loeschzeit = .offen ∧
@@ -267,8 +293,10 @@ theorem liegegeld_hinterlegung_beispiele :
     liegegeldAnspruchUeberschreitung .ja .ja .nein .nein = .ja ∧ liegegeldAnspruchUeberschreitung .ja .nein .ja .nein = .ja ∧
     liegegeldAnspruchUeberschreitung .ja .ja .nein .ja = .offen ∧ liegegeldAnspruchUeberschreitung .nein .ja .nein .nein = .offen ∧
     liegegeldAnspruchUeberschreitung .ja .nein .nein .nein = .offen ∧
-    anspruchUeberschreitung 2 3 (some 1000) 0 = some 5000 ∧ anspruchUeberschreitung 2 3 (some 1000) 4000 = some 6000 ∧
-    anspruchUeberschreitung 2 3 (some 1000) 2500 = some 5000 ∧ anspruchUeberschreitung 2 3 none 4000 = none ∧
+    anspruchUeberschreitung .ersetzt 2 3 (some 1000) 0 = some 5000 ∧ anspruchUeberschreitung .ergaenzt 2 3 (some 1000) 0 = some 5000 ∧
+    anspruchUeberschreitung .ersetzt 2 3 (some 1000) 4000 = some 6000 ∧ anspruchUeberschreitung .ergaenzt 2 3 (some 1000) 4000 = some 9000 ∧
+    anspruchUeberschreitung .ersetzt 2 3 (some 1000) 2500 = some 5000 ∧ anspruchUeberschreitung .ergaenzt 2 3 (some 1000) 2500 = some 7500 ∧
+    anspruchUeberschreitung .ersetzt 2 3 none 4000 = none ∧ anspruchUeberschreitung .ergaenzt 2 3 none 4000 = none ∧
     anwendbar603 .verhaeltnismaessigerTeil = .ja ∧ anwendbar603 .bestimmtBezeichneterRaum = .ja ∧
     anwendbar603 .schiffImGanzen = .offen ∧ anwendbar603 .stueckgueter = .offen ∧
     anzeigepflicht603 .schiffImGanzen true = .ja ∧ anzeigepflicht603 .schiffImGanzen false = .offen ∧

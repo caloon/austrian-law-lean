@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.UGB.Schiffer
 import AustrianLawLean.UGB.SchifferEntlassungHeuer
 import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
@@ -65,7 +66,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * § 594 Abs 5 Satz 2 und Abs 6: Das Liegegeld bestimmt der Vertrag, sonst gilt billiges Ermessen nach § 572 (Modul zu Liegegeld und Ladezeit); das Modell gibt die Höhe nur, wenn der Vertrag sie bestimmt (`none` sonst, nie null).
 * § 595 Abs 1 Satz 2 nennt eine ‚den Umständen des Falles angemessene Frist‘ ohne Zahl: Die Dauer ist dann nicht angegeben (`none`). § 595 Abs 2 sagt, die Überliegezeit betrage vierzehn Tage, wenn die Dauer nicht bestimmt ist; Abs 3 vermutet bei bloßem Liegegeld eine Überliegezeit ohne Bestimmung der Dauer. Ist das Gegenteil dargetan, sagt der Text nichts zur Dauer (`none`).
 * § 596 Abs 2: Am Tag der Erklärung des Verfrachters ist offen, ob die Überliegezeit schon begonnen hat (wie § 569 Abs 2, Modul zu Umladung, Verdeck und Ladezeit); davor ist sie nicht begonnen, danach hängt der Beginn davon ab, ob die Löschzeit abgelaufen ist. Satz 3 (keine neue Erklärung nötig, wenn der Tag schon innerhalb der Löschzeit erklärt wurde) ist im maßgeblichen Tag aufgehoben (Satz 1: Tag der Erklärung; Satz 2: erklärter Tag).
-* § 597 Abs 1 sagt, Sonntage, Feiertage und Tage, an denen der Empfänger ‚durch Zufall die Ladung abzunehmen verhindert ist‘, kämen ‚in Ansatz‘; Abs 2 nimmt Tage der Verhinderung der Beförderung jeder Art von Ladung an das Land und der Ausladung aus. **Lesart des Modells** (wie § 573): Die Verhinderung nur der Abnahme dieser Ladung lässt den Tag in Ansatz kommen, die Verhinderung der Beförderung jeder Art von Ladung oder der Ausladung nicht. Ob das Ende der Löschzeit auf einem freien Tag auf den nächsten Werktag rückt, sagt der Wortlaut nicht; das Modell rechnet beide Lesarten, dazwischen `offen` (Art 5 EuFrÜb, Karfreitag offen), und entscheidet die Verschiebung nicht. Wie das Ende der Löschzeit durch ausgenommene Tage wandert, rechnet das Modell nicht; es zählt nur die sicheren und die möglichen Tage in Ansatz.
+* § 597 Abs 1 sagt, Sonntage, Feiertage und Tage, an denen der Empfänger ‚durch Zufall die Ladung abzunehmen verhindert ist‘, kämen ‚in Ansatz‘; Abs 2 nimmt Tage der Verhinderung der Beförderung jeder Art von Ladung an das Land und der Ausladung aus. **Lesart des Modells** (wie § 573): Die Verhinderung nur der Abnahme dieser Ladung lässt den Tag in Ansatz kommen, die Verhinderung der Beförderung jeder Art von Ladung oder der Ausladung nicht. Ein ausgenommener Tag schiebt das Ende der Lösch- und der Überliegezeit um einen Tag hinaus (die Zeit, die verstreicht, ohne in Ansatz zu kommen, wird nicht mitgezählt); das Modell führt die ausgenommenen Tage als Eingabe (`AusgenommeneTage`: Mindestzahl der feststehend ausgenommenen und Höchstzahl der möglicherweise ausgenommenen Tage, aus den Tagen der Zeit berechnet von `ausgenommeneTageLoeschen`) und rechnet das Ende erst danach. Die Tage der Liste sind alle Tage von Beginn der Zeit bis zum Prüftag, auch die durch die Verlängerung hinzugekommenen. **Fristfunktion des Endes (offen):** Ob das Ende der Löschzeit und der Überliegezeit, wenn es auf einen freien Tag fällt, auf den nächsten Werktag rückt, sagt der Wortlaut nicht (Art 5 EuFrÜb, Karfreitag offen; § 597 Abs 1 ordnet die ununterbrochene Zählung der Tage an, nicht ausdrücklich das Unterbleiben der Verschiebung). Das Modell rechnet zwei benannte Lesarten und gibt dazwischen `offen` (`endeLesarten`): Lesart (a) reiner Zeitablauf (die Fristfunktion `zeitablauf` der Grundlagen: Ende ist das rechnerische), Lesart (b) Handlungsfrist nach der Voreinstellung des Zivilrechts (`Fristfunktion.zivilrecht`: Ende rückt auf den nächsten Werktag). Gibt es keine ausgenommenen Tage, entspricht das dem bisherigen Verhalten; ein ausgenommener Tag, der nicht feststeht, lässt das späteste Ende wandern, ohne dass das früheste sich ändert.
 
 ## Befunde
 
@@ -74,14 +75,16 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * **Quelle und Überliegezeit (`quelle_595_vorrang`, `ueberliegezeit_595_gdw`, `ueberliegezeit_beginn_596`):** Die Dauer der Löschzeit bestimmt der Vertrag, sonst die Verordnung, der Ortsgebrauch, zuletzt eine angemessene Frist; die Überliegezeit beträgt ohne bestimmte Dauer vierzehn Tage; sie beginnt bei vertraglicher Bestimmung mit dem Ablauf der Löschzeit, sonst erst nach der Erklärung des Verfrachters; die Erklärung ist formfrei.
 * **Zählung der Tage (`in_ansatz_597_gdw`, `tage_in_ansatz_597_spanne`):** Die Tage zählen ununterbrochen; ein Tag kommt nicht in Ansatz, wenn die Beförderung jeder Art von Ladung an das Land oder die Ausladung durch Zufall verhindert ist. Sonntage, Feiertage und die Verhinderung nur der Abnahme wirken im Modell nicht (zwei eigens als `rfl` gekennzeichnete Sätze).
 
+* **Ende der Löschzeit und der Überliegezeit (`ausgenommene_597_spanne`, `ausgenommene_tage_beispiele`):** Das Ende ist Beginn plus Dauer plus die nach § 597 Abs 2 nicht in Ansatz kommenden Tage; ein sicher ausgenommener Tag verschiebt es um einen Tag, ein möglicherweise ausgenommener lässt das späteste Ende wandern; die Fristfunktion des Endes (Zeitablauf oder Handlungsfrist des Zivilrechts) ist offen und führt zwischen den beiden Enden zu `offen`; das Liegegeld hängt am so gerechneten Ende der Überliegezeit.
+
 **Annahmen:**
 * Beträge in ganzen Cent; das Liegegeld ist nur dann ein Betrag, wenn der Vertrag es bestimmt, sonst nicht angegeben (`none`, nie null). Tatsachen (Vertragsgegenstand, Löschbereitschaft, Bekanntheit des Empfängers, Quelle der Löschzeit, Sonntag oder Feiertag) sind Pflichteingaben ohne Voreinstellung; ungewisse Tatsachen und unbestimmte Rechtsbegriffe (Rechtzeitigkeit, Gestattung, Abnahmeverhinderung, Verhinderung durch Zufall) sind Wertungen, ebenfalls Pflichteingaben ohne Vorgabewert (der Aufrufer übergibt `.offen`, wo nichts feststeht).
-* Dauern sind Tage; Fristenden werden über die Bausteine der Grundlagen gerechnet (Modul zu Umladung, Verdeck und Ladezeit): Die Löschzeit endet am rechnerischen Tag, ob ein Ende auf einem freien Tag rückt, bleibt offen.
+* Dauern sind Tage; Fristenden werden über die Bausteine der Grundlagen gerechnet (Modul zu Umladung, Verdeck und Ladezeit): Das Ende der Löschzeit und der Überliegezeit (Beginn plus Dauer, plus ausgenommene Tage nach § 597 Abs 2) wird über die Fristfunktionen der Grundlagen gerechnet: Lesart (a) Zeitablauf, Lesart (b) Handlungsfrist nach der Voreinstellung des Zivilrechts, dazwischen `offen`; ob ein Ende auf einem freien Tag rückt, bleibt offen. Das Liegegeld nach § 594 Abs 5 Satz 2 hängt am Ende der Überliegezeit (`inUeberliegezeitLoeschen`).
 * Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf.
 
 ## Nicht modelliert
 
-* Die Höhe eines Liegegeldes nach billigem Ermessen (§ 572: der Text nennt nur Kriterien, keine Formel; Modul zu Liegegeld und Ladezeit), der Inhalt örtlicher Verordnungen und Ortsgebräuche, die Wanderung des Endes der Löschzeit durch ausgenommene Tage (nur Zählung der sicheren und möglichen Tage), die Einzelheiten der ‚öffentlichen Bekanntmachung in ortsüblicher Weise‘, der Begriff ‚Empfänger‘ über die Eingabe hinaus und die Form der öffentlichen Urkunde (Beurkundungsrecht außerhalb des Seehandels).
+* Die Höhe eines Liegegeldes nach billigem Ermessen (§ 572: der Text nennt nur Kriterien, keine Formel; Modul zu Liegegeld und Ladezeit), der Inhalt örtlicher Verordnungen und Ortsgebräuche, die rechtliche Einordnung, ob Wind und Wetter an einem bestimmten Tag die Beförderung jeder Art von Ladung oder die Ausladung verhinderten (Tatsachen- und Wertungseingabe `Loeschtag`), die Einzelheiten der ‚öffentlichen Bekanntmachung in ortsüblicher Weise‘, der Begriff ‚Empfänger‘ über die Eingabe hinaus und die Form der öffentlichen Urkunde (Beurkundungsrecht außerhalb des Seehandels).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -92,6 +95,8 @@ namespace AustrianLawLean.UGB.LoeschplatzLoeschzeitUeberliegezeit
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion Ende argKalender)
+open AustrianLawLean.AVG.Fristen (Tag)
 open AustrianLawLean.UGB.Schiffer (nurJa)
 open AustrianLawLean.UGB.SchifferEntlassungHeuer (rechtNachAblauf)
 open AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz (Vertragsgegenstand Abweichung anderesBestimmt derselbePlatz gemeinsamerPlatz befolgungGestattet)
@@ -222,31 +227,10 @@ theorem loeschzeitbeginn_tag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 �
     (loeschzeitBeginn d).toTag = d.toTag + 1 :=
   Datum.toTag_folgetag d hd h2000
 
-/-- § 594 Abs 3: Der letzte Tag der Löschzeit bei `tage` Tagen, rechnerisch ohne Verschiebung auf einen Werktag: Der Beginntag zählt als erster Tag (Ende = Beginntag + Dauer − 1; Lesart des Modells, siehe Wortlautfragen). Bei null Tagen gibt es kein Ende.
-    @key p594/abs3 -/
-def loeschzeitEnde (anzeige : Datum) (tage : Nat) : Option Datum :=
-  if tage = 0 then none
-  else some ((loeschzeitBeginn anzeige).plusTage (tage - 1))
-
-/-- Ist die Löschzeit (Dauer `tage` ab der Anzeige) am angegebenen Tag abgelaufen? Beide Lesarten zur Verschiebung eines Endes auf einem freien Tag werden gerechnet (`rechtNachAblauf`); stimmen sie nicht überein, ist es `offen`. Bei null Tagen sagt der Text nichts (`offen`).
-    @key p594/abs3 -/
-def nachAblaufLoeschzeit (anzeige : Datum) (tage : Nat) (tag : Datum) : Wertung :=
-  match loeschzeitEnde anzeige tage with
-  | none => .offen
-  | some e => rechtNachAblauf e tag
-
-/-- Läuft die Löschzeit am angegebenen Tag? `nein` vor ihrem Beginn (dem Tag nach der Anzeige), sonst das Gegenteil des Ablaufs. -/
-def loeschzeitLaeuft (anzeige : Datum) (tage : Nat) (tag : Datum) : Wertung :=
-  if tag.toTag < (loeschzeitBeginn anzeige).toTag then .nein else Wertung.nicht (nachAblaufLoeschzeit anzeige tage tag)
-
 /-- § 594 Abs 4 und § 595 Abs 3: Ob eine Überliegezeit vereinbart ist: bei Dauer oder ohne Dauer `ja`; beim bloßen Liegegeld nach der Vermutung des § 595 Abs 3 `ja`, solange das Gegenteil nicht dargetan ist (sonst `offen`); sonst `nein`.
     @key p595/abs3 -/
 def loeschUeberliegezeitVereinbart (u : Ueberliegezeit) : Wertung :=
-  match u with
-  | .nichtVereinbart => .nein
-  | .mitDauer _ => .ja
-  | .ohneDauer => .ja
-  | .nurLiegegeld gegenteil => if gegenteil then .offen else .ja
+  UmladungVerdeckLadezeit.ueberliegezeitVereinbart u
 
 /-- § 594 Abs 4: Über die Löschzeit hinaus hat der Verfrachter nur dann auf die Abnahme der Ladung noch länger zu warten, wenn es vereinbart ist (Überliegezeit): Wie die Überliegezeit vereinbart ist, zeigt `loeschUeberliegezeitVereinbart`. Fehlt die Vereinbarung feststehend, besteht die Pflicht nicht (`nein`: notwendige Bedingung, ‚nur dann‘); sonst `offen` (die Pflicht folgt dann aus der Vereinbarung selbst, nicht aus Abs 4).
     @key p594/abs4 -/
@@ -287,15 +271,15 @@ theorem warten_594_gdw (u : Ueberliegezeit) (w : Wertung) :
     (verguetungFuerLoeschzeit w = .nein ↔ w = .nein) ∧ verguetungFuerLoeschzeit w ≠ .ja := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · cases u with
-    | nichtVereinbart => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart]
-    | mitDauer t => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart]
-    | ohneDauer => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart]
-    | nurLiegegeld g => cases g <;> simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart]
+    | nichtVereinbart => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart, UmladungVerdeckLadezeit.ueberliegezeitVereinbart]
+    | mitDauer t => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart, UmladungVerdeckLadezeit.ueberliegezeitVereinbart]
+    | ohneDauer => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart, UmladungVerdeckLadezeit.ueberliegezeitVereinbart]
+    | nurLiegegeld g => cases g <;> simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart, UmladungVerdeckLadezeit.ueberliegezeitVereinbart]
   · cases u with
-    | nichtVereinbart => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart]
-    | mitDauer t => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart]
-    | ohneDauer => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart]
-    | nurLiegegeld g => cases g <;> simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart]
+    | nichtVereinbart => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart, UmladungVerdeckLadezeit.ueberliegezeitVereinbart]
+    | mitDauer t => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart, UmladungVerdeckLadezeit.ueberliegezeitVereinbart]
+    | ohneDauer => simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart, UmladungVerdeckLadezeit.ueberliegezeitVereinbart]
+    | nurLiegegeld g => cases g <;> simp [wartepflichtUeberLoeschzeit, loeschUeberliegezeitVereinbart, UmladungVerdeckLadezeit.ueberliegezeitVereinbart]
   · cases w <;> simp [verguetungFuerLoeschzeit]
   · cases w <;> simp [verguetungFuerLoeschzeit]
 
@@ -334,11 +318,7 @@ theorem quelle_595_vorrang (v o g : Bool) :
 /-- § 595 Abs 2 und 3: Ist eine Überliegezeit, nicht aber deren Dauer, durch Vertrag bestimmt, so beträgt sie vierzehn Tage; das gilt auch, wenn der Vertrag nur ein Liegegeld festsetzt (und kein Gegenteil dargetan ist). `some 0` heißt keine Überliegezeit; `none` heißt nicht angegeben (Gegenteil dargetan: Dauer offen).
     @key p595/abs2, p595/abs3 -/
 def loeschUeberliegezeitTage (u : Ueberliegezeit) : Option Nat :=
-  match u with
-  | .nichtVereinbart => some 0
-  | .mitDauer t => some t
-  | .ohneDauer => some 14
-  | .nurLiegegeld gegenteil => if gegenteil then none else some 14
+  UmladungVerdeckLadezeit.ueberliegezeitTage u
 
 /-- **Befund (§ 595 Abs 2 und 3):** Ohne bestimmte Dauer beträgt die Überliegezeit vierzehn Tage, auch beim bloßen Liegegeld; eine bestimmte Dauer geht vor; ohne Überliegezeit sind es null Tage; beim dargetanen Gegenteil ist die Dauer nicht angegeben. -/
 theorem ueberliegezeit_595_gdw (u : Ueberliegezeit) :
@@ -347,28 +327,22 @@ theorem ueberliegezeit_595_gdw (u : Ueberliegezeit) :
     (loeschUeberliegezeitTage u = none ↔ u = .nurLiegegeld true) := by
   refine ⟨?_, fun t => rfl, rfl, ?_⟩
   · cases u with
-    | nichtVereinbart => simp [loeschUeberliegezeitTage]
-    | mitDauer t => simp [loeschUeberliegezeitTage]
-    | ohneDauer => simp [loeschUeberliegezeitTage]
-    | nurLiegegeld g => cases g <;> simp [loeschUeberliegezeitTage]
+    | nichtVereinbart => simp [loeschUeberliegezeitTage, UmladungVerdeckLadezeit.ueberliegezeitTage]
+    | mitDauer t => simp [loeschUeberliegezeitTage, UmladungVerdeckLadezeit.ueberliegezeitTage]
+    | ohneDauer => simp [loeschUeberliegezeitTage, UmladungVerdeckLadezeit.ueberliegezeitTage]
+    | nurLiegegeld g => cases g <;> simp [loeschUeberliegezeitTage, UmladungVerdeckLadezeit.ueberliegezeitTage]
   · cases u with
-    | nichtVereinbart => simp [loeschUeberliegezeitTage]
-    | mitDauer t => simp [loeschUeberliegezeitTage]
-    | ohneDauer => simp [loeschUeberliegezeitTage]
-    | nurLiegegeld g => cases g <;> simp [loeschUeberliegezeitTage]
+    | nichtVereinbart => simp [loeschUeberliegezeitTage, UmladungVerdeckLadezeit.ueberliegezeitTage]
+    | mitDauer t => simp [loeschUeberliegezeitTage, UmladungVerdeckLadezeit.ueberliegezeitTage]
+    | ohneDauer => simp [loeschUeberliegezeitTage, UmladungVerdeckLadezeit.ueberliegezeitTage]
+    | nurLiegegeld g => cases g <;> simp [loeschUeberliegezeitTage, UmladungVerdeckLadezeit.ueberliegezeitTage]
 
 /-! ## § 596: Beginn der Überliegezeit -/
 
 /-- § 596 Abs 1 und 2: Hat der Vertrag die Dauer der Löschzeit oder den Tag, mit dem sie enden soll, bestimmt (`vertraglich`), so beginnt die Überliegezeit ohne weiteres mit dem Ablauf der Löschzeit (`nachLoeschzeit`, Abs 1). Sonst beginnt sie erst, nachdem der Verfrachter dem Empfänger erklärt hat, dass die Löschzeit abgelaufen sei (Abs 2 Satz 1): ohne Erklärung nicht (`nein`); mit dem maßgeblichen Tag der Erklärung (Satz 1: Tag der Erklärung; Satz 2: erklärter Tag, ohne neue Erklärung nach Satz 3) davor `nein`, am Tag selbst `offen`, danach, wenn die Löschzeit abgelaufen ist (`nachLoeschzeit`), `ja`.
     @key p596/abs1, p596/abs2/satz1, p596/abs2/satz2, p596/abs2/satz3 -/
 def ueberliegezeitBeginn (vertraglich : Bool) (nachLoeschzeit : Wertung) (massgeblicherTag : Option Datum) (tag : Datum) : Wertung :=
-  if vertraglich then nachLoeschzeit
-  else match massgeblicherTag with
-    | none => .nein
-    | some t =>
-      if tag.toTag < t.toTag then .nein
-      else if tag.toTag = t.toTag then .offen
-      else nachLoeschzeit
+  UmladungVerdeckLadezeit.ueberliegezeitBegonnen vertraglich nachLoeschzeit massgeblicherTag tag
 
 /-- **Befund (§ 596 Abs 1 und 2):** Bei vertraglicher Bestimmung beginnt die Überliegezeit ohne weiteres mit dem Ablauf der Löschzeit; sonst nie vor der Erklärung (ohne Erklärung nie), am Tag der Erklärung offen, danach mit dem Ablauf der Löschzeit; die Regel ist die des § 569 für die Ladezeit (`ueberliegezeitBegonnen`). -/
 theorem ueberliegezeit_beginn_596 (n : Wertung) (t : Option Datum) (tag d : Datum) :
@@ -378,11 +352,11 @@ theorem ueberliegezeit_beginn_596 (n : Wertung) (t : Option Datum) (tag d : Datu
     (d.toTag < tag.toTag → ueberliegezeitBeginn false n (some d) tag = n) ∧
     ueberliegezeitBeginn false n t tag = ueberliegezeitBegonnen false n t tag := by
   refine ⟨rfl, rfl, fun h => ?_, fun h => ?_, fun h => ?_, rfl⟩
-  · simp [ueberliegezeitBeginn, h]
-  · simp [ueberliegezeitBeginn, h]
+  · simp [ueberliegezeitBeginn, UmladungVerdeckLadezeit.ueberliegezeitBegonnen, h]
+  · simp [ueberliegezeitBeginn, UmladungVerdeckLadezeit.ueberliegezeitBegonnen, h]
   · have h1 : ¬ tag.toTag < d.toTag := by omega
     have h2 : ¬ tag.toTag = d.toTag := by omega
-    simp [ueberliegezeitBeginn, h1, h2]
+    simp [ueberliegezeitBeginn, UmladungVerdeckLadezeit.ueberliegezeitBegonnen, h1, h2]
 
 /-- § 596 Abs 3: Auf die im Abs 2 erwähnten Erklärungen des Verfrachters finden die Vorschriften des § 571 Anwendung: Die Erklärung ist an keine besondere Form gebunden (`nein`, wenn sie vorliegt); gibt es keine Erklärung, sagt der Text nichts (`offen`).
     @key p596/abs3 -/
@@ -455,23 +429,112 @@ theorem tage_in_ansatz_597_spanne (tage : List Loeschtag) :
   · simp [tageInAnsatzLoeschen, hu]
   · simp [tageInAnsatzLoeschen, hu]
 
-/-- **Beispiele zur Löschzeit (§§ 594 bis 596):** Anzeige am Montag, 14. 12. 2026: Die Löschzeit beginnt am 15. 12.; bei sechs Tagen endet sie rechnerisch am Sonntag, 20. 12., läuft am 19. 12. (`ja`), ist am 21. 12. in der Schwebe (`offen`: das Ende auf dem Sonntag rückt vielleicht auf Montag) und am 22. 12. abgelaufen (`nein`: läuft nicht mehr); bei zwei Tagen endet sie am Mittwoch, 16. 12. (Werktag), sodass sie am 17. 12. feststehend nicht mehr läuft. Feiertag (Dienstag, 8. 12. 2026): Anzeige am 2. 12., sechs Tage, Ende am 8. 12.; am 9. 12. offen (Ende nach Verschiebung), am 10. 12. abgelaufen. Das letzte Ende der Überliegezeit liegt vierzehn Tage nach dem Ende der Löschzeit am Sonntag, 3. 1. 2027. -/
+/-! ## Zeitrechnung: Ende der Löschzeit und der Überliegezeit (§ 594 Abs 3, § 595 Abs 2, § 596, § 597 Abs 2) -/
+
+/-- Wie viele Tage der Löschzeit oder der Überliegezeit nach § 597 Abs 2 nicht in Ansatz kommen: mindestens (feststehend ausgenommene Tage) und höchstens (feststehend oder möglicherweise ausgenommene Tage). Jeder ausgenommene Tag schiebt das Ende der Zeit um einen Tag hinaus. -/
+structure AusgenommeneTage where
+  mindestens : Nat
+  hoechstens : Nat
+  deriving DecidableEq, Repr
+
+/-- § 597 Abs 2: Aus den Tagen der Zeit (von ihrem Beginn bis zum Prüftag) die Zahl der ausgenommenen Tage: mindestens die Tage mit feststehender Verhinderung der Beförderung jeder Art von Ladung oder der Ausladung, höchstens zusätzlich die offenen Tage.
+    @key p597/abs2/satz1, p597/abs2/z1, p597/abs2/z2 -/
+def ausgenommeneTageLoeschen (tage : List Loeschtag) : AusgenommeneTage :=
+  ⟨tage.length - (tageInAnsatzLoeschen tage).2, tage.length - (tageInAnsatzLoeschen tage).1⟩
+
+/-- **Befund (§ 597 Abs 2):** Mindestens ausgenommene Tage sind nie mehr als höchstens ausgenommene; ohne Tage ist nichts ausgenommen. -/
+theorem ausgenommene_597_spanne (tage : List Loeschtag) :
+    (ausgenommeneTageLoeschen tage).mindestens ≤ (ausgenommeneTageLoeschen tage).hoechstens ∧
+    ausgenommeneTageLoeschen [] = ⟨0, 0⟩ := by
+  refine ⟨?_, by decide⟩
+  have h := (tage_in_ansatz_597_spanne tage).1
+  simp only [ausgenommeneTageLoeschen]
+  omega
+
+/-- Das Ende der Zeit als `Ende` der Grundlagen aus zwei benannten Lesarten: das früheste rechnerische Ende (Lesart a, reiner Zeitablauf: `Fristfunktion.zeitablauf`, das Ende ist das rechnerische) und das späteste rechnerische Ende (Lesart b, Handlungsfrist nach der Voreinstellung des Zivilrechts: `Fristfunktion.zivilrecht`, das Ende rückt auf den nächsten Werktag, Karfreitag offen). Stimmen beide überein, steht das Ende fest, sonst ist es `offen` dazwischen. Der Text ordnet keine der beiden Lesarten an.
+    @key p594/abs3, p596/abs1 -/
+def endeLesarten (frueherRechnerisch spaeterRechnerisch : Tag) : Ende :=
+  Ende.aus (Fristfunktion.zeitablauf.ende (argKalender .offen) frueherRechnerisch).frueh
+    (Fristfunktion.zivilrecht.ende (argKalender .offen) spaeterRechnerisch).spaet
+
+/-- § 594 Abs 3 mit § 597 Abs 2: Der letzte Tag der Löschzeit bei `tage` Tagen und `ausgenommen` nicht in Ansatz kommenden Tagen, rechnerisch ohne Verschiebung auf einen Werktag: Der Beginntag zählt als erster Tag (Ende = Beginntag + Dauer − 1 + ausgenommene Tage; Lesart des Modells, siehe Wortlautfragen). Bei null Tagen gibt es kein Ende.
+    @key p594/abs3 -/
+def loeschzeitEndeRechnerisch (anzeige : Datum) (tage ausgenommen : Nat) : Option Datum :=
+  if tage = 0 then none
+  else some ((loeschzeitBeginn anzeige).plusTage (tage - 1 + ausgenommen))
+
+/-- § 594 Abs 3 mit § 597 Abs 2: Das Ende der Löschzeit als `Ende`: früheste Lesart mit den mindestens ausgenommenen Tagen ohne Verschiebung, späteste mit den höchstens ausgenommenen Tagen und Verschiebung nach der Voreinstellung des Zivilrechts (`endeLesarten`); dazwischen offen. Bei null Tagen gibt es kein Ende.
+    @key p594/abs3 -/
+def loeschzeitEnde (anzeige : Datum) (tage : Nat) (a : AusgenommeneTage) : Option Ende :=
+  match loeschzeitEndeRechnerisch anzeige tage a.mindestens, loeschzeitEndeRechnerisch anzeige tage a.hoechstens with
+  | some frueh, some spaet => some (endeLesarten frueh.toTag spaet.toTag)
+  | _, _ => none
+
+/-- Ist die Löschzeit (Dauer `tage` ab der Anzeige, mit den ausgenommenen Tagen) am angegebenen Tag abgelaufen? Beide Lesarten zur Fristfunktion des Endes werden gerechnet (`loeschzeitEnde`); stimmen sie nicht überein, ist es `offen`. Bei null Tagen sagt der Text nichts (`offen`).
+    @key p594/abs3 -/
+def nachAblaufLoeschzeit (anzeige : Datum) (tage : Nat) (a : AusgenommeneTage) (tag : Datum) : Wertung :=
+  match loeschzeitEnde anzeige tage a with
+  | none => .offen
+  | some e => Wertung.nicht (e.rechtzeitig tag.toTag)
+
+/-- Läuft die Löschzeit am angegebenen Tag? `nein` vor ihrem Beginn (dem Tag nach der Anzeige), sonst das Gegenteil des Ablaufs. -/
+def loeschzeitLaeuft (anzeige : Datum) (tage : Nat) (a : AusgenommeneTage) (tag : Datum) : Wertung :=
+  if tag.toTag < (loeschzeitBeginn anzeige).toTag then .nein else Wertung.nicht (nachAblaufLoeschzeit anzeige tage a tag)
+
+/-- § 595 Abs 2 und § 596 Abs 1 mit § 597 Abs 2: Das Ende der Überliegezeit als `Ende`: `tage` Tage nach dem Ende der Löschzeit (die Überliegezeit beginnt am Tag nach dem Ablauf der Löschzeit), mit den in der Überliegezeit ausgenommenen Tagen; früheste Lesart aus dem frühesten Ende der Löschzeit und den mindestens ausgenommenen Tagen ohne Verschiebung, späteste aus dem spätesten Ende der Löschzeit und den höchstens ausgenommenen Tagen mit Verschiebung (`endeLesarten`); ist die Dauer nicht angegeben (`none`), gibt es kein Ende.
+    @key p595/abs2, p597/abs2/satz1 -/
+def ueberliegezeitEndeLoeschen (loeschzeit : Ende) (tage : Option Nat) (a : AusgenommeneTage) : Option Ende :=
+  tage.map fun t => endeLesarten (loeschzeit.frueh + t + a.mindestens) (loeschzeit.spaet + t + a.hoechstens)
+
+/-- § 594 Abs 5 Satz 2 mit § 596: Liegt der Tag in der Überliegezeit? Sie hat begonnen (`begonnen`, aus `ueberliegezeitBeginn`) und sie ist am Tag noch nicht beendet (bis zum frühesten möglichen Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`); ohne Ende (Dauer nicht angegeben) `offen`.
+    @key p594/abs5/satz2 -/
+def inUeberliegezeitLoeschen (begonnen : Wertung) (ende : Option Ende) (tag : Datum) : Wertung :=
+  match ende with
+  | none => .offen
+  | some e => Wertung.und begonnen (e.rechtzeitig tag.toTag)
+
+/-- **Beispiele (§ 597 Abs 2, Ende der Löschzeit und der Überliegezeit):** Anzeige am Montag, 14. 12. 2026, sechs Tage Löschzeit ab 15. 12.: Ohne ausgenommene Tage endet sie rechnerisch am Sonntag, 20. 12. (am 21. 12. in der Schwebe). Ist ein Tag sicher ausgenommen (Wind und Wetter), endet sie am Montag, 21. 12. (Werktag): am 21. 12. läuft sie noch, am 22. 12. nicht mehr; ohne ausgenommene Tage ist am 21. 12. offen, ob sie noch läuft. Ist ein Tag nur möglicherweise ausgenommen, ist am 21. 12. offen, ob die Zeit noch läuft, am 22. 12. nicht mehr. Überliegezeit von vierzehn Tagen nach dem Ende der Löschzeit am 21. 12.: Das Ende ist der 4. 1. 2027 (Montag); die Tage in der Überliegezeit hängen vom Ende ab. Mit in der Überliegezeit ausgenommenen Tagen verschiebt sich das Ende ebenso (ein sicher ausgenommener Tag: 5. 1. 2027, ein möglicherweise ausgenommener: zwischen 4. und 5. 1.). Das Liegegeld hängt am Ende der Überliegezeit. -/
+theorem ausgenommene_tage_beispiele :
+    nachAblaufLoeschzeit ⟨2026, 12, 14⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 21⟩ = .offen ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨1, 1⟩ ⟨2026, 12, 21⟩ = .ja ∧ loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨1, 1⟩ ⟨2026, 12, 22⟩ = .nein ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨0, 1⟩ ⟨2026, 12, 20⟩ = .ja ∧ loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨0, 1⟩ ⟨2026, 12, 21⟩ = .offen ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨0, 1⟩ ⟨2026, 12, 22⟩ = .nein ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 21⟩ = .offen ∧
+    loeschzeitEndeRechnerisch ⟨2026, 12, 14⟩ 6 1 = some ⟨2026, 12, 21⟩ ∧ loeschzeitEndeRechnerisch ⟨2026, 12, 14⟩ 0 3 = none ∧
+    nachAblaufLoeschzeit ⟨2026, 12, 14⟩ 0 ⟨1, 1⟩ ⟨2026, 12, 21⟩ = .offen ∧
+    ausgenommeneTageLoeschen [⟨true, .nein, .nein, .nein⟩, ⟨false, .nein, .ja, .nein⟩, ⟨false, .nein, .nein, .ja⟩, ⟨false, .nein, .offen, .nein⟩] = ⟨2, 3⟩ ∧
+    (ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 21⟩) (Datum.toTag ⟨2026, 12, 21⟩)) (some 14) ⟨0, 0⟩).map (fun e => e.frueh) =
+      some (Datum.toTag ⟨2027, 1, 4⟩) ∧
+    (ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 20⟩) (Datum.toTag ⟨2026, 12, 20⟩)) (some 14) ⟨0, 0⟩).map (fun e => (e.frueh, e.spaet)) =
+      some (Datum.toTag ⟨2027, 1, 3⟩, Datum.toTag ⟨2027, 1, 4⟩) ∧
+    (ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 21⟩) (Datum.toTag ⟨2026, 12, 21⟩)) (some 14) ⟨1, 1⟩).map (fun e => (e.frueh, e.spaet)) =
+      some (Datum.toTag ⟨2027, 1, 5⟩, Datum.toTag ⟨2027, 1, 5⟩) ∧
+    (ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 21⟩) (Datum.toTag ⟨2026, 12, 21⟩)) (some 14) ⟨0, 1⟩).map (fun e => (e.frueh, e.spaet)) =
+      some (Datum.toTag ⟨2027, 1, 4⟩, Datum.toTag ⟨2027, 1, 5⟩) ∧
+    ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 21⟩) (Datum.toTag ⟨2026, 12, 21⟩)) none ⟨0, 0⟩ = none ∧
+    inUeberliegezeitLoeschen .ja ((ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 20⟩) (Datum.toTag ⟨2026, 12, 20⟩)) (some 14) ⟨0, 0⟩)) ⟨2027, 1, 3⟩ = .ja ∧
+    inUeberliegezeitLoeschen .ja ((ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 20⟩) (Datum.toTag ⟨2026, 12, 20⟩)) (some 14) ⟨0, 0⟩)) ⟨2027, 1, 4⟩ = .offen ∧
+    inUeberliegezeitLoeschen .ja ((ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 20⟩) (Datum.toTag ⟨2026, 12, 20⟩)) (some 14) ⟨0, 0⟩)) ⟨2027, 1, 5⟩ = .nein ∧
+    inUeberliegezeitLoeschen .nein ((ueberliegezeitEndeLoeschen (endeLesarten (Datum.toTag ⟨2026, 12, 20⟩) (Datum.toTag ⟨2026, 12, 20⟩)) (some 14) ⟨0, 0⟩)) ⟨2027, 1, 3⟩ = .nein ∧
+    inUeberliegezeitLoeschen .ja none ⟨2027, 1, 3⟩ = .offen := by
+  decide +kernel
+
+/-- **Beispiele zur Löschzeit (§§ 594 bis 596):** Anzeige am Montag, 14. 12. 2026: Die Löschzeit beginnt am 15. 12.; bei sechs Tagen endet sie rechnerisch am Sonntag, 20. 12., läuft am 19. 12. (`ja`), ist am 21. 12. in der Schwebe (`offen`: das Ende auf dem Sonntag rückt vielleicht auf Montag) und am 22. 12. abgelaufen (`nein`: läuft nicht mehr); bei zwei Tagen endet sie am Mittwoch, 16. 12. (Werktag), sodass sie am 17. 12. feststehend nicht mehr läuft. Feiertag (Dienstag, 8. 12. 2026): Anzeige am 2. 12., sechs Tage, Ende am 8. 12.; am 9. 12. offen (Ende nach Verschiebung), am 10. 12. abgelaufen. Das Ende der Überliegezeit und die Ausnahme von Tagen stehen in `ausgenommene_tage_beispiele`. -/
 theorem loeschzeit_beispiele :
     loeschzeitBeginn ⟨2026, 12, 14⟩ = ⟨2026, 12, 15⟩ ∧
-    loeschzeitEnde ⟨2026, 12, 14⟩ 6 = some ⟨2026, 12, 20⟩ ∧ loeschzeitEnde ⟨2026, 12, 14⟩ 1 = some ⟨2026, 12, 15⟩ ∧
-    loeschzeitEnde ⟨2026, 12, 14⟩ 0 = none ∧
-    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 14⟩ = .nein ∧
-    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 19⟩ = .ja ∧
-    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 21⟩ = .offen ∧
-    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 22⟩ = .nein ∧
-    loeschzeitLaeuft ⟨2026, 12, 14⟩ 0 ⟨2026, 12, 16⟩ = .offen ∧
-    loeschzeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 15⟩ = .ja ∧ loeschzeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 16⟩ = .ja ∧
-    loeschzeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨2026, 12, 17⟩ = .nein ∧
-    loeschzeitEnde ⟨2026, 12, 2⟩ 6 = some ⟨2026, 12, 8⟩ ∧
-    loeschzeitLaeuft ⟨2026, 12, 2⟩ 6 ⟨2026, 12, 8⟩ = .ja ∧ loeschzeitLaeuft ⟨2026, 12, 2⟩ 6 ⟨2026, 12, 9⟩ = .offen ∧
-    loeschzeitLaeuft ⟨2026, 12, 2⟩ 6 ⟨2026, 12, 10⟩ = .nein ∧
-    nachAblaufLoeschzeit ⟨2026, 12, 14⟩ 6 ⟨2026, 12, 21⟩ = .offen ∧ nachAblaufLoeschzeit ⟨2026, 12, 14⟩ 0 ⟨2026, 12, 21⟩ = .offen ∧
-    UmladungVerdeckLadezeit.ueberliegezeitEnde ⟨2026, 12, 20⟩ 14 = ⟨2027, 1, 3⟩ ∧
+    loeschzeitEndeRechnerisch ⟨2026, 12, 14⟩ 6 0 = some ⟨2026, 12, 20⟩ ∧ loeschzeitEndeRechnerisch ⟨2026, 12, 14⟩ 1 0 = some ⟨2026, 12, 15⟩ ∧
+    loeschzeitEndeRechnerisch ⟨2026, 12, 14⟩ 0 0 = none ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 14⟩ = .nein ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 19⟩ = .ja ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 21⟩ = .offen ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 22⟩ = .nein ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 0 ⟨0, 0⟩ ⟨2026, 12, 16⟩ = .offen ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨0, 0⟩ ⟨2026, 12, 15⟩ = .ja ∧ loeschzeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨0, 0⟩ ⟨2026, 12, 16⟩ = .ja ∧
+    loeschzeitLaeuft ⟨2026, 12, 14⟩ 2 ⟨0, 0⟩ ⟨2026, 12, 17⟩ = .nein ∧
+    loeschzeitEndeRechnerisch ⟨2026, 12, 2⟩ 6 0 = some ⟨2026, 12, 8⟩ ∧
+    loeschzeitLaeuft ⟨2026, 12, 2⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 8⟩ = .ja ∧ loeschzeitLaeuft ⟨2026, 12, 2⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 9⟩ = .offen ∧
+    loeschzeitLaeuft ⟨2026, 12, 2⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 10⟩ = .nein ∧
+    nachAblaufLoeschzeit ⟨2026, 12, 14⟩ 6 ⟨0, 0⟩ ⟨2026, 12, 21⟩ = .offen ∧ nachAblaufLoeschzeit ⟨2026, 12, 14⟩ 0 ⟨0, 0⟩ ⟨2026, 12, 21⟩ = .offen ∧
     ueberliegezeitBeginn false .ja none ⟨2026, 12, 30⟩ = .nein ∧
     ueberliegezeitBeginn false .ja (some ⟨2026, 12, 20⟩) ⟨2026, 12, 19⟩ = .nein ∧
     ueberliegezeitBeginn false .ja (some ⟨2026, 12, 20⟩) ⟨2026, 12, 20⟩ = .offen ∧

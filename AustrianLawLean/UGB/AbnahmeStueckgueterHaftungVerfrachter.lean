@@ -53,7 +53,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 604 Abs 1 verlangt Abnahme ‚ohne Verzug‘ und nennt keine Frist; das Modell rechnet keine Frist, sondern gibt nur an, ob die Pflicht nach Aufforderung besteht. Der Wortlaut des § 604 Abs 3 verlangt für den Anspruch auf Liegegeld **kein** Fehlen eines Verschuldens des Schiffers (anders § 602: ‚ohne Verschulden des Schiffers‘); das Modell folgt dem Text und fordert es nicht (Satz `liegegeld_604_ohne_verschulden`). Ob § 604 Abs 3 in diesem Punkt wie § 602 auszulegen ist, sagt der Text nicht. § 604 Abs 3 unterscheidet auch nicht zwischen vertragsmäßiger Überliegezeit und übriger Zeit (anders § 602).
-* § 604 Abs 3 sagt, der Verfrachter habe Anspruch auf Liegegeld ‚unbeschadet des Rechtes, einen höheren Schaden geltend zu machen‘: Ob der höhere Schaden das Liegegeld ersetzt oder ergänzt, sagt der Text nicht; das Modell rechnet wie bei § 602 das Ersetzen, das heißt den größeren der beiden Beträge.
+* § 604 Abs 3 sagt, der Verfrachter habe Anspruch auf Liegegeld ‚unbeschadet des Rechtes, einen höheren Schaden geltend zu machen‘: Ob der höhere Schaden das Liegegeld ersetzt oder ergänzt, sagt der Text nicht; das Modell entscheidet es nicht (wie bei § 602): Die Lesart (`Schadenslesart`) ist ein Pflichtparameter ohne Voreinstellung.
 * § 605 nennt als Rechtsfolge, für die Rechte und Pflichten des ursprünglichen Verfrachters blieben die §§ 594 bis 602 ‚maßgebend‘; das Modell gibt ‚ja‘ für Verfrachtung des Schiffes im ganzen, eines Teils oder eines Raumes mit Unterfrachtverträgen über Stückgüter und sonst `offen`. Ob § 604 daneben im Verhältnis zu den Unterfrachtführern gilt, regelt der Text nicht.
 * § 606 Satz 2 sagt nicht, wer die Unabwendbarkeit beweisen muss (‚es sei denn‘); das Modell gibt die Haftung (`ja`) erst, wenn feststeht, dass die Umstände durch Sorgfalt abwendbar waren (Unabwendbarkeit feststehend ‚nein‘), und verneint sie (`nein`), wenn die Unabwendbarkeit feststeht. Das Modell gibt die Haftungsbefreiungen der §§ 608 und 609 als Ausnahmen zur Haftung des § 606 Satz 2 weiter (Funktion `haftungNachBefreiungen`); der Text sagt nicht ausdrücklich, dass sie dem § 606 vorgehen, nennt sie aber ‚Haftungsbefreiung‘ (§ 608 Abs 3) und ‚von jeder Haftung frei‘ (§ 609).
 * § 607 Abs 1 nennt ‚seine Leute und die Schiffsbesatzung‘ ohne Begriffsbestimmung; das Modell unterscheidet beide nicht in der Rechtsfolge. § 607 Abs 2 Satz 1 sagt, bei Schaden durch Führung oder sonstige Bedienung des Schiffes oder durch Feuer habe der Verfrachter ‚nur sein eigenes Verschulden zu vertreten‘; wie sich das zur Haftung ohne Verschulden nach § 606 Satz 2 verhält, sagt der Text nicht; das Modell rechnet die Zurechnung getrennt.
@@ -63,7 +63,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 ## Befunde
 
 * **Abnahme und Hinterlegung (`abnahme_604_gdw`, `hinterlegung_604_gdw`):** Der Empfänger muss Stückgüter auf Aufforderung abnehmen; ist er unbekannt, ist die Aufforderung öffentlich bekanntzumachen; für Hinterlegung und Benachrichtigung des Befrachters gelten die Regeln des § 601 (mit Bekanntmachung als zulässigem Weg).
-* **Liegegeld (`liegegeld_604_gdw`, `anspruch_604_gdw`):** Bei Überschreitung der Löschfrist durch Säumnis oder Hinterlegungsverfahren besteht Anspruch auf Liegegeld, ohne Verschuldensmerkmal; der höhere Schaden tritt an die Stelle des Liegegeldes, soweit er es übersteigt.
+* **Liegegeld (`liegegeld_604_gdw`, `anspruch_604_gdw`):** Bei Überschreitung der Löschfrist durch Säumnis oder Hinterlegungsverfahren besteht Anspruch auf Liegegeld, ohne Verschuldensmerkmal; ein höherer Schaden ersetzt das Liegegeld (der größere Betrag) oder ergänzt es (beide Beträge), je nach der vom Aufrufer gewählten Lesart; das Modell entscheidet nicht.
 * **Unterfrachtverträge (`unterfracht_605_gdw`):** Bei Verfrachtung des Schiffes im ganzen, eines Teils oder eines Raumes mit Unterfrachtverträgen über Stückgüter bleiben die §§ 594 bis 602 maßgebend.
 * **Haftung (`sorgfalt_606_gdw`, `haftung_606_gdw`, `zurechnung_607_gdw`):** Die Haftung für Verlust oder Beschädigung in der Zeit von Annahme bis Ablieferung besteht genau, wenn die Umstände durch Sorgfalt abwendbar waren; fremdes Verschulden wird bei Führung, Bedienung oder Feuer nicht zugerechnet, sonst wie eigenes.
 * **Befreiung (`vermutung_608_gdw`, `befreiung_608_gdw`, `haftungsfrei_609_gdw`, `befreiungen_606_bis_609`):** Die Haftung entfällt bei den sieben Gründen des § 608 Abs 1, wenn die Gefahr Ursache war (auch vermutet) und kein vom Verfrachter zu vertretender Umstand nachgewiesen ist; bei wissentlich falscher Angabe im Konnossement durch Befrachter oder Ablader entfällt sie ganz.
@@ -87,7 +87,7 @@ namespace AustrianLawLean.UGB.AbnahmeStueckgueterHaftungVerfrachter
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UGB.Schiffer (nurJa)
 open AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz (Vertragsgegenstand)
-open AustrianLawLean.UGB.LiegegeldVerhinderungHinterlegung (hinterlegungBefugt hinterlegungspflicht befrachterVerstaendigungspflicht liegegeldAnspruchUeberschreitung)
+open AustrianLawLean.UGB.LiegegeldVerhinderungHinterlegung (hinterlegungBefugt hinterlegungspflicht befrachterVerstaendigungspflicht liegegeldAnspruchUeberschreitung Schadenslesart liegegeldUndSchaden)
 
 /-! ## § 604: Abnahme von Stückgütern -/
 
@@ -133,10 +133,10 @@ def liegegeldAnspruch604 (g : Vertragsgegenstand) (fristUeberschritten saeumnisE
   | .stueckgueter => nurJa (Wertung.und fristUeberschritten (Wertung.oder saeumnisEmpfaenger hinterlegungsverfahren))
   | _ => .offen
 
-/-- § 604 Abs 3 (zweiter Teil): ‚unbeschadet des Rechtes, einen höheren Schaden geltend zu machen‘. Der Betrag in Cent: Der größere der beiden Beträge Liegegeld (Tage mal Tagessatz) und nachgewiesener Schaden (Lesart des Modells: ersetzt, nicht ergänzt, siehe Wortlautfragen); ohne angegebenen Tagessatz nicht angegeben (`none`).
+/-- § 604 Abs 3 (zweiter Teil): ‚unbeschadet des Rechtes, einen höheren Schaden geltend zu machen‘. Der Betrag in Cent: Liegegeld (Tage mal Tagessatz) und nachgewiesener Schaden nach der gewählten Lesart (`Schadenslesart`: ersetzt oder ergänzt, siehe Wortlautfragen); ohne angegebenen Tagessatz nicht angegeben (`none`).
     @key p604/abs3 -/
-def anspruch604Cent (tage : Nat) (tagessatzCent : Option Nat) (schadenCent : Nat) : Option Nat :=
-  tagessatzCent.map fun s => max (tage * s) schadenCent
+def anspruch604Cent (l : Schadenslesart) (tage : Nat) (tagessatzCent : Option Nat) (schadenCent : Nat) : Option Nat :=
+  tagessatzCent.map fun s => liegegeldUndSchaden l (tage * s) schadenCent
 
 /-- **Befund (§ 604 Abs 1 und 2):** Die Abnahmepflicht und die Gebote bestehen genau bei Stückgütern und feststehender Voraussetzung, sonst sagt der Text nichts (`offen`, nie `nein`); Hinterlegung und Benachrichtigung folgen bei Stückgütern genau § 601. -/
 theorem abnahme_604_gdw (g : Vertragsgegenstand) (a : Wertung) :
@@ -167,19 +167,20 @@ theorem liegegeld_604_ohne_verschulden (u s h : Wertung) :
   refine ⟨fun hx => ?_, rfl⟩
   cases u <;> cases s <;> cases h <;> simp_all [liegegeldAnspruch604, liegegeldAnspruchUeberschreitung, nurJa, Wertung.und, Wertung.oder, Wertung.nicht]
 
-/-- **Befund (§ 604 Abs 3):** Der Anspruch ist mindestens das Liegegeld und mindestens der Schaden; ist der Schaden nicht höher als das Liegegeld, bleibt es beim Liegegeld; ein höherer Schaden gibt genau diesen Betrag; ohne Tagessatz ist der Betrag nicht angegeben. -/
-theorem anspruch_604_gdw (t s x : Nat) :
-    (∀ r, anspruch604Cent t (some s) x = some r → t * s ≤ r ∧ x ≤ r) ∧
-    (x ≤ t * s → anspruch604Cent t (some s) x = some (t * s)) ∧
-    (t * s ≤ x → anspruch604Cent t (some s) x = some x) ∧
-    anspruch604Cent t none x = none := by
-  refine ⟨fun r hr => ?_, fun h => ?_, fun h => ?_, rfl⟩
-  · simp only [anspruch604Cent, Option.map_some, Option.some.injEq] at hr
+/-- **Befund (§ 604 Abs 3):** Nach beiden Lesarten ist der Anspruch mindestens das Liegegeld und mindestens der Schaden; ersetzend bleibt es beim Liegegeld, wenn der Schaden nicht höher ist, und ein höherer Schaden gibt genau diesen Betrag; ergänzend sind es Liegegeld und Schaden zusammen; ohne Tagessatz ist der Betrag nicht angegeben. -/
+theorem anspruch_604_gdw (l : Schadenslesart) (t s x : Nat) :
+    (∀ r, anspruch604Cent l t (some s) x = some r → t * s ≤ r ∧ x ≤ r) ∧
+    (x ≤ t * s → anspruch604Cent .ersetzt t (some s) x = some (t * s)) ∧
+    (t * s ≤ x → anspruch604Cent .ersetzt t (some s) x = some x) ∧
+    anspruch604Cent .ergaenzt t (some s) x = some (t * s + x) ∧
+    anspruch604Cent l t none x = none := by
+  refine ⟨fun r hr => ?_, fun h => ?_, fun h => ?_, ?_, rfl⟩
+  · cases l <;> simp only [anspruch604Cent, liegegeldUndSchaden, Option.map_some, Option.some.injEq] at hr <;> omega
+  · simp only [anspruch604Cent, liegegeldUndSchaden, Option.map_some, Option.some.injEq]
     omega
-  · simp only [anspruch604Cent, Option.map_some, Option.some.injEq]
+  · simp only [anspruch604Cent, liegegeldUndSchaden, Option.map_some, Option.some.injEq]
     omega
-  · simp only [anspruch604Cent, Option.map_some, Option.some.injEq]
-    omega
+  · simp [anspruch604Cent, liegegeldUndSchaden]
 
 /-! ## § 605: Unterfrachtverträge -/
 
@@ -358,7 +359,7 @@ theorem befreiungen_606_bis_609 (h b f : Wertung) :
   · cases h <;> cases b <;> cases f <;> simp_all [haftungNachBefreiungen, Wertung.und, Wertung.oder, Wertung.nicht]
   · cases h <;> simp [haftungNachBefreiungen, Wertung.und, Wertung.oder, Wertung.nicht]
 
-/-- **Beispiele (§§ 604 bis 609):** Abnahme und Hinterlegung bei Stückgütern; Liegegeld (5 Tage, Tagessatz 1000 Cent: ohne höheren Schaden 5000 Cent, bei 7000 Cent Schaden 7000 Cent, bei 5000 Cent Schaden 5000 Cent); Unterfrachtverträge; Sorgfaltspflicht und Haftung; Zurechnung; Befreiung mit Vermutung und Gegenbeweis; falsche Angabe im Konnossement. -/
+/-- **Beispiele (§§ 604 bis 609):** Abnahme und Hinterlegung bei Stückgütern; Liegegeld (5 Tage, Tagessatz 1000 Cent: ohne höheren Schaden 5000 Cent; bei 7000 Cent Schaden ersetzend 7000 Cent, ergänzend 12000 Cent; bei 5000 Cent Schaden ersetzend 5000 Cent, ergänzend 10000 Cent); Unterfrachtverträge; Sorgfaltspflicht und Haftung; Zurechnung; Befreiung mit Vermutung und Gegenbeweis; falsche Angabe im Konnossement. -/
 theorem abnahme_haftung_beispiele :
     abnahmepflichtStueckgueter .stueckgueter .ja = .ja ∧ abnahmepflichtStueckgueter .stueckgueter .offen = .offen ∧
     abnahmepflichtStueckgueter .schiffImGanzen .ja = .offen ∧
@@ -372,8 +373,10 @@ theorem abnahme_haftung_beispiele :
     liegegeldAnspruch604 .stueckgueter .ja .ja .nein = .ja ∧ liegegeldAnspruch604 .stueckgueter .ja .nein .ja = .ja ∧
     liegegeldAnspruch604 .stueckgueter .nein .ja .nein = .offen ∧ liegegeldAnspruch604 .stueckgueter .ja .nein .nein = .offen ∧
     liegegeldAnspruch604 .schiffImGanzen .ja .ja .nein = .offen ∧
-    anspruch604Cent 5 (some 1000) 0 = some 5000 ∧ anspruch604Cent 5 (some 1000) 7000 = some 7000 ∧
-    anspruch604Cent 5 (some 1000) 5000 = some 5000 ∧ anspruch604Cent 5 none 7000 = none ∧
+    anspruch604Cent .ersetzt 5 (some 1000) 0 = some 5000 ∧ anspruch604Cent .ergaenzt 5 (some 1000) 0 = some 5000 ∧
+    anspruch604Cent .ersetzt 5 (some 1000) 7000 = some 7000 ∧ anspruch604Cent .ergaenzt 5 (some 1000) 7000 = some 12000 ∧
+    anspruch604Cent .ersetzt 5 (some 1000) 5000 = some 5000 ∧ anspruch604Cent .ergaenzt 5 (some 1000) 5000 = some 10000 ∧
+    anspruch604Cent .ersetzt 5 none 7000 = none ∧ anspruch604Cent .ergaenzt 5 none 7000 = none ∧
     unterfrachtMassgeblich .schiffImGanzen true = .ja ∧ unterfrachtMassgeblich .verhaeltnismaessigerTeil true = .ja ∧
     unterfrachtMassgeblich .bestimmtBezeichneterRaum true = .ja ∧ unterfrachtMassgeblich .schiffImGanzen false = .offen ∧
     unterfrachtMassgeblich .stueckgueter true = .offen ∧

@@ -43,7 +43,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 610, § 6
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 611 Abs 1 Satz 1 verlangt die Anzeige ‚spätestens bei der Auslieferung‘, Satz 2 lässt bei äußerlich nicht erkennbarem Verlust oder Beschädigung die Absendung ‚innerhalb von drei Tagen nach diesem Zeitpunkt‘ genügen. Das Modell nimmt als Zeitpunkt der Anzeige bei Satz 1 den Tag des Zugangs, bei Satz 2 den Tag der Absendung; ist die Erkennbarkeit offen, rechnet es beide Lesarten und gibt dazwischen `offen` (`anzeigeRechtzeitig611`). Ob der Tag der Auslieferung bei den drei Tagen mitzählt, sagt der Text nicht; das Modell zählt ihn nicht mit (drei volle Tage danach, `dreiTageEnde`). Die Absendung ist eine Handlung innerhalb einer Frist; das Ende rückt daher nach der Voreinstellung des Zivilrechts (`Fristfunktion.zivilrecht`, `Grundlagen.Fristende`) auf den nächsten Werktag.
+* § 611 Abs 1 Satz 1 verlangt die Anzeige ‚spätestens bei der Auslieferung‘, Satz 2 lässt bei äußerlich nicht erkennbarem Verlust oder Beschädigung die Absendung ‚innerhalb von drei Tagen nach diesem Zeitpunkt‘ genügen. Das Modell nimmt als Zeitpunkt der Anzeige bei Satz 1 den Tag des Zugangs, bei Satz 2 den Tag der Absendung (zwei getrennte Eingaben von `anzeigeRechtzeitig611`; der Absendungstag liegt nicht nach dem Zugangstag); ist die Erkennbarkeit offen, rechnet es beide Lesarten, Satz 1 mit dem Zugangstag und Satz 2 mit dem Absendungstag, und gibt dazwischen `offen`, wenn sie verschieden ausgehen: Wird die Anzeige am Auslieferungstag abgesandt und geht sie erst einen Tag später zu, ist sie nach Satz 2 rechtzeitig, nach Satz 1 verspätet, und das Modell gibt bei offener Erkennbarkeit `offen`, nicht `ja` (`zugang_absendung_611_beispiele`). Ob der Tag der Auslieferung bei den drei Tagen mitzählt, sagt der Text nicht; das Modell zählt ihn nicht mit (drei volle Tage danach, `dreiTageEnde`). Die Absendung ist eine Handlung innerhalb einer Frist; das Ende rückt daher nach der Voreinstellung des Zivilrechts (`Fristfunktion.zivilrecht`, `Grundlagen.Fristende`) auf den nächsten Werktag.
 * § 611 Abs 1 Satz 1 nennt die Anzeige ‚dem Verfrachter oder seinem Vertreter im Löschungshafen‘; wer Vertreter ist, sagt der Text nicht (andere Adressaten: `offen`). Wie genau der Verlust oder die Beschädigung ‚allgemein‘ gekennzeichnet sein muss (Satz 3), ist eine Wertung der Eingabe.
 * § 611 Abs 3 sagt ‚weder angezeigt noch festgestellt‘ und nicht, ob eine verspätete oder formwidrige Anzeige als Anzeige zählt; das Modell nimmt die Angabe ‚angezeigt‘ als Wertung des Aufrufers (`anzeigeWirksam` rechnet Form und Zeitpunkt zusammen). Die Vermutung ist als bestehend modelliert; ob und wie sie widerlegt wird, sagt der Text nicht.
 * § 612 sagt ‚seit der Auslieferung der Güter … oder seit dem Zeitpunkt, zu dem sie hätten ausgeliefert werden müssen‘; das Modell nimmt die tatsächliche Auslieferung, wenn sie stattfand, sonst den Zeitpunkt, zu dem ausgeliefert hätte werden müssen (`jahresfristBeginn`). Der Tag des Ereignisses zählt nicht mit; das Ende ist der Tag mit derselben Zahl im folgenden Jahr (`Datum.plusJahre`), verschoben nach der Voreinstellung des Zivilrechts, weil die gerichtliche Geltendmachung eine Handlung ist. Ob § 612 eine Verjährungs- oder Präklusivfrist ist, sagt der Text nicht (‚wird … frei‘); das Modell gibt die Rechtsfolge ‚frei von der Haftung‘ unabhängig davon.
@@ -158,11 +158,11 @@ def anzeigeFormGenuegt (a : Anzeige611) : Wertung :=
 def dreiTageEnde (auslieferung : Datum) : Ende :=
   Fristfunktion.zivilrecht.ende (argKalender .offen) (Datum.plusTage auslieferung 3).toTag
 
-/-- § 611 Abs 1 Satz 1 und 2: Die Anzeige ist spätestens bei der Auslieferung zu machen (Satz 1); war der Verlust oder die Beschädigung äußerlich nicht erkennbar, genügt es, wenn die Anzeige innerhalb von drei Tagen nach diesem Zeitpunkt abgesandt wird (Satz 2). zeitpunkt ist bei Satz 1 der Tag des Zugangs, bei Satz 2 der Tag der Absendung. Rechtzeitig ist die Anzeige (`ja`), wenn sie nach der anwendbaren Regel rechtzeitig ist, nicht rechtzeitig (`nein`), wenn nicht; ist offen, ob der Verlust äußerlich erkennbar war, gilt das Ergebnis, wenn beide Lesarten übereinstimmen, sonst `offen`.
+/-- § 611 Abs 1 Satz 1 und 2: Die Anzeige ist spätestens bei der Auslieferung zu machen (Satz 1); war der Verlust oder die Beschädigung äußerlich nicht erkennbar, genügt es, wenn die Anzeige innerhalb von drei Tagen nach diesem Zeitpunkt abgesandt wird (Satz 2). Satz 1 rechnet mit dem Tag des Zugangs (`zugang`), Satz 2 mit dem Tag der Absendung (`absendung`, nicht nach dem Zugang). Rechtzeitig ist die Anzeige (`ja`), wenn sie nach der anwendbaren Regel rechtzeitig ist, nicht rechtzeitig (`nein`), wenn nicht; ist offen, ob der Verlust äußerlich erkennbar war, gilt das Ergebnis, wenn beide Lesarten (Satz 1 mit dem Zugang, Satz 2 mit der Absendung) übereinstimmen, sonst `offen`.
     @key p611/abs1/satz1, p611/abs1/satz2 -/
-def anzeigeRechtzeitig611 (aeusserlichErkennbar : Wertung) (auslieferung zeitpunkt : Datum) : Wertung :=
-  let beiAuslieferung := Wertung.ofBool (Datum.le zeitpunkt auslieferung)
-  let binnenDreiTage := (dreiTageEnde auslieferung).rechtzeitig zeitpunkt.toTag
+def anzeigeRechtzeitig611 (aeusserlichErkennbar : Wertung) (auslieferung zugang absendung : Datum) : Wertung :=
+  let beiAuslieferung := Wertung.ofBool (Datum.le zugang auslieferung)
+  let binnenDreiTage := (dreiTageEnde auslieferung).rechtzeitig absendung.toTag
   match aeusserlichErkennbar with
   | .ja => beiAuslieferung
   | .nein => binnenDreiTage
@@ -170,8 +170,8 @@ def anzeigeRechtzeitig611 (aeusserlichErkennbar : Wertung) (auslieferung zeitpun
 
 /-- § 611 Abs 1: Die Anzeige ist wirksam (`ja`), wenn Form und Zeitpunkt feststehend genügen (Kleene-Und); sie ist nicht wirksam (`nein`), wenn eines von beiden feststehend fehlt; sonst `offen`.
     @key p611/abs1/satz1 -/
-def anzeigeWirksam (a : Anzeige611) (aeusserlichErkennbar : Wertung) (auslieferung zeitpunkt : Datum) : Wertung :=
-  Wertung.und (anzeigeFormGenuegt a) (anzeigeRechtzeitig611 aeusserlichErkennbar auslieferung zeitpunkt)
+def anzeigeWirksam (a : Anzeige611) (aeusserlichErkennbar : Wertung) (auslieferung zugang absendung : Datum) : Wertung :=
+  Wertung.und (anzeigeFormGenuegt a) (anzeigeRechtzeitig611 aeusserlichErkennbar auslieferung zugang absendung)
 
 /-- § 611 Abs 2: Der Anzeige bedarf es nicht, wenn der Zustand der Güter oder deren Maß, Zahl oder Gewicht spätestens im Zeitpunkt der Auslieferung unter Zuziehung beider Parteien durch die zuständige Behörde oder die amtlich bestellten Sachverständigen festgestellt worden ist: Die Anzeige ist entbehrlich (`ja`), wenn alle drei Voraussetzungen feststehen; sie ist nach Abs 2 nicht entbehrlich (`nein`), wenn eine feststehend fehlt (es bleibt bei Abs 1); sonst `offen`.
     @key p611/abs2 -/
@@ -196,9 +196,9 @@ theorem anzeige_611_gdw (a : Anzeige611) :
   cases ad <;> cases s <;> cases k <;> simp [anzeigeFormGenuegt, adressatGenuegt, Wertung.und]
 
 /-- Entfaltet die Definitionen (`rfl`): Bei äußerlich erkennbarem Verlust zählt der Tag bis zur Auslieferung (Satz 1), bei nicht erkennbarem das Ende der drei Tage (Satz 2). -/
-theorem anzeige_frist_611 (auslieferung zeitpunkt : Datum) :
-    anzeigeRechtzeitig611 .ja auslieferung zeitpunkt = Wertung.ofBool (Datum.le zeitpunkt auslieferung) ∧
-    anzeigeRechtzeitig611 .nein auslieferung zeitpunkt = (dreiTageEnde auslieferung).rechtzeitig zeitpunkt.toTag := ⟨rfl, rfl⟩
+theorem anzeige_frist_611 (auslieferung zugang absendung : Datum) :
+    anzeigeRechtzeitig611 .ja auslieferung zugang absendung = Wertung.ofBool (Datum.le zugang auslieferung) ∧
+    anzeigeRechtzeitig611 .nein auslieferung zugang absendung = (dreiTageEnde auslieferung).rechtzeitig absendung.toTag := ⟨rfl, rfl⟩
 
 /-- **Befund (§ 611 Abs 2):** Die Anzeige ist genau dann entbehrlich, wenn alle drei Voraussetzungen feststehen; sie ist nach Abs 2 nicht entbehrlich genau, wenn eine feststehend fehlt. -/
 theorem entbehrlich_611_gdw (f b d : Wertung) :
@@ -362,21 +362,36 @@ theorem besichtigung_anzeige_beispiele :
     anzeigeFormGenuegt ⟨.verfrachter, .ja, .ja⟩ = .ja ∧ anzeigeFormGenuegt ⟨.vertreterImLoeschungshafen, .ja, .ja⟩ = .ja ∧
     anzeigeFormGenuegt ⟨.verfrachter, .nein, .ja⟩ = .nein ∧ anzeigeFormGenuegt ⟨.verfrachter, .ja, .nein⟩ = .nein ∧
     anzeigeFormGenuegt ⟨.andere, .ja, .ja⟩ = .offen ∧ anzeigeFormGenuegt ⟨.verfrachter, .offen, .ja⟩ = .offen ∧
-    anzeigeRechtzeitig611 .ja ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ = .ja ∧ anzeigeRechtzeitig611 .ja ⟨2026, 11, 2⟩ ⟨2026, 11, 3⟩ = .nein ∧
-    anzeigeRechtzeitig611 .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 5⟩ = .ja ∧ anzeigeRechtzeitig611 .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 6⟩ = .nein ∧
-    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ = .ja ∧ anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 3⟩ = .offen ∧
-    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 5⟩ = .offen ∧ anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 6⟩ = .nein ∧
-    anzeigeRechtzeitig611 .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 5⟩ = .ja ∧ anzeigeRechtzeitig611 .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 7⟩ = .ja ∧
-    anzeigeRechtzeitig611 .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 8⟩ = .nein ∧ anzeigeRechtzeitig611 .ja ⟨2026, 12, 2⟩ ⟨2026, 12, 5⟩ = .nein ∧
-    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 5⟩ = .ja ∧
-    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 6⟩ = .nein ∧
-    anzeigeWirksam ⟨.verfrachter, .nein, .ja⟩ .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 5⟩ = .nein ∧
-    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 3⟩ = .offen ∧
+    anzeigeRechtzeitig611 .ja ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ = .ja ∧ anzeigeRechtzeitig611 .ja ⟨2026, 11, 2⟩ ⟨2026, 11, 3⟩ ⟨2026, 11, 3⟩ = .nein ∧
+    anzeigeRechtzeitig611 .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 5⟩ ⟨2026, 11, 5⟩ = .ja ∧ anzeigeRechtzeitig611 .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 6⟩ ⟨2026, 11, 6⟩ = .nein ∧
+    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ = .ja ∧ anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 3⟩ ⟨2026, 11, 3⟩ = .offen ∧
+    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 5⟩ ⟨2026, 11, 5⟩ = .offen ∧ anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 6⟩ ⟨2026, 11, 6⟩ = .nein ∧
+    anzeigeRechtzeitig611 .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 5⟩ ⟨2026, 12, 5⟩ = .ja ∧ anzeigeRechtzeitig611 .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 7⟩ ⟨2026, 12, 7⟩ = .ja ∧
+    anzeigeRechtzeitig611 .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 8⟩ ⟨2026, 12, 8⟩ = .nein ∧ anzeigeRechtzeitig611 .ja ⟨2026, 12, 2⟩ ⟨2026, 12, 5⟩ ⟨2026, 12, 5⟩ = .nein ∧
+    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 5⟩ ⟨2026, 11, 5⟩ = .ja ∧
+    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 6⟩ ⟨2026, 11, 6⟩ = .nein ∧
+    anzeigeWirksam ⟨.verfrachter, .nein, .ja⟩ .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 5⟩ ⟨2026, 11, 5⟩ = .nein ∧
+    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 3⟩ ⟨2026, 11, 3⟩ = .offen ∧
+    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 4⟩ ⟨2026, 11, 2⟩ = .ja ∧
+    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .ja ⟨2026, 11, 2⟩ ⟨2026, 11, 4⟩ ⟨2026, 11, 2⟩ = .nein ∧
+    anzeigeWirksam ⟨.verfrachter, .ja, .ja⟩ .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 4⟩ ⟨2026, 11, 2⟩ = .offen ∧
     anzeigeEntbehrlich .ja .ja .ja = .ja ∧ anzeigeEntbehrlich .ja .nein .ja = .nein ∧ anzeigeEntbehrlich .ja .ja .offen = .offen ∧
     vermutetOrdnungsgemaessAbgeliefert .nein .nein = .ja ∧ vermutetOrdnungsgemaessAbgeliefert .ja .nein = .nein ∧
     vermutetOrdnungsgemaessAbgeliefert .nein .ja = .nein ∧ vermutetOrdnungsgemaessAbgeliefert .offen .nein = .offen ∧
     vermutetNichtZuVertreten .nein .nein .ja = .ja ∧ vermutetNichtZuVertreten .nein .nein .nein = .nein ∧
     vermutetNichtZuVertreten .ja .nein .ja = .nein ∧ vermutetNichtZuVertreten .nein .nein .offen = .offen := by
+  decide +kernel
+
+/-- **Beispiele (§ 611 Abs 1 Satz 1 und 2: Zugang und Absendung sind verschiedene Tage):** Auslieferung Montag, 2. 11. 2026; die Anzeige wird am 2. 11. abgesandt und geht am 4. 11. zu. Ist der Verlust äußerlich erkennbar, gilt Satz 1 mit dem Zugang am 4. 11.: verspätet (`nein`). Ist er nicht erkennbar, gilt Satz 2 mit der Absendung am 2. 11.: rechtzeitig (`ja`). Ist die Erkennbarkeit offen, gehen die Lesarten auseinander: `offen`, nicht `ja`. Übergibt man als Zugang ebenfalls den Absendungstag (2. 11.), kommt bei offener Erkennbarkeit `ja` heraus, obwohl der Zugang nach Satz 1 verspätet ist; deshalb gibt es zwei getrennte Eingaben. Wird die Anzeige am 2. 11. abgesandt und geht noch am 2. 11. zu, ist sie nach beiden Lesarten rechtzeitig (`ja`); wird sie am 5. 11. abgesandt, ist sie nach beiden verspätet (`nein`). -/
+theorem zugang_absendung_611_beispiele :
+    anzeigeRechtzeitig611 .ja ⟨2026, 11, 2⟩ ⟨2026, 11, 4⟩ ⟨2026, 11, 2⟩ = .nein ∧
+    anzeigeRechtzeitig611 .nein ⟨2026, 11, 2⟩ ⟨2026, 11, 4⟩ ⟨2026, 11, 2⟩ = .ja ∧
+    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 4⟩ ⟨2026, 11, 2⟩ = .offen ∧
+    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 4⟩ ⟨2026, 11, 4⟩ = .offen ∧
+    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ = .ja ∧
+    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 6⟩ ⟨2026, 11, 5⟩ = .offen ∧
+    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 6⟩ ⟨2026, 11, 6⟩ = .nein ∧
+    anzeigeRechtzeitig611 .offen ⟨2026, 11, 2⟩ ⟨2026, 11, 3⟩ ⟨2026, 11, 3⟩ = .offen := by
   decide +kernel
 
 /-- **Beispiele (§§ 612 bis 615):** Jahresfrist (Auslieferung Dienstag, 3. 3. 2026: Ende Mittwoch, 3. 3. 2027, am 3. 3. rechtzeitig, am 4. 3. nicht; ausgeliefert Freitag, 5. 12. 2025: das Jahr endet am Samstag, 5. 12. 2026, und rückt auf Montag, 7. 12.: am 7. 12. rechtzeitig, am 8. 12. nicht; nichts geltend gemacht: am 3. 3. 2027 `offen`, am 4. 3. 2027 frei), Kosten, Zahlung, Zurückbehaltung. -/
@@ -406,8 +421,8 @@ theorem jahresfrist_beispiele :
 
 /-- **Beispiele (Karfreitag, § 611 Abs 1 Satz 2 und § 612):** Fällt das Ende einer Frist auf den Karfreitag (26. 3. 2027), hängt es davon ab, ob der Karfreitag als freier Tag gilt (Notifikation offen): Das Ende ist dann der 26. 3. 2027 oder, bei Verschiebung über Samstag, Sonntag und Ostermontag (29. 3.), Dienstag, 30. 3. 2027; dazwischen `offen`. Drei Tage nach Auslieferung am 23. 3. 2027: am 26. 3. `ja`, am 27. und 30. 3. `offen`, am 31. 3. `nein`. Jahresfrist ab 26. 3. 2026: am 26. 3. 2027 rechtzeitig, am 27. und 30. 3. `offen`, am 31. 3. nicht rechtzeitig. -/
 theorem karfreitag_beispiele :
-    anzeigeRechtzeitig611 .nein ⟨2027, 3, 23⟩ ⟨2027, 3, 26⟩ = .ja ∧ anzeigeRechtzeitig611 .nein ⟨2027, 3, 23⟩ ⟨2027, 3, 27⟩ = .offen ∧
-    anzeigeRechtzeitig611 .nein ⟨2027, 3, 23⟩ ⟨2027, 3, 30⟩ = .offen ∧ anzeigeRechtzeitig611 .nein ⟨2027, 3, 23⟩ ⟨2027, 3, 31⟩ = .nein ∧
+    anzeigeRechtzeitig611 .nein ⟨2027, 3, 23⟩ ⟨2027, 3, 26⟩ ⟨2027, 3, 26⟩ = .ja ∧ anzeigeRechtzeitig611 .nein ⟨2027, 3, 23⟩ ⟨2027, 3, 27⟩ ⟨2027, 3, 27⟩ = .offen ∧
+    anzeigeRechtzeitig611 .nein ⟨2027, 3, 23⟩ ⟨2027, 3, 30⟩ ⟨2027, 3, 30⟩ = .offen ∧ anzeigeRechtzeitig611 .nein ⟨2027, 3, 23⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ = .nein ∧
     haftungsfrei612 .verlustOderBeschaedigung ⟨2026, 3, 26⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 26⟩) = .nein ∧
     haftungsfrei612 .verlustOderBeschaedigung ⟨2026, 3, 26⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 27⟩) = .offen ∧
     haftungsfrei612 .verlustOderBeschaedigung ⟨2026, 3, 26⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 30⟩) = .offen ∧
