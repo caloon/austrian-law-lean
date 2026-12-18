@@ -49,6 +49,20 @@
         "AustrianLawLean/Gruppen/Strassenverlauf.lean"
       ],
       "notiz": "Verzeichnis 2 Bundesstraßen S (Bundesschnellstraßen), Fassung vom Stichtag (Gruppe strassenverlauf)"
+    },
+    {
+      "kurz": "BStG 1971",
+      "gesetzesnummer": "10011428",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40245719",
+      "hash": "sha256:2ee579c051610343fe6b38a4436a864a1080a3163afbc672ef68c4782e4e5456",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Strassenverlauf.lean"
+      ],
+      "notiz": "Abs 4 und 5: Übergangsrecht der Novelle BGBl. I Nr. 154/2004 (§ 4 Abs 1 bis 5 gelten ab 1. 1. 2005; nicht für Vorhaben, deren Anhörungsverfahren bis 31. 12. 2004 eingeleitet war) und der Novelle BGBl. I Nr. 58/2006; Form der Bestimmung der Verordnungen aus 2005 bis 2009 (Gruppe strassenverlauf)"
     }
   ]
 }

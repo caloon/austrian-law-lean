@@ -55,8 +55,8 @@
    "menuename": "Straßenverlauf",
    "einheit": ["Verordnung", "Verordnungen"],
    "beschreibung": "Verordnungen, die den Verlauf einer Bundesstraße (Autobahn, Schnellstraße) oder einer Landesstraße in einem bestimmten Abschnitt festlegen.",
-   "regel": {"titel": "Straßenverlauf", "typ": ["V"], "liste": [["Burgenland", "20001138"], ["Burgenland", "20001364"]]},
-   "regel_text": "Typ V, Kurztitel enthält „Straßenverlauf“ („Bestimmung des Straßenverlaufes …“, „Änderung“ und „Verlegung des Straßenverlaufes …“, „Aufhebung der Verordnung betreffend die Bestimmung des Straßenverlaufes …“), dazu zwei Verordnungen des Burgenlandes mit anderem Kurztitel („Umfahrung Therme Lutzmannsburg“, „Verlauf der L 274 Zufahrt Krankenhaus Oberwart“).",
+   "regel": {"titel": "Straßenverlauf", "typ": ["V"], "liste": [["Bund", "20003779"], ["Burgenland", "20001138"], ["Burgenland", "20001364"]]},
+   "regel_text": "Typ V, Kurztitel enthält „Straßenverlauf“ („Bestimmung des Straßenverlaufes …“, „Änderung“ und „Verlegung des Straßenverlaufes …“, „Aufhebung der Verordnung betreffend die Bestimmung des Straßenverlaufes …“), dazu zwei Verordnungen des Burgenlandes mit anderem Kurztitel („Umfahrung Therme Lutzmannsburg“, „Verlauf der L 274 Zufahrt Krankenhaus Oberwart“) und eine des Bundes, deren Kurztitel im RIS ein anderes Gesetz nennt (BGBl. II Nr. 446/2004, A 6 Spange A 4 – Kittsee; Gesetzesnummer im RIS 20003779, aufgenommen nach Langtitel und Wortlaut). Nur der geltende Bestand des RIS zählt; die Umlegungs- und Trassenverordnungen der Salzburger Landesregierung (Salzburger Landesstraßengesetz, Kurztitel ‚Umlegung‘) gehören nicht dazu.",
    "rechtsgrundlagen": [["Bund", "10011428"], ["Burgenland", "20000352"], ["Bund", "20002988"]],
    "karte": "strassen",
    "grafik": "strassenverlauf"

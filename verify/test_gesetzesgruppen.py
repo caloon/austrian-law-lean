@@ -679,7 +679,7 @@ class Grafiken(unittest.TestCase):
     def test_strassenverlauf_karte_aus_den_instanzen(self) -> None:
         d = self.daten["strassenverlauf"]
         self.assertTrue(d["formal"])
-        self.assertEqual(len(d["zeilen"]), 160)
+        self.assertEqual(len(d["zeilen"]), 161)
         self.assertFalse(any(z["gekuerzt"] for z in d["zeilen"]), "der Kurztitel kommt aus der Instanz, nicht gekürzt")
         zeile = {z["nr"]: z for z in d["zeilen"]}
         # Gemeinden aus dem Wortlaut, wo der Kurztitel keine nennt (Burgenland, LGBl. Nr. 13/2018: „im Gemeindegebiet von Mannersdorf an der Rabnitz“)
@@ -706,18 +706,20 @@ class Grafiken(unittest.TestCase):
                 '    gesetzesnummer := "10000001", nor := "NOR1", bestimmungen := ["NOR2"],\n'
                 '    strassen := [⟨.bundesstrasse, 70, "b"⟩, ⟨.autobahn, 2, ""⟩], strassenLangtitel := [⟨.bundesstrasse, 70, "b"⟩],\n'
                 '    gemeinden := ["Köflach", "Maria Lankowitz"],\n    laender := ["Steiermark"], abschnittKm := none,\n'
-                '    ersetzt := [] },\n'
+                '    ersetzt := [], titelHinweis := some "Der Kurztitel des RIS nennt A 2, der Langtitel B 70 b." },\n'
                 '  { titel := "Straßenverlauf der Bundesstraßen in Wien", art := .verlauf,\n'
                 '    gesetzesnummer := "10000002", nor := "NOR3", bestimmungen := [],\n'
-                '    strassen := [], strassenLangtitel := [],\n    gemeinden := [],\n    laender := [], abschnittKm := none,\n    ersetzt := [] }\n]\n')
+                '    strassen := [], strassenLangtitel := [],\n    gemeinden := [],\n    laender := [], abschnittKm := none,\n    ersetzt := [], titelHinweis := none }\n]\n')
         with tempfile.TemporaryDirectory() as t:
             pfad = Path(t) / "D.lean"
             pfad.write_text(text, encoding="utf-8")
             r = gg.strassenverlauf_instanzen(pfad)
         self.assertEqual(r["10000001"], {"titel": "Bestimmung des Straßenverlaufes der B 70 b Packer Straße im Bereich der Gemeinden Köflach und Maria Lankowitz",
-                                         "strassen": ["B 70b", "A 2"], "orte": [("Köflach", "ort", "text"), ("Maria Lankowitz", "ort", "text")],
+                                         "strassen": ["B 70b"], "strassen_kurztitel": ["B 70b", "A 2"], "hinweis": "Der Kurztitel des RIS nennt A 2, der Langtitel B 70 b.",
+                                         "orte": [("Köflach", "ort", "text"), ("Maria Lankowitz", "ort", "text")],
                                          "laender": {"Steiermark"}})
-        self.assertEqual(r["10000002"], {"titel": "Straßenverlauf der Bundesstraßen in Wien", "strassen": [], "orte": [], "laender": set()})
+        self.assertEqual(r["10000002"], {"titel": "Straßenverlauf der Bundesstraßen in Wien", "strassen": [], "strassen_kurztitel": [], "hinweis": None,
+                                         "orte": [], "laender": set()})
         self.assertEqual(gg.strassenverlauf_instanzen(Path("/nicht/vorhanden.lean")), {})
 
     def test_zuordnung_laender_aus_der_instanz(self) -> None:
@@ -918,10 +920,21 @@ class OrteKeineGemeinde(unittest.TestCase):
     def test_gruppe_strassen(self) -> None:
         d = self.daten["strassenverlauf"]
         offen = [n for n in d["nicht_zugeordnet"] if n["ort"]]
-        # Ausnahmen: BGBl. II Nr. 366/2005 (Kurztitel und Wortlaut widersprechen einander) und BGBl. Nr. 237/1994 (der Langtitel schreibt „Feistritz
-        # an der Gailtal“, der Wortlaut „Feistritz an der Gail“): nicht geraten
-        self.assertEqual(sorted((d["zeilen"][n["zeile"]]["nr"], n["ort"]) for n in offen),
-                         [("10012307", "Feistritz an der Gailtal"), ("20004415", "Wien")])
+        # Ausnahme: BGBl. Nr. 237/1994 (der Langtitel schreibt „Feistritz an der Gailtal“, der Wortlaut „Feistritz an der Gail“): nicht geraten.
+        # BGBl. II Nr. 366/2005 (Kurztitel „Stadt Wien“ und A 23 gegen Langtitel und Wortlaut: Weißkirchen an der Traun, A 25) steht seit dem
+        # Fix mit der Gemeinde des Langtitels auf der Karte, der Widerspruch als Hinweis.
+        self.assertEqual(sorted((d["zeilen"][n["zeile"]]["nr"], n["ort"]) for n in offen), [("10012307", "Feistritz an der Gailtal")])
+        zeile = {z["nr"]: z for z in d["zeilen"]}
+        z366 = zeile["20004415"]
+        self.assertEqual([o["gemeinde"] for o in z366["orte"]], ["Weißkirchen an der Traun"])
+        self.assertEqual(z366["art"], "A 25 (Kurztitel im RIS weicht ab)")
+        self.assertIn("Kurztitel des RIS nennt A 23", z366["orte"][0]["hinweis"])
+        # BGBl. Nr. 395/1990: Kurztitel „A 22 … Korneuburg West/Leobendorf“, Langtitel und Wortlaut A 21 Alland
+        self.assertEqual([o["gemeinde"] for o in zeile["10011981"]["orte"]], ["Alland"])
+        self.assertEqual(zeile["10011981"]["art"], "A 21 (Kurztitel im RIS weicht ab)")
+        # BGBl. II Nr. 446/2004: Kurztitel des RIS gehört zu einem anderen Gesetz, Titel, Straße und Gemeinden aus dem Langtitel
+        self.assertIn("Straßenverlauf", zeile["20003779"]["titel"])
+        self.assertEqual(zeile["20003779"]["art"], "A 6, A 4 (Kurztitel im RIS weicht ab)")
         for n in d["nicht_zugeordnet"]:
             if n["ort"] is None:
                 self.assertEqual(n["grund"], "nennt keine Gemeinde im Titel oder Text")

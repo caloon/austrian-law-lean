@@ -1,0 +1,20 @@
+{
+  "gesetzesnummer": "10000816",
+  "indizes": [
+    "18 Kundmachungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "BGBlG 1985",
+      "gesetzesnummer": "10000816",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12011375",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Strassenverlauf.lean"
+      ],
+      "notiz": "Abs 1: Beginn der Rechtsverbindlichkeit ‚nach Ablauf des Tages der Kundmachung‘ (Tag der Herausgabe und Versendung des Stücks); Bundesgesetzblattgesetz 1985, aufgehoben durch BGBl. Nr. 660/1996; zitiert in der Fassung vom 24. 5. 1985 bis 31. 12. 1996 (Inkrafttreten der Verordnungen vom 24. 5. 1985 bis 31. 12. 1996, Gruppe strassenverlauf), im RIS nur mit --datum abrufbar",
+      "ausser_kraft": "1996-12-31"
+    }
+  ]
+}

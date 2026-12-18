@@ -88,6 +88,18 @@ class Quelle:
             p = self._schreibziel(name)
         return json.loads(p.read_text(encoding="utf-8"))
 
+    def bestimmungen_am(self, gesetzesnummer: str, land: str | None, datum: str) -> list[dict]:
+        """Wie `bestimmungen`, aber in der Fassung vom Tag `datum` (Gesetze, die heute nicht mehr gelten, oder Stammfassungen; Zwischenspeicher je Tag)."""
+        name = f"{gesetzesnummer}_{datum}.json" if land is None else f"land_{land}_{gesetzesnummer}_{datum}.json"
+        p = self._datei(name)
+        if p is None:
+            if not self.holen:
+                raise NichtImSpeicher(f"Bestimmungen zu Gesetzesnummer {gesetzesnummer}" + (f" ({land})" if land else "") + f" am {datum}")
+            docs = ris.geltende_bestimmungen(gesetzesnummer, datum, land)
+            self._schreibziel(name).write_text(json.dumps(docs, ensure_ascii=False, indent=1), encoding="utf-8")
+            p = self._schreibziel(name)
+        return json.loads(p.read_text(encoding="utf-8"))
+
     def text(self, nor: str, url: str | None = None) -> str:
         """Der Text eines Dokuments wie bei `tools/zitate.py` (Abschnitte des RIS-HTML, durch Leerzeichen verbunden). `url` ist die
         Adresse des Dokuments (bei Landesrecht, wo sie nicht unter `Bundesnormen` liegt)."""
@@ -3512,6 +3524,7 @@ SV_STRASSE = re.compile(r"(?<![\w.])(?P<a>[ABLS])[ \xa0]?(?P<n>\d{1,3})(?:(?<=\d
 SV_LAENDER = {"Kärntner": "Kärnten", "Niederösterreichischen": "Niederösterreich", "Oberösterreichischen": "Oberösterreich", "Salzburger": "Salzburg",
               "Steiermärkischen": "Steiermark", "Tiroler": "Tirol", "Vorarlberger": "Vorarlberg", "Burgenländischen": "Burgenland", "Wiener": "Wien"}
 SV_LAND_AMT = re.compile(r"Amt der (?P<l>" + "|".join(SV_LAENDER) + r") Landesregierung|(?P<w>Magistrat der Stadt Wien)")
+SV_LAND_AEMTER = re.compile(r"Ämtern der (?P<l>(?:(?:" + "|".join(SV_LAENDER) + r")(?:, | und der | und )?(?:der )?)+) Landesregierung")
 SV_KM = re.compile(r"\b(?:von|zwischen) (?:Plan-|AB-|Bau-)?km ?(?P<a>\d{1,3}(?:[.,]\d{1,3})?)(?: \(alt\))? (?:bis|und) (?:Plan-|AB-|Bau-)?km ?(?P<b>\d{1,3}(?:[.,]\d{1,3})?)")
 SV_BEREICH_LAND = re.compile(r"(?:im Bereich der|im Gemeindegebiet von|im Bereich von) (?:Marktgemeinden?|Stadtgemeinden?|Gemeinden?|Stadt|Freistadt)? ?(?P<n>[A-ZÄÖÜ][^.;:()]*?)(?= (?:geändert|neu|wie|nunmehr|durch|nach|mit|ebenfalls|erreicht)\b| ?\(|[.;:)]|$)")
 SV_SCHWANZ = re.compile(r"(?<=\.)(?:\s+(?:BGBl\. (?:I{1,3} )?Nr\. \d+/\d{4}|[A-ZÄÖÜ][\wäöüß-]*(?: [A-ZÄÖÜ][\wäöüß-]*)?),?)+$")
@@ -3558,6 +3571,9 @@ class Sv:
     ersetzt: list[SvAufhebung]
     geaendert_durch: str | None
     aufgehoben_durch: str | None
+    langtitel: str = ""                                # der Langtitel (ohne ‚StF:‘) wörtlich
+    weitere: list[str] = field(default_factory=list)   # der Wortlaut der weiteren Dokumente (nach dem ersten), wörtlich
+    titel_hinweis: str | None = None                   # Kurztitel und Langtitel/Wortlaut widersprechen einander (oder der Kurztitel gehört zu keiner Straßenverlaufs-Verordnung)
 
 
 def sv_art(kurztitel: str) -> str:
@@ -3724,15 +3740,55 @@ def sv_inhaltsnummern(text: str) -> set[int]:
     return {int("".join(str(ord(c) - 0x20) for c in m.group(1))) for m in re.finditer(r"(?<![\x20-\x29])([\x20-\x29]{1,4})\x1e\x10\x10", text)}
 
 
+SV_TITEL_AUS_LANGTITEL = re.compile(r"betreffend (?:die )?(?P<t>(?:Bestimmung|Änderung|Verlegung) des Straßenverlaufe?s?\b.*)$")
+SV_AEHNLICH = 0.85          # so ähnlich muss ein Name im Wortlaut einem im Kurztitel sein, damit es ein Schreibfehler und kein anderer Ort ist (‚Keniaten‘ gegen ‚Kematen‘)
+
+
+def sv_strasse_text(s: tuple[str, int, str]) -> str:
+    return f"{s[0]} {s[1]}{s[2]}"
+
+
+def sv_titel_widerspruch(strassen: list, strassen_lang: list, gemeinden: list[str], wortlaut_gemeinden: list[str], text: str) -> str | None:
+    """Der Hinweis, wenn der Kurztitel des RIS dem Langtitel und dem Wortlaut widerspricht: Eine Straße des Kurztitels fehlt im Langtitel (BGBl. Nr. 395/1990: A 22 gegen A 21), oder keine der
+    Gemeinden des Kurztitels kommt im Langtitel oder Wortlaut vor und auch keine so ähnliche, dass es ein Schreibfehler wäre (BGBl. Nr. 546/1994: Loosdorf und Hürm gegen Melk). Sonst `None`.
+    Schreibfehler im Kurztitel (‚Wels-Siezenheim‘ gegen ‚Wals-Siezenheim‘) sind kein Widerspruch in diesem Sinn: dort bleibt der Name des Kurztitels, die Seite zeigt den Schreibfehler an."""
+    import difflib
+    if strassen and strassen_lang and not all(x in strassen_lang for x in strassen):
+        return (f"Der Kurztitel des RIS nennt {', '.join(sv_strasse_text(x) for x in strassen)}, der Langtitel {', '.join(sv_strasse_text(x) for x in strassen_lang)}: "
+                f"Straße und Gemeinden sind dem Langtitel und dem Wortlaut entnommen (Kandidat für einen Fehler im RIS).")
+    fehlen = [g for g in gemeinden if g not in text]
+    if fehlen and wortlaut_gemeinden and all(not any(difflib.SequenceMatcher(None, g, w).ratio() >= SV_AEHNLICH for w in wortlaut_gemeinden) for g in fehlen):
+        return (f"Der Kurztitel des RIS nennt die Gemeinden {', '.join(gemeinden)}, Langtitel und Wortlaut {', '.join(wortlaut_gemeinden)}: "
+                f"die Gemeinden sind dem Langtitel und dem Wortlaut entnommen (Kandidat für einen Fehler im RIS).")
+    return None
+
+
+def sv_stammfassung(q: Quelle, gesetzesnummer: str, land: str, ausgabe: str, k0: dict) -> list[dict] | None:
+    """Die Fassung der Verordnung am Tag nach der Ausgabe (Stammfassung), wo die des Stichtags eine geänderte ist: das RIS führt beim Beginn der geänderten Fassung ein späteres Datum
+    (LGBl. Nr. 25/2011: Stammfassung ab 24. 3. 2011, geänderte Fassung ab 11. 11. 2011). `None`, wo nichts zu tun ist oder das RIS am Folgetag keine Fassung dieses Gesetzes führt."""
+    folge = (datetime.date.fromisoformat(ausgabe) + datetime.timedelta(days=1)).isoformat()
+    if not k0["aenderung"] or k0["inkraft"] == folge:
+        return None
+    docs = q.bestimmungen_am(gesetzesnummer, land, folge)
+    kopf = [d for d in (doc_felder(x) for x in docs) if d["bezeichnung"] == "§ 0"]
+    return docs if len(kopf) == 1 and kopf[0]["inkraft"] == folge else None
+
+
 def sv(q: Quelle, e: Eintrag, offen: list[str]) -> Sv:
     land = e.land
     docs = q.bestimmungen(e.gesetzesnummer, land)
-    felder = [(doc_felder(d), d) for d in docs]
-    kopf = [x for x in felder if x[0]["bezeichnung"] == "§ 0"]
-    if len(kopf) != 1:
-        raise ValueError(f"{e.gesetzesnummer}: erwartet genau ein § 0, gefunden {len(kopf)}")
-    k0, d0 = kopf[0]
-    rumpf = sorted((x for x in felder if x[0]["bezeichnung"] not in ("§ 0", "Anl. 1", "Anl. 2")), key=lambda x: x[0]["nor"])
+    stamm = False
+
+    def lesen(docs: list[dict]):
+        felder = [(doc_felder(d), d) for d in docs]
+        kopf = [x for x in felder if x[0]["bezeichnung"] == "§ 0"]
+        if len(kopf) != 1:
+            raise ValueError(f"{e.gesetzesnummer}: erwartet genau ein § 0, gefunden {len(kopf)}")
+        rumpf = sorted((x for x in felder if x[0]["bezeichnung"] not in ("§ 0", "Anl. 1", "Anl. 2")), key=lambda x: x[0]["nor"])
+        return kopf[0][0], kopf[0][1], rumpf
+
+    k0, d0, rumpf = lesen(docs)
+    k_jetzt = k0                    # der Kopf der Fassung vom Stichtag (die Änderung des RIS steht dort)
     name = f"{e.gesetzesnummer} ({k0['organ']})"
     org_zusatz = re.search(r"^(.*?)\s+aufgehoben durch (.*?)\s*$", k0["organ"])
     organ_roh = org_zusatz.group(1) if org_zusatz else k0["organ"]
@@ -3742,7 +3798,6 @@ def sv(q: Quelle, e: Eintrag, offen: list[str]) -> Sv:
         langtitel = re.sub(r"\s+", " ", k0["titel"].replace("<br/>", " ").replace("\xa0", " ")).split(" StF:")[0].strip()
         eingang = SV_EINGANG.search(kopf_text)
         bodies = [sv_koerper(q.text(x[0]["nor"]), x[0]["bezeichnung"]) or "" for x in rumpf]
-        verlauf = bodies[0] if bodies else None
         kd = kundmachung(organ_roh)
         if kd is None:
             raise ValueError(f"{e.gesetzesnummer}: Fundstelle nicht lesbar: {k0['organ']!r}")
@@ -3759,8 +3814,20 @@ def sv(q: Quelle, e: Eintrag, offen: list[str]) -> Sv:
                 n = SV_LAENDER[m.group("l")] if m.group("l") else "Wien"
                 if n not in laender:
                     laender.append(n)
-        gemeinden = strassen_orte_titel(k0["kurztitel"]) or sv_gemeinden_land(langtitel, bodies)
+            for m in SV_LAND_AEMTER.finditer(t):
+                for adj in re.findall("|".join(SV_LAENDER), m.group("l")):
+                    if SV_LAENDER[adj] not in laender:
+                        laender.append(SV_LAENDER[adj])
     else:
+        org = re.search(r"Nr\.? ?(\d+)/(\d{4})", organ_roh)
+        if org is None:
+            raise ValueError(f"{e.gesetzesnummer}: Fundstelle nicht lesbar: {k0['organ']!r}")
+        fund = ("LGBl", int(org.group(1)), int(org.group(2)))
+        ausgabe, tag_beleg = ms_kundmachung(q, land, (fund[1], fund[2]), offen, e.gesetzesnummer)
+        beleg = "lgbl" if ausgabe else None
+        if ausgabe and (alt := sv_stammfassung(q, e.gesetzesnummer, land, ausgabe, k0)):
+            k0, d0, rumpf = lesen(alt)             # die Stammfassung statt der geänderten: Dokumentnummern, Inkrafttreten und Wortlaut gelten am Tag nach der Ausgabe
+            stamm = True
         bl = q.bloecke(k0["nor"], ris.html_url(d0))
         langtitel = " ".join(" ".join(a for a in bl.get("Langtitel", []) if not a.startswith("StF")).split())
         eingang = SV_EINGANG.search(" ".join(bl.get("Präambel/Promulgationsklausel", [])) + " wird verordnet")
@@ -3768,15 +3835,28 @@ def sv(q: Quelle, e: Eintrag, offen: list[str]) -> Sv:
         for x, d in rumpf:
             b = q.bloecke(x["nor"], ris.html_url(d))
             bodies.append(" ".join(b.get("Text", [])[1:]).replace("„", "‚").replace("”", "‘").replace("“", "‘"))
-        verlauf = bodies[0] if bodies else None
-        org = re.search(r"Nr\.? ?(\d+)/(\d{4})", organ_roh)
-        if org is None:
-            raise ValueError(f"{e.gesetzesnummer}: Fundstelle nicht lesbar: {k0['organ']!r}")
-        fund = ("LGBl", int(org.group(1)), int(org.group(2)))
-        ausgabe, tag_beleg = ms_kundmachung(q, land, (fund[1], fund[2]), offen, e.gesetzesnummer)
-        beleg = "lgbl" if ausgabe else None
         laender = [land]
-        gemeinden = sv_gemeinden_land(langtitel, bodies)
+    kurz = re.sub(r"\s+", " ", k0["kurztitel"].replace("\xa0", " ")).strip()
+    titel, hinweise = kurz, []
+    if land is None and "Straßenverlauf" not in kurz:
+        # der Kurztitel des RIS gehört zu keiner Straßenverlaufs-Verordnung (BGBl. II Nr. 446/2004 hängt im RIS am Kurztitel der Aufwertung nach dem ASVG): Titel aus dem Langtitel
+        m = SV_TITEL_AUS_LANGTITEL.search(langtitel)
+        if m is None:
+            offen.append(f"{name}: Kurztitel ohne Straßenverlauf und kein Titel im Langtitel lesbar")
+        else:
+            titel = m.group("t").strip()
+            hinweise.append(f"Der Kurztitel des RIS lautet ‚{kurz.replace('„', '‚').replace('“', '‘')}‘ und nennt keinen Straßenverlauf; Titel, Straße und Gemeinden sind dem Langtitel entnommen (Kandidat für einen Fehler im RIS).")
+    verlauf = bodies[0] if bodies else None
+    weitere = bodies[1:]
+    gemeinden = strassen_orte_titel(titel) if land is None else []
+    wl_gemeinden = sv_gemeinden_land(langtitel, bodies)
+    strassen = sv_strassen(titel)
+    strassen_lang = sv_strassen(langtitel)
+    gemeinden = gemeinden or wl_gemeinden
+    w = sv_titel_widerspruch(strassen, strassen_lang, gemeinden, wl_gemeinden, " ".join([langtitel] + bodies))
+    if w:
+        hinweise.append(w)
+        gemeinden = wl_gemeinden or gemeinden
     erl = SV_ERLASSEN.search(langtitel)
     inkraft_text = None
     for t in bodies:
@@ -3787,12 +3867,11 @@ def sv(q: Quelle, e: Eintrag, offen: list[str]) -> Sv:
     for u in unklar:
         offen.append(f"{name}: Aufhebung nicht sicher gelesen: {u}")
     abschnitt = sv_abschnitt_km(verlauf or "")
-    strassen = sv_strassen(k0["kurztitel"])
-    strassen_lang = sv_strassen(langtitel)
-    v = Sv(e.gesetzesnummer, land, re.sub(r"\s+", " ", k0["kurztitel"].replace("\xa0", " ")).strip(), sv_art(" ".join(k0["kurztitel"].split())), fund, k0["nor"],
+    v = Sv(e.gesetzesnummer, land, titel, sv_art(titel), fund, k0["nor"],
            [x[0]["nor"] for x in rumpf], sv_datum(erl) if erl else None, ausgabe, beleg, k0["inkraft"], inkraft_text, sv_organ(langtitel),
-           sv_grundlage(eingang.group(0)) if eingang else None, strassen, strassen_lang, gemeinden, laender, abschnitt, verlauf, aufh, (k0["aenderung"] or "").replace("\r\n", "\n").replace("\r", "\n") or None,
-           org_zusatz.group(2) if org_zusatz else None)
+           sv_grundlage(eingang.group(0)) if eingang else None, strassen, strassen_lang, gemeinden, laender, abschnitt, verlauf, aufh,
+           (k_jetzt["aenderung"] or "").replace("\r\n", "\n").replace("\r", "\n") or None, org_zusatz.group(2) if org_zusatz else None,
+           langtitel, weitere, " ".join(hinweise) or None)
     for feld, wert in (("verordnende Stelle", v.organ), ("Rechtsgrundlage im Eingang", v.grundlage), ("Tag der Kundmachung", v.ausgabe)):
         if wert is None:
             offen.append(f"{name}: {feld} nicht gelesen")
@@ -3861,7 +3940,7 @@ def sv_bstg_fassungen(q: Quelle, offen: list[str]) -> list[tuple[str, str, str |
     return aus
 
 
-SV_VERZEICHNIS_ROW = re.compile(r"(?<![(/,] )(?<![(/])\b(?P<a>[AS]) (?P<n>\d{1,2}) (?:[A-ZÄÖÜ][\wäöüß/.-]* ?){1,4}?(?:Autobahn|Schnellstraße)\b")
+SV_VERZEICHNIS_ROW = re.compile(r"(?<![(/,] )(?<![(/])\b(?P<a>[AS]) (?P<n>\d{1,2}) (?:[A-ZÄÖÜ][\wäöüß/.-]* ?){0,4}?(?:Autobahn|Schnellstraße)\b")
 
 
 def sv_verzeichnis(q: Quelle, offen: list[str]) -> list[tuple[str, int]]:
@@ -3882,24 +3961,108 @@ def sv_verzeichnis(q: Quelle, offen: list[str]) -> list[tuple[str, int]]:
     return aus
 
 
+SV_BMG = "10000873"                   # Bundesministeriengesetz 1986
+SV_BGBLG = [("10000816", "1990-01-01"), ("10001415", "2000-01-01"), ("20002988", STICHTAG)]    # BGBlG 1985, Bundesgesetzblatt 1996, BGBlG 2004: § 4 beziehungsweise § 11 und ein Tag in ihrer Geltung
+SV_BMG_BIS = "2010-01-01"             # die Kette der Fassungen reicht bis über das Ende der letzten Verordnung des Bundes (BGBl. II Nr. 268/2009): danach sind die Teile zusammengelegt und nicht mehr ohne Deutung lesbar
+SV_BMG_STRASSEN = re.compile(r"Angelegenheiten der Bundesstraßen|des Straßenbaues")
+SV_BMG_KOPF = re.compile(r"\b[A-Z]\w?\. (?:-+ )?Bundesministerium für (?P<r>.+?) 1\. ", re.I)
+SV_RESSORT_NAMEN = {"BAUTEN UND TECHNIK": "Bauten und Technik", "WIRTSCHAFTLICHE ANGELEGENHEITEN": "wirtschaftliche Angelegenheiten"}   # Teile in Großbuchstaben (bis 1999)
+
+
+def sv_bmg_ressort(text: str) -> str | None:
+    """Das Ressort, dessen Teil der Anlage zu § 2 des Bundesministeriengesetzes 1986 ‚Bundesministerium für …‘ heißt (so, wie der Langtitel einer Verordnung es nennt: ‚Verkehr, Innovation und
+    Technologie‘, ‚wirtschaftliche Angelegenheiten‘); `None`, wo der Teil anders beginnt oder der Name in Großbuchstaben nicht bekannt ist."""
+    m = SV_BMG_KOPF.search(text)
+    if not m:
+        return None
+    r = m.group("r").strip()
+    return SV_RESSORT_NAMEN.get(r) if r.isupper() else r
+
+
+def sv_bmg_fassungen(q: Quelle, offen: list[str]) -> list[tuple[str, str, str | None, str | None, str | None]]:
+    """Die Fassungen des Teils der Anlage zu § 2 des Bundesministeriengesetzes 1986, der die Bundesstraßen dem Ressort zuweist (‚Angelegenheiten der Bundesstraßen‘; bis 1999 ‚des Straßenbaues‘
+    beim Bauten-Ressort), vom Beginn des Gesetzes (21. 2. 1986) bis `SV_BMG_BIS` (die letzte Fassung reicht bis über das Ende der letzten Verordnung des Bundes): je (Dokumentnummer, Beginn, Ende, Ressort, nichts). Jede Fassung eines Teils ist ein eigenes Dokument des RIS; die
+    nächste beginnt am Tag nach dem Ende der vorigen. Wo kein oder mehr als ein Teil den Straßenbau nennt oder die Folge nicht schließt, steht das in `offen`."""
+    aus: list[tuple[str, str, str | None, str | None, str | None]] = []
+    gepruefte: dict[str, bool] = {}
+    tag = "1986-02-21"
+    while tag <= SV_BMG_BIS:
+        teile = [d for d in (doc_felder(x) for x in q.bestimmungen_am(SV_BMG, None, tag)) if d["bezeichnung"].startswith("Anl.")]
+        treffer = []
+        for d in teile:
+            if d["nor"] not in gepruefte:
+                gepruefte[d["nor"]] = SV_BMG_STRASSEN.search(re.sub(r"\s+", " ", q.text(d["nor"]))) is not None
+            if gepruefte[d["nor"]]:
+                treffer.append(d)
+        if len(treffer) != 1:
+            offen.append(f"BMG 1986 Anlage zu § 2: am {tag} nennen {len(treffer)} Teile den Straßenbau")
+            break
+        d = treffer[0]
+        ressort = sv_bmg_ressort(re.sub(r"\s+", " ", q.text(d["nor"])))
+        if ressort is None:
+            offen.append(f"BMG 1986 {d['nor']}: Ressort des Teils nicht gelesen")
+        aus.append((d["nor"], d["inkraft"] or tag, d["ausser"], ressort, None))
+        if d["ausser"] is None:
+            break
+        folge = (datetime.date.fromisoformat(d["ausser"]) + datetime.timedelta(days=1)).isoformat()
+        if folge <= tag:
+            offen.append(f"BMG 1986 {d['nor']}: Ende {d['ausser']} liegt nicht nach {tag}")
+            break
+        tag = folge
+    for a, b in zip(aus, aus[1:]):
+        if (datetime.date.fromisoformat(a[2]) + datetime.timedelta(days=1)).isoformat() != b[1]:
+            offen.append(f"BMG 1986: {a[0]} endet {a[2]}, {b[0]} beginnt {b[1]}: nicht lückenlos")
+    return aus
+
+
+def sv_bgblg_fassungen(q: Quelle, offen: list[str]) -> list[tuple[str, str, str | None, str | None, str | None]]:
+    """Die Fassungen der Vorschrift über den Beginn der Rechtsverbindlichkeit der Verlautbarungen im Bundesgesetzblatt: § 4 Abs 1 des Bundesgesetzblattgesetzes 1985 (24. 5. 1985 bis 31. 12. 1996),
+    § 4 Abs 1 des Bundesgesetzblattes 1996 (1. 1. 1997 bis 31. 12. 2003) und § 11 Abs 1 des Bundesgesetzblattgesetzes 2004 (ab 1. 1. 2004): je (Dokumentnummer, Beginn, Ende, nichts, nichts); sie schließen
+    lückenlos aneinander, sonst steht das in `offen`."""
+    aus: list[tuple[str, str, str | None, str | None, str | None]] = []
+    for gn, tag in SV_BGBLG:
+        para = "11" if gn == "20002988" else "4"
+        r = q.norm_fassung(gn, para, tag)
+        if len(r) != 1:
+            offen.append(f"Gesetzesnummer {gn} § {para}: am {tag} nicht genau eine Fassung ({len(r)})")
+            continue
+        aus.append((r[0]["nor"], r[0]["inkraft"], r[0]["ausser"], None, None))
+    for a, b in zip(aus, aus[1:]):
+        if a[2] is None or (datetime.date.fromisoformat(a[2]) + datetime.timedelta(days=1)).isoformat() != b[1]:
+            offen.append(f"BGBlG: {a[0]} endet {a[2]}, {b[0]} beginnt {b[1]}: nicht lückenlos")
+    return aus
+
+
+def lean_sv_fassungen(fassungen: list[tuple[str, str, str | None, str | None, str | None]]) -> str:
+    return "".join(f"    ⟨{lean_string(nor)}, {lean_datum_pflicht(von)}, {lean_datum(bis)}, {lean_option_string(ressort)}, "
+                   f"{'none' if form is None else 'some .' + form}⟩{',' if i + 1 < len(fassungen) else ''}\n"
+                   for i, (nor, von, bis, ressort, form) in enumerate(fassungen))
+
+
 def strassenverlauf_lean(q: Quelle, offen: list[str]) -> str:
     liste = [sv(q, e, offen) for e in eintraege("strassenverlauf")]
     liste.sort(key=lambda v: (v.fund[0] == "LGBl", v.inkraft, v.gesetzesnummer))
     fassungen = sv_bstg_fassungen(q, offen)
+    bmg = sv_bmg_fassungen(q, offen)
+    bgblg = sv_bgblg_fassungen(q, offen)
     verz = sv_verzeichnis(q, offen)
     if not verz:
         offen.append("BStG Verzeichnisse 1 und 2: keine Straße gelesen")
     z = [KOPF, "import AustrianLawLean.Gruppen.Strassenverlauf\n\nnamespace AustrianLawLean.Gruppen.Strassenverlauf\n\n",
-         "/-- Die Fassungen von § 4 des Bundesstraßengesetzes 1971, die das RIS führt (Dokumentnummer, Beginn, Ende, Ressort des Verordnungsgebers, Form der Bestimmung), und die eine Fassung\n"
-         "von § 4 des Burgenländischen Straßengesetzes 2005 (Abs 5 und 6). Erzeugt aus dem RIS (Abfrage mit der Fassung zum jeweiligen Beginn). -/\n"
+         "/-- Die Fassungen von § 4 des Bundesstraßengesetzes 1971, die das RIS führt (Dokumentnummer, Beginn, Ende, Ressort des Verordnungsgebers, Form der Bestimmung), die eine Fassung\n"
+         "von § 4 des Burgenländischen Straßengesetzes 2005 (Abs 5 und 6), die Fassungen des Teils der Anlage zu § 2 des Bundesministeriengesetzes 1986, der die Bundesstraßen einem Ressort zuweist\n"
+         "(`bmg`: Ressort, das Ressort der Bundesstraßen), und die Vorschriften über den Beginn der Rechtsverbindlichkeit der Verlautbarungen im Bundesgesetzblatt (`bgblg`: Bundesgesetzblattgesetz 1985\n"
+         "§ 4, Bundesgesetzblattgesetz 1996 (im RIS ‚Bundesgesetzblatt 1996‘) § 4, Bundesgesetzblattgesetz 2004 § 11). Erzeugt aus dem RIS (Abfrage mit der Fassung zum jeweiligen Beginn). -/\n"
          "def rechtsgrundlagen : Rechtsgrundlagen := {\n  bstg := [\n"]
-    for i, (nor, von, bis, ressort, form) in enumerate(fassungen):
-        z.append(f"    ⟨{lean_string(nor)}, {lean_datum_pflicht(von)}, {lean_datum(bis)}, {lean_option_string(ressort)}, "
-                 f"{'none' if form is None else 'some .' + form}⟩{',' if i + 1 < len(fassungen) else ''}\n")
-    z.append("  ],\n  bgld := [⟨\"LBG40005841\", ⟨2005, 10, 1⟩, none, some \"Landesregierung\", some .verordnung⟩] }\n\n")
+    z.append(lean_sv_fassungen(fassungen))
+    z.append("  ],\n  bgld := [⟨\"LBG40005841\", ⟨2005, 10, 1⟩, none, some \"Landesregierung\", some .verordnung⟩],\n  bmg := [\n")
+    z.append(lean_sv_fassungen(bmg))
+    z.append("  ],\n  bgblg := [\n")
+    z.append(lean_sv_fassungen(bgblg))
+    z.append("  ] }\n\n")
     z.append("/-- Die Straßen der Verzeichnisse 1 und 2 des Bundesstraßengesetzes 1971 (Anlagen 1 und 2, Fassung vom 16. 12. 2026): Autobahnen und Schnellstraßen. -/\n"
              f"def verzeichnis : List Strasse := [{', '.join(lean_sv_strasse((s[0], s[1], '')) for s in verz)}]\n\n")
-    z.append(f"/-- Alle {len(liste)} Verordnungen im RIS-Bestand der Gruppe `strassenverlauf` (Typ V, Kurztitel mit ‚Straßenverlauf‘, dazu zwei Verordnungen des Burgenlandes mit anderem Kurztitel), "
+    z.append(f"/-- Alle {len(liste)} Verordnungen im RIS-Bestand der Gruppe `strassenverlauf` (Typ V, Kurztitel mit ‚Straßenverlauf‘, dazu eine Verordnung mit falschem Kurztitel im RIS und zwei des Burgenlandes mit anderem Kurztitel), "
              "nach Inkrafttreten im RIS und Gesetzesnummer geordnet (Bund vor Burgenland). -/\n"
              "def daten : List Verordnung := [\n")
     for i, v in enumerate(liste):
@@ -3914,11 +4077,11 @@ def strassenverlauf_lean(q: Quelle, offen: list[str]) -> str:
                  f"{'none' if v.abschnitt_km is None else 'some (' + lean_string(v.abschnitt_km[0]) + ', ' + lean_string(v.abschnitt_km[1]) + ')'},\n"
                  f"    verlauf := {lean_option_string(v.verlauf)},\n"
                  f"    ersetzt := [{', '.join(lean_sv_aufhebung(a) for a in v.ersetzt)}],\n"
-                 f"    geaendertDurch := {lean_option_string(v.geaendert_durch)}, aufgehobenDurch := {lean_option_string(v.aufgehoben_durch)} }}"
+                 f"    geaendertDurch := {lean_option_string(v.geaendert_durch)}, aufgehobenDurch := {lean_option_string(v.aufgehoben_durch)},\n"
+                 f"    langtitel := {lean_string(v.langtitel)}, wortlautWeitere := [{', '.join(lean_string(x) for x in v.weitere)}], titelHinweis := {lean_option_string(v.titel_hinweis)} }}"
                  f"{',' if i + 1 < len(liste) else ''}\n")
     z.append("]\n\nend AustrianLawLean.Gruppen.Strassenverlauf\n")
     return "".join(z)
-
 
 
 GRUPPEN = {

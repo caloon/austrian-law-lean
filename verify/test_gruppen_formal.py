@@ -2052,6 +2052,11 @@ def sv_bund(gnr, organ, inkraft, kurztitel, kopf, art1, langtitel, bgbl=None, st
     return SvQuelle({gnr: [d0, d1]}, {nor0: kopf, nor1: art1}, bgbl=bgbl, stuecke=stuecke)
 
 
+# Echte Texte (RIS, Bundesrecht konsolidiert, CC BY 4.0, abgerufen am 18. 12. 2026): Anlage 1 und 2 des Bundesstraßengesetzes 1971 (Fassung `NOR40188940` und `NOR40188941`)
+SV_ANL1 = 'Bundesstraßengesetz 1971 BGBl. Nr. 286/1971 zuletzt geändert durch BGBl. I Nr. 5/2017 BG Anl. 1 14.01.2017 BStG 1971 96/01 Bundesstraßengesetz 1971 Verzeichnis 1 Bundesstraßen A (Bundesautobahnen) Nr. Bezeichnung Beschreibung der Strecke A 1 West Autobahn Wien/Auhof (B 1) – Knoten Steinhäusl (A 21) – Knoten St. Pölten (S 33, S 34) – Knoten Linz (A 7) – Knoten Haid (A 25) – Knoten Voralpenkreuz (A 8/A 9) – Knoten Salzburg (A 10) – Staatsgrenze am Walserberg A 2 Süd Autobahn Knoten Wien/Inzersdorf (A 23/B 17) Knoten Wiener Neustadt (S 4) – Knoten Seebenstein (S 6) – Wechsel – Knoten bei Riegersdorf (S 7) – Knoten Graz/Ost – Knoten Graz/West (A 9) – Pack – Knoten Klagenfurt/Nord (S 37) – Knoten Villach (A 10/A 11) – Staatsgrenze bei Arnoldstein, einschließlich Knoten Graz/Ost – Graz/Liebenau (Sternäckerweg) A 3 Südost Autobahn Knoten Guntramsdorf (A 2) – Knoten Eisenstadt (S 31) – Wulkaprodersdorf – Staatsgrenze bei Klingenbach A 4 Ost Autobahn Wien/Stadionbrücke (B 221/B 227) – Knoten Prater (A 23) – Knoten Wien/Simmering (A 22) - Knoten Schwechat (S 1) – Knoten Bruckneudorf (A 6) – Staatsgrenze bei Nickelsdorf A 5 Nord/Weinviertel Autobahn Knoten Eibesbrunn (S 1) – Wolkersdorf – Staatsgrenze bei Drasenhofen A 6 Nordost Autobahn Knoten Bruckneudorf (A 4) – Staatsgrenze bei Kittsee A 7 Mühlkreis Autobahn Knoten Linz (A 1) – Knoten Linz/Hummelhof (A 26) – Unterweitersdorf (S 10) A 8 Innkreis Autobahn Knoten Voralpenkreuz (A 1/A 9) – Knoten Wels (A 25) – Staatsgrenze bei Suben A 9 Pyhrn Autobahn Knoten Voralpenkreuz (A 1/A 8) – Bosrucktunnel – Knoten St. Michael (S 6/S 36) – Knoten Graz/West (A 2) – Staatsgrenze bei Spielfeld A 10 Tauern Autobahn Knoten Salzburg (A 1) – Knoten Pongau – Katschbergtunnel – Knoten Spittal/Millstätter See – Knoten Villach (A 2/A 11), einschließlich Knoten Pongau – Bischofshofen (B 164/B 311) sowie einschließlich Lieserhofen (B 98) – Knoten Spittal/Millstätter See – Lendorf (B 100) A 11 Karawanken Autobahn Knoten Villach (A 2/A 10) – Staatsgrenze im Karawankentunnel A 12 Inntal Autobahn Staatsgrenze bei Kufstein – Knoten Innsbruck/Amras (A 13) – Knoten Innsbruck/West (A 13) – Knoten Oberinntal – Zams (S 16), einschließlich Knoten Oberinntal – Landecker Tunnel – Fließ (B 180) sowie einschließlich Knoten bei Haiming – Tschirganttunnel – Nassereith (B 179/B 189) A 13 Brenner Autobahn Knoten Innsbruck/Amras (A 12) – Knoten Innsbruck – Staatsgrenze am Brennerpaß, einschließlich Knoten Innsbruck/West (A 12) – Knoten Innsbruck A 14 Rheintal/Walgau Autobahn Staatsgrenze bei Hörbranz – Pfändertunnel – Knoten Bregenz – Knoten bei Dornbirn (S 18) – Bludenz/Ost (S 16), einschließlich Knoten Bregenz – Bregenz (L 202) A 21 Wiener Außenring Autobahn Knoten Steinhäusl (A 1) – Knoten Vösendorf (A 2/S 1) A 22 Donauufer Autobahn Knoten Wien/Simmering (A 4) –Knoten Kaisermühlen (A 23) – Knoten Nordbrücke – Knoten Korneuburg/West (S 1) – Knoten Stockerau/West (S 3, S 5), einschließlich Anschluss Nordbrücke (B 14/B 227) – Nordbrücke – Knoten Nordbrücke – Lundenburger Gasse/Ignaz-Köck-Straße A 23 Autobahn Südosttangente Wien Wien/Altmannsdorf (B 224) – Knoten Inzersdorf (A 2) – Knoten Prater (A 4) – Knoten Kaisermühlen (A 22) – Hirschstetten (S 2) A 25 Welser Autobahn Knoten Haid (A 1) – Knoten Wels (A 8) A 26 Linzer Autobahn Knoten Linz/Hummelhof (A 7) – Linz/Urfahr (B 127) 28.09.2021 10011428 NOR40188940'
+SV_ANL2 = 'Bundesstraßengesetz 1971 BGBl. Nr. 286/1971 zuletzt geändert durch BGBl. I Nr. 5/2017 BG Anl. 2 14.01.2017 BStG 1971 96/01 Bundesstraßengesetz 1971 Verzeichnis 2 Bundesstraßen S (Bundesschnellstraßen) Nr. Bezeichnung Beschreibung der Strecke S 1 Wiener Außenring Schnellstraße Knoten Vösendorf (A 2, A 21) – Knoten Rustenfeld (Einschließlichstrecke) – Knoten Schwechat (A 4) – Knoten bei Raasdorf (Einschließlichstrecke) – Knoten bei Raasdorf (S 8) – Knoten Wien/Süßenbrunn (S 2) – Knoten Eibesbrunn (A 5) – Knoten Korneuburg/West (A 22), einschließlich Knoten Rustenfeld – Leopoldsdorf (B 16) sowie einschließlich Knoten bei Raasdorf – Wien/Donaustadt (Am Heidjöchl, Höhe Johann-Kutschera-Gasse) S 2 Wiener Nordrand Schnellstraße Knoten Wien/Hirschstetten (A 23) – Knoten Wien/Süßenbrunn (S 1) - Deutsch Wagram (S 1) (Anmerkung 1) S 3 Weinviertler Schnellstraße Knoten Stockerau/West (A 22, S 5) – Hollabrunn – Staatsgrenze bei Kleinhaugsdorf S 4 Mattersburger Schnellstraße Mattersburg (B 50) – Knoten Mattersburg (S 31) – Knoten Wiener Neustadt (A 2, B 17) S 5 Stockerauer Schnellstraße Knoten Stockerau/West (A 22, S 3) – Knoten Jettsdorf (S 33) – Krems (B 3/B 37) S 6 Semmering Schnellstraße Seebenstein (B 54) – Knoten Seebenstein (A 2) – Semmeringtunnel – Knoten Bruck/Mur (S 35) – Knoten St. Michael (A 9/ S 36) S 7 Fürstenfelder Schnellstraße Knoten bei Riegersdorf (A 2) – Fürstenfeld – Staatsgrenze bei Heiligenkreuz S 8 Marchfeld Schnellstraße Knoten bei Raasdorf (S 1) – Staatsgrenze bei Marchegg S 10 Mühlviertler Schnellstraße Unterweitersdorf (A 7) – Freistadt – Staatsgrenze bei Wullowitz S 16 Arlberg Schnellstraße Zams (A 12) – Arlbergtunnel – Bludenz/Ost (A 14) S 18 Bodensee Schnellstraße Knoten bei Dornbirn (A 14) – Staatsgrenze bei Höchst S 31 Burgenland Schnellstraße Eisenstadt/Ost (B 50) – Knoten Eisenstadt (A 3) – Knoten Mattersburg (S 4) – Steinberg-Dörfl (B 50) S 33 Kremser Schnellstraße Knoten St. Pölten (A 1, S 34) – Traismauer – Donaubrücke Traismauer – Knoten Jettsdorf (S 5), einschließlich Traismauer – Krems/Süd (B 33/B 37) (Anmerkung 2) S 34 Traisental Schnellstraße St. Pölten/Hafing (B 1) – Knoten St. Pölten/West (A 1) – Wilhelmsburg/Nord (B 20) S 35 Brucker Schnellstraße Knoten Bruck/Mur (S 6) – Knoten Peggau-Deutschfeistritz (A 9) S 36 Murtal Schnellstraße Knoten St. Michael (A 9/S 6) – Judenburg – Scheifling (S 37) S 37 Klagenfurter Schnellstraße Scheifling (S 36) – Friesach – Knoten Klagenfurt/Nord (A 2) Anmerkung 1: Der zur Wagramer Straße führende Straßenzug wird ab dem Absprung der Umfahrung Süßenbrunn mit Verkehrsübergabe der Umfahrung Süßenbrunn als Bundesstraße aufgelassen. Anmerkung 2: Der Straßenzug Traismauer - Krems/Süd (B 33, B 37) wird mit Verkehrsübergabe der Donaubrücke Traismauer als Bundesstraße aufgelassen. 28.09.2021 10011428 NOR40188941'
+
+
 class TestStrassenverlauf(unittest.TestCase):
     def test_art_organ_strassen(self) -> None:
         self.assertEqual(gf.sv_art("Bestimmung des Straßenverlaufes der A 2 Süd Autobahn"), "bestimmung")
@@ -2133,6 +2138,115 @@ class TestStrassenverlauf(unittest.TestCase):
         self.assertEqual((v.nor, v.nors, v.abschnitt_km, v.geaendert_durch, v.aufgehoben_durch), ("NOR1", ["NOR2"], None, None, None))
         self.assertEqual(offen, [])
 
+    def test_verzeichnis_echter_text(self) -> None:
+        """Die Verzeichnisse 1 und 2 des Bundesstraßengesetzes 1971 am Stichtag: 19 Autobahnen (auch A 23 ‚Südosttangente Wien Autobahn‘, A 21 ‚Wiener Außenring Autobahn‘) und 17 Schnellstraßen; Querverweise in Klammern zählen nicht."""
+        def doc(nor: str, bez: str) -> dict:
+            return fake_doc(nor, bez, "BGBl. I Nr. 5/2017", "2017-01-14", "BStG 1971", "", gf.SV_BSTG)
+        q = FakeQuelle({gf.SV_BSTG: [doc("NOR40188940", "Anl. 1"), doc("NOR40188941", "Anl. 2")]}, {"NOR40188940": SV_ANL1, "NOR40188941": SV_ANL2})
+        offen: list[str] = []
+        v = gf.sv_verzeichnis(q, offen)
+        self.assertEqual(offen, [])
+        self.assertEqual(len([x for x in v if x[0] == "A"]), 19)
+        self.assertEqual(len([x for x in v if x[0] == "S"]), 17)
+        self.assertIn(("A", 23), v)
+        self.assertIn(("A", 21), v)
+        self.assertNotIn(("A", 15), v)                  # die A 15 ist im Verzeichnis nicht mehr
+        self.assertEqual(gf.SV_VERZEICHNIS_ROW.search("A 23 Südosttangente Wien Autobahn Knoten").group("n"), "23")     # Wortgruppe vor ‚Autobahn‘ darf fehlen
+        self.assertIsNone(gf.SV_VERZEICHNIS_ROW.search("Knoten Wien/Inzersdorf (A 23/B 17) Knoten"))                  # Querverweis
+
+    def test_widerspruch_kurztitel_langtitel(self) -> None:
+        w = gf.sv_titel_widerspruch
+        # BGBl. Nr. 395/1990: Kurztitel A 22 … Korneuburg West/Leobendorf, Langtitel und Wortlaut A 21 … Alland
+        h = w([("A", 22, ""), ("B", 208, "")], [("A", 21, "")], ["Korneuburg", "Leobendorf"], ["Alland"], "im Bereich der Marktgemeinde Alland")
+        self.assertIn("Der Kurztitel des RIS nennt A 22, B 208, der Langtitel A 21", h)
+        # BGBl. II Nr. 366/2005: Kurztitel A 23 (Stadt Wien), Langtitel und Wortlaut A 25 (Weißkirchen an der Traun)
+        h = w([("A", 23, "")], [("A", 25, "")], ["Wien"], ["Weißkirchen an der Traun"], "Gemeinde Weißkirchen an der Traun")
+        self.assertIn("A 23, der Langtitel A 25", h)
+        # BGBl. Nr. 546/1994: die Straße stimmt, aber die Gemeinden (Loosdorf, Hürm gegen Melk) nicht
+        h = w([("A", 1, "")], [("A", 1, "")], ["Loosdorf", "Hürm"], ["Melk"], "im Bereich der Stadtgemeinde Melk")
+        self.assertIn("Gemeinden Loosdorf, Hürm, Langtitel und Wortlaut Melk", h)
+        # Schreibfehler im Kurztitel (‚Keniaten‘ statt ‚Kematen‘) ist kein Widerspruch: der Name des Kurztitels bleibt, die Seite zeigt den Fehler
+        self.assertIsNone(w([("A", 12, "")], [("A", 12, "")], ["Keniaten in Tirol"], ["Kematen in Tirol"], "im Bereich der Gemeinde Kematen in Tirol"))
+        self.assertIsNone(w([("A", 1, "")], [("A", 1, "")], ["Melk"], ["Melk"], "Melk"))             # nichts widerspricht
+        self.assertIsNone(w([("A", 1, "")], [], ["Melk"], [], ""))                                    # kein Langtitel gelesen: nicht geraten
+
+    def test_laender_aus_den_aemtern(self) -> None:
+        """BGBl. II Nr. 446/2004 (A 6 Spange A 4 – Kittsee): ‚bei den Ämtern der Niederösterreichischen und der Burgenländischen Landesregierung‘ nennt die Länder."""
+        m = gf.SV_LAND_AEMTER.search("Die Pläne liegen bei den Ämtern der Niederösterreichischen und der Burgenländischen Landesregierung und in den Gemeinden Bruckneudorf auf.")
+        self.assertEqual(re.findall("|".join(gf.SV_LAENDER), m.group("l")), ["Niederösterreichischen", "Burgenländischen"])
+        m = gf.SV_LAND_AEMTER.search("bei den Ämtern der Salzburger und Kärntner Landesregierung sowie bei den Gemeinden")
+        self.assertEqual(re.findall("|".join(gf.SV_LAENDER), m.group("l")), ["Salzburger", "Kärntner"])
+
+    def test_titel_aus_langtitel(self) -> None:
+        """Nennt der Kurztitel im RIS keinen Straßenverlauf (BGBl. II Nr. 446/2004: ein anderes Gesetz), kommt der Titel aus dem Langtitel."""
+        m = gf.SV_TITEL_AUS_LANGTITEL.search("Verordnung des Bundesministers für Verkehr, Innovation und Technologie betreffend die Bestimmung des Straßenverlaufes der A 6 Nordostautobahn – Spange A 4 – Kittsee")
+        self.assertEqual(m.group("t"), "Bestimmung des Straßenverlaufes der A 6 Nordostautobahn – Spange A 4 – Kittsee")
+
+    def test_bmg_ressort(self) -> None:
+        r = gf.sv_bmg_ressort
+        self.assertEqual(r("Anlage zu § 2 ------------- C. BUNDESMINISTERIUM FÜR BAUTEN UND TECHNIK 1. Verwaltung aller Bauten"), "Bauten und Technik")
+        self.assertEqual(r("Anlage zu § 2 C. BUNDESMINISTERIUM FÜR WIRTSCHAFTLICHE ANGELEGENHEITEN 1. Angelegenheiten des"), "wirtschaftliche Angelegenheiten")
+        self.assertEqual(r("Anl. 2K K. Bundesministerium für Verkehr, Innovation und Technologie 1. Verkehrspolitik."), "Verkehr, Innovation und Technologie")
+        self.assertIsNone(r("Anlage zu § 2 Teil ohne Ministerium"))
+        self.assertIsNone(r("C. BUNDESMINISTERIUM FÜR UNBEKANNTES 1. Dinge"))                       # Großbuchstaben nur für bekannte Namen
+
+    def test_stammfassung_bei_geaenderter_fassung(self) -> None:
+        """LGBl. Nr. 25/2011 (Burgenland): Das RIS führt am Stichtag die geänderte Fassung (ab 11. 11. 2011); die Stammfassung beginnt am Tag nach der Ausgabe (24. 3. 2011)."""
+        class Q(FakeQuelle):
+            def bestimmungen_am(self, gesetzesnummer, land, datum):
+                return self._docs[f"{datum}"]
+        stamm = [fake_doc("LBG1", "§ 0", "LGBl.Nr. 25/2011", "2011-03-24", "Straßenverlauf", "", "20001"), fake_doc("LBG2", "§ 1", "LGBl.Nr. 25/2011", "2011-03-24", "Straßenverlauf", "", "20001")]
+        q = Q({"2011-03-24": stamm, "2011-03-25": []}, {})
+        k0 = {"aenderung": "LGBl. Nr. 61/2011", "inkraft": "2011-11-11"}
+        self.assertEqual(gf.sv_stammfassung(q, "20001", "Burgenland", "2011-03-23", k0), stamm)
+        self.assertIsNone(gf.sv_stammfassung(q, "20001", "Burgenland", "2011-03-24", k0))              # am Folgetag keine Fassung (Datum 25. 3.): nichts
+        self.assertIsNone(gf.sv_stammfassung(q, "20001", "Burgenland", "2011-03-23", {"aenderung": None, "inkraft": "2011-11-11"}))   # nicht geändert: nichts zu tun
+        self.assertIsNone(gf.sv_stammfassung(q, "20001", "Burgenland", "2011-03-23", {"aenderung": "x", "inkraft": "2011-03-24"}))    # Beginn ist schon der Folgetag
+
+    def test_bgblg_fassungen(self) -> None:
+        """§ 4 BGBlG 1985, § 4 Bundesgesetzblattgesetz 1996, § 11 BGBlG 2004: drei Fassungen, die lückenlos aneinander schließen."""
+        n = {("10000816", "4", "1990-01-01"): [{"nor": "NOR12011375", "inkraft": "1985-05-24", "ausser": "1996-12-31"}],
+             ("10001415", "4", "2000-01-01"): [{"nor": "NOR12015591", "inkraft": "1997-01-01", "ausser": "2003-12-31"}],
+             ("20002988", "11", gf.STICHTAG): [{"nor": "NOR40045914", "inkraft": "2004-01-01", "ausser": None}]}
+        offen: list[str] = []
+        self.assertEqual(gf.sv_bgblg_fassungen(FakeQuelle({}, {}, normen=n), offen),
+                         [("NOR12011375", "1985-05-24", "1996-12-31", None, None), ("NOR12015591", "1997-01-01", "2003-12-31", None, None), ("NOR40045914", "2004-01-01", None, None, None)])
+        self.assertEqual(offen, [])
+        n[("10001415", "4", "2000-01-01")] = [{"nor": "NOR12015591", "inkraft": "1997-01-02", "ausser": "2003-12-31"}]       # Lücke am 1. 1. 1997
+        offen = []
+        gf.sv_bgblg_fassungen(FakeQuelle({}, {}, normen=n), offen)
+        self.assertTrue(any("nicht lückenlos" in o for o in offen))
+
+    def test_bmg_fassungen(self) -> None:
+        """Anlage zu § 2 Bundesministeriengesetz 1986: je Tag der Teil, der den Straßenbau nennt; die Kette schließt, ein zweiter Teil mit Straßenbau bricht sie ab."""
+        def teil(nor: str, bez: str, von: str, bis: str | None) -> dict:
+            d = fake_doc(nor, bez, "BGBl. Nr. 76/1986", von, "Bundesministeriengesetz 1986", "", gf.SV_BMG)
+            if bis:
+                d["Data"]["Metadaten"]["Bundesrecht"]["BrKons"]["Ausserkrafttretensdatum"] = bis
+            return d
+        bauten = "Anlage zu § 2 C. BUNDESMINISTERIUM FÜR BAUTEN UND TECHNIK 1. Verwaltung aller Bauten und Liegenschaften des Bundes einschließlich der Angelegenheiten des staatlichen Hochbaues, des Straßenbaues, des Wasserbaues"
+        wirtschaft = "Anlage zu § 2 C. BUNDESMINISTERIUM FÜR WIRTSCHAFTLICHE ANGELEGENHEITEN 1. Angelegenheiten des Wirtschaftsrechts 21. Verwaltung des Straßenbaues, des Wasserbaues"
+        andere = "Anlage zu § 2 D. BUNDESMINISTERIUM FÜR JUSTIZ 1. Angelegenheiten der Justiz"
+        class Q(FakeQuelle):
+            def bestimmungen_am(self, gesetzesnummer, land, datum):
+                if datum < "1987-04-01":
+                    return [teil("NOR_B", "Anl. 2c", "1986-02-21", "1987-03-31"), teil("NOR_J", "Anl. 2d", "1986-02-21", "1987-03-31")]
+                if datum >= "2001-01-01":
+                    return [teil("NOR_J2", "Anl. 2d", "1987-04-01", None)]
+                return [teil("NOR_W", "Anl. 2c", "1987-04-01", "2000-12-31"), teil("NOR_J2", "Anl. 2d", "1987-04-01", None)]
+        q = Q({}, {"NOR_B": bauten, "NOR_W": wirtschaft, "NOR_J": andere, "NOR_J2": andere})
+        offen: list[str] = []
+        aus = gf.sv_bmg_fassungen(q, offen)
+        self.assertEqual(aus[:2], [("NOR_B", "1986-02-21", "1987-03-31", "Bauten und Technik", None), ("NOR_W", "1987-04-01", "2000-12-31", "wirtschaftliche Angelegenheiten", None)])
+        self.assertEqual(offen[:1], ["BMG 1986 Anlage zu § 2: am 2001-01-01 nennen 0 Teile den Straßenbau"])      # die Kette endet, wo kein Teil mehr den Straßenbau nennt: gemeldet, nicht geraten
+        # liefert das RIS für einen Tag nach dem Ende denselben Teil noch einmal, bricht die Kette ab (keine Endlosschleife)
+        class Q2(FakeQuelle):
+            def bestimmungen_am(self, gesetzesnummer, land, datum):
+                return [teil("NOR_W", "Anl. 2c", "1987-04-01", "2000-12-31")]
+        offen = []
+        gf.sv_bmg_fassungen(Q2({}, {"NOR_W": wirtschaft}), offen)
+        self.assertEqual(offen[0], "BMG 1986 NOR_W: Ende 2000-12-31 liegt nicht nach 2001-01-01")
+
     def test_bund_widerspruch_titel(self) -> None:
         """BGBl. II Nr. 366/2005: Kurztitel A 23, Langtitel und Wortlaut A 25 (Kandidat für einen Fehler des RIS): beide Straßen werden gelesen, keine wird geraten."""
         q = sv_bund("20004415", "BGBl. II Nr. 366/2005", "2005-11-08", SV_KT_A23, SV_A23_KOPF, SV_A23_ART1, SV_A23_LANGTITEL,
@@ -2145,6 +2259,7 @@ class TestStrassenverlauf(unittest.TestCase):
         self.assertEqual(v.organ, ("bund", "Verkehr, Innovation und Technologie"))
         self.assertEqual(v.abschnitt_km, ("8,45", "9,20"))
         self.assertEqual(v.laender, ["Oberösterreich"])
+        self.assertIn("Der Kurztitel des RIS nennt A 23, der Langtitel A 25", v.titel_hinweis)       # der Widerspruch bleibt sichtbar
         self.assertEqual(offen, [])
 
     def test_ohne_ausgabetag_und_eingang_ist_offen(self) -> None:
