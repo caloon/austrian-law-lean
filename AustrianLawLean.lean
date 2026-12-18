@@ -493,6 +493,7 @@ import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.EinfriedungPhotovoltaikMonoton
+import AustrianLawLean.Bauordnung.GartenhausGrenzen
 import AustrianLawLean.Bauordnung.GartenhausMonoton
 import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 import AustrianLawLean.BauRG.Bestellung
@@ -697,6 +698,7 @@ import AustrianLawLean.Einfuhr.Zoll
 import AustrianLawLean.EisbBFG.Entschaedigung
 import AustrianLawLean.EisbBFG.Geltung
 import AustrianLawLean.EisbBFG.Schlichtung
+import AustrianLawLean.EisbBFG.ZeitkarteAllaussagen
 import AustrianLawLean.EisbG.Betrieb
 import AustrianLawLean.EisbG.Genehmigung
 import AustrianLawLean.EisbG.Kreuzung
@@ -1114,6 +1116,7 @@ import AustrianLawLean.Fragen.AVRAG
 import AustrianLawLean.Fragen.BankenEinlagen
 import AustrianLawLean.Fragen.Basiskonto
 import AustrianLawLean.Fragen.Bauen
+import AustrianLawLean.Fragen.BauenGrenzen
 import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Baumschutz
@@ -1384,6 +1387,7 @@ import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.Zahlungsdienste
+import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste

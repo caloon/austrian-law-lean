@@ -66,6 +66,8 @@ nach Verfahren unterschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Gartenhaus in den neun Bauordnungen, Querschnitte der Länder (nach Grundfläche) | `grenze_wien`, `ueber_40_qm_immer_bewilligung`, `streifen_10_bis_12`, `frei_obergrenzen`, `hoehe_seite_ohne_einfluss`
+
 namespace AustrianLawLean.Bauordnung.GartenhausGrenzen
 
 open Grundlagen Grundlagen.Bauen
