@@ -575,7 +575,9 @@ import AustrianLawLean.BPGG.UebergangLaenderBPGG
 import AustrianLawLean.BPGG.UebergangNovellenBPGG
 import AustrianLawLean.BPraesWG.Ergebnis
 import AustrianLawLean.BPraesWG.Wahlvorschlag
+import AustrianLawLean.BRPG.AnerkennungAllaussagen
 import AustrianLawLean.BRPG.Pruefung
+import AustrianLawLean.BRPG.WiederholungAllaussagen
 import AustrianLawLean.BRPG.Zugang
 import AustrianLawLean.BSchEG.Anspruch
 import AustrianLawLean.BSchEG.Hoehe
@@ -1129,6 +1131,7 @@ import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Berufsreifepruefung
+import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.Betriebsrat
