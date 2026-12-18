@@ -81,42 +81,42 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Normen „KlGG Wr 1996 §12“, �
 11. 12. 2026): 14 Treffer zu § 12, 4 zu § 13, keiner zu § 14, 22 zu § 16, 48 zu § 8; beim LVwG zu § 14 keiner. Übernommen
 sind nur Rechtssätze, die über den Wortlaut hinausgehen (die Sätze stehen bei den Definitionen unten):
 
-* **VwGH 27. 4. 2004, 2003/05/0032** (`ECLI:AT:VWGH:2004:2003050032.X03`): „Gemäß § 12 Wr. KlGG darf das Ausmaß der
+* **VwGH 27. 4. 2004, 2003/05/0032** (`ECLI:AT:VWGH:2004:2003050032.X03`): »Gemäß § 12 Wr. KlGG darf das Ausmaß der
   bebauten Fläche im Kleingartengebiet für ganzjähriges Wohnen nicht mehr als 50 m2 betragen. Im vorliegenden Fall wäre
   daher die Möglichkeit einer Umwidmung notwendig, nach der eine Vergrößerung der zulässigerweise bebaubaren Fläche
   einträte. Eine solche Möglichkeit ist dem Wr. KlGG jedoch fremd (vgl. zu den zulässigen Inhalten des Bebauungsplanes § 3
-  Wr. KlGG).“ Satz: `plan_erhoeht_nie`.
-* **VwGH 11. 5. 2010, 2009/05/0036** (`ECLI:AT:VWGH:2010:2009050036.X02`): „Gemäß § 13 Abs. 2 Wr KlGG 1996 ist die
+  Wr. KlGG).« Satz: `plan_erhoeht_nie`.
+* **VwGH 11. 5. 2010, 2009/05/0036** (`ECLI:AT:VWGH:2010:2009050036.X02`): »Gemäß § 13 Abs. 2 Wr KlGG 1996 ist die
   höchstzulässige Gesamtkubatur eines Kleingartenwohnhauses vom anschließenden Gelände, wie es nach dem Bauvorhaben zum
   Zeitpunkt der Bauführung vorhanden sein wird […], zu bemessen. Der oberste Abschluss dieses Gebäudes ist vom
   verglichenen Gelände aus zu berechnen. Da somit sowohl die Bemessung der Gesamtkubatur als auch die Berechnung des
   obersten Abschlusses des Kleingartenwohnhauses von der - allenfalls erst zu schaffenden - Geländehöhe abhängen, kann eine
   Verletzung des Nachbarrechtes […] auch dann vorliegen, wenn unzulässige Geländeveränderungen vorgenommen worden bzw.
-  geplant sind.“
+  geplant sind.«
 * **VwGH 15. 3. 2011, 2008/05/0024** (`ECLI:AT:VWGH:2011:2008050024.X03`): Die Regelung des § 16 Abs 2 erster Satz
-  „bedeutet aber nicht, dass ein insbesondere auf Grund seiner eigenen Dimension oder Situierung unzulässiger Bau durch
-  solche flankierenden Maßnahmen zulässig gemacht werden könnte.“ **VwGH 27. 8. 2014, 2013/05/0043**
-  (`ECLI:AT:VWGH:2014:2013050043.X04`): „Mit anderen Worten, es ist nicht zulässig, die Höhenlage zu verändern, um dann eine
-  Baulichkeit herzustellen, die an diese veränderte Höhenlage angepasst ist.“ **VwGH 28. 2. 2012, 2009/05/0318**
-  (`ECLI:AT:VWGH:2012:2009050318.X03`), unter Hinweis auf 2008/05/0024: „dass Geländeveränderungen dann nicht zulässig
+  »bedeutet aber nicht, dass ein insbesondere auf Grund seiner eigenen Dimension oder Situierung unzulässiger Bau durch
+  solche flankierenden Maßnahmen zulässig gemacht werden könnte.« **VwGH 27. 8. 2014, 2013/05/0043**
+  (`ECLI:AT:VWGH:2014:2013050043.X04`): »Mit anderen Worten, es ist nicht zulässig, die Höhenlage zu verändern, um dann eine
+  Baulichkeit herzustellen, die an diese veränderte Höhenlage angepasst ist.« **VwGH 28. 2. 2012, 2009/05/0318**
+  (`ECLI:AT:VWGH:2012:2009050318.X03`), unter Hinweis auf 2008/05/0024: »dass Geländeveränderungen dann nicht zulässig
   sind bzw. der Beurteilung der Zulässigkeit eines Kleingartenwohnhauses nicht zugrunde zu legen sind, wenn diese
   Geländeveränderungen erst die Zulässigkeit eines auf Grund seiner Dimension oder Situierung ansonsten unzulässigen Baues
-  herbeiführen würden.“ In der Sache bestätigt (nicht mit diesem Satz) in VwGH 2. 2. 2026, Ra 2024/05/0110 (`ECLI:AT:VWGH:2026:RA2024050110.L02`, wie Ra 2020/05/0026):
-  „Geländeveränderungen im Sinne des § 16 Abs. 2 erster Satz leg. cit. sind als flankierende Maßnahmen für eine zulässige
-  Baulichkeit, also eine, die jedenfalls auch § 15 Abs. 1 letzter Satz Wr KlGG 1996 entspricht, erlaubt“. Satz:
+  herbeiführen würden.« In der Sache bestätigt (nicht mit diesem Satz) in VwGH 2. 2. 2026, Ra 2024/05/0110 (`ECLI:AT:VWGH:2026:RA2024050110.L02`, wie Ra 2020/05/0026):
+  »Geländeveränderungen im Sinne des § 16 Abs. 2 erster Satz leg. cit. sind als flankierende Maßnahmen für eine zulässige
+  Baulichkeit, also eine, die jedenfalls auch § 15 Abs. 1 letzter Satz Wr KlGG 1996 entspricht, erlaubt«. Satz:
   `aufschuettung_hilft_nie`.
-* **VwGH 3. 5. 2011, 2009/05/0012** (`ECLI:AT:VWGH:2011:2009050012.X06`): „Die Auffassung, dass dann, wenn die
+* **VwGH 3. 5. 2011, 2009/05/0012** (`ECLI:AT:VWGH:2011:2009050012.X06`): »Die Auffassung, dass dann, wenn die
   Vorschriften über die höchstzulässige bebaubare Fläche, das Volumen und die Bauhöhe eingehalten sind, ein Bau jedenfalls
   errichtet werden dürfte, ist verfehlt. Auch dann, wenn alle diese Bestimmungen eingehalten sind, der Bau aber § 15 Wr
-  KlGG 1996 widerspricht, ist er unzulässig und von der Behörde gemäß § 8 Abs. 6 Wr KlGG 1996 zu untersagen“. Satz:
+  KlGG 1996 widerspricht, ist er unzulässig und von der Behörde gemäß § 8 Abs. 6 Wr KlGG 1996 zu untersagen«. Satz:
   `grenzen_reichen_nicht`; deshalb ist das Gesamtergebnis `zulaessigkeit` eine `Wertung` und nie bloß „Grenzen
   eingehalten“.
 * **VwGH 4. 3. 2008, 2005/05/0316** (`ECLI:AT:VWGH:2008:2005050316.X01`) zu einem Holzanbau von 10,87 m² an der
   Nordseite eines Kleingartenhauses (nach dem Vorbringen der Beschwerdeführerin teils offene Fahrradunterstellung, teils
   etwa 5 m² große Holzhütte ohne Strom und Heizung; das Gericht prüfte den Anbau am Maßstab der Nebengebäude und hielt
-  fest, dass er nicht zwei selbstständige Nebengebäude sei und die Zwischenwand daher ohne Belang): „Entscheidend ist allein, dass die 5 m2-Grenze jedenfalls überschritten wird, sodass, auch wenn
+  fest, dass er nicht zwei selbstständige Nebengebäude sei und die Zwischenwand daher ohne Belang): »Entscheidend ist allein, dass die 5 m2-Grenze jedenfalls überschritten wird, sodass, auch wenn
   Nebengebäude und Nebengebäude zur Unterbringung von Fahrrädern auf Grund Nichtaufzählung in § 8 Wr KlGG nicht
-  bewilligungspflichtig sind, eine Unzulässigkeit […] gegeben ist“. Satz: `schuppen_1087`; *bewilligungsfrei heißt nicht
+  bewilligungspflichtig sind, eine Unzulässigkeit […] gegeben ist«. Satz: `schuppen_1087`; *bewilligungsfrei heißt nicht
   zulässig* steht in `WKlG.Verfahren`.
 
 ## Befunde
@@ -295,7 +295,7 @@ theorem flaeche_zulaessig_gdw (k : Kleingarten) (b : Nat) :
       Nat.le_min, Bool.false_eq_true, and_true] <;> omega
 
 /-- **Rechtsprechungssatz (VwGH 27. 4. 2004, 2003/05/0032), ausgewiesen:** Der Bebauungsplan kann die bebaubare Fläche über
-    § 12 Abs 1 und 2 hinaus nicht vergrößern („Eine solche Möglichkeit ist dem Wr. KlGG jedoch fremd“); im Modell: Für jede
+    § 12 Abs 1 und 2 hinaus nicht vergrößern (»Eine solche Möglichkeit ist dem Wr. KlGG jedoch fremd«); im Modell: Für jede
     Festsetzung im Plan bleibt die zulässige Fläche höchstens die gesetzliche Grenze. Der Satz entfaltet nur das Minimum in
     `zulaessigeFlaeche`; die Rechtsaussage steckt in der Definition. -/
 theorem plan_erhoeht_nie (k : Kleingarten) : zulaessigeFlaeche k ≤ hoechstflaeche k.gebiet := by
@@ -523,6 +523,24 @@ theorem huette_freigrenze :
     huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, true, false, false⟩ = false := by
   decide
 
+/-- **Beispiele (Gerätehütte, die übrigen Merkmale des § 12 Abs 4 einzeln):** Eine Hütte, die in allem anderen Abs 4
+    erfüllt (4 m², 2 m, fensterlos), fällt nicht darunter, wenn sie nicht freistehend ist (Satz „freistehendes … Nebengebäude“)
+    oder wenn sie unterkellert ist („nicht unterkellertes“). Zusammen mit `huette_freigrenze` ändert jedes der fünf Merkmale
+    für sich das Ergebnis (die Kubatur gehört nicht dazu). -/
+theorem huette_freistehend_unterkellert :
+    huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, true, true, false⟩ = true ∧
+    huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, false, true, false⟩ = false ∧
+    huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, true, true, true⟩ = false := by
+  decide
+
+/-- **Beispiel (Kleingartenwohnhaus braucht einen Aufenthaltsraum, § 2 Abs 8):** Im Gebiet für ganzjähriges Wohnen ist ein
+    Gebäude für ständiges Wohnen mit Aufenthaltsraum ein Kleingartenwohnhaus, dasselbe ohne Aufenthaltsraum keine zulässige
+    Art (Wohnen ohne Aufenthaltsraum; **Lesart**: § 2 Abs 8 verlangt „zumindest einen Aufenthaltsraum“). -/
+theorem wohnhaus_ohne_aufenthaltsraum :
+    art .ganzjaehrigesWohnen ⟨true, true, quadratmeter 50, 550, kubikmeter 265⟩ = .kleingartenwohnhaus ∧
+    art .ganzjaehrigesWohnen ⟨false, true, quadratmeter 50, 550, kubikmeter 265⟩ = .keineZulaessigeArt := by
+  decide
+
 /-- Grenzen des § 2 Abs 9 beidseitig: 5 m² und 3 m sind ein Nebengebäude, 5 m² und 1 cm² oder 3,01 m nicht, am Beispiel
     mit Aufenthaltsraum ebenfalls nicht. -/
 theorem nebengebaeude_grenzen :
@@ -615,8 +633,8 @@ def grenzenFestgestellt (k : Kleingarten) (v : Vorhaben) : Bool := (maengel k v)
     Äußere den Charakter des Gebiets wahrt und der Höhenlage möglichst angepasst ist (§ 15 Abs 1), ob Geländeveränderungen
     und befestigte Flächen nur im unbedingt erforderlichen Ausmaß vorliegen (§ 16 Abs 2 erster Satz) und was unter „Nicht
     modelliert“ steht (etwa § 14 Abs 1 und 2, § 15 Abs 2 bis 9). Die ersten beiden sind Rechtsfragen (VwGH 27. 8. 2014,
-    2013/05/0043, `ECLI:AT:VWGH:2014:2013050043.X05`: „stellen Rechtsfragen dar, die nicht mit Sachverständigenbeweis zu
-    klären sind“). `ja` heißt also nur: im Modell zulässig, wenn der Aufrufer die übrigen Anforderungen bejaht. -/
+    2013/05/0043, `ECLI:AT:VWGH:2014:2013050043.X05`: »stellen Rechtsfragen dar, die nicht mit Sachverständigenbeweis zu
+    klären sind«). `ja` heißt also nur: im Modell zulässig, wenn der Aufrufer die übrigen Anforderungen bejaht. -/
 def zulaessigkeit (k : Kleingarten) (v : Vorhaben) (uebrige : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (grenzenFestgestellt k v)) uebrige
 
@@ -765,11 +783,11 @@ theorem wohnhaus_sollgarten :
     Bezugspunkt; `vorher`: Gelände vor dem Bau, `nachher`: nach der Geländeveränderung). Nicht Teil von `maengel`.
     * Passt das Gebäude über beiden Geländen oder über keinem, steht das Ergebnis fest.
     * Passt es nur über dem veränderten Gelände (eine Aufschüttung würde es erst zulässig machen), `nein`: Solche
-      Geländeveränderungen sind „der Beurteilung der Zulässigkeit eines Kleingartenwohnhauses nicht zugrunde zu legen“
+      Geländeveränderungen sind »der Beurteilung der Zulässigkeit eines Kleingartenwohnhauses nicht zugrunde zu legen«
       (VwGH 2009/05/0318) und können einen unzulässigen Bau nicht „zulässig gemacht werden“ lassen (VwGH 2008/05/0024).
     * Passt es nur über dem ursprünglichen Gelände (Abgrabung), entscheidet die Wertung `gelaendeZulaessig`: Ist die
-      Geländeveränderung zulässig, zählt das Gelände, „wie es nach dem Bauvorhaben zum Zeitpunkt der Bauführung vorhanden sein
-      wird“ (VwGH 2009/05/0036), sonst das ursprüngliche (**Lesart** für diesen Zweig); offen bleibt offen. -/
+      Geländeveränderung zulässig, zählt das Gelände, »wie es nach dem Bauvorhaben zum Zeitpunkt der Bauführung vorhanden sein
+      wird« (VwGH 2009/05/0036), sonst das ursprüngliche (**Lesart** für diesen Zweig); offen bleibt offen. -/
 def hoeheEingehalten (grenze oberkante vorher nachher : Nat) (gelaendeZulaessig : Wertung) : Wertung :=
   let mitNachher := decide (oberkante - nachher ≤ grenze)
   let mitVorher := decide (oberkante - vorher ≤ grenze)
