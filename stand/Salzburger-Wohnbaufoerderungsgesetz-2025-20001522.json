@@ -1,0 +1,93 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001522",
+  "indizes": [
+    "20 Förderungs- und Fondswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40028949",
+      "hash": "sha256:f11df598c4183cd95ef1e8d78a8062d31977766f708422bb408e034c7b223266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40028950",
+      "hash": "sha256:746c0710886aaea08acfdd1bc72e4f976f90e2d11d415eb901869d07f0af5de5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40028952",
+      "hash": "sha256:e0015b5abdba244a9c3e25936f055f6d1ea4f0369d6f4cf89c44a1b691a8525b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40028955",
+      "hash": "sha256:0e229b41e422fac7c0abad620a740e591bd290938bd1315bef394fcee25afe63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40028962",
+      "hash": "sha256:1c2fdd7567c666058bc5309317adc199c40a45942ce5711cce0a393b7f2f39ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40028963",
+      "hash": "sha256:20d38855df837f46f64d7e7afe0276ca4d044473c1ea668aa01d7059c5e17317",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

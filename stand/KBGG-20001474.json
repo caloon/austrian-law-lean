@@ -847,6 +847,14 @@
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
       ],
       "notiz": "RS0042656 (ZPO § 502, klare Regelung, keine erhebliche Rechtsfrage): kein Bezug zum Partnerschaftsbonus, Modell unverändert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KBGG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
     }
   ]
 }
