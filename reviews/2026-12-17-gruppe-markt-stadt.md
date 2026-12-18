@@ -259,4 +259,4 @@ Der Review (`reviews/2026-12-17-gruppe-markt-stadt-review.md`, mit Anhang der La
 
 ## Nachprüfung und Gate (18. 12. 2026)
 
-Nachprüfung (`-review-2.md`): alle 18 Befunde behoben oder als Entscheidung benannt; drei Soll-Punkte danach behoben (Vorspann der Abweichungsseiten nennt Bundes- oder Landesgesetzblatt, zwei Sätze auf der Seite Purbach/Neufeld, Zählung der fehlenden Eingänge 10 statt 11). Volles Gate vor diesen Korrekturen grün (19 Spalten 0); danach erneut, siehe Commit.
+Nachprüfung (`-review-2.md`): alle 18 Befunde behoben oder als Entscheidung benannt; drei Soll-Punkte danach behoben (Vorspann der Abweichungsseiten nennt Bundes- oder Landesgesetzblatt, zwei Sätze auf der Seite Purbach/Neufeld, Zählung der fehlenden Eingänge 10 statt 11). Volles Gate vor diesen Korrekturen grün (19 Spalten 0), danach erneut grün (19 Spalten 0, mit Negativkontrollen wegen `site/build.py`).
