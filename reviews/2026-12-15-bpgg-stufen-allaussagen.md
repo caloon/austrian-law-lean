@@ -59,3 +59,13 @@ Keine Funde. Grenzwerte, Minutenumrechnungen, Beträge 2026 und die sachlichen A
    * **Tatsächliche Aussage im Lean-Code:** `pflegegeld_2026_monoton` beweist `Staffel betraege2026` („fallen nicht“, `≤`), nicht strenges Steigen (`Treppe`). Im konkreten Fall (592,60 € → 888,50 €) steigen die Beträge zwar tatsächlich, der Verweis in Klammern trägt aber nur „fallen nicht“ (für echtes Steigen wäre `BPGG.Anpassung.treppe_grundbetraege.2` mit `betrag_streng_mono_stufe` der passende Beleg).
 
 Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 3, Klasse 4: 2
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| 3.1 (`pflegegeld_2026_monoton` als „Treppe“) | Kopf sagt jetzt „Die Beträge 2026 fallen nie (`pflegegeld_2026_monoton`)“; dass sie mit mindestens 10 Cent Abstand steigen, ist `Anpassung.treppe_grundbetraege`, angewandt im Beispiel nach `betrag_streng_mono_stufe`. |
+| 3.2 (`stufe_s7_gdw` ohne die Voraussetzung des sechsmonatigen Bedarfs) | Befund lautet jetzt „Bei voraussichtlich sechsmonatigem Bedarf über 180 Stunden entscheidet nur das Merkmal“ und nennt `keine_stufe_gdw` für den Fall ohne sechsmonatigen Bedarf. |
+| 3.3 (`pflegegeld_monoton` als „nur durch mehr Stufe“) | Befund heißt jetzt „Mehr Bedarf und mehr Merkmale bringen nie weniger Pflegegeld“ und sagt „nicht weniger“, nicht „mehr“. |
+| 4.1 (fehlende Beispiele) | Beispiele ergänzt: `betrag betraege2026 .keine = 0`, Stufe 3 gegen Stufe 4 streng, 10 801 Minuten ohne Merkmal Stufe 4, mit unkoordinierbarer Betreuung Stufe 6, `jahresbetrag` im Beispiel zu `pflegegeld_monoton`, strenge Aussage für 2026 aus `treppe_grundbetraege`. |
+| 4.2 (Frage: „steigen“) | Antwort sagt jetzt „die Beträge 2026 fallen von Stufe zu Stufe nie“. |
