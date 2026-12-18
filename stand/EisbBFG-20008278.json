@@ -58,7 +58,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EisbBFG/Entschaedigung.lean",
-        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+        "AustrianLawLean/EisbBFG/ZeitkarteAllaussagen.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean",
+        "AustrianLawLean/Fragen/Zeitkarte.lean"
       ]
     },
     {
@@ -72,7 +74,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EisbBFG/Entschaedigung.lean",
-        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+        "AustrianLawLean/EisbBFG/ZeitkarteAllaussagen.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean",
+        "AustrianLawLean/Fragen/Zeitkarte.lean"
       ]
     },
     {
@@ -128,7 +132,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EisbBFG/Entschaedigung.lean",
-        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+        "AustrianLawLean/EisbBFG/ZeitkarteAllaussagen.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean",
+        "AustrianLawLean/Fragen/Zeitkarte.lean"
       ]
     },
     {

@@ -48,25 +48,25 @@ Zitate:
 Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §8" --gericht Vwgh --text`, 11. 12. 2026): 48 Rechtssätze. Übernommen:
 
 * **VwGH 11. 5. 2010, 2009/05/0006** (`ECLI:AT:VWGH:2010:2009050006.X01`; gleichlautend VwGH 31. 3. 2008, 2005/05/0328,
-  `ECLI:AT:VWGH:2008:2005050328.X02`): „Das Baubewilligungsverfahren nach § 8 Wr. KlGG ist dadurch gekennzeichnet, dass
+  `ECLI:AT:VWGH:2008:2005050328.X02`): »Das Baubewilligungsverfahren nach § 8 Wr. KlGG ist dadurch gekennzeichnet, dass
   nach Vorlage der geforderten Unterlagen entweder die Ausführung gemäß § 8 Abs. 6 Wr. KlGG untersagt bzw. die Bewilligung
   bei Einschreiten von Nachbarn versagt (§ 8 Abs. 8 KlGG) wird oder das Vorhaben "als gemäß § 70 der Wr. BauO bewilligt"
   (§ 8 Abs. 10 Wr. KlGG) gilt. Ein über die Prüfung der Unterlagen hinausgehendes Beweisverfahren oder eine Verhandlung ist
-  nicht vorgesehen.“ Gestalt von `Ausgang` (drei Ausgänge, dazu `schwebend`, `unvollstaendig` und `unwirksam`).
-* **VwGH 26. 2. 2009, 2006/05/0265** (`ECLI:AT:VWGH:2009:2006050265.X01`): Die Zustimmung des Grundeigentümers „muss zudem
+  nicht vorgesehen.« Gestalt von `Ausgang` (drei Ausgänge, dazu `schwebend`, `unvollstaendig` und `unwirksam`).
+* **VwGH 26. 2. 2009, 2006/05/0265** (`ECLI:AT:VWGH:2009:2006050265.X01`): Die Zustimmung des Grundeigentümers »muss zudem
   jedenfalls zu Beginn und am Ende des dreimonatigen Zeitraums nach § 8 Abs. 6 leg. cit. liquid sein, das heißt sie muss
   zu diesen Zeitpunkten unzweifelhaft vorliegen. Liegt die Zustimmung des Grundeigentümers oder eines
   Grundmiteigentümers im Zeitpunkt der Vorlage der Baupläne nicht vor oder ist sie bei Beendigung des dreimonatigen
-  Zeitraums nicht mehr gegeben, erscheinen die vorgelegten Baupläne als nicht (mehr) vollständig.“ Der Rechtssatz betrifft
-  eine ältere Fassung („Gemäß § 8 Abs. 2 Z. 1 Wr KlGG sind die der Behörde vorzulegenden Baupläne vom Grundeigentümer zu
-  unterfertigen.“); die geltende Fassung verlangt die Zustimmung in Z 1a. Die Übertragung auf Z 1a ist **Analogie**. Satz:
+  Zeitraums nicht mehr gegeben, erscheinen die vorgelegten Baupläne als nicht (mehr) vollständig.« Der Rechtssatz betrifft
+  eine ältere Fassung (»Gemäß § 8 Abs. 2 Z. 1 Wr KlGG sind die der Behörde vorzulegenden Baupläne vom Grundeigentümer zu
+  unterfertigen.«); die geltende Fassung verlangt die Zustimmung in Z 1a. Die Übertragung auf Z 1a ist **Analogie**. Satz:
   `zustimmung_am_fristende`.
-* **VwGH 15. 3. 2011, 2008/05/0024** (`ECLI:AT:VWGH:2011:2008050024.X01`): „Auch bewilligungsfreie Bauführungen in
-  Kleingärten sind nämlich, wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig“; ebenso VwGH 13. 4. 2010,
-  2008/05/0133 (`ECLI:AT:VWGH:2010:2008050133.X03`): „Auch bewilligungsfreie Bauführungen können das Größenausmaß des
-  § 12 Abs. 1 Wr KlGG 1996 überschreiten und zu einem bauvorschriftswidrigen Zustand führen“, und VwGH 4. 3. 2008,
-  2005/05/0316 (`ECLI:AT:VWGH:2008:2005050316.X01`, Holzanbau mit 10,87 m², als Nebengebäude geprüft; der Rechtssatz nennt Nebengebäude „auf Grund
-  Nichtaufzählung in § 8 Wr KlGG nicht bewilligungspflichtig“). Satz: `bewilligungsfrei_aber_unzulaessig`.
+* **VwGH 15. 3. 2011, 2008/05/0024** (`ECLI:AT:VWGH:2011:2008050024.X01`): »Auch bewilligungsfreie Bauführungen in
+  Kleingärten sind nämlich, wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig«; ebenso VwGH 13. 4. 2010,
+  2008/05/0133 (`ECLI:AT:VWGH:2010:2008050133.X03`): »Auch bewilligungsfreie Bauführungen können das Größenausmaß des
+  § 12 Abs. 1 Wr KlGG 1996 überschreiten und zu einem bauvorschriftswidrigen Zustand führen«, und VwGH 4. 3. 2008,
+  2005/05/0316 (`ECLI:AT:VWGH:2008:2005050316.X01`, Holzanbau mit 10,87 m², als Nebengebäude geprüft; der Rechtssatz nennt Nebengebäude »auf Grund
+  Nichtaufzählung in § 8 Wr KlGG nicht bewilligungspflichtig«). Satz: `bewilligungsfrei_aber_unzulaessig`.
 
 ## Befunde
 
@@ -100,7 +100,7 @@ Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §8" --gericht Vwgh --text`, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 7, 8, 11 Wiener Kleingartengesetz 1996, VwGH 2009/05/0006, 2006/05/0265, 2008/05/0024 | `einwendungsfrist_nicht_frueher`, `zustimmung_am_fristende`, `bewilligungsfrei_aber_unzulaessig`, `ausgang_grenzen`
+-- Modultabelle: §§ 4, 7, 8, 11 Wiener Kleingartengesetz 1996, VwGH 2009/05/0006, 2006/05/0265, 2008/05/0024 | `einwendungsfrist_nicht_frueher`, `bewilligungsfrei_aber_unzulaessig`, `ausgang_grenzen`
 
 namespace AustrianLawLean.WKlG.Verfahren
 
@@ -146,8 +146,8 @@ def verfahren (g : Gebiet) : Baufuehrung → Verfahren
   | .gemeinschaftsanlage => .bauordnungFuerWien
   | .sonstige => .wederBewilligungNochAnzeige
 
-/-- **Rechtsprechungssatz (VwGH 15. 3. 2011, 2008/05/0024: „Auch bewilligungsfreie Bauführungen in Kleingärten sind nämlich,
-    wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig“):** Ein Nebengebäude von 5 m² neben dem
+/-- **Rechtsprechungssatz (VwGH 15. 3. 2011, 2008/05/0024: »Auch bewilligungsfreie Bauführungen in Kleingärten sind nämlich,
+    wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig«):** Ein Nebengebäude von 5 m² neben dem
     Mustervorhaben (dessen bebaute Fläche schon 35 m² ist) braucht weder Bewilligung noch Bauanzeige und ist doch unzulässig,
     bei jeder Wertung der übrigen Anforderungen. Ebenso (Anwendung, mit der Lesart in `verfahren`) der Schuppen mit 10,87 m² ohne Aufenthaltsraum (Übertragung des Maßstabs von 2005/05/0316, Lesart). -/
 theorem bewilligungsfrei_aber_unzulaessig (w : AustrianLawLean.Grundlagen.Wertung.Wertung) :
@@ -304,15 +304,24 @@ inductive Ausgang
   | unwirksam
   deriving DecidableEq, Repr
 
-/-- Der Ausgang am `stichtag` (nach seinem Ende, gezählt in ganzen Tagen). Reihenfolge: fehlende Zustimmung, rechtskräftige
-    Untersagung oder Versagung, Unwirksamkeit nach Abs 13, dann die Bewilligungsfiktion des Abs 10, sobald beide Fristen
-    abgelaufen sind und keine Einwendung anhängig ist; sonst `schwebend`. **Lesart:** Die Fiktion tritt mit dem Tag nach dem
-    Ende der späteren Frist ein; dass die spätere die Nachbarfrist ist, zeigt `einwendungsfrist_nicht_frueher`. Ebenfalls
-    **Lesart**: Wird die Einreichung nach Abs 13 unwirksam, entfällt auch eine schon eingetretene Bewilligungsfiktion. -/
+/-- Der Ausgang am `stichtag` (nach seinem Ende, gezählt in ganzen Tagen). **Lesart:** Das Fristende ist kalendarisch ohne Verschiebung
+    gerechnet (`untersagungsfristEnde`, `plusMonate`); fällt es auf einen Samstag, Sonntag oder Feiertag, verschiebt das Modell es nicht
+    (§ 33 Abs 2 AVG, siehe Kopf, „Nicht modelliert“). Reihenfolge: rechtskräftige Untersagung oder
+    Versagung (**Lesart**: sie gehen einer fehlenden Zustimmung vor, denn der Bescheid steht fest), fehlende Zustimmung, Unwirksamkeit
+    nach Abs 13, dann die Bewilligungsfiktion des Abs 10, sobald beide Fristen abgelaufen sind und keine Einwendung
+    anhängig ist; sonst `schwebend`. **Lesart:** Die Fiktion tritt mit dem Tag nach dem Ende der späteren Frist ein; dass die
+    spätere die Nachbarfrist ist, zeigt `einwendungsfrist_nicht_frueher`. Ebenfalls **Lesart**: Wird die Einreichung nach
+    Abs 13 unwirksam, entfällt auch eine schon eingetretene Bewilligungsfiktion. **Vereinfachung (VwGH 2006/05/0265):** Die
+    Zustimmung bei der Vorlage fehlt, sobald sie fehlt, `unvollstaendig` gilt dann an jedem Stichtag; die Zustimmung am Ende
+    des dreimonatigen Zeitraums (`untersagungsfristEnde`) ist erst von diesem Tag an maßgeblich, davor bleibt der Ausgang
+    `schwebend`, auch wenn `zustimmungBeiFristende` schon `false` ist (der Rechtssatz, wörtlich im Kopf, knüpft an die Vorlage und an
+    die Beendigung des dreimonatigen Zeitraums an und sagt ‚jedenfalls‘ zu diesen Zeitpunkten; ob eine schon vorher
+    zurückgezogene Zustimmung früher schadet, sagt er nicht, darum bis dahin `schwebend` und nicht schon `unvollstaendig`). -/
 def ausgang (e : Einreichung) (stichtag : Datum) : Ausgang :=
-  if !(e.zustimmungBeiVorlage && e.zustimmungBeiFristende) then .unvollstaendig
-  else if e.untersagt then .untersagt
+  if e.untersagt then .untersagt
   else if e.einwendungen = .versagung then .versagt
+  else if !e.zustimmungBeiVorlage
+      || (!e.zustimmungBeiFristende && !lt stichtag (untersagungsfristEnde e.vorlage)) then .unvollstaendig
   else if !einreichungWirksam e.vorlage stichtag e.baubeginn e.vollendung then .unwirksam
   else match e.baubeginn with
     | none => .schwebend
@@ -337,19 +346,71 @@ theorem ausgang_grenzen :
 
 /-- **Rechtsprechungssatz (VwGH 26. 2. 2009, 2006/05/0265; Analogie: zur Unterfertigung nach § 8 Abs 2 Z 1 alter Fassung,
     übertragen auf die Zustimmung nach Z 1a):** Die Zustimmung des Grundeigentümers muss am Anfang und am Ende
-    der Dreimonatsfrist vorliegen; zieht der Miteigentümer sie vor dem Fristende zurück, gilt der Bau nie als bewilligt,
-    gleich wann man fragt. Für jede Einreichung und jeden Stichtag. *Ausgewiesen:* folgt aus der ersten Zeile von `ausgang`;
-    die Rechtsaussage steckt dort. -/
+    der Dreimonatsfrist vorliegen. Fehlt sie bei der Vorlage, oder fehlt sie am Ende der Frist (am letzten Tag und danach),
+    gilt der Bau nie als bewilligt: Für jede Einreichung ohne rechtskräftige Untersagung oder Versagung und jeden Stichtag ab
+    dem Fristende. *Ausgewiesen:* folgt aus den ersten Zeilen von `ausgang`; die Rechtsaussage steckt dort. -/
 theorem zustimmung_am_fristende (e : Einreichung) (stichtag : Datum)
+    (hu : e.untersagt = false) (hv : e.einwendungen ≠ .versagung)
+    (hf : lt stichtag (untersagungsfristEnde e.vorlage) = false)
     (h : e.zustimmungBeiVorlage = false ∨ e.zustimmungBeiFristende = false) :
     ausgang e stichtag = .unvollstaendig := by
-  rcases h with h | h <;> simp [ausgang, h]
+  have hv' : (e.einwendungen = .versagung) = False := by simp [hv]
+  rcases h with h | h <;> simp [ausgang, hu, hv', hf, h]
 
-/-- Beispiel dazu: Die Muster-Einreichung ohne Zustimmung am Fristende oder bei der Vorlage ist am 1. 8. 2027 unvollständig. -/
+/-- Beispiel dazu: Die Muster-Einreichung ohne Zustimmung am Fristende oder bei der Vorlage ist am 1. 8. 2027 unvollständig;
+    ohne Zustimmung am Fristende gilt das schon am letzten Tag der Frist (15. 6. 2027), nicht aber am Tag davor. -/
 example :
     ausgang { mustereinreichung with zustimmungBeiFristende := false } ⟨2027, 8, 1⟩ = .unvollstaendig ∧
-    ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 8, 1⟩ = .unvollstaendig :=
-  ⟨zustimmung_am_fristende _ _ (Or.inr rfl), zustimmung_am_fristende _ _ (Or.inl rfl)⟩
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 8, 1⟩ = .unvollstaendig ∧
+    ausgang { mustereinreichung with zustimmungBeiFristende := false } ⟨2027, 6, 15⟩ = .unvollstaendig ∧
+    ausgang { mustereinreichung with zustimmungBeiFristende := false } ⟨2027, 6, 14⟩ = .schwebend := by
+  decide
+
+/-- **Satz (Zustimmung fehlt schon bei der Vorlage):** Fehlt die Zustimmung des Grundeigentümers bei der Vorlage, ist die
+    Einreichung ohne rechtskräftige Untersagung oder Versagung an **jedem** Stichtag `unvollstaendig`, auch vor dem Ende des
+    dreimonatigen Zeitraums (Analogie zu VwGH 2006/05/0265 wie oben). *Ausgewiesen:* folgt aus den ersten Zeilen von `ausgang`. -/
+theorem zustimmung_bei_vorlage_fehlt (e : Einreichung) (stichtag : Datum)
+    (hu : e.untersagt = false) (hv : e.einwendungen ≠ .versagung) (h : e.zustimmungBeiVorlage = false) :
+    ausgang e stichtag = .unvollstaendig := by
+  have hv' : (e.einwendungen = .versagung) = False := by simp [hv]
+  simp [ausgang, hu, hv', h]
+
+/-- Beispiel dazu: ohne Zustimmung bei der Vorlage schon am Tag der Vorlage (15. 3. 2027) unvollständig. -/
+example : ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 3, 15⟩ = .unvollstaendig :=
+  zustimmung_bei_vorlage_fehlt _ _ rfl (by decide) rfl
+
+/-- **Satz (vor dem Fristende noch offen, Vereinfachung zu VwGH 2006/05/0265):** Vor dem Ende des dreimonatigen Zeitraums
+    ist die Einreichung, deren Zustimmung bei der Vorlage vorlag, nicht schon wegen einer am Ende fehlenden Zustimmung
+    `unvollstaendig`, sondern `schwebend` (ohne Untersagung, Versagung und solange sie wirksam ist, ohne Baubeginn). Für
+    jede Vorlage und jeden Stichtag vor dem Fristende. *Ausgewiesen:* folgt aus der Definition von `ausgang`. -/
+theorem fehlende_zustimmung_vor_fristende_schwebend (v : Datum) (stichtag : Datum) (ew : Einwendungen) (kb : Bool)
+    (hew : ew ≠ .versagung)
+    (hf : lt stichtag (untersagungsfristEnde v) = true)
+    (hw : einreichungWirksam v stichtag none none = true) :
+    ausgang ⟨v, true, false, none, none, false, ew, kb⟩ stichtag = .schwebend := by
+  have hew' : (ew = .versagung) = False := by simp [hew]
+  simp [ausgang, hew', hf, hw]
+
+/-- Die Annahmen des Satzes sind erfüllbar: Vorlage 15. 3. 2027, Stichtag 14. 6. 2027, keine Einwendung. -/
+example : ausgang ⟨⟨2027, 3, 15⟩, true, false, none, none, false, .keine, true⟩ ⟨2027, 6, 14⟩ = .schwebend :=
+  fehlende_zustimmung_vor_fristende_schwebend ⟨2027, 3, 15⟩ ⟨2027, 6, 14⟩ .keine true (by decide) (by decide) (by decide)
+
+/-- **Satz (Bescheid vor fehlender Zustimmung):** Eine rechtskräftige Untersagung nach Abs 6 geht jeder fehlenden Zustimmung
+    vor, eine rechtskräftige Versagung nach Abs 8 ebenso, sofern nicht schon untersagt ist (**Lesart**: der Bescheid steht
+    fest, auch wenn die Unterlagen als unvollständig gälten). Für jede Einreichung und jeden Stichtag. *Ausgewiesen:* folgt
+    aus den ersten beiden Zweigen von `ausgang`. -/
+theorem bescheid_vor_zustimmung (e : Einreichung) (stichtag : Datum) :
+    (e.untersagt = true → ausgang e stichtag = .untersagt) ∧
+    (e.untersagt = false → e.einwendungen = .versagung → ausgang e stichtag = .versagt) := by
+  refine ⟨fun h => by simp [ausgang, h], fun h h' => by simp [ausgang, h, h']⟩
+
+/-- Beispiel dazu: Ohne Zustimmung bei der Vorlage ist die Muster-Einreichung `untersagt` bzw. `versagt`, wenn der Bescheid
+    ergangen ist, sonst `unvollstaendig`. -/
+example :
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false, untersagt := true } ⟨2027, 8, 1⟩ = .untersagt ∧
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false, einwendungen := .versagung } ⟨2027, 8, 1⟩ = .versagt ∧
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 8, 1⟩ = .unvollstaendig := by
+  decide
 
 /-- **Satz (Bauen auf Risiko):** Wer am Tag der Vorlage beginnt (§ 8 Abs 4 erlaubt es), hat am Ende des dritten Monats noch
     keine Bewilligung: Für jeden Vorlagetag ist der Ausgang an diesem Tag `schwebend`, solange niemand untersagt, versagt
