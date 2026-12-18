@@ -29,6 +29,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/Gruppen/AdrKundmachungen.lean",
         "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean",
         "AustrianLawLean/Gruppen/Notarstellen.lean",
         "AustrianLawLean/Gruppen/SectionControl.lean",
@@ -36,6 +37,23 @@
         "AustrianLawLean/Gruppen/VfghKundmachungen.lean"
       ],
       "notiz": "Abs 1: Inkrafttreten verbindlicher Verlautbarungen mit Ablauf des Tages der Freigabe zur Abfrage"
+    },
+    {
+      "kurz": "BGBlG",
+      "gesetzesnummer": "20002988",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263273",
+      "hash": "sha256:83b4d850a63bf2a66de5692eb4c5d5417949552f75b0c000da123a405b54e68a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/AdrKundmachungen.lean"
+      ],
+      "historisch": [
+        "NOR40045908"
+      ],
+      "notiz": "Abs 1 Z 1 und 6: Teil III des Bundesgesetzblattes; erste Fassung NOR40045908 (1. 1. 2004 bis 31. 1. 2012) als Normgeschichte der Gruppe adr-kundmachungen zitiert, die vier mittleren Fassungen stehen nur als Dokumentnummern in den erzeugten Daten; Fassung NOR40263273 ab 19. 7. 2024 (Z 1 nennt dort Art. 49 Abs. 2 und Art. 50 Abs. 2 Z 4 B-VG); die Altfassung ist im RIS nur mit --datum abrufbar"
     }
   ]
 }

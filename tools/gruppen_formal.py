@@ -4264,12 +4264,14 @@ def adr_schreiben(body: str) -> str | None:
 
 
 def adr_seite(body: str) -> str | None:
+    """Von welcher Seite der Widerruf kommt: ‚oesterreich‘ („seitens der Republik Österreich“), ‚andere‘ („seitens der Bundesrepublik Deutschland mit Schreiben … für obsolet erklärt“: auch dann, wenn der Wortlaut
+    ‚obsolet‘ sagt, weil ein Schreiben vorliegt; BGBl. Nr. 232/1996) oder ‚obsolet‘ (ohne Schreiben, durch Änderung der Anlagen A und B oder durch eine neuere Vereinbarung)."""
     if re.search(r"seitens der Republik Österreich", body):
         return "oesterreich"
-    if re.search(r"obsolet", body):
-        return "obsolet"
     if re.search(r"seitens |durch die für das ADR zuständige Behörde", body):
         return "andere"
+    if re.search(r"obsolet", body):
+        return "obsolet"
     return None
 
 

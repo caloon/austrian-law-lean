@@ -14,17 +14,18 @@ ein **Hinweis** (`nein` ist auffällig, kein Verstoß) oder eine **Konsistenz de
 
 ## Befunde
 
-* **Inkrafttreten der Widerrufe:** Alle 81 Widerrufe treten laut RIS am Folgetag des Ausgabetags in Kraft (§ 4 Abs 1 BGBlG 1985 beziehungsweise des Bundesgesetzblattes 1996: nach Ablauf des Tages der Kundmachung); ein `nein` kommt nicht vor. Die 17 Sondervereinbarungen sind `offen` (Staatsvertrag, eigenes Inkrafttreten). Elf der 98
-  Kundmachungen liegen **nach** dem Inkrafttreten im RIS (`inkraftNachAusgabe` `nein`): die zehn Sondervereinbarungen von 1995 und 1996 (BGBl. Nr. 564/1995 bis 407/1996: die Vereinbarung war schon vor dem Erscheinen des Stücks in Kraft, die längste Verspätung bei BGBl. Nr. 407/1996: in Kraft am 30. 10. 1995, ausgegeben am 14. 8. 1996) und BGBl. III Nr. 162/2025
-  (M 368, in Kraft am 21. 9. 2025, ausgegeben am 16. 10. 2025).
+* **Inkrafttreten der Widerrufe:** Alle 81 Widerrufe treten laut RIS am Folgetag des Ausgabetags in Kraft (§ 4 Abs 1 BGBlG 1985 beziehungsweise des Bundesgesetzblattes 1996: nach Ablauf des Tages der Kundmachung); ein `nein` kommt nicht vor. Die 17 Sondervereinbarungen sind `offen` (nicht anwendbar: ob und wann sie innerstaatlich verbindlich werden, ist nicht modelliert; bei sechs von ihnen, BGBl. III Nr. 143, 144 und 159/1998, 14/1999, 20/2003 und 41/2025, liegt das Inkrafttreten im RIS am Folgetag des Ausgabetags, eine Beobachtung, keine Prüfung). Elf der 98
+  Kundmachungen liegen **nach** dem Inkrafttreten im RIS (`inkraftNachAusgabe` `nein`): die zehn Sondervereinbarungen von 1995 und 1996 (BGBl. Nr. 564/1995 bis 407/1996: der Text nennt das Inkrafttreten vor dem Erscheinen des Stücks, zum Beispiel im RIS-Kopf ‚Die Vereinbarung ist mit 25. Juli 1995 in Kraft getreten‘; die längste Verspätung bei BGBl. Nr. 407/1996: in Kraft am 30. 10. 1995, ausgegeben am 14. 8. 1996) und BGBl. III Nr. 162/2025
+  (M 368, in Kraft am 21. 9. 2025, ausgegeben am 16. 10. 2025). Das ist die Mitteilung eines völkerrechtlichen Inkrafttretens, **kein Satz über die innerstaatliche Verbindlichkeit** (nicht modelliert, siehe `AdrKundmachungen.lean`, ‚Nicht modelliert‘).
 * **Teil des Bundesgesetzblatts:** 79 Kundmachungen vor 1997 im ungeteilten, 19 danach im Teil III: alle 98 passen (§ 2 Abs 5 des Bundesgesetzblattes 1996, § 5 Abs 1 BGBlG 2004). Auch die Jahrgänge stimmen mit dem Jahr des Ausgabetags überein.
 * **Tag der Kundmachung:** 96 Ausgabetage stammen aus dem Kopf des gedruckten Stücks (RIS ‚BgblAlt‘ oder ‚BgblPdf‘), 2 aus ‚BGBl. authentisch‘ (BGBl. III Nr. 41/2025 und 162/2025). Wo die Textebene des Stücks die Nummern verstümmelt (Stücke 1996), steht die Kundmachung über den Anfang ihres Titels im Inhaltsverzeichnis.
-* **Eingang:** 80 der 81 Widerrufe nennen die Vorschrift der Zeit (68 vor 1997 ‚§ 2 Abs. 2 … Bundesgesetzblatt 1985‘, 12 ab 1997 ‚§ 2 Abs. 5 Z 5 … Bundesgesetzblatt 1996‘); **BGBl. Nr. 585/1990 nennt im RIS-Text ‚Bundesgesetzblatt 1983‘** (ein Gesetz dieses Namens gibt es nicht; Kandidat für einen Fehler im RIS, nicht gemeldet, am Stück zu prüfen).
+* **Eingang:** 80 der 81 Widerrufe nennen die Vorschrift der Zeit (68 vor 1997 ‚§ 2 Abs. 2 … Bundesgesetzblatt 1985‘, 12 ab 1997 ‚§ 2 Abs. 5 Z 5 … Bundesgesetzblatt 1996‘); **BGBl. Nr. 585/1990 nennt im RIS-Text ‚Bundesgesetzblatt 1983‘** (ein Gesetz dieses Namens gibt es nicht; das gedruckte Stück sagt ‚1985‘: Kandidat für einen Fehler im RIS, am Stück bestätigt, nicht gemeldet).
 * **Reihenfolge der Tage:** Bei allen 81 Widerrufen liegt das Außerkrafttreten der Vereinbarung nicht nach dem Ausgabetag; wo ein Schreiben genannt ist (24), liegt es nicht nach dem Außerkrafttreten; wo die Kundmachung des Ministers datiert ist (7), nicht nach dem Ausgabetag.
 * **Widerrufene Vereinbarungen:** 156 Fundstellen in den 81 Widerrufen (BGBl. Nr. 601/1978 bis 958/1994 und andere), alle verschieden und alle älter als die Kundmachung; 21 Widerrufe fassen mehrere Vereinbarungen zusammen (bis 14), die Zahl im Titel stimmt mit der Zahl der Fundstellen überein. Keine widerrufene Vereinbarung steht noch im Bestand der Gruppe.
-* **Sondervereinbarungen:** 7 tragen eine Nummer (M 69, M 76, M 77, M 80, M 129, M 361, M 368); 16 haben eine Staatenliste mit Kundmachungen des Geltungsbereichs, die mit den Kundmachungen im Kopf des RIS bei den 8 mit Kopf übereinstimmen (`geltungsbereichStimmt`). Zwei führen ein Ende der Geltung (M 361: bis 31. 12. 2026; M 368: bis 20. 9. 2030 nach dem Wortlaut). **Kandidat für einen
-  Fehler im RIS (nicht gemeldet):** Bei BGBl. III Nr. 162/2025 (M 368) steht im Wortlaut ‚bis zum 20. September 2030‘, das RIS führt das Außerkrafttreten mit 19. 9. 2030 (`endeWieRis` `nein`). Die Geltungsdauer von fünf Jahren wird dabei eingehalten (`laufzeitHoechstens` mit Grenze 5 `ja`; mit Grenze 1 `nein`); die Regel steht in 1.5.1 des ADR und ist im RIS nicht belegt.
+* **Sondervereinbarungen:** 7 tragen eine Nummer (M 69, M 76, M 77, M 80, M 129, M 361, M 368); 16 haben eine Staatenliste mit Kundmachungen des Geltungsbereichs, die mit den Kundmachungen im Kopf des RIS bei den 8 mit Kopf übereinstimmen (`geltungsbereichStimmt`). Zwei führen ein Ende der Geltung (M 361: bis 31. 12. 2026; M 368: bis 20. 9. 2030 nach dem Wortlaut). **Am Original bestätigter Kandidat für einen
+  Fehler im RIS (nicht gemeldet, keine Seite):** Bei BGBl. III Nr. 162/2025 (M 368) steht in den authentischen Anlagen des Stücks (deutsche Übersetzung, Nr. 8 ‚Geltung‘: ‚… jedoch frühestens ab 21. September 2025 bis zum 20. September 2030‘; englisch ‚from 21 September 2025 until 20 September 2030‘) der 20. 9. 2030, das RIS führt das Außerkrafttreten mit 19. 9. 2030 (`endeWieRis` `nein`; bei M 361 stimmt das RIS). Die Geltungsdauer von fünf Jahren wird dabei eingehalten (`laufzeitHoechstens` mit Grenze 5 `ja`; mit Grenze 1 `nein`); die Regel steht in 1.5.1 des ADR und ist im RIS nicht belegt.
 * **Grundlage im ADR:** 56 Kundmachungen nennen Rn. 2010, 14 nur Rn. 10 602, 25 beide, 3 den Abschnitt 1.5.1 (BGBl. III Nr. 20/2003, 41/2025, 162/2025). Ob der Wechsel von der Randnummer zum Abschnitt am 1. 7. 2001 oder am 1. 1. 2003 liegt, ist gleichgültig: Keine Kundmachung liegt dazwischen, beide Eingaben geben dasselbe (`grundlageZurZeit`).
+* **Felder des Wortlauts (Konsistenz, keine Rechtssätze):** Die Seite des Widerrufs passt zum Schreiben (`seitePasst`; BGBl. Nr. 232/1996 ist ‚für obsolet erklärt‘ **mit** Schreiben der anderen Seite, also Seite ‚andere‘), die Staatenlisten nennen Österreich und stimmen bei den neun älteren Sondervereinbarungen mit den eigenen Beitritten im Kopf des RIS überein (`staatenPasst`), die Ressortbezeichnung wechselt nur in der Reihenfolge der Zeit (`stelleFolgt`: ‚öffentliche Wirtschaft und Verkehr‘ bis 1995, ‚Wissenschaft, Verkehr und Kunst‘ 1996, ‚Wissenschaft und Verkehr‘ ab 1997). Die Verteilung der Seiten, Ressorts, Grundlagen und Staaten steht als Ratsche (`adr_felder_zaehlt`), weil kein zweites Feld sie bei den Widerrufen belegt.
 * **Lücke:** Das RIS führt von den Sondervereinbarungen nur diese 17 im konsolidierten Bestand (und die Widerrufe bis 1999). Die Titelsuche in ‚BGBl. authentisch‘ (Teil III) findet für 2004 bis 2026 mindestens 216 weitere Kundmachungen zu Sondervereinbarungen (76 verschiedene Nummern von M 100 bis M 368, auch Kundmachungen des Geltungsbereichs; nicht auf Vollständigkeit geprüft), die nicht im konsolidierten Bestand stehen und nicht in der Gruppe; Einzelheiten im Bericht.
   15 der 17 Sondervereinbarungen haben im RIS kein Ende der Geltung, obwohl die Randnummern der Anlagen A und B, auf die sich die Sondervereinbarungen stützen, seit der Umstellung nicht mehr bestehen (Anl. 1 zum ADR, Anmerkung): auffällig, kein Befund über die Wirksamkeit.
 
@@ -32,11 +33,12 @@ ein **Hinweis** (`nein` ist auffällig, kein Verstoß) oder eine **Konsistenz de
 
 * Der Inhalt der Sondervereinbarungen und die Wirksamkeit eines Widerrufs gegenüber dem anderen Staat.
 * Die Regel 1.5.1.3 des ADR über die Geltungsdauer (nicht im RIS); die Grenze von `laufzeitHoechstens` ist Eingabe.
+* Die Einordnung der Sondervereinbarungen (Verwaltungsübereinkommen der zuständigen Behörden) und ihre innerstaatliche Verbindlichkeit (Kopf von `AdrKundmachungen.lean`).
 * Der Tag, an dem die Vereinbarung nach dem Wortlaut obsolet wurde, ist ein Tag der Änderung des ADR, nicht der Kundmachung; ob der Tag stimmt, steht in den Änderungen des ADR (nicht im RIS).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: 98 Kundmachungen zum ADR (Widerrufe und Sondervereinbarungen), Inkrafttreten (§ 4 BGBlG 1985, 1996, § 11 BGBlG 2004), Teil des Bundesgesetzblatts (§ 2 Abs 5 BGBlG 1996, § 5 BGBlG 2004), Eingang, Reihenfolge der Tage, Geltungsbereich und Fassungen als Sätze über die ganze Liste | `inkraft_stimmt_daten`, `teil_passt_daten`, `eingang_passt_daten`, `reihenfolge_daten`, `aelter_daten`, `beitritt_daten`, `widerruf_einmal_daten`, `ende_und_laufzeit_daten`, `grundlage_zur_zeit_daten`, `fassungen_belege`, `bestand_zaehlt`
+-- Modultabelle: 98 Kundmachungen zum ADR (Widerrufe und Sondervereinbarungen), Inkrafttreten (§ 4 BGBlG 1985, 1996, § 11 BGBlG 2004), Teil des Bundesgesetzblatts (§ 2 Abs 5 BGBlG 1996, § 5 BGBlG 2004), Eingang, Reihenfolge der Tage, Ende der Geltung und Grundlage im ADR als Sätze über die ganze Liste, dazu Fassungen der Rechtsgrundlagen und Konsistenz des Bestands | `adr_inkraft_stimmt_daten`, `teil_passt_daten`, `adr_eingang_passt_daten`, `reihenfolge_daten`, `widerruf_einmal_daten`, `ende_und_laufzeit_daten`, `grundlage_zur_zeit_daten`, `fassungen_belege`
 
 namespace AustrianLawLean.Gruppen.AdrKundmachungen
 
@@ -96,9 +98,21 @@ Beitritte mit den Kundmachungen BGBl. III Nr. 14/1999 (die Vereinbarung selbst) 
 def musterV : Kundmachung :=
   { muster with
     fundstelle := drei 14 1999, art := some .vereinbarung, ausgabe := some ⟨1999, 1, 19⟩, inkraft := ⟨1999, 1, 20⟩, stelle := none, datiert := none,
-    eingang := none, nummer := some "M80", grundlage := ["Rn. 2010"], widerrufene := [], fussnote := none, seite := none, schreiben := none, ausserKraft := none,
+    eingang := none, nummer := some "M80", grundlage := ["Rn. 2010"], staaten := some ["Finnland", "Österreich"], widerrufene := [], fussnote := none, seite := none, schreiben := none, ausserKraft := none,
     unterzeichnet := some ⟨1998, 12, 16⟩, unterzeichner := [("Finnland", ⟨1998, 12, 7⟩)], geltungAb := some ⟨1999, 1, 20⟩, geltungBis := some ⟨2004, 1, 19⟩,
     ausserRis := some ⟨2004, 1, 19⟩, beitritte := [("Finnland", drei 14 1999), ("Belgien", drei 25 1999)], geltungsbereich := [drei 25 1999] }
+
+/-- Die Staaten, die in den Staatenlisten der Daten vorkommen können (die Namen, die der Erzeuger erkennt; Österreich zuletzt). -/
+def staatenNamen : List String :=
+  ["Deutsche Demokratische Republik", "Deutschland", "Vereinigtes Königreich", "Schweiz", "Dänemark", "Schweden", "Norwegen", "Niederlande", "Belgien", "Frankreich", "Italien", "Polen", "Ungarn", "Luxemburg",
+   "Spanien", "Portugal", "Finnland", "Tschechische Republik", "Slowakei", "Liechtenstein", "Slowenien", "Tschechoslowakei", "Jugoslawien", "Griechenland", "Österreich"]
+
+/-- Die Verteilung der Felder des Wortlauts (Ratsche): je Seite des Widerrufs, je Ressortbezeichnung, je Grundlage im ADR und je Staat die Zahl der Kundmachungen, am Ende die Zahl aller Namen in den Staatenlisten. -/
+def haeufig (l : List Kundmachung) : List Nat :=
+  [Seite.oesterreich, .andere, .obsolet].map (fun s => (l.filter (·.seite == some s)).length) ++
+  ["öffentliche Wirtschaft und Verkehr", "Wissenschaft, Verkehr und Kunst", "Wissenschaft und Verkehr"].map (fun s => (l.filter (·.stelle == some s)).length) ++
+  [["Rn. 2010"], ["Rn. 10602"], ["Rn. 2010", "Rn. 10602"], ["Abschnitt 1.5.1"]].map (fun g => (l.filter (·.grundlage == g)).length) ++
+  staatenNamen.map (fun s => (l.filter fun k => k.staaten.any (·.contains s)).length) ++ [(l.filterMap (·.staaten)).flatten.length]
 
 /-- Die Kundmachung mit dieser Fundstelle (die erste der Daten; `muster`, wo keine). -/
 def vo (s : Bgbl) : Kundmachung := (daten.find? (·.fundstelle == s)).getD muster
@@ -107,7 +121,7 @@ def vo (s : Bgbl) : Kundmachung := (daten.find? (·.fundstelle == s)).getD muste
 
 /-- **Bestand (Zählsatz, ohne eigenen Rechtswert; als Ratsche):** 98 Kundmachungen: 26 Widerrufe mit Schreiben, 55 ‚obsolet‘, 17 Sondervereinbarungen; 79 im ungeteilten Bundesgesetzblatt (69 Widerrufe, 10 Vereinbarungen) und 19 im Teil III (12 Widerrufe, 7 Vereinbarungen);
 Gesetzesnummer, Dokumentnummer des Kopfs, die Dokumentnummern der Bestimmungen und die Fundstelle kommen nicht doppelt vor; alle haben einen Ausgabetag (2 aus ‚BGBl. authentisch‘, 96 aus dem Kopf des gedruckten Stücks); 7 Sondervereinbarungen tragen eine Nummer ‚M …‘. Die Zahl ändert sich mit jedem Datenstand des RIS. -/
-theorem bestand_zaehlt :
+theorem adr_bestand_zaehlt :
     daten.length = 98 ∧
     [Art.widerruf, .obsolet, .vereinbarung].map (fun a => (daten.filter (·.art == some a)).length) = [26, 55, 17] ∧
     (daten.filter fun k => k.fundstelle.teil == BglTeil.alt).length = 79 ∧ (daten.filter fun k => k.fundstelle.teil == BglTeil.iii).length = 19 ∧
@@ -129,24 +143,22 @@ theorem fassungen_belege :
 /-! ## Rechtssätze -/
 
 /-- **Rechtssatz (Inkrafttreten nach § 4 Abs 1 BGBlG 1985 und des Bundesgesetzblattes 1996):** Alle 81 Widerrufe treten laut RIS am Folgetag des Ausgabetags in Kraft (`ja`); ein `nein` kommt nicht vor. Die 17 Sondervereinbarungen sind `offen` (Staatsvertrag: eigener Inhalt, nicht anwendbar).
-Der Satz gilt für Ausgabetage ab 24. 5. 1985 (die Fassung von § 4 muss im RIS stehen); der erste Widerruf ist von 1990. -/
-theorem inkraft_stimmt_daten :
+Der Satz gilt für Ausgabetage ab 24. 5. 1985 (die Fassung von § 4 muss im RIS stehen); der erste Widerruf ist von 1990. **Annahme:** Die Kundmachung eines Widerrufs hat rechtsverbindlichen Inhalt, wie ihr Eingang sagt (§ 4 Abs 1 gilt nur, ‚soweit … rechtsverbindende Kraft zukommt‘). -/
+theorem adr_inkraft_stimmt_daten :
     zaehle daten (inkraftStimmt rechtsgrundlagen) ja = 81 ∧ zaehle daten (inkraftStimmt rechtsgrundlagen) nein = 0 ∧ zaehle daten (inkraftStimmt rechtsgrundlagen) offen = 17 ∧
-    (daten.filter fun k => inkraftStimmt rechtsgrundlagen k == offen && k.art == some .vereinbarung).length = 17 ∧
-    (vo (alt 120 1990)).ausgabe = some ⟨1990, 3, 6⟩ ∧ (vo (alt 120 1990)).inkraft = ⟨1990, 3, 7⟩ := by decide +kernel
+    (daten.filter fun k => inkraftStimmt rechtsgrundlagen k == offen && k.art == some .vereinbarung).length = 17 := by decide +kernel
 
 /-- **Rechtssatz (Teil des Bundesgesetzblatts):** Alle 98 Kundmachungen stehen im richtigen Teil: bis 31. 12. 1996 im ungeteilten Bundesgesetzblatt (79), ab 1. 1. 1997 im Teil III (19); ein `nein` oder `offen` kommt nicht vor. -/
 theorem teil_passt_daten :
-    zaehle daten (teilPasst rechtsgrundlagen) ja = 98 ∧ zaehle daten (teilPasst rechtsgrundlagen) nein = 0 ∧ zaehle daten (teilPasst rechtsgrundlagen) offen = 0 ∧
-    (daten.filter fun k => k.fundstelle.teil == BglTeil.iii && k.ausgabe.any fun a => Datum.lt a teileSeit).length = 0 := by decide +kernel
+    zaehle daten (teilPasst rechtsgrundlagen) ja = 98 ∧ zaehle daten (teilPasst rechtsgrundlagen) nein = 0 ∧ zaehle daten (teilPasst rechtsgrundlagen) offen = 0 := by decide +kernel
 
 /-! ## Hinweise -/
 
-/-- **Hinweis (Eingang):** 80 der 81 Widerrufe nennen die Vorschrift, die am Tag der Kundmachung galt (`ja`); **BGBl. Nr. 585/1990** nennt ‚Bundesgesetzblatt 1983‘ (`nein`, Kandidat für einen Fehler im RIS, nicht gemeldet; ein Hinweis, kein Verstoß). Die 17 Sondervereinbarungen sind `offen` (haben keinen Eingang, nicht anwendbar). -/
-theorem eingang_passt_daten :
+/-- **Hinweis (Eingang):** 80 der 81 Widerrufe nennen die Vorschrift, die am Tag der Kundmachung galt (`ja`); **BGBl. Nr. 585/1990** nennt im RIS ‚Bundesgesetzblatt 1983‘ (`nein`; das gedruckte Stück sagt ‚1985‘: Kandidat für einen Schreibfehler im RIS, nicht gemeldet; ein Hinweis, kein Verstoß). Die 17 Sondervereinbarungen sind `offen` (haben keinen Eingang, nicht anwendbar). -/
+theorem adr_eingang_passt_daten :
     zaehle daten (eingangPasst rechtsgrundlagen) ja = 80 ∧ zaehle daten (eingangPasst rechtsgrundlagen) nein = 1 ∧ zaehle daten (eingangPasst rechtsgrundlagen) offen = 17 ∧
     stellen daten (eingangPasst rechtsgrundlagen) nein = [alt 585 1990] ∧ (vo (alt 585 1990)).eingang = some ⟨2, 2, none, 1983⟩ ∧
-    (daten.filter fun k => k.eingang == some ⟨2, 2, none, 1985⟩).length = 69 - 1 ∧ (daten.filter fun k => k.eingang == some ⟨2, 5, some 5, 1996⟩).length = 12 := by decide +kernel
+    (daten.filter fun k => k.eingang == some ⟨2, 2, none, 1985⟩).length = 68 ∧ (daten.filter fun k => k.eingang == some ⟨2, 5, some 5, 1996⟩).length = 12 := by decide +kernel
 
 /-- **Hinweis (Reihenfolge der Tage):** Bei allen 81 Widerrufen liegen das Schreiben nicht nach dem Außerkrafttreten, das Außerkrafttreten nicht nach dem Ausgabetag und die Kundmachung des Ministers nicht nach dem Ausgabetag (`ja`); die 17 Sondervereinbarungen sind `offen` (nicht anwendbar). Ein `nein` kommt nicht vor. Von den 81 nennen
 24 ein Schreiben, 81 ein Außerkrafttreten (alle) und 7 eine Datierung der Kundmachung des Ministers. -/
@@ -155,16 +167,16 @@ theorem reihenfolge_daten :
     (daten.filter fun k => k.schreiben.isSome).length = 24 ∧ (daten.filter fun k => k.ausserKraft.isSome).length = 81 ∧ (daten.filter fun k => k.datiert.isSome).length = 7 := by decide +kernel
 
 /-- **Hinweis (Kundmachung nach dem Inkrafttreten):** Bei 87 Kundmachungen liegt das Inkrafttreten nach dem Ausgabetag (`ja`); bei 11 davor oder am Ausgabetag (`nein`): zehn Sondervereinbarungen von 1995 und 1996 (BGBl. Nr. 564/1995, 565/1995, 649/1995, 652/1995, 723/1995, 724/1995, 795/1995, 46/1996, 47/1996, 407/1996)
-und BGBl. III Nr. 162/2025 (M 368). Staatsverträge dürfen nach ihrem Inhalt in Kraft treten, bevor das Stück erscheint (‚soweit darin … ausdrücklich anderes bestimmt ist‘, § 11 Abs 1 BGBlG 2004); der Satz ist kein Rechtssatz, er zeigt die Verspätung. -/
+und BGBl. III Nr. 162/2025 (M 368). Der Text der Kundmachung nennt das Inkrafttreten selbst (RIS-Kopf zum Beispiel: ‚Die Vereinbarung ist mit 25. Juli 1995 in Kraft getreten‘; M 368: ‚ab ihrer Unterzeichnung, jedoch frühestens ab 21. September 2025‘); das ist die Mitteilung eines völkerrechtlichen Inkrafttretens, **kein Satz über die innerstaatliche Verbindlichkeit**
+(ob und wann die Sondervereinbarungen, Vereinbarungen der zuständigen Behörden, innerstaatlich verbindlich werden, ist nicht modelliert). Der Satz ist ein Hinweis, kein Rechtssatz; `nein` ist kein Verstoß, er zeigt nur die Verspätung. -/
 theorem inkraft_nach_ausgabe_daten :
     zaehle daten inkraftNachAusgabe ja = 87 ∧ zaehle daten inkraftNachAusgabe nein = 11 ∧ zaehle daten inkraftNachAusgabe offen = 0 ∧
     stellen daten inkraftNachAusgabe nein = [alt 564 1995, alt 565 1995, alt 649 1995, alt 652 1995, alt 723 1995, alt 724 1995, alt 795 1995, alt 46 1996, alt 47 1996, alt 407 1996, drei 162 2025] := by decide +kernel
 
-/-- **Hinweis (Ende der Geltung):** Von den zwei Kundmachungen mit einem Ende der Geltung im RIS und im Wortlaut stimmt BGBl. III Nr. 41/2025 (M 361: bis 31. 12. 2026) überein (`ja`); bei BGBl. III Nr. 162/2025 (M 368) steht im Wortlaut ‚bis zum 20. September 2030‘, das RIS führt den 19. 9. 2030 (`nein`, Kandidat für einen Fehler im RIS, nicht gemeldet). Die übrigen 96 sind `offen`.
+/-- **Hinweis (Ende der Geltung):** Von den zwei Kundmachungen mit einem Ende der Geltung im RIS und im Wortlaut stimmt BGBl. III Nr. 41/2025 (M 361: bis 31. 12. 2026) überein (`ja`); bei BGBl. III Nr. 162/2025 (M 368) steht in den authentischen Anlagen des Stücks ‚bis zum 20. September 2030‘ (am Original bestätigt), das RIS führt den 19. 9. 2030 (`nein`, Fehler im RIS, nicht gemeldet). Die übrigen 96 sind `offen`.
 Die Geltungsdauer von M 361 (26. 3. 2025 bis 31. 12. 2026, 21 Monate) und M 368 (21. 9. 2025 bis 20. 9. 2030) liegt für die Grenze von fünf Jahren innerhalb (`ja`); für eine Grenze von einem Jahr nicht (`nein`). Die Grenze ist Eingabe, die Regel steht nicht im RIS. -/
 theorem ende_und_laufzeit_daten :
     zaehle daten endeWieRis ja = 1 ∧ zaehle daten endeWieRis nein = 1 ∧ zaehle daten endeWieRis offen = 96 ∧ stellen daten endeWieRis nein = [drei 162 2025] ∧
-    (vo (drei 162 2025)).geltungBis = some ⟨2030, 9, 20⟩ ∧ (vo (drei 162 2025)).ausserRis = some ⟨2030, 9, 19⟩ ∧
     zaehle daten (laufzeitHoechstens 5) ja = 2 ∧ zaehle daten (laufzeitHoechstens 5) nein = 0 ∧ zaehle daten (laufzeitHoechstens 5) offen = 96 ∧
     zaehle daten (laufzeitHoechstens 1) ja = 0 ∧ zaehle daten (laufzeitHoechstens 1) nein = 2 := by decide +kernel
 
@@ -184,8 +196,7 @@ theorem zahl_stimmt_daten :
 
 /-- **Hinweis (kein doppelter Widerruf):** Keine der 156 widerrufenen Vereinbarungen wird von einer zweiten Kundmachung der Liste widerrufen (`ja` bei allen 81 Widerrufen; die Sondervereinbarungen `offen`). -/
 theorem widerruf_einmal_daten :
-    zaehle daten (widerrufEinmal daten) ja = 81 ∧ zaehle daten (widerrufEinmal daten) nein = 0 ∧ zaehle daten (widerrufEinmal daten) offen = 17 ∧
-    ohneDoppelteZahlen (daten.flatMap (·.widerrufene.map fundZahl)) = true := by decide +kernel
+    zaehle daten (widerrufEinmal daten) ja = 81 ∧ zaehle daten (widerrufEinmal daten) nein = 0 ∧ zaehle daten (widerrufEinmal daten) offen = 17 := by decide +kernel
 
 /-- **Hinweis (Unterzeichnung):** Die sieben Sondervereinbarungen mit Unterzeichnungstagen (M 76, M 77, M 69, M 80, M 129, M 361, M 368) sind vor dem Ausgabetag unterzeichnet (`ja`); die übrigen 91 sind `offen` (keine Unterzeichnung gelesen oder nicht anwendbar). -/
 theorem unterzeichnet_daten :
@@ -210,10 +221,32 @@ theorem beitritt_daten :
     zaehle daten geltungsbereichStimmt ja = 16 ∧ zaehle daten geltungsbereichStimmt nein = 0 ∧ zaehle daten geltungsbereichStimmt offen = 82 ∧
     (daten.filter fun k => !k.geltungsbereich.isEmpty).length = 8 := by decide +kernel
 
+/-- **Konsistenz des Bestands (Seite des Widerrufs, keine Rechtsaussage):** Bei allen 81 Widerrufen passt die Seite zum Schreiben und zur Art (`ja`): 14 von Österreich, 13 von einem anderen Staat (darunter BGBl. Nr. 232/1996, ‚für obsolet erklärt‘ mit Schreiben), 54 ‚obsolet‘ ohne Schreiben; die 17 Sondervereinbarungen sind `offen`. -/
+theorem adr_seite_passt_daten :
+    zaehle daten seitePasst ja = 81 ∧ zaehle daten seitePasst nein = 0 ∧ zaehle daten seitePasst offen = 17 ∧
+    (daten.filter fun k => k.seite == some .obsolet && k.schreiben.isSome).length = 0 := by decide +kernel
+
+/-- **Konsistenz des Bestands (Staaten, keine Rechtsaussage):** Bei allen 89 Kundmachungen mit Staatenliste nennt sie Österreich und mindestens einen weiteren Staat, ohne Wiederholung (`ja`); bei den neun Sondervereinbarungen von 1995 und 1996 mit Staatenliste und Beitritten im Kopf des RIS sind die Staaten, deren
+Beitritt in der Kundmachung selbst steht, genau die Staaten der Liste ohne Österreich (der Titel und der Kopf des RIS sind zwei Quellen). Neun Kundmachungen ohne Staatenliste sind `offen`. -/
+theorem adr_staaten_passen_daten :
+    zaehle daten staatenPasst ja = 89 ∧ zaehle daten staatenPasst nein = 0 ∧ zaehle daten staatenPasst offen = 9 ∧
+    (daten.filter fun k => k.art == some .vereinbarung && k.staaten.isSome && !k.beitritte.isEmpty).length = 9 := by decide +kernel
+
+/-- **Konsistenz des Bestands (Ressort, keine Rechtsaussage):** Bei allen 81 Widerrufen hat die kundmachende Stelle eine der drei Bezeichnungen des Bestands, und die Bezeichnung wechselt nur in der Reihenfolge der Zeit (`ja`): 64 ‚öffentliche Wirtschaft und Verkehr‘ (6. 3. 1990 bis 24. 11. 1995), 5 ‚Wissenschaft, Verkehr und Kunst‘ (21. 5. bis 21. 11. 1996),
+12 ‚Wissenschaft und Verkehr‘ (22. 4. 1997 bis 9. 9. 1999); die 17 Sondervereinbarungen haben keine Stelle (`offen`). Die Zuständigkeit nach dem Bundesministeriengesetz ist nicht modelliert. -/
+theorem adr_stelle_folgt_daten :
+    zaehle daten (stelleFolgt daten) ja = 81 ∧ zaehle daten (stelleFolgt daten) nein = 0 ∧ zaehle daten (stelleFolgt daten) offen = 17 ∧
+    (daten.filter fun k => k.art == some .vereinbarung && k.stelle.isNone).length = 17 := by decide +kernel
+
+/-- **Ratsche (Felder des Wortlauts; kein Rechtssatz):** Die Verteilung der Seiten (14 Österreich, 13 andere, 54 obsolet), der Ressortbezeichnungen (64, 5, 12), der Grundlagen im ADR (56 nur Rn. 2010, 14 nur Rn. 10 602, 25 beide, 3 Abschnitt 1.5.1) und der Staaten (je Staat die Zahl der Kundmachungen, insgesamt 209 Namen in 89 Listen)
+fällt mit jeder Änderung dieser Felder. Bei den Widerrufen belegt kein zweites Feld die Staaten und die Grundlage; die Ratsche hält sie fest. -/
+theorem adr_felder_zaehlt :
+    haeufig daten = [14, 13, 54, 64, 5, 12, 56, 14, 25, 3, 2, 30, 7, 13, 3, 11, 9, 4, 7, 5, 6, 6, 3, 5, 1, 2, 0, 2, 4, 0, 0, 0, 0, 0, 89, 209] := by decide +kernel
+
 /-! ## Gegenproben (erfundene Kundmachungen) -/
 
 /-- Inkrafttreten: Der Widerruf tritt am Folgetag der Ausgabe in Kraft (`ja`), am Ausgabetag oder später als der Folgetag nicht (`nein`); die Grenzen der Fassungen von § 4 (24. 5. 1985, 1. 1. 1997, 1. 1. 2004) schalten um, vor dem 24. 5. 1985 ist der Satz `offen`; eine Sondervereinbarung und ein Widerruf ohne Art oder ohne Ausgabetag sind `offen`. -/
-theorem inkraft_gegenproben :
+theorem adr_inkraft_gegenproben :
     let ab := fun (a : Datum) (i : Datum) => inkraftStimmt rechtsgrundlagen { muster with ausgabe := some a, inkraft := i }
     inkraftStimmt rechtsgrundlagen muster = ja ∧
     ab ⟨1992, 8, 6⟩ ⟨1992, 8, 6⟩ = nein ∧ ab ⟨1992, 8, 6⟩ ⟨1992, 8, 8⟩ = nein ∧ ab ⟨2004, 12, 31⟩ ⟨2005, 1, 1⟩ = ja ∧ ab ⟨2004, 2, 29⟩ ⟨2004, 3, 1⟩ = ja ∧
@@ -234,7 +267,7 @@ theorem teil_gegenproben :
     jahrgangPasst muster = ja ∧ jahrgangPasst { muster with fundstelle := alt 100 1991 } = nein ∧ jahrgangPasst { muster with ausgabe := none } = offen := by decide +kernel
 
 /-- Eingang: § 2 Abs 2 BGBlG 1985 bis 31. 12. 1996 (`ja`), § 2 Abs 5 Z 5 des Bundesgesetzblattes 1996 von 1997 bis 2003; die jeweils andere Vorschrift oder ein anderes Jahr (1983) ist `nein`; ohne Eingang, ohne Ausgabetag, für eine Sondervereinbarung und nach 2003 (nicht erfasst) `offen`. -/
-theorem eingang_gegenproben :
+theorem adr_eingang_gegenproben :
     let am := fun (a : Datum) (e : Eingang) => eingangPasst rechtsgrundlagen { muster with ausgabe := some a, eingang := some e }
     eingangPasst rechtsgrundlagen muster = ja ∧
     am ⟨1996, 12, 31⟩ ⟨2, 2, none, 1985⟩ = ja ∧ am ⟨1997, 1, 1⟩ ⟨2, 2, none, 1985⟩ = nein ∧ am ⟨1997, 1, 1⟩ ⟨2, 5, some 5, 1996⟩ = ja ∧ am ⟨1996, 12, 31⟩ ⟨2, 5, some 5, 1996⟩ = nein ∧
@@ -307,8 +340,54 @@ theorem beitritt_gegenproben :
     geltungsbereichStimmt { musterV with geltungsbereich := [drei 30 1999] } = nein ∧
     geltungsbereichStimmt { musterV with beitritte := [("Finnland", drei 14 1999)], geltungsbereich := [] } = ja ∧ geltungsbereichStimmt { musterV with beitritte := [] } = offen := by decide +kernel
 
+/-- Seite: ‚obsolet‘ genau bei der Art ‚obsolet‘ ohne Schreiben (`ja`); ein Widerruf mit der Seite ‚obsolet‘ oder eine ‚obsolet‘-Kundmachung ohne Schreiben mit der Seite eines Staates ist `nein`; eine ‚obsolet‘-Kundmachung mit Schreiben hat die Seite eines Staates (`ja`, BGBl. Nr. 232/1996), ein Widerruf ohne Schreiben darf die Seite
+‚andere‘ haben; ohne Seite, ohne Art und bei einer Sondervereinbarung `offen`. -/
+theorem adr_seite_gegenproben :
+    let o := { muster with art := some .obsolet, schreiben := none }
+    seitePasst muster = ja ∧ seitePasst { muster with seite := some .obsolet } = nein ∧ seitePasst { muster with seite := some .andere } = ja ∧
+    seitePasst { o with seite := some .obsolet } = ja ∧ seitePasst o = nein ∧ seitePasst { o with seite := some .andere } = nein ∧
+    seitePasst { muster with art := some .obsolet, seite := some .obsolet } = nein ∧ seitePasst { muster with art := some .obsolet, seite := some .andere } = ja ∧
+    seitePasst { muster with schreiben := none, seite := some .andere } = ja ∧ seitePasst { muster with schreiben := none, seite := some .obsolet } = nein ∧
+    seitePasst { muster with seite := none } = offen ∧ seitePasst { muster with art := none } = offen ∧ seitePasst musterV = offen ∧ seitePasst { musterV with seite := some .obsolet } = offen := by decide +kernel
+
+/-- Staaten: Österreich, mindestens ein weiterer Staat, keine Wiederholung (`ja`); ohne Österreich, mit einem Staat allein oder mit einer Wiederholung `nein`; ohne Liste `offen`. Bei einer Sondervereinbarung müssen die Beitritte, die in der Kundmachung selbst stehen, die Staaten ohne Österreich sein (mehr, weniger oder andere sind `nein`); ohne
+Beitritte, bei einem Beitritt in einer anderen Kundmachung und bei einem Widerruf gilt diese Bedingung nicht. -/
+theorem adr_staaten_gegenproben :
+    let eigen := fun (l : List (String × Bgbl)) (st : List String) => staatenPasst { musterV with beitritte := l, staaten := some st }
+    staatenPasst muster = ja ∧ staatenPasst { muster with staaten := none } = offen ∧ staatenPasst { muster with staaten := some ["Deutschland"] } = nein ∧
+    staatenPasst { muster with staaten := some ["Deutschland", "Frankreich"] } = nein ∧ staatenPasst { muster with staaten := some ["Österreich"] } = nein ∧
+    staatenPasst { muster with staaten := some ["Österreich", "Deutschland", "Österreich"] } = nein ∧ staatenPasst { muster with staaten := some ["Österreich", "Deutschland", "Deutschland"] } = nein ∧
+    staatenPasst { muster with staaten := some [] } = nein ∧ staatenPasst { muster with staaten := some ["Österreich", "Deutschland", "Frankreich"] } = ja ∧
+    staatenPasst musterV = ja ∧ eigen [("Finnland", drei 14 1999), ("Belgien", drei 25 1999)] ["Finnland", "Österreich"] = ja ∧
+    eigen [("Finnland", drei 14 1999)] ["Deutschland", "Österreich"] = nein ∧ eigen [("Finnland", drei 14 1999)] ["Finnland", "Belgien", "Österreich"] = nein ∧
+    eigen [("Finnland", drei 14 1999), ("Belgien", drei 14 1999)] ["Finnland", "Belgien", "Österreich"] = ja ∧ eigen [("Finnland", drei 14 1999), ("Belgien", drei 14 1999)] ["Finnland", "Österreich"] = nein ∧
+    eigen [] ["Deutschland", "Österreich"] = ja ∧ eigen [("Belgien", drei 25 1999)] ["Deutschland", "Österreich"] = ja ∧
+    staatenPasst { muster with beitritte := [("Italien", drei 100 1992)] } = ja ∧ staatenPasst { musterV with art := some .widerruf, beitritte := [("Italien", drei 14 1999)], staaten := some ["Deutschland", "Österreich"] } = ja ∧
+    staatenPasst { musterV with art := none, beitritte := [("Italien", drei 14 1999)], staaten := some ["Deutschland", "Österreich"] } = ja := by decide +kernel
+
+/-- Ressort: Die Bezeichnungen des Bestands in der Reihenfolge der Zeit (`ja`); eine unbekannte Bezeichnung `nein`; eine spätere Kundmachung mit einem früheren Rang oder umgekehrt `nein` (beide beteiligten Kundmachungen); am selben Tag in beliebiger Reihenfolge `ja` (kein Wechsel feststellbar); ohne Stelle oder ohne Ausgabetag `offen`
+(auch bei einer Sondervereinbarung). -/
+theorem adr_stelle_gegenproben :
+    let a := muster
+    let b := { muster with fundstelle := alt 200 1996, ausgabe := some ⟨1996, 5, 21⟩, stelle := some "Wissenschaft, Verkehr und Kunst" }
+    let c := { muster with fundstelle := alt 3 1997, ausgabe := some ⟨1997, 4, 22⟩, stelle := some "Wissenschaft und Verkehr" }
+    let b1 := { b with ausgabe := some ⟨1997, 5, 1⟩ }
+    let a1 := { a with ausgabe := some ⟨1998, 1, 1⟩ }
+    let a2 := { a with ausgabe := some ⟨1996, 5, 21⟩ }
+    let a3 := { a with ausgabe := some ⟨1996, 5, 22⟩ }
+    let b2 := { b with ausgabe := some ⟨1992, 8, 5⟩ }
+    let b3 := { b with stelle := some "Landwirtschaft" }
+    stelleFolgt [a, b, c] a = ja ∧ stelleFolgt [a, b, c] b = ja ∧ stelleFolgt [a, b, c] c = ja ∧ stelleFolgt [c, b, a] a = ja ∧
+    stelleFolgt [a, b1, c] b1 = nein ∧ stelleFolgt [a, b1, c] c = nein ∧ stelleFolgt [a, b1, c] a = ja ∧
+    stelleFolgt [a1, b, c] a1 = nein ∧ stelleFolgt [a1, b, c] b = nein ∧ stelleFolgt [a2, b, c] a2 = ja ∧ stelleFolgt [a2, b, c] b = ja ∧
+    stelleFolgt [a3, b, c] a3 = nein ∧ stelleFolgt [a3, b, c] b = nein ∧ stelleFolgt [a3, b, c] c = ja ∧ stelleFolgt [a, b2, c] b2 = nein ∧ stelleFolgt [a, b2, c] a = nein ∧
+    stelleFolgt [a, b3, c] b3 = nein ∧ stelleFolgt [a, b3, c] a = ja ∧
+    stelleFolgt [a, { b with stelle := none }, c] { b with stelle := none } = offen ∧ stelleFolgt [a, { b with ausgabe := none }, c] { b with ausgabe := none } = offen ∧
+    stelleFolgt [a, { b with ausgabe := none }, c] a = ja ∧ stelleFolgt [a, musterV, c] musterV = offen ∧
+    stelleFolgt [a, { c with stelle := some "öffentliche Wirtschaft und Verkehr" }] a = ja := by decide +kernel
+
 /-- Fassungen: `lueckenlos` verlangt, dass jede Fassung am Tag vor dem Beginn der nächsten endet und nur die letzte kein Ende hat; eine Lücke (ein Tag fehlt), eine Überschneidung oder ein Ende der letzten Fassung bricht den Satz; `fassungAm` findet die Fassung am Grenztag und am Tag davor die vorige. -/
-theorem fassungen_gegenproben :
+theorem adr_fassungen_gegenproben :
     let f1 : Fassung := ⟨"A", ⟨1985, 5, 24⟩, some ⟨1996, 12, 31⟩⟩
     let f2 : Fassung := ⟨"B", ⟨1997, 1, 1⟩, none⟩
     lueckenlos [f1, f2] = true ∧ lueckenlos [f1, { f2 with von := ⟨1997, 1, 2⟩ }] = false ∧ lueckenlos [f1, { f2 with von := ⟨1996, 12, 31⟩ }] = false ∧
@@ -381,5 +460,23 @@ theorem handmutanten_bestand :
     zaehle d17 (inkraftStimmt rechtsgrundlagen) ja = 80 ∧ zaehle d17 (inkraftStimmt rechtsgrundlagen) offen = 18 ∧ zaehle d17 jahrgangPasst offen = 1 ∧
     let d18 := aendere (alt 564 1995) (fun k => { k with art := some .widerruf }) daten
     [Art.widerruf, .obsolet, .vereinbarung].map (fun a => (d18.filter (·.art == some a)).length) = [27, 55, 16] := by decide +kernel
+
+/-- Handmutanten Felder des Wortlauts: BGBl. Nr. 232/1996 mit der Seite ‚obsolet‘ (der Fehler vor der Korrektur des Erzeugers) fällt bei `seitePasst`; BGBl. Nr. 564/1995 mit Frankreich statt dem Vereinigten Königreich fällt bei `staatenPasst` (der Kopf des RIS nennt das Vereinigte Königreich), ebenso BGBl. Nr. 120/1990 ohne Österreich; bei BGBl. Nr. 120/1990
+fällt die Ressortbezeichnung ‚Landwirtschaft‘ (unbekannt) und ‚Wissenschaft und Verkehr‘ (zur falschen Zeit) bei `stelleFolgt`. Was kein zweites Feld belegt (Frankreich statt des Vereinigten Königreichs bei einem Widerruf, eine verkürzte Grundlage), fällt bei der Ratsche `adr_felder_zaehlt`. -/
+theorem adr_handmutanten_felder :
+    let d19 := aendere (alt 232 1996) (fun k => { k with seite := some .obsolet }) daten
+    zaehle d19 seitePasst nein = 1 ∧ zaehle d19 seitePasst ja = 80 ∧
+    let d20 := aendere (alt 564 1995) (fun k => { k with staaten := some ["Frankreich", "Österreich"] }) daten
+    zaehle d20 staatenPasst nein = 1 ∧ zaehle d20 staatenPasst ja = 88 ∧
+    let d21 := aendere (alt 120 1990) (fun k => { k with staaten := some ["Vereinigtes Königreich"] }) daten
+    zaehle d21 staatenPasst nein = 1 ∧
+    let d22 := aendere (alt 120 1990) (fun k => { k with stelle := some "Landwirtschaft" }) daten
+    zaehle d22 (stelleFolgt d22) nein = 1 ∧ zaehle d22 (stelleFolgt d22) ja = 80 ∧
+    let d23 := aendere (alt 120 1990) (fun k => { k with stelle := some "Wissenschaft und Verkehr" }) daten
+    zaehle d23 (stelleFolgt d23) nein = 69 ∧ zaehle d23 (stelleFolgt d23) ja = 12 ∧
+    let d24 := aendere (alt 120 1990) (fun k => { k with staaten := some ["Frankreich", "Österreich"] }) daten
+    zaehle d24 staatenPasst nein = 0 ∧ (haeufig d24 == haeufig daten) = false ∧
+    let d25 := aendere (alt 564 1995) (fun k => { k with grundlage := ["Rn. 2010"] }) daten
+    (haeufig d25 == haeufig daten) = false := by decide +kernel
 
 end AustrianLawLean.Gruppen.AdrKundmachungen

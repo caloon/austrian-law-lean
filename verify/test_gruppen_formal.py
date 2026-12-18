@@ -2360,6 +2360,11 @@ ADR_ART1_OBSOLET = ("ADR - Beförderung von Peressigsäure mit höchstens 40% - 
                     "(Kunststoff) (BGBl. Nr. 542/1989) ist aufgrund der mit 1. Jänner 1993 in Kraft getretenen Änderungen der Anlage A und B des Europäischen Übereinkommens über die internationale Beförderung "
                     "gefährlicher Güter auf der Straße (ADR) *1) obsolet und nach Herstellung des beiderseitigen Einvernehmens mit diesem Tag widerrufen worden. "
                     "--------------------------------------------------------------------- *1) Kundgemacht in BGBl. Nr. 164/1993")
+ADR_ART1_OBSOLET_SCHREIBEN = ("ADR - Vereinbarung gem. Rn. 2010 und 10 602 BGBl. Nr. 232/1996 Art. 1 22.05.1996 Die Vereinbarung zwischen dem Bundesminister für Verkehr der Bundesrepublik Deutschland und dem Bundesminister für Verkehr der "
+                              "Republik Österreich gemäß Rn. 2010 und 10 602 des ADR (BGBl. Nr. 414/1978) wurde auf Grund der mit 1. Jänner 1995 in Kraft getretenen Änderungen der Anlage A und B zum Europäischen Übereinkommen "
+                              "über die internationale Beförderung gefährlicher Güter auf der Straße (ADR) *1) seitens der Bundesrepublik Deutschland mit Schreiben A 13/27.20.71-21 (16, 133) vom 18. März 1996 für obsolet "
+                              "erklärt. Das Bundesministerium für öffentliche Wirtschaft und Verkehr hat am 21. März 1996 diesem Widerruf zugestimmt; die Vereinbarung ist demgemäß mit diesem Datum außer Kraft getreten. "
+                              "--------------------------------------------------------------------- *1) Kundgemacht in BGBl. Nr. 357/1995")
 ADR_ART1_ZWEI = ("ADR - Widerruf von zwei Vereinbarungen BGBl. Nr. 475/1993 Art. 1 17.07.1993 Gemäß § 2 Abs. 2 des Bundesgesetzes über das Bundesgesetzblatt 1985, BGBl. Nr. 200, wird kundgemacht: Die Vereinbarungen zwischen "
                  "dem Bundesminister für öffentliche Wirtschaft und Verkehr der Republik Österreich und dem Verkehrsminister der Volksrepublik Polen nach Rn. 2010 des ADR 1. über die Beförderung von Peressigsäure in "
                  "unterschiedlichen Zusammensetzungen (BGBl. Nr. 564/1989), 2. über die Beförderung von Peressigsäure mit höchstens 40% Peressigsäure in Kombinationsverpackungen (Kunststoff) (BGBl. Nr. 565/1989) "
@@ -2431,6 +2436,15 @@ class TestAdr(unittest.TestCase):
         self.assertEqual(gf.adr_seite(b), "obsolet")
         self.assertEqual(gf.adr_widerrufene(b, ("", 164, 1993), "obsolet"), [("", 542, 1989)])                        # nicht die Fußnote (die Änderung des ADR)
         self.assertEqual(gf.adr_rn(b), ["Rn. 2010"])
+
+    def test_obsolet_mit_schreiben_ist_andere_seite(self) -> None:
+        # BGBl. Nr. 232/1996: ‚für obsolet erklärt‘ seitens Deutschlands mit Schreiben und Zustimmung des Ministeriums: ein Widerruf durch die andere Seite, nicht ‚obsolet‘ ohne Schreiben (Review 18. 12. 2026)
+        b = gf.vf_koerper(ADR_ART1_OBSOLET_SCHREIBEN, "Art. 1")
+        self.assertEqual(gf.adr_seite(b), "andere")
+        self.assertEqual(gf.adr_schreiben(b), "1996-03-18")
+        self.assertEqual(gf.adr_ausser_kraft(b), "1996-03-21")
+        self.assertEqual(gf.adr_widerrufene(b, ("", 357, 1995), "obsolet"), [("", 414, 1978)])
+        self.assertEqual(gf.adr_seite(gf.vf_koerper(ADR_ART1_OBSOLET, "Art. 1")), "obsolet")            # ohne Schreiben bleibt es ‚obsolet‘
 
     def test_obsolet_mehrere_und_tippfehler(self) -> None:
         # „in Kraft getreten Änderungen“ (ohne ‚n‘) im Text des RIS

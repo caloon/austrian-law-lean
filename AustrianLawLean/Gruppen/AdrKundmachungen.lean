@@ -21,8 +21,10 @@ Zitate (Rechtsgrundlage):
 * **Art. 4 Abs 3 ADR (Fassung `NOR40084665`, seit 20. 10. 1973):** „Die Vertragsparteien behalten das Recht, durch zwei- oder mehrseitige Sonderabkommen zu vereinbaren, daß bestimmte gefährliche Güter, die nach diesem Übereinkommen von der Beförderung im internationalen Verkehr ausgeschlossen sind, unter gewissen Bedingungen im internationalen Verkehr auf ihren Gebieten befördert werden dürfen oder daß gefährliche Güter, die nach diesem Übereinkommen im internationalen Verkehr nur unter besonderen Bedingungen befördert werden dürfen, zur Beförderung im internationalen Verkehr auf ihren Gebieten unter Bedingungen zugelassen werden, die leichter sind als die Bedingungen der Anlagen dieses Übereinkommens. Die nach diesem Absatz in Betracht kommenden zwei- oder mehrseitigen Sonderabkommen werden dem Generalsekretär der Vereinten Nationen mitgeteilt, der sie den Vertragsparteien bekanntgibt, die diese Abkommen nicht unterzeichnet haben.“
 * **Anl. 1 zum ADR (Fassung `NOR40104517`), Anmerkung:** „Die Anlage A und B wurden 2001 oder 2003 in ihrer Struktur vollkommen geändert. Diese Änderungen wurden jedoch nur durch Auflage im BMVIT kundgemacht (vgl. BGBl. III Nr. 96/2001 und BGBl. III Nr. 265/2002). Die Anlagen können daher nicht dokumentiert werden.“ Dazu die Anmerkungen 1 und 2 der Anlage: „Die Kundmachung der mit 1. Juli 2001 in Kraft tretenden Änderungen der Anlagen A und B … hat dadurch zu erfolgen, dass deren authentischer Wortlaut in französischer Sprache sowie die Übersetzung ins Deutsche zur öffentlichen Einsichtnahme beim Bundesministerium für Verkehr, Innovation und Technologie aufgelegt werden“ und ebenso für die ‚mit 1. Jänner 2003 in Kraft tretenden Änderungen‘. **Die Anlagen A und B stehen nicht im RIS:** Die Randnummern 2010 und 10 602 und der Abschnitt 1.5.1, auf die sich die Sondervereinbarungen stützen, sind deshalb nicht wörtlich belegbar; die Sätze der Prüfung behandeln sie nur als Zitat im Text der Kundmachung (`grundlage`), nie als Inhalt.
 * **§ 2 Abs 2 BGBlG 1985 (Fassung `NOR12011373`, 24. 5. 1985 bis 31. 12. 1996):** „Ferner können auch sonstige Kundmachungen der Bundesregierung, der Bundesminister, des Präsidenten des Nationalrates, der Volksanwaltschaft und des Präsidenten des Rechnungshofes, sofern sie rechtsverbindlichen Inhalt haben oder ihre Verlautbarung im Bundesgesetzblatt in anderen Rechtsvorschriften angeordnet ist, im Bundesgesetzblatt verlautbart werden.“ Alle Widerrufe bis 1996 nennen im Eingang diese Vorschrift (‚Gemäß § 2 Abs. 2 des Bundesgesetzes über das Bundesgesetzblatt 1985, BGBl. Nr. 200, wird kundgemacht‘).
-* **§ 2 Abs 5 Z 1 und 5 des Bundesgesetzblattes 1996 (BGBl. Nr. 660/1996; Fassungen `NOR12015589`, `NOR12016978`, `NOR40018124`, 1. 1. 1997 bis 31. 12. 2003):** „Das Bundesgesetzblatt III (BGBl. III) ist bestimmt zur Verlautbarung 1. der Staatsverträge einschließlich ihrer Übersetzung in die deutsche Sprache und der Erklärung des Beitrittes zu Staatsverträgen sowie darauf bezüglicher Beschlüsse nach Art. 49 Abs. 2, nach Art. 50 Abs. 2 oder darauf bezüglicher Anordnungen nach Art. 65 Abs. 1 zweiter Satz B-VG; … 5. von sonstigen Kundmachungen, die sich auf die in Z 1 und 2 genannten Rechtsvorschriften beziehen.“ Die Widerrufe und Sondervereinbarungen ab 1997 stehen im Teil III und nennen im Eingang ‚Gemäß § 2 Abs. 5 Z 5 des Bundesgesetzes über das Bundesgesetzblatt 1996 (BGBlG), BGBl. Nr. 660‘.
-* **§ 5 Abs 1 Z 1 und 6 BGBlG 2004 (Fassung `NOR40045908`, 1. 1. 2004 bis 31. 1. 2012; ab 19. 7. 2024 `NOR40263273`):** „Das Bundesgesetzblatt III (BGBl. III) ist bestimmt zur Verlautbarung 1. der Staatsverträge des Bundes einschließlich ihrer Übersetzung in die deutsche Sprache, der Beschlüsse des Nationalrates nach Art. 49 Abs. 2 und Art. 50 Abs. 2 B-VG, der Anordnungen des Bundespräsidenten nach Art. 65 Abs. 1 zweiter Satz B-VG sowie der Erklärungen des Beitritts zu solchen Staatsverträgen; … 6. sonstiger Kundmachungen oder Verordnungen, die eine in Z 1 oder Z 5 genannte Rechtsvorschrift betreffen.“
+* **§ 2 Abs 1 lit. b und Abs 3 BGBlG 1985 (Fassung `NOR12011373`): die Verlautbarung von Staatsverträgen, die der Nationalrat nicht zu genehmigen hat.** Abs 1: „Das Bundesgesetzblatt ist bestimmt zur Verlautbarung: … b) der Staatsverträge einschließlich ihrer Übersetzung in die deutsche Sprache und der Erklärung des Beitrittes zu Staatsverträgen sowie darauf bezüglicher Beschlüsse nach Art. 49 Abs. 2, nach Art. 50 Abs. 2 oder darauf bezüglicher Anordnungen nach Art. 65 Abs. 1 zweiter Satz B-VG, jedoch mit Ausnahme solcher Staatsverträge, die der Genehmigung des Nationalrates nicht bedürfen und sich ihrem Inhalt nach ausschließlich an Verwaltungsbehörden wenden;“. Abs 3: „Außerdem können die nach Abs. 1 lit. b ausgenommenen Staatsverträge, die nach Abs. 1 lit. f ausgenommenen Verordnungen und die im Abs. 1 lit. i ausgenommenen Vereinbarungen des Bundes und der Länder untereinander im Bundesgesetzblatt verlautbart werden.“ Die Sondervereinbarungen nach Art. 4 Abs 3 ADR sind Vereinbarungen der zuständigen Behörden; ob und wie sie darunter fallen, **entscheidet die Gruppe nicht** (nicht modelliert, siehe unten). Die Gruppe führt sie, weil das RIS sie als Kundmachungen im Bundesgesetzblatt führt.
+* **§ 2 Abs 5 Z 1 und 5 des Bundesgesetzblattes 1996 (BGBl. Nr. 660/1996; Fassungen `NOR12015589`, `NOR12016978`, `NOR40018124`, 1. 1. 1997 bis 31. 12. 2003):** „Das Bundesgesetzblatt III (BGBl. III) ist bestimmt zur Verlautbarung 1. der Staatsverträge einschließlich ihrer Übersetzung in die deutsche Sprache und der Erklärung des Beitrittes zu Staatsverträgen sowie darauf bezüglicher Beschlüsse nach Art. 49 Abs. 2, nach Art. 50 Abs. 2 oder darauf bezüglicher Anordnungen nach Art. 65 Abs. 1 zweiter Satz B-VG; … 5. von sonstigen Kundmachungen, die sich auf die in Z 1 und 2 genannten Rechtsvorschriften beziehen.“ Die **Widerrufe** ab 1997 stehen im Teil III und nennen im Eingang ‚Gemäß § 2 Abs. 5 Z 5 des Bundesgesetzes über das Bundesgesetzblatt 1996 (BGBlG), BGBl. Nr. 660‘. Die **Sondervereinbarungen** haben keinen Eingang: Ihr Wortlaut beginnt etwa ‚Multilaterale Vereinbarung M76 nach Rn. 10 602 des ADR über …‘ (`eingang := none`).
+* **§ 2 Abs 6 des Bundesgesetzblattes 1996 (Fassung `NOR40018124`; Wortlaut in `NOR12015589` und `NOR12016978` gleich):** „Bei Staatsverträgen, die nicht nach Art. 50 B-VG zu genehmigen sind, … kann der Bundeskanzler durch Verordnung bestimmen, daß sie zur Gänze oder einzelne genau bezeichnete Teile nicht im Bundesgesetzblatt, sondern in anderer zweckentsprechender Weise, insbesondere durch Auflage bei geeigneten Stellen zur Einsicht während der Amtsstunden, kundzumachen sind.“ Abs 6 setzt voraus, dass es Staatsverträge gibt, die nicht nach Art. 50 B-VG zu genehmigen sind, und lässt für sie die Kundmachung durch Auflage zu; Abs 5 Z 1 nennt die Staatsverträge im Teil III ohne diese Einschränkung. Ob die Sondervereinbarungen darunter fallen, **entscheidet die Gruppe nicht**.
+* **§ 5 Abs 1 Z 1 und 6 BGBlG 2004 (erste Fassung `NOR40045908`, 1. 1. 2004 bis 31. 1. 2012):** „Das Bundesgesetzblatt III (BGBl. III) ist bestimmt zur Verlautbarung 1. der Staatsverträge des Bundes einschließlich ihrer Übersetzung in die deutsche Sprache, der Beschlüsse des Nationalrates nach Art. 49 Abs. 2 und Art. 50 Abs. 2 B-VG, der Anordnungen des Bundespräsidenten nach Art. 65 Abs. 1 zweiter Satz B-VG sowie der Erklärungen des Beitritts zu solchen Staatsverträgen; … 6. sonstiger Kundmachungen oder Verordnungen, die eine in Z 1 oder Z 5 genannte Rechtsvorschrift betreffen.“ Die Fassung ab 19. 7. 2024 (`NOR40263273`) ändert in Z 1 den Verweis auf ‚Art. 49 Abs. 2 und Art. 50 Abs. 2 Z 4 B-VG‘; Z 6 ist gleich (vier mittlere Fassungen stehen als Dokumentnummern in den Daten, nicht im Wortlaut gelesen).
 * **§ 4 Abs 1 BGBlG 1985 (Fassung `NOR12011375`, 24. 5. 1985 bis 31. 12. 1996):** „Soweit den Verlautbarungen im Bundesgesetzblatt ihrem Inhalt nach rechtsverbindende Kraft zukommt, beginnt diese, wenn in ihnen oder verfassungsmäßig nicht anderes bestimmt ist, nach Ablauf des Tages der Kundmachung; als solcher gilt der Tag, an dem das Stück des Bundesgesetzblattes, das die Verlautbarung enthält, herausgegeben und versendet wird.“ Ebenso § 4 Abs 1 des Bundesgesetzblattes 1996 (`NOR12015591`, ‚… als solcher gilt der Tag, an dem das Bundesgesetzblatt, das die Verlautbarung enthält, herausgegeben und versendet wird‘).
 * **§ 11 Abs 1 BGBlG 2004 (Fassung `NOR40045914`):** „Verlautbarungen im Bundesgesetzblatt mit verbindlichem Inhalt treten, soweit darin oder gesetzlich nicht ausdrücklich anderes bestimmt ist, mit Ablauf des Tages der Freigabe zur Abfrage in Kraft. Jede Nummer des Bundesgesetzblattes hat diesen Tag zu enthalten.“
 
@@ -32,12 +34,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Nur wenige Sätze der Gruppe haben Rechtswert; die Datei sagt bei jeder Prüfung, welche Art sie ist (nach den Review-Befunden der Vorlagen):
 
-* **Rechtssatz** (`nein` heißt: Verstoß gegen eine Norm, ein Kandidat, am Text und am Gesetzblatt zu prüfen): Beginn der Rechtsverbindlichkeit nach dem Bundesgesetzblattgesetz der Zeit (`inkraftStimmt`: nach Ablauf des Tages der Kundmachung, für die Widerrufe; für Staatsverträge gilt der eigene Inhalt, dort `offen`) und der Teil des Bundesgesetzblatts (`teilPasst`: Staatsverträge und
+* **Rechtssatz** (`nein` heißt: Verstoß gegen eine Norm, ein Kandidat, am Text und am Gesetzblatt zu prüfen): Beginn der Rechtsverbindlichkeit nach dem Bundesgesetzblattgesetz der Zeit (`inkraftStimmt`: nach Ablauf des Tages der Kundmachung, für die Widerrufe; bei den Sondervereinbarungen nicht anwendbar, dort `offen`) und der Teil des Bundesgesetzblatts (`teilPasst`: Staatsverträge und
   sonstige darauf bezügliche Kundmachungen im Teil III ab 1. 1. 1997, davor im ungeteilten Bundesgesetzblatt).
 * **Hinweis** (`nein` heißt: auffällig, kein Verstoß; die Norm verbietet es nicht oder die Rechtsfolge ist offen): der Eingang nennt das Bundesgesetzblattgesetz der Zeit (`eingangPasst`; die Kundmachung nennt es selbst, ein Tippfehler im Jahr ist kein Rechtsverstoß), die Reihenfolge der Tage (`reihenfolgeStimmt`: Schreiben, Außerkrafttreten, Kundmachung),
-  die Kundmachung nach dem Inkrafttreten (`inkraftNachAusgabe`: die Sondervereinbarungen ab 1995 zeigen, dass das Inkrafttreten vor dem Ausgabetag liegen darf), die Zahl der Vereinbarungen im Titel (`zahlStimmt`), die Unterzeichnung vor der Kundmachung (`unterzeichnetVorAusgabe`), das Ende der Geltung im Wortlaut gleich dem des RIS
+  die Kundmachung nach dem Inkrafttreten (`inkraftNachAusgabe`: bei zehn Sondervereinbarungen 1995 und 1996 und bei M 368 nennt der Text das Inkrafttreten vor dem Ausgabetag; ob und wann innerstaatlich Verbindlichkeit eintritt, ist nicht modelliert), die Zahl der Vereinbarungen im Titel (`zahlStimmt`), die Unterzeichnung vor der Kundmachung (`unterzeichnetVorAusgabe`), das Ende der Geltung im Wortlaut gleich dem des RIS
   (`endeWieRis`), die Geltungsdauer nicht über einer Grenze (`laufzeitHoechstens`, Grenze als Eingabe ohne Voreinstellung: die Regel der Anlage A und B steht nicht im RIS), die Grundlage im ADR nach der Struktur der Anlagen zur Zeit der Kundmachung (`grundlageZurZeit`, Zeitpunkt der Umstellung als Eingabe) und kein doppelter Widerruf (`widerrufEinmal`).
-* **Konsistenz des Bestands** (`nein` heißt: Datenfehler oder Lücke im RIS): Jahrgang des Gesetzblatts gleich dem Jahr des Ausgabetags (`jahrgangPasst`), jede widerrufene Vereinbarung und die Fußnote sind älter als die Kundmachung (`widerrufAelter`, `fussnoteAelter`), kein Beitritt vor der Vereinbarung (`beitrittNichtAelter`), die Kundmachungen des Geltungsbereichs im Kopf stimmen mit der Staatenliste überein (`geltungsbereichStimmt`).
+* **Konsistenz des Bestands** (`nein` heißt: Datenfehler oder Lücke im RIS): Jahrgang des Gesetzblatts gleich dem Jahr des Ausgabetags (`jahrgangPasst`), jede widerrufene Vereinbarung und die Fußnote sind älter als die Kundmachung (`widerrufAelter`, `fussnoteAelter`), kein Beitritt vor der Vereinbarung (`beitrittNichtAelter`), die Kundmachungen des Geltungsbereichs im Kopf stimmen mit der Staatenliste überein (`geltungsbereichStimmt`), die Seite des Widerrufs passt zum Schreiben (`seitePasst`), die Staatenliste enthält Österreich und stimmt bei den Sondervereinbarungen mit den eigenen Beitritten überein (`staatenPasst`), die Ressortbezeichnung wechselt nur in der Reihenfolge der Zeit (`stelleFolgt`).
 * **Ratschen** (keine Rechtssätze; sie halten den Stand der Daten fest und fallen mit jeder Änderung des Bestands): Anzahl der Kundmachungen je Art und der Zahl der gelesenen Angaben in der Prüfung.
 
 `offen` heißt in dieser Datei zweierlei: ‚nicht gelesen‘ (das Muster hat die Angabe nicht sicher gelesen, oder das RIS führt sie nicht) und ‚nicht anwendbar‘ (ein Widerruf hat keine Unterzeichnung, eine Sondervereinbarung keinen Eingang). Der Zähler der Sätze trennt beides nicht; bei den Gegenproben steht jeweils, welches gemeint ist.
@@ -48,6 +50,7 @@ Siehe `AustrianLawLean/Gruppen/AdrKundmachungenPruefung.lean`.
 
 ## Nicht modelliert
 
+* **Die Einordnung der Sondervereinbarungen** (Vereinbarungen der zuständigen Behörden nach Art. 4 Abs 3 ADR, Verwaltungsübereinkommen, nicht vom Nationalrat genehmigt) und damit, ob und wann sie **innerstaatlich** verbindlich werden: § 2 Abs 1 lit. b und Abs 3 BGBlG 1985 und § 2 Abs 5 Z 1 mit Abs 6 des Bundesgesetzblattes 1996 sehen die Verlautbarung nicht genehmigter Staatsverträge vor beziehungsweise lassen sie zu; die Sondervereinbarungen sind dort **nicht** ausdrücklich genannt. Der Text der Kundmachung nennt das Inkrafttreten selbst (zum Beispiel RIS-Kopf: ‚Die Vereinbarung ist mit 25. Juli 1995 in Kraft getreten‘), das ist eine Mitteilung des völkerrechtlichen Inkrafttretens, keine Aussage über die innerstaatliche Verbindlichkeit. Die Gruppe führt die Tage nur (`inkraftNachAusgabe`, Hinweis).
 * Der Inhalt der Sondervereinbarungen (die Abweichungen vom ADR, die Güter und Bedingungen): Prosa, nicht erfasst; die Randnummern 2010, 10 602 und der Abschnitt 1.5.1 des ADR sind im RIS nicht dokumentiert (Anl. 1 zum ADR, Anmerkung oben).
 * Die Zuständigkeit des kundmachenden Bundesministers nach dem Bundesministeriengesetz 1986 (die Ressortnamen wechseln von ‚öffentliche Wirtschaft und Verkehr‘ zu ‚Wissenschaft und Verkehr‘): der Name steht als Wortlaut (`stelle`), geprüft wird nicht.
 * Die Sondervereinbarungen und Kundmachungen zu Sondervereinbarungen der Jahre 2004 bis 2026, die das RIS nur im Bundesgesetzblatt authentisch führt (die Titelsuche in ‚BGBl. authentisch‘ nach ‚Multilaterale Vereinbarung‘, ‚Sondervereinbarung‘ und ‚ADR‘ findet 216 solche Kundmachungen mit 76 verschiedenen Nummern von M 100 bis M 368, darunter Kundmachungen des Geltungsbereichs; nicht auf Vollständigkeit geprüft): Nur M 361 und M 368 stehen im konsolidierten Bestand. Die Lücke steht im Bericht.
@@ -66,8 +69,8 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Gruppen
 
-/-- Die Art der Kundmachung: Widerruf einer Sondervereinbarung durch Schreiben und Bestätigung (`widerruf`), Widerruf, weil die Vereinbarung durch Änderungen der Anlagen A und B obsolet wurde (`obsolet`), oder die
-Sondervereinbarung selbst (`vereinbarung`). -/
+/-- Die Art der Kundmachung: Widerruf einer Sondervereinbarung durch Schreiben und Bestätigung (`widerruf`), Kundmachung, dass die Vereinbarung ‚für obsolet erklärt‘ wurde (`obsolet`: meist ohne Schreiben, weil Änderungen der Anlagen A und B
+des ADR sie überholt haben; einmal mit Schreiben der anderen Seite, BGBl. Nr. 232/1996, einmal durch eine neuere Vereinbarung, BGBl. Nr. 634/1996), oder die Sondervereinbarung selbst (`vereinbarung`). -/
 inductive Art where
   | widerruf
   | obsolet
@@ -80,7 +83,7 @@ inductive Beleg where
   | bgblPdf
   deriving DecidableEq, Repr
 
-/-- Von wem der Widerruf ausgeht, nach dem Wortlaut: von Österreich, von einem anderen Staat, oder die Vereinbarung ist durch die Änderung der Anlagen obsolet (kein Schreiben). -/
+/-- Von wem der Widerruf ausgeht, nach dem Wortlaut: von Österreich (`oesterreich`), von einem anderen Staat (`andere`, auch ‚seitens der Bundesrepublik Deutschland mit Schreiben … für obsolet erklärt‘), oder die Vereinbarung ist obsolet (`obsolet`: kein Schreiben). -/
 inductive Seite where
   | oesterreich
   | andere
@@ -111,8 +114,7 @@ structure Rechtsgrundlagen where
 
 /-- Eine Instanz der Gruppe: eine Kundmachung zum ADR. `titel` ist der Kurztitel des RIS; `fundstelle` das Gesetzblatt; `art` die Art (`none`: nicht gelesen); `ausgabe` der Tag der Kundmachung (Ausgabetag des Stücks) und `ausgabeBeleg` sein Beleg; `inkraft` das Inkrafttretensdatum
 des RIS; `ausserRis` das Ende der Geltung im RIS; `stelle` das Ressort des kundmachenden Bundesministers nach dem Langtitel; `datiert` der Tag der Kundmachung des Ministers nach dem Langtitel (‚vom 26. Jänner 1990‘); `eingang` der Eingang; `nummer` die Nummer der Sondervereinbarung (‚M76‘); `grundlage` die
-Randnummern oder der Abschnitt des ADR, auf die sich die Vereinbarung stützt; `staaten` die beteiligten Staaten (`none`: nicht sicher gelesen); `zahlImTitel` die Zahl der widerrufenen Vereinbarungen im Titel; `widerrufene` die Fundstellen der widerrufenen Vereinbarungen; `fussnote` die Fundstelle der Fußnote (die
-Änderung des ADR bei ‚obsolet‘); `seite` von wem der Widerruf ausgeht; `schreiben` der Tag des Schreibens, mit dem widerrufen wurde; `ausserKraft` der Tag des Außerkrafttretens nach dem Wortlaut; `unterzeichnet` der Tag der Unterzeichnung durch Österreich und `unterzeichner` die der anderen Staaten;
+Randnummern oder der Abschnitt des ADR, auf die sich die Vereinbarung stützt; `staaten` die beteiligten Staaten (`none`: nicht sicher gelesen); `zahlImTitel` die Zahl der widerrufenen Vereinbarungen im Titel; `widerrufene` die Fundstellen der widerrufenen Vereinbarungen; `fussnote` die Fundstelle der Fußnote (bei ‚obsolet‘ die Kundmachung, auf Grund derer die Vereinbarung obsolet wurde: meist die Änderung des ADR, bei BGBl. Nr. 634/1996 eine neuere Vereinbarung, BGBl. Nr. 525/1996); `seite` von wem der Widerruf ausgeht; `schreiben` der Tag des Schreibens, mit dem widerrufen wurde; `ausserKraft` der Tag des Außerkrafttretens nach dem Wortlaut; `unterzeichnet` der Tag der Unterzeichnung durch Österreich und `unterzeichner` die der anderen Staaten;
 `geltungAb` und `geltungBis` die Geltungsdauer nach dem Wortlaut; `beitritte` die Staaten mit der Kundmachung, in der ihr Beitritt steht; `geltungsbereich` die Kundmachungen des Geltungsbereichs im Kopf des RIS; `geaendertDurch` die Änderung des RIS (`none`: keine). -/
 structure Kundmachung where
   titel : String
@@ -195,7 +197,7 @@ def jahrgangPasst (k : Kundmachung) : Wertung :=
 
 /-- **Rechtssatz (Beginn der Rechtsverbindlichkeit):** Ein Widerruf (Art `widerruf` oder `obsolet`) tritt, wo er nichts anderes bestimmt, nach Ablauf des Tages der Kundmachung in Kraft (§ 4 Abs 1 BGBlG 1985 und des Bundesgesetzblattes 1996, § 11 Abs 1 BGBlG 2004), also am Folgetag des Ausgabetags: `ja`, wo das RIS
 dieses Inkrafttreten führt; `nein`, wo nicht (Datenfehler oder anderes Inkrafttreten, Kandidat, am Stück zu prüfen). Die Fassung der Vorschrift am Tag der Ausgabe muss im RIS stehen, sonst `offen`. Die Widerrufe nennen kein eigenes Datum des Inkrafttretens (das ‚Außerkrafttreten‘ der Vereinbarung ist ein anderer
-Zeitpunkt). Für Staatsverträge (Art `vereinbarung`) gilt der eigene Inhalt (‚soweit … ausdrücklich anderes bestimmt ist‘; `inkraftNachAusgabe` zeigt, dass das Inkrafttreten vor dem Ausgabetag liegen darf): `offen` (nicht anwendbar). -/
+Zeitpunkt). **Annahme:** Die Kundmachung eines Widerrufs hat rechtsverbindlichen Inhalt (§ 4 Abs 1 gilt nur, ‚soweit … rechtsverbindende Kraft zukommt‘; die Widerrufe berufen sich selbst auf § 2 Abs 2 BGBlG 1985, dessen Voraussetzung rechtsverbindlicher Inhalt oder eine Anordnung ist, und die Vereinbarung ist laut Text schon vorher außer Kraft getreten); nimmt man das nicht an, ist der Satz gegenstandslos. Für die Sondervereinbarungen (Art `vereinbarung`) wird kein Beginn der Rechtsverbindlichkeit geprüft: `offen` (nicht anwendbar; ob und wann sie innerstaatlich verbindlich werden, ist nicht modelliert). Bei sechs davon (BGBl. III Nr. 143, 144 und 159/1998, 14/1999, 20/2003, 41/2025) liegt das Inkrafttreten im RIS genau am Folgetag des Ausgabetags, also wie bei einer Kundmachung ohne eigene Bestimmung; das ist eine Beobachtung, keine Prüfung. -/
 def inkraftStimmt (r : Rechtsgrundlagen) (k : Kundmachung) : Wertung :=
   match k.art, k.ausgabe with
   | some .vereinbarung, _ => offen
@@ -204,7 +206,7 @@ def inkraftStimmt (r : Rechtsgrundlagen) (k : Kundmachung) : Wertung :=
     | none => offen
   | _, _ => offen
 
-/-- **Hinweis (`nein` ist kein Verstoß):** Das Inkrafttreten nach dem RIS liegt nach dem Tag der Kundmachung (Ausgabetag): `ja`; liegt es vor dem Ausgabetag, `nein` (die Kundmachung ist rückwirkend: bei den Sondervereinbarungen von 1995 und 1996 war die Vereinbarung schon in Kraft, bevor das Stück erschien); `offen`, wo der Ausgabetag fehlt. -/
+/-- **Hinweis (`nein` ist kein Verstoß):** Das Inkrafttreten nach dem RIS liegt nach dem Tag der Kundmachung (Ausgabetag): `ja`; liegt es vor dem Ausgabetag, `nein` (bei den Sondervereinbarungen von 1995 und 1996 und bei M 368 nennt der Text das Inkrafttreten vor dem Erscheinen des Stücks; das ist die Mitteilung eines völkerrechtlichen Inkrafttretens, **kein Satz über die innerstaatliche Verbindlichkeit**, die nicht modelliert ist); `offen`, wo der Ausgabetag fehlt. -/
 def inkraftNachAusgabe (k : Kundmachung) : Wertung :=
   match k.ausgabe with
   | some a => ofBool (Datum.lt a k.inkraft)
@@ -263,7 +265,7 @@ def widerrufAelter (k : Kundmachung) : Wertung :=
   if k.widerrufene.isEmpty then offen
   else k.widerrufene.foldl (fun r w => und r (match aelterAls w k.fundstelle with | some b => ofBool b | none => offen)) ja
 
-/-- **Konsistenz des Bestands:** Die Fußnote der Kundmachung (bei ‚obsolet‘ die Kundmachung der Änderung des ADR, die die Vereinbarung obsolet gemacht hat) ist älter als die Kundmachung: `ja`; sonst `nein`; `offen`, wo es keine Fußnote gibt (nicht anwendbar). -/
+/-- **Konsistenz des Bestands:** Die Fußnote der Kundmachung (bei ‚obsolet‘ die Kundmachung der Änderung des ADR, die die Vereinbarung obsolet gemacht hat, einmal, BGBl. Nr. 634/1996, die einer neueren Vereinbarung) ist älter als die Kundmachung: `ja`; sonst `nein`; `offen`, wo es keine Fußnote gibt (nicht anwendbar). -/
 def fussnoteAelter (k : Kundmachung) : Wertung :=
   match k.fussnote with
   | some f => match aelterAls f k.fundstelle with
@@ -333,5 +335,54 @@ def geltungsbereichStimmt (k : Kundmachung) : Wertung :=
   else
     let fremd := (k.beitritte.map (·.2)).filter (· != k.fundstelle)
     ofBool (fremd.all k.geltungsbereich.contains && k.geltungsbereich.all fremd.contains)
+
+/-! ## Felder des Wortlauts: Seite, Staaten, Ressort -/
+
+/-- Keine Zeichenkette kommt in der Liste zweimal vor. -/
+def ohneWiederholung : List String → Bool
+  | [] => true
+  | x :: r => !r.contains x && ohneWiederholung r
+
+/-- **Konsistenz des Bestands (keine Rechtsaussage):** Die Seite des Widerrufs passt zum Schreiben und zur Art: ‚obsolet‘ (`Seite.obsolet`) genau dort, wo die Kundmachung ‚obsolet‘ ist (`Art.obsolet`) und kein Schreiben nennt; ein Widerruf (`Art.widerruf`) hat nie die Seite ‚obsolet‘,
+und eine ‚obsolet‘-Kundmachung mit Schreiben (BGBl. Nr. 232/1996: ‚seitens der Bundesrepublik Deutschland mit Schreiben … für obsolet erklärt‘) hat die Seite eines Staates: `ja`; sonst `nein` (Datenfehler). `offen`, wo die Seite nicht gelesen ist oder bei einer Sondervereinbarung (nicht anwendbar). -/
+def seitePasst (k : Kundmachung) : Wertung :=
+  match k.art, k.seite with
+  | some .vereinbarung, _ => offen
+  | some a, some s => ofBool ((s == Seite.obsolet) == (a == Art.obsolet && k.schreiben.isNone))
+  | _, _ => offen
+
+/-- **Konsistenz des Bestands (keine Rechtsaussage):** Die Staatenliste nennt Österreich, mindestens zwei Staaten und keinen doppelt; bei einer Sondervereinbarung mit Beitritten im Kopf des RIS sind die Staaten, deren Beitritt in der Kundmachung der Vereinbarung selbst steht, genau die anderen Staaten
+der Liste (die Liste kommt aus dem Titel, die Beitritte aus dem Kopf des RIS: zwei Quellen): `ja`; sonst `nein` (Datenfehler). `offen`, wo keine Staatenliste gelesen ist. -/
+def staatenPasst (k : Kundmachung) : Wertung :=
+  match k.staaten with
+  | none => offen
+  | some l =>
+    let eigene := (k.beitritte.filter (·.2 == k.fundstelle)).map (·.1)
+    let andere := l.filter (· != "Österreich")
+    let beitritteGleich := match k.art with
+      | some .vereinbarung => eigene.isEmpty || (eigene.all andere.contains && andere.all eigene.contains)
+      | _ => true
+    ofBool (l.contains "Österreich" && 2 ≤ l.length && ohneWiederholung l && beitritteGleich)
+
+/-- Die Reihenfolge der Ressortbezeichnungen im Bestand (Rang 0 bis 2): ‚öffentliche Wirtschaft und Verkehr‘, ‚Wissenschaft, Verkehr und Kunst‘, ‚Wissenschaft und Verkehr‘; andere Bezeichnungen haben keinen Rang. -/
+def ressortRang (s : String) : Option Nat :=
+  if s == "öffentliche Wirtschaft und Verkehr" then some 0
+  else if s == "Wissenschaft, Verkehr und Kunst" then some 1
+  else if s == "Wissenschaft und Verkehr" then some 2
+  else none
+
+/-- **Konsistenz des Bestands (keine Rechtsaussage):** Die kundmachende Stelle (das Ressort des Bundesministers nach dem Langtitel) hat eine der bekannten Bezeichnungen, und die Bezeichnung wechselt nur in der Reihenfolge der Zeit: keine Kundmachung mit einem früheren Rang
+ist nach einer mit einem späteren ausgegeben (die Zuständigkeit nach dem Bundesministeriengesetz ist nicht modelliert): `ja`; sonst `nein` (Datenfehler oder Schreibfehler im RIS). `offen`, wo Stelle oder Ausgabetag fehlen (die Sondervereinbarungen haben keine Stelle). -/
+def stelleFolgt (l : List Kundmachung) (k : Kundmachung) : Wertung :=
+  match k.stelle, k.ausgabe with
+  | some s, some a =>
+    match ressortRang s with
+    | none => nein
+    | some r => ofBool (l.all fun k' => match k'.stelle, k'.ausgabe with
+        | some s', some a' => match ressortRang s' with
+          | some r' => (!Datum.lt a' a || r' ≤ r) && (!Datum.lt a a' || r ≤ r')
+          | none => true
+        | _, _ => true)
+  | _, _ => offen
 
 end AustrianLawLean.Gruppen.AdrKundmachungen
