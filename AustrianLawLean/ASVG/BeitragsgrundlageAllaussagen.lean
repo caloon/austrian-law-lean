@@ -34,12 +34,12 @@ die Summe über mehrere Beschäftigungen ist die Summe der je Beschäftigung ged
 
 VwGH, Abfrage `ris.py judikatur "ASVG §45" --gericht Vwgh --text` (13 Treffer, 10 gezeigt, 15. Dezember 2026). Zwei Rechtssätze bestätigen
 den Wortlaut, sie gehen nicht über den Gesetzestext hinaus und sind deshalb Quellen, keine Rechtsprechungssätze:
-* VwGH 25. 6. 2013, 2012/08/0064 (ECLI:AT:VWGH:2013:2012080064.X03): „Dass hingegen nach der ausdrücklichen Regelung des § 45 Abs. 2
-  ASVG“ „dann, wenn der Pflichtversicherte gleichzeitig mehrere die Versicherungspflicht begründende Beschäftigungen ausübt, bei der
-  Bemessung der Beiträge in jedem einzelnen Beschäftigungsverhältnis die Höchstbeitragsgrundlage zu berücksichtigen ist“ (zur
+* VwGH 25. 6. 2013, 2012/08/0064 (ECLI:AT:VWGH:2013:2012080064.X03): »Dass hingegen nach der ausdrücklichen Regelung des § 45 Abs. 2
+  ASVG« »dann, wenn der Pflichtversicherte gleichzeitig mehrere die Versicherungspflicht begründende Beschäftigungen ausübt, bei der
+  Bemessung der Beiträge in jedem einzelnen Beschäftigungsverhältnis die Höchstbeitragsgrundlage zu berücksichtigen ist« (zur
   Summe der Beschäftigungen, `summeBeitragsgrundlagen`).
-* VwGH 26. 1. 2012, 2011/09/0207 (ECLI:AT:VWGH:2012:2011090207.X02): „Der Monat ist gemäß § 45 Abs. 1 ASVG mit 30 Tagen
-  anzusetzen“ (zum Monat mit 30 Tagen, `beitragsgrundlageMonat`).
+* VwGH 26. 1. 2012, 2011/09/0207 (ECLI:AT:VWGH:2012:2011090207.X02): »Der Monat ist gemäß § 45 Abs. 1 ASVG mit 30 Tagen
+  anzusetzen« (zum Monat mit 30 Tagen, `beitragsgrundlageMonat`).
 Zur Rundung der Höchstbeitragsgrundlage und zur Aufwertung (§ 108 Abs 3) fand die Abfrage keinen Rechtssatz.
 
 ## Befunde
