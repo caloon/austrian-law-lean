@@ -651,6 +651,14 @@ def section_control_instanzen(pfad: Path) -> dict[str, dict]:
 
 
 MS_TITELGEMEINDE = re.compile(r'\n    titelStufe := .*?, titelGemeinde := (?:some "((?:[^"\\]|\\.)*)"|none),\n')
+MS_LESARTEN = re.compile(r"\blesarten := \[(.*?)\],\n    verleihungen := ")
+MS_LESART = re.compile(r'\("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\)')
+# Seite unter „Abweichungen im RIS“ zu den Schreibfehlern der Markt- und Stadterhebungen (Gesetzesnummer → Seite); dazu ein Satz, der den Fehler benennt.
+MS_ABWEICHUNG_SEITE = {
+    "20000402": "ris-abweichungen/lgbl-bgld-1993-63-sankt-michael.html",
+    "20000410": "ris-abweichungen/lgbl-bgld-1971-20-heiligenkreuz.html",
+    "20000424": "ris-abweichungen/lgbl-bgld-1977-10-jennersdorf.html",
+}
 MS_VERLEIHUNGEN = re.compile(r"\n    verleihungen := \[(.*)\] \},?\n")
 MS_VERLEIHUNG = re.compile(r'⟨"((?:[^"\\]|\\.)*)", \.(markt|stadt), "((?:[^"\\]|\\.)*)", (?:none|some \.(?:markt|stadt)), (?:true|false), (?:none|some "(?:[^"\\]|\\.)*")⟩')
 MS_LAENDER = {"burgenland": "Burgenland", "salzburg": "Salzburg", "tirol": "Tirol", "vorarlberg": "Vorarlberg"}
@@ -671,26 +679,40 @@ def markt_stadt_instanzen(pfad: Path) -> dict[str, dict]:
         if not m or not land or not v:
             continue
         tg = MS_TITELGEMEINDE.search(block)
-        aus[m.group(1)] = {"land": MS_LAENDER[land.group(1)], "titel_gemeinde": tg.group(1).replace('\\"', '"') if tg and tg.group(1) else None,
+        les = MS_LESARTEN.search(block)
+        aus[m.group(1)] = {"nr": m.group(1), "land": MS_LAENDER[land.group(1)], "titel_gemeinde": tg.group(1).replace('\\"', '"') if tg and tg.group(1) else None,
+                           "lesarten": {r: g for r, g in MS_LESART.findall(les.group(1))} if les else {},
                            "verleihungen": [(n.replace('\\"', '"'), st, b.replace('\\"', '"')) for n, st, b in MS_VERLEIHUNG.findall(v.group(1))]}
     return aus
 
 
 def ms_orte_zuordnen(orte: Orte | None, inst: dict | None) -> list[tuple[str, dict | None, str, str, str]]:
     """Die Gemeinden eines Rechtsakts der Gruppe `markt-stadterhebung` als (Name, Treffer, Grund, Stufe, Bezeichnung): Name wörtlich wie im Wortlaut,
-    gesucht nur als heutige Gemeinde (oder Schreibweise, `St.`/`St` für `Sankt`) im Land des Rechtsakts; nie geraten. Nennt der Wortlaut den Namen
-    anders als der Titel (Schreibfehler), gilt die Gemeinde, die der Titel nennt, wenn es sie gibt, mit Hinweis."""
+    gesucht nur als heutige Gemeinde (oder Schreibweise, `St.`/`St` für `Sankt`) im Land des Rechtsakts; nie geraten. Schreibt das RIS den Namen anders
+    als das gedruckte Landesgesetzblatt (Lesart der Instanz, Seite unter `ris-abweichungen/`), gilt der Name des Landesgesetzblatts, mit Hinweis.
+    Nennt der Wortlaut den Namen anders als der Titel (Schreibfehler), gilt die Gemeinde, die der Titel nennt, wenn es sie gibt, mit Hinweis."""
     if not inst:
         return []
     ergebnis = []
+    lesarten = inst.get("lesarten", {})
+    seite = MS_ABWEICHUNG_SEITE.get(inst.get("nr", ""))
     for name, stufe_, bez in inst["verleihungen"]:
+        if name in lesarten:
+            t, grund = orte.suchen(MS_SANKT.sub("Sankt ", lesarten[name]), inst["land"], stufen=STUFEN_STARK) if orte else (None, "keine Geodaten")
+            if t is not None:
+                t = {**t, "seite": seite, "hinweis": f"Das RIS schreibt „{name}“ (Schreibfehler im RIS); das Landesgesetzblatt schreibt „{lesarten[name]}“, gemeint ist die Gemeinde {t['gemeinde']}."}
+                grund = ""
+            ergebnis.append((name, t, grund, stufe_, bez))
+            continue
         t, grund = orte.suchen(MS_SANKT.sub("Sankt ", name), inst["land"], stufen=STUFEN_STARK) if orte else (None, "keine Geodaten")
         tg = inst["titel_gemeinde"]
         if t is None and orte and tg and len(inst["verleihungen"]) == 1 and tg != name:
             t2, _ = orte.suchen(MS_SANKT.sub("Sankt ", tg), inst["land"], stufen=STUFEN_STARK)
             if t2 is not None:
-                t = {**t2, "hinweis": f"Der Wortlaut schreibt „{name}“ (Schreibfehler im RIS); gemeint ist die Gemeinde {t2['gemeinde']}, so heißt sie im Titel."}
+                t = {**t2, "hinweis": f"Der Wortlaut schreibt „{name}“ (Schreibfehler im RIS); gemeint ist die Gemeinde {t2['gemeinde']}, so heißt sie im Titel.", "seite": seite}
                 grund = ""
+        elif t is not None and orte and tg and len(inst["verleihungen"]) == 1 and tg != name and seite:
+            t = {**t, "seite": seite, "hinweis": f"Der Titel im RIS schreibt „{tg}“ (Schreibfehler im RIS); der Wortlaut und das Landesgesetzblatt schreiben „{name}“."}
         ergebnis.append((name, t, grund, stufe_, bez))
     return ergebnis
 

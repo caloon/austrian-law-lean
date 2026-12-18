@@ -2805,6 +2805,31 @@ def section_control_lean(q: Quelle, offen: list[str]) -> str:
 MS_LAND = {"Burgenland": "burgenland", "Salzburg": "salzburg", "Tirol": "tirol", "Vorarlberg": "vorarlberg"}
 MS_STUFE = {"Marktgemeinde": "markt", "Markt": "markt", "Stadtgemeinde": "stadt", "Stadt": "stadt"}
 MS_ART = {"Verordnung": "verordnung", "Kundmachung": "kundmachung", "Gesetz": "gesetz", "Beschluss": "beschluss"}
+# Tag der Kundmachung der Burgenländischen Rechtsakte vor 2000: Das RIS führt für das Burgenland die Köpfe der Landesgesetzblätter erst ab 2000 (`Lgbl`).
+# Der Titel jedes Rechtsakts im RIS verlinkt aber das gedruckte Stück (`apps.bgld.gv.at/…/N Stück JAHR LGBl a-b.pdf`, Bildscan ohne Textebene). Sein Kopf
+# nennt „Ausgegeben und versendet am …“; das ist nach Art 35 Abs 2 Bgld. L-VG (alle Fassungen seit 4. 10. 1982: „herausgegeben und versendet“) der Tag
+# der Kundmachung. Je Eintrag: Jahr, Stück, Ausgabetag, Nummern der Rechtsakte im Stück. Von Hand am gedruckten Stück gelesen (18. 12. 2026; 31 Stücke,
+# 43 Rechtsakte); wo das RIS einen Tag führt, gilt dieser (`ms_kundmachung` fragt zuerst das RIS; keiner der 43 Rechtsakte hier hat einen Tag im RIS).
+MS_BGLD_AUSGABE: list[tuple[int, int, str, list[int]]] = [
+    (1964, 10, "1964-07-15", [19]), (1967, 7, "1967-07-18", [19]), (1971, 7, "1971-06-25", [20]), (1973, 3, "1973-02-20", [4, 5]),
+    (1973, 7, "1973-03-28", [15, 16]), (1975, 6, "1975-04-24", [15]), (1977, 5, "1977-02-23", [10]), (1977, 7, "1977-04-14", [12, 13]),
+    (1979, 14, "1979-04-20", [36]), (1979, 19, "1979-07-27", [47]), (1982, 3, "1982-01-25", [5, 6, 7]), (1983, 3, "1983-04-25", [8]),
+    (1986, 5, "1986-02-03", [7]), (1986, 34, "1986-08-01", [59]), (1988, 19, "1988-05-11", [26]), (1990, 27, "1990-07-19", [46, 47, 48]),
+    (1991, 40, "1991-08-01", [74]), (1991, 44, "1991-09-10", [79, 80, 81]), (1991, 47, "1991-10-02", [85, 86]), (1992, 27, "1992-06-09", [47]),
+    (1992, 28, "1992-06-29", [48]), (1992, 43, "1992-09-22", [74, 75]), (1992, 44, "1992-10-05", [76]), (1993, 33, "1993-07-20", [63]),
+    (1993, 39, "1993-10-06", [81]), (1993, 47, "1993-11-29", [95]), (1994, 11, "1994-03-17", [16]), (1997, 6, "1997-04-18", [16]),
+    (1997, 9, "1997-05-26", [22, 23]), (1997, 14, "1997-07-07", [41]), (1998, 19, "1998-08-03", [51]),
+]
+MS_BGLD_TAG: dict[tuple[int, int], tuple[str, str]] = {
+    (j, n): (tag, f"LGBl. Burgenland {j}, {stueck}. Stück (gedruckt; Kopf: Ausgegeben und versendet am)")
+    for j, stueck, tag, nrn in MS_BGLD_AUSGABE for n in nrn}
+# Schreibfehler des RIS, am gedruckten Landesgesetzblatt bestätigt (Seiten `site/ris-abweichungen/`): Name im Wortlaut des RIS → Name im Landesgesetzblatt.
+# Der Wortlaut bleibt unverändert in `gemeinde`; die Lesart steht daneben (`lesarten`) und gilt für Doppelverleihungen, Stadt nach Markt und die Karte.
+MS_LESARTEN: dict[str, list[tuple[str, str]]] = {
+    "20000402": [("Sankt Martin im Burgenland", "Sankt Michael im Burgenland")],      # LGBl. Nr. 63/1993: „an die Gemeinde Sankt Michael im Burgenland“
+    "20000410": [("Heiligekreuz im Lafnitztal", "Heiligenkreuz im Lafnitztal")],     # LGBl. Nr. 20/1971 § 1
+    "20000412": [("St. Michael im Burgenland", "Sankt Michael im Burgenland")],       # LGBl. Nr. 12/1977: „Sankt Michael im Burgenland“ (Schreibweise)
+}
 _MS_MONAT = "|".join(NO_MONATE)
 _MS_TAG = rf"(?:\d{{1,2}}\.\s*(?:{_MS_MONAT})\s+(?:18|19|20)\d{{2}}|\d{{1,2}}\.\s*\d{{1,2}}\.?\s*(?:18|19|20)\d{{2}})"
 _MS_ANF = "[„\"“”]"       # Anführungszeichen, die das RIS nebeneinander führt („…“, „…”, "…")
@@ -2851,11 +2876,13 @@ class Ms:
     nors: list[str]
     erlassen: str | None
     kundmachung: str | None
+    kundmachung_beleg: str | None                   # woher der Tag der Kundmachung stammt (None, wo es keinen gibt)
     inkraft: str | None
     inkraft_text: tuple[str, str | None] | None      # ("am"|"rueckwirkend"|"folgetag"|"keine", Tag)
     titel_stufe: str | None
     titel_gemeinde: str | None
     grundlage: MsGrundlage | None
+    lesarten: list[tuple[str, str]]                 # Name im RIS → Name im gedruckten Landesgesetzblatt (Schreibfehler des RIS)
     verleihungen: list[MsVerleihung]
 
 
@@ -3001,19 +3028,23 @@ def ms_verleihungen(land: str, absaetze: list[str], offen: list[str], gnr: str) 
     return []
 
 
-def ms_kundmachung(q: Quelle, land: str, lgbl: tuple[int, int] | None, offen: list[str], gnr: str) -> str | None:
-    """Der Tag der Kundmachung (Ausgabetag des Landesgesetzblatts) aus dem RIS (`Lgbl`, `LgblAuth`). Nur, wo alle Treffer des Landes mit dieser Nummer
-    dieselbe Fundstelle und denselben Tag haben; sonst None (Lücke, im Bericht)."""
+def ms_kundmachung(q: Quelle, land: str, lgbl: tuple[int, int] | None, offen: list[str], gnr: str) -> tuple[str | None, str | None]:
+    """Der Tag der Kundmachung (Ausgabetag des Landesgesetzblatts) und sein Beleg. Erstens aus dem RIS (`Lgbl`, `LgblAuth`), nur wo alle Treffer des Landes
+    mit dieser Nummer dieselbe Fundstelle und denselben Tag haben; sonst im Burgenland vor 2000 aus dem Kopf des gedruckten Stücks (`MS_BGLD_TAG`);
+    sonst (None, None): Lücke, im Bericht."""
     if lgbl is None:
-        return None
+        return None, None
     nr, jahr = lgbl
     treffer = q.lgbl_kundmachung(land, nr, jahr)
     tage = {t[1] for t in treffer if t[1] and re.search(rf"\bNr\.? ?{nr}/{jahr}\b", t[2])}
     if len(tage) == 1:
-        return next(iter(tage))
+        return next(iter(tage)), "RIS (Lgbl)"
     if len(tage) > 1:
         offen.append(f"{gnr}: LGBl. Nr. {nr}/{jahr}: mehrere Tage der Kundmachung im RIS ({sorted(tage)})")
-    return None
+        return None, None
+    if land == "Burgenland" and (jahr, nr) in MS_BGLD_TAG:
+        return MS_BGLD_TAG[(jahr, nr)]
+    return None, None
 
 
 def ms(q: Quelle, e: Eintrag, offen: list[str]) -> Ms:
@@ -3042,13 +3073,14 @@ def ms(q: Quelle, e: Eintrag, offen: list[str]) -> Ms:
         inkraft = inkraft or d["inkraft"]
     pre = bk.get("Präambel/Promulgationsklausel", [])
     gnr = e.gesetzesnummer
+    kund, kund_beleg = ms_kundmachung(q, land, lgbl, offen, gnr)
     # Der Titel im Lean-Code hat nur gerade Anführungszeichen: die Zitatprüfung (`tools/zitate.py`) liest „…“ als Zitat.
     return Ms(
         titel=re.sub(r"[„“”]", '"', k["kurztitel"].replace("\r\n", " ")).strip(), land=land, art=MS_ART[art_m.group(1)] if art_m else None, lgbl=lgbl,
         gesetzesnummer=gnr, nor=k["nor"], nors=[d["nor"] for d in sorted(rumpf, key=lambda x: x["nor"])],
-        erlassen=ms_datum(erl_m.group(1)) if erl_m else None, kundmachung=ms_kundmachung(q, land, lgbl, offen, gnr), inkraft=inkraft,
+        erlassen=ms_datum(erl_m.group(1)) if erl_m else None, kundmachung=kund, kundmachung_beleg=kund_beleg, inkraft=inkraft,
         inkraft_text=ms_inkraft_text(texte, offen, gnr), titel_stufe=ms_titel_stufe(titel), titel_gemeinde=ms_titel_gemeinde(titel),
-        grundlage=ms_eingang(pre + texte, offen, gnr), verleihungen=ms_verleihungen(land, texte, offen, gnr))
+        grundlage=ms_eingang(pre + texte, offen, gnr), lesarten=MS_LESARTEN.get(gnr, []), verleihungen=ms_verleihungen(land, texte, offen, gnr))
 
 
 def lean_ms_lgbl(x: tuple[int, int | None]) -> str:
@@ -3070,6 +3102,10 @@ def lean_ms_grundlage(g: MsGrundlage | None) -> str:
             f"{'none' if g.fundstelle is None else 'some ' + lean_ms_lgbl(g.fundstelle)}⟩")
 
 
+def lean_ms_lesarten(l: list[tuple[str, str]]) -> str:
+    return "[" + ", ".join(f"({lean_string(a)}, {lean_string(b)})" for a, b in l) + "]"
+
+
 def lean_ms_verleihung(v: MsVerleihung) -> str:
     return (f"⟨{lean_string(v.gemeinde)}, .{v.stufe}, {lean_string(v.bezeichnung)}, {'none' if v.vorher is None else 'some .' + v.vorher}, "
             f"{'true' if v.weiter else 'false'}, {lean_option_string(v.bezirk)}⟩")
@@ -3079,7 +3115,8 @@ def markt_stadt_lean(q: Quelle, offen: list[str]) -> str:
     liste = [ms(q, e, offen) for e in eintraege("markt-stadterhebung")]
     liste.sort(key=lambda v: (list(MS_LAND).index(v.land), v.erlassen or "", v.gesetzesnummer))
     z = [KOPF, "import AustrianLawLean.Gruppen.MarktStadt\n\nnamespace AustrianLawLean.Gruppen.MarktStadt\n\n",
-         f"/-- Alle {len(liste)} Rechtsakte im RIS-Bestand der Gruppe `markt-stadterhebung` (Landesrecht, Burgenland, Salzburg, Tirol, Vorarlberg), nach Land, Tag der Erlassung und Gesetzesnummer geordnet. "
+         f"/-- Alle {len(liste)} Rechtsakte im konsolidierten Landesrechtsbestand des RIS (‚LrKons‘; Burgenland, Salzburg, Tirol, Vorarlberg), nach Land, Tag der Erlassung und Gesetzesnummer geordnet; "
+         "die Landesgesetzblätter anderer Länder (‚Lgbl‘) sind nicht Teil der Gruppe. "
          "Jede Instanz trägt Gesetzesnummer und Dokumentnummern des RIS. -/\n"
          "def daten : List Rechtsakt := [\n"]
     for i, v in enumerate(liste):
@@ -3087,10 +3124,11 @@ def markt_stadt_lean(q: Quelle, offen: list[str]) -> str:
                  f"    lgbl := {'none' if v.lgbl is None else 'some ' + lean_ms_lgbl(v.lgbl)},\n"
                  f"    gesetzesnummer := {lean_string(v.gesetzesnummer)}, nor := {lean_string(v.nor)}, "
                  f"bestimmungen := [{', '.join(lean_string(x) for x in v.nors)}],\n"
-                 f"    erlassen := {lean_datum(v.erlassen)}, kundmachung := {lean_datum(v.kundmachung)}, inkraft := {lean_datum(v.inkraft)},\n"
+                 f"    erlassen := {lean_datum(v.erlassen)}, kundmachung := {lean_datum(v.kundmachung)}, kundmachungBeleg := {lean_option_string(v.kundmachung_beleg)}, "
+                 f"inkraft := {lean_datum(v.inkraft)},\n"
                  f"    inkraftText := {lean_ms_inkraft(v.inkraft_text)},\n"
                  f"    titelStufe := {'none' if v.titel_stufe is None else 'some .' + v.titel_stufe}, titelGemeinde := {lean_option_string(v.titel_gemeinde)},\n"
-                 f"    grundlage := {lean_ms_grundlage(v.grundlage)},\n"
+                 f"    grundlage := {lean_ms_grundlage(v.grundlage)}, lesarten := {lean_ms_lesarten(v.lesarten)},\n"
                  f"    verleihungen := [{', '.join(lean_ms_verleihung(x) for x in v.verleihungen)}] }}"
                  f"{',' if i + 1 < len(liste) else ''}\n")
     z.append("]\n\nend AustrianLawLean.Gruppen.MarktStadt\n")

@@ -153,8 +153,15 @@
       "dateien": [
         "AustrianLawLean/Gruppen/MarktStadt.lean"
       ],
-      "notiz": "Inkrafttreten der Verordnungen der Gruppe markt-stadterhebung (Art 35 Abs 2)",
-      "land": "Burgenland"
+      "notiz": "Inkrafttreten der Verordnungen der Gruppe markt-stadterhebung (Art 35 Abs 2); ältere Fassungen seit 4.10.1982 unter historisch",
+      "land": "Burgenland",
+      "historisch": [
+        "LBG12002423",
+        "LBG12002747",
+        "LBG12003730",
+        "LBG40002479",
+        "LBG40005501"
+      ]
     }
   ]
 }

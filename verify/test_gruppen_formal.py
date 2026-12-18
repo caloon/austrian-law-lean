@@ -1680,14 +1680,38 @@ class TestMarktStadt(unittest.TestCase):
                               ("Burgenland", 5, 1990): [["Lgbl", "1990-01-02", "LGBl. Nr. 5/1990"], ["Lgbl", "1990-01-03", "LGBl. Nr. 5/1990"]],
                               ("Burgenland", 6, 1990): [["Lgbl", "1990-01-02", "LGBl. Nr. 16/1990"]]})
         o: list[str] = []
-        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (18, 2000), o, "a"), "2000-02-11")
-        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (66, 2002), o, "b"), "2002-06-25", "zwei Treffer mit demselben Tag")
-        self.assertIsNone(gf.ms_kundmachung(q, "Burgenland", (19, 1964), o, "c"), "das RIS führt die Nummer nicht")
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (18, 2000), o, "a"), ("2000-02-11", "RIS (Lgbl)"))
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (66, 2002), o, "b"), ("2002-06-25", "RIS (Lgbl)"), "zwei Treffer mit demselben Tag")
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (19, 1964), o, "c"), ("1964-07-15", gf.MS_BGLD_TAG[(1964, 19)][1]), "das RIS führt die Nummer nicht: Kopf des gedruckten Stücks")
         self.assertEqual(o, [])
-        self.assertIsNone(gf.ms_kundmachung(q, "Burgenland", (5, 1990), o, "d"), "zwei verschiedene Tage: nicht geraten")
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (5, 1990), o, "d"), (None, None), "zwei verschiedene Tage: nicht geraten")
         self.assertEqual(len(o), 1)
-        self.assertIsNone(gf.ms_kundmachung(q, "Burgenland", (6, 1990), o, "e"), "die Fundstelle des Treffers ist eine andere Nummer")
-        self.assertIsNone(gf.ms_kundmachung(q, "Burgenland", None, o, "f"))
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (6, 1990), o, "e"), (None, None), "die Fundstelle des Treffers ist eine andere Nummer")
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", None, o, "f"), (None, None))
+        self.assertEqual(gf.ms_kundmachung(q, "Salzburg", (94, 1987), o, "g"), (None, None), "Salzburg: kein Tag im RIS, kein gedrucktes Stück gelesen")
+        self.assertEqual(gf.ms_kundmachung(q, "Burgenland", (999, 1964), o, "h"), (None, None))
+
+    def test_ms_ausgabetage(self) -> None:
+        """Die 31 gedruckten Stücke des Burgenlands (Kopf: Ausgegeben und versendet am): Zahl, Eindeutigkeit, Beleg."""
+        self.assertEqual(len(gf.MS_BGLD_AUSGABE), 31)
+        nummern = [(j, n) for j, _, _, nrn in gf.MS_BGLD_AUSGABE for n in nrn]
+        self.assertEqual(len(nummern), 43)
+        self.assertEqual(len(set(nummern)), 43, "keine Fundstelle doppelt")
+        self.assertEqual(len({(j, st) for j, st, _, _ in gf.MS_BGLD_AUSGABE}), 31, "kein Stück doppelt")
+        for j, st, tag, nrn in gf.MS_BGLD_AUSGABE:
+            self.assertRegex(tag, r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(int(tag[:4]), j, "der Ausgabetag liegt im Jahr des Stücks")
+            self.assertEqual(gf.MS_BGLD_TAG[(j, nrn[0])], (tag, f"LGBl. Burgenland {j}, {st}. Stück (gedruckt; Kopf: Ausgegeben und versendet am)"))
+        self.assertNotIn("„", "".join(b for _, b in gf.MS_BGLD_TAG.values()), "die Zitatprüfung liest „…“ als Zitat")
+        # Stücke desselben Jahres: höheres Stück, späterer (oder gleicher) Tag
+        for j in {j for j, _, _, _ in gf.MS_BGLD_AUSGABE}:
+            f = sorted((st, tag) for jj, st, tag, _ in gf.MS_BGLD_AUSGABE if jj == j)
+            self.assertEqual(f, sorted(f, key=lambda x: x[1]), f"{j}: Stückzahl und Ausgabetag wachsen gemeinsam")
+
+    def test_ms_lesarten(self) -> None:
+        self.assertEqual(sorted(gf.MS_LESARTEN), ["20000402", "20000410", "20000412"])
+        self.assertEqual(gf.lean_ms_lesarten([]), "[]")
+        self.assertEqual(gf.lean_ms_lesarten(gf.MS_LESARTEN["20000402"]), '[("Sankt Martin im Burgenland", "Sankt Michael im Burgenland")]')
 
     def quelle(self) -> MsQuelle:
         docs = {"Burgenland:20000036": [
@@ -1722,7 +1746,8 @@ class TestMarktStadt(unittest.TestCase):
         self.assertIn("import AustrianLawLean.Gruppen.MarktStadt", text)
         self.assertIn("def daten : List Rechtsakt := [", text)
         self.assertIn('gesetzesnummer := "20000036", nor := "LBG30000042", bestimmungen := ["LBG40000435", "LBG40000436"]', text)
-        self.assertIn("erlassen := some ⟨2000, 1, 25⟩, kundmachung := some ⟨2000, 2, 11⟩, inkraft := some ⟨2000, 3, 1⟩,", text)
+        self.assertIn('erlassen := some ⟨2000, 1, 25⟩, kundmachung := some ⟨2000, 2, 11⟩, kundmachungBeleg := some "RIS (Lgbl)", inkraft := some ⟨2000, 3, 1⟩,', text)
+        self.assertIn("lesarten := [],", text)
         self.assertIn("inkraftText := some (.am ⟨2000, 3, 1⟩),", text)
         self.assertIn("grundlage := some ⟨.bgld1965, 3, some 1, some ⟨37, some 1965⟩⟩,", text)
         self.assertIn('verleihungen := [⟨"Großpetersdorf", .markt, "Marktgemeinde", none, false, none⟩] }', text)

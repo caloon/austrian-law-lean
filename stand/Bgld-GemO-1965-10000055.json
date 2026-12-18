@@ -1,0 +1,22 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000055",
+  "indizes": [
+    "1000 Gemeindeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. GemO 1965",
+      "gesetzesnummer": "10000055",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG12000806",
+      "dateien": [
+        "AustrianLawLean/Gruppen/MarktStadt.lean"
+      ],
+      "notiz": "außer Kraft seit 13.8.2003 (Gemeindeordnung 2003, 20000221); Wiederverlautbarung der Gemeindeordnung 1965, im RIS ab 1.1.1992. Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 3 Abs 1 Marktgemeinde, Abs 2 Stadtgemeinde, für Rechtsakte mit Erlassung vom 1.1.1992 bis 12.8.2003",
+      "land": "Burgenland",
+      "ausser_kraft": "2003-08-12"
+    }
+  ]
+}

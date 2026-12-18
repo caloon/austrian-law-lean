@@ -18,7 +18,14 @@
         "AustrianLawLean/Gruppen/MarktStadt.lean"
       ],
       "notiz": "Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 10 Abs 2 Marktgemeinde und Stadtgemeinde",
-      "land": "Tirol"
+      "land": "Tirol",
+      "historisch": [
+        "LTI40016975",
+        "LTI40039697",
+        "LTI40043148",
+        "LTI40046600",
+        "LTI40046663"
+      ]
     }
   ]
 }
