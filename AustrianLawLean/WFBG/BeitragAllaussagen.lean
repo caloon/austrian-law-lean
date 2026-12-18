@@ -24,7 +24,7 @@ Krankenversicherung nach dem Allgemeinen Sozialversicherungsgesetz, BGBl. Nr. 18
   (Rundung ist im Normtext nicht geregelt, siehe Hauptmodul).
 * **Wiener Mehrbelastung (`wien_mindestens_andere`, `wien_gleich_gdw`, `wien_mehrbelastung_hoechstens`):** Wien zahlt in keinem Fall weniger
   als ein anderes Land. Beide Beträge sind gleich genau dann, wenn die Bemessungsgrundlage unter 134 Cent liegt (beide 0) oder zwischen 200 und 266 Cent
-  (beide 1 Cent); ab 267 Cent zahlt Wien immer mehr (`wien_ab_267_mehr`), dazwischen (134 bis 199 Cent) 1 Cent gegen 0. Die Mehrbelastung ist höchstens ein Viertel Prozent der Bemessungsgrundlage, also höchstens `bgl / 400 + 1` Cent (abgerundetes Viertel plus ein Cent).
+  (beide 1 Cent); ab 267 Cent zahlt Wien immer mehr (`wien_ab_267_mehr`), dazwischen (134 bis 199 Cent) 1 Cent gegen 0. Die Mehrbelastung ist höchstens `bgl / 400 + 1` Cent (ein Viertel Prozent der Bemessungsgrundlage, abgerundet, plus ein Cent wegen der Abrundung).
 * **Dienstverhältnisse nebeneinander (`bemessung_zwei_dienstverhaeltnisse`, `bemessung_zwei_gleich`; Aussagen über die Bemessungsgrundlage, nicht über den Beitrag; Annahme: eine Höchstbeitragsgrundlage, nur laufendes Entgelt):** Weil der Deckel je Dienstverhältnis
   gilt, ist die Summe der beiden Bemessungsgrundlagen mindestens so groß wie die Bemessungsgrundlage des zusammengerechneten Entgelts. Liegt die
   Summe der Entgelte nicht über der Höchstbeitragsgrundlage, sind beide gleich; darüber kann die Summe größer sein (Beispiel 2 · 5 000 Euro).

@@ -106,7 +106,7 @@ open WaffG.Anzahl WaffG.AnzahlStufen in
     **Antwort:** Im Modell nach zehn Jahren höchstens sieben, zehn frühestens nach zwanzig Jahren. Der Weg ohne Rechtfertigung nach
     § 23 Abs 2 Satz 3 WaffG führt über Festsetzungen im Abstand von mindestens fünf Jahren: nach fünf Jahren auf fünf (Abs 2
     Satz 2), dann je zwei mehr (Abs 2b). Annahmen: Die Erhöhung nach Abs 2 zählt als vorangegangene Festsetzung für Abs 2b
-    Z 2; alle vier Voraussetzungen des Abs 2b sind erfüllt; Waffen der Kategorie A, die nach § 23 Abs 2 Satz 5 einzurechnen wären, gibt es nicht. Eine glaubhaft gemachte Rechtfertigung (etwa Schießsport nach § 11b)
+    Z 2 (das Gesetz sagt dazu nichts; nach der Gegenlesart wäre es schneller, wie viel, ist nicht ausgeführt); alle vier Voraussetzungen des Abs 2b sind erfüllt; Waffen der Kategorie A, die nach § 23 Abs 2 Satz 5 einzurechnen wären, gibt es nicht. Eine glaubhaft gemachte Rechtfertigung (etwa Schießsport nach § 11b)
     kann die Behörde nach Ermessen auch früher eine größere Anzahl erlauben. -/
 theorem frage_zehn_waffen_stufen :
     (verlauf grundzahl [.erhoehungAbs2 5, schrittAbs2b] = 7 ∧ gesamtjahre [.erhoehungAbs2 5, schrittAbs2b] = 10 ∧

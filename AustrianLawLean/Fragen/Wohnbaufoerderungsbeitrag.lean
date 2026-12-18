@@ -21,7 +21,7 @@ theorem frage_hoechstgrenze (laufend : Nat) (h : 693000 ≤ laufend) :
 
 open AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag AustrianLawLean.WFBG.BeitragAllaussagen in
 /-- **Frage:** Ich habe zwei Teilzeitstellen mit je 5 000 Euro im Monat. Wird die Bemessungsgrundlage aus 10 000 Euro berechnet?
-    **Antwort:** Ja, aus 10 000 Euro: Der Deckel gilt je Dienstverhältnis (§ 2 Abs 1 letzter Satz WFBG 2018), also je 5 000 Euro, die unter der
+    **Antwort:** Ja, die beiden Entgelte werden zusammengezählt (je Dienstverhältnis gedeckelt; gerechnet ist hier der Beitrag aus der Summe, zwei einzeln abgerundete Beiträge können um einen Cent abweichen): aus 10 000 Euro: Der Deckel gilt je Dienstverhältnis (§ 2 Abs 1 letzter Satz WFBG 2018), also je 5 000 Euro, die unter der
     Höchstbeitragsgrundlage von 6 930 Euro (2026) liegen. Hätte ein einziges Dienstverhältnis 10 000 Euro gezahlt, wären es nur 6 930 Euro. -/
 theorem frage_zwei_stellen :
     bemessung ASVG.Beitragsgrundlage.hbgTag2026 500000 + bemessung ASVG.Beitragsgrundlage.hbgTag2026 500000 = 1000000 ∧
@@ -31,7 +31,7 @@ theorem frage_zwei_stellen :
 
 open AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag AustrianLawLean.WFBG.BeitragAllaussagen in
 /-- **Frage:** Zahle ich in Wien auf dieselbe Bemessungsgrundlage mehr Wohnbauförderungsbeitrag als in Tirol?
-    **Antwort:** Ja, bei Beträgen ab 2,67 Euro Bemessungsgrundlage in jedem Fall; Wien verlangt 0,75, Tirol 0,5 Prozent. Bei kleinen Beträgen
+    **Antwort:** Ja, bei Beträgen ab 2,67 Euro Bemessungsgrundlage in jedem Fall (Allsatz `wien_ab_267_mehr`, hier nur an Beispielen gezeigt); Wien verlangt 0,75, Tirol 0,5 Prozent. Bei kleinen Beträgen
     kann die Abrundung auf den Cent beide gleich machen (Modellannahme der Rundung): bei 2,00 Euro zahlen beide 1 Cent. Bei 3 000 Euro zahlt
     man in Wien 22,50 Euro, in Tirol 15,00 Euro. -/
 theorem frage_wien_tirol :
