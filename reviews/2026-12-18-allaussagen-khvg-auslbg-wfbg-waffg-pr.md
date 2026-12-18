@@ -20,3 +20,10 @@ Zwei unabhängige Durchsichten nach `.agents/skills/semantische-pruefung/SKILL.m
 
 ## Nachrechnung der neun neuen Fragen aus dem Gesetzestext
 Die Prüferin hat die Antworten vor dem Ableiten gesehen (nicht blind). Alle neun Antworten stimmen mit ihrer Ableitung aus dem Gesetzeswortlaut überein; Vorbehalte (Lesart des Abs 4 KHVG; die Zeile „1 / 10“ der Anlage A; Rundung beim WFBG) stehen schon in den Fragen.
+
+## Endprüfung (18. 12. 2026, Claude Opus)
+Neu auf den aktuellen Stand von `main` gesetzt (nur die gemeinsamen Dateien `site/befunde.md` und `site/build.py` hatten Konflikte), jede neue Aussage gegen ihren Docstring gelesen, die Tabellen der Anlagen A bis C und § 9 Abs 3 und 4 KHVG gegen den RIS-Text verglichen, den Rechtssatz VwGH Ra 2024/03/0112 im RIS nachgelesen. Geändert:
+* `frage_zwei_stellen` (WFBG): Die Antwort begann mit „Ja, die beiden Entgelte werden zusammengezählt“ und sagte damit das Gegenteil dessen, was sie zeigte. Frage und Antwort neu gefasst (der Deckel gilt je Dienstverhältnis, keine Kürzung auf die Höchstbeitragsgrundlage); der Satz rechnet jetzt den Beitrag je Stelle statt aus der Summe.
+* `frage_wien_tirol` (WFBG): „in jedem Fall“ stand nur als Verweis da; der Allsatz `wien_ab_267_mehr` ist jetzt Teil des Satzes der Frage.
+* KHVG, Kopf zu `omnibus_lkw`: § 2 Abs 1 Z 7 KFG 1967 (Omnibus: mehr als acht Plätze außer dem Lenkerplatz) im RIS gelesen und genannt; offen bleibt, ob dieser Begriff für das KHVG gilt.
+* WaffG, Kopf: der ausgelassene Einschub des Rechtssatzes (»in Schritten von jeweils einer um zwei höheren Anzahl nach jeweils fünf Jahren«) wörtlich ergänzt, mit der Einordnung, dass er die Fassung 2018 und nur den Weg über Abs 2b betrifft.

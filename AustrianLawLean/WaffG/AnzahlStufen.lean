@@ -17,6 +17,9 @@ VwGH Ra 2024/03/0112 (ECLI:AT:VWGH:2025:RA2024030112.L01 und .L02; im Kopf von `
 Sportschützen »ein Rechtsanspruch darauf geschaffen« worden, »stufenweise […] eine höhere Anzahl […] bis zu einer Gesamtanzahl von höchstens
 zehn« zu erhalten. Das Modul formalisiert dieses „stufenweise“ als Folge von Schritten; die Entscheidung sagt nichts über die Gesamtdauer
 (sie ist eine Folgerung des Modells, kein Rechtssatz).
+Der ausgelassene Einschub lautet: VwGH Ra 2024/03/0112 (ECLI:AT:VWGH:2025:RA2024030112.L01): »in Schritten von jeweils einer um zwei höheren Anzahl nach jeweils fünf Jahren«.
+Er beschreibt den Weg nur über Abs 2b (zur Fassung BGBl. I Nr. 97/2018, Stammrechtssatz Ro 2020/03/0001) und sagt nichts zum Zusammenspiel mit
+Abs 2 Satz 2 (Annahme 1).
 
 ## Befunde
 

@@ -24,7 +24,7 @@ Kapitalwerte**.
 * **Monotonie in den Plätzen (`pauschal_monoton_plaetze`):** Für jede Fahrzeugart gilt: Mehr Plätze machen die Pauschalsumme nie kleiner.
 * **Untergrenze (`pauschal_mindestens`, `gesamtsumme_mindestens`; die Sätze der Pauschalsumme gelten für jeden Wert des Feldes `gefahrgut`, das die Rechnung nicht liest, also nur für Fahrzeuge ohne Gefahrgut im Sinn von Abs 6):** Jedes Fahrzeug hat im Modell eine Pauschalsumme von mindestens 7 790 000 Euro,
   samt Vermögenschäden mindestens 7 870 000 Euro; der Omnibus mit höchstens acht Plätzen hat im Modell das Doppelte des Lkw gleicher Platzzahl
-  (`omnibus_lkw`: ab neun Plätzen sind beide gleich; ob ein Omnibus mit so wenigen Plätzen vorkommt, ist nicht geprüft, § 2 KFG nicht gelesen). Das folgt aus dem Wortlaut von Abs 3 Z 1 („Omnibusse mit nicht mehr als 19 Plätzen“, keine Untergrenze)
+  (`omnibus_lkw`: ab neun Plätzen sind beide gleich; nach der Begriffsbestimmung des § 2 Abs 1 Z 7 KFG 1967 hat ein Omnibus außer dem Lenkerplatz Plätze für mehr als acht Personen, dort kommt der Fall also nicht vor; ob dieser Begriff für das KHVG gilt, ist nicht geprüft, das Modell kennt keine Untergrenze). Das folgt aus dem Wortlaut von Abs 3 Z 1 („Omnibusse mit nicht mehr als 19 Plätzen“, keine Untergrenze)
   und ist Lesart des Wortlauts, nicht Rechtsprechung.
 * **Deckung (`gedeckt`):** Der Versicherer deckt nie mehr als den Schaden (`gedeckt_le_schaden`) und nie mehr als die Gesamtsumme
   (`gedeckt_le_gesamtsumme`); mehr Schaden bedeutet nie weniger Deckung (`gedeckt_monoton`). Der Schaden ist **genau dann** voll gedeckt, wenn Personen- und
