@@ -60,3 +60,11 @@ Das Werkzeug meldet für `sperre_am_folgetag_abgelaufen`, `ruecknahme_am_termin_
 * **Webseitenbau** (`verify/check_links.sh`, Namensauflösung der Namen in Code-Schrift) ist nicht gelaufen (kein npm). Neu im Text stehen nur Namen, die es gibt (`ruecknahmeterminEnde`, `ruecknahmeRechtzeitig`, `sperre_am_folgetag_abgelaufen`, `ruecknahme_am_termin_rechtzeitig`, `ruecknahmetermin_wochenende`, `Fristfunktion.zeitablauf`, `Fristfunktion.zivilrecht`, `Fristfunktion.rueckwaerts`, `Regel.*`).
 * **Keine Entscheidung zu §§ 420, 422 UGB.** Die Einordnung ruht auf Gesetzestext, Bericht (selbst gelesen, nicht authentisch) und 10 ObS 90/20p (Zweck). Die Lehre (Reischauer, Kolmasch, Klang) ist nur über die OGH-Zitate gesehen. Wo ein Vertrag oder die AÖSp eine Rücknahme „bis zum Ende der Lagerzeit“ verlangen, ist es ein Leistungstermin: dafür `ruecknahmeRechtzeitig`.
 * `Grundlagen/Fristende.lean` nennt weiterhin „die Rechtsprechung reicht nur bis zu Altersstufen und einer Zeitdauer (10 ObS 160/20g, 33 R 165/25i)“ und „Das Modell rechnet solche Fristen mit `Fristfunktion.zeitablauf`“; das ist dort offen als Annahme des Aufrufers gekennzeichnet und stimmt mit der Berichtigung hier überein. Nicht angefasst (nicht im Auftrag).
+
+## Review und Fix
+
+Review `reviews/2026-12-18-fristende-lager-review.md` (Urteil „nach Fixes mergen“, keine Muss-Punkte). Behoben: Docstring von `ruecknahme_wochenende` nennt die Voreinstellung `Fristfunktion.zeitablauf`; der Satz aus 10 ObS 90/20p Rn 17 zur Ablaufhemmung vorwärtsberechneter Fristen steht jetzt bei der Gegenansicht; die Angabe zu den Rechtssätzen im RIS ist genauer (RS0062432, RS0029501, RS0062440, keiner zum Fristende). Der Kündigungstermin bleibt bewusst ohne Funktion: § 422 kennt ihn nicht, ein vertraglicher Termin wäre `Fristfunktion.rueckwaerts` mit den zwei Lesarten (Entscheidung des Maintainers 18. 12. 2026, Text im Kopf).
+
+## Gate (18. 12. 2026)
+
+Volles Gate auf 2e94511d: build=0 src=0 ax=0 ris=0 richtlinien=0 verweise=0 hoeflich=0 snap=0 links=0 kern=0 size=0 dot=0 neg=- golden=0 karte=0 stellen=0 hinweise=0 zitate=0 werkzeuge=0, FERTIG. Nach den Textfixes: `lake build` der beiden Module, `zitate.py`, `hinweise.py` grün.
