@@ -27,9 +27,12 @@ open AustrianLawLean.BRPG.Zugang in
     die Berufsreifeprüfung machen; ich habe keine Reifeprüfung. Genügt das als Zugang? Und wenn die Ausbildung nach dem
     Gesundheits- und Krankenpflegegesetz 30 Monate gedauert hätte? **Antwort:** Ja für den medizinisch-technischen
     Fachdienst (mindestens 30 Monate, § 1 Abs 1 Z 5 BRPG), Nein für die Krankenpflege-Ausbildung (dort mindestens
-    dreijährig, Z 4). -/
+    dreijährig, Z 4). Eine Ausbildung in der Pflegefachassistenz genügt dagegen ohne Mindestdauer (Z 15): Der
+    erfolgreiche Abschluss reicht. Das ist die Abbildung des Wortlauts (Z 15 nennt keine Dauer; `Vorbildung.pflegefachassistenz` hat keinen
+    Dauerparameter), kein bewiesener Satz über beliebige Dauern. -/
 theorem frage_ausbildung_dreissig_monate :
-    zugang true (.medizinischTechnisch 30) = .ja ∧ zugang true (.krankenpflege 30) = .nein := by
+    zugang true (.medizinischTechnisch 30) = .ja ∧ zugang true (.krankenpflege 30) = .nein ∧
+    zugang true .pflegefachassistenz = .ja := by
   decide
 
 open AustrianLawLean.BRPG.Zugang in
