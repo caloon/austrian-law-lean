@@ -2,6 +2,7 @@ import AustrianLawLean.WaffG.Kategorien
 import AustrianLawLean.WaffG.Verlaesslichkeit
 import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Anzahl
+import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.Registrierung
 
 /-!
@@ -97,6 +98,39 @@ open WaffG.Anzahl in
 theorem frage_anzahl_fuenf :
     nachFuenfJahren 4 true = 2 ∧ nachFuenfJahren 5 true = 5 := by
   decide
+
+open WaffG.Anzahl WaffG.AnzahlStufen in
+/-- **Frage:** Ich bin Sportschütze, Mitglied in einem Schießverein, und bekomme heute meine unbefristete Waffenbesitzkarte
+    für zwei Waffen der Kategorie B. Wie viele Waffen kann ich zehn Jahre später ohne besondere Rechtfertigung höchstens haben,
+    und wann frühestens zehn?
+    **Antwort (offen, zwei Lesarten):** Die Antwort hängt an einer Frage, die das Gesetz nicht beantwortet: Lässt die Erhöhung nach § 23 Abs 2
+    Satz 2 WaffG (auf höchstens fünf nach fünf Jahren) die Frist des Abs 2b Z 2 neu beginnen? *Nach der Lesart des Moduls* (ja) sind
+    es nach zehn Jahren höchstens sieben und zehn Waffen frühestens nach zwanzig Jahren; *nach der Gegenlesart* (nein; die fünf Jahre laufen ab der
+    unbefristeten Bewilligung bzw. der letzten Festsetzung nach Abs 2b) nach zehn Jahren bis zu neun und zehn frühestens nach fünfzehn Jahren.
+    Wer diese Lesart festlegt, ist offen; das Modell entscheidet sie nicht. Gleich in beiden Lesarten: zehn braucht mindestens vier Festsetzungen im Abstand von
+    mindestens fünf Jahren, und der Weg nur über Abs 2b (2, 4, 6, 8, 10) dauert zwanzig Jahre. Annahmen: alle vier Voraussetzungen des Abs 2b sind erfüllt; Waffen der Kategorie A, die nach
+    § 23 Abs 2 Satz 5 einzurechnen wären, gibt es nicht. Eine glaubhaft gemachte Rechtfertigung (etwa Schießsport nach § 11b)
+    kann die Behörde nach Ermessen auch früher eine größere Anzahl erlauben. -/
+theorem frage_zehn_waffen_stufen :
+    -- Lesart des Moduls (die Erhöhung nach Abs 2 lässt die Frist neu beginnen)
+    ((verlauf grundzahl [.erhoehungAbs2 5, schrittAbs2b] = 7 ∧ gesamtjahre [.erhoehungAbs2 5, schrittAbs2b] = 10 ∧
+      alleGueltig [.erhoehungAbs2 5, schrittAbs2b] = true) ∧
+    (∀ l : List Schritt, alleGueltig l = true → gesamtjahre l ≤ 10 → verlauf grundzahl l ≤ 7) ∧
+    (verlauf grundzahl [.erhoehungAbs2 5, schrittAbs2b, schrittAbs2b, schrittAbs2b] = 10 ∧
+      gesamtjahre [.erhoehungAbs2 5, schrittAbs2b, schrittAbs2b, schrittAbs2b] = 20) ∧
+    (∀ l : List Schritt, alleGueltig l = true → verlauf grundzahl l = 10 → 20 ≤ gesamtjahre l)) ∧
+    -- Gegenlesart (die Erhöhung nach Abs 2 lässt die Frist nicht neu beginnen)
+    ((verlauf grundzahl [.erhoehungAbs2 5, schrittAbs2b, schrittAbs2b] = 9 ∧
+      jahreAbs2b [.erhoehungAbs2 5, schrittAbs2b, schrittAbs2b] = 10) ∧
+    (verlauf grundzahl [.erhoehungAbs2 5, schrittAbs2b, schrittAbs2b, schrittAbs2b] = 10 ∧
+      jahreAbs2b [.erhoehungAbs2 5, schrittAbs2b, schrittAbs2b, schrittAbs2b] = 15) ∧
+    (∀ l : List Schritt, l.all Schritt.gueltig = true → verlauf grundzahl l = 10 → 15 ≤ jahreAbs2b l)) := by
+  refine ⟨⟨by decide, ?_, by decide, zehn_braucht_zwanzig_jahre⟩, ⟨by decide, by decide, zehn_braucht_fuenfzehn_jahre_gegenlesart⟩⟩
+  intro l hg hj
+  have h1 := gesamtjahre_mindestens l hg
+  have h2 := verlauf_ab_grundzahl l
+  have h3 : l.length ≤ 2 := by omega
+  omega
 
 open WaffG.Registrierung WaffG.Kategorien in
 /-- **Frage:** Ich kaufe eine Repetierbüchse der Kategorie C im Waffengeschäft. Muss ich sie
