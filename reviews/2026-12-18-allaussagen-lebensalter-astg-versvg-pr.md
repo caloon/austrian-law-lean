@@ -248,3 +248,7 @@ Zweite Prüfung des fertigen PR durch eine unabhängige Durchsicht: `reviews/202
 
 `lake build` der sechs geänderten Module (mit `--wfail`) ohne Fehler; `tools/hinweise.py` 0 Fehler, 0 Hinweise; `tools/zitate.py` für alle sechs Dateien ohne Fund (außer den elf Rechtssatz-Zitaten im Kopf von `Grundlagen/Lebensalter.lean`, die im Worktree ohne
 Zwischenspeicher nicht prüfbar sind und unverändert aus `main` stammen); `tools/module_erzeugen.py --pruefen` und `verify/check_sources.sh` ohne Fehler. Kein Gate, kein Vollbau, keine Seitenprüfung (Node).
+
+## Gate (18. 12. 2026)
+
+Volles Gate auf 0ba810a8 (mit origin/main vor PR #1169): build=0 src=0 ax=0 ris=0 richtlinien=0 verweise=0 hoeflich=0 snap=0 links=0 kern=0 size=0 dot=0 neg=0 golden=0 karte=0 stellen=0 hinweise=0 zitate=0 werkzeuge=0, FERTIG. Nach dem Nachziehen von main (PR #1169, nur `site/befunde.md` im Konflikt) `lake build AustrianLawLean` und `module_erzeugen --pruefen` grün.
