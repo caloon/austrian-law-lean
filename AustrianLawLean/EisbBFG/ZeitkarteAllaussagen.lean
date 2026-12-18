@@ -17,7 +17,7 @@ der 4-Euro-Grenze sind dort Lesarten (`BagatellLesart`). Was ein Satz über das 
   nach unten und nie um mehr als 24 Cent nach oben vom Ausgangsbetrag ab; beide Schranken werden erreicht (25 Cent ergeben 0, 26 Cent ergeben 50).
   Sie ändert einen Betrag genau dann nicht, wenn er ein Vielfaches von 50 Cent ist, und ergibt genau dann 0, wenn der Betrag höchstens 25 Cent beträgt.
   Zusammen mit `runde50Cent_durch_50_teilbar` (Ausgangsmodul) legen diese Schranken das Ergebnis für jeden Betrag fest. Die Fortsetzung der Wortlautbereiche
-  „1 bis 25 Cent sowie 51 bis 75 Cent“ auf höhere Beträge (Rest 1 bis 25 modulo 50 abrunden) ist Lesart des Modells, nicht Wortlaut.
+  „1 bis 25 Cent sowie von 51 bis 75 Cent“ auf höhere Beträge (Rest 1 bis 25 modulo 50 abrunden) ist Lesart des Modells, nicht Wortlaut.
 * **Monatsbetrag (`monatsEntschaedigungCent_monoton`, `monatsEntschaedigungCent_null_gdw`):** Bei gleicher Laufzeit steigt der Betrag je verfehltem Monat
   mit dem Bahnanteil nie ab. Im Modell ist er null, solange der Monatsanteil unter 2,60 Euro liegt (259 Cent null, 260 Cent 50 Cent). Annahme:
   anwendbare Karte nach § 3 und Laufzeit über null (für die Nullgrenze; die Monotonie braucht das nicht); die Lesart ist das Abschneiden von Cent-Bruchteilen (das Gesetz sagt „mindestens 10%“ und rundet danach).
@@ -98,6 +98,11 @@ theorem monatsEntschaedigungCent_null_gdw (z : Zeitkarte) (hl : 0 < z.laufzeitMo
 
 /-- Beide Seiten der Grenze: 259 Cent Monatsanteil ergeben 0, 260 Cent ergeben 50 Cent (Laufzeit 1 Monat). -/
 example : monatsEntschaedigungCent ⟨1, 259, 1, true⟩ = 0 ∧ monatsEntschaedigungCent ⟨1, 260, 1, true⟩ = 50 := by decide
+
+/-- Lesart gegen genaue Rechnung (Unterschied an einem Beispiel): 259 Cent Monatsanteil ergeben genau 25,9 Cent als zehn Prozent. Das Modell schneidet
+den Bruchteil ab (`259 / 10 = 25`, Ergebnis 0 nach `runde50Cent_null_gdw`); rundete man 25,9 Cent als 26 Cent, wäre das Ergebnis 50 Cent. Der Wortlaut
+entscheidet das nicht; die Nullgrenze liegt im Modell bei 260 Cent, bei genauer Rechnung bei 251 Cent. -/
+example : 259 / 10 = 25 ∧ runde50Cent (259 / 10) = 0 ∧ runde50Cent 26 = 50 := by decide
 
 /-- §§ 4 Abs 5, 5 EisbBFG (Modell): Es wird genau dann unaufgefordert ausgezahlt, wenn die Laufzeit mindestens sechs Monate beträgt, für jede
 Karte, jede Lesart und beide Einstellungen der Bagatellgrenze. -/

@@ -33,8 +33,9 @@ theorem frage_elf_quadratmeter :
 
 /-- **Frage:** Kann ich ein Gartenhaus mit 45 m² irgendwo in Österreich mit einer bloßen Mitteilung oder
     Anzeige errichten?
-    **Antwort:** Nein (im Modell): Über 40 m² verlangt jedes der neun Länder die Baubewilligung (auch im
-    vereinfachten Verfahren); im Burgenland weiß das Modell es nicht (`none`, nie „frei“)
+    **Antwort:** In acht Ländern Nein (im Modell): Über 40 m² verlangen sie die Baubewilligung (auch im
+    vereinfachten Verfahren). Für das Burgenland weiß das Modell es nicht (`none`): Das heißt weder „Nein“
+    noch „frei“, der Satz schließt nur Mitteilung, Anzeige und frei für die Länder mit Antwort aus
     (`ueber_40_qm_immer_bewilligung`). -/
 theorem frage_fuenfundvierzig_quadratmeter (land : Bundesland) :
     ∀ v, Bauordnung.verfahren land (haus (qm 45)) Lage.hausgarten = some v →
