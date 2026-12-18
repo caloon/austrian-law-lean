@@ -14,8 +14,8 @@ bis jemand ohne besondere Rechtfertigung zehn Waffen besitzen darf, folgt aus di
 ## Rechtsprechung
 
 VwGH Ra 2024/03/0112 (ECLI:AT:VWGH:2025:RA2024030112.L01 und .L02; im Kopf von `WaffG.Anzahl` näher wiedergegeben): Durch § 23 Abs 2b sei für
-Sportschützen „ein Rechtsanspruch darauf geschaffen“ worden, „stufenweise […] eine höhere Anzahl […] bis zu einer Gesamtanzahl von höchstens
-zehn“ zu erhalten. Das Modul formalisiert dieses „stufenweise“ als Folge von Schritten; die Entscheidung sagt nichts über die Gesamtdauer
+Sportschützen »ein Rechtsanspruch darauf geschaffen« worden, »stufenweise […] eine höhere Anzahl […] bis zu einer Gesamtanzahl von höchstens
+zehn« zu erhalten. Das Modul formalisiert dieses „stufenweise“ als Folge von Schritten; die Entscheidung sagt nichts über die Gesamtdauer
 (sie ist eine Folgerung des Modells, kein Rechtssatz).
 
 ## Befunde
