@@ -164,10 +164,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean",
         "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
-        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
-        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
       ]
     },
     {
@@ -192,6 +193,7 @@
       "dokumentnummer": "NOR40264337",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean",
         "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
         "AustrianLawLean/Aenderungen.lean"
       ],
@@ -208,6 +210,7 @@
       "dokumentnummer": "NOR40248131",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean",
         "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
         "AustrianLawLean/ASVG/BemessungUnfall.lean",
         "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",

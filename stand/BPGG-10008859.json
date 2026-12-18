@@ -16,6 +16,7 @@
       "dateien": [
         "AustrianLawLean/BPGG/Einstufung.lean",
         "AustrianLawLean/BPGG/Pflegegeld.lean",
+        "AustrianLawLean/BPGG/PflegegeldAllaussagen.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ]
     },
@@ -31,6 +32,7 @@
       "dateien": [
         "AustrianLawLean/BPGG/Anpassung.lean",
         "AustrianLawLean/BPGG/Pflegegeld.lean",
+        "AustrianLawLean/BPGG/PflegegeldAllaussagen.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ]
     },
