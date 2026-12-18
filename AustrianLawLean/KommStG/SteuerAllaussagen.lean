@@ -28,7 +28,9 @@ Rechenform.
 * **Rundung (Lesart des Moduls `Kommunalsteuer`):** Die Steuer wird auf volle Cent abgerundet. § 9
   sagt nichts zur Rundung; die Sätze `steuer_null_gdw` und `steuer_ab_grenze_abgerundet` gelten für
   diese Lesart; bei einer anderen Rundung gelten die Zahlen 109 533 und die Ränder in
-  `steuer_ab_grenze_abgerundet` nicht.
+  `steuer_ab_grenze_abgerundet` nicht, und auch `aufteilung` hängt an der Abrundung (mit kaufmännischer Rundung
+  übersteigt bei zweimal 146 050 Cent die Summe der Steuern, 87,64 Euro, die Steuer auf die Summe, 87,63 Euro). `steuer_luecke` gilt
+  in beiden Lesarten.
 * **Abzug von der Bemessungsgrundlage:** „von ihr“ in Satz 2 bezieht sich nach dem Satzbau auf die
   Bemessungsgrundlage aus Satz 1; die Steuer ist 3 % der geminderten Bemessungsgrundlage. Die
   Gegenprobe: Ein Abzug von 1 095 Euro von der Steuer ergäbe bei 1 100 Euro Bemessungsgrundlage
@@ -103,7 +105,8 @@ theorem abzug_von_der_steuer_waere_negativ : 110000 * 3 / 100 < 109500 := by dec
 
 /-- Aufteilen auf zwei Unternehmen kann die Steuer nur senken: Die Summe der Einzelsteuern ist
     höchstens die Steuer auf die zusammengerechnete Bemessungsgrundlage (Freigrenze je Unternehmen).
-    Eine Folgerung aus `steuer`; ob eine Aufteilung anzuerkennen ist, ist nicht modelliert. -/
+    Eine Folgerung aus `steuer` in der Lesart Abrundung (mit kaufmännischer Rundung gilt sie nicht, siehe Kopf); ob eine Aufteilung
+    anzuerkennen ist, ist nicht modelliert. -/
 theorem aufteilung (a b : Nat) : steuer a + steuer b ≤ steuer (a + b) := by
   unfold steuer; split <;> split <;> split <;> omega
 
