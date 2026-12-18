@@ -89,7 +89,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 271 (1 Tr
 
 **Wortlautfragen** (außer dem oben genannten Rechtssatz gibt es zu den Normen selbst keine Rechtsprechung unter „UGB §N“):
 * § 271 Abs 2 Z 1 und 2: „mindestens 20 von Hundert der Anteile“ ist als mindestens 200 Promille gelesen (an der Grenze 199 und 200); „verbunden“ ist eine Wertung.
-* § 271 Abs 2 Z 2: „innerhalb von 24 Monaten vor dem Beginn des zu prüfenden Geschäftsjahrs“ ist rückgerechnet; an der Klemmgrenze (Monatsende) und bei freien Tagen sind zwei Lesarten möglich (`RechnungslegungFristen.fruehesterTag`), das Ergebnis kann `offen` sein.
+* § 271 Abs 2 Z 2: „innerhalb von 24 Monaten vor dem Beginn des zu prüfenden Geschäftsjahrs“ ist rückgerechnet; an der Klemmgrenze (Monatsende) und bei freien Tagen sind zwei Lesarten möglich (der gerechnete Tag oder der vorangehende Werktag, nie der nächste; `RechnungslegungFristen.fruehesterTag`), das Ergebnis kann `offen` sein. Dass das Rückblickfenster als zurückberechnete Frist mit möglichem vorangehendem Werktag gilt, ist eine Annahme (Analogie zu den Erklärungsfristen; siehe `Grundlagen.Fristende`, Annahme 10, und die Annahmen in `RechnungslegungFristen`).
 * § 271 Abs 2 Z 7: „in den letzten fünf Jahren jeweils mindestens 30 von Hundert“ verlangt fünf Jahreswerte; hat man weniger als fünf, ist die Voraussetzung nicht erfüllt (`nein`). „wenn dies auch im laufenden Geschäftsjahr zu erwarten ist“ ist eine Wertung.
 * § 271 Abs 4 Satz 2: „einer ihrer Gesellschafter an einer ausgeschlossenen Gesellschaft beteiligt ist“ nennt keine Mindestbeteiligung für den Gesellschafter selbst; nur die mittelbare Beteiligung an der Gesellschaft hat die Schwelle „mehr als fünf von Hundert“ (50 Promille, mehr als).
 * § 271 Abs 6 Satz 2: „wenn er seine Ausgeschlossenheit erkennen hätte müssen oder wenn er grob fahrlässig seine Befangenheit nicht erkannt hat“: Das Modell bezieht „erkennen hätte müssen“ nur auf den Ausschluss und „grob fahrlässig“ nur auf die Befangenheit.
@@ -329,9 +329,9 @@ theorem unabhaengigkeit_gruende_beispiele :
     ausgeschlossenEigen { neutral with bewertungsleistungen := .offen } = .offen ∧
     ausgeschlossenEigen { neutral with verbundenMitZ4Person := true } = .ja ∧ ausgeschlossenEigen { neutral with beschaeftigtAusgeschlossene := true } = .ja := by decide
 
-/-- Z 2, Rückrechnung: Beginn des Geschäftsjahrs 1. 1. 2027, 24 Monate zurück. Wer die Stellung zuletzt am 1. 1. 2025 hatte, liegt genau an der Grenze; der 31. 12. 2024 liegt davor. -/
+/-- Z 2, Rückrechnung: Beginn des Geschäftsjahrs 1. 1. 2027, 24 Monate zurück. Der gerechnete Tag ist der 1. 1. 2025 (Neujahr); der vorangehende Werktag ist der 31. 12. 2024. Wer die Stellung zuletzt am 1. 1. 2025 hatte, liegt an der Grenze (`ja`), am 31. 12. 2024 ist es `offen`, am 30. 12. 2024 `nein`. -/
 theorem unabhaengigkeit_z2_grenzen :
-    z2 { neutral with organZuletzt := some ⟨2024, 12, 31⟩ } = .nein ∧ z2 { neutral with organZuletzt := some ⟨2025, 1, 2⟩ } = .ja ∧
+    z2 { neutral with organZuletzt := some ⟨2024, 12, 30⟩ } = .nein ∧ z2 { neutral with organZuletzt := some ⟨2024, 12, 31⟩ } = .offen ∧ z2 { neutral with organZuletzt := some ⟨2025, 1, 1⟩ } = .ja ∧ z2 { neutral with organZuletzt := some ⟨2025, 1, 2⟩ } = .ja ∧
     z2 { neutral with organZuletzt := some ⟨2026, 6, 1⟩ } = .ja := by decide +kernel
 
 /-- Z 7 beidseitig: 299 und 300 Promille, vier und fünf Jahre. -/
@@ -574,7 +574,7 @@ def verbotsjahre (oeffentlichesInteresseLitAD fuenffachGrossGesellschaft : Bool)
 
 /-- § 271c Abs 1 und 1a: Ob die Übernahme einer Organfunktion oder leitenden Stellung am Tag `beginn` in den Verbotszeitraum fällt, der am Tag der Zeichnung (Abs 1) beziehungsweise der unmittelbaren
     Beteiligung an der Prüfung (Abs 1a: ein Jahr, nur für selbst zugelassene Abschlussprüfer) beginnt und nach den `jahre` Jahren endet. Vor dem Beginn des Zeitraums gilt das Verbot nicht (`nein`); das Ende der Frist wird
-    nach `rechtzeitigBis` mit Verschiebung bei freiem Tag (`offen`) gerechnet.
+    nach `rechtzeitigBis` mit Verschiebung bei freiem Tag (Art 5 EuFrÜb; `offen` nur am Karfreitag) gerechnet.
     @key 10001702/p271c/abs1a -/
 def verbotenImZeitraum (zeichnung beginn : Datum) (jahre : Nat) : Wertung :=
   if Datum.le zeichnung beginn then rechtzeitigBis (zeichnung.plusMonate (12 * jahre)) beginn else .nein

@@ -63,31 +63,30 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §11‘, 3 Treffer, ‚KlGG‘ 65 Treffer).
   zulässig, 80,01 € nicht.
 * **Die Fristen der Rückforderung sind scharf zu rechnen** (`rueckforderung_grenzen`, `rueckforderung_schalttag`): Eine
   Ablöse vom 29. Februar 2028 ist bis 28. Februar 2029 rückforderbar (Klemmregel), nicht darüber hinaus. Ein Ende an einem freien
-  Tag rückt in der Sicht mit Verschiebung (siehe ‚Fristen und freie Tage‘).
-* **Ob ein Fristende an einem freien Tag rückt, ist bei Verjährungs- und Verfallsfristen eine Lesart** (`rueckforderungInFristW`,
-  `rueckforderung_lesarten`, `abrechnungRechtzeitigW`, `abrechnung_lesarten`): Eine Ablöse vom 5. Juni 2027 (Jahresende am Pfingstmontag, 5. Juni 2028)
-  ist am 5. Juni 2028 `ja`, am 6. Juni `offen` und am 7. Juni `nein`; die Abrechnung für 2028 ist bis Samstag, 30. Juni 2029 `ja`, am 2. Juli `offen`, am
-  3. Juli `nein`. Die Sicht ohne `W` rechnet nur mit Verschiebung nach der gewählten Regel (`Regel.zivilrecht`, Art 5 EuFrÜb); `Grundlagen.Fristende` kennt
-  keine Entscheidung zur Anwendung auf die Verjährungsfrist.
+  Tag rückt auf den nächsten Werktag (siehe ‚Fristen und freie Tage‘).
+* **Ein Fristende an einem freien Tag rückt auch bei Verjährungs- und Verfallsfristen** (`rueckforderung_grenzen`, `rueckforderung_wochenende`, `abrechnung_wochenende`): Eine Ablöse vom 5. Juni 2027
+  (Jahresende am Pfingstmontag, 5. Juni 2028) ist am 6. Juni 2028 noch rückforderbar, am 7. Juni nicht mehr; die Abrechnung für 2028 ist bis Montag, 2. Juli 2029 rechtzeitig (der
+  30. Juni 2029 ist ein Samstag). Das folgt aus der Rechtsprechung des OGH zu Verjährungsfristen (1 Ob 55/13i, RS0017550, siehe `Grundlagen.Fristende`) und gilt nach der Regel
+  `Regel.zivilrecht` (Art 5 EuFrÜb); offen bleibt nur ein Ende am Karfreitag. Nach § 903 Satz 3 ABGB allein (`Regel.abgb903`) rückt der Samstag nicht (Vergleichsrechnung).
 * **Abrechnung: der 30. Juni rückt am Wochenende** (`abrechnung_grenzen`): Die Abrechnung für 2028 ist bis Montag, 2. Juli 2029
-  rechtzeitig, weil der 30. Juni 2029 ein Samstag ist. Annahmen: Der 30. Juni ist das Ende einer Frist im Sinn von Art 5 EuFrÜb (Lesart),
-  und es gilt Art 5 (`Regel.zivilrecht`); nach § 903 Satz 3 ABGB allein (`Regel.abgb903`) rückt der Samstag nicht, dann ist der
+  rechtzeitig, weil der 30. Juni 2029 ein Samstag ist. Annahme: Der 30. Juni ist das Ende einer Frist im Sinn von Art 5 EuFrÜb (Lesart, für eine
+  Frist, vor deren Ablauf eine Handlung vorzunehmen ist), und es gilt Art 5 (`Regel.zivilrecht`); nach § 903 Satz 3 ABGB allein (`Regel.abgb903`) rückt der Samstag nicht, dann ist der
   2. Juli zu spät (im selben Satz gezeigt).
 * **Vorausschau: letzter Tag des Beginns** (`vorausschau_grenze`, `vorausschau_lesarten`, `vorausschau_frueher_beginn`): Sind die vier Wochen im
   laufenden Kalenderjahr abzuschließen, muss die Auflage spätestens am 4. Dezember beginnen; genügt der Beginn vor Jahresende, auch später.
   Dazwischen ist das Ergebnis offen. Ein früherer Beginn (auch im Vorjahr) ist nach beiden Lesarten `ja`: „spätestens“ nennt nur eine Obergrenze.
-* **Bekanntmachung „mindestens zwei Wochen vor“** (`bekanntmachungRechtzeitigW`, `bekanntmachung_lesarten`): Bei genau 14 Tagen zwischen Bekanntmachung
-  und Beginn ist das Ergebnis `offen` (strengere Zählung: ganze zwei Wochen vor dem Beginn); ab 15 Tagen `ja`, unter 14 `nein`.
+* **Bekanntmachung „mindestens zwei Wochen vor“** (`bekanntmachungRechtzeitigW`, `bekanntmachung_lesarten`, `bekanntmachung_freier_tag`): Bei genau 14 Tagen zwischen Bekanntmachung
+  und Beginn ist das Ergebnis `offen` (strengere Zählung: ganze zwei Wochen vor dem Beginn); ab 15 Tagen `ja`, unter 14 `nein`. Ist der rechnerisch letzte Tag der Bekanntmachung ein freier Tag,
+  gilt rückwärts weder Art 5 EuFrÜb noch der **nächste** Werktag; zwischen dem vorangehenden Werktag und dem rechnerischen Tag ist das Ergebnis `offen` (10 ObS 90/20p).
 
 ## Fristen und freie Tage
 
 Die Rückforderung (§ 5 Abs 4, § 11 Abs 5 und 6) und die Abrechnung (§ 11a Abs 1) sind Fristen, vor deren Ablauf eine Handlung
 vorzunehmen ist. Das Modul rechnet ihr Ende mit den Bausteinen aus `Grundlagen/Fristende.lean`: rechnerisch mit `Datum.plusJahre`
 bzw. dem 30. Juni, dann rückt ein Ende an einem freien Tag nach der Regel, die der Aufrufer wählt (im Zivilrecht `Regel.zivilrecht`,
-Art 5 EuFrÜb; offen nur am Karfreitag). **Ob** ein Ende bei Verjährungs- und Verfallsfristen überhaupt rückt, ist eine Lesart: Die `…W`-Sichten
-(`rueckforderungInFristW`, `abrechnungRechtzeitigW`) rechnen beide Enden (ohne und mit Verschiebung) und geben dazwischen `offen`. Die Bekanntmachung „mindestens zwei Wochen vor“ (§ 11a Abs 1 Satz 3) ist vom Beginn der
-Einsicht zurückgerechnet; Art 5 EuFrÜb gilt dafür nicht (Art 1 Abs 1 letzter Satz), das Modell verschiebt sie nicht (Lesart; die Zählweise mit zwei ganzen
-Wochen: `bekanntmachungRechtzeitigW`).
+Art 5 EuFrÜb; offen nur am Karfreitag). Das gilt auch für die Verjährungs- und Verfallsfristen (1 Ob 55/13i, RS0017550). Die Bekanntmachung „mindestens zwei Wochen vor“ (§ 11a Abs 1 Satz 3) ist vom Beginn der
+Einsicht zurückgerechnet; Art 5 EuFrÜb gilt dafür nicht (Art 1 Abs 1 letzter Satz), und der nächste Werktag ist keine Lesart: `bekanntmachungRechtzeitigW` rechnet das rechnerische Ende
+und den vorangehenden Werktag (`Fristfunktion.rueckwaerts`) sowie die Zählweise mit zwei ganzen Wochen.
 
 ## Nicht modelliert
 
@@ -115,7 +114,7 @@ Ablöse nach § 16 Abs 1; der Rückforderungsanspruch bei Überschreitung des Pa
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 Abs 4, 11, 11a KlGG, OGH RS0119536 | `weitergabe_nie_ueber_gesamtkosten`, `rueckforderung_lesarten`, `abrechnung_lesarten`, `vorausschau_lesarten`, `vorausschau_frueher_beginn`
+-- Modultabelle: §§ 5 Abs 4, 11, 11a KlGG, OGH RS0119536 | `weitergabe_nie_ueber_gesamtkosten`, `rueckforderung_wochenende`, `abrechnung_wochenende`, `bekanntmachung_freier_tag`, `vorausschau_lesarten`, `vorausschau_frueher_beginn`
 
 namespace AustrianLawLean.KlGG.Pachtzins
 
@@ -185,9 +184,6 @@ theorem weitergabe_beispiel :
 
 /-! ## Rückforderung (§ 5 Abs 4, § 11 Abs 5 und 6) -/
 
-/-- Beide Lesarten zu einer Wertung: stimmen sie überein, steht das Ergebnis fest, sonst `offen`. -/
-def beideLesarten (a b : Wertung) : Wertung := if a = b then a else .offen
-
 /-- Beispielkalender für die Sätze dieses Moduls: die Feiertage des § 7 Abs 2 ARG für jedes Jahr, die Notifikation des Karfreitags
     offen (`Grundlagen.Fristende.argKalender`). -/
 def beispielKalender : Fristende.Fristkalender := Fristende.argKalender .offen
@@ -199,25 +195,18 @@ def beispielKalender : Fristende.Fristkalender := Fristende.argKalender .offen
 def rueckforderungInFrist (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) (jahre : Nat) : Wertung :=
   (r.ende k (Datum.plusJahre leistung jahre).toTag).rechtzeitig stichtag.toTag
 
-/-- Die Rückforderung am Stichtag liegt in der Frist, mit beiden Lesarten zur Verschiebung eines Endes an einem freien Tag: Ob Art 5 EuFrÜb
-    oder § 903 Satz 3 ABGB die Verjährungs- und Verfallsfristen des KlGG verschiebt, entscheidet das KlGG nicht (`Grundlagen.Fristende`). `ja`, wenn
-    der Stichtag auch ohne Verschiebung noch in der Frist liegt; `nein`, wenn er auch nach der Regel `r` nicht mehr in der Frist liegt; dazwischen
-    `offen` (und `offen` am Karfreitag bei offener Notifikation, wenn das Ende dort ohne Verschiebung nicht schon `ja` ist). -/
-def rueckforderungInFristW (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) (jahre : Nat) : Wertung :=
-  beideLesarten (Wertung.ofBool (stichtag.toTag ≤ (Datum.plusJahre leistung jahre).toTag)) (rueckforderungInFrist r k leistung stichtag jahre)
-
 /-- § 11 Abs 5 Satz 2: Überhöhte Ablöse ist innerhalb eines Jahres ab der Leistung rückforderbar.
     @key 10011324/p11/abs5/satz2 -/
 def abloeseRueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) : Wertung :=
   rueckforderungInFrist r k leistung stichtag 1
 
 /-- § 5 Abs 4 Satz 1 und § 11 Abs 6 Satz 1: Der Anspruch auf Rückforderung überhöhten Pachtzinses besteht innerhalb von drei
-    Jahren ab der Leistung (ohne Hemmung, siehe ‚Nicht modelliert‘). Mit Verschiebung nach der Regel `r`; ohne: `rueckforderungInFristW`.
+    Jahren ab der Leistung (ohne Hemmung, siehe ‚Nicht modelliert‘). Mit Verschiebung nach der Regel `r` (im Zivilrecht `Regel.zivilrecht`).
     @key 10011324/p5/abs4/satz1, 10011324/p11/abs6/satz1 -/
 def pachtzinsRueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) : Wertung :=
   rueckforderungInFrist r k leistung stichtag 3
 
-/-- **Beide Seiten der Grenzen** (mit Verschiebung nach Art 5 EuFrÜb, eine der beiden Lesarten): Leistung am 10. Mai 2027: Ablöse bis Mittwoch, 10. Mai 2028 rückforderbar, am 11. Mai nicht;
+/-- **Beide Seiten der Grenzen** (mit Verschiebung nach Art 5 EuFrÜb, OGH 1 Ob 55/13i): Leistung am 10. Mai 2027: Ablöse bis Mittwoch, 10. Mai 2028 rückforderbar, am 11. Mai nicht;
     Pachtzins bis Freitag, 10. Mai 2030 rückforderbar, am 11. Mai nicht. Leistung am 5. Juni 2027: Das Jahr endet rechnerisch am
     Montag, 5. Juni 2028, dem Pfingstmontag, und rückt auf Dienstag, 6. Juni. Pachtzins aus einer Leistung am 1. Jänner 2027: Die drei Jahre enden
     rechnerisch am Dienstag, 1. Jänner 2030 (Neujahr) und rücken auf Mittwoch, 2. Jänner. -/
@@ -232,15 +221,16 @@ theorem rueckforderung_grenzen :
     pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 1, 1⟩ ⟨2030, 1, 3⟩ = .nein := by
   decide
 
-/-- **Die Lesarten zur Verschiebung unterscheiden sich** (§ 11 Abs 5 Satz 2): Ablöse am 5. Juni 2027: Das Jahr endet rechnerisch am Montag, 5. Juni 2028,
-    dem Pfingstmontag. Am 5. Juni noch in der Frist (`ja`); am 6. Juni nur mit der Verschiebung (`offen`); am 7. Juni nicht mehr (`nein`). Dieselbe
-    Leistung als überhöhter Pachtzins (drei Jahre): bis 5. Juni 2030 (Mittwoch) `ja`, am 6. Juni `nein`. -/
-theorem rueckforderung_lesarten :
-    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 5⟩ 1 = .ja ∧
-    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 6⟩ 1 = .offen ∧
-    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2028, 6, 7⟩ 1 = .nein ∧
-    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2030, 6, 5⟩ 3 = .ja ∧
-    rueckforderungInFristW .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2030, 6, 6⟩ 3 = .nein := by
+/-- **Ein Ende am Samstag oder Sonntag rückt** (§ 5 Abs 4, § 11 Abs 5): Ablöse am 10. Juni 2028 (Samstag): Das Jahr endet rechnerisch am Sonntag, 10. Juni 2029, und rückt auf Montag, 11. Juni;
+    am 11. Juni `ja`, am 12. Juni `nein`; ebenso nach § 903 Satz 3 ABGB allein (`Regel.abgb903`, der Sonntag rückt). Pachtzins aus einer Leistung am 5. Juni 2027: Die drei Jahre enden am Mittwoch,
+    5. Juni 2030: am 5. Juni `ja`, am 6. Juni `nein`. -/
+theorem rueckforderung_wochenende :
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2028, 6, 10⟩ ⟨2029, 6, 11⟩ = .ja ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2028, 6, 10⟩ ⟨2029, 6, 12⟩ = .nein ∧
+    abloeseRueckforderbar .abgb903 beispielKalender ⟨2028, 6, 10⟩ ⟨2029, 6, 11⟩ = .ja ∧
+    abloeseRueckforderbar .abgb903 beispielKalender ⟨2028, 6, 10⟩ ⟨2029, 6, 12⟩ = .nein ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2030, 6, 5⟩ = .ja ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 6, 5⟩ ⟨2030, 6, 6⟩ = .nein := by
   decide
 
 /-- **Klemmregel am Schalttag:** Eine Ablöse am 29. Februar 2028 ist bis Mittwoch, 28. Februar 2029 rückforderbar, am 1. März 2029
@@ -263,26 +253,20 @@ theorem rueckforderung_fristen_vergleich :
 
 /-- § 11a Abs 1 Satz 1: Die Abrechnung für das Kalenderjahr `jahr` liegt rechtzeitig vor, wenn sie spätestens am 30. Juni des
     folgenden Jahres erstellt ist; fällt der 30. Juni auf einen freien Tag, rückt das Ende nach der Regel `r` (Lesart: der 30. Juni
-    ist das Ende einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist; siehe ‚Fristen und freie Tage‘). Ohne Verschiebung:
-    `abrechnungRechtzeitigW`.
+    ist das Ende einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist; siehe ‚Fristen und freie Tage‘).
     @key 10011324/p11a/abs1/satz1 -/
 def abrechnungRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (abgerechnetAm : Datum) : Wertung :=
   (r.ende k (Datum.toTag ⟨jahr + 1, 6, 30⟩)).rechtzeitig abgerechnetAm.toTag
 
-/-- § 11a Abs 1 Satz 1 mit beiden Lesarten zur Verschiebung des 30. Juni (wie `rueckforderungInFristW`): `ja` bis 30. Juni, `offen`
-    bis zum Tag, auf den das Ende rückt, danach `nein`. -/
-def abrechnungRechtzeitigW (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (abgerechnetAm : Datum) : Wertung :=
-  beideLesarten (Wertung.ofBool (abgerechnetAm.toTag ≤ Datum.toTag ⟨jahr + 1, 6, 30⟩)) (abrechnungRechtzeitig r k jahr abgerechnetAm)
-
-/-- **Die Lesarten unterscheiden sich** (§ 11a Abs 1 Satz 1): Abrechnung für 2028: bis Samstag, 30. Juni 2029 `ja`; am Montag, 2. Juli `offen`
-    (der Samstag und der Sonntag rücken das Ende nach Art 5 EuFrÜb); am 3. Juli `nein`. Unter § 903 Satz 3 ABGB allein (Samstag kein freier Tag)
-    bleibt das Ende am Samstag: am 1. Juli `nein`. -/
-theorem abrechnung_lesarten :
-    abrechnungRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 6, 30⟩ = .ja ∧
-    abrechnungRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 7, 2⟩ = .offen ∧
-    abrechnungRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 7, 3⟩ = .nein ∧
-    abrechnungRechtzeitigW .abgb903 beispielKalender 2028 ⟨2029, 7, 1⟩ = .nein ∧
-    abrechnungRechtzeitigW .abgb903 beispielKalender 2028 ⟨2029, 6, 30⟩ = .ja := by
+/-- **Der 30. Juni rückt am Wochenende** (§ 11a Abs 1 Satz 1): Abrechnung für 2028: bis Samstag, 30. Juni 2029 `ja`; am Sonntag, 1. Juli, und Montag, 2. Juli, ebenfalls (der Samstag und der Sonntag rücken das Ende
+    nach Art 5 EuFrÜb); am 3. Juli `nein`. Unter § 903 Satz 3 ABGB allein (Samstag kein freier Tag) bleibt das Ende am Samstag: am 1. Juli `nein`. -/
+theorem abrechnung_wochenende :
+    abrechnungRechtzeitig .zivilrecht beispielKalender 2028 ⟨2029, 6, 30⟩ = .ja ∧
+    abrechnungRechtzeitig .zivilrecht beispielKalender 2028 ⟨2029, 7, 1⟩ = .ja ∧
+    abrechnungRechtzeitig .zivilrecht beispielKalender 2028 ⟨2029, 7, 2⟩ = .ja ∧
+    abrechnungRechtzeitig .zivilrecht beispielKalender 2028 ⟨2029, 7, 3⟩ = .nein ∧
+    abrechnungRechtzeitig .abgb903 beispielKalender 2028 ⟨2029, 7, 1⟩ = .nein ∧
+    abrechnungRechtzeitig .abgb903 beispielKalender 2028 ⟨2029, 6, 30⟩ = .ja := by
   decide
 
 /-- § 11a Abs 1 Satz 1: Die Auflage dauert mindestens vier Wochen (28 Tage).
@@ -292,24 +276,40 @@ def auflageDauerGenuegt (tage : Nat) : Bool := 28 ≤ tage
 /-- § 11a Abs 1 Satz 3: Bekanntmachung mindestens zwei Wochen vor Beginn der Einsichtsmöglichkeit (Bool-Sicht).
     **Lesart:** Der Tag des Beginns liegt mindestens 14 Tage nach dem Tag der Bekanntmachung (Bekanntmachung am 1. März, Beginn am
     15. März genügt). Die strengere Zählung, bei der die zwei Wochen vor dem Tag des Beginns ganz abgelaufen sein müssen und der Tag
-    der Bekanntmachung nicht mitzählt (dann erst Beginn am 16. März), rechnet `bekanntmachungRechtzeitigW`.
+    der Bekanntmachung nicht mitzählt (dann erst Beginn am 16. März), rechnet `bekanntmachungRechtzeitigW`. Ein rechnerisch letzter Tag an einem freien
+    Tag rückt hier nicht (Lesart ‚keine Wirkung‘; die Lesart ‚vorangehender Werktag‘: `bekanntmachungRechtzeitigW`).
     @key 10011324/p11a/abs1/satz3 -/
 def bekanntmachungRechtzeitig (bekanntmachung beginn : Datum) : Bool :=
   bekanntmachung.toTag + 14 ≤ beginn.toTag
 
-/-- § 11a Abs 1 Satz 3 mit beiden Zählweisen: `ja`, wenn der Beginn mindestens 15 Tage nach der Bekanntmachung liegt (genügt auch bei der
-    strengeren Zählung), `nein`, wenn er weniger als 14 Tage danach liegt, **`offen` bei genau 14 Tagen**. -/
-def bekanntmachungRechtzeitigW (bekanntmachung beginn : Datum) : Wertung :=
-  beideLesarten (Wertung.ofBool (bekanntmachungRechtzeitig bekanntmachung beginn))
-    (Wertung.ofBool (bekanntmachung.toTag + 15 ≤ beginn.toTag))
+/-- § 11a Abs 1 Satz 3, rückgerechnet vom Beginn (`Fristfunktion.rueckwaerts`; Art 5 EuFrÜb gilt rückwärts nicht, der nächste Werktag ist keine Lesart): Der spätere Rand des Endes ist der Tag 14 Tage vor dem Beginn,
+    der frühere der **vorangehende Werktag** des Tages 15 Tage vor dem Beginn (strengere Zählung, ganze zwei Wochen, Bekanntmachungstag zählt nicht mit; Verschiebung auf den vorangehenden Werktag, 10 ObS 90/20p). -/
+def bekanntmachungEnde (k : Fristende.Fristkalender) (beginn : Datum) : Fristende.Ende :=
+  Fristende.Ende.aus (Fristende.vorangehenderWerktag k (beginn.toTag - 15)) (beginn.toTag - 14)
 
-/-- **Die Zählweisen unterscheiden sich** (§ 11a Abs 1 Satz 3): Bekanntmachung am 1. März 2027. Beginn am 14. März: `nein`; am 15. März (genau 14 Tage):
+/-- § 11a Abs 1 Satz 3 mit allen Lesarten: `ja`, wenn die Bekanntmachung auch nach der strengeren Zählung und bei Vorverlegung auf den vorangehenden Werktag rechtzeitig ist, `nein`, wenn sie
+    weniger als 14 Tage vor dem Beginn liegt, sonst **`offen`** (genau 14 Tage; oder der rechnerisch letzte Tag ist ein freier Tag und die Bekanntmachung liegt zwischen ihm und dem vorangehenden Werktag). -/
+def bekanntmachungRechtzeitigW (k : Fristende.Fristkalender) (bekanntmachung beginn : Datum) : Wertung :=
+  (bekanntmachungEnde k beginn).rechtzeitig bekanntmachung.toTag
+
+/-- **Die Zählweisen unterscheiden sich** (§ 11a Abs 1 Satz 3): Bekanntmachung am 1. März 2027 (Montag). Beginn am 14. März: `nein`; am 15. März (genau 14 Tage):
     `offen`; am 16. März: `ja`. -/
 theorem bekanntmachung_lesarten :
-    bekanntmachungRechtzeitigW ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ = .nein ∧
-    bekanntmachungRechtzeitigW ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .offen ∧
-    bekanntmachungRechtzeitigW ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .ja := by
-  decide
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ = .nein ∧
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .offen ∧
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .ja := by
+  decide +kernel
+
+/-- **Ein freier Tag bei der strengeren Zählung rückt nie auf den nächsten Werktag** (§ 11a Abs 1 Satz 3): Beginn am Montag, 15. März 2027. Der rechnerisch letzte Tag (14 Tage davor) ist Montag, 1. März;
+    nach der strengeren Zählung Sonntag, 28. Februar, dessen vorangehender Werktag der Samstag, 27. Februar (der Samstag zählt rückwärts als Werktag, `Fristende.vorangehenderWerktag`). Bekanntmachung bis zum Samstag, 27. Februar `ja`;
+    am Sonntag, 28. Februar und Montag, 1. März `offen`; am Dienstag, 2. März `nein` (der nächste Werktag nach einem freien Tag ist keine Lesart). -/
+theorem bekanntmachung_freier_tag :
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 2, 26⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 2, 27⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 2, 28⟩ ⟨2027, 3, 15⟩ = .offen ∧
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .offen ∧
+    bekanntmachungRechtzeitigW beispielKalender ⟨2027, 3, 2⟩ ⟨2027, 3, 15⟩ = .nein := by
+  decide +kernel
 
 /-- § 11a Abs 3: Der Beginn `beginn` einer Auflage von vier Wochen (die Dauer selbst prüft `auflageDauerGenuegt`) genügt, um die Vorausschau
     vor Ablauf des laufenden Kalenderjahres vier Wochen lang aufzulegen.
@@ -356,8 +356,8 @@ def vorausschauBeginntImJahr (jahr : Nat) (beginn : Datum) : Bool := beginn.toTa
 
 /-- § 11a Abs 3 ohne Entscheidung zwischen den Lesarten: `ja`, wenn die vier Wochen im laufenden Jahr abgeschlossen sind (dann
     genügt es nach beiden Lesarten), `offen`, wenn die Auflage nicht mehr im laufenden Jahr endet, aber nicht später beginnt als der Tag, auf den
-    ein Fristende am 31. Dezember nach der Regel `r` im Kalender `k` rückt (ob „vor Ablauf des laufenden Kalenderjahres“ so verschoben wird,
-    entscheidet das Modell nicht; ein Beginn bis zum 31. Dezember liegt immer in dieser Grenze, weil das Fristende nie vor dem
+    ein Fristende am 31. Dezember nach der Regel `r` im Kalender `k` rückt (ob „vor Ablauf des laufenden Kalenderjahres“ ein Fristende im Sinn von Art 5 EuFrÜb ist,
+    ist eine Lesart; ein Beginn bis zum 31. Dezember liegt immer in dieser Grenze, weil das Fristende nie vor dem
     31. Dezember liegt, `vorausschau_frueher_beginn`); sonst `nein`. -/
 def vorausschauRechtzeitigW (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (beginn : Datum) : Wertung :=
   if vorausschauRechtzeitig jahr beginn then .ja

@@ -150,13 +150,13 @@ def dauerInMonaten : Option Nat → Option Nat
   | none => some 12
   | some m => if 12 ≤ m then some m else none
 
-/-- § 414 Abs 1 und 2: Das Ende der Verjährung: Beginn nach Abs 2 plus die Dauer, mit dem Fristende beider Lesarten (`Ende`, wie `OGGesellschafterpflichten.verjaehrungsende`); `none`, wenn die Dauer nicht geregelt ist.
+/-- § 414 Abs 1 und 2: Das Ende der Verjährung: Beginn nach Abs 2 plus die Dauer, mit dem auf den nächsten Werktag verschobenen Fristende (`Ende`, wie `OGGesellschafterpflichten.verjaehrungsende`; nur der Karfreitag ist `offen`); `none`, wenn die Dauer nicht geregelt ist.
     @key 10001702/p414/abs1/satz1, 10001702/p414/abs2 -/
 def endeDerVerjaehrung (art : Schadensart) (ablieferung ablieferungHaetteSeinMuessen : Datum) (vereinbarteMonate : Option Nat) : Option Ende :=
   (dauerInMonaten vereinbarteMonate).map fun m =>
     verjaehrungsende (Datum.plusMonate (verjaehrungsbeginn art ablieferung ablieferungHaetteSeinMuessen) m)
 
-/-- § 414 Abs 1 und 4: Ist der Anspruch am Tag `tag` verjährt? `nein` bis zum Ende, `ja` danach, dazwischen (offene Lesarten) und bei nicht geregelter Dauer `offen`; bei Vorsatz des Spediteurs gelten die Vorschriften des § 414 nicht (`offen`).
+/-- § 414 Abs 1 und 4: Ist der Anspruch am Tag `tag` verjährt? `nein` bis zum Ende, `ja` danach; `offen` bei einem Ende am Karfreitag und bei nicht geregelter Dauer; bei Vorsatz des Spediteurs gelten die Vorschriften des § 414 nicht (`offen`).
     @key 10001702/p414/abs1/satz1, 10001702/p414/abs4 -/
 def verjaehrt (art : Schadensart) (ablieferung ablieferungHaetteSeinMuessen : Datum) (vereinbarteMonate : Option Nat) (spediteurHandeltVorsaetzlich : Bool) (tag : Datum) : Wertung :=
   if spediteurHandeltVorsaetzlich then .offen
@@ -192,21 +192,21 @@ theorem beginn_beispiele :
     verjaehrungsbeginn .verlust ⟨2027, 3, 18⟩ ⟨2027, 4, 1⟩ = ⟨2027, 4, 1⟩ ∧
     verjaehrungsbeginn .verspaeteteAblieferung ⟨2027, 3, 18⟩ ⟨2027, 4, 1⟩ = ⟨2027, 4, 1⟩ := by decide
 
-/-- Grenzfälle (§ 414 Abs 1 und 2, beidseitig): Beschädigung, Ablieferung am Montag, 15. 3. 2027, Ende am Mittwoch, 15. 3. 2028: am Vortag und am Ende nicht verjährt, am Tag danach verjährt; beim Verlust beginnt es erst am Tag, an dem die Ablieferung hätte erfolgen müssen (Ende am Samstag, 1. 4. 2028: am Montag danach noch `offen`). -/
+/-- Grenzfälle (§ 414 Abs 1 und 2, beidseitig): Beschädigung, Ablieferung am Montag, 15. 3. 2027, Ende am Mittwoch, 15. 3. 2028: am Vortag und am Ende nicht verjährt, am Tag danach verjährt; beim Verlust beginnt es erst am Tag, an dem die Ablieferung hätte erfolgen müssen (Ende am Samstag, 1. 4. 2028, rückt auf Montag, 3. 4.: bis dahin nicht verjährt, am 4. 4. verjährt). -/
 theorem verjaehrung_grenzfaelle :
     verjaehrt .beschaedigung ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 14⟩ = .nein ∧
     verjaehrt .beschaedigung ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 15⟩ = .nein ∧
     verjaehrt .beschaedigung ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 16⟩ = .ja ∧
     verjaehrt .verlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 16⟩ = .nein ∧
     verjaehrt .verlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 4, 1⟩ = .nein ∧
-    verjaehrt .verlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 4, 3⟩ = .offen ∧
+    verjaehrt .verlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 4, 3⟩ = .nein ∧
     verjaehrt .verlust ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 4, 4⟩ = .ja := by decide +kernel
 
-/-- Fristende am Samstag, 18. 3. 2028 (Beginn Donnerstag, 18. 3. 2027): Am Samstag selbst nicht verjährt, am Sonntag und Montag je nach Lesart `offen`, ab Dienstag verjährt. -/
+/-- Fristende am Samstag, 18. 3. 2028 (Beginn Donnerstag, 18. 3. 2027): Die Frist endet am Montag, 20. 3.; bis dahin nicht verjährt, ab Dienstag verjährt. -/
 theorem verjaehrung_wochenende :
     verjaehrt .beschaedigung ⟨2027, 3, 18⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 18⟩ = .nein ∧
-    verjaehrt .beschaedigung ⟨2027, 3, 18⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 19⟩ = .offen ∧
-    verjaehrt .beschaedigung ⟨2027, 3, 18⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 20⟩ = .offen ∧
+    verjaehrt .beschaedigung ⟨2027, 3, 18⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 19⟩ = .nein ∧
+    verjaehrt .beschaedigung ⟨2027, 3, 18⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 20⟩ = .nein ∧
     verjaehrt .beschaedigung ⟨2027, 3, 18⟩ ⟨2027, 4, 1⟩ none false ⟨2028, 3, 21⟩ = .ja := by decide +kernel
 
 theorem dauer_beispiele :

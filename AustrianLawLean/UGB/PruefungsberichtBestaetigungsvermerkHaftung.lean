@@ -528,14 +528,14 @@ inductive Anknuepfung where
 def anknuepfung (vorsatz : Bool) : Anknuepfung := if vorsatz then .subjektiv else .objektiv
 
 /-- Ob der Anspruch am Tag `tag` verjährt ist, wenn die Frist am Tag `beginn` (je nach `anknuepfung` der Tag der Handlung oder der Kenntnis) zu laufen begonnen hat: fünf Jahre als sechzig Monate, Ende bei freiem
-    Tag offen (`rechtzeitigBis`). Nach dem Ende `ja`, davor `nein`.
+    Tag auf den nächsten Werktag verschoben (`rechtzeitigBis`; offen nur am Karfreitag). Nach dem Ende `ja`, davor `nein`.
     -/
 def verjaehrt (beginn tag : Datum) : Wertung := Wertung.nicht (rechtzeitigBis (beginn.plusMonate 60) tag)
 
 theorem pruefung_verjaehrung_beispiele :
     anknuepfung false = .objektiv ∧ anknuepfung true = .subjektiv ∧
     verjaehrt ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = .nein ∧ verjaehrt ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = .ja ∧ verjaehrt ⟨2027, 3, 1⟩ ⟨2032, 2, 29⟩ = .nein ∧
-    verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 6⟩ = .nein ∧ verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 8⟩ = .offen ∧ verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 9⟩ = .ja := by decide +kernel
+    verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 6⟩ = .nein ∧ verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 8⟩ = .nein ∧ verjaehrt ⟨2027, 3, 6⟩ ⟨2032, 3, 9⟩ = .ja := by decide +kernel
 
 /-- Wer zur Verschwiegenheit verpflichtet sein kann (§ 275 Abs 1 Satz 1). -/
 inductive Verpflichteter where

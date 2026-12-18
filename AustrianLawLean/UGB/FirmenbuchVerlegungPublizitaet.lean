@@ -37,7 +37,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 13 (0 Tre
 ## Spannungen
 
 **Wortlautfragen (ohne Rechtsprechung):**
-* § 15 Abs 2 Satz 2 nennt 15 Tage nach der Eintragung und keine Regel für ein Ende an einem freien Tag. Das Modell rechnet das rechnerische Ende (Eintragungstag plus 15 Tage) und das nach `Fristende.Regel.zivilrecht` verschobene und gibt dazwischen `offen` (`innerhalb15Tagen`, `fristende_lesarten`). Die Frist läuft vom Vollzugstag (§ 10 Abs 1 Satz 1: der Tag der Eintragung zählt als „Tag ihres Vollzugs“; der Beginn des Tages als Zeitpunkt der Bekanntmachung bleibt außer Betracht).
+* § 15 Abs 2 Satz 2 nennt 15 Tage nach der Eintragung und keine Regel für ein Ende an einem freien Tag. Das Modell rechnet das rechnerische Ende (Eintragungstag plus 15 Tage) und das nach `Fristende.Regel.zivilrecht` verschobene und gibt dazwischen `offen` (`innerhalb15Tagen`, `fristende_lesarten`). Die Lesarten bleiben, weil die Einordnung der Frist offen ist: Vom Gesetz her ist es ein Zeitraum, in dem eine Rechtsfolge gilt (Schutz des Dritten bei Rechtshandlungen; dann Zeitablauf, kein Rücken, Erläuternder Bericht zum EuFrÜb, Nr 30, siehe `Grundlagen.Fristende`); von der Rechtshandlung des Dritten her ist es eine Frist, innerhalb derer eine Handlung vorzunehmen ist (Art 5 EuFrÜb erfasst Fristen, vor deren Ende eine Handlung zu setzen ist; dann rückt das Ende). Eine Entscheidung dazu fand sich nicht. **Unterschied zu `Lagergeschaeft`:** Dort ist die Dreimonatsfrist des § 420 Abs 2 eine bloße Fälligkeitsgrenze, an die keine Handlung des Berechtigten anknüpft, darum `Regel.keine`; hier knüpft die Rechtsfolge gerade an eine Handlung innerhalb der Frist an, darum hält das Modell beide Enden offen, statt eine Einordnung zu wählen. Die Frist läuft vom Vollzugstag (§ 10 Abs 1 Satz 1: der Tag der Eintragung zählt als „Tag ihres Vollzugs“; der Beginn des Tages als Zeitpunkt der Bekanntmachung bleibt außer Betracht).
 * § 15 Abs 3 verlangt Verschulden, Erkennen oder Erkennbarkeit der Unrichtigkeit und nennt die Gegenbeweise des Dritten (kein Vertrauen, Kenntnis oder grobe Fahrlässigkeit). „Grob fahrlässig“ und das Verschulden sind Wertungen; das Modell entscheidet sie nicht (`unrichtigeEintragung`).
 * § 13 Abs 2 Satz 2 sagt, was bei ordnungsgemäßer Verlegung zu tun ist; was bei einem Mangel gilt (Beanstandung, Abweisung), steht nicht im Text. Das Modell gibt dort `keinAuftragNachAbs2`, nicht „darf nicht eintragen“.
 
@@ -149,8 +149,8 @@ def nichtEingetragen (dritterKannteDieTatsache : Bool) : Wirkung :=
   if dritterKannteDieTatsache then .gegenDrittenWirksam else .nichtEntgegenhaltbar
 
 /-- § 15 Abs 2 Satz 2: Ob eine Rechtshandlung innerhalb von 15 Tagen nach der Eintragung vorgenommen wurde. Vor dem Eintragungstag liegt sie nicht „nach der Eintragung“ (`nein`; dann gilt Abs 1). `ja` bis zum rechnerischen Ende (Eintragungstag plus 15 Tage),
-    `nein` nach dem spätesten verschobenen Ende (keine Regel der Norm), dazwischen `offen`. Die Frist ist eine Schutzfrist des Dritten (kein Zeitpunkt, bis zu dem eine Handlung
-    zu setzen ist); wer die Verschiebung ablehnt, liest die untere, wer sie annimmt, die obere Grenze.
+    `nein` nach dem spätesten verschobenen Ende (keine Regel der Norm), dazwischen `offen`. Ob die Frist eine Handlungsfrist (die Rechtshandlung des Dritten, Art 5 EuFrÜb) oder ein Zeitraum mit Rechtsfolge
+    (Zeitablauf) ist, ist offen (siehe Dateikopf); wer die Verschiebung ablehnt, liest die untere, wer sie annimmt, die obere Grenze.
     @key p15/abs2/satz2 -/
 def innerhalb15Tagen (k : Fristkalender) (eintragung rechtshandlung : Datum) : Wertung :=
   if Datum.lt rechtshandlung eintragung then .nein else

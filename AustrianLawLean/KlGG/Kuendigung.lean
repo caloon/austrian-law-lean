@@ -91,10 +91,11 @@ und § 12 Abs 2 lit a, Kündigung vor der Verfristung nach § 12 Abs 4), rechnet
 `Grundlagen/Fristende.lean`: rechnerisches Ende mit `Datum.plusMonate` (Klemmregel, § 902 Abs 2 ABGB), dann die Regel als Parameter
 (im Zivilrecht `Regel.zivilrecht`, Art 5 EuFrÜb: Samstag, Sonntag, Feiertag rücken auf den nächsten Werktag; offen nur am Karfreitag).
 Die Kündigungsfristen des § 6 Abs 1 und § 12 Abs 1 sind dagegen vom Termin **zurückgerechnet**: Art 5 EuFrÜb gilt für sie nicht
-(Art 1 Abs 1 letzter Satz EuFrÜb, RS0116194, siehe `Grundlagen.Fristende`). Ob § 903 Satz 3 ABGB den letzten Tag des Zugangs
-verschiebt, sagt das KlGG nicht, und RS0116194 nennt für rückzurechnende Fristen die §§ 902 bis 904 ABGB. Die Funktionen mit `Bool`
-(`unterpachtTerminGewahrt`, `generalpachtTerminGewahrt`) verschieben ihn nicht (**Lesart**, Analogie zu RS0028862: die Frist bleibt
-ungekürzt); `unterpachtTerminW` und `generalpachtTerminW` rechnen beide Lesarten und geben dazwischen `offen`.
+(Art 1 Abs 1 letzter Satz EuFrÜb, RS0116194, siehe `Grundlagen.Fristende`), und der **nächste** Werktag ist hier nie eine Lesart (der Zugang
+nach dem rechnerisch letzten Tag wäre verspätet). Offen ist nach 10 ObS 90/20p (Rn 17 f), ob § 903 Satz 3 ABGB spiegelbildlich gilt: Die zwei Lesarten sind der
+rechnerisch letzte Zugangstag (‚keine Wirkung‘, Analogie zu RS0028862: die Frist bleibt ungekürzt) und der **vorangehende** Werktag
+(`Fristfunktion.rueckwaerts`). Die Funktionen mit `Bool` (`unterpachtTerminGewahrt`, `generalpachtTerminGewahrt`) rechnen die erste Lesart;
+`unterpachtTerminW` und `generalpachtTerminW` rechnen beide und geben dazwischen `offen`.
 
 ## Spannungen
 
@@ -129,16 +130,16 @@ nicht gelesen.
 
 * **Der letzte Tag der Kündigung ist für beide Termine gerechnet** (`unterpacht_letzter_zugang_maerz_ohne_verschiebung`,
   `unterpacht_letzter_zugang_november_ohne_verschiebung`): Für den Termin 31. März muss die Kündigung spätestens am 31. Dezember, für den
-  30. November spätestens am 31. August zugehen; einen Tag später (1. Jänner, 1. September) ist der Termin verfehlt, in jedem Jahr,
-  **wenn** ein letzter Zugangstag an einem Sonn- oder Feiertag nicht verschoben wird (Lesart, siehe oben). Ob § 903 Satz 3 ABGB ihn
-  verschiebt, lässt `unterpachtTerminW` offen: Für den 31. März 2029 (letzter Zugangstag Sonntag, 31. Dezember 2028, dann Neujahr) ist
-  ein Zugang am 1. oder 2. Jänner 2029 `offen`, am 3. Jänner `nein` (`unterpacht_feiertag_lesarten`). Die Frist wird mit
+  30. November spätestens am 31. August zugehen; einen Tag später (1. Jänner, 1. September) ist der Termin verfehlt, in jedem Jahr, **wenn** ein
+  letzter Zugangstag an einem Sonn- oder Feiertag nicht vorverlegt wird (Lesart ‚keine Wirkung‘, siehe oben). Ob der vorangehende Werktag gilt,
+  lässt `unterpachtTerminW` offen: Für den 31. März 2029 (letzter Zugangstag Sonntag, 31. Dezember 2028) ist ein Zugang bis Samstag, 30. Dezember `ja` (der Samstag zählt rückwärts als Werktag, beide Lesarten stimmen für ihn überein),
+  am Sonntag `offen`, ab dem 1. Jänner 2029 `nein`; der nächste Werktag (2. Jänner) ist keine Lesart (`unterpacht_feiertag_lesarten`). Die Frist wird mit
   `Datum.plusMonate` nach der Klemmregel gerechnet (§ 902 ABGB); das KlGG ordnet die Berechnung nicht an. Die beiden Sätze mit
-  den Namen `…_ohne_verschiebung` beweisen nur die Bool-Sicht (Lesart ohne Verschiebung), nicht die andere.
+  den Namen `…_ohne_verschiebung` beweisen nur die Bool-Sicht (rechnerisch letzter Tag), nicht die andere.
 * **Dieselbe Lesart gilt für den Generalpachtvertrag** (§ 6 Abs 1, `generalpachtTerminW`, `generalpacht_feiertag_lesarten`): Für den Termin
-  31. Dezember 2024 (halbjährige Frist) ist der letzte Zugangstag Sonntag, 30. Juni 2024; ein Zugang am Montag, 1. Juli 2024 ist `offen`
-  (`generalpachtTerminGewahrt` gibt dort `false`, das nur die Lesart ohne Verschiebung ist). Mit bestätigter Dringlichkeit ist für den Termin
-  30. Juni 2024 der letzte Zugangstag der Ostersonntag, 31. März; ein Zugang am Ostermontag und am Dienstag danach ist `offen`.
+  31. Dezember 2024 (halbjährige Frist) ist der letzte Zugangstag Sonntag, 30. Juni 2024; ein Zugang bis Samstag, 29. Juni ist `ja`, am Sonntag `offen`, am
+  Montag, 1. Juli 2024 `nein` (`generalpachtTerminGewahrt` gibt für den Sonntag `true`, das nur die Lesart ‚keine Wirkung‘ ist). Mit bestätigter Dringlichkeit ist für den Termin
+  30. Juni 2024 der letzte Zugangstag der Ostersonntag, 31. März; ein Zugang am Samstag davor ist `ja`, am Ostersonntag `offen`, am Ostermontag `nein`.
 * **Ein Jahr ist eine Zahl, die das Modell rechnet** (`bebauungInnerhalbEinesJahres`, `bebauung_jahresgrenze`, `laengerAlsEinJahrNichtVerwendet`,
   `nichtverwendung_jahresgrenze`): § 6 Abs 2 lit b („innerhalb eines Jahres“) und § 12 Abs 2 lit d („länger als ein Jahr“). Die Jahresfrist
   zu lit b nennt keinen Beginn; das Modell rechnet ab Zugang der Kündigung und ab dem Kündigungstermin und gibt dazwischen `offen` (Lesart).
@@ -218,8 +219,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-- Die Kündigungsfrist von `monate` Monaten ist gewahrt, wenn sie bei Zugang am Tag `zugang` spätestens am `termin` abläuft.
     **Lesart:** Die Frist wird mit `Datum.plusMonate` (Klemmregel, § 902 ABGB) gerechnet; das KlGG ordnet keine Berechnung an.
     Die Frist ist vom Termin zurückgerechnet: Art 5 EuFrÜb gilt nicht (Art 1 Abs 1 letzter Satz, RS0116194), und ein letzter
-    Zugangstag an einem Sonn- oder Feiertag wird nicht nach § 903 Satz 3 ABGB verschoben (Lesart, Analogie zu RS0028862: die Frist
-    bleibt ungekürzt; siehe Dateikopf, ‚Fristen und freie Tage‘; beide Lesarten: `fristGewahrtW`). -/
+    Zugangstag an einem Sonn- oder Feiertag wird nicht vorverlegt (Lesart ‚keine Wirkung‘, Analogie zu RS0028862: die Frist
+    bleibt ungekürzt; siehe Dateikopf, ‚Fristen und freie Tage‘; mit der Lesart ‚vorangehender Werktag‘: `fristGewahrtW`). -/
 def fristGewahrt (zugang termin : Datum) (monate : Nat) : Bool :=
   Datum.le (Datum.plusMonate zugang monate) termin
 
@@ -231,7 +232,7 @@ def istUnterpachtTermin (d : Datum) : Bool :=
 /-- § 12 Abs 1: Termin und Frist einer Kündigung eines Unterpachtvertrags zum Termin `termin`, zugegangen am Tag `zugang`, sind
     gewahrt: nur zum 31. März oder 30. November, mit dreimonatiger Frist (Lesart zur Berechnung: siehe `fristGewahrt`). Grund
     (§ 12 Abs 2) und gerichtliche Form (§ 12 Abs 5) prüft die Funktion nicht. Die Bool-Sicht rechnet **ohne** Verschiebung
-    (Lesart); beide Lesarten: `unterpachtTerminW`. -/
+    (Lesart ‚keine Wirkung‘); beide Lesarten: `unterpachtTerminW`. -/
 def unterpachtTerminGewahrt (zugang termin : Datum) : Bool :=
   istUnterpachtTermin termin && fristGewahrt zugang termin 3
 
@@ -246,8 +247,8 @@ def istGeneralpachtTermin (dringlichkeitBestaetigt : Bool) (termin : Datum) : Bo
     termin.monat == 12 && termin.tag == 31
 
 /-- § 6 Abs 1: Termin und Frist der Kündigung eines Generalpachtvertrags sind gewahrt (Grund und gerichtliche Form prüft die
-    Funktion nicht), **ohne Verschiebung** eines letzten Zugangstags an einem Sonn- oder Feiertag (Bool-Sicht, eine der beiden Lesarten
-    zu § 903 Satz 3 ABGB; beide Lesarten: `generalpachtTerminW`). Regelfall: nur zum Ende des Kalenderjahres, halbjährige Frist. Mit
+    Funktion nicht), **ohne Vorverlegung** eines letzten Zugangstags an einem Sonn- oder Feiertag (Bool-Sicht, eine der beiden Lesarten
+    zum Ende einer Rückwärtsfrist; beide Lesarten: `generalpachtTerminW`). Regelfall: nur zum Ende des Kalenderjahres, halbjährige Frist. Mit
     bestätigter Dringlichkeit: zum Ende jedes Kalenderviertels, dreimonatige Frist. `dringlichkeitBestaetigt` ist
     eine Tatsachenangabe (Zweck benötigt und Dringlichkeit vom zuständigen Bundesminister bestätigt).
     @key 10011324/p6/abs1/satz1, 10011324/p6/abs1/satz2 -/
@@ -255,9 +256,9 @@ def generalpachtTerminGewahrt (dringlichkeitBestaetigt : Bool) (zugang termin : 
   istGeneralpachtTermin dringlichkeitBestaetigt termin &&
     fristGewahrt zugang termin (if dringlichkeitBestaetigt then 3 else 6)
 
-/-- **§ 12 Abs 1, für jedes Jahr j, in der Lesart ohne Verschiebung (Bool-Sicht):** Für den Termin 31. März des Folgejahres genügt
+/-- **§ 12 Abs 1, für jedes Jahr j, in der Lesart ‚keine Wirkung‘ (Bool-Sicht):** Für den Termin 31. März des Folgejahres genügt
     der Zugang am 31. Dezember, nicht mehr der Zugang am 1. Jänner. Die andere Lesart (ein letzter Zugangstag an einem Sonn- oder
-    Feiertag rückt nach § 903 Satz 3 ABGB) gibt am 1. Jänner `offen`, wenn der 31. Dezember ein Sonntag ist: `unterpachtTerminW`,
+    Feiertag wird auf den vorangehenden Werktag vorverlegt) gibt am Sonntag `offen`, wenn der 31. Dezember ein Sonntag ist (der Samstag davor ist `ja`): `unterpachtTerminW`,
     `unterpacht_feiertag_lesarten`. -/
 theorem unterpacht_letzter_zugang_maerz_ohne_verschiebung (j : Nat) :
     unterpachtTerminGewahrt ⟨j, 12, 31⟩ ⟨j + 1, 3, 31⟩ = true ∧
@@ -475,74 +476,79 @@ def beispielKalender : Fristende.Fristkalender := Fristende.argKalender .offen
 def fristEndeAb (r : Fristende.Regel) (k : Fristende.Fristkalender) (beginn : Datum) (monate : Nat) : Fristende.Ende :=
   r.ende k (Datum.plusMonate beginn monate).toTag
 
-/-- Rückgerechnete Kündigungsfrist mit beiden Lesarten zu § 903 Satz 3 ABGB: `ja`, wenn die Frist ohne Verschiebung gewahrt ist;
-    `offen`, wenn der Zugang zu spät ist, aber nicht später als der letzte Zugangstag nach § 903 Satz 3 ABGB (Sonn- oder Feiertag rückt
-    auf den nächsten Werktag, Regel `abgb903` im Kalender `k`); sonst `nein`. Der letzte Zugangstag wird unter den 15 Tagen vor dem Zugang
-    gesucht (`Grundlagen.Fristende` verschiebt höchstens 14 Tage; jedes Fenster ab 14 Tagen gibt dasselbe Ergebnis, weil ein weiter
-    zurückliegender letzter Zugangstag nie bis zum Zugang verschoben wird). Der Karfreitag ist bei `abgb903` kein Feiertag
-    (`Regel.frei`: das Flag `karfreitagFrei` hat bei dieser Regel keine Wirkung). -/
-def fristGewahrtW (k : Fristende.Fristkalender) (zugang termin : Datum) (monate : Nat) : Wertung :=
-  if fristGewahrt zugang termin monate then .ja
-  else
-    match ((List.range 15).map (fun t => Datum.ofTag (zugang.toTag - (t + 1)))).find? (fun d => fristGewahrt d termin monate) with
-    | some letzter =>
-        if zugang.toTag ≤ Fristende.Regel.abgb903.verschiebe k false letzter.toTag then .offen else .nein
-    | none => .nein
+/-- Der rechnerisch letzte Zugangstag (als Tageszahl) einer Kündigung zum Termin `termin` mit Frist von `monate` Monaten: der späteste Tag, dessen Frist
+    (`fristGewahrt`) nicht nach dem Termin endet, von hinten gesucht (höchstens 400 Tage zurück). -/
+def letzterZugangSuche (termin : Datum) (monate : Nat) : Nat → Nat → Nat
+  | 0, t => t
+  | n + 1, t => if fristGewahrt (Datum.ofTag t) termin monate then t else letzterZugangSuche termin monate n (t - 1)
 
-/-- § 12 Abs 1 mit beiden Lesarten zum letzten Zugangstag an einem Sonn- oder Feiertag (`fristGewahrtW`); ein anderer Termin als
+/-- Der rechnerisch letzte Zugangstag zum Termin `termin` bei einer Frist von `monate` Monaten (als Tageszahl). -/
+def letzterZugang (termin : Datum) (monate : Nat) : Nat := letzterZugangSuche termin monate 400 termin.toTag
+
+/-- Rückgerechnete Kündigungsfrist mit beiden Lesarten (`Fristfunktion.rueckwaerts`, Art 5 EuFrÜb gilt rückwärts nicht): `ja`, wenn der Zugang spätestens am **vorangehenden
+    Werktag** des rechnerisch letzten Zugangstags liegt (10 ObS 90/20p: Ob § 903 Satz 3 ABGB spiegelbildlich gilt, ist offen); `offen`, wenn er nach
+    diesem, aber nicht nach dem rechnerisch letzten Tag liegt (ein Sonntag oder Feiertag am Ende der Frist; endet sie an einem Samstag, bleibt er das Ende, siehe `Fristende.samstag_rueckwaerts`); sonst `nein`. Der nächste Werktag ist keine Lesart. Der Karfreitag ist bei der Suche des
+    vorangehenden Werktags kein freier Tag (`Fristende.vorangehenderWerktag` rechnet wie § 903 Satz 3 ABGB: nur Sonntag und anerkannter Feiertag sind frei, der Samstag ist ein Werktag, der Karfreitag kein Feiertag nach dem ARG). -/
+def fristGewahrtW (k : Fristende.Fristkalender) (zugang termin : Datum) (monate : Nat) : Wertung :=
+  (Fristende.Fristfunktion.rueckwaerts.ende k (letzterZugang termin monate)).rechtzeitig zugang.toTag
+
+/-- § 12 Abs 1 mit beiden Lesarten zum letzten Zugangstag an einem freien Tag (`fristGewahrtW`); ein anderer Termin als
     31. März oder 30. November ist `nein` (RS0075143). Grund und Form prüft die Funktion nicht. -/
 def unterpachtTerminW (k : Fristende.Fristkalender) (zugang termin : Datum) : Wertung :=
   if istUnterpachtTermin termin then fristGewahrtW k zugang termin 3 else .nein
 
-/-- § 6 Abs 1 mit beiden Lesarten zum letzten Zugangstag an einem Sonn- oder Feiertag (`fristGewahrtW`): `ja`, wenn Termin und Frist ohne
-    Verschiebung gewahrt sind (`generalpachtTerminGewahrt`), `offen`, wenn nur mit der Verschiebung nach § 903 Satz 3 ABGB, sonst `nein`; ein
+/-- § 6 Abs 1 mit beiden Lesarten zum letzten Zugangstag an einem freien Tag (`fristGewahrtW`): `ja`, wenn Termin und Frist auch bei Vorverlegung auf den
+    vorangehenden Werktag gewahrt sind, `offen`, wenn nur im rechnerischen Fall (`generalpachtTerminGewahrt`), sonst `nein`; ein
     Tag, der kein Termin ist, ist `nein`. Grund und gerichtliche Form prüft die Funktion nicht. -/
 def generalpachtTerminW (k : Fristende.Fristkalender) (dringlichkeitBestaetigt : Bool) (zugang termin : Datum) : Wertung :=
   if istGeneralpachtTermin dringlichkeitBestaetigt termin then
     fristGewahrtW k zugang termin (if dringlichkeitBestaetigt then 3 else 6)
   else .nein
 
-/-- **Die Lesarten unterscheiden sich** (§ 12 Abs 1, § 903 Satz 3 ABGB): Termin 31. März 2029. Der letzte Zugangstag ohne Verschiebung
-    ist Sonntag, 31. Dezember 2028; der 1. Jänner 2029 ist Neujahr. Zugang am 31. Dezember: `ja`; am 1. und 2. Jänner: `offen`
-    (ohne Verschiebung zu spät, mit Verschiebung rechtzeitig); am 3. Jänner: `nein`. 2027 (letzter Zugangstag Donnerstag, 31. Dezember
-    2026) ist der 1. Jänner `nein`. -/
+/-- **Die Lesarten unterscheiden sich** (§ 12 Abs 1, Rückwärtsfrist): Termin 31. März 2029. Der rechnerisch letzte Zugangstag
+    ist Sonntag, 31. Dezember 2028; der vorangehende Werktag ist der Samstag, 30. Dezember. Zugang bis zum 30. Dezember: `ja`; am Sonntag, 31. Dezember: `offen`
+    (nur rechnerisch rechtzeitig); am 1. Jänner (Neujahr) und 2. Jänner: `nein` (der nächste Werktag ist keine Lesart). 2027 (letzter Zugangstag Donnerstag, 31. Dezember
+    2026) ist der 31. Dezember `ja`, der 1. Jänner `nein`. -/
 theorem unterpacht_feiertag_lesarten :
-    unterpachtTerminW beispielKalender ⟨2028, 12, 31⟩ ⟨2029, 3, 31⟩ = .ja ∧
-    unterpachtTerminW beispielKalender ⟨2029, 1, 1⟩ ⟨2029, 3, 31⟩ = .offen ∧
-    unterpachtTerminW beispielKalender ⟨2029, 1, 2⟩ ⟨2029, 3, 31⟩ = .offen ∧
-    unterpachtTerminW beispielKalender ⟨2029, 1, 3⟩ ⟨2029, 3, 31⟩ = .nein ∧
-    unterpachtTerminGewahrt ⟨2029, 1, 1⟩ ⟨2029, 3, 31⟩ = false ∧
+    unterpachtTerminW beispielKalender ⟨2028, 12, 29⟩ ⟨2029, 3, 31⟩ = .ja ∧
+    unterpachtTerminW beispielKalender ⟨2028, 12, 30⟩ ⟨2029, 3, 31⟩ = .ja ∧
+    unterpachtTerminW beispielKalender ⟨2028, 12, 31⟩ ⟨2029, 3, 31⟩ = .offen ∧
+    unterpachtTerminW beispielKalender ⟨2029, 1, 1⟩ ⟨2029, 3, 31⟩ = .nein ∧
+    unterpachtTerminW beispielKalender ⟨2029, 1, 2⟩ ⟨2029, 3, 31⟩ = .nein ∧
+    unterpachtTerminGewahrt ⟨2028, 12, 31⟩ ⟨2029, 3, 31⟩ = true ∧ unterpachtTerminGewahrt ⟨2029, 1, 1⟩ ⟨2029, 3, 31⟩ = false ∧
+    unterpachtTerminW beispielKalender ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = .ja ∧
     unterpachtTerminW beispielKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧
     unterpachtTerminW beispielKalender ⟨2027, 1, 1⟩ ⟨2027, 4, 30⟩ = .nein := by
-  decide
+  decide +kernel
 
-/-- **Die Lesarten unterscheiden sich auch beim Generalpachtvertrag** (§ 6 Abs 1, § 903 Satz 3 ABGB). Termin 31. Dezember 2024, halbjährige Frist:
-    Der letzte Zugangstag ohne Verschiebung ist Sonntag, 30. Juni 2024. Zugang am 30. Juni: `ja`; am Montag, 1. Juli: `offen` (ohne Verschiebung zu
-    spät, mit Verschiebung rechtzeitig; die Bool-Sicht gibt dort `false`); am 2. Juli: `nein`. Mit bestätigter Dringlichkeit, Termin 30. Juni 2024:
-    letzter Zugangstag ist der Ostersonntag, 31. März; am Ostermontag (Feiertag) und am Dienstag, 2. April: `offen`; am 3. April: `nein`. Ein Tag, der
-    kein Termin ist, ist `nein` (30. September ohne Dringlichkeit, 31. Mai mit Dringlichkeit). -/
+/-- **Die Lesarten unterscheiden sich auch beim Generalpachtvertrag** (§ 6 Abs 1, Rückwärtsfrist). Termin 31. Dezember 2024, halbjährige Frist:
+    Der rechnerisch letzte Zugangstag ist Sonntag, 30. Juni 2024; der vorangehende Werktag ist der Samstag, 29. Juni. Zugang bis zum 29. Juni: `ja`; am Sonntag, 30. Juni: `offen`
+    (die Bool-Sicht gibt für den 30. Juni `true`); am Montag, 1. Juli: `nein`. Mit bestätigter Dringlichkeit, Termin 30. Juni 2024:
+    letzter Zugangstag ist der Ostersonntag, 31. März; der vorangehende Werktag ist der Samstag, 30. März (der Karfreitag, 29. März, ist ein Werktag dieser Rechnung, ob er frei ist, ist offen, siehe `Fristende`, spielt hier aber keine Rolle). Zugang am 29. und 30. März `ja`, am
+    Ostersonntag `offen`, am Ostermontag, 1. April, `nein`. Ein Tag, der kein Termin ist, ist `nein` (30. September ohne Dringlichkeit, 31. Mai mit Dringlichkeit). -/
 theorem generalpacht_feiertag_lesarten :
-    generalpachtTerminW beispielKalender false ⟨2024, 6, 30⟩ ⟨2024, 12, 31⟩ = .ja ∧
-    generalpachtTerminW beispielKalender false ⟨2024, 7, 1⟩ ⟨2024, 12, 31⟩ = .offen ∧
-    generalpachtTerminW beispielKalender false ⟨2024, 7, 2⟩ ⟨2024, 12, 31⟩ = .nein ∧
-    generalpachtTerminGewahrt false ⟨2024, 7, 1⟩ ⟨2024, 12, 31⟩ = false ∧
-    generalpachtTerminW beispielKalender true ⟨2024, 3, 31⟩ ⟨2024, 6, 30⟩ = .ja ∧
-    generalpachtTerminW beispielKalender true ⟨2024, 4, 1⟩ ⟨2024, 6, 30⟩ = .offen ∧
-    generalpachtTerminW beispielKalender true ⟨2024, 4, 2⟩ ⟨2024, 6, 30⟩ = .offen ∧
-    generalpachtTerminW beispielKalender true ⟨2024, 4, 3⟩ ⟨2024, 6, 30⟩ = .nein ∧
+    generalpachtTerminW beispielKalender false ⟨2024, 6, 28⟩ ⟨2024, 12, 31⟩ = .ja ∧
+    generalpachtTerminW beispielKalender false ⟨2024, 6, 29⟩ ⟨2024, 12, 31⟩ = .ja ∧
+    generalpachtTerminW beispielKalender false ⟨2024, 6, 30⟩ ⟨2024, 12, 31⟩ = .offen ∧
+    generalpachtTerminW beispielKalender false ⟨2024, 7, 1⟩ ⟨2024, 12, 31⟩ = .nein ∧
+    generalpachtTerminGewahrt false ⟨2024, 6, 30⟩ ⟨2024, 12, 31⟩ = true ∧ generalpachtTerminGewahrt false ⟨2024, 7, 1⟩ ⟨2024, 12, 31⟩ = false ∧
+    generalpachtTerminW beispielKalender true ⟨2024, 3, 29⟩ ⟨2024, 6, 30⟩ = .ja ∧
+    generalpachtTerminW beispielKalender true ⟨2024, 3, 30⟩ ⟨2024, 6, 30⟩ = .ja ∧
+    generalpachtTerminW beispielKalender true ⟨2024, 3, 31⟩ ⟨2024, 6, 30⟩ = .offen ∧
+    generalpachtTerminW beispielKalender true ⟨2024, 4, 1⟩ ⟨2024, 6, 30⟩ = .nein ∧
     generalpachtTerminW beispielKalender false ⟨2024, 1, 1⟩ ⟨2024, 9, 30⟩ = .nein ∧
     generalpachtTerminW beispielKalender true ⟨2024, 1, 1⟩ ⟨2024, 5, 31⟩ = .nein ∧
     generalpachtTerminW beispielKalender false ⟨2027, 6, 30⟩ ⟨2027, 12, 31⟩ = .ja ∧
     generalpachtTerminW beispielKalender false ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩ = .nein := by
-  decide
+  decide +kernel
 
-/-- **Weit zu spät ist `nein`, kein Ausweg über die Verschiebung** (`fristGewahrtW`): Termin 30. November 2027, Zugang am 30. September
-    (über 15 Tage nach dem letzten Zugangstag, dem 31. August) und am 1. September (ein Tag nach dem letzten Zugangstag, Mittwoch). -/
+/-- **Weit zu spät ist `nein`** (`fristGewahrtW`): Termin 30. November 2027, Zugang am 30. September
+    (lange nach dem letzten Zugangstag, dem 31. August) und am 1. September (ein Tag nach dem letzten Zugangstag, Dienstag, 31. August; der 1. September ist ein Mittwoch). -/
 theorem frist_weit_zu_spaet :
     unterpachtTerminW beispielKalender ⟨2027, 9, 30⟩ ⟨2027, 11, 30⟩ = .nein ∧
     unterpachtTerminW beispielKalender ⟨2027, 9, 1⟩ ⟨2027, 11, 30⟩ = .nein ∧
     unterpachtTerminW beispielKalender ⟨2027, 8, 31⟩ ⟨2027, 11, 30⟩ = .ja := by
-  decide
+  decide +kernel
 
 /-- Der Rückstand dauert nach einer Mahnung am Tag `mahnung` am Stichtag länger als `monate` Monate (`ja`): Eine Zahlung am
     Stichtag läge nach dem Ende der Frist (`fristEndeAb`; die Zahlung ist die Handlung vor Ablauf der Frist, darum rückt ein Ende an

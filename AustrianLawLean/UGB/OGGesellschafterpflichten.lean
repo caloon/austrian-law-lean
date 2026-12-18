@@ -53,7 +53,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 110 (0 Tr
 * § 113 Abs 1: „statt dessen“ macht Schadensersatz und Eintrittsrecht zu Alternativen; die Alternative wählt die Gesellschaft.
 * § 113 Abs 2: Bleibt nach dem Ausschluss des Verletzers kein Stimmberechtigter, gibt das Modell `Wertung.offen`; die Kopfrechnung des § 119 Abs 2 Satz 3 wird über die verbleibenden Gesellschafter gerechnet (Annahme).
 * § 113 Abs 2: „die übrigen Gesellschafter“ beschließen; wie (einstimmig oder mit Mehrheit), sagt § 113 nicht, es gilt § 119 (Einstimmigkeit, Mehrheit nur bei Klausel im Gesellschaftsvertrag). Der verletzende Gesellschafter stimmt nicht mit.
-* § 113 Abs 3: Ob eine Verjährungsfrist, die an einem Samstag, Sonntag oder Feiertag endet, auf den nächsten Werktag verschoben wird (§ 903 Satz 3 ABGB, Art 5 EuFrÜb), ist für Verjährungsfristen nicht entschieden; das Modell gibt `offen`, wenn die Verjährung nur davon abhängt (Fristende nach `Grundlagen.Fristende`, beide Lesarten). Die Frist von drei Monaten rechnet nach § 902 ABGB (der Tag der Kenntnis zählt nicht mit, Ende am entsprechenden Tag des dritten Folgemonats, `Datum.plusMonate`). Die Fünfjahresfrist („ohne Rücksicht auf diese Kenntnis“) ist wie die Dreimonatsfrist behandelt; ihre Eigenschaft als Höchstfrist ändert an ihrer Berechnung nichts, die Verschiebungsfrage ist dieselbe.
+* § 113 Abs 3: Eine Verjährungsfrist, die an einem Samstag, Sonntag oder Feiertag endet, endet am nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb; OGH 1 Ob 55/13i, 7 Ob 157/07z, RS0017550, siehe `Grundlagen.Fristende`); das Modell rechnet das Ende mit `Fristfunktion.zivilrecht`, `offen` ist es nur, wenn das Ende auf einen Karfreitag fällt (Notifikation offen). Für den Samstag fand sich keine Entscheidung zu einer Verjährung nach 2012 (Annahme, siehe `Grundlagen.Fristende`). Die Frist von drei Monaten rechnet nach § 902 ABGB (der Tag der Kenntnis zählt nicht mit, Ende am entsprechenden Tag des dritten Folgemonats, `Datum.plusMonate`). Die Fünfjahresfrist („ohne Rücksicht auf diese Kenntnis“) ist wie die Dreimonatsfrist behandelt; ihre Eigenschaft als Höchstfrist ändert an ihrer Berechnung nichts, die Verschiebungsfrage ist dieselbe.
 * § 113 Abs 4: Das Auflösungsverlangen bleibt unberührt, gleich ob ein Verstoß vorliegt.
 
 ## Befunde
@@ -62,13 +62,13 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 110 (0 Tr
 * **Zinsen ab dem Tag der Aufwendung und bei Verzug (`OGGesellschafterpflichten.og_pflichten_zinsen_beispiele`, `OGGesellschafterpflichten.verzugszinsen_beispiele`, `OGGesellschafterpflichten.weiterer_schaden_beispiele`).**
 * **Pflichten der Gesellschafter und Gleichbehandlung als Wertungen (`OGGesellschafterpflichten.og_pflichten_pflichten_beispiele`, `OGGesellschafterpflichten.og_pflichten_gleichbehandlung_beispiele`).**
 * **Wettbewerbsverbot mit fingierter Einwilligung bei bekannter Teilnahme (`OGGesellschafterpflichten.wettbewerb_beispiele`).**
-* **Folgen eines Verstoßes: Schadensersatz oder Eintritt, Beschluss der übrigen, kurze Verjährung mit beiden Lesarten des Fristendes (`OGGesellschafterpflichten.og_pflichten_wahl_beispiele`, `OGGesellschafterpflichten.og_pflichten_eintritt_beispiele`, `OGGesellschafterpflichten.beschluss_geltendmachung_beispiele`, `OGGesellschafterpflichten.og_pflichten_verjaehrung_beispiele`, `OGGesellschafterpflichten.vertragsstrafe_nicht_p113`).**
+* **Folgen eines Verstoßes: Schadensersatz oder Eintritt, Beschluss der übrigen, kurze Verjährung mit verschobenem Fristende (`OGGesellschafterpflichten.og_pflichten_wahl_beispiele`, `OGGesellschafterpflichten.og_pflichten_eintritt_beispiele`, `OGGesellschafterpflichten.beschluss_geltendmachung_beispiele`, `OGGesellschafterpflichten.og_pflichten_verjaehrung_beispiele`, `OGGesellschafterpflichten.vertragsstrafe_nicht_p113`).**
 
 **Annahmen:** (1) Beträge sind Cent, Zinssätze Basispunkte je Jahr (365 Tage), Teilungen runden ab. (2) Die Voraussetzungen („unmittelbar“, „erforderlich halten darf“, „nötig“) sind Wertungen oder feststehende Eingaben, nie `true`-Voreinstellungen. (3) Ein Gesellschafter wird durch eine Zahl bezeichnet. (4) Der Vorrang des Gesellschaftsvertrags gilt für alle Vorschriften dieser Paragraphen, soweit nicht eine selbst Abweichungen ausschließt (§ 108).
 
 ## Mutationstest
 
-Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 66 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 12 ungültig. Überlebende, alle gleichwertig: Vertauschung der Argumente von `Wertung.oder` (`verlustersatz`; kommutativ), der letzten beiden Argumente von `zinsen` in `zinsenAufAufwendung` und `verzugszinsen` (Zinsen sind ein Produkt, kommutativ), Umklammerung in `Wertung.und` (`pflichtenErfuellt`; assoziativ) und `verjaehrungsende` mit `argKalender .ja` statt `.offen` (`.spaet` ist in beiden Fällen der verschobene Tag). Für `aufwendungsersatz`, `vorschuss`, `Verzug.zinsbeginn` und `fristAbgelaufen` gab es keinen gültigen Werkzeug-Mutanten; Handmutanten (Negation, Zinsbeginn um einen Monat verschoben, `Wertung.nicht` entfernt) werden getötet. Satz `vertragsstrafe_nicht_p113`: allgemeine Aussage (`rfl`), ohne brechenden Mutanten. Ungültige Mutanten übersetzen nicht und zählen nicht.
+Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 66 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 12 ungültig. Überlebende, alle gleichwertig: Vertauschung der Argumente von `Wertung.oder` (`verlustersatz`; kommutativ), der letzten beiden Argumente von `zinsen` in `zinsenAufAufwendung` und `verzugszinsen` (Zinsen sind ein Produkt, kommutativ), Umklammerung in `Wertung.und` (`pflichtenErfuellt`; assoziativ). Für `aufwendungsersatz`, `vorschuss`, `Verzug.zinsbeginn` und `fristAbgelaufen` gab es keinen gültigen Werkzeug-Mutanten; Handmutanten (Negation, Zinsbeginn um einen Monat verschoben, `Wertung.nicht` entfernt) werden getötet. Satz `vertragsstrafe_nicht_p113`: allgemeine Aussage (`rfl`), ohne brechenden Mutanten. Nach der Umstellung von `verjaehrungsende` auf `Fristfunktion.zivilrecht` (18. Dezember 2026) überlebte der Mutant `argKalender .ja` statt `.offen`; `verjaehrung_karfreitag` (Ende am Karfreitag) tötet ihn. Ungültige Mutanten übersetzen nicht und zählen nicht.
 
 ## Nicht modelliert
 
@@ -77,13 +77,13 @@ Geprüft am 16. Dezember 2026 mit `tools/mutiere.py`: 66 Mutanten, 54 gültig, 4
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 110 bis 113 UGB (Aufwendungsersatz, Verzinsung, Treuepflicht, Wettbewerbsverbot mit fingierter Einwilligung, kurze Verjährung mit beiden Lesarten des Fristendes), OGH RS0034478 | `aufwendungsersatz_beispiele`, `og_pflichten_zinsen_beispiele`, `wettbewerb_beispiele`, `og_pflichten_verjaehrung_beispiele`, `vertragsstrafe_nicht_p113`
+-- Modultabelle: §§ 110 bis 113 UGB (Aufwendungsersatz, Verzinsung, Treuepflicht, Wettbewerbsverbot mit fingierter Einwilligung, kurze Verjährung mit verschobenem Fristende), OGH RS0034478 | `aufwendungsersatz_beispiele`, `og_pflichten_zinsen_beispiele`, `wettbewerb_beispiele`, `og_pflichten_verjaehrung_beispiele`, `verjaehrung_karfreitag`, `vertragsstrafe_nicht_p113`
 
 namespace AustrianLawLean.UGB.OGGesellschafterpflichten
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Regel Ende argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion Ende argKalender)
 open AustrianLawLean.UGB.OGBeschlussfassung (Stimmberechtigter)
 
 /-! ## § 110: Aufwendungen, Verluste, Vorschuss, Herausgabe -/
@@ -384,12 +384,12 @@ theorem beschluss_geltendmachung_beispiele :
     geltendmachungBeschlossen false [(1, ⟨true, 1, .dagegen⟩)] 1 = .offen ∧ geltendmachungBeschlossen true [] 1 = .offen := by
   decide
 
-/-- Das Ende einer Verjährungsfrist, wenn offen ist, ob ein Fristende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (§ 903 Satz 3 ABGB, Art 5 EuFrÜb):
-    der rechnerische Tag oder der verschobene (`Grundlagen.Fristende`, Karfreitag offen). -/
+/-- Das Ende einer Verjährungsfrist: Fällt der rechnerische Tag auf einen Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (`Fristfunktion.zivilrecht`:
+    § 903 Satz 3 ABGB, Art 5 EuFrÜb, OGH 1 Ob 55/13i, RS0017550; `Grundlagen.Fristende`). `Ende.offen` nur bei einem Ende am Karfreitag (Notifikation offen). -/
 def verjaehrungsende (rechnerisch : Datum) : Ende :=
-  Ende.aus rechnerisch.toTag ((Regel.zivilrecht.ende (argKalender .offen) rechnerisch.toTag).spaet)
+  Fristfunktion.zivilrecht.ende (argKalender .offen) rechnerisch.toTag
 
-/-- Ist die Frist, die am rechnerischen Tag endet, am `tag` abgelaufen? `nein` bis zum rechnerischen Ende, `ja` nach dem verschobenen, dazwischen `offen`. -/
+/-- Ist die Frist, die am rechnerischen Tag endet, am `tag` abgelaufen? `nein` bis zum verschobenen Ende, `ja` danach; `offen` nur bei einem Ende am Karfreitag. -/
 def fristAbgelaufen (rechnerisch tag : Datum) : Wertung :=
   Wertung.nicht ((verjaehrungsende rechnerisch).rechtzeitig tag.toTag)
 
@@ -425,14 +425,14 @@ theorem og_pflichten_verjaehrung_beispiele :
     -- Kenntnis am Donnerstag, 15. 1. 2026: Ende Mittwoch, 15. 4. 2026 (kein freier Tag); beidseitig
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 15⟩) ⟨2026, 4, 15⟩ = some .nein ∧
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 15⟩) ⟨2026, 4, 16⟩ = some .ja ∧
-    -- Kenntnis am 12. 1. 2026: Ende Sonntag, 12. 4. 2026; Montag, der 13. 4., ist offen
+    -- Kenntnis am 12. 1. 2026: Ende Sonntag, 12. 4. 2026, rückt auf Montag, 13. 4. (noch nicht verjährt); am 14. 4. verjährt
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 12⟩) ⟨2026, 4, 12⟩ = some .nein ∧
-    verjaehrungNachP113 .nachParagraph113 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 12⟩) ⟨2026, 4, 13⟩ = some .offen ∧
+    verjaehrungNachP113 .nachParagraph113 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 12⟩) ⟨2026, 4, 13⟩ = some .nein ∧
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 12⟩) ⟨2026, 4, 14⟩ = some .ja ∧
-    -- ohne Kenntnis: nur die fünf Jahre ab Entstehung (1. 3. 2026: Ende Samstag, 1. 3. 2031; Montag, der 3. 3., ist offen)
+    -- ohne Kenntnis: nur die fünf Jahre ab Entstehung (1. 3. 2026: Ende Samstag, 1. 3. 2031, rückt auf Montag, 3. 3.; am 4. 3. verjährt)
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 3, 1⟩ none ⟨2030, 12, 31⟩ = some .nein ∧
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 3, 1⟩ none ⟨2031, 3, 1⟩ = some .nein ∧
-    verjaehrungNachP113 .nachParagraph113 ⟨2026, 3, 1⟩ none ⟨2031, 3, 3⟩ = some .offen ∧
+    verjaehrungNachP113 .nachParagraph113 ⟨2026, 3, 1⟩ none ⟨2031, 3, 3⟩ = some .nein ∧
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 3, 1⟩ none ⟨2031, 3, 4⟩ = some .ja ∧
     -- die Fünfjahresfrist verjährt auch bei bekannter Kenntnis, wenn die Dreimonatsfrist noch läuft (Kenntnis am 1. 2. 2031)
     verjaehrungNachP113 .nachParagraph113 ⟨2026, 3, 1⟩ (some ⟨2031, 2, 1⟩) ⟨2031, 3, 4⟩ = some .ja := by
@@ -449,5 +449,13 @@ def aufloesungsrechtBeruehrt (_verstoss : Bool) : Bool := false
 
 /-- Dokumentationssatz (kein Prüfsatz): § 113 Abs 4 lässt das Recht, die Auflösung zu verlangen, unberührt; die Funktion ist konstant. -/
 theorem aufloesungsrecht_beispiele : aufloesungsrechtBeruehrt true = false ∧ aufloesungsrechtBeruehrt false = false := by decide
+
+/-- **Verjährung mit Ende am Karfreitag (Notifikation offen):** Endet die Frist rechnerisch am Karfreitag, 14. 4. 2028, ist das Ende `offen` zwischen dem 14. und dem Dienstag, 18. 4. 2028
+    (Samstag, Sonntag und Ostermontag dazwischen). Am 14. 4. ist die Frist nicht abgelaufen (`nein`), vom 15. bis 18. 4. `offen`, ab dem 19. 4. abgelaufen (`ja`). -/
+theorem verjaehrung_karfreitag :
+    verjaehrungsende ⟨2028, 4, 14⟩ = Ende.offen (Datum.toTag ⟨2028, 4, 14⟩) (Datum.toTag ⟨2028, 4, 18⟩) ∧
+    fristAbgelaufen ⟨2028, 4, 14⟩ ⟨2028, 4, 14⟩ = .nein ∧ fristAbgelaufen ⟨2028, 4, 14⟩ ⟨2028, 4, 15⟩ = .offen ∧
+    fristAbgelaufen ⟨2028, 4, 14⟩ ⟨2028, 4, 18⟩ = .offen ∧ fristAbgelaufen ⟨2028, 4, 14⟩ ⟨2028, 4, 19⟩ = .ja := by
+  decide +kernel
 
 end AustrianLawLean.UGB.OGGesellschafterpflichten
