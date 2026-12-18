@@ -820,6 +820,19 @@ class OrteKeineGemeinde(unittest.TestCase):
         wappen = {o["name"] for x in self.daten["gemeindewappen-noe"]["zeilen"] for o in x["orte"]}
         self.assertTrue(set(gg.BEZIRK_BELEG) <= wappen, set(gg.BEZIRK_BELEG) - wappen)
 
+    def test_gruppe_wappen_formal(self) -> None:
+        """Die Gruppe ist formal erfasst (326 Instanzen, alle im Modell), nennt § 4 der NÖ Gemeindeordnung 1973 als Rechtsgrundlage und lässt die zehn Namen
+        ohne Treffer in den Geodaten ungezeichnet (nicht geraten)."""
+        d = self.daten["gemeindewappen-noe"]
+        self.assertTrue(d["formal"])
+        self.assertEqual((d["n"], d["im_modell"], d["dokumente"], d["dokumente_modell"]), (326, 326, 652, 652))
+        self.assertEqual([r["titel"] for r in d["rechtsgrundlagen"]], ["NÖ Gemeindeordnung 1973"])
+        self.assertIn("Gesetzesnummer=20000105", d["rechtsgrundlagen"][0]["href"])
+        self.assertEqual(sorted(n["ort"] for n in d["nicht_zugeordnet"]),
+                         ["Ellend", "Etsdorf-Haitzendorf", "Gartenbrunn", "Groß-Engersdorf", "Grünau", "Kleinneusiedl", "Pertenschlag-Melon Altmelon", "Priglitz",
+                          "Schwadorf an der Fischa", "Stratzing-Droß"])
+        self.assertEqual({l["name"]: l["n"] for l in d["karte"]["laender"] if l["n"]}, {"Niederösterreich": 316})
+
     def test_mehrdeutige_ortschaften_bleiben_offen(self) -> None:
         k, grund = self.orte.suchen("Grünau", "Niederösterreich")
         self.assertIsNone(k)

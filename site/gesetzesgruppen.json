@@ -22,7 +22,7 @@
    "regel_text": "Landesrecht Niederösterreich, Kurztitel beginnt mit „Wappen Gemeindefarben“.",
    "ort_muster": "^Wappen Gemeindefarben (.+)$",
    "ort_land": "Niederösterreich",
-   "rechtsgrundlagen": [],
+   "rechtsgrundlagen": [["Niederösterreich", "20000105"]],
    "karte": "gemeinden"
   },
   {

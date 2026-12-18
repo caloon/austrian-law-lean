@@ -1,0 +1,27 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000105",
+  "indizes": [
+    "10 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40015490",
+      "hash": "sha256:2c51860842c438561fccbb59bb121972d036cdfba4607a76c65b1eaba1b4b6b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Gemeindewappen.lean"
+      ],
+      "notiz": "Gemeindewappen und Gemeindefarben (Gruppe gemeindewappen-noe): Abs 1 Verleihung des Wappens und Kundmachung, Abs 2 Gemeindefarben; das RIS führt die Fassungen erst ab 1. 1. 2015",
+      "land": "Niederösterreich",
+      "historisch": [
+        "LNO40001669"
+      ]
+    }
+  ]
+}
