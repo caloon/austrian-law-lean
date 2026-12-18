@@ -16,6 +16,9 @@ Anders als bei den [Fehlern im Gesetz](fehler.html) ist hier das Recht selbst in
 ## Was hier steht und was nicht
 
 * **Aufgenommen** wird nur, was am authentischen Bundes- oder Landesgesetzblatt nachgeprüft ist (PDF, Ausgabe und Nummer auf der Unterseite).
+  Jede Unterseite nennt die **Belegart**: das authentische Bundesgesetzblatt (`BgblAuth`), das PDF eines Stücks des Bundesgesetzblatts im RIS (`BgblPdf`),
+  das PDF des Landesgesetzblatts der Landesregierung oder, für Niederösterreich, die Abschrift des Landesgesetzblatts im RIS-Altbestand (`LgblNO`).
+  Die Abschrift im RIS ist nicht das gedruckte Blatt; ob das gedruckte Blatt selbst anders lautet, ist dort nicht geprüft.
 * **Nicht aufgenommen** werden bloße Formatfragen ohne Folgen für den Inhalt (doppelte Leerzeichen, Zeilenumbrüche, die
   Reihenfolge von Unterschrift und Tabelle), solange alle Werte richtig zugeordnet bleiben.
 * Die Funde stammen vor allem aus den [kleinen Vorschriften](gesetze/gruppen.html): Dort liest ein Erzeuger hunderte gleich
