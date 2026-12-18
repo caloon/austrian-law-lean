@@ -802,6 +802,7 @@ import AustrianLawLean.EStG.NovellenAnwendung
 import AustrianLawLean.EStG.Pauschalierung
 import AustrianLawLean.EStG.PensionsvorsorgePraemie
 import AustrianLawLean.EStG.PraemienZukunftsvorsorge
+import AustrianLawLean.EStG.PraemienZukunftsvorsorgeAllaussagen
 import AustrianLawLean.EStG.Progressionsermaessigung
 import AustrianLawLean.EStG.Sonderausgaben
 import AustrianLawLean.EStG.Sonderzahlungen
@@ -1185,6 +1186,7 @@ import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Fremdenpolizei
+import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
@@ -1304,6 +1306,7 @@ import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pickerl
+import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
@@ -1416,6 +1419,7 @@ import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.FSGGV.Zucker
 import AustrianLawLean.FSVG.Beitrag
+import AustrianLawLean.FSVG.BeitragAllaussagen
 import AustrianLawLean.FSVG.Einkauf
 import AustrianLawLean.FSVG.Pflichtversicherung
 import AustrianLawLean.GBG.Eintragung
