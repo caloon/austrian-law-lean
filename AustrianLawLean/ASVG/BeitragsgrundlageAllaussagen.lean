@@ -32,12 +32,13 @@ die Summe über mehrere Beschäftigungen ist die Summe der je Beschäftigung ged
 
 ## Rechtsprechung
 
-VwGH, Abfrage `ris.py judikatur "ASVG §45" --gericht Vwgh --text` (13 Treffer, 10 gezeigt, 15. Dezember 2026). Zwei Rechtssätze bestätigen
-den Wortlaut, sie gehen nicht über den Gesetzestext hinaus und sind deshalb Quellen, keine Rechtsprechungssätze:
-* VwGH 25. 6. 2013, 2012/08/0064 (ECLI:AT:VWGH:2013:2012080064.X03): »Dass hingegen nach der ausdrücklichen Regelung des § 45 Abs. 2
+VwGH, Abfrage `ris.py judikatur "ASVG §45" --gericht Vwgh --text` (13 Treffer, 10 gezeigt, 15. Dezember 2026). Die beiden Rechtssätze gehen nicht über den
+Gesetzestext hinaus und sind deshalb Quellen, keine Rechtsprechungssätze:
+* VwGH 25. 6. 2013, 2012/08/0064 (ECLI:AT:VWGH:2013:2012080064.X03): Der Rechtssatz ergeht zu § 33c BSVG (Mehrfachversicherung nach dem BSVG), nicht zu § 45 ASVG.
+  § 45 Abs 2 ASVG kommt nur nebenbei vor, als Gegensatz (»eine entsprechende Regelung findet sich im BSVG nicht«): »Dass hingegen nach der ausdrücklichen Regelung des § 45 Abs. 2
   ASVG« »dann, wenn der Pflichtversicherte gleichzeitig mehrere die Versicherungspflicht begründende Beschäftigungen ausübt, bei der
-  Bemessung der Beiträge in jedem einzelnen Beschäftigungsverhältnis die Höchstbeitragsgrundlage zu berücksichtigen ist« (zur
-  Summe der Beschäftigungen, `summeBeitragsgrundlagen`).
+  Bemessung der Beiträge in jedem einzelnen Beschäftigungsverhältnis die Höchstbeitragsgrundlage zu berücksichtigen ist«. Der Rechtssatz führt diese ASVG-Regel auf
+  »Erwägungen praktischer Natur« zurück. Er gibt also nur wieder, was § 45 Abs 2 ASVG sagt (zur Summe der Beschäftigungen, `summeBeitragsgrundlagen`), und legt ihn nicht aus.
 * VwGH 26. 1. 2012, 2011/09/0207 (ECLI:AT:VWGH:2012:2011090207.X02): »Der Monat ist gemäß § 45 Abs. 1 ASVG mit 30 Tagen
   anzusetzen« (zum Monat mit 30 Tagen, `beitragsgrundlageMonat`).
 Zur Rundung der Höchstbeitragsgrundlage und zur Aufwertung (§ 108 Abs 3) fand die Abfrage keinen Rechtssatz.
@@ -120,9 +121,9 @@ theorem hbgFolgejahr_sinkt_gdw (v az : Nat) :
   unfold hbgFolgejahrEuro
   rw [Nat.div_lt_iff_lt_mul (by omega)]
 
-/-- Für 231 Euro (die Höchstbeitragsgrundlage 2026) gilt: Die Höchstbeitragsgrundlage sinkt bei einer Aufwertungszahl bis 1,000 genau
-    dann, wenn diese höchstens 0,997 beträgt. Beispiele auf beiden Seiten: 0,997 ergibt 230 Euro, 0,998 ergibt 231 Euro. -/
-theorem hbgFolgejahr_231_sinkt_gdw (az : Nat) (h : az ≤ 1000) :
+/-- Für 231 Euro (die Höchstbeitragsgrundlage 2026) gilt: Die Höchstbeitragsgrundlage sinkt bei jeder Aufwertungszahl genau
+    dann, wenn diese höchstens 0,997 beträgt (über 1,000 sinkt sie nie). Beispiele auf beiden Seiten: 0,997 ergibt 230 Euro, 0,998 ergibt 231 Euro. -/
+theorem hbgFolgejahr_231_sinkt_gdw (az : Nat) :
     hbgFolgejahrEuro 231 az < 231 ↔ az ≤ 997 := by
   unfold hbgFolgejahrEuro
   rw [Nat.div_lt_iff_lt_mul (by omega)]
@@ -190,14 +191,14 @@ example : hbg2028Euro (hbg2027Euro 1000) 1000 = 238 := by decide
 /-! ## Beitragsgrundlage mit Höchstbeitragsgrundlage -/
 
 /-- § 45 Abs 1 Satz 1: Die Beitragsgrundlage ist das laufende Entgelt genau dann, wenn es die Höchstbeitragsgrundlage mal Tage nicht
-    übersteigt (ausgewiesen: entfaltet `min` in `beitragsgrundlage`). -/
+    übersteigt (ausgewiesen: entfaltet `min` in `ASVG.Beitragsgrundlage.beitragsgrundlage`). -/
 theorem beitragsgrundlage_gdw (hbgTag tage : Nat) (e : Entgelt) :
     beitragsgrundlage hbgTag tage e = e.laufend ↔ e.laufend ≤ hbgTag * tage := by
   unfold beitragsgrundlage
   omega
 
 /-- Über der Grenze ist die Beitragsgrundlage genau die Höchstbeitragsgrundlage mal Tage (verallgemeinert
-    `ueber_hoechstgrundlage_gleich` auf jede Höchstbeitragsgrundlage und jede Tageszahl). -/
+    `ASVG.Beitragsgrundlage.ueber_hoechstgrundlage_gleich` auf jede Höchstbeitragsgrundlage und jede Tageszahl). -/
 theorem beitragsgrundlage_ab_grenze (hbgTag tage : Nat) (e : Entgelt) (h : hbgTag * tage ≤ e.laufend) :
     beitragsgrundlage hbgTag tage e = hbgTag * tage := by
   unfold beitragsgrundlage

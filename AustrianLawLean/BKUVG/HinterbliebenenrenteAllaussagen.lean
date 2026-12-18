@@ -11,6 +11,10 @@ Wortlaut (aus dem Modul `Hinterbliebenenrente`, dort gegen das RIS geprüft):
 * **§ 116:** „Alle Hinterbliebenenrenten dürfen zusammen 80. v. H. der Bemessungsgrundlage nicht übersteigen. Sie sind innerhalb des Höchstausmaßes verhältnismäßig zu kürzen.“
 * **§ 115 Abs 2:** „Die Waisenrente beträgt für jedes einfach verwaiste Kind 20 v. H., für jedes doppelt verwaiste Kind 30 v. H. der Bemessungsgrundlage.“
 
+## Rechtsprechung
+
+Keine eigene; siehe den Abschnitt Rechtsprechung in `BKUVG/Hinterbliebenenrente.lean`. Die Sätze sind Aussagen über das Modell, keine Rechtsprechungssätze.
+
 ## Befunde
 
 * **Kürzung für beliebig viele Renten (`kuerzung_summe_hoechstens`):** Für jede Liste von Renten, deren Summe das Höchstausmaß übersteigt,
@@ -24,7 +28,7 @@ Wortlaut (aus dem Modul `Hinterbliebenenrente`, dort gegen das RIS geprüft):
   eine Witwe mit erhöhter Rente und einem doppelt verwaisten Kind ebenso (`witwe_erhoeht_eine_doppelte_nie_gekuerzt`);
   mit zwei doppelt verwaisten Kindern wird ab einer Bemessungsgrundlage von 10 Cent gekürzt (`witwe_erhoeht_zwei_doppelte_gekuerzt`), mit vier einfach verwaisten Kindern ab 20 Cent (`witwe_vier_einfache_gekuerzt`).
   Die Schwelle der Kürzung ist im Modell die Summe der abgerundeten Einzelrenten, nicht die Summe der Prozentsätze.
-* **Weitere Sätze:** `erhoeht_gdw_alter` (Altersgrenze 60/65 für jedes Alter, ausgewiesen: entfaltet die Definition; Beispiel `beispiel_altersgrenzen`), `beispiel_hoechstausmass_versehrtenrente` (§ 116 Satz 1), `beispiel_ueberschuss` (§ 111 Abs 3).
+* **Weitere Sätze:** `erhoeht_gdw_alter` (Altersgrenze 60/65 für jedes Alter, ausgewiesen: entfaltet die Definition; Beispiel `beispiel_altersgrenzen`), `beispiel_hoechstausmass_versehrtenrente` (§ 116 Satz 1).
 * **Höchstausmaß selbst (`hoechstausmass_hoechstens`, ausgewiesen: entfaltet `min`):** Es überschreitet für jede Bemessungsgrundlage nie 80 v. H.; mit Versehrtenrente auch nie diese (Satz 1 des § 116).
 
 **Annahmen und Lesarten:** Abrundung der Einzelrenten (wie im Modul `Hinterbliebenenrente`); ‚verhältnismäßig‘ als Verhältnis der Rentenhöhen und die Versehrtenrente (Satz 1) als zusätzliche Grenze im selben Höchstausmaß (`min`) sind Festlegungen des Basismoduls, keine Anordnung des Gesetzes; § 116 gilt für alle Hinterbliebenenrenten, die abgebildeten sind nur ein Teil (Eltern- und Geschwisterrenten fehlen), ‚nie gekürzt‘ gilt deshalb nur für die abgebildeten Renten; die Bemessungsgrundlage ist Eingabe in Cent je Monat.
@@ -47,7 +51,7 @@ open AustrianLawLean.BKUVG.Hinterbliebenenrente
 /-- Hilfssatz: Der abgerundete Anteil `x * h / s` und sein Rest ergeben zusammen `x * h`. -/
 private theorem teilen (x h s : Nat) : s * (x * h / s) + x * h % s = x * h := Nat.div_add_mod _ _
 
-/-- Hilfssatz: Summe der Anteile und Summe der Reste einer Liste (Summe der Renten `l.sum`, Nenner `s`). -/
+/-- Hilfssatz: Summe der Anteile und Summe der Reste einer Liste (Summe der Renten `List.sum l`, Nenner `s`). -/
 private theorem summen (l : List Nat) (h s : Nat) :
     s * (l.map (fun x => x * h / s)).sum + (l.map (fun x => x * h % s)).sum = l.sum * h := by
   induction l with
@@ -186,9 +190,9 @@ theorem witwe_vier_einfache_gekuerzt (bgl : Nat) (h : 20 ≤ bgl) :
 
 /-- Grenzen der Sätze beidseitig (darunter wird nicht durchgängig nicht gekürzt, siehe die Docstrings der Sätze): 9 Cent keine Kürzung, ab 10 Cent immer Kürzung (Witwe erhöht, zwei doppelt Verwaiste); 19 Cent keine Kürzung, ab 20 Cent immer Kürzung (Witwe, vier einfach Verwaiste). -/
 theorem beispiel_schwellen :
-    (hoechstausmass 9 none < 9 * 40 / 100 + waisenrente 9 true + waisenrente 9 true) = False ∧
+    ¬ (hoechstausmass 9 none < 9 * 40 / 100 + waisenrente 9 true + waisenrente 9 true) ∧
     (hoechstausmass 10 none < 10 * 40 / 100 + waisenrente 10 true + waisenrente 10 true) ∧
-    (hoechstausmass 19 none < witwenrenteBasis 19 + 4 * waisenrente 19 false) = False ∧
+    ¬ (hoechstausmass 19 none < witwenrenteBasis 19 + 4 * waisenrente 19 false) ∧
     (hoechstausmass 20 none < witwenrenteBasis 20 + 4 * waisenrente 20 false) := by
   decide
 
@@ -221,7 +225,7 @@ theorem beispiel_mono : gekuerzt 240000 300000 90000 ≤ gekuerzt 240000 300000 
 theorem beispiel_hoechstausmass : hoechstausmass 300000 (some 150000) ≤ 150000 :=
   (hoechstausmass_hoechstens 300000 (some 150000)).2 _ rfl
 
-/-- § 112 Abs 2, Altersgrenze scharf (ohne Minderung der Erwerbsfähigkeit; ausgewiesen: entfaltet die Definition `erhoeht`): Die erhöhte Rente gebührt der Witwe ab genau 60, dem Witwer ab genau 65 Jahren,
+/-- § 112 Abs 2, Altersgrenze scharf (ohne Minderung der Erwerbsfähigkeit; ausgewiesen: entfaltet die Definition `Hinterbliebenenrente.erhoeht`): Die erhöhte Rente gebührt der Witwe ab genau 60, dem Witwer ab genau 65 Jahren,
     nicht früher; für jedes Lebensalter. -/
 theorem erhoeht_gdw_alter (h : Hinterbliebener) (alter : Nat) :
     erhoeht h alter false false = true ↔ (match h with | .witwe => 60 | .witwer => 65) ≤ alter := by
@@ -238,11 +242,6 @@ theorem beispiel_altersgrenzen :
 theorem beispiel_hoechstausmass_versehrtenrente :
     hoechstausmass 300000 (some 1000000) = 240000 ∧ hoechstausmass 300000 (some 239999) = 239999 ∧
     hoechstausmass 300000 (some 240001) = 240000 := by
-  decide
-
-/-- Beispiel (Bestattung, Überschuss): Kosten 1 000 Euro über dem Teilersatz von 800 Euro: kein Überschuss; Kosten 100 Euro: 700 Euro Überschuss. -/
-theorem beispiel_ueberschuss :
-    ueberschuss 80000 100000 = 0 ∧ ueberschuss 80000 10000 = 70000 := by
   decide
 
 end AustrianLawLean.BKUVG.HinterbliebenenrenteAllaussagen

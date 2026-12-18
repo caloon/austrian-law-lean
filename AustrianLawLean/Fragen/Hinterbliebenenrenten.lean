@@ -16,7 +16,7 @@ open AustrianLawLean.BKUVG.HinterbliebenenrenteAllaussagen
 /-- **Frage:** Mein Mann ist an den Folgen eines Dienstunfalls gestorben. Ich habe mit ihm drei Kinder unter 18 Jahren (sie haben also nur einen Elternteil verloren) und bin unter 60 Jahre alt und voll erwerbsfähig.
     Wird meine Witwenrente wegen des Höchstausmaßes von 80 v. H. der Bemessungsgrundlage gekürzt?
     **Antwort:** Im Modell nein (ohne Versehrtenrente als zweite Grenze und mit der Grundrente von 20 v. H.): Witwe und drei einfach verwaiste Kinder bekommen je 20 v. H., zusammen 80 v. H., das ist höchstens das Höchstausmaß
-    (§ 116 B-KUVG; wegen der Abrundung kann es knapp darunter liegen). Das gilt für jede Bemessungsgrundlage (`witwe_drei_einfache_nie_gekuerzt`). Mit einem vierten Kind ginge es über das Höchstausmaß (ab 20 Cent, `witwe_vier_einfache_gekuerzt`), ebenso bei erhöhter Witwenrente (40 v. H.; `beispiel_erhoeht_drei_einfache`). Eltern- und Geschwisterrenten (§§ 113, 114) zählen nach § 116 mit, sind aber nicht modelliert. -/
+    (§ 116 B-KUVG; wegen der Abrundung kann es knapp darunter liegen). Das gilt für jede Bemessungsgrundlage (`witwe_drei_einfache_nie_gekuerzt`). Mit einem vierten Kind ginge es über das Höchstausmaß (ab 20 Cent, `witwe_vier_einfache_gekuerzt`), ebenso, zum Beispiel bei einer Bemessungsgrundlage von 3 000 Euro, wenn die Witwenrente erhöht ist (40 v. H. plus 3 mal 20 v. H.; `beispiel_erhoeht_drei_einfache`; ein Satz für jede Bemessungsgrundlage steht nicht dabei). Eltern- und Geschwisterrenten (§§ 113, 114) zählen nach § 116 mit, sind aber nicht modelliert. -/
 theorem frage_witwe_drei_kinder (bgl : Nat) :
     (witweUndDreiEinfache bgl).sum ≤ hoechstausmass bgl none :=
   (witwe_drei_einfache_nie_gekuerzt bgl).1

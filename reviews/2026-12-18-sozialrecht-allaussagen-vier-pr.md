@@ -123,3 +123,16 @@ hat den Fall Geburt am Monatsersten behandelt und mit Beispiel gezeigt; kein wei
 * **4.9:** Der Befund heißt jetzt „Höchstbeitrag eines Monats aus laufendem Entgelt … ohne Sonderzahlungen“.
 * BPGG: „Kein Anspruch“ in der Übersicht heißt jetzt „Keine Stufe nach § 4“ (die übrigen Anspruchsvoraussetzungen sind nicht modelliert).
 * Nicht geändert: 4.1 (die Hypothese `az ≤ 1000` ist überflüssig, aber richtig und im Docstring genannt), 4.7 (Basismodul), 4.8 (Rechtsprechungsabschnitte der Basismodule).
+
+## Review und Fix (PR #1166, 18. 12. 2026)
+
+Der Beitrag ist als PR #1166 (caterpillr) eingereicht. Die Befunde des Reviews stehen in `reviews/2026-12-18-pr1166-review.md` (kein Muss-Fund, sechs Soll-Funde, zehn Kann-Funde); der Fix liegt als Review-Commit auf
+dem Zweig des PR. Dieser Bericht (Klassen 1 bis 4 oben) und das Review sind unabhängig entstanden, die Funde decken sich nur zum Teil.
+
+* ASVG: Rechtssatz VwGH 2012/08/0064 mit richtiger Reichweite (zu § 33c BSVG, § 45 Abs 2 ASVG nur als Gegensatz); `hbgFolgejahr_231_sinkt_gdw` ohne die überflüssige Hypothese.
+* KOVG: „einmal erhöht, bleibt es“ auf die Bedingung der Erhöhung nach Abs 2 eingeschränkt (ab 65 ersetzt Abs 3 den Betrag, nicht modelliert); `grundrente_genau`, `sprung_stellen`, `voll_genau` als „ausgewiesen“ (`decide`
+  über die Tabelle) und aus der Modultabelle genommen; § 9 mit der Datei im Stand (Werkzeug).
+* BPGG: `stufe_s…_gdw` und `keine_stufe_gdw` als „ausgewiesen“ (Entfaltung von `Pflegegeld.stufe`) und aus der Modultabelle genommen; Befund auf der Seite nennt die Bedingung „nicht fallende Beträge“ für das Geld.
+* B-KUVG: Frage behauptet „erhöhte Witwenrente“ nur noch als Beispiel (3 000 Euro); `beispiel_ueberschuss` (§ 111) gestrichen; Abschnitt Rechtsprechung ergänzt.
+* Mutation: ein Überlebender je in BPGG (`Staffel`, strenger als nötig) und KOVG (`satz`, `getD`) durch je einen neuen Satz getötet.
+* Geprüft ohne Gate, Vollbau und npm: `lake build` je Modul, `hinweise.py`, `zitate.py`, `module_erzeugen.py --pruefen`, `verify/check_sources.sh`.

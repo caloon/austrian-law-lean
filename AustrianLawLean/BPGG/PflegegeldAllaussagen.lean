@@ -6,7 +6,7 @@ import AustrianLawLean.BPGG.Anpassung
 
 Fassung: wie `BPGG/Pflegegeld.lean` (RIS, geltende Fassung am 4. Dezember 2026; § 4 BPGG `NOR40168007`, § 5 `NOR40215950`; die Wortlaute stehen im Kopf
 von `BPGG/Pflegegeld.lean`). Dieses Modul fügt **nur Sätze** hinzu und ändert keine Definition. `BPGG/Pflegegeld.lean` prüft die Stufengrenzen an einzelnen
-Werten (`stufe_grenzen`) und beweist `stufe_monoton` nur für den Pflegebedarf bei sonst gleichen Merkmalen; hier stehen Aussagen **für alle Minutenwerte
+Werten (`Pflegegeld.stufe_grenzen`) und beweist `Pflegegeld.stufe_monoton` nur für den Pflegebedarf bei sonst gleichen Merkmalen; hier stehen Aussagen **für alle Minutenwerte
 und alle Merkmale**.
 
 § 4 Abs 2 BPGG (Auszug): „Stufe 1: für Personen, deren Pflegebedarf nach Abs. 1 durchschnittlich mehr als 65 Stunden monatlich beträgt; Stufe 2: […] mehr als 95
@@ -18,7 +18,8 @@ Extremitäten mit funktioneller Umsetzung möglich sind oder 2. ein gleichzuacht
 ## Was bewiesen ist (Aussagen mit `∀`; Beispiele stehen bei den Sätzen)
 
 * **Genaue Stundenbereiche der Stufen 1 bis 3 für jeden Minutenwert:** `stufe_s1_gdw`, `stufe_s2_gdw`, `stufe_s3_gdw` (jeweils „genau dann, wenn“ mit
-  halboffenem Bereich in Minuten; die Grenze selbst gehört zur niedrigeren Stufe).
+  halboffenem Bereich in Minuten; die Grenze selbst gehört zur niedrigeren Stufe). Alle `stufe_s…_gdw` und `keine_stufe_gdw` sind **ausgewiesen**: Sie schreiben die verschachtelten
+  `if` von `stufenNr` als Bereiche um (Entfaltung der Definition); Schlüsselsätze sind `stufe_ab_5_nur_ueber_180`, `stufe_monoton_alles` und `pflegegeld_monoton`.
 * **Stufe 4 und höher:** `stufe_s4_gdw` (über 160 Stunden, und bis 180 Stunden immer, darüber nur ohne eines der Merkmale), `stufe_s5_gdw`, `stufe_s6_gdw`, `stufe_s7_gdw`
   (jeweils über 180 Stunden mit genau dem Merkmal, das nach der Rangfolge der Modelldefinition `ueber180` zählt). Stufe 5, 6 oder 7 gibt es nie bis einschließlich 180 Stunden
   (`stufe_ab_5_nur_ueber_180`), auch nicht mit Merkmal.
@@ -37,10 +38,10 @@ Keine eigene. Die Sätze sind Aussagen über das Modell (Rechnung in Minuten und
 
 ## Befunde
 
-* **Die Grenze „mehr als“ ist für jeden Minutenwert scharf** (`stufe_s1_gdw` bis `stufe_s3_gdw`): 3900 Minuten (65 Stunden) sind noch keine Stufe, 3901 Stufe 1, bis
+* **Die Grenze „mehr als“ ist für jeden Minutenwert scharf** (`stufe_s1_gdw` bis `stufe_s3_gdw`; ausgewiesen: schreiben die Definition `Pflegegeld.stufe` als Bereiche um): 3900 Minuten (65 Stunden) sind noch keine Stufe, 3901 Stufe 1, bis
   einschließlich 5700 Minuten Stufe 1, und so weiter; jeder Minutenwert liegt in genau einem Bereich. Annahme: Der Pflegebedarf ist als ganze Minuten je Monat
   gegeben (Annahme von `BPGG/Pflegegeld.lean`); Bruchteile von Minuten kennt das Modell nicht.
-* **Bei voraussichtlich sechsmonatigem Bedarf über 180 Stunden entscheidet nur das Merkmal:** Mit Bewegungsunfähigkeit ist es dann immer Stufe 7, auch bei gleichzeitig unkoordinierbarer Betreuung (`stufe_s7_gdw`); ohne den sechsmonatigen Bedarf gibt es nie eine Stufe (`keine_stufe_gdw`). Die Rangfolge
+* **Bei voraussichtlich sechsmonatigem Bedarf über 180 Stunden entscheidet nur das Merkmal:** Mit Bewegungsunfähigkeit ist es dann immer Stufe 7, auch bei gleichzeitig unkoordinierbarer Betreuung (`stufe_s7_gdw`); ohne den sechsmonatigen Bedarf gibt es nie eine Stufe (`keine_stufe_gdw`); beide ausgewiesen: Umschreibung der Definition, deren Rangfolge eine Modellwahl ist (siehe unten). Die Rangfolge
   7 vor 6 vor 5 vor 4 ist eine Eigenschaft der Modelldefinition `ueber180`; das Gesetz nennt für jede Stufe ihre Voraussetzungen (Wortlaut oben) und regelt den Fall, dass
   die Merkmale mehrerer Stufen zugleich zutreffen, nicht ausdrücklich. Die Lesart, dass die höchste Stufe gilt, deren Voraussetzungen vorliegen, liegt dem Modell zugrunde.
 * **Wer bis 180 Stunden braucht, hat nie mehr als Stufe 4** (`stufe_ab_5_nur_ueber_180`), gleich welche Merkmale vorliegen. Das folgt aus dem Wortlaut „mehr als 180 Stunden“ in allen drei Stufen 5 bis 7.
@@ -55,7 +56,7 @@ Keine eigene. Die Sätze sind Aussagen über das Modell (Rechnung in Minuten und
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 5 BPGG (Allaussagen zu `BPGG/Pflegegeld.lean`) | `stufe_s1_gdw`, `stufe_s7_gdw`, `stufe_ab_5_nur_ueber_180`, `stufe_monoton_alles`, `pflegegeld_monoton`
+-- Modultabelle: §§ 4, 5 BPGG (Allaussagen zu `BPGG/Pflegegeld.lean`) | `stufe_ab_5_nur_ueber_180`, `stufe_monoton_alles`, `pflegegeld_monoton`
 
 namespace AustrianLawLean.BPGG.PflegegeldAllaussagen
 
@@ -124,7 +125,7 @@ private theorem nr_faelle (p : Pflegebedarf) :
   · simp [h]; omega
   · simp [h]; omega
 
-/-- § 4 Abs 1 und 2 (Stufe 1): Für **jeden** Minutenwert gilt Stufe 1 genau dann, wenn der Bedarf voraussichtlich sechs Monate dauert und mehr als 65 und höchstens 95 Stunden (3900 bis 5700 Minuten, die untere Grenze ausgeschlossen) beträgt. -/
+/-- Ausgewiesen (entfaltet die Definition `Pflegegeld.stufe` in Bereichsform): § 4 Abs 1 und 2 (Stufe 1): Für **jeden** Minutenwert gilt Stufe 1 genau dann, wenn der Bedarf voraussichtlich sechs Monate dauert und mehr als 65 und höchstens 95 Stunden (3900 bis 5700 Minuten, die untere Grenze ausgeschlossen) beträgt. -/
 theorem stufe_s1_gdw (p : Pflegebedarf) :
     stufe p = .s1 ↔ p.dauertSechsMonate = true ∧ 3900 < p.minutenMonat ∧ p.minutenMonat ≤ 5700 := by
   rw [stufe_eq_gdw]
@@ -140,7 +141,7 @@ theorem stufe_s1_gdw (p : Pflegebedarf) :
     · rw [f1 hd (by omega)]
       simp; omega
 
-/-- § 4 Abs 2 (Stufe 2): mehr als 95 und höchstens 120 Stunden (5700 bis 7200 Minuten). -/
+/-- Ausgewiesen (entfaltet die Definition `Pflegegeld.stufe` in Bereichsform): § 4 Abs 2 (Stufe 2): mehr als 95 und höchstens 120 Stunden (5700 bis 7200 Minuten). -/
 theorem stufe_s2_gdw (p : Pflegebedarf) :
     stufe p = .s2 ↔ p.dauertSechsMonate = true ∧ 5700 < p.minutenMonat ∧ p.minutenMonat ≤ 7200 := by
   rw [stufe_eq_gdw]
@@ -156,7 +157,7 @@ theorem stufe_s2_gdw (p : Pflegebedarf) :
     · rw [f1 hd (by omega)]
       simp; omega
 
-/-- § 4 Abs 2 (Stufe 3): mehr als 120 und höchstens 160 Stunden (7200 bis 9600 Minuten). -/
+/-- Ausgewiesen (entfaltet die Definition `Pflegegeld.stufe` in Bereichsform): § 4 Abs 2 (Stufe 3): mehr als 120 und höchstens 160 Stunden (7200 bis 9600 Minuten). -/
 theorem stufe_s3_gdw (p : Pflegebedarf) :
     stufe p = .s3 ↔ p.dauertSechsMonate = true ∧ 7200 < p.minutenMonat ∧ p.minutenMonat ≤ 9600 := by
   rw [stufe_eq_gdw]
@@ -172,7 +173,7 @@ theorem stufe_s3_gdw (p : Pflegebedarf) :
     · rw [f1 hd (by omega)]
       simp; omega
 
-/-- § 4 Abs 2 (Stufe 4): über 160 Stunden, und entweder höchstens 180 Stunden (dann gleich, welche Merkmale vorliegen) oder darüber ohne eines der Merkmale der Stufen 5 bis 7. -/
+/-- Ausgewiesen (entfaltet die Definition `Pflegegeld.stufe` in Bereichsform): § 4 Abs 2 (Stufe 4): über 160 Stunden, und entweder höchstens 180 Stunden (dann gleich, welche Merkmale vorliegen) oder darüber ohne eines der Merkmale der Stufen 5 bis 7. -/
 theorem stufe_s4_gdw (p : Pflegebedarf) :
     stufe p = .s4 ↔ p.dauertSechsMonate = true ∧ 9600 < p.minutenMonat ∧
       (p.minutenMonat ≤ 10800 ∨
@@ -193,7 +194,7 @@ theorem stufe_s4_gdw (p : Pflegebedarf) :
     · rw [f1 hd (by omega)]
       simp; omega
 
-/-- § 4 Abs 2 (Stufe 5): über 180 Stunden mit außergewöhnlichem Pflegeaufwand und ohne eines der Merkmale der Stufen 6 und 7 (Rangfolge des Modells). -/
+/-- Ausgewiesen (entfaltet die Definition `Pflegegeld.stufe` in Bereichsform): § 4 Abs 2 (Stufe 5): über 180 Stunden mit außergewöhnlichem Pflegeaufwand und ohne eines der Merkmale der Stufen 6 und 7 (Rangfolge des Modells). -/
 theorem stufe_s5_gdw (p : Pflegebedarf) :
     stufe p = .s5 ↔ p.dauertSechsMonate = true ∧ 10800 < p.minutenMonat ∧ p.ausserordentlicherAufwand = true ∧
       p.bewegungsunfaehig = false ∧ p.unkoordinierbar = false ∧ p.dauerndeAnwesenheit = false := by
@@ -210,7 +211,7 @@ theorem stufe_s5_gdw (p : Pflegebedarf) :
     · rw [f1 hd (by omega)]
       simp; omega
 
-/-- § 4 Abs 2 (Stufe 6): über 180 Stunden mit unkoordinierbarer Betreuung oder dauernder Anwesenheit, ohne Bewegungsunfähigkeit (Rangfolge des Modells). -/
+/-- Ausgewiesen (entfaltet die Definition `Pflegegeld.stufe` in Bereichsform): § 4 Abs 2 (Stufe 6): über 180 Stunden mit unkoordinierbarer Betreuung oder dauernder Anwesenheit, ohne Bewegungsunfähigkeit (Rangfolge des Modells). -/
 theorem stufe_s6_gdw (p : Pflegebedarf) :
     stufe p = .s6 ↔ p.dauertSechsMonate = true ∧ 10800 < p.minutenMonat ∧ p.bewegungsunfaehig = false ∧
       (p.unkoordinierbar = true ∨ p.dauerndeAnwesenheit = true) := by
@@ -227,7 +228,7 @@ theorem stufe_s6_gdw (p : Pflegebedarf) :
     · rw [f1 hd (by omega)]
       simp; omega
 
-/-- § 4 Abs 2 (Stufe 7): über 180 Stunden mit Bewegungsunfähigkeit, gleich welche anderen Merkmale vorliegen. -/
+/-- Ausgewiesen (entfaltet die Definition `Pflegegeld.stufe` in Bereichsform): § 4 Abs 2 (Stufe 7): über 180 Stunden mit Bewegungsunfähigkeit, gleich welche anderen Merkmale vorliegen. -/
 theorem stufe_s7_gdw (p : Pflegebedarf) :
     stufe p = .s7 ↔ p.dauertSechsMonate = true ∧ 10800 < p.minutenMonat ∧ p.bewegungsunfaehig = true := by
   rw [stufe_eq_gdw]
@@ -243,7 +244,7 @@ theorem stufe_s7_gdw (p : Pflegebedarf) :
     · rw [f1 hd (by omega)]
       simp; omega
 
-/-- Keine Stufe genau dann, wenn der Bedarf nicht voraussichtlich sechs Monate dauert oder höchstens 65 Stunden (3900 Minuten) beträgt. -/
+/-- Ausgewiesen (entfaltet die Definition `Pflegegeld.stufe` in Bereichsform): Keine Stufe genau dann, wenn der Bedarf nicht voraussichtlich sechs Monate dauert oder höchstens 65 Stunden (3900 Minuten) beträgt. -/
 theorem keine_stufe_gdw (p : Pflegebedarf) :
     stufe p = .keine ↔ p.dauertSechsMonate = false ∨ p.minutenMonat ≤ 3900 := by
   rw [stufe_eq_gdw]
@@ -336,6 +337,10 @@ example :
 def Staffel (b : Betraege) : Prop :=
   b.s1 ≤ b.s2 ∧ b.s2 ≤ b.s3 ∧ b.s3 ≤ b.s4 ∧ b.s4 ≤ b.s5 ∧ b.s5 ≤ b.s6 ∧ b.s6 ≤ b.s7
 
+/-- Gleiche Beträge für alle Stufen sind eine Staffel (verlangt ist „nicht fallend“, nicht „steigend“); die Sätze über das Geld gelten dann mit „nicht weniger“, nicht „mehr“. -/
+theorem staffel_gleiche_betraege (x : Nat) : Staffel ⟨x, x, x, x, x, x, x⟩ :=
+  ⟨Nat.le_refl x, Nat.le_refl x, Nat.le_refl x, Nat.le_refl x, Nat.le_refl x, Nat.le_refl x⟩
+
 /-- Eine Treppe (mindestens 10 Cent Abstand) ist eine Staffel. -/
 theorem treppe_staffel {b : Betraege} (h : Treppe b) : Staffel b := by
   unfold Treppe at h
@@ -380,7 +385,7 @@ example : betrag betraege2026 .keine = 0 ∧ betrag betraege2026 .keine ≤ betr
 example : betrag betraege2026 .s2 < betrag betraege2026 .s7 :=
   betrag_streng_mono_stufe treppe_grundbetraege.2 .s2 .s7 (by decide)
 
-/-- Beispiel zu `pflegegeld_monoton` mit den Beträgen 2026, auch im Jahr (`jahresbetrag`): Wer mehr als 160 Stunden braucht (Stufe 4, 888,50 Euro), bekommt nicht weniger als wer 130 Stunden braucht (Stufe 3, 592,60 Euro);
+/-- Beispiel zu `pflegegeld_monoton` mit den Beträgen 2026, auch im Jahr (`Pflegegeld.jahresbetrag`): Wer mehr als 160 Stunden braucht (Stufe 4, 888,50 Euro), bekommt nicht weniger als wer 130 Stunden braucht (Stufe 3, 592,60 Euro);
     mit Bewegungsunfähigkeit über 180 Stunden (Stufe 7) sind es 2 214,80 Euro. -/
 example : betrag betraege2026 (stufe { minutenMonat := stunden 130 }) = 59260 ∧
     betrag betraege2026 (stufe { minutenMonat := stunden 170 }) = 88850 ∧

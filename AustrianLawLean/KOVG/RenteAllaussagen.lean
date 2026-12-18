@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 # Grundrente und Erhöhung: Aussagen für alle Rohwerte und alle Geburtsdaten (§ 11 Abs 1 und 2 KOVG 1957)
 
 Fassung: RIS, geltende Fassung, abgerufen am 14. Dezember 2026. Kriegsopferversorgungsgesetz 1957 (KOVG), BGBl. Nr. 152/1957,
-Gesetzesnummer 10008166: § 11 (`NOR40094969`, seit 1. 1. 2008). Quelle aller Zitate: Rechtsinformationssystem des
+Gesetzesnummer `10008166`: § 11 (`NOR40094969`) und § 9 (`NOR40094968`), beide seit 1. 1. 2008 (von § 9 nur Abs 1 Mitumfassung und Abs 2 Erwerbsunfähigkeit; Wortlaut in `KOVG/Minderung.lean`). Quelle aller Zitate: Rechtsinformationssystem des
 Bundes (RIS), CC BY 4.0. Das Modul ergänzt `KOVG/Rente.lean`, dessen Sätze einzelne Werte prüfen und eine Monotonie nur über
 die Stufenliste zeigen.
 
@@ -24,22 +24,23 @@ Keine eigene. Die Abfrage `KOVG §11` (VwGH) findet keine Entscheidung zu den Hu
 
 ## Befunde
 
-* **Hundertsatz nur für Rohwerte in Fünferschritten (`grundrente_genau`):** Für jeden Rohwert bis 100 vH gibt es eine
+* **Hundertsatz im Modell nur für Rohwerte in Fünferschritten (`grundrente_genau`; ausgewiesen: `decide` über die Tabelle von `grundrentenProzent`):** Für jeden Rohwert bis 100 vH gibt es eine
   Grundrente (im Modell) genau dann, wenn er mindestens 20 beträgt und durch fünf teilbar ist. Das ist die Lesart des
   Wortlauts von § 9 Abs 1 aus `KOVG/Minderung.lean` (Mitumfassung nur der Wert fünf unter der Stufe). `none` hat drei
   Bedeutungen: unter 20 vH steht fest, dass es keine Grundrente gibt (§ 7 Abs 1, § 9 Abs 1 Satz 3); über 100 vH ist es
   keine Minderung (Eingabefehler); bei Zwischenwerten wie 22 ist es nicht geregelt (Lesart, `rente_ohne_grundrentenstufe`).
 * **Monotonie für alle Rohwerte (`satz_mono`):** Von zwei Rohwerten in Fünferschritten zwischen 20 und 100 vH hat der höhere
   nie einen niedrigeren Hundertsatz. `KOVG/Rente.lean` zeigt das nur für die neun Stufen.
-* **Zwei Sprungstellen von 20 Punkten (`sprung_stellen`):** Der Hundertsatz wächst von einem Rohwert (in Fünferschritten)
+* **Zwei Sprungstellen von 20 Punkten (`sprung_stellen`; ausgewiesen: `decide` über die Tabelle):** Der Hundertsatz wächst von einem Rohwert (in Fünferschritten)
   zum nächsten um 0, 10 oder 20 Punkte, um 20 genau von 70 auf 75 vH und von 80 auf 85 vH.
-* **Voller Satz ab 85 vH (`voll_genau`, `erwerbsunfaehig_gdw_hundert`):** Unter den Rohwerten in Fünferschritten gilt der Satz 100 genau ab dem Rohwert 85 (Stufe 90,
+* **Voller Satz ab 85 vH (`voll_genau`, `erwerbsunfaehig_gdw_hundert`; ausgewiesen: `decide` über die Tabelle):** Unter den Rohwerten in Fünferschritten gilt der Satz 100 genau ab dem Rohwert 85 (Stufe 90,
   erwerbsunfähig nach § 9 Abs 2) und stimmt mit `Minderung.erwerbsunfaehig` überein.
 * **Die Erhöhung hängt an der Vollendung des Lebensjahres am Monatsersten (`erhoeht_iff`):** Für jedes gültige
   Geburts- und Stichtagsdatum gilt: Die Erhöhung nach Abs 2 gilt am Stichtag genau dann, wenn der Beschädigte
   schwerbeschädigt ist und das 60. (Männer) bzw. 55. (Frauen) Lebensjahr am Ersten des Stichtagsmonats vollendet ist (Lesart:
   Vollendung mit Ablauf des Vortags des Geburtstags; bei Geburt am Monatsersten beginnt die Erhöhung am Geburtstag selbst). Das gilt auch für den 29. Februar.
-* **Folgerungen:** Einmal erhöht, bleibt es (`erhoeht_mono_stichtag`); wer früher geboren ist, bekommt die Erhöhung nie später
+* **Folgerungen:** Die Bedingung der Erhöhung nach Abs 2 bleibt an jedem späteren Stichtag erfüllt (`erhoeht_mono_stichtag`; ab 65 tritt
+  nach Abs 3 ein anderer Betrag an die Stelle des Betrags nach Abs 2, das ist nicht modelliert); wer früher geboren ist, bekommt die Erhöhung nie später
   (`beginn_mono_geburt`); Frauen bekommen sie bei gleichem Geburtsdatum genau fünf Jahre früher
   (`beginn_frau_fuenf_frueher`); die Erhöhung gilt nie vor der Vollendung (`erhoeht_nach_vollendung`) und für Schwerbeschädigte
   spätestens vom Ersten des Monats nach dem Tag der Vollendung (`erhoehung_spaetestens_naechster_monat`).
@@ -59,13 +60,13 @@ Datumsangaben müssen gültige Kalendertage sein.
 
 ## Nicht modelliert
 
-* Die Beträge in € (§ 11 Abs 1 Satz 1 und Abs 2) und die Erhöhung nach Abs 3 (65 bis 80 Jahre).
+* Die Beträge in € (§ 11 Abs 1 Satz 1 und Abs 2) und die Erhöhung nach Abs 3 (65 bis 80 Jahre), die ab 65 an die Stelle des Betrags nach Abs 2 tritt.
 * Schwerbeschädigung als Tatsache bleibt Eingabe (`schwer`), wie in `KOVG/Rente.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 11 Abs 1 und 2 KOVG | `satz_mono`, `grundrente_genau`, `sprung_stellen`, `erhoeht_iff`
+-- Modultabelle: § 11 Abs 1 und 2 KOVG | `satz_mono`, `erhoeht_iff`
 
 namespace AustrianLawLean.KOVG.RenteAllaussagen
 
@@ -75,6 +76,9 @@ open AustrianLawLean.KOVG.Rente
 /-- Hilfsdefinition (ausgewiesen): Der Hundertsatz der Grundrente nach § 11 Abs 1 KOVG für einen Rohwert, `0`, wo das Modell
 keine Grundrente kennt (`grundrentenProzent m = none`). Nur zum Vergleichen von Werten; `0` heißt nicht „kein Anspruch“. -/
 def satz (m : Nat) : Nat := (grundrentenProzent m).getD 0
+
+/-- Ausgewiesen (`decide` über die Tabelle): Der Hilfswert `satz m` ist genau dann `0`, wenn das Modell für den Rohwert keine Grundrente kennt (jeder Hundertsatz der Tabelle ist positiv). -/
+theorem satz_null_gdw : ∀ m, m ≤ 100 → (satz m = 0 ↔ grundrentenProzent m = none) := by decide
 
 /-- § 11 Abs 1 KOVG, Hilfssatz zu `satz_mono`: Von einem Rohwert (Fünferschritt, mindestens 20) zum nächsten sinkt der Hundertsatz
 nie. Geprüft für alle Rohwerte bis 100 vH. -/
@@ -95,7 +99,8 @@ theorem satz_mono (a b : Nat) (ha : 20 ≤ a) (ha5 : a % 5 = 0) (hb5 : b % 5 = 0
     rw [this]
     exact Nat.le_trans h1 h2
 
-/-- § 11 Abs 1 mit § 9 Abs 1 Satz 2 und 3 KOVG (Lesart `Minderung.mitumfasst`): Für jeden Rohwert bis 100 vH kennt das Modell eine
+/-- Ausgewiesen (`decide` über die endliche Tabelle von `grundrentenProzent`, keine Aussage über das Gesetz hinaus):
+§ 11 Abs 1 mit § 9 Abs 1 Satz 2 und 3 KOVG (Lesart `Minderung.mitumfasst`): Für jeden Rohwert bis 100 vH kennt das Modell eine
 Grundrente genau dann, wenn er mindestens 20 beträgt und auf 0 oder 5 endet; bei den übrigen Werten kennt das Modell keinen Hundertsatz (unter 20: keine Grundrente; Zwischenwerte wie 22: nicht geregelt, Lesart; über 100: keine Minderung). -/
 theorem grundrente_genau : ∀ m, m ≤ 100 →
     ((grundrentenProzent m).isSome = true ↔ 20 ≤ m ∧ (m % 10 = 0 ∨ m % 10 = 5)) := by decide
@@ -109,7 +114,7 @@ dann erwerbsunfähig, wenn sein Hundertsatz 100 beträgt (Abstimmung der Module 
 theorem erwerbsunfaehig_gdw_hundert : ∀ m, m ≤ 100 → 20 ≤ m →
     (AustrianLawLean.KOVG.Minderung.erwerbsunfaehig m = some true ↔ grundrentenProzent m = some 100) := by decide
 
-/-- § 11 Abs 1 KOVG: Von einem Rohwert (Fünferschritt, 20 bis 95 vH) zum nächsten wächst der Hundertsatz um 0, 10 oder 20 Punkte;
+/-- Ausgewiesen (`decide` über die endliche Tabelle von `grundrentenProzent`): § 11 Abs 1 KOVG: Von einem Rohwert (Fünferschritt, 20 bis 95 vH) zum nächsten wächst der Hundertsatz um 0, 10 oder 20 Punkte;
 um 20 genau von 70 auf 75 vH (Hundertsatz 60 auf 80) und von 80 auf 85 vH (80 auf 100). -/
 theorem sprung_stellen : ∀ m, m ≤ 95 → 20 ≤ m → m % 5 = 0 →
     ((satz (m + 5) = satz m ∨ satz (m + 5) = satz m + 10 ∨ satz (m + 5) = satz m + 20) ∧
@@ -152,8 +157,9 @@ theorem erhoeht_iff (geb d : Datum) (maennlich schwer : Bool)
   by_cases ht : geb.tag = 1 <;> by_cases h12 : geb.monat = 12 <;>
   simp [ht, h12] <;> omega
 
-/-- § 11 Abs 2 KOVG: Ist die Erhöhung an einem Stichtag erreicht, gilt sie an jedem späteren (im Modell; Wegfall der
-Schwerbeschädigung ist als Tatsache eingegeben, nicht modelliert). -/
+/-- § 11 Abs 2 KOVG: Ist die Bedingung der Erhöhung nach Abs 2 (Alter und Schwerbeschädigung) an einem Stichtag erfüllt, ist sie an jedem
+späteren erfüllt (im Modell; Wegfall der Schwerbeschädigung ist als Tatsache eingegeben, nicht modelliert). Ab dem 65. Lebensjahr tritt nach
+§ 11 Abs 3 an die Stelle des Betrags nach Abs 2 ein anderer Betrag (nicht modelliert); der Satz sagt nur etwas über die Bedingung von Abs 2. -/
 theorem erhoeht_mono_stichtag (geb d1 d2 : Datum) (m s : Bool) (h : erhoeht geb d1 m s = true)
     (h12 : Datum.le d1 d2 = true) : erhoeht geb d2 m s = true := by
   simp only [erhoeht, Bool.and_eq_true] at h ⊢
