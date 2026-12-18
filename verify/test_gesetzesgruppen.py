@@ -157,8 +157,8 @@ class Zaehlung(unittest.TestCase):
         for g in gg.laden():
             r = g["regel"]
             # unabhängig nachgezählt: direkt mit re und den Feldern von site/umfang.json
-            m = [e for e in UMFANG["gesetze"] if re.search(r["titel"], e["titel"] or "")
-                 and e["typ"] in r.get("typ", [e["typ"]]) and e["kreis"] in r.get("kreis", [e["kreis"]])]
+            m = [e for e in UMFANG["gesetze"] if [e["kreis"], e["gesetzesnummer"]] in r.get("liste", [])
+                 or (re.search(r["titel"], e["titel"] or "") and e["typ"] in r.get("typ", [e["typ"]]) and e["kreis"] in r.get("kreis", [e["kreis"]]))]
             d = self.daten[g["id"]]
             self.assertEqual(d["n"], len(m), g["id"])
             self.assertEqual(d["dokumente"], sum(e["dokumente"] for e in m), g["id"])
@@ -820,12 +820,41 @@ class OrteKeineGemeinde(unittest.TestCase):
         wappen = {o["name"] for x in self.daten["gemeindewappen-noe"]["zeilen"] for o in x["orte"]}
         self.assertTrue(set(gg.BEZIRK_BELEG) <= wappen, set(gg.BEZIRK_BELEG) - wappen)
 
+    def test_gruppe_wappen_formal(self) -> None:
+        """Die Gruppe ist formal erfasst (333 Instanzen, alle im Modell), nennt § 4 der NÖ Gemeindeordnung 1973 als Rechtsgrundlage und lässt die drei Namen
+        ohne Treffer in den Geodaten ungezeichnet (nicht geraten). Die Karte liest die Gemeinde aus den Instanzen (Kurztitel), nicht aus dem gekürzten Titel."""
+        d = self.daten["gemeindewappen-noe"]
+        self.assertTrue(d["formal"])
+        self.assertEqual((d["n"], d["im_modell"], d["dokumente"], d["dokumente_modell"]), (333, 333, 666, 666))
+        self.assertEqual([r["titel"] for r in d["rechtsgrundlagen"]], ["NÖ Gemeindeordnung 1973"])
+        self.assertIn("Gesetzesnummer=20000105", d["rechtsgrundlagen"][0]["href"])
+        self.assertEqual(sorted(n["ort"] for n in d["nicht_zugeordnet"]), ["Etsdorf-Haitzendorf", "Gartenbrunn", "Stratzing-Droß"])
+        self.assertEqual({l["name"]: l["n"] for l in d["karte"]["laender"] if l["n"]}, {"Niederösterreich": 330})
+        self.assertFalse(any(z["gekuerzt"] for z in d["zeilen"]), "die Titel kommen aus den Instanzen, nicht gekürzt")
+
+    def test_gruppe_wappen_sieben_kurztitel_und_zuordnungen(self) -> None:
+        """Die sieben Kundmachungen mit anderem Kurztitel sind in der Gruppe; die sicheren Zuordnungen der Tafel `GW_ZUORDNUNG` stehen auf der Karte."""
+        d = self.daten["gemeindewappen-noe"]
+        z = {x["nr"]: x for x in d["zeilen"]}
+        for nr, ort in (("20000154", "Mistelbach"), ("20000184", "Neustadtl an der Donau"), ("20000237", "Aspang-Markt"), ("20000434", "Reichenau an der Rax"),
+                        ("20001313", "Hohenruppersdorf"), ("20001382", "Groß-Enzersdorf"), ("20001461", "Glinzendorf")):
+            self.assertEqual(z[nr]["orte"][0]["name"], ort, nr)
+            self.assertIsNotNone(z[nr]["orte"][0]["land"], f"{ort} ist auf der Karte")
+        titel = {x["orte"][0]["name"]: x["orte"][0] for x in d["zeilen"]}
+        for name, gemeinde in (("Ellend", "Haslau-Maria Ellend"), ("Priglitz", "Prigglitz"), ("Schwadorf an der Fischa", "Schwadorf"),
+                               ("Groß-Engersdorf", "Großengersdorf"), ("Kleinneusiedl", "Klein-Neusiedl"), ("Pertenschlag-Melon Altmelon", "Altmelon"),
+                               ("Grünau", "Hofstetten-Grünau")):
+            self.assertEqual(titel[name]["gemeinde"], gemeinde, name)
+        self.assertEqual({k for k in gg.GW_ZUORDNUNG}, {"Ellend", "Priglitz", "Schwadorf an der Fischa", "Groß-Engersdorf", "Kleinneusiedl",
+                                                         "Pertenschlag-Melon Altmelon", "Grünau"})
+        self.assertEqual(titel["Weißenkirchen an der Perschling"]["art"], "umbenannt")
+
     def test_mehrdeutige_ortschaften_bleiben_offen(self) -> None:
         k, grund = self.orte.suchen("Grünau", "Niederösterreich")
         self.assertIsNone(k)
         self.assertIn("mehrere Ortschaften", grund)
         for ort in ("Ellend", "Kleinneusiedl", "Priglitz"):
-            self.assertIsNone(self.orte.suchen(ort, "Niederösterreich")[0], ort)
+            self.assertIsNone(self.orte.suchen(ort, "Niederösterreich")[0], ort)      # `Orte.suchen` allein rät nicht; die Tafel `GW_ZUORDNUNG` ordnet sie belegt zu
 
     def test_gruppe_strassen(self) -> None:
         d = self.daten["strassenverlauf"]
@@ -853,7 +882,7 @@ class OrteKeineGemeinde(unittest.TestCase):
         self.assertEqual(z["Wappen Gemeindefarben Rossatz"]["art"], "ortschaft")
         self.assertEqual(z["Wappen Gemeindefarben Rossatz"]["gemeinde"], "Rossatz-Arnsdorf")
         self.assertEqual(z["Wappen Gemeindefarben Nußdorf an der Traisen"]["gemeinde"], "Nußdorf ob der Traisen")
-        self.assertIsNone(z["Wappen Gemeindefarben Grünau"]["land"], "mehrere Ortschaften in Niederösterreich: nicht geraten")
+        self.assertEqual(z["Wappen Gemeindefarben Grünau"]["gemeinde"], "Hofstetten-Grünau", "mehrere Ortschaften: nur wegen des Bezirks (`GW_BEZIRK_ZIFFERN`) zugeordnet")
         for x in d["zeilen"]:
             for o in x["orte"]:
                 if o["land"]:

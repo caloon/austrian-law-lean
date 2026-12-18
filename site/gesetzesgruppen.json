@@ -18,11 +18,11 @@
    "menuename": "Gemeindewappen NÖ",
    "einheit": ["Kundmachung", "Kundmachungen"],
    "beschreibung": "Kundmachungen über die Verleihung eines Wappens und die Festlegung der Farben einer niederösterreichischen Gemeinde. Jede nennt eine Gemeinde im Titel.",
-   "regel": {"titel": "^Wappen Gemeindefarben ", "kreis": ["Niederösterreich"]},
-   "regel_text": "Landesrecht Niederösterreich, Kurztitel beginnt mit „Wappen Gemeindefarben“.",
-   "ort_muster": "^Wappen Gemeindefarben (.+)$",
+   "regel": {"titel": "^Wappen Gemeindefarben ", "kreis": ["Niederösterreich"], "liste": [["Niederösterreich", "20000154"], ["Niederösterreich", "20000184"], ["Niederösterreich", "20000237"], ["Niederösterreich", "20000434"], ["Niederösterreich", "20001313"], ["Niederösterreich", "20001382"], ["Niederösterreich", "20001461"]]},
+   "regel_text": "Landesrecht Niederösterreich, Kurztitel beginnt mit „Wappen Gemeindefarben“, dazu sieben Kundmachungen mit anderem Kurztitel („Wappen Mistelbach“, „Wappen Neustadtl an der Donau“, „Gemeindefarben Aspang-Markt“, „gebessertes Gemeindewappen Reichenau an der Rax“ und die Verleihungen für Hohenruppersdorf 2021, Groß-Enzersdorf 2023 und Glinzendorf 2025).",
+   "ort_muster": ["^Wappen Gemeindefarben (.+)$", "^Wappen (.+)$", "^Gemeindefarben (.+)$", "^gebessertes Gemeindewappen (.+)$", "^Verleihung eines Gemeindewappens und die Genehmigung der Gemeindefarben für die (?:Markt|Stadt)?[Gg]emeinde (.+)$"],
    "ort_land": "Niederösterreich",
-   "rechtsgrundlagen": [],
+   "rechtsgrundlagen": [["Niederösterreich", "20000105"]],
    "karte": "gemeinden"
   },
   {

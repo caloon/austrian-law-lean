@@ -102,6 +102,32 @@ BEZIRK_BELEG = {"Irnfritz": "Horn", "Traunstein": "Zwettl", "Rossatz": "Melk", "
                 "Wimpassing": "Neunkirchen", "Gerasdorf": "Wien-Umgebung", "Erlach": "", "Zeiselmauer": ""}
 
 
+# Zuordnung der Gemeinden der Gruppe `gemeindewappen-noe` (Kundmachungen über Wappen und Gemeindefarben in Niederösterreich), die der Name im Kurztitel allein
+# nicht trifft: Name im Kurztitel → (heutige Gemeinde, Art, Beleg, Status der Gemeinde). Jede Zeile ist eine Einzelfallentscheidung mit Beleg (nachgelesen am
+# 18. 12. 2026 im Wortlaut der Kundmachung, im RIS-Kurztitel und in der Gemeindeliste der Statistik Austria); nie geraten. Der Status ist der des Hinweises
+# `gemeindeBesteht` in `AustrianLawLean/Gruppen/Gemeindewappen.lean`: „heute“ (die Gemeinde gibt es, nur der Name im Kurztitel ist ein anderer) oder
+# „unbekannt“ (nur die Ortschaft im Bezirk des Wortlauts ist belegt, nicht, dass es die Gemeinde dieses Namens gab).
+GW_ZUORDNUNG = {
+    "Ellend": ("Haslau-Maria Ellend", "gekürzter Name im Kurztitel",
+               "Langtitel und Wortlaut der Kundmachung nennen „Haslau-Maria Ellend“ (Bezirk Bruck an der Leitha); der Kurztitel kürzt den Namen.", "heute"),
+    "Priglitz": ("Prigglitz", "Schreibfehler im RIS-Kurztitel",
+                 "Langtitel und Wortlaut im RIS und der Titel der Abschrift des Landesgesetzblatts im RIS (LgblNO) schreiben „Prigglitz“; „Priglitz“ steht nur im Kurztitel.", "heute"),
+    "Schwadorf an der Fischa": ("Schwadorf", "abweichender Name im Kurztitel",
+                                "Der Wortlaut der Kundmachung nennt die Gemeinde „Schwadorf“ im politischen Bezirk Wien-Umgebung; „Schwadorf an der Fischa“ steht nur im Kurztitel. "
+                                "Die heutige Gemeinde heißt Schwadorf (bis 2016 im Bezirk Wien-Umgebung).", "heute"),
+    "Groß-Engersdorf": ("Großengersdorf", "andere Schreibweise",
+                        "Der Wortlaut nennt „Groß-Engersdorf“ im politischen Bezirk Mistelbach; die heutige Gemeinde dort heißt Großengersdorf (Statistik Austria).", "heute"),
+    "Kleinneusiedl": ("Klein-Neusiedl", "andere Schreibweise",
+                      "Der Wortlaut nennt „Kleinneusiedl“ im politischen Bezirk Wien-Umgebung; die heutige Gemeinde heißt Klein-Neusiedl (Statistik Austria, bis 2016 Bezirk Wien-Umgebung).", "heute"),
+    "Pertenschlag-Melon Altmelon": ("Altmelon", "Name im Kurztitel nennt alten und heutigen Namen",
+                                    "Der Wortlaut nennt „Pertenschlag-Melon“ im politischen Bezirk Zwettl; die heutige Gemeinde Altmelon (Statistik Austria) liegt dort.", "heute"),
+    "Grünau": ("Hofstetten-Grünau", "Ortschaft im Bezirk des Wortlauts",
+               "Der Wortlaut nennt die Marktgemeinde „Grünau“ im Verwaltungsbezirk St. Pölten; im Bezirk St. Pölten (Land) gibt es nur eine Ortschaft Grünau, sie liegt in der "
+               "Gemeinde Hofstetten-Grünau. Dass es 1979 eine Gemeinde dieses Namens gab, ist nicht belegt.", "unbekannt"),
+}
+GW_BEZIRK_ZIFFERN = {"Grünau": "319"}   # die ersten drei Ziffern der Gemeindekennziffer des Bezirks im Wortlaut (319: St. Pölten); wählt die Ortschaft
+
+
 # --- Regeln und Zuordnung -------------------------------------------------------------------------------------------------
 
 
@@ -329,6 +355,60 @@ class Orte:
             return None
         treffer = [n for n in self.geo["gemeinden"] if n.startswith(praefix)]
         return treffer[0] if len(treffer) == 1 else None
+
+
+def gw_suchen(orte: Orte, ort: str, land: str = "Niederösterreich") -> tuple[dict | None, str, str]:
+    """Die Gemeinde zu einem Namen der Gruppe `gemeindewappen-noe` (Karte und Hinweis `gemeindeBesteht` stützen sich auf diese eine Funktion): Ergebnis
+    (Treffer wie `Orte.suchen` oder None, Grund, Status) mit dem Status `heute`, `frueher`, `umbenannt` oder `unbekannt`. Erst die Tafel `GW_ZUORDNUNG`
+    (belegte Einzelfälle), sonst `Orte.suchen` mit den Stufen der Gemeindeliste: heutige Gemeinde und Schreibweise (`heute`), frühere Gemeinde (`frueher`,
+    bei gleicher Gemeindekennziffer `umbenannt`), Kurzform nur mit Bezirk im Wortlaut (`BEZIRK_BELEG`, nicht der leere: dort bleibt es `unbekannt`),
+    Ortschaft nie (`unbekannt`)."""
+    z = GW_ZUORDNUNG.get(ort)
+    if z is not None:
+        kand = orte._gemeinden(z[0], land)
+        if z[1] == "Ortschaft im Bezirk des Wortlauts":
+            ziffern = GW_BEZIRK_ZIFFERN[ort]
+            os_ = [e for e in orte.ortschaften.get(ort, []) if e["gkz"].startswith(ziffern)]
+            kand = [k for k in kand if any(e["gem"] == k["gemeinde"] for e in os_)] if len(os_) == 1 else []
+        if len({(k["gemeinde"], k["x"], k["y"]) for k in kand}) == 1:
+            k = kand[0]
+            r = {"gemeinde": k["gemeinde"], "land": k["land"], "x": k["x"], "y": k["y"], "art": "schreibung",
+                 "hinweis": f"Der Kurztitel nennt „{ort}“, gemeint ist die Gemeinde „{z[0]}“ ({z[1]}). {z[2]}", "seite": None}
+            return r, "", z[3]
+    r, grund = orte.suchen(ort, land)
+    if r is None:
+        return None, grund, "unbekannt"
+    art = r["art"]
+    if art in ("gemeinde", "schreibung"):
+        return r, "", "heute"
+    if art == "umbenannt":
+        return r, "", "umbenannt"
+    if art == "frueher":
+        return r, "", "frueher"
+    if art == "kurzform" and BEZIRK_BELEG.get(ort):
+        return r, "", "heute"
+    return r, "", "unbekannt"
+
+
+GW_BLOCK = re.compile(r"(?m)^  \{ ")
+GW_NUMMER = re.compile(r'\bgesetzesnummer := "(\d+)"')
+GW_TITEL_ORT = re.compile(r'^  \{ titel := "((?:[^"\\]|\\.)*)", titelVor := "(?:[^"\\]|\\.)*", ort := "((?:[^"\\]|\\.)*)"')
+GW_GEMEINDE_FELD = re.compile(r'\n    gemeinde := "((?:[^"\\]|\\.)*)"')
+
+
+def gemeindewappen_instanzen(pfad: Path) -> dict[str, dict]:
+    """Gesetzesnummer → {"titel": Kurztitel, "ort": Name der Gemeinde nach dem Kurztitel, "gemeinde": Name im Wortlaut} aus den Instanzen der Gruppe
+    `gemeindewappen-noe` (`AustrianLawLean/Gruppen/GemeindewappenDaten.lean`, erzeugt von `tools/gruppen_formal.py`). Die Karte liest die Gemeinde also aus
+    den Instanzen (dort gilt für Status und Karte dieselbe Zuordnung), nicht noch einmal aus dem Titel; fehlt die Datei, ist das Ergebnis leer."""
+    if not pfad.exists():
+        return {}
+    aus: dict[str, dict] = {}
+    for block in GW_BLOCK.split(pfad.read_text(encoding="utf-8"))[1:]:
+        m, t, g = GW_NUMMER.search(block), GW_TITEL_ORT.match("  { " + block), GW_GEMEINDE_FELD.search(block)
+        if m and t:
+            aus[m.group(1)] = {"titel": t.group(1).replace('\\"', '"'), "ort": t.group(2).replace('\\"', '"'),
+                               "gemeinde": g.group(1).replace('\\"', '"') if g else None}
+    return aus
 
 
 # --- Grafiken aus Titeln --------------------------------------------------------------------------------------------------
@@ -833,6 +913,7 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
     nicht_zugeordnet = []
     instanzen_sc = section_control_instanzen(ROOT / datei) if g["karte"] == "section-control" and datei else {}
     instanzen_ms = markt_stadt_instanzen(ROOT / datei) if g["karte"] == "markt-stadt" and datei else {}
+    instanzen_gw = gemeindewappen_instanzen(ROOT / datei) if g["karte"] == "gemeinden" and datei else {}
     for e in sorted(mitglieder, key=lambda e: (e["kreis"] != "Bund", e["kreis"], e["titel"].casefold(), e["gesetzesnummer"])):
         schluessel = (e["kreis"], e["gesetzesnummer"])
         x = dk.im_modell(schluessel, e["dokumente"])
@@ -888,11 +969,18 @@ def gruppe_daten(g: dict, mitglieder: list[dict], dk, umfang: dict[tuple[str, st
                 if gefunden is None:
                     nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})
         elif g["karte"] == "gemeinden":
-            m = re.search(g["ort_muster"], e["titel"])
-            name = m.group(1).strip() if m else None
-            gefunden, grund = (orte.suchen(name, g.get("ort_land")) if orte and name else (None, "kein Ort im Titel"))
-            if z["gekuerzt"]:
-                gefunden, grund = None, "Titel im Datensatz nach 100 Zeichen abgeschnitten"
+            inst = instanzen_gw.get(e["gesetzesnummer"])
+            if inst:    # der Name der Gemeinde aus der Instanz (Kurztitel des RIS in der Lean-Datei), nicht aus dem gekürzten Titel in `site/umfang.json`
+                name = inst["ort"]
+                z["titel"], z["gekuerzt"] = inst["titel"], False
+                gefunden, grund, _ = gw_suchen(orte, name, g.get("ort_land")) if orte else (None, "keine Geodaten", "unbekannt")
+            else:
+                muster = g["ort_muster"] if isinstance(g["ort_muster"], list) else [g["ort_muster"]]
+                m = next((mm for mm in (re.search(p, e["titel"]) for p in muster) if mm), None)
+                name = m.group(1).strip() if m else None
+                gefunden, grund = (orte.suchen(name, g.get("ort_land")) if orte and name else (None, "kein Ort im Titel"))
+                if z["gekuerzt"]:
+                    gefunden, grund = None, "Titel im Datensatz nach 100 Zeichen abgeschnitten"
             z["orte"].append(ort_eintrag(name, gefunden))
             if gefunden is None:
                 nicht_zugeordnet.append({"zeile": len(zeilen), "ort": name, "grund": grund})

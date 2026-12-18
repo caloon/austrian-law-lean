@@ -15,6 +15,7 @@ import io
 import re
 import sys
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -1763,6 +1764,228 @@ class TestMarktStadt(unittest.TestCase):
 
     def test_registriert(self) -> None:
         self.assertEqual(gf.GRUPPEN["markt-stadterhebung"][0], "AustrianLawLean/Gruppen/MarktStadtDaten.lean")
+
+
+# Echte Texte (RIS, Landesrecht konsolidiert, CC BY 4.0, abgerufen am 16. 12. 2026): Kurztitel, Fundstelle, Inkrafttreten, Langtitel, Präambel, Wortlaut (Absätze)
+GW_EICHGRABEN = ("Eichgraben", "LGBl. 1210/1-0", "1972-09-16", "Kundmachung der NÖ Landesregierung vom 22. Februar 1972 über die Verleihung eines Wappens und die Genehmigung der Gemeindefarben für die Gemeinde Eichgraben",
+                 None,
+                 ["Die Niederösterreichische Landesregierung hat mit Bescheid vom 22. Februar 1972, GZ. II/1-5040-1971, gemäß § 4 Abs. 1 der NÖ Gemeindeordnung, LGBl. Nr. 369/1965, der Gemeinde Eichgraben, politischer Bezirk St. Pölten, das nachstehend beschriebene Wappen verliehen:",
+                  "“Ein von Gold auf Grün schräglinks geteilter Schild, der in seinem vorderen Feld eine zweijochige naturfarbene gequaderte Brücke, in seinem rückwärtigen Feld ein goldenes Eichenblatt mit zwei Früchten zeigt.”",
+                  "Gleichzeitig wurden gemäß § 4 Abs. 4 der NÖ Gemeindeordnung die vom Gemeinderat der Gemeinde Eichgraben festgesetzten Gemeindefarben “Gelb-Grün” genehmigt."])
+GW_NEUMARKT = ("Neumarkt an der Ybbs", "LGBl. 1210/17-0", "1974-05-08", "Kundmachung der NÖ Landesregierung vom 26. Februar 1974 über die Bestätigung eines Wappens und die Feststellung der Gemeindefarben für die Marktgemeinde Neumarkt an der Ybbs",
+               None,
+               ["Die Niederösterreichische Landesregierung hat mit Bescheid vom 26. Februar 1974, GZ II/1-4548-1974, in sinngemäßer Anwendung des § 4 Abs. 1 der NÖ Gemeindeordnung 1973, LGBl. 1000–0, der Marktgemeinde Neumarkt an der Ybbs, politischer Bezirk Melk, das nachstehend beschriebene Wappen bestätigt.",
+                "Geteilt von Rot und Silber mit einem rotbezungten, golden bekrönten Löwen in gewechselten Farben.", "Die aus dem Wappen abgeleiteten Gemeindefarben sind “Rot-Weiß”."])
+GW_WULLERSDORF = ("Wullersdorf", "LGBl. 1210/19-0", "1974-08-17", "Kundmachung der NÖ Landesregierung vom 18. Juni 1974 über die Bestätigung und Besserung des Wappens und die Feststellung der Gemeindefarben für die Marktgemeinde Wullersdorf",
+                  None,
+                  ["Die Niederösterreichische Landesregierung hat mit Bescheid vom 18. Juni 1974, GZ II/1-3243/1-1974, in sinngemäßer Anwendung des § 4 Abs. 1 der NÖ Gemeindeordnung 1973, LGBl. 1000–0, das Wappenrecht der Marktgemeinde Wullersdorf, politischer Bezirk Hollabrunn, bestätigt und folgende Besserung des Wappens genehmigt:",
+                   "In Gold ein schwarzer rechtsgewendeter Adler mit einem von Blau auf Gold geteilten Brustschild.", "Die aus dem Wappen abgeleiteten Gemeindefarben sind “Blau-Gelb-Schwarz”."])
+GW_RABENSTEIN = ("Rabenstein an der Pielach", "LGBl. 1211/25-0", "1983-07-14", "Kundmachung der NÖ Landesregierung vom 10. Mai 1983 über die Änderung des Wappens und der Gemeindefarben für die Marktgemeinde Rabenstein an der Pielach",
+                 None,
+                 ["Die NÖ Landesregierung hat mit Bescheid vom 10. Mai 1983, II/1-M-419/1-83, gemäß § 4 Abs. 1 der NÖ Gemeindeordnung 1973, LGBl. 1000-4, der Marktgemeinde Rabenstein an der Pielach, Verwaltungsbezirk St. Pölten, das nachstehend beschriebene Gemeindewappen verliehen:",
+                  "“Ein gespaltener Schild, vorne in Rot ein silberner Balken, begleitet von einem linken silbernen Obereck, hinten in Gold auf naturfarbenen Felsen ein schwarzer Rabe.”",
+                  "Durch diese Verteilung wird das mit Bescheid der NÖ Landesregierung vom 14. April 1982, II/1-M-419-82, verliehene Gemeindewappen verbessert.",
+                  "Gleichzeitig wurden gemäß § 4 Abs. 3 der NÖ Gemeindeordnung die vom Gemeinderat der Gemeinde Rabenstein an der Pielach neu festgesetzten Gemeindefarben “Rot-Gelb” genehmigt."])
+GW_LANGAU = ("Langau", "LGBl. 1211/7-0", "1981-04-24", "Kundmachung der NÖ Landesregierung vom 24. März 1981 über die Verleihung eines Gemeindewappens an die Marktgemeinde Langau und die Genehmigung der Gemeindefarben",
+             None,
+             ["Die NÖ Landesregierung hat mit Bescheid vom 24. März 1981, II/1-183-81, der Marktgemeinde Langau gemäß § 4 Abs. 1 der NÖ Gemeindeordnung 1973, LGBl. 1000-2, das nachstehend beschriebene Wappen verliehen:",
+              "“In einem durch einen silbernen Wellenbalken von Rot auf Schwarz geteilten Schild, oben zwei aus der Schildesteilung wachsende zueinander gekehrte silberne Hellebarden, unten Schlägel und Eisen in Silber.”",
+              "Gleichzeitig wurden die sich daraus ergebenden Gemeindefarben “Rot-Weiß-Schwarz” gemäß § 4 Abs. 4 der NÖ Gemeindeordnung 1973 genehmigt."])
+GW_RAASDORF = ("Raasdorf", "LGBl. Nr. 56/2017", "2017-08-18", "Kundmachung über die Verleihung eines Gemeindewappens und die Genehmigung der Gemeindefarben für die Gemeinde Raasdorf",
+               "Die NÖ Landesregierung verlautbart gemäß § 4 Abs. 1 der NÖ Gemeindeordnung 1973, LGBl. 1000 in der Fassung LGBl. Nr. 96/2015:",
+               ["Die NÖ Landesregierung hat mit Bescheid vom 31. Juli 2017, Zl. IVW3-M-3084901/002-2017, gemäß § 4 Abs. 1 der NÖ Gemeindeordnung 1973, LGBl. 1000, der Gemeinde Raasdorf das nachstehend beschriebene Gemeindewappen verliehen:",
+                "„Über einem von Gold, worin ein schwarzer Steg, und Grün geteilten Schildfuß in Blau eine nach links gerichtete goldene Krümme.“",
+                "Gleichzeitig wurden gemäß § 4 Abs. 2 der NÖ Gemeindeordnung 1973, LGBl. 1000, die vom Gemeinderat der Gemeinde Raasdorf festgesetzten Gemeindefarben „Blau-Gelb-Grün“ genehmigt."])
+GW_MISTELBACH = ("Mistelbach", "LGBl. 1210/16-0", "1974-05-08", "Kundmachung der NÖ Landesregierung vom 26. Februar 1974 über die Verleihung eines Wappens für die Stadtgemeinde Mistelbach",
+                 None,
+                 ["Die Niederösterreichische Landesregierung hat mit Bescheid vom 26. Februar 1974, GZ II/1-4542-1974, gemäß § 4 Abs. 1 der NÖ Gemeindeordnung 1973, LGBl. 1000–0, der Stadtgemeinde Mistelbach, politischer Bezirk Mistelbach, das nachstehend beschriebene Wappen verliehen:",
+                  "“In einem goldenen Schild ein grüner dreistämmiger Mistelzweig.”"])
+GW_ASPANG_MARKT = ("Aspang-Markt", "LGBl. 1211/23-0", "1982-05-15", "Kundmachung der NÖ Landesregierung vom 23. März 1982 über die Genehmigung der Gemeindefarben für die Gemeinde Aspang-Markt",
+                   None,
+                   ["Die NÖ Landesregierung hat mit Bescheid vom 23. März 1982, II/1-M-352-82, gemäß § 4 Abs. 4 der NÖ Gemeindeordnung 1973, LGBl. 1000-4, die vom Gemeinderat der Gemeinde Aspang-Markt festgesetzten Gemeindefarben “Blau-Weiß” genehmigt."])
+GW_LGBL_RAASDORF = {("Niederösterreich", 56, 2017): [["LgblAuth", "2017-08-17", "LGBl. Nr. 56/2017 Stück 28"]]}
+GW_LGBLNO = [{"id": "LRNI_1972001", "titel": "Wappen Gemeindefarben Eichgraben", "gliederung": "1210/1-0", "ausgabe": "1972-09-15", "stueck": "63"},
+             {"id": "LRNI_1972002", "titel": "Wappen Gemeindefarben Anderswo", "gliederung": "1210/2-0", "ausgabe": "1972-09-22", "stueck": "22b"}]
+
+
+class GwQuelle(MsQuelle):
+    """Wie `MsQuelle`, mit Kundmachungen des Landes Niederösterreich aus echten Texten (Kopf `§ 0` und `Art. 1`; Gesetzesnummer 20000000 + laufende Nummer)."""
+
+    def __init__(self, *kundmachungen, lgbl=None, lgblno=None) -> None:
+        self._lgblno = lgblno if lgblno is not None else []
+        docs, bl = {}, {}
+        for i, (ort, fundstelle, inkraft, lang, praeambel, text) in enumerate(kundmachungen):
+            gnr, kopf, rumpf = str(20000000 + i), f"LNO4{i:07d}", f"LNO4{i + 5000:07d}"
+            titel = "Wappen Gemeindefarben " + ort
+            docs[f"Niederösterreich:{gnr}"] = [ms_doc(kopf, "§ 0", fundstelle, inkraft, titel, gnr), ms_doc(rumpf, "Art. 1", fundstelle, inkraft, titel, gnr)]
+            bl[kopf] = {"Langtitel": [lang, "StF: " + fundstelle]}
+            if praeambel:
+                bl[kopf]["Präambel/Promulgationsklausel"] = [praeambel]
+            bl[rumpf] = {"Text": text}
+        super().__init__(docs, bl, lgbl or {})
+
+    def lgblno_wappen(self) -> list[dict]:
+        return self._lgblno
+
+
+def gw_lesen(*kundmachungen, lgbl=None, lgblno=None, orte=None) -> tuple[list, list[str]]:
+    if lgblno is None:     # Standard: zu jeder Loseblatt-Fundstelle ein Treffer in LgblNO (Ausgabetag = Tag vor dem Inkrafttreten)
+        lgblno = []
+        for i, (ort, fundstelle, inkraft, *_rest) in enumerate(kundmachungen):
+            m = re.match(r"LGBl\. (\d+/\d+-\d+)$", fundstelle)
+            if m:
+                lgblno.append({"id": f"LRNI_{i:07d}", "titel": "Wappen Gemeindefarben " + ort, "gliederung": m.group(1),
+                               "ausgabe": (date.fromisoformat(inkraft) - timedelta(days=1)).isoformat(), "stueck": str(i + 1)})
+    q = GwQuelle(*kundmachungen, lgbl=lgbl, lgblno=lgblno)
+    offen: list[str] = []
+    return [gf.gw(q, gf.Eintrag(str(20000000 + i), "x", "Niederösterreich"), offen, orte) for i in range(len(kundmachungen))], offen
+
+
+class TestGemeindewappen(unittest.TestCase):
+    def test_verliehen_loseblatt(self) -> None:
+        (a,), offen = gw_lesen(GW_EICHGRABEN, lgblno=GW_LGBLNO)
+        self.assertEqual(offen, [])
+        self.assertEqual((a.titel, a.fundstelle, a.titel_tag, a.bescheid, a.organ), ("Wappen Gemeindefarben Eichgraben", ("lose", 1210, 1, 0), "1972-02-22", "1972-02-22", True))
+        self.assertEqual((a.gemeinde, a.bezeichnung, a.bezirk, a.wappen_akt, a.titel_akt), ("Eichgraben", "gemeinde", "St. Pölten", "verliehen", "verliehen"))
+        self.assertEqual(a.wappen_eingang, ("noe1965", 1, False))
+        self.assertEqual(a.farben_eingang, (None, 4, False), "ohne Jahr: nicht geraten")
+        self.assertEqual((a.farben, a.farben_akt, a.farben_gemeinderat), ("Gelb-Grün", "genehmigt", True))
+        self.assertTrue(a.beschreibung.startswith("Ein von Gold auf Grün") and a.beschreibung.endswith("zeigt."))
+        self.assertNotIn("“", a.beschreibung, "die Anführungszeichen des RIS sind weg")
+        self.assertEqual((a.kundmachung, a.kundmachung_beleg, a.stueck), ("1972-09-15", "RIS (LgblNO)", "63"), "Loseblatt: Ausgabetag und Stück aus dem Altbestand LgblNO")
+        self.assertEqual(a.inkraft, "1972-09-16")
+        self.assertEqual((a.ort, a.titel_vor), ("Eichgraben", "Wappen Gemeindefarben "))
+
+    def test_loseblatt_ohne_lgblno_treffer_ist_offen(self) -> None:
+        (a,), offen = gw_lesen(GW_EICHGRABEN, lgblno=[])
+        self.assertEqual((a.kundmachung, a.kundmachung_beleg, a.stueck), (None, None, None), "ohne Treffer: nie das Inkrafttreten an die Stelle des Ausgabetags")
+        self.assertTrue(any("kein Ausgabetag im RIS (LgblNO)" in o for o in offen), offen)
+        doppelt = GW_LGBLNO + [dict(GW_LGBLNO[0], id="LRNI_1972009")]
+        (a,), offen = gw_lesen(GW_EICHGRABEN, lgblno=doppelt)
+        self.assertIsNone(a.kundmachung)
+        self.assertTrue(any("mehrere Treffer" in o for o in offen), offen)
+
+    def test_stueck_mit_buchstabe(self) -> None:
+        anders = ("Anderswo", "LGBl. 1210/2-0", "1972-09-23", *GW_EICHGRABEN[3:])
+        anders = (anders[0], anders[1], anders[2], anders[3].replace("Eichgraben", "Anderswo"), None,
+                  [t.replace("Eichgraben", "Anderswo") for t in GW_EICHGRABEN[5]])
+        (a,), offen = gw_lesen(anders, lgblno=GW_LGBLNO)
+        self.assertEqual((a.kundmachung, a.stueck), ("1972-09-22", "22b"))
+        self.assertEqual(gf.lean_option_string(a.stueck), 'some "22b"')
+
+    def test_schliessendes_anfuehrungszeichen_vor_punkt(self) -> None:
+        zeilen = ["x", "„Ein Schild in Rot“.", "y"]
+        self.assertEqual(gf.gw_text(gf.gw_beschreibung(zeilen)), "Ein Schild in Rot.")
+        self.assertEqual(gf.gw_text(gf.gw_beschreibung(["x", "“Ein Schild in Rot.”", "y"])), "Ein Schild in Rot.")
+
+    def test_bestaetigt_und_gebessert(self) -> None:
+        (n, w), offen = gw_lesen(GW_NEUMARKT, GW_WULLERSDORF)
+        self.assertEqual(offen, [])
+        self.assertEqual((n.wappen_akt, n.titel_akt, n.farben_akt, n.farben, n.bezeichnung), ("bestaetigt", "bestaetigt", "abgeleitet", "Rot-Weiß", "markt"))
+        self.assertEqual(n.wappen_eingang, ("noe1973", 1, True), "in sinngemäßer Anwendung")
+        self.assertFalse(n.farben_gemeinderat)
+        self.assertEqual((w.wappen_akt, w.titel_akt, w.farben_akt, w.farben), ("bestaetigtGebessert", "bestaetigtGebessert", "abgeleitet", "Blau-Gelb-Schwarz"))
+        self.assertEqual(w.gemeinde, "Wullersdorf")
+
+    def test_vier_absaetze_und_titelart(self) -> None:
+        (r,), offen = gw_lesen(GW_RABENSTEIN)
+        self.assertEqual(offen, [])
+        self.assertEqual((r.wappen_akt, r.titel_akt), ("verliehen", "geaendert"), "Titel „Änderung“, Wortlaut „verliehen“: beides bleibt")
+        self.assertTrue(r.zusatz.startswith("Durch diese Verteilung"))
+        self.assertTrue(r.beschreibung.startswith("Ein gespaltener Schild"))
+        self.assertEqual((r.farben, r.farben_eingang), ("Rot-Gelb", (None, 3, False)))
+
+    def test_gemeinde_ohne_bezirk_und_farbensatz_ohne_gemeinderat(self) -> None:
+        (l,), offen = gw_lesen(GW_LANGAU)
+        self.assertEqual(offen, [])
+        self.assertEqual((l.gemeinde, l.bezeichnung, l.bezirk), ("Langau", "markt", None), "„gemäß § 4 …“ gehört nicht zum Namen der Gemeinde")
+        self.assertEqual((l.farben, l.farben_akt, l.farben_gemeinderat), ("Rot-Weiß-Schwarz", "genehmigt", False), "der Wortlaut nennt den Gemeinderat nicht")
+        self.assertEqual(l.farben_eingang, ("noe1973", 4, False))
+
+    def test_kundmachung_aus_dem_ris(self) -> None:
+        (r,), offen = gw_lesen(GW_RAASDORF, lgbl=GW_LGBL_RAASDORF)
+        self.assertEqual(offen, [])
+        self.assertEqual((r.fundstelle, r.kundmachung, r.kundmachung_beleg, r.bescheid, r.titel_tag), (("nr", 56, 2017, None), "2017-08-17", "RIS (LgblAuth)", "2017-07-31", None))
+        self.assertEqual(r.kund_eingang, ("noe1973", 1, False), "der Eingang steht in der Präambel des Kopfs")
+        self.assertEqual(r.inkraft, "2017-08-18")
+        # kein Tag im RIS: nicht das Inkrafttreten an dessen Stelle
+        (r,), _ = gw_lesen(GW_RAASDORF)
+        self.assertEqual((r.kundmachung, r.kundmachung_beleg), (None, None))
+
+    def test_nur_wappen_und_nur_farben(self) -> None:
+        (m, a), offen = gw_lesen(GW_MISTELBACH, GW_ASPANG_MARKT)
+        self.assertEqual(offen, [])
+        self.assertEqual((m.wappen_akt, m.titel_akt, m.farben, m.farben_akt, m.bezeichnung, m.bezirk), ("verliehen", "verliehen", None, None, "stadt", "Mistelbach"))
+        self.assertEqual(m.beschreibung, "In einem goldenen Schild ein grüner dreistämmiger Mistelzweig.")
+        self.assertEqual((a.wappen_akt, a.wappen_eingang, a.beschreibung, a.farben, a.farben_akt, a.farben_gemeinderat), (None, None, None, "Blau-Weiß", "genehmigt", True))
+        self.assertEqual(a.farben_eingang, ("noe1973", 4, False))
+
+    def test_umbenennung_wird_erfasst(self) -> None:
+        namen = ("Weißenkirchen an der Perschling", "LGBl. 1210/99-0", "1980-01-01", "Kundmachung der NÖ Landesregierung vom 22. Februar 1972 über die Verleihung eines Wappens und die Genehmigung der Gemeindefarben für die Gemeinde Weißenkirchen an der Perschling")
+        namen = namen + (None, [t.replace("Eichgraben", "Weißenkirchen an der Perschling").replace("St. Pölten", "St. Pölten") for t in GW_EICHGRABEN[5]])
+        with mock.patch.object(gf, "gw_gemeinde_status", lambda o, ort, g: "umbenannt"):
+            (a,), offen = gw_lesen(namen, orte=object())
+        self.assertEqual((a.gemeinde_status, a.umbenennung), ("umbenannt", ("Perschling", 108, 2015, "2015-12-01")))
+        with mock.patch.object(gf, "gw_gemeinde_status", lambda o, ort, g: "heute"):
+            (a,), offen = gw_lesen(namen, orte=object())
+        self.assertIsNone(a.umbenennung)
+        self.assertTrue(any("Umbenennung in der Tafel" in o for o in offen), offen)
+        text = gf.lean_gw_umbenennung(("Perschling", 108, 2015, "2015-12-01"))
+        self.assertEqual(text, 'some ⟨"Perschling", 108, 2015, ⟨2015, 12, 1⟩⟩')
+        self.assertEqual(gf.lean_gw_umbenennung(None), "none")
+
+    def test_nicht_geraten(self) -> None:
+        kaputt = ("Nirgendwo", "LGBl. 1210/99-0", "1980-01-01", "Kundmachung etwas anderes", None, ["Ein Satz, den kein Muster trifft."])
+        (k,), offen = gw_lesen(kaputt)
+        self.assertEqual((k.gemeinde, k.bezeichnung, k.wappen_akt, k.bescheid, k.beschreibung, k.farben, k.wappen_eingang), ("Nirgendwo", None, None, None, None, None, None))
+        self.assertTrue(any("Wortlaut hat 1 Absätze" in o for o in offen), offen)
+        self.assertTrue(any("Gemeinde im Wortlaut nicht gelesen" in o for o in offen), offen)
+        self.assertTrue(any("Art des Wappenakts" in o for o in offen), offen)
+
+    def test_fundstelle_unbekannt(self) -> None:
+        (k,), offen = gw_lesen(("Nirgendwo", "LGBl. Sonderform", "1980-01-01", "x", None, GW_EICHGRABEN[5]))
+        self.assertIsNone(k.fundstelle)
+        self.assertTrue(any("Fundstelle nicht gelesen" in o for o in offen), offen)
+
+    def test_gemeindestatus(self) -> None:
+        with mock.patch.object(gf, "gw_gemeinde_status", lambda o, ort, g: {"Eichgraben": "heute", "Neudorf": "frueher"}.get(g, "unbekannt")):
+            (a,), _ = gw_lesen(GW_EICHGRABEN, orte=object())
+        self.assertEqual(a.gemeinde_status, "heute")
+        (a,), _ = gw_lesen(GW_EICHGRABEN)
+        self.assertEqual(a.gemeinde_status, "unbekannt", "ohne Gemeindeliste nie geraten")
+
+    def test_ort_und_zahl(self) -> None:
+        self.assertEqual(gf.gw_titel_teile("Wappen Gemeindefarben Eichgraben"), ("Wappen Gemeindefarben ", "Eichgraben"))
+        self.assertEqual(gf.gw_titel_teile("Wappen Mistelbach"), ("Wappen ", "Mistelbach"))
+        self.assertEqual(gf.gw_titel_teile("Gemeindefarben Neustadtl an der Donau"), ("Gemeindefarben ", "Neustadtl an der Donau"))
+        self.assertEqual(gf.gw_titel_teile("gebessertes Gemeindewappen Glinzendorf"), ("gebessertes Gemeindewappen ", "Glinzendorf"))
+        self.assertEqual(gf.gw_titel_teile("Anderer Titel"), ("", "Anderer Titel"))
+        self.assertEqual(gf.gw_zahl(""), 0)
+        self.assertEqual(gf.gw_zahl("a"), ord("a") + 1)
+        self.assertEqual(gf.gw_zahl("ab"), (ord("a") + 1) * 1114112 + ord("b") + 1)
+        self.assertNotEqual(gf.gw_zahl("ab"), gf.gw_zahl("ba"))
+
+    def test_lean_ausgabe(self) -> None:
+        q = GwQuelle(GW_EICHGRABEN, GW_RAASDORF, lgbl=GW_LGBL_RAASDORF, lgblno=GW_LGBLNO)
+        eintraege = [gf.Eintrag("20000000", "x", "Niederösterreich"), gf.Eintrag("20000001", "x", "Niederösterreich")]
+        with mock.patch.object(gf, "eintraege", lambda gid, root=gf.ROOT: eintraege):
+            text = gf.gemeindewappen_lean(q, [])
+        self.assertIn("import AustrianLawLean.Gruppen.Gemeindewappen", text)
+        self.assertIn("def daten : List Kundmachung := [", text)
+        self.assertIn('titel := "Wappen Gemeindefarben Eichgraben", titelVor := "Wappen Gemeindefarben ", ort := "Eichgraben", ortNr := ', text)
+        self.assertIn("fundstelle := some (.lose 1210 1 0), titelTag := some ⟨1972, 2, 22⟩, bescheid := some ⟨1972, 2, 22⟩, organ := true,", text)
+        self.assertIn("fundstelle := some (.nummer 56 2017), titelTag := none, bescheid := some ⟨2017, 7, 31⟩, organ := true,", text)
+        self.assertIn('kundmachung := some ⟨2017, 8, 17⟩, kundmachungBeleg := some "RIS (LgblAuth)", stueck := none, inkraft := some ⟨2017, 8, 18⟩,', text)
+        self.assertIn('kundmachung := some ⟨1972, 9, 15⟩, kundmachungBeleg := some "RIS (LgblNO)", stueck := some "63", inkraft := some ⟨1972, 9, 16⟩,', text)
+        self.assertIn("wappenEingang := some ⟨some .noe1965, some 1, false⟩", text)
+        self.assertIn("farbenEingang := some ⟨none, some 4, false⟩", text)
+        self.assertIn('farben := some "Gelb-Grün"', text)
+        self.assertNotIn("“", text.split("def daten")[1])
+        self.assertIn('bezirk := some "St. Pölten"', text, "der Punkt der Abkürzung beendet den Bezirk nicht")
+        self.assertLess(text.index("Eichgraben"), text.index("Raasdorf"), "nach dem Tag des Bescheids geordnet")
+
+    def test_registriert(self) -> None:
+        self.assertEqual(gf.GRUPPEN["gemeindewappen-noe"][0], "AustrianLawLean/Gruppen/GemeindewappenDaten.lean")
 
 
 class TestSpeicher(unittest.TestCase):

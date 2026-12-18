@@ -1517,6 +1517,9 @@ import AustrianLawLean.Gruppen.AkademischeGrade
 import AustrianLawLean.Gruppen.AkademischeGradeDaten
 import AustrianLawLean.Gruppen.AkademischeGradePruefung
 import AustrianLawLean.Gruppen.Fundstelle
+import AustrianLawLean.Gruppen.Gemeindewappen
+import AustrianLawLean.Gruppen.GemeindewappenDaten
+import AustrianLawLean.Gruppen.GemeindewappenPruefung
 import AustrianLawLean.Gruppen.Kaufkraftzulagen
 import AustrianLawLean.Gruppen.KaufkraftzulagenDaten
 import AustrianLawLean.Gruppen.KaufkraftzulagenPruefung
