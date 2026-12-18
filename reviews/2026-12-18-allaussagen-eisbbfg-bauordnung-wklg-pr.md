@@ -122,3 +122,7 @@ Review: `reviews/2026-12-18-pr1171-review.md`. Behoben im Review-Commit: Burgenl
 Rundung über 100 Cent als Lesart mit Beispiel (110 Cent ergeben 100, wörtlich 150), `hoehe_seite_ohne_einfluss` und
 `zustimmung_am_fristende` nicht mehr in den Modultabellen, eigene Wörter in ‚…‘, `stand/` über `integrieren.py --eintraege`, Lesart
 des Fristendes im Docstring von `ausgang`. Offen: Fristende ohne Verschiebung nach § 33 Abs 2 AVG (Issue folgt).
+
+## Gate (18. 12. 2026)
+
+Volles Gate auf 5ecee5db (mit origin/main 4db15fff): alle Spalten 0 außer zitate=1 (19 VwGH-Zitate in `WKlG/Bebauung.lean` und `WKlG/Verfahren.lean` in „…“ statt »…«). Nach der Umstellung auf »…« `verify/zitate_gate.py` grün (Exit 0), `lake build` der beiden WKlG-Module grün.
