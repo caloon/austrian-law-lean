@@ -2340,6 +2340,223 @@ class TestStrassenverlauf(unittest.TestCase):
         self.assertEqual(f("", ["Die Unterlagen liegen bei der Gemeinde Vösendorf zur Einsicht auf."]), [])
 
 
+# Echte Texte (RIS, Bundesrecht konsolidiert und Stücke des Bundesgesetzblatts, CC BY 4.0, abgerufen am 18. 12. 2026): Kundmachungen zum ADR
+ADR_LANG_120 = ("Kundmachung des Bundesministers für öffentliche Wirtschaft und Verkehr vom 26. Jänner 1990 betreffend den Widerruf der Vereinbarung zwischen dem Minister für Verkehr des Vereinigten Königreiches "
+                "und dem Bundesminister für Verkehr der Republik Österreich gemäß Randnummer 2010 des ADR über die Verpackung von Stoffen der Ziffer 3(a) der Klasse 1a<br/>StF: BGBl. Nr. 120/1990")
+ADR_KT_120 = "ADR - Verpackung von Stoffen der Z 3(a) der Kl. 1a - Widerruf"
+ADR_KOPF_120 = ("ADR - Verpackung von Stoffen der Z 3(a) der Kl. 1a - Widerruf BGBl. Nr. 120/1990 07.03.1990 Kundmachung des Bundesministers für öffentliche Wirtschaft und Verkehr vom 26. Jänner 1990 betreffend "
+                "den Widerruf der Vereinbarung zwischen dem Minister für Verkehr des Vereinigten Königreiches und dem Bundesminister für Verkehr der Republik Österreich gemäß Randnummer 2010 des ADR über die "
+                "Verpackung von Stoffen der Ziffer 3(a) der Klasse 1a StF: BGBl. Nr. 120/1990 Gemäß § 2 Abs. 2 des Bundesgesetzes über das Bundesgesetzblatt 1985, BGBl. Nr. 200, wird kundgemacht:")
+ADR_ART1_120 = ("ADR - Verpackung von Stoffen der Z 3(a) der Kl. 1a - Widerruf BGBl. Nr. 120/1990 Art. 1 07.03.1990 Die Vereinbarung zwischen dem Minister für Verkehr des Vereinigten Königreiches und dem Bundesminister "
+                "für Verkehr der Republik Österreich gemäß Randnummer 2010 des ADR über die Verpackung von Stoffen der Ziffer 3(a) der Klasse 1a *1) wurde mit Schreiben vom 30. November 1989, Zl. DGB 13/3/002, "
+                "DGB 13/3/066, seitens des Vereinigten Königreiches widerrufen. Das Bundesministerium für öffentliche Wirtschaft und Verkehr hat den Eingang des Widerrufes am 11. Dezember 1989 bestätigt; die "
+                "Vereinbarung ist demgemäß mit diesem Datum außer Kraft getreten. _____________________________________________________________________ *1) Kundgemacht in BGBl. Nr. 489/1977")
+ADR_STUECK_120 = ("P . b . b . Erscheinungsort Wien, Verlagspostamt 1030 Wien 1601 BUNDESGESETZBLATT FÜR DIE REPUBLIK ÖSTERREICH Jahrgang 1990 Ausgegeben am 6. März 1990 51. Stück 1 2 0 . Kundmachung: Widerruf der "
+                  "Vereinbarung zwischen dem Minister für Verkehr des Vereinigten Königreiches und dem Bundesminister für Verkehr der Republik Österreich gemäß Randnummer 2010 des ADR über die Verpackung "
+                  "120. Kundmachung des Bundesministers für öffentliche Wirtschaft und Verkehr vom 26. Jänner 1990 betreffend den Widerruf der Vereinbarung zwischen dem Minister für Verkehr des Vereinigten "
+                  "Königreiches und dem Bundesminister für Verkehr der Republik Österreich gemäß Randnummer 2010 des ADR über die Verpackung von Stoffen der Ziffer 3 (a) der Klasse 1 a")
+ADR_ART1_OBSOLET = ("ADR - Beförderung von Peressigsäure mit höchstens 40% - Widerruf BGBl. Nr. 262/1993 Art. 1 23.04.1993 Die Vereinbarung zwischen dem Bundesminister für öffentliche Wirtschaft und Verkehr der Republik "
+                    "Österreich und dem Minister für Verkehr des Vereinigten Königreiches nach Rn. 2010 des ADR über die Beförderung von Peressigsäure mit höchstens 40% Peressigsäure in Kombinationsverpackungen "
+                    "(Kunststoff) (BGBl. Nr. 542/1989) ist aufgrund der mit 1. Jänner 1993 in Kraft getretenen Änderungen der Anlage A und B des Europäischen Übereinkommens über die internationale Beförderung "
+                    "gefährlicher Güter auf der Straße (ADR) *1) obsolet und nach Herstellung des beiderseitigen Einvernehmens mit diesem Tag widerrufen worden. "
+                    "--------------------------------------------------------------------- *1) Kundgemacht in BGBl. Nr. 164/1993")
+ADR_ART1_OBSOLET_SCHREIBEN = ("ADR - Vereinbarung gem. Rn. 2010 und 10 602 BGBl. Nr. 232/1996 Art. 1 22.05.1996 Die Vereinbarung zwischen dem Bundesminister für Verkehr der Bundesrepublik Deutschland und dem Bundesminister für Verkehr der "
+                              "Republik Österreich gemäß Rn. 2010 und 10 602 des ADR (BGBl. Nr. 414/1978) wurde auf Grund der mit 1. Jänner 1995 in Kraft getretenen Änderungen der Anlage A und B zum Europäischen Übereinkommen "
+                              "über die internationale Beförderung gefährlicher Güter auf der Straße (ADR) *1) seitens der Bundesrepublik Deutschland mit Schreiben A 13/27.20.71-21 (16, 133) vom 18. März 1996 für obsolet "
+                              "erklärt. Das Bundesministerium für öffentliche Wirtschaft und Verkehr hat am 21. März 1996 diesem Widerruf zugestimmt; die Vereinbarung ist demgemäß mit diesem Datum außer Kraft getreten. "
+                              "--------------------------------------------------------------------- *1) Kundgemacht in BGBl. Nr. 357/1995")
+ADR_ART1_ZWEI = ("ADR - Widerruf von zwei Vereinbarungen BGBl. Nr. 475/1993 Art. 1 17.07.1993 Gemäß § 2 Abs. 2 des Bundesgesetzes über das Bundesgesetzblatt 1985, BGBl. Nr. 200, wird kundgemacht: Die Vereinbarungen zwischen "
+                 "dem Bundesminister für öffentliche Wirtschaft und Verkehr der Republik Österreich und dem Verkehrsminister der Volksrepublik Polen nach Rn. 2010 des ADR 1. über die Beförderung von Peressigsäure in "
+                 "unterschiedlichen Zusammensetzungen (BGBl. Nr. 564/1989), 2. über die Beförderung von Peressigsäure mit höchstens 40% Peressigsäure in Kombinationsverpackungen (Kunststoff) (BGBl. Nr. 565/1989) "
+                 "sind auf Grund der mit 1. Jänner 1993 in Kraft getreten Änderungen der Anlage A und B des Europäischen Übereinkommens über die internationale Beförderung gefährlicher Güter auf der Straße (ADR) *) "
+                 "obsolet und nach Herstellung des beiderseitigen Einvernehmens mit diesem Tag widerrufen worden. __________________ *) Kundgemacht in BGBl. Nr. 164/1993")
+ADR_ART1_LISTE = ("Die Vereinbarungen nach Rn. 2010 des ADR über Verpackungen für Stoffe der Klasse 8, Ziffer 7a) zwischen dem Bundesminister für öffentliche Wirtschaft und Verkehr der Republik Österreich und "
+                  "- der für das ADR zuständigen Behörde des Vereinigten Königreiches (BGBl. Nr. 17/1995) - der für das ADR zuständigen Behörde der Slowakei, Belgiens, Schwedens, Norwegens sowie der Schweiz "
+                  "(BGBl. Nr. 589/1995) und - der für das ADR zuständigen Behörde der Italienischen Republik (BGBl. Nr. 650/1995), sind auf Grund der mit 1. Jänner 1997 in Kraft getretenen Änderungen der Anlage "
+                  "A und B zum Europäischen Übereinkommen über die internationale Beförderung gefährlicher Güter auf der Straße (ADR) *1) obsolet und nach Herstellung des beiderseitigen Einvernehmens mit diesem "
+                  "Tag widerrufen worden. --------------------------------------------------------------------- *1) Kundgemacht in BGBl. III Nr. 22/1997")
+ADR_ART1_ZUSTIMMUNG = ("Die Vereinbarung zwischen, dem Bundesminister für Verkehr der Republik Österreich und dem Verkehrsminister des Königreiches Norwegen nach Rn. 2010 des ADR über die Beförderung von Barium- und "
+                       "Bleiverbindungen der Klasse 6.1, Ziffern 71 und 72, in flexiblen Schüttgutbehältern *1) wurde mit Schreiben des Bundesministeriums für öffentliche Wirtschaft und Verkehr vom 10. Juli 1990, "
+                       "Zl. 151.048/1- I/5-90, seitens der Republik Österreich widerrufen. Die für das ADR zuständige Behörde Norwegens hat am 17. September 1990 dem Widerruf zugestimmt; die Vereinbarung ist demgemäß mit "
+                       "diesem Datum außer Kraft getreten. --------------------------------------------------------------------- *1) Kundgemacht in BGBl. Nr. 464/1981")
+ADR_KOPF_M361 = ("ADR – Beförderung gefährlicher Güter in gebrauchten Gegenständen, Maschinen oder Geräten BGBl. III Nr. 41/2025 Vertrag – Multilateral § 0 26.03.2025 31.12.2026 07.03.2025 99/03 Kraftfahrrecht "
+                 "(Übersetzung) Multilaterale Vereinbarung M361 nach Abschnitt 1.5.1 ADR über die Beförderung gefährlicher Güter in gebrauchten Gegenständen, Maschinen oder Geräten StF: BGBl. III Nr. 41/2025 "
+                 "BGBl. III Nr. 179/2025 (K – Geltungsbereich) BGBl. III Nr. 216/2025 (K – Geltungsbereich) BGBl. III Nr. 50/2026 (K – Geltungsbereich) *Dänemark III 216/2025 *Deutschland III 41/2025 "
+                 "*Italien III 50/2026 *Niederlande III 179/2025 *Polen III 179/2025 *Ungarn III 179/2025 Die Vereinbarung wurde von Österreich am 7. März 2025 und von Deutschland am 16. Dezember 2024 "
+                 "unterzeichnet. 06.05.2026 20012860 NOR40269012")
+ADR_ART1_M361 = ("ADR – Beförderung gefährlicher Güter in gebrauchten Gegenständen, Maschinen oder Geräten BGBl. III Nr. 41/2025 Vertrag – Multilateral Art. 1 26.03.2025 31.12.2026 99/03 Kraftfahrrecht 3) Eine Kopie "
+                 "dieser Vereinbarung ist in der Beförderungseinheit mitzuführen. 4) Diese Vereinbarung gilt bis zum 31. Dezember 2026 für Beförderungen in den Hoheitsgebieten der ADR-Vertragsparteien, die diese "
+                 "Vereinbarung unterzeichnet haben. 26.03.2025 20012860 NOR40269011")
+ADR_KOPF_M76 = ("ADR - Multilaterale Vereinbarung M76 BGBl. III Nr. 143/1998 Vertrag – Multilateral § 0 01.10.1998 Multilaterale Vereinbarung M76 nach Rn. 10 602 des ADR betreffend die Beförderung von Stoffen *Belgien III 143/1998 "
+                "*Deutschland III 54/1999 *Frankreich III 143/1998 *Tschechische R III 57/1997 Die Vereinbarung wurde von Österreich am 3. September 1998 unterzeichnet. Weiters haben die Vereinbarung "
+                "unterzeichnet: ADR-Vertragsparteien: Datum der Unterzeichnung: Frankreich 15. Juli 1998 Belgien 28. August 1998 e-rk3")
+ADR_M368_ART1 = "8 Geltung Diese Vereinbarung gilt für Beförderungen auf den Hoheitsgebieten der ADR-Vertragsparteien, welche die Vereinbarung unterzeichnet haben, ab ihrer Unterzeichnung, jedoch frühestens ab 21. September 2025 bis zum 20. September 2030. Wird sie vorher widerrufen"
+ADR_STUECK_46 = ("P. b. b. Erscheinungsort Wien, Verlagspostamt 1030 Wien 143 BUNDESGESETZBLATT FÜR DIE REPUBLIK ÖSTERREICH Jahrgang 1996 Ausgegeben am 6. Februar 1996 15. Stück $%  Vereinbarung zwischen der für das ADR "
+                 "zuständigen Behörde der Schweiz und der Slowakischen Republik und dem Bundesminister für öffentliche Wirtschaft und Verkehr der Republik Österreich gemäß Rn. 10 602 ADR betreffend die Bauweise "
+                 "des zylindrischen Teils des Tanks")
+ADR_STUECK_410 = ("3593 Jahrgang 1994 Ausgegeben am 27 Mai 1994 119. Stück 405. Kundmachung: Geltungsbereich des Europäischen Übereinkommens zum Schutz des archäologischen Erbes 410. Kundmachung: Widerruf der Vereinbarung "
+                  "zwischen dem Bundesminister für Verkehr der Bundesrepublik Deutschland und dem Bundesminister für öffentliche Wirtschaft und Verkehr der Republik Österreich nach Rn. 2010 des ADR über die Beförderung "
+                  "von festen selbstentzündungsfähigen metallhaltigen Katalysatoren 410. Kundmachung des Bundesministers für öffentliche Wirtschaft und Verkehr betreffend den Widerruf der Vereinbarung zwischen")
+
+
+class AdrQuelle(FakeQuelle):
+    def __init__(self, docs, texte, stuecke=None, bgbl=None, normen=None) -> None:
+        super().__init__(docs, texte, bgbl, normen)
+        self._stuecke = stuecke or {}
+
+
+def adr_k_120() -> AdrQuelle:
+    d0 = fake_doc("NOR1", "§ 0", "BGBl. Nr. 120/1990", "1990-03-07", ADR_KT_120, ADR_LANG_120, "10011935")
+    d1 = fake_doc("NOR2", "Art. 1", "BGBl. Nr. 120/1990", "1990-03-07", ADR_KT_120, "", "10011935")
+    return AdrQuelle({"10011935": [d0, d1]}, {"NOR1": ADR_KOPF_120, "NOR2": ADR_ART1_120}, stuecke={(120, 1990, ""): ADR_STUECK_120})
+
+
+class TestAdr(unittest.TestCase):
+    def test_widerruf_mit_schreiben(self) -> None:
+        offen: list[str] = []
+        a = gf.adr(adr_k_120(), gf.Eintrag("10011935", "x"), offen)
+        self.assertEqual((a.typ, a.fund, a.art, a.inkraft, a.ausgabe, a.ausgabe_beleg), ("K", ("", 120, 1990), "widerruf", "1990-03-07", "1990-03-06", "bgblPdf"))
+        self.assertEqual((a.stelle, a.datiert, a.eingang), ("öffentliche Wirtschaft und Verkehr", "1990-01-26", (2, 2, None, 1985)))
+        self.assertEqual((a.seite, a.schreiben, a.ausser_kraft, a.grundlage), ("andere", "1989-11-30", "1989-12-11", ["Rn. 2010"]))
+        self.assertEqual((a.staaten, a.widerrufene, a.fussnote, a.zahl_titel), (["Vereinigtes Königreich", "Österreich"], [("", 489, 1977)], ("", 489, 1977), None))
+        self.assertEqual(offen, [])
+
+    def test_ohne_stueck_ist_offen(self) -> None:
+        q = adr_k_120()
+        q._stuecke = {}
+        offen: list[str] = []
+        a = gf.adr(q, gf.Eintrag("10011935", "x"), offen)
+        self.assertIsNone(a.ausgabe)
+        self.assertTrue(any("Ausgabedatum" in o for o in offen))
+
+    def test_obsolet_einzeln(self) -> None:
+        b = gf.vf_koerper(ADR_ART1_OBSOLET, "Art. 1")                                                                   # der Wortlaut ohne Kopfzeile, wie `adr` ihn liest
+        self.assertEqual(gf.adr_ausser_kraft(b), "1993-01-01")
+        self.assertIsNone(gf.adr_schreiben(b))
+        self.assertEqual(gf.adr_seite(b), "obsolet")
+        self.assertEqual(gf.adr_widerrufene(b, ("", 164, 1993), "obsolet"), [("", 542, 1989)])                        # nicht die Fußnote (die Änderung des ADR)
+        self.assertEqual(gf.adr_rn(b), ["Rn. 2010"])
+
+    def test_obsolet_mit_schreiben_ist_andere_seite(self) -> None:
+        # BGBl. Nr. 232/1996: ‚für obsolet erklärt‘ seitens Deutschlands mit Schreiben und Zustimmung des Ministeriums: ein Widerruf durch die andere Seite, nicht ‚obsolet‘ ohne Schreiben (Review 18. 12. 2026)
+        b = gf.vf_koerper(ADR_ART1_OBSOLET_SCHREIBEN, "Art. 1")
+        self.assertEqual(gf.adr_seite(b), "andere")
+        self.assertEqual(gf.adr_schreiben(b), "1996-03-18")
+        self.assertEqual(gf.adr_ausser_kraft(b), "1996-03-21")
+        self.assertEqual(gf.adr_widerrufene(b, ("", 357, 1995), "obsolet"), [("", 414, 1978)])
+        self.assertEqual(gf.adr_seite(gf.vf_koerper(ADR_ART1_OBSOLET, "Art. 1")), "obsolet")            # ohne Schreiben bleibt es ‚obsolet‘
+
+    def test_obsolet_mehrere_und_tippfehler(self) -> None:
+        # „in Kraft getreten Änderungen“ (ohne ‚n‘) im Text des RIS
+        b = gf.vf_koerper(ADR_ART1_ZWEI, "Art. 1")
+        self.assertEqual(gf.adr_ausser_kraft(b), "1993-01-01")
+        self.assertEqual(gf.adr_widerrufene(b, None, "obsolet"), [("", 564, 1989), ("", 565, 1989)])
+        self.assertEqual(gf.adr_zwischen(b.split("kundgemacht: ", 1)[1]), ["Österreich", "Polen"])
+        self.assertEqual(gf.ADR_EINGANG.search(b).group("j"), "1985")                                                    # der Eingang steht hier im Art. 1
+
+    def test_aufzaehlung_mit_strichen(self) -> None:
+        self.assertEqual(gf.adr_widerrufene(ADR_ART1_LISTE, None, "obsolet"), [("", 17, 1995), ("", 589, 1995), ("", 650, 1995)])
+        self.assertEqual(gf.adr_rn(ADR_ART1_LISTE), ["Rn. 2010"])
+        self.assertIsNone(gf.adr_zwischen(ADR_ART1_LISTE))                                                               # keine Staaten sicher: nichts raten
+
+    def test_zustimmung_und_komma(self) -> None:
+        self.assertEqual(gf.adr_schreiben(ADR_ART1_ZUSTIMMUNG), "1990-07-10")
+        self.assertEqual(gf.adr_ausser_kraft(ADR_ART1_ZUSTIMMUNG), "1990-09-17")
+        self.assertEqual(gf.adr_seite(ADR_ART1_ZUSTIMMUNG), "oesterreich")
+        self.assertEqual(gf.adr_zwischen(ADR_ART1_ZUSTIMMUNG), ["Österreich", "Norwegen"])                                # „zwischen, dem Bundesminister“
+        self.assertEqual(gf.adr_widerrufene(ADR_ART1_ZUSTIMMUNG, ("", 464, 1981), "widerruf"), [("", 464, 1981)])        # die Fundstelle steht nur in der Fußnote
+
+    def test_wirksamkeit_vor_bestaetigung(self) -> None:
+        self.assertEqual(gf.adr_ausser_kraft("… wurde widerrufen. Das Ministerium hat diesen Widerruf mit Wirksamkeit vom 12. Februar 1992 bestätigt; die Vereinbarung ist demgemäß mit diesem Datum außer Kraft getreten."), "1992-02-12")
+        self.assertIsNone(gf.adr_ausser_kraft("Die Vereinbarung wurde widerrufen."))
+
+    def test_eingang_mit_ziffer_und_tippfehler(self) -> None:
+        m = gf.ADR_EINGANG.search("Gemäß § 2 Abs. 5 Z 5 des Bundesgesetzes über das Bundesgesetzblatt 1996 (BGBlG), BGBl. Nr. 660, wird kundgemacht:")
+        self.assertEqual((m.group("p"), m.group("a"), m.group("z"), m.group("j")), ("2", "5", "5", "1996"))
+        m = gf.ADR_EINGANG.search("Gemäß § 2 Abs. 2 des Bundesgesetzes über das Bundesgesetzblatt 1983, BGBl. Nr. 200, wird kundgemacht:")     # BGBl. Nr. 585/1990 im RIS
+        self.assertEqual((m.group("z"), m.group("j")), (None, "1983"))
+        self.assertEqual(gf.ADR_DATIERT.match(ADR_LANG_120).group("t"), "26")
+        self.assertIsNone(gf.ADR_DATIERT.match("Kundmachung des Bundesministers für Verkehr betreffend Widerruf der Vereinbarung zur ADR-Novelle vom 1. Jänner 1990"))   # das Datum der Novelle ist nicht das der Kundmachung
+
+    def test_sondervereinbarung(self) -> None:
+        d0 = fake_doc("NOR1", "§ 0", "BGBl. III Nr. 41/2025", "2025-03-26", "ADR – Beförderung gefährlicher Güter in gebrauchten Gegenständen, Maschinen oder Geräten",
+                      "(Übersetzung)<br/>Multilaterale Vereinbarung M361 nach Abschnitt 1.5.1 ADR über die Beförderung gefährlicher Güter in gebrauchten Gegenständen, Maschinen oder Geräten<br/>StF: BGBl. III Nr. 41/2025",
+                      "20012860")
+        d0["Data"]["Metadaten"]["Bundesrecht"]["BrKons"]["Ausserkrafttretensdatum"] = "2026-12-31"
+        d1 = fake_doc("NOR2", "Art. 1", "BGBl. III Nr. 41/2025", "2025-03-26", "ADR – x", "", "20012860")
+        q = AdrQuelle({"20012860": [d0, d1]}, {"NOR1": ADR_KOPF_M361, "NOR2": ADR_ART1_M361}, bgbl={("41", 2025): {"Ausgabedatum": "2025-03-25"}})
+        offen: list[str] = []
+        a = gf.adr(q, gf.Eintrag("20012860", "x"), offen)
+        self.assertEqual((a.typ, a.art, a.fund, a.nummer, a.grundlage), ("Vertrag", "vereinbarung", ("III", 41, 2025), "M361", ["Abschnitt 1.5.1"]))
+        self.assertEqual((a.ausgabe, a.ausgabe_beleg, a.ausser_ris, a.geltung_bis), ("2025-03-25", "bgblAuth", "2026-12-31", "2026-12-31"))
+        self.assertEqual((a.unterzeichnet, a.unterzeichner), ("2025-03-07", [("Deutschland", "2024-12-16")]))
+        self.assertEqual(a.beitritte[1], ("Deutschland", ("III", 41, 2025)))
+        self.assertEqual(len(a.beitritte), 6)
+        self.assertEqual(offen, [])
+
+    def test_kopf_beitritte_unterzeichnung(self) -> None:
+        self.assertEqual(gf.adr_kopf_staaten(ADR_KOPF_M76),
+                         [("Belgien", ("III", 143, 1998)), ("Deutschland", ("III", 54, 1999)), ("Frankreich", ("III", 143, 1998)), ("Tschechische Republik", ("III", 57, 1997))])   # ‚Tschechische R‘ gekürzt im RIS
+        self.assertEqual(gf.adr_unterzeichnung(ADR_KOPF_M76), ("1998-09-03", [("Frankreich", "1998-07-15"), ("Belgien", "1998-08-28")]))
+        self.assertEqual(gf.adr_rn("Multilaterale Vereinbarung M76 nach Rn. 10 602 des ADR betreffend die Beförderung"), ["Rn. 10602"])
+        self.assertEqual(gf.adr_rn("VEREINBARUNG zwischen … nach Rn. 2010 und 10 602 des ADR betreffend"), ["Rn. 2010", "Rn. 10602"])
+        self.assertEqual(gf.adr_unterzeichnung("Die Vereinbarung wurde von Österreich am 7. März 2025 und von Deutschland am 16. Dezember 2024 unterzeichnet."), ("2025-03-07", [("Deutschland", "2024-12-16")]))
+        self.assertEqual(gf.adr_unterzeichnung("Die gegenständliche Vereinbarung wurde von Österreich am 10. September 2025 und von Ungarn am 25. September 2025 unterzeichnet."), ("2025-09-10", [("Ungarn", "2025-09-25")]))
+        self.assertEqual(gf.adr_unterzeichnung("keine Angabe"), (None, []))
+
+    def test_geltung_bis_nur_wenn_eindeutig(self) -> None:
+        # M368: „frühestens ab 21. September 2025 bis zum 20. September 2030“: das Ende ist der 20. 9. 2030 (der Punkt im ‚21.‘ trennt keinen Satz)
+        ds = {gf.adr_datum(g) for g in re.finditer(rf"\bbis (?:zum |einschließlich )?{gf.ADR_DATUM.pattern}", ADR_M368_ART1)}
+        self.assertEqual(ds, {"2030-09-20"})
+
+    def test_ausgabe_stueck(self) -> None:
+        q = AdrQuelle({}, {}, stuecke={(120, 1990, ""): ADR_STUECK_120, (46, 1996, ""): ADR_STUECK_46, (410, 1994, ""): ADR_STUECK_410})
+        self.assertEqual(gf.adr_stueck_ausgabe(q, 120, 1990, "", ADR_LANG_120), "1990-03-06")                       # Nummer als Überschrift, ‚ADR‘ im Text
+        self.assertIsNone(gf.adr_stueck_ausgabe(q, 121, 1990, "", ""))                                              # keine Nummer, kein Titel
+        self.assertIsNone(gf.adr_stueck_ausgabe(q, 405, 1994, ""))                                                  # nicht ADR: ‚405. Kundmachung: Geltungsbereich …‘
+        self.assertEqual(gf.adr_stueck_ausgabe(q, 410, 1994, ""), "1994-05-27")                                     # „Ausgegeben am 27 Mai 1994“ ohne Punkt
+        # Stücke 1996: die Nummern sind verstümmelt, die Kundmachung steht über den Anfang des Titels im Inhaltsverzeichnis
+        lang = "(Übersetzung)<br/>VEREINBARUNG zwischen der für das ADR zuständigen Behörde der Schweiz und der Slowakischen Republik und dem Bundesminister für öffentliche Wirtschaft und Verkehr der Republik Österreich gemäß Rn. 10 602 ADR betreffend die Bauweise"
+        self.assertEqual(gf.adr_stueck_ausgabe(q, 46, 1996, "", lang), "1996-02-06")
+        self.assertIsNone(gf.adr_stueck_ausgabe(q, 46, 1996, "", "VEREINBARUNG zwischen einer ganz anderen Behörde und dem Bundesminister"))
+        self.assertEqual(gf.adr_titel_schluessel("Kundmachung des Bundesministers betreffend den Widerruf der Vereinbarung"), "widerruf der vereinbarung")
+        self.assertIsNone(gf.adr_titel_schluessel("ohne Schlüsselwort"))
+
+    def test_staaten_mindestens_zwei(self) -> None:
+        self.assertEqual(gf.adr_staaten("der Bundesrepublik Deutschland und der Republik Österreich"), ["Deutschland", "Österreich"])
+        self.assertEqual(gf.adr_staaten("der Ungarischen Republik und dem Vereinigten Königreich"), ["Ungarn", "Vereinigtes Königreich"])
+        self.assertIsNone(gf.adr_zwischen("Die Vereinbarung zwischen dem Bundesminister der Republik Österreich nach Rn. 2010 des ADR"))   # nur Österreich: nicht sicher
+        self.assertEqual(gf.adr_zahl("elf"), 11)
+        self.assertEqual(gf.adr_zahl("14"), 14)
+        self.assertIsNone(gf.adr_zahl("mehrere"))
+
+    def test_bgblg_kette(self) -> None:
+        n = {("10000816", "2", "1985-05-24"): [{"nor": "A", "inkraft": "1985-05-24", "ausser": "1996-12-31"}],
+             ("10000816", "4", "1985-05-24"): [{"nor": "A4", "inkraft": "1985-05-24", "ausser": "1996-12-31"}],
+             ("10001415", "2", "1997-01-01"): [{"nor": "B", "inkraft": "1997-01-01", "ausser": "1998-01-30"}],
+             ("10001415", "2", "1998-01-31"): [{"nor": "C", "inkraft": "1998-01-31", "ausser": "2003-12-31"}],
+             ("10001415", "4", "1997-01-01"): [{"nor": "B4", "inkraft": "1997-01-01", "ausser": "2003-12-31"}],
+             ("20002988", "5", "2004-01-01"): [{"nor": "D", "inkraft": "2004-01-01", "ausser": None}],
+             ("20002988", "11", "2004-01-01"): [{"nor": "D11", "inkraft": "2004-01-01", "ausser": None}]}
+        offen: list[str] = []
+        kund, beginn = gf.adr_bgblg_fassungen(FakeQuelle({}, {}, normen=n), offen)
+        self.assertEqual(kund, [("A", "1985-05-24", "1996-12-31"), ("B", "1997-01-01", "1998-01-30"), ("C", "1998-01-31", "2003-12-31"), ("D", "2004-01-01", None)])
+        self.assertEqual(beginn, [("A4", "1985-05-24", "1996-12-31"), ("B4", "1997-01-01", "2003-12-31"), ("D11", "2004-01-01", None)])
+        self.assertEqual(offen, [])
+        n[("10001415", "2", "1998-01-31")] = [{"nor": "C", "inkraft": "1998-02-01", "ausser": "2003-12-31"}]            # Lücke am 31. 1. 1998
+        offen = []
+        gf.adr_bgblg_fassungen(FakeQuelle({}, {}, normen=n), offen)
+        self.assertTrue(any("nicht lückenlos" in o for o in offen))
+        del n[("20002988", "5", "2004-01-01")]
+        offen = []
+        gf.adr_bgblg_fassungen(FakeQuelle({}, {}, normen=n), offen)
+        self.assertTrue(any("nicht genau eine Fassung" in o for o in offen))
+
+    def test_lean_ausgabe(self) -> None:
+        self.assertEqual(gf.lean_adr_fund(("", 120, 1990)), "⟨BglTeil.alt, 120, 1990⟩")
+        self.assertEqual(gf.lean_adr_fund(("III", 41, 2025)), "⟨BglTeil.iii, 41, 2025⟩")
+
+
 class TestSpeicher(unittest.TestCase):
     def test_fehlendes_dokument_ohne_holen(self) -> None:
         with self.assertRaises(gf.NichtImSpeicher):

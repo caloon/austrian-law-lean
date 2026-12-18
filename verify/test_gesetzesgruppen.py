@@ -158,7 +158,8 @@ class Zaehlung(unittest.TestCase):
             r = g["regel"]
             # unabhängig nachgezählt: direkt mit re und den Feldern von site/umfang.json
             m = [e for e in UMFANG["gesetze"] if [e["kreis"], e["gesetzesnummer"]] in r.get("liste", [])
-                 or (re.search(r["titel"], e["titel"] or "") and e["typ"] in r.get("typ", [e["typ"]]) and e["kreis"] in r.get("kreis", [e["kreis"]]))]
+                 or (re.search(r["titel"], e["titel"] or "") and e["typ"] in r.get("typ", [e["typ"]]) and e["kreis"] in r.get("kreis", [e["kreis"]])
+                     and e["gesetzesnummer"] not in r.get("ohne", []))]
             d = self.daten[g["id"]]
             self.assertEqual(d["n"], len(m), g["id"])
             self.assertEqual(d["dokumente"], sum(e["dokumente"] for e in m), g["id"])

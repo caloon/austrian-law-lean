@@ -1,0 +1,33 @@
+{
+  "gesetzesnummer": "10011448",
+  "indizes": [
+    "99/03 Kraftfahrrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "ADR",
+      "gesetzesnummer": "10011448",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40084665",
+      "hash": "sha256:d3c323a524f63b3914b4d856a3bdfe748435152c9743528f8bb79fbf9994a8b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/AdrKundmachungen.lean"
+      ],
+      "notiz": "Abs 3: zwei- oder mehrseitige Sonderabkommen (Grundlage der Sondervereinbarungen; Gruppe adr-kundmachungen); Fassung seit 20. 10. 1973 unverändert"
+    },
+    {
+      "kurz": "ADR",
+      "gesetzesnummer": "10011448",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40104517",
+      "dateien": [
+        "AustrianLawLean/Gruppen/AdrKundmachungen.lean"
+      ],
+      "notiz": "Anmerkung des RIS: Anlagen A und B (Strukturänderung 2001 und 2003) nur durch Auflage kundgemacht, daher im RIS nicht dokumentiert; Fassung vom 3. 6. 2025 (Gruppe adr-kundmachungen)"
+    }
+  ]
+}

@@ -131,9 +131,9 @@ class Quelle:
         return json.loads(p.read_text(encoding="utf-8"))
 
     def bgbl_auth(self, nummer: str, jahr: int, teil: str = "I") -> dict | None:
-        """BGBl authentisch, Teil `teil` ("I" oder "II"), Nummer `nummer`/`jahr` (Ausgabedatum, Datum des Nationalratsbeschlusses bei
-        Gesetzen); Teil I nur ab 2004, Teil II (Verordnungen) ab 2004 und, soweit geprüft, auch 2007."""
-        rom = {"I": "Teil1", "II": "Teil2"}[teil]
+        """BGBl authentisch, Teil `teil` ("I", "II" oder "III"), Nummer `nummer`/`jahr` (Ausgabedatum, Datum des Nationalratsbeschlusses bei
+        Gesetzen); Teil I nur ab 2004, Teil II (Verordnungen) ab 2004 und, soweit geprüft, auch 2007, Teil III (Staatsverträge, Kundmachungen) ab 2004."""
+        rom = {"I": "Teil1", "II": "Teil2", "III": "Teil3"}[teil]
         name = f"bgbl-auth_{teil}_{nummer}_{jahr}.json"
         p = self._datei(name)
         if p is None:
@@ -175,7 +175,7 @@ class Quelle:
         if p is None:
             if not self.holen:
                 raise NichtImSpeicher(f"BGBl. {teil} Nr. {nr}/{jahr} (BGBl authentisch, Text der Nummer)")
-            code = {"I": 1, "II": 2}[teil]
+            code = {"I": 1, "II": 2, "III": 3}[teil]
             try:
                 pdf = ris.get(f"https://www.ris.bka.gv.at/Dokumente/BgblPdf/{jahr}_{nr}_{code}/{jahr}_{nr}_{code}.pdf")
             except Exception as ex:               # 404: das RIS führt das PDF dieser Nummer nicht
@@ -4084,6 +4084,414 @@ def strassenverlauf_lean(q: Quelle, offen: list[str]) -> str:
     return "".join(z)
 
 
+# --- Gruppe 11: Kundmachungen zum ADR -----------------------------------------------------------------------------------------
+#
+# Eine Instanz ist eine Kundmachung zum Europäischen Übereinkommen über die internationale Beförderung gefährlicher Güter auf der Straße (ADR) im
+# Bundesgesetzblatt: der Widerruf einer Sondervereinbarung (Typ K, 1990 bis 1996, Kundmachung eines Bundesministers nach § 2 Abs 2 BGBlG 1985)
+# oder die Sondervereinbarung selbst (Typ ‚Vertrag – Multilateral‘, 1995 bis 2025, Art 4 Abs 3 ADR). Das ADR selbst (10011448) gehört nicht dazu.
+# Was ein Muster nicht sicher trifft, ist `None` (Lean `none`), nie geraten.
+
+ADR_STAATEN = [                                # (Name, Muster): in der Reihenfolge des Vorkommens im Text
+    ("Deutsche Demokratische Republik", r"Deutschen? Demokratischen? Republik"),
+    ("Deutschland", r"Bundesrepublik Deutschland|Deutschlands?\b"),
+    ("Vereinigtes Königreich", r"Vereinigten? Königreich(?:es|s)?"),
+    ("Schweiz", r"Schweizerischen? Eidgenossenschaft|Schweiz\b"),
+    ("Dänemark", r"Dänemarks?\b"), ("Schweden", r"Schwedens?\b"), ("Norwegen", r"Norwegens?\b"),
+    ("Niederlande", r"Niederlande[ns]?\b"), ("Belgien", r"Belgiens?\b"), ("Frankreich", r"Frankreichs?\b|französischen Republik"),
+    ("Italien", r"Italiens?\b|Italienischen Republik"), ("Polen", r"Polens?\b"), ("Ungarn", r"Ungarns?\b|Ungarischen? Republik"),
+    ("Luxemburg", r"Luxemburgs?\b"), ("Spanien", r"Spaniens?\b"), ("Portugal", r"Portugals?\b"), ("Finnland", r"Finnlands?\b"),
+    ("Tschechische Republik", r"Tschechischen? Republik"), ("Slowakei", r"Slowakischen? Republik|Slowakei\b"),
+    ("Liechtenstein", r"Liechtensteins?\b"), ("Slowenien", r"Sloweniens?\b"), ("Tschechoslowakei", r"Tschechoslowakei\b|Tschechischen und Slowakischen Föderativen Republik"), ("Jugoslawien", r"Jugoslawiens?\b"), ("Griechenland", r"Griechenlands?\b"), ("Irland", r"Irlands?\b"), ("Türkei", r"Türkei\b"), ("Österreich", r"Österreichs?\b"),
+]
+ADR_STAAT_RE = [(n, re.compile(p)) for n, p in ADR_STAATEN]
+ADR_DATUM = re.compile(rf"(?P<t>\d{{1,2}})\.\s*(?P<m>{_NO_MONATE_RE})\s+(?P<j>(?:19|20)\d{{2}})")
+ADR_FUND = re.compile(r"BGBl\.?\s*(?:(I{1,3})\s+)?Nr\.\s*(\d+)\s*/\s*(\d{4})")
+ADR_ZAHL_ZIFFER = re.compile(r"Widerruf von (?P<z>\d+|[a-zäöü]+) Vereinbarungen")
+ADR_EINGANG = re.compile(r"Gemäß § (?P<p>\d+) Abs\. (?P<a>\d+)(?: Z (?P<z>\d+))? des Bundesgesetzes über das Bundesgesetzblatt (?P<j>\d{4})")
+ADR_DATIERT = re.compile(rf"^Kundmachung des [^,]*? vom (?P<t>\d{{1,2}})\.\s*(?P<m>{_NO_MONATE_RE})\s+(?P<j>(?:19|20)\d{{2}}) betreffend")
+ADR_STELLE = re.compile(r"^Kundmachung des (?:Bundesminister(?:s)?|Bundeskanzlers) (?:für )?(?P<r>.+?)(?: vom \d| betreffend| über| zum)")
+ADR_RN = re.compile(r"(?:Rn\.|Randnummern?)\s*(?P<a>\d(?:[\d ]*\d)?)(?:\s*(?:und|,)\s*(?:Rn\.\s*)?(?P<b>\d(?:[\d ]*\d)?))?")
+ADR_ABSCHNITT = re.compile(r"(?:Abschnitt|Unterabschnitt)\s+(?P<a>1\.5\.1(?:\.\d+)?)|gemäß\s+(?P<b>1\.5\.1)\s+(?:der Anlage |des )?ADR")
+ADR_MNR = re.compile(r"(?<![\w/])M\s?(?P<n>\d{1,3})\b")
+
+
+def adr_datum(m: re.Match) -> str:
+    return f"{int(m.group('j')):04d}-{NO_MONATE[m.group('m')]:02d}-{int(m.group('t')):02d}"
+
+
+def adr_staaten(segment: str) -> list[str]:
+    """Die Staaten in einem Satzteil („dem Bundesminister für Verkehr der Bundesrepublik Deutschland und dem Bundesminister … der Republik Österreich“), je einmal, in der Reihenfolge
+    des ersten Vorkommens."""
+    treffer = sorted((m.start(), n) for n, p in ADR_STAAT_RE for m in [p.search(segment)] if m)
+    return [n for _, n in treffer]
+
+
+ADR_SEGMENT_ENDE = re.compile(r"\s\d\.\s|:|\s(?:gemäß|nach|gem\.|auf Grund|aufgrund|über|betreffend|wurde|wurden|ist|sind)\b|\s\(")
+
+
+def adr_zwischen(text: str) -> list[str] | None:
+    """Die Staaten der Vereinbarung nach dem Wortlaut: der Satzteil hinter „Vereinbarung(en) zwischen“ bis zur ersten Rn., Aufzählung oder Klammer. `None`, wo der Text kein ‚zwischen‘ so früh hat."""
+    m = re.search(r"(?:Vereinbarung(?:en)?|VEREINBARUNG)\s+zwischen,?\s+", text[:400])
+    if not m:
+        return None
+    rest = text[m.end():]
+    e = ADR_SEGMENT_ENDE.search(rest[3:])
+    seg = rest[: (e.start() + 3 if e else len(rest))]
+    st = adr_staaten(seg)
+    return st if len(st) >= 2 else None                                       # mindestens zwei Staaten (Österreich und der andere), sonst nicht sicher gelesen
+
+
+def adr_rn(text: str) -> list[str]:
+    """Die Randnummern und Abschnitte des ADR, auf die sich die Vereinbarung stützt („nach Rn. 2010 und 10 602 des ADR“ → ‚Rn. 2010‘, ‚Rn. 10602‘; „nach Abschnitt 1.5.1 ADR“ → ‚Abschnitt 1.5.1‘),
+    nur aus dem ersten Satzteil (bis zum ersten ‚des ADR‘ oder ‚ADR‘)."""
+    m = re.search(r"\b(?:nach|gemäß|gem\.)\s+(?:Rn\.|Randnummern?|Abschnitt|Unterabschnitt|1\.5\.1)", text[:700])
+    if not m:
+        return []
+    kopf = text[m.start(): m.start() + 130]
+    ab = ADR_ABSCHNITT.search(kopf)
+    if ab:
+        return ["Abschnitt " + (ab.group("a") or ab.group("b"))]
+    r = ADR_RN.search(kopf)
+    if not r:
+        return []
+    aus = ["Rn. " + r.group("a").replace(" ", "")]
+    if r.group("b"):
+        aus.append("Rn. " + r.group("b").replace(" ", ""))
+    return aus
+
+
+def adr_fund(m: re.Match) -> tuple[str, int, int]:
+    return ((m.group(1) or ""), int(m.group(2)), int(m.group(3)))
+
+
+def adr_zahl(wort: str) -> int | None:
+    return int(wort) if wort.isdigit() else NO_ZAHLWORT.get(wort) or {"elf": 11, "zwölf": 12}.get(wort)
+
+
+@dataclass
+class Adr:
+    gesetzesnummer: str
+    typ: str                                            # "K" | "Vertrag"
+    nor: str                                            # § 0
+    nors: list[str]
+    titel: str                                          # Kurztitel des RIS
+    fund: tuple[str, int, int]                          # ("" | "III", Nr, Jahr)
+    inkraft: str
+    ausser_ris: str | None                              # Ausserkrafttretensdatum im RIS (Sondervereinbarung mit Ablauf)
+    ausgabe: str | None
+    ausgabe_beleg: str | None                           # "bgblAuth" | "bgblPdf"
+    art: str | None                                     # "widerruf" | "obsolet" | "vereinbarung"
+    stelle: str | None = None                           # Ressort des Bundesministers laut Langtitel
+    datiert: str | None = None
+    eingang: tuple[int, int, int | None, int] | None = None   # (Paragraph, Absatz, Ziffer, Jahr des Bundesgesetzblattgesetzes)
+    nummer: str | None = None                           # „M76“
+    grundlage: list[str] = field(default_factory=list)
+    staaten: list[str] | None = None
+    zahl_titel: int | None = None
+    widerrufene: list[tuple[str, int, int]] = field(default_factory=list)
+    fussnote: tuple[str, int, int] | None = None
+    seite: str | None = None                            # "oesterreich" | "andere" | "obsolet"
+    schreiben: str | None = None
+    ausser_kraft: str | None = None
+    unterzeichnet: str | None = None                    # Österreich
+    unterzeichner: list[tuple[str, str]] = field(default_factory=list)
+    geltung_ab: str | None = None
+    geltung_bis: str | None = None
+    beitritte: list[tuple[str, tuple[str, int, int]]] = field(default_factory=list)
+    geltungsbereich: list[tuple[str, int, int]] = field(default_factory=list)
+    geaendert_durch: str | None = None
+
+
+ADR_AUSGEGEBEN = re.compile(rf"Ausgegeben a ?m\s+(?P<t>\d{{1,2}})\.?\s+(?P<m>{_NO_MONATE_RE})\s+(?P<j>(?:19|20)\d{{2}})")
+
+
+def adr_ausgabe_text(text: str) -> str | None:
+    """Der Tag der Ausgabe auf Seite 1 des Stücks; wie `no_ausgabe`, auch wo die Textebene den Punkt hinter dem Tag auslässt („Ausgegeben am 27 Mai 1994“)."""
+    t = no_ausgabe(text)
+    if t:
+        return t
+    m = ADR_AUSGEGEBEN.search(text[:3000])
+    return adr_datum(m) if m else None
+
+
+def adr_titel_schluessel(lang: str) -> str | None:
+    """Der Anfang des Titels nach ‚betreffend (den) …‘ bzw. ‚VEREINBARUNG …‘ (kleingeschrieben, höchstens 70 Zeichen): So steht die Kundmachung im Inhaltsverzeichnis des Stücks (‚Kundmachung: Widerruf der Vereinbarung zwischen …‘,
+    ‚Vereinbarung zwischen der für das ADR zuständigen Behörde …‘)."""
+    t = re.sub(r"\s+", " ", lang.replace("<br/>", " "))
+    m = re.search(r"\bbetreffend (?:den |die |das )?(.+)", t) or re.search(r"\bVEREINBARUNG (.+)", t) or re.search(r"\bMultilaterale Vereinbarung (.+)", t)
+    return m.group(1)[:70].lower() if m else None
+
+
+def adr_stueck_ausgabe(q: "Quelle", nr: int, jahr: int, teil: str, lang: str = "") -> str | None:
+    """Der Tag der Ausgabe des Stücks (RIS `BgblAlt`/`BgblPdf`) aus „Ausgegeben am …“, wo das Stück diese Kundmachung führt: mit der Nummer als Überschrift („627. Kundmachung des Bundesministers … ADR“, höchstens 900
+    Zeichen bis zum ‚ADR‘) oder, wo die Textebene die Nummern verstümmelt (Stücke 1996: „&#  Kundmachung: Widerruf …“), mit dem Anfang des Titels im Inhaltsverzeichnis."""
+    text = q.bgbl_stueck_oder_nichts(nr, jahr, teil)
+    if text is None:
+        return None
+    flach = re.sub(r"\s+", " ", text)
+    ziffern = r" ?".join(str(nr))
+    for m in re.finditer(rf"(?<![\d/]) ?{ziffern} ?\. (?!Stück)(.{{0,900}})", flach):
+        if "ADR" in m.group(1):
+            return adr_ausgabe_text(text)
+    schl = adr_titel_schluessel(lang)
+    if schl and schl in flach.lower():
+        return adr_ausgabe_text(text)
+    return None
+
+
+def adr_ausser_kraft(body: str) -> str | None:
+    """Der Tag, an dem die widerrufene Vereinbarung nach dem Wortlaut außer Kraft getreten ist: „mit Wirksamkeit vom D bestätigt“, „… hat am D zugestimmt; die Vereinbarung ist demgemäß mit diesem Datum
+    außer Kraft getreten“ (das Datum des Satzteils davor) oder „auf Grund der mit D in Kraft getretenen …“; sonst `None`."""
+    m = re.search(rf"mit Wirksamkeit vom {ADR_DATUM.pattern}", body)
+    if m:
+        return adr_datum(m)
+    m = re.search(r";\s*die Vereinbarung(?:en)? (?:ist|sind) demgemäß mit diesem Datum außer Kraft getreten", body)
+    if m:
+        ds = list(ADR_DATUM.finditer(body[max(0, m.start() - 250): m.start()]))
+        if ds:
+            return adr_datum(ds[-1])
+    m = re.search(rf"mit {ADR_DATUM.pattern} in Kraft getreten(?:en)?", body)
+    if m and re.search(r"obsolet", body):
+        return adr_datum(m)
+    return None
+
+
+def adr_schreiben(body: str) -> str | None:
+    """Der Tag des Schreibens (oder der Note), mit dem die Vereinbarung widerrufen wurde („mit Schreiben des … vom 11. Juli 1990, Zl. …, seitens …“); nur im ersten Satz, vor ‚widerrufen‘ oder ‚obsolet‘."""
+    erster = re.split(r"\b(?:widerrufen|obsolet)\b", body, maxsplit=1)[0]
+    m = re.search(rf"(?:Schreiben|Note)\b.*?\b(?:vom|am)\s+{ADR_DATUM.pattern}", erster)
+    return adr_datum(m) if m else None
+
+
+def adr_seite(body: str) -> str | None:
+    """Von welcher Seite der Widerruf kommt: ‚oesterreich‘ („seitens der Republik Österreich“), ‚andere‘ („seitens der Bundesrepublik Deutschland mit Schreiben … für obsolet erklärt“: auch dann, wenn der Wortlaut
+    ‚obsolet‘ sagt, weil ein Schreiben vorliegt; BGBl. Nr. 232/1996) oder ‚obsolet‘ (ohne Schreiben, durch Änderung der Anlagen A und B oder durch eine neuere Vereinbarung)."""
+    if re.search(r"seitens der Republik Österreich", body):
+        return "oesterreich"
+    if re.search(r"seitens |durch die für das ADR zuständige Behörde", body):
+        return "andere"
+    if re.search(r"obsolet", body):
+        return "obsolet"
+    return None
+
+
+def adr_widerrufene(body: str, fussnote: tuple[str, int, int] | None, art: str | None) -> list[tuple[str, int, int]]:
+    """Die Fundstellen der widerrufenen Vereinbarungen: jede „(BGBl. Nr. a/b)“ im ersten Satz (vor ‚wurde(n)‘/‚ist‘/‚sind‘ … ‚widerrufen‘), nicht die „idF“-Änderungen; gibt der Text keine an und
+    ist es keine ‚obsolet‘-Kundmachung, die Fundstelle der Fußnote („*1) Kundgemacht in BGBl. Nr. 489/1977“)."""
+    erster = re.split(r"_{5,}|-{5,}", body, maxsplit=1)[0]                                    # ohne die Fußnote
+    erster = re.split(r"\s(?:ist|sind|wurde|wurden)\s+(?:auf ?grund|mit|seitens|von|am|durch|nach|für)\b", erster, maxsplit=1)[0]
+    aus: list[tuple[str, int, int]] = []
+    for m in ADR_FUND.finditer(erster):
+        davor = erster[max(0, m.start() - 12): m.start()]
+        if re.search(r"(?:idF|Fassung)\s*$", davor):
+            continue
+        f = adr_fund(m)
+        if f not in aus:
+            aus.append(f)
+    if not aus and fussnote is not None and art == "widerruf":
+        aus = [fussnote]
+    return aus
+
+
+def adr_kopf_staaten(kopf: str) -> list[tuple[str, tuple[str, int, int]]]:
+    """Die Zeilen ‚*Belgien III 143/1998‘ im Kopf einer Sondervereinbarung im RIS (Staat und Fundstelle der Kundmachung seines Beitritts; ohne Teil: die Vereinbarung selbst im alten BGBl)."""
+    aus = []
+    for m in re.finditer(r"\*(?P<s>[A-ZÄÖÜ][^*]*?),? (?:(?P<t>III) )?(?P<n>\d+)/(?P<j>\d{4})(?=\s|$)", kopf):
+        name = m.group("s").strip(" ,")
+        aus.append(({"Tschechische R": "Tschechische Republik", "Tschechische Rep": "Tschechische Republik"}.get(name, name),
+                    (m.group("t") or "", int(m.group("n")), int(m.group("j")))))
+    return aus
+
+
+def adr_unterzeichnung(kopf: str) -> tuple[str | None, list[tuple[str, str]]]:
+    """Unterzeichnung nach dem Kopf: ‚… wurde von Österreich am 3. September 1998 unterzeichnet‘ (Tag Österreichs), ‚… von Österreich am D und von Deutschland am D unterzeichnet‘, ‚Datum der Unterzeichnung: Frankreich 15. Juli 1998 Belgien
+    28. August 1998‘ (die anderen Staaten)."""
+    oest = None
+    andere: list[tuple[str, str]] = []
+    m = re.search(rf"Vereinbarung wurde von Österreich am {ADR_DATUM.pattern}(?P<r>.*?)unterzeichnet", kopf)
+    if m:
+        oest = adr_datum(m)
+        for n in re.finditer(rf"und von (?P<s>[A-ZÄÖÜ][a-zäöüß]+(?: [A-ZÄÖÜ][a-zäöüß]+)?) am {ADR_DATUM.pattern}", kopf[m.start(): m.end()]):
+            andere.append((n.group("s"), adr_datum(n)))
+    z = re.search(r"Datum der Unterzeichnung:\s*(?P<l>.*?)(?:e-rk\d|\d\d\.\d\d\.\d{4}\s+\d{8}|$)", kopf)
+    if z:
+        for n in re.finditer(rf"(?P<s>[A-ZÄÖÜ][a-zäöüß]+(?: [A-ZÄÖÜ][a-zäöüß]+)?)\s+{ADR_DATUM.pattern}", z.group("l")):
+            andere.append((n.group("s"), adr_datum(n)))
+    return oest, andere
+
+
+def adr(q: Quelle, e: Eintrag, offen: list[str]) -> Adr:
+    docs = q.bestimmungen(e.gesetzesnummer, e.land)
+    felder = [doc_felder(d) for d in docs]
+    p0 = [f for f in felder if f["bezeichnung"] == "§ 0"]
+    a1 = [f for f in felder if f["bezeichnung"] == "Art. 1"]
+    if len(p0) != 1:
+        raise ValueError(f"{e.gesetzesnummer}: nicht genau ein § 0")
+    k0 = p0[0]
+    org, geaendert = vf_organ(k0["organ"])
+    if org is None or k0["inkraft"] is None:
+        raise ValueError(f"{e.gesetzesnummer}: Fundstelle oder Inkrafttreten nicht gelesen ({k0['organ']!r})")
+    kopf = re.sub(r"\s+", " ", q.text(k0["nor"]))
+    typ = "K" if next(x for x in json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))["gesetze"]
+                      if x["kreis"] == "Bund" and x["gesetzesnummer"] == e.gesetzesnummer)["typ"] == "K" else "Vertrag"
+    a = Adr(gesetzesnummer=e.gesetzesnummer, typ=typ, nor=k0["nor"], nors=[f["nor"] for f in felder if f["nor"] != k0["nor"]], titel=vf_titel_norm(k0["kurztitel"]),
+            fund=(org[0], org[1], org[2]), inkraft=k0["inkraft"], ausser_ris=k0["ausser"], ausgabe=None, ausgabe_beleg=None, art=None,
+            geaendert_durch=(k0["aenderung"] or "").replace("\r", "") or None)
+    # Tag der Ausgabe: BGBl authentisch (ab 2004), sonst das PDF des Stücks
+    if org[2] >= 2004 and org[0] in ("I", "II", "III"):
+        b = q.bgbl_auth(str(org[1]), org[2], org[0])
+        a.ausgabe = b["Ausgabedatum"] if b is not None and b.get("Ausgabedatum") else None
+        a.ausgabe_beleg = "bgblAuth" if a.ausgabe else None
+    else:
+        a.ausgabe = adr_stueck_ausgabe(q, org[1], org[2], org[0], k0["titel"])
+        a.ausgabe_beleg = "bgblPdf" if a.ausgabe else None
+    if a.ausgabe is None:
+        offen.append(f"{e.gesetzesnummer}: Ausgabedatum von BGBl. {org[0] + ' ' if org[0] else ''}Nr. {org[1]}/{org[2]} nicht gelesen")
+    lang = k0["titel"].replace("\xa0", " ").replace("<br/>", " ")
+    lang = re.sub(r"\s+", " ", lang).strip()
+    lang = re.sub(r"\s*StF: BGBl.*$", "", lang)
+    body = None
+    if len(a1) == 1:
+        body = vf_koerper(q.text(a1[0]["nor"]), "Art. 1")
+    if typ == "K":
+        m = ADR_STELLE.match(lang)
+        a.stelle = m.group("r") if m else None
+        d = ADR_DATIERT.match(lang)
+        a.datiert = adr_datum(d) if d else None
+        m = ADR_EINGANG.search(kopf) or (ADR_EINGANG.search(body) if body else None)
+        a.eingang = (int(m.group("p")), int(m.group("a")), int(m.group("z")) if m.group("z") else None, int(m.group("j"))) if m else None
+        if body is None:
+            offen.append(f"{e.gesetzesnummer}: {e.titel}: Wortlaut (Art. 1) nicht gelesen")
+            return a
+        a.art = "obsolet" if "obsolet" in body else ("widerruf" if "widerrufen" in body else None)
+        fn = re.search(r"\*1\) Kundgemacht in (BGBl\.?\s*(?:I{1,3}\s+)?Nr\.\s*\d+\s*/\s*\d{4})", body)
+        a.fussnote = adr_fund(ADR_FUND.search(fn.group(1))) if fn else None
+        a.seite = adr_seite(body)
+        a.schreiben = adr_schreiben(body)
+        a.ausser_kraft = adr_ausser_kraft(body)
+        a.staaten = adr_zwischen(body)
+        a.grundlage = adr_rn(body)
+        a.widerrufene = adr_widerrufene(body, a.fussnote, a.art)
+        zahlen = [adr_zahl(m.group("z")) for t in (lang, k0["kurztitel"]) for m in ADR_ZAHL_ZIFFER.finditer(t)]
+        a.zahl_titel = next((x for x in zahlen if x is not None), None)
+        name = f"{e.gesetzesnummer} ({a.titel[:50]})"
+        if a.art is None:
+            offen.append(f"{name}: Art (Widerruf oder obsolet) nicht gelesen")
+        if a.stelle is None:
+            offen.append(f"{name}: kundmachende Stelle nicht gelesen")
+        if a.eingang is None:
+            offen.append(f"{name}: Eingang (§ 2 Abs 2 BGBlG) nicht gelesen")
+        if a.ausser_kraft is None:
+            offen.append(f"{name}: Tag des Außerkrafttretens nicht gelesen")
+        if a.staaten is None:
+            offen.append(f"{name}: Staaten nicht gelesen")
+        if not a.widerrufene:
+            offen.append(f"{name}: keine widerrufene Vereinbarung (Fundstelle) gelesen")
+        return a
+    # Sondervereinbarung (Staatsvertrag)
+    a.art = "vereinbarung"
+    m = ADR_MNR.search(lang)
+    a.nummer = f"M{m.group('n')}" if m else None
+    a.grundlage = adr_rn(lang)
+    a.staaten = adr_zwischen(lang)
+    kopf_rest = kopf
+    a.beitritte = adr_kopf_staaten(kopf_rest)
+    a.geltungsbereich = [adr_fund(x) for x in re.finditer(r"BGBl\. III Nr\. (\d+)/(\d{4}) \(K – Geltungsbereich\)", (k0["aenderung"] or "").replace("BGBl. III", "BGBl. III"))
+                         for x in [ADR_FUND.search(x.group(0))]] if k0["aenderung"] else []
+    a.unterzeichnet, a.unterzeichner = adr_unterzeichnung(kopf)
+    if body is not None:
+        gs = {adr_datum(g) for g in re.finditer(rf"\bbis (?:zum |einschließlich )?{ADR_DATUM.pattern}", body)}
+        a.geltung_bis = next(iter(gs)) if len(gs) == 1 else None
+        v = re.search(rf"frühestens ab\s+{ADR_DATUM.pattern}", body)
+        a.geltung_ab = adr_datum(v) if v else None
+    else:
+        offen.append(f"{e.gesetzesnummer}: {e.titel}: Wortlaut (Art. 1) nicht gelesen")
+    name = f"{e.gesetzesnummer} ({a.titel[:50]})"
+    if a.nummer is None and a.fund[0] == "III":
+        offen.append(f"{name}: Nummer der Vereinbarung (M …) nicht gelesen")
+    if not a.grundlage:
+        offen.append(f"{name}: Grundlage im ADR (Rn. oder Abschnitt) nicht gelesen")
+    return a
+
+
+# (Gesetzesnummer, Paragraph „Kundmachung“ und „Beginn der Rechtsverbindlichkeit“, erster Tag, letzter Tag des Gesetzes): Bundesgesetzblattgesetz 1985 (24. 5. 1985 bis 31. 12. 1996), „Bundesgesetzblatt 1996“
+# (1. 1. 1997 bis 31. 12. 2003), Bundesgesetzblattgesetz 2004 (ab 1. 1. 2004; § 5 Teile des Bundesgesetzblatts, § 11 Beginn)
+ADR_BGBLG = [("10000816", "2", "4", "1985-05-24", "1996-12-31"), ("10001415", "2", "4", "1997-01-01", "2003-12-31"), ("20002988", "5", "11", "2004-01-01", None)]
+
+
+def adr_bgblg_kette(q: Quelle, offen: list[str], gn: str, para: str, start: str, ende: str | None) -> list[tuple[str, str, str | None]]:
+    """Die Fassungen des Paragraphen `para` des Gesetzes `gn` von `start` bis zum Ende des Gesetzes (`ende`; `None`: bis heute), je (Dokumentnummer, Beginn, Ende); jede Fassung wird zum Tag nach dem Ende der vorigen abgefragt."""
+    aus: list[tuple[str, str, str | None]] = []
+    tag = start
+    for _ in range(40):
+        r = q.norm_fassung(gn, para, tag)
+        if len(r) != 1:
+            offen.append(f"Gesetzesnummer {gn} § {para}: am {tag} nicht genau eine Fassung ({len(r)})")
+            break
+        aus.append((r[0]["nor"], r[0]["inkraft"], r[0]["ausser"]))
+        if r[0]["ausser"] is None or (ende is not None and r[0]["ausser"] >= ende):
+            break
+        tag = (datetime.date.fromisoformat(r[0]["ausser"]) + datetime.timedelta(days=1)).isoformat()
+    else:
+        offen.append(f"Gesetzesnummer {gn} § {para}: Kette der Fassungen nicht beendet")
+    return aus
+
+
+def adr_bgblg_fassungen(q: Quelle, offen: list[str]) -> tuple[list[tuple[str, str, str | None]], list[tuple[str, str, str | None]]]:
+    """(Kundmachung, Beginn der Rechtsverbindlichkeit): die Fassungen von § 2 des Bundesgesetzblattgesetzes 1985 und des Bundesgesetzblattes 1996 sowie von § 5 des Bundesgesetzblattgesetzes 2004 (die Vorschriften, was im
+    Bundesgesetzblatt kundzumachen ist und in welchem Teil), und von § 4 Abs 1 beider alter Gesetze und § 11 Abs 1 des Gesetzes 2004 (Beginn der Rechtsverbindlichkeit); je eine lückenlose Kette von 24. 5. 1985 bis heute."""
+    kund: list[tuple[str, str, str | None]] = []
+    beginn: list[tuple[str, str, str | None]] = []
+    for gn, p_kund, p_beginn, start, ende in ADR_BGBLG:
+        kund += adr_bgblg_kette(q, offen, gn, p_kund, start, ende)
+        beginn += adr_bgblg_kette(q, offen, gn, p_beginn, start, ende)
+    for name, kette in (("Kundmachung", kund), ("Beginn", beginn)):
+        for a, b in zip(kette, kette[1:]):
+            if a[2] is None or (datetime.date.fromisoformat(a[2]) + datetime.timedelta(days=1)).isoformat() != b[1]:
+                offen.append(f"BGBlG ({name}): {a[0]} endet {a[2]}, {b[0]} beginnt {b[1]}: nicht lückenlos")
+    return kund, beginn
+
+
+def lean_adr_fund(f: tuple[str, int, int]) -> str:
+    return f"⟨{ {'': 'BglTeil.alt', 'I': 'BglTeil.i', 'II': 'BglTeil.ii', 'III': 'BglTeil.iii'}[f[0]] }, {f[1]}, {f[2]}⟩"
+
+
+def adr_lean(q: Quelle, offen: list[str]) -> str:
+    liste = [adr(q, e, offen) for e in eintraege("adr-kundmachungen")]
+    liste.sort(key=lambda a: (a.fund[2], a.fund[0] == "III", a.fund[1], a.gesetzesnummer))
+    kund, beginn = adr_bgblg_fassungen(q, offen)
+    nummern = [a.gesetzesnummer for a in liste]
+    if len(set(nummern)) != len(nummern):
+        offen.append("Gesetzesnummern doppelt")
+    def kette(f: list[tuple[str, str, str | None]]) -> str:
+        return ",\n".join(f"    ⟨{lean_string(nor)}, {lean_datum_pflicht(von)}, {lean_datum(bis)}⟩" for nor, von, bis in f)
+    z = [KOPF, "import AustrianLawLean.Gruppen.AdrKundmachungen\n\nnamespace AustrianLawLean.Gruppen.AdrKundmachungen\n\n",
+         "/-- Die Fassungen der Vorschriften über das Bundesgesetzblatt (Dokumentnummer, Beginn, Ende), je eine lückenlose Kette von 24. 5. 1985 bis heute: `kundmachung` sind § 2 des Bundesgesetzblattgesetzes 1985, § 2 des Bundesgesetzblattes 1996 (im RIS\n"
+         "‚Bundesgesetzblatt 1996‘) und § 5 des Bundesgesetzblattgesetzes 2004 (was kundzumachen ist, in welchem Teil), `beginn` sind § 4 Abs 1 der beiden alten Gesetze und § 11 Abs 1 des Gesetzes 2004 (Beginn der Rechtsverbindlichkeit). Erzeugt aus dem RIS\n"
+         "(Abfrage mit der Fassung zum jeweiligen Beginn). -/\n",
+         "def rechtsgrundlagen : Rechtsgrundlagen where\n  kundmachung := [\n", kette(kund), "\n  ]\n  beginn := [\n", kette(beginn), "\n  ]\n\n"]
+    z.append(f"/-- Alle {len(liste)} Kundmachungen im RIS-Bestand der Gruppe `adr-kundmachungen` (Bund; Typ K und ‚Vertrag – Multilateral‘ mit Kurztitel ‚ADR …‘, ohne das ADR selbst), nach Jahr und Nummer geordnet. -/\n"
+             "def daten : List Kundmachung := [\n")
+    for i, a in enumerate(liste):
+        z.append(f"  {{ titel := {lean_string(a.titel)}, fundstelle := {lean_adr_fund(a.fund)},\n"
+                 f"    gesetzesnummer := {lean_string(a.gesetzesnummer)}, nor := {lean_string(a.nor)}, bestimmungen := [{', '.join(lean_string(x) for x in a.nors)}],\n"
+                 f"    art := {'none' if a.art is None else 'some .' + a.art}, ausgabe := {lean_datum(a.ausgabe)}, ausgabeBeleg := {'none' if a.ausgabe_beleg is None else 'some .' + a.ausgabe_beleg},\n"
+                 f"    inkraft := {lean_datum_pflicht(a.inkraft)}, ausserRis := {lean_datum(a.ausser_ris)},\n"
+                 f"    stelle := {lean_option_string(a.stelle)}, datiert := {lean_datum(a.datiert)},\n"
+                 f"    eingang := {'none' if a.eingang is None else f'some ⟨{a.eingang[0]}, {a.eingang[1]}, {lean_option_nat(a.eingang[2])}, {a.eingang[3]}⟩'},\n"
+                 f"    nummer := {lean_option_string(a.nummer)}, grundlage := [{', '.join(lean_string(x) for x in a.grundlage)}],\n"
+                 f"    staaten := {lean_liste(a.staaten, lean_string)}, zahlImTitel := {lean_option_nat(a.zahl_titel)},\n"
+                 f"    widerrufene := [{', '.join(lean_adr_fund(f) for f in a.widerrufene)}], fussnote := {'none' if a.fussnote is None else 'some ' + lean_adr_fund(a.fussnote)},\n"
+                 f"    seite := {'none' if a.seite is None else 'some .' + a.seite}, schreiben := {lean_datum(a.schreiben)}, ausserKraft := {lean_datum(a.ausser_kraft)},\n"
+                 f"    unterzeichnet := {lean_datum(a.unterzeichnet)}, unterzeichner := [{', '.join('⟨' + lean_string(s) + ', ' + lean_datum_pflicht(d) + '⟩' for s, d in a.unterzeichner)}],\n"
+                 f"    geltungAb := {lean_datum(a.geltung_ab)}, geltungBis := {lean_datum(a.geltung_bis)},\n"
+                 f"    beitritte := [{', '.join('⟨' + lean_string(s) + ', ' + lean_adr_fund(f) + '⟩' for s, f in a.beitritte)}],\n"
+                 f"    geltungsbereich := [{', '.join(lean_adr_fund(f) for f in a.geltungsbereich)}], geaendertDurch := {lean_option_string(a.geaendert_durch)} }}"
+                 f"{',' if i + 1 < len(liste) else ''}\n")
+    z.append("]\n\nend AustrianLawLean.Gruppen.AdrKundmachungen\n")
+    return "".join(z)
+
+
 GRUPPEN = {
     "bundesrechnungsabschluesse": ("AustrianLawLean/Gruppen/RechnungsabschluesseDaten.lean", rechnungsabschluesse_lean),
     "akademische-grade": ("AustrianLawLean/Gruppen/AkademischeGradeDaten.lean", grade_lean),
@@ -4095,6 +4503,7 @@ GRUPPEN = {
     "markt-stadterhebung": ("AustrianLawLean/Gruppen/MarktStadtDaten.lean", markt_stadt_lean),
     "gemeindewappen-noe": ("AustrianLawLean/Gruppen/GemeindewappenDaten.lean", gemeindewappen_lean),
     "strassenverlauf": ("AustrianLawLean/Gruppen/StrassenverlaufDaten.lean", strassenverlauf_lean),
+    "adr-kundmachungen": ("AustrianLawLean/Gruppen/AdrKundmachungenDaten.lean", adr_lean),
 }
 
 
