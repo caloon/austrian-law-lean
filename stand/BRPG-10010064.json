@@ -153,6 +153,14 @@
       "dateien": [
         "AustrianLawLean/BRPG/AnerkennungAllaussagen.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BRPG §8b",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/BRPG/AnerkennungAllaussagen.lean"
+      ]
     }
   ]
 }

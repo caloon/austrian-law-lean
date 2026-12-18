@@ -25,14 +25,15 @@ Tag nicht, ab dem die zwei Monate laufen; das Modell nimmt den Tag der negativen
   Tag wiederholen darf, darf es an jedem späteren (`wiederholungZulaessig_mono`). Wegen der Klemmregel kann der früheste
   Tag gleich sein (Beurteilung am 30. und am 31. Dezember 2026: beide ab 1. März 2027,
   `fruehesteWiederholung_nicht_streng`).
-* **Die beiden Lesarten des Fristbeginns weichen um höchstens drei Tage vom Abstand der Anknüpfungstage ab**
-  (`lesarten_abstand`): Liegen Prüfungstag `p` und Tag der Beurteilung `b` `k` Tage auseinander, dann
+* **Die beiden Lesarten des Fristbeginns weichen um höchstens drei Tage vom Abstand der Anknüpfungstage ab, nach beiden Seiten**
+  (`lesarten_abstand_fristbeginn`): Liegen Prüfungstag `p` und Tag der Beurteilung `b` `k` Tage auseinander, dann
   liegen die frühesten Wiederholungstage nach der einen und der anderen Lesart zwischen `k - 3` und `k + 3` Tagen
   auseinander (zwei Monate haben 59 bis 62 Tage). Beide Enden werden erreicht (`lesarten_abstand_grenzen`).
 * **Liegt die Beurteilung mehr als drei Tage nach dem Prüfungstag, ist die Lesart nie gleichgültig**
   (`lesarten_verschieden`): Der Beginn ab dem Prüfungstag ergibt dann einen strikt früheren Wiederholungstag als der ab
-  der Beurteilung. Bei einer Korrekturdauer von bis zu drei Tagen kann es gleich ausgehen, muss es aber nicht.
-  Beispiel des Issues: Klausur am 10. Jänner 2027, „Nicht genügend“ am 31. Jänner 2027 → 11. März oder 1. April 2027
+  der Beurteilung. Bei einer Korrekturdauer von bis zu drei Tagen kann es gleich ausgehen (Prüfung am 28., Beurteilung am 31. Dezember 2026:
+  beide ab 1. März 2027), muss es aber nicht (Prüfung am 10., Beurteilung am 11. Jänner 2027: 11. gegen 12. März 2027;
+  `lesarten_kurze_korrektur`). Beispiel des Issues: Klausur am 10. Jänner 2027, „Nicht genügend“ am 31. Jänner 2027 → 11. März oder 1. April 2027
   (`lesarten_beispiel_issue`).
 * **Monotonie der Antritte** (`weitererAntritt_antiton`, trivial, ausgewiesen): Wer an einer Teilprüfung nach `n`
   Fehlversuchen noch antreten darf, durfte es auch nach jeder kleineren Zahl. Dass nach vier Fehlversuchen kein
@@ -46,7 +47,7 @@ mehreren Teilen den Beginn setzt. Keine Aussage über die Auslegung durch Gerich
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 7 Abs 4 BRPG: Sätze für alle Eingaben zu `BRPG/Pruefung` (Monotonie der Wiederholungsfrist, Abstand der Lesarten Prüfungstag/Beurteilung höchstens drei Tage über dem Abstand der Anknüpfungstage) | `fruehesteWiederholung_mono`, `lesarten_abstand`, `lesarten_verschieden`, `wiederholungZulaessig_mono`
+-- Modultabelle: § 7 Abs 4 BRPG: Sätze für alle Eingaben zu `BRPG/Pruefung` (Monotonie der Wiederholungsfrist, Abstand der frühesten Wiederholungstage der Lesarten Prüfungstag/Beurteilung weicht um höchstens drei Tage vom Abstand der Anknüpfungstage ab) | `fruehesteWiederholung_mono`, `lesarten_abstand_fristbeginn`, `lesarten_verschieden`, `wiederholungZulaessig_mono`
 
 namespace AustrianLawLean.BRPG.WiederholungAllaussagen
 
@@ -104,10 +105,11 @@ example : wiederholungZulaessig ⟨2027, 1, 15⟩ ⟨2027, 3, 16⟩ = true ∧
   decide
 
 /-- **Abstand der beiden Lesarten des Fristbeginns** (Issue #1053): Beginnt die Zwei-Monats-Frist am Prüfungstag `p`
-    oder am Tag der Beurteilung `b` (`p` nicht nach `b`), so liegen die beiden frühesten Wiederholungstage um
-    mindestens `k - 3` und höchstens `k + 3` Tage auseinander, wobei `k` der Abstand von `p` und `b` in Tagen ist.
-    Folgt aus `wiederholung_abstand` (60 bis 63 Tage ab dem Anknüpfungstag). Für gültige Daten ab 2000. -/
-theorem lesarten_abstand (p b : Datum) (hp : p.gueltig = true) (hb : b.gueltig = true) (hp2000 : 2000 ≤ p.jahr)
+    oder am Tag der Beurteilung `b`, so liegen die beiden frühesten Wiederholungstage um
+    mindestens `k - 3` und höchstens `k + 3` Tage auseinander, wobei `k` der Abstand von `p` und `b` in Tagen ist (für `p`
+    nicht nach `b` ist `k` eine Anzahl von Tagen; der Satz selbst gilt auch ohne diese Voraussetzung, als Ungleichung der
+    Tageszahlen). Folgt aus `wiederholung_abstand` (60 bis 63 Tage ab dem Anknüpfungstag). Für gültige Daten ab 2000. -/
+theorem lesarten_abstand_fristbeginn (p b : Datum) (hp : p.gueltig = true) (hb : b.gueltig = true) (hp2000 : 2000 ≤ p.jahr)
     (hb2000 : 2000 ≤ b.jahr) :
     Datum.toTag b + Datum.toTag (fruehesteWiederholung p) ≤ Datum.toTag p + Datum.toTag (fruehesteWiederholung b) + 3 ∧
     Datum.toTag p + Datum.toTag (fruehesteWiederholung b) ≤ Datum.toTag b + Datum.toTag (fruehesteWiederholung p) + 3 := by
@@ -115,7 +117,7 @@ theorem lesarten_abstand (p b : Datum) (hp : p.gueltig = true) (hb : b.gueltig =
   have h2 := wiederholung_abstand b hb hb2000
   omega
 
-/-- Beide Enden von `lesarten_abstand` werden erreicht: Prüfung am 1. Juli 2026, Beurteilung am 1. Jänner 2027 (184
+/-- Beide Enden von `lesarten_abstand_fristbeginn` werden erreicht: Prüfung am 1. Juli 2026, Beurteilung am 1. Jänner 2027 (184
     Tage danach): Die frühesten Tage liegen 181 Tage auseinander (`k - 3`); Prüfung am 1. Jänner 2027, Beurteilung am
     1. Juli 2027 (181 Tage danach): 184 Tage (`k + 3`). -/
 theorem lesarten_abstand_grenzen :
@@ -134,6 +136,16 @@ theorem lesarten_verschieden (p b : Datum) (hp : p.gueltig = true) (hb : b.guelt
   have h1 := wiederholung_abstand p hp hp2000
   have h2 := wiederholung_abstand b hb hb2000
   omega
+
+/-- Bei bis zu drei Tagen zwischen Prüfung und Beurteilung kann der früheste Tag gleich sein (28. und 31. Dezember 2026: beide
+    der 1. März 2027, Abstand 3 Tage) und muss es nicht (10. und 11. Jänner 2027: 11. und 12. März 2027, Abstand 1 Tag). -/
+theorem lesarten_kurze_korrektur :
+    fruehesteWiederholung ⟨2026, 12, 28⟩ = fruehesteWiederholung ⟨2026, 12, 31⟩ ∧
+    fruehesteWiederholung ⟨2026, 12, 31⟩ = ⟨2027, 3, 1⟩ ∧
+    Datum.toTag ⟨2026, 12, 28⟩ + 3 = Datum.toTag ⟨2026, 12, 31⟩ ∧
+    fruehesteWiederholung ⟨2027, 1, 10⟩ = ⟨2027, 3, 11⟩ ∧ fruehesteWiederholung ⟨2027, 1, 11⟩ = ⟨2027, 3, 12⟩ ∧
+    Datum.toTag ⟨2027, 1, 10⟩ + 1 = Datum.toTag ⟨2027, 1, 11⟩ := by
+  decide
 
 /-- Das Beispiel des Issues #1053: Klausur am 10. Jänner 2027, „Nicht genügend“ am 31. Jänner 2027 (21 Tage später):
     Wiederholung ab 11. März 2027 (Beginn am Prüfungstag) oder ab 1. April 2027 (Beginn an der Beurteilung). -/

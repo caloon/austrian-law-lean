@@ -268,3 +268,35 @@ bildet auf `Stand` ab, nicht auf `Wertung`; unkritisch.
 * A 5 (`nein` für Studienberechtigungsprüfung in Deutsch/Fachbereich): Docstring sagt, dass das keine Aussage des Gesetzes ist.
 * A 6, 7: Materialien in ‚…‘ statt »…«; nicht belegte Wendung „autonome Prüfungen“ gestrichen. A 8: tragende Stellen im Kopf. A 9, 10: Hinweise, kein Fehler.
 * B: `weitererAntritt_antiton` nicht mehr in der Modultabelle (ausgewiesen trivial); Prosa zu `gesamt_lesarten_abstand` sagt, dass der Satz nur `≠` beweist; `bhsModule` als Konstante ist die Lesart nach den Materialien, mit Vergleichssatz. Überlebende Mutanten (`anerkennung_mono_*`, Antrittsgrenze) sind in den Beispielen und `wiederholung_grenzen` gefangen oder gleichwertig.
+
+## Review und Fix (PR #1169, 18. 12. 2026)
+
+Review: `reviews/2026-12-18-pr1169-review.md` (Urteil: nach Fixes mergen; 1 muss, 7 soll, mehrere kann). Fixes in einem Review-Commit; kein Gate, kein Vollbau.
+
+**Muss**
+* **Fundstellen der Materialien (Befund 1):** ErläutRV 577 BlgNR XXIII. GP steht jetzt als „Erläuterungen ‚Zu Z 2 (§ 1 Abs. 1 Z 8, 9 und 10 – Zugang zur Berufsreifeprüfung)‘“ (Novelle BGBl. I Nr. 118/2008) und ist als
+  **Materialien zur Fassung von 2008** gekennzeichnet: Wortlaut damals (RIS, Fassung 1. 1. 2009) Abschluss des 4. Semesters; die Fassung vom 1. 6. 2012 fügte die Module hinzu; Materialien zu den späteren Änderungen nicht gelesen. ErläutRV 368 BlgNR XXVIII. GP:
+  „Art. 5, zu Z 1 und 2 (§ 1 Abs. 1 Z 2, 3 und 8), Absatz ‚Z 3:‘“ (die Materialien-Zitate im Kopf wörtlich um den Satz zur ‚Unsicherheit über die Reichweite‘ ergänzt).
+
+**Soll**
+* **Z 10 zweite Alternative (Befund 2):** wieder `offen` mit beiden Lesarten. `Vorbildung.bhsModule` hat wieder die Eingabe `berufstaetigkeitMonate`; ab 36 Monaten `ja` (beide Lesarten), darunter `offen` (A, Materialien 2008: `ja`; B, Wortlaut: `nein`).
+  Sätze `bhs_module_unter_drei_jahren_offen` und `bhs_alternativen_allgemein` (mit den Vergleichsdefinitionen `bhsModuleOhneTaetigkeit` und `bhsModuleMitTaetigkeit`); `bhs_module_ohne_taetigkeit` und `bhs_module_andere_lesart` entfallen. Damit liefert `genuegt` wieder `offen` (Befund 12).
+* **Z 3 lit. a (Befund 3):** „die Materialien stützen die Lesart“ statt „gilt nach den Materialien“; Hinweis, dass die Materialien ‚berufsbildende‘ mittlere Schulen nennen, Wortlaut und Modell „mittlere Schule“. Z 3 lit. a bleibt als Lesart nach Materialien mit Vergleichssatz.
+* **Rechtsprechung zu § 8b (Befund 4):** statt „Keine“ die beiden BVwG-Entscheidungen (W111 2294156-2, `BVWGT_20240717_W111_2294156_2_00`; W203 2240626-1, `BVWGT_20220126_W203_2240626_1_00`), Einfluss von W111 auf „abzulegen“ benannt
+  (Lehrgangsprüfung ist keine vor der Kommission abzulegende Teilprüfung; nichts zu entfallenen Teilprüfungen und Abs 2a); Zitat gegen das RIS gelesen; Modultabelle angepasst; `stand/`: `BRPG §8b` / `Bvwg` für `AnerkennungAllaussagen.lean` (über `tools/integrieren.py`).
+* **Abs 4 „in dem Maß“ (Befund 5):** Befund und Frage nennen die Rechtsfolge als Begrenzung; das Modell zeigt nur, dass sie greift, nicht welche Prüfung abzulegen bleibt (Frage: „Nicht in diesem Umfang, im Modell“).
+* **Abs 2a, Materialien (Befund 6):** der ausgelassene Satz zu Außerkrafttreten, autonomem Gestaltungsspielraum, Niveaustufen 3 und 2 steht jetzt im Kopf; der Befund sagt, dass das Lesart A naheliegend macht, aber nichts ausdrücklich zum Nachsatz sagt; ‚terminologische Klarstellung‘ ist als Zitat der Materialien gekennzeichnet.
+* **Wertetabellen (Befund 7):** `lehrgang_und_studienberechtigung_nie_offen`, `studienberechtigung_ja_gdw`, `offen_abschliessend`, `offen_pflichtfach` als „ausgewiesen: Fallunterscheidung über `anerkennung`“ gekennzeichnet, aus der Modultabelle genommen (dort `lesarten_verschieden_gdw`, `gesamt_*`) und im Befund ans Ende gestellt;
+  „sonst `nein`“ nennt jetzt, wo es Schweigen des Textes ist (Studienberechtigungsprüfung in Deutsch oder Fachbereich); „nie offen“ gilt nur unter Lesart A.
+* **`site/befunde.md` (Befund 8):** beide Einträge nennen die bewiesenen Sätze, „im Modell“, die Abweichung „höchstens drei Tage vom Abstand … nach beiden Seiten“ (auch in der Modultabelle).
+
+**Kann**
+* `lesarten_abstand` heißt jetzt `lesarten_abstand_niveau` (Anerkennung) und `lesarten_abstand_fristbeginn` (Wiederholung); ein dritter Satz gleichen Namens steht in `LAG/UrlaubKarenz.lean`.
+* Docstring zu `lesarten_abstand_fristbeginn`: „(`p` nicht nach `b`)“ ist keine Voraussetzung; neuer Satz `lesarten_kurze_korrektur` belegt „kann gleich ausgehen, muss nicht“.
+* `genuegt` und `zugang` nennen wieder, dass `offen` nur bei Z 10 zweite Alternative vorkommt; Z 15 in der Frage als Abbildung des Wortlauts, nicht als Satz über beliebige Dauern.
+* Nicht geändert (Befund 11): `fruehesteWiederholung` rechnet nicht über `Fristfunktion.ende`; kein Befund dieses PR.
+
+**Mutation** (`tools/mutiere.py`, `-j 2`): `Zugang` 63 Mutanten, 9 überlebten; gefangen durch den neuen Satz `ziffern_ohne_zahl` (Z 1, 2, 6, 7, 8, 13, 14, 15: 7 Überlebende), die Ergänzung `mittlereSchuleMitBerufsberechtigung 35 true = .nein` (Vergleichsdefinition,
+Schwelle 30 statt 36) und bleibt einer: Vertauschen der Argumente von `Wertung.und` in `zugang` (gleichwertig, Kleene-`und` ist vertauschbar). `AnerkennungAllaussagen`: 12 Mutanten, 0 überlebt. `WiederholungAllaussagen` hat keine eigene Definition.
+Gegen die Sätze der beiden Module mutiert (`--saetze-in`) wurden `anerkennung`, `gesamt`, `teilergebnis`, `vorKommission`, `fruehesteWiederholung`, `weitererAntritt` in `Pruefung`: 47 Mutanten, 1 überlebte (`teilergebnis`, `ausstehend` gegen `wiederholbar`);
+gefangen durch ein neues Beispiel zu `teilergebnis` in `AnerkennungAllaussagen`.

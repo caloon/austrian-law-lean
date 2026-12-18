@@ -60,15 +60,18 @@ Rechtsprechungssatz zu den beiden Normen ist das alles nicht.
   dreijährig“) oder an einer mittleren Schule (Z 3) nicht; erst 36 Monate genügen dort (`dauer_grenzen`).
 * **Dienstprüfung nur mit drei Jahren Dienstzeit nach dem 18. Geburtstag (`dienstpruefung_grenzen`,
   `dienstpruefung_monoton`):** 36 Monate genügen, 35 nicht; mehr Dienstzeit schadet nie.
-* **Z 10 zweite Alternative braucht keine Berufstätigkeit (`bhs_module_ohne_taetigkeit`):** Die Materialien
-  (ErläutRV 577 BlgNR XXIII. GP, zu Z 10) halten die dreijährige berufliche Tätigkeit bei Schulen für Berufstätige für
-  ‚entbehrlich‘ (wörtlich: ‚bei Schulen für Berufstätige erscheint dieses Erfordernis entbehrlich‘). Das Modell folgt dieser Lesart: Der Abschluss der Module der ersten vier Semester genügt (`ja`). Die
-  erste Alternative (Schulstufen 10 und 11) braucht die drei Jahre in jedem Fall (`bhs_schulstufen_grenze`: ab 36 Monaten
-  `ja`, darunter `nein`). Der Wortlaut („jeweils gemeinsam mit … sowie …“) entscheidet das nicht allein; die Lesart stützt
-  sich auf die Materialien, nicht auf eine Entscheidung (Annahme 6).
-* **Z 3 lit. a braucht keine Berufsberechtigung (`mittlere_schule_allgemein`, `dauer_grenzen`):** Der Relativsatz zur
-  Berufsberechtigung steht nach lit. b und gilt nach den Materialien (ErläutRV 368 BlgNR XXVIII. GP, zu Z 3) nur für die
-  Schule nach Organisationsstatut. Ab 36 Monaten genügt die mittlere Schule daher (`ja`), darunter `nein` (Annahme 5).
+* **Z 10 zweite Alternative ist offen, solange die Berufstätigkeit unter drei Jahren liegt
+  (`bhs_module_unter_drei_jahren_offen`, für jede Dauer `bhs_alternativen_allgemein`):** Der Wortlaut („jeweils gemeinsam mit einer mindestens dreijährigen beruflichen Tätigkeit sowie
+  erfolgreicher Abschluss aller Module …“) lässt offen, ob die Tätigkeit auch für den Abschluss der Module der ersten vier
+  Semester einer Schule für Berufstätige verlangt wird. **Lesart A** (die Materialien zur Fassung von 2008 stützen sie,
+  Annahme 6): nicht verlangt, der Abschluss der Module genügt. **Lesart B** (Wortlaut allein): verlangt, mindestens 36 Monate.
+  Ab drei Jahren gehen beide Lesarten gleich aus (`ja`), darunter verschieden; das Modell entscheidet das nicht und gibt dort
+  `offen`. Die erste Alternative (Schulstufen 10 und 11) braucht die drei Jahre in jedem Fall (`bhs_schulstufen_grenze`:
+  ab 36 Monaten `ja`, darunter `nein`). Es gibt dazu weder Rechtsprechung noch Materialien zur geltenden Fassung (nicht gelesen).
+* **Z 3 lit. a braucht im Modell keine Berufsberechtigung (`mittlere_schule_allgemein`, `dauer_grenzen`; Lesart,
+  Vergleichssatz `mittlere_schule_andere_lesart`):** Der Relativsatz zur Berufsberechtigung steht nach lit. b. Die Materialien
+  (ErläutRV 368 BlgNR XXVIII. GP, Art. 5 zu Z 1 und 2) stützen die Lesart, dass er nur Schulen nach Organisationsstatut
+  betrifft (ausdrücklich sagen sie es nicht, Annahme 5). Ab 36 Monaten genügt die mittlere Schule daher (`ja`), darunter `nein`.
 * **Wer die Reifeprüfung hat, darf nicht antreten (`mit_reifepruefung_nie`):** auch nicht zu den ersten drei
   Teilprüfungen vor dem Zugang.
 * **Die Zahl der Teilprüfungen vor dem Zugang ist begrenzt (`vierte_ohne_zugang_nie`):** Wer die Zugangsprüfung nach
@@ -87,17 +90,26 @@ gleich 36 Monate), nicht die Zeit vom ersten bis zum letzten Schultag. (3) „Zu
 vervollständigt wird; die Zahl der Teilprüfungen, die tatsächlich zu absolvieren sind, hängt von Entfall und Anerkennung
 ab (siehe `BRPG/Pruefung.lean`). (4) Altersgrenze nach der Konvention des Repositories: Das Lebensjahr ist am Anfang des
 Geburtstags vollendet (§ 903 Satz 1 ABGB, `vollendetAmAnfang`). (5) Z 3: Der Relativsatz „mit deren erfolgreichem Abschluss zumindest eine Berufsberechtigung für ein […] Berufsbild
-verbunden ist“ steht nach lit. b; der Wortlaut lässt beide Bezüge zu. Die Materialien (ErläutRV 368 BlgNR XXVIII. GP, zu Z 3, am
-18. Dezember 2026 auf parlament.gv.at gelesen) sagen: ‚Neben den bereits bisher umfassten berufsbildenden mittleren Schulen nach dem
-Schulorganisationsgesetz und den land- und forstwirtschaftlichen Fachschulen sollen auch Schulen mit eigenem Organisationsstatut, mit
-deren erfolgreichem Abschluss zumindest eine Berufsberechtigung verbunden ist, eine Zulassung zur Berufsreifeprüfung ermöglichen.‘
-Das Modell liest den Relativsatz daher nur auf lit. b bezogen (Lesart nach Materialien, keine Rechtsprechung; Vergleichssatz
-`mittlere_schule_andere_lesart`). (6) Z 10: Die berufliche Tätigkeit
-(„jeweils gemeinsam mit …“) gehört nach den Materialien (ErläutRV 577 BlgNR XXIII. GP, zu Z 10, am 18. Dezember 2026 auf parlament.gv.at gelesen) nur zur ersten
-Alternative: Für Schulen für Berufstätige halten sie das Erfordernis für entbehrlich. Die Module der ersten vier Semester
-einer Schule für Berufstätige genügen daher allein (Lesart nach Materialien). Dieselbe Stelle sagt kurz davor: ‚Auch hier ist das
-Anknüpfen an eine Berufstätigkeit im Sinne der Intentionen des „Berufs“reifeprüfungsgesetzes wesensnotwendig.‘ Die Lesart stützt sich
-also nur auf den Klammersatz zur mindestens dreijährigen Tätigkeit; die Materialien begründen nicht, warum sie entbehrlich erscheint. (7) § 4 Abs 3 Satz 2 zählt
+verbunden ist“ steht nach lit. b; der Wortlaut lässt beide Bezüge zu. Die Materialien (ErläutRV 368 BlgNR XXVIII. GP, Art. 5, zu
+Z 1 und 2 (§ 1 Abs. 1 Z 2, 3 und 8), Absatz ‚Z 3:‘, am 18. Dezember 2026 auf parlament.gv.at gelesen; zur Novelle BGBl. I Nr. 2/2026)
+sagen: ‚Die derzeitige Formulierung der Z 3 hat in der Praxis zu Unsicherheit über die Reichweite des Begriffes der mindestens
+dreijährigen mittleren Schulen geführt. Die Präzisierung soll zur Verbesserung der Rechtssicherheit beitragen. Neben den bereits bisher
+umfassten berufsbildenden mittleren Schulen nach dem Schulorganisationsgesetz und den land- und forstwirtschaftlichen Fachschulen sollen auch
+Schulen mit eigenem Organisationsstatut, mit deren erfolgreichem Abschluss zumindest eine Berufsberechtigung verbunden ist, eine Zulassung zur
+Berufsreifeprüfung ermöglichen.‘ Das Modell liest den Relativsatz daher nur auf lit. b bezogen: Die Materialien stützen diese Lesart, sagen sie aber
+nicht ausdrücklich (Lesart nach Materialien, keine Rechtsprechung; Vergleichssatz `mittlere_schule_andere_lesart`). Die Materialien nennen
+‚berufsbildende‘ mittlere Schulen; Wortlaut und Modell sagen „mittlere Schule“ ohne Art, welche Schule das ist, ist Eingabe (siehe „Nicht modelliert“).
+(6) Z 10 zweite Alternative: Die berufliche Tätigkeit („jeweils gemeinsam mit …“) gehört nach Lesart A nur zur ersten Alternative. Dafür
+sprechen die **Materialien zur Fassung von 2008** (ErläutRV 577 BlgNR XXIII. GP zur Novelle BGBl. I Nr. 118/2008, Erläuterungen ‚Zu Z 2 (§ 1 Abs. 1 Z 8, 9
+und 10 – Zugang zur Berufsreifeprüfung)‘, am 18. Dezember 2026 auf parlament.gv.at gelesen). Dort ging es um den Abschluss des III. Jahrgangs und, bei Schulen für
+Berufstätige, des 4. Semesters (so die Fassung vom 1. 1. 2009 im RIS: Abschluss des 4. Semesters einer als Schule für Berufstätige geführten Sonderform); die
+Fassung vom 1. 6. 2012 fügte die Module hinzu, und der heutige Satzbau (aller Module der ersten vier Semester) ist später entstanden. Die Erläuterungen sagen: ‚Eine
+Öffnung für Schulabbrecher soll unterbunden werden, sodass hinsichtlich der Absolventen von III. Jahrgängen bzw. 3. Klassen höherer Schulen das Erfordernis der mindestens
+dreijährigen beruflichen Tätigkeit hinzukommt (bei Schulen für Berufstätige erscheint dieses Erfordernis entbehrlich).‘ Dieselbe Stelle sagt kurz davor: ‚Auch hier ist das
+Anknüpfen an eine Berufstätigkeit im Sinne der Intentionen des „Berufs“reifeprüfungsgesetzes wesensnotwendig.‘ Die Materialien betreffen also eine ältere Fassung mit anderem
+Satzbau und begründen nicht, warum die Tätigkeit entbehrlich erscheint; Materialien zu den späteren Änderungen (ab 2012) sind nicht gelesen. Ob Lesart A die heutige
+Fassung trägt, haben weder Wortlaut noch Rechtsprechung entschieden. Das Modell gibt daher bei weniger als 36 Monaten Tätigkeit `offen` (Lesart B, nur der Wortlaut, wäre `nein`).
+(7) § 4 Abs 3 Satz 2 zählt
 Teilprüfungen: Das Feld der bisherigen Antritte ohne Zugang zählt die anderen Teilprüfungen, zu denen der Kandidat schon ohne den Zugang
 angetreten ist; die Wiederholung einer davon ist keine weitere.
 
@@ -112,7 +124,7 @@ angetreten ist; die Wiederholung einer davon ist keine weitere.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 1 und § 4 Abs 3 BRPG; keine Rechtsprechung zur Norm selbst (gesucht, Kopf) | `ausbildung_30_bis_35_monate`, `dienstpruefung_monoton`, `bhs_module_andere_lesart`, `vierte_ohne_zugang_nie`, `letzte_vor_neunzehn_nie`, `neunzehn_grenzen`
+-- Modultabelle: § 1 Abs 1 und § 4 Abs 3 BRPG; keine Rechtsprechung zur Norm selbst (gesucht, Kopf) | `ausbildung_30_bis_35_monate`, `dienstpruefung_monoton`, `bhs_module_unter_drei_jahren_offen`, `vierte_ohne_zugang_nie`, `letzte_vor_neunzehn_nie`, `neunzehn_grenzen`
 
 namespace AustrianLawLean.BRPG.Zugang
 
@@ -150,9 +162,11 @@ inductive Vorbildung where
   /-- Z 10 erste Alternative: sämtliche Pflichtgegenstände der 10. und 11. Schulstufe einer BHS oder höheren Anstalt
       der Lehrer- und Erzieherbildung, gemeinsam mit beruflicher Tätigkeit in Monaten. -/
   | bhsSchulstufen (berufstaetigkeitMonate : Nat)
-  /-- Z 10 zweite Alternative (Kopf, Annahme 6): alle Module der ersten vier Semester einer BHS (HLA) für Berufstätige.
-      Eine berufliche Tätigkeit verlangt sie nach den Materialien nicht. -/
-  | bhsModule
+  /-- Z 10 zweite Alternative: alle Module der ersten vier Semester einer BHS (HLA) für Berufstätige, gemeinsam mit
+      beruflicher Tätigkeit in Monaten. Ob der Satz die Tätigkeit auch hier verlangt, ist offen (Kopf, Annahme 6):
+      Lesart A nicht (Materialien zur Fassung 2008), Lesart B ja (Wortlaut allein); bei weniger als drei Jahren
+      Tätigkeit gehen die Lesarten verschieden aus (`offen`). -/
+  | bhsModule (berufstaetigkeitMonate : Nat)
   /-- Z 11: Hauptstudiengang an einem Konservatorium, der durch Verordnung nach § 5 Abs 3 StudFG genannt ist. -/
   | konservatorium (inVerordnung : Bool)
   /-- Z 12: künstlerisches Studium; Dauer in Monaten, Zulassungsprüfung für die Universitätsreife. -/
@@ -171,8 +185,10 @@ def dreiJahre : Nat := 36
 /-- Z 5: „mindestens 30 Monate“. -/
 def dreissigMonate : Nat := 30
 
-/-- § 1 Abs 1 Z 1 bis 15: Genügt die Vorbildung als Zugang? `ja` oder `nein` nach den Zahlen der Ziffern. Die Lesarten
-    zu Z 3 lit. a und Z 10 zweite Alternative folgen den Materialien (Kopf, Annahmen 5 und 6). -/
+/-- § 1 Abs 1 Z 1 bis 15: Genügt die Vorbildung als Zugang? `ja` oder `nein` nach den Zahlen der Ziffern; `offen` nur bei
+    Z 10 zweite Alternative mit weniger als drei Jahren Berufstätigkeit (die beiden Lesarten gehen dort verschieden aus,
+    Kopf, Annahme 6). Z 3 lit. a folgt einer Lesart nach den Materialien (Annahme 5, Vergleichssatz
+    `mittlere_schule_andere_lesart`). -/
 def genuegt : Vorbildung → Wertung
   | .lehrabschluss => .ja
   | .facharbeiter => .ja
@@ -185,7 +201,7 @@ def genuegt : Vorbildung → Wertung
   | .landForstMeister => .ja
   | .dienstpruefung e m => Wertung.ofBool (e && decide (dreiJahre ≤ m))
   | .bhsSchulstufen m => Wertung.ofBool (decide (dreiJahre ≤ m))
-  | .bhsModule => .ja
+  | .bhsModule m => if dreiJahre ≤ m then .ja else .offen
   | .konservatorium v => Wertung.ofBool v
   | .kuenstlerischesStudium d z => Wertung.ofBool (decide (dreiJahre ≤ d) && z)
   | .heilmasseur => .ja
@@ -193,15 +209,24 @@ def genuegt : Vorbildung → Wertung
   | .pflegefachassistenz => .ja
 
 /-- § 1 Abs 1 Satz 1: Zugang haben „Personen ohne Reifeprüfung“ mit einer der Vorbildungen. Wer die Reifeprüfung
-    schon hat, ist nicht zugangsberechtigt (`nein`). -/
+    schon hat, ist nicht zugangsberechtigt (feststehend schlägt offen: `nein`, auch wenn die Vorbildung offen ist). -/
 def zugang (ohneReifepruefung : Bool) (v : Vorbildung) : Wertung :=
   Wertung.und (Wertung.ofBool ohneReifepruefung) (genuegt v)
 
-/-- Beispiele für `zugang` (ausgewiesen: Vorbildungen mit `ja`, `nein`; Reifeprüfung und Vorbildung als Gegenprobe). -/
+/-- Jeder Ausgang von `zugang` und `genuegt` ist erreichbar (Beispiele; `offen` nur bei Z 10 zweite Alternative unter drei Jahren
+    Berufstätigkeit, feststehend schlägt offen: ohne die Reifeprüfung-Voraussetzung `nein`). -/
 theorem zugang_ausgaenge :
     zugang true .lehrabschluss = .ja ∧ zugang true (.krankenpflege 35) = .nein ∧
-    zugang true .bhsModule = .ja ∧ zugang false .lehrabschluss = .nein ∧
-    zugang false .bhsModule = .nein := by decide
+    zugang true (.bhsModule 35) = .offen ∧ zugang false .lehrabschluss = .nein ∧
+    zugang false (.bhsModule 35) = .nein := by decide
+
+/-- Z 1, 2, 6, 7, 8, 13, 14 und 15 nennen Prüfungen und Ausbildungen ohne Dauer oder weitere Bedingung: Der erfolgreiche
+    Abschluss genügt (`ja`). Ausgewiesen: entfaltet `genuegt` (Wertetabelle, kein eigener Rechtssatz); sie bindet die Tabelle gegen
+    Änderungen einzelner Ziffern. -/
+theorem ziffern_ohne_zahl :
+    genuegt .lehrabschluss = .ja ∧ genuegt .facharbeiter = .ja ∧ genuegt .meister = .ja ∧
+    genuegt .befaehigung = .ja ∧ genuegt .landForstMeister = .ja ∧ genuegt .heilmasseur = .ja ∧
+    genuegt .medizinischeAssistenz = .ja ∧ genuegt .pflegefachassistenz = .ja := by decide
 
 /-- Beispiel: eine 36 Monate lange mittlere Schule genügt nach Z 3 lit. a; eine Berufsberechtigung ist dafür nicht
     Tatbestandsmerkmal (Kopf, Annahme 5). -/
@@ -252,20 +277,37 @@ theorem dienstpruefung_monoton (e : Bool) (m m' : Nat) (h : m ≤ m')
     have h2 : 36 ≤ m' := by omega
     simp [genuegt, Wertung.ofBool, dreiJahre, h2]
 
-/-- Z 10 zweite Alternative (Lesart nach den Materialien, Kopf, Annahme 6): die Module der ersten vier Semester genügen
-    `ja`. Die Vorbildung hat kein Feld für eine Berufstätigkeit, deshalb gibt es keine Dauer, die noch zu prüfen wäre
-    (ausgewiesen: entfaltet `genuegt`). -/
-theorem bhs_module_ohne_taetigkeit : genuegt .bhsModule = .ja := rfl
-
-/-- Die andere Lesart zu Z 10 zweite Alternative (Wortlaut allein, „jeweils gemeinsam mit …“ gilt auch hier): die Module der
-    ersten vier Semester genügen nur mit mindestens 36 Monaten Berufstätigkeit. Nur zum Vergleich, nicht Teil von `genuegt`. -/
+/-- Z 10 zweite Alternative, Lesart B (Wortlaut allein, „jeweils gemeinsam mit …“ gilt auch hier): Die Module der ersten
+    vier Semester genügen nur mit mindestens 36 Monaten Berufstätigkeit. Nur zum Vergleich, nicht Teil von `genuegt`. -/
 def bhsModuleMitTaetigkeit (berufstaetigkeitMonate : Nat) : Wertung :=
   Wertung.ofBool (decide (dreiJahre ≤ berufstaetigkeitMonate))
 
-/-- Unterschied der Lesarten zu Z 10 zweite Alternative an einem Beispiel: mit 35 Monaten Berufstätigkeit genügt der Abschluss
-    der Module nach den Materialien (`ja`), nach der anderen Lesart nicht (`nein`). -/
-theorem bhs_module_andere_lesart :
-    genuegt .bhsModule = .ja ∧ bhsModuleMitTaetigkeit 35 = .nein ∧ bhsModuleMitTaetigkeit 36 = .ja := by decide
+/-- Z 10 zweite Alternative, Lesart A (Materialien zur Fassung 2008, Kopf, Annahme 6): Der Abschluss der Module genügt
+    ohne Berufstätigkeit, für jede Dauer. Nur zum Vergleich, nicht Teil von `genuegt`. -/
+def bhsModuleOhneTaetigkeit : Wertung := .ja
+
+/-- **Z 10: unter drei Jahren Berufstätigkeit geht die zweite Alternative offen aus:** Ab 36 Monaten gehen Lesart A und
+    Lesart B gleich aus (`ja`), darunter verschieden (A `ja`, B `nein`); `genuegt` gibt dort `offen`. An einem Beispiel:
+    mit 35 Monaten Tätigkeit genügen die Module nach A, nach B nicht. Die erste Alternative (Schulstufen) braucht die drei
+    Jahre in jedem Fall. -/
+theorem bhs_module_unter_drei_jahren_offen :
+    genuegt (.bhsModule 36) = .ja ∧ genuegt (.bhsModule 35) = .offen ∧
+    bhsModuleOhneTaetigkeit = .ja ∧ bhsModuleMitTaetigkeit 35 = .nein ∧ bhsModuleMitTaetigkeit 36 = .ja ∧
+    genuegt (.bhsSchulstufen 36) = .ja ∧ genuegt (.bhsSchulstufen 35) = .nein := by decide
+
+/-- **Z 10 für jede Dauer:** Ab 36 Monaten ist die zweite Alternative `ja` und beide Lesarten stimmen überein; darunter
+    ist sie `offen`, und die Lesarten sind verschieden (A `ja`, B `nein`). Die erste Alternative ab 36 Monaten `ja`,
+    darunter `nein`. -/
+theorem bhs_alternativen_allgemein (m : Nat) :
+    (36 ≤ m → genuegt (.bhsModule m) = .ja ∧ bhsModuleOhneTaetigkeit = bhsModuleMitTaetigkeit m ∧
+      genuegt (.bhsSchulstufen m) = .ja) ∧
+    (m < 36 → genuegt (.bhsModule m) = .offen ∧ bhsModuleOhneTaetigkeit ≠ bhsModuleMitTaetigkeit m ∧
+      genuegt (.bhsSchulstufen m) = .nein) := by
+  constructor
+  · intro h; simp [genuegt, dreiJahre, h, Wertung.ofBool, bhsModuleOhneTaetigkeit, bhsModuleMitTaetigkeit]
+  · intro h
+    have h' : ¬ (36 ≤ m) := by omega
+    simp [genuegt, dreiJahre, h', Wertung.ofBool, bhsModuleOhneTaetigkeit, bhsModuleMitTaetigkeit]
 
 /-- Z 10 erste Alternative (Schulstufen 10 und 11, jeweils mit Berufstätigkeit, ausgewiesen: entfaltet `genuegt`):
     ab 36 Monaten `ja`, darunter `nein`. -/
@@ -286,7 +328,7 @@ def mittlereSchuleMitBerufsberechtigung (dauerMonate : Nat) (berufsberechtigung 
     genügt nach den Materialien (`ja`), nach der anderen Lesart nicht (`nein`). -/
 theorem mittlere_schule_andere_lesart :
     genuegt (.mittlereSchule 36) = .ja ∧ mittlereSchuleMitBerufsberechtigung 36 false = .nein ∧
-    mittlereSchuleMitBerufsberechtigung 36 true = .ja := by decide
+    mittlereSchuleMitBerufsberechtigung 36 true = .ja ∧ mittlereSchuleMitBerufsberechtigung 35 true = .nein := by decide
 
 /-- Z 3 lit. a für jede Dauer (ausgewiesen: entfaltet `genuegt`): ab 36 Monaten `ja`, unter 36 Monaten `nein`.
     Eine Berufsberechtigung kommt in `genuegt` nicht vor (Kopf, Annahme 5). -/
