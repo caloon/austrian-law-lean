@@ -1538,6 +1538,9 @@ import AustrianLawLean.Gruppen.ScheidemuenzenPruefung
 import AustrianLawLean.Gruppen.SectionControl
 import AustrianLawLean.Gruppen.SectionControlDaten
 import AustrianLawLean.Gruppen.SectionControlPruefung
+import AustrianLawLean.Gruppen.Strassenverlauf
+import AustrianLawLean.Gruppen.StrassenverlaufDaten
+import AustrianLawLean.Gruppen.StrassenverlaufPruefung
 import AustrianLawLean.Gruppen.VfghKundmachungen
 import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung

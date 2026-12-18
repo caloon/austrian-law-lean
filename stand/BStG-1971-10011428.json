@@ -1,0 +1,54 @@
+{
+  "gesetzesnummer": "10011428",
+  "indizes": [
+    "96/01 Bundesstraßengesetz 1971"
+  ],
+  "normen": [
+    {
+      "kurz": "BStG 1971",
+      "gesetzesnummer": "10011428",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40236005",
+      "hash": "sha256:973997f7e2f1ab6913c0d4941224bb18576ae6f55bd65538c07ef30d66f207c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Strassenverlauf.lean"
+      ],
+      "notiz": "Bestimmung des Straßenverlaufes (Gruppe strassenverlauf): Abs 1 durch Bescheid seit 1. 1. 2005, davor durch Verordnung; Verordnungsgeber je Fassung; Fassungen ab 1. 1. 1994 im RIS (acht frühere unter historisch), davor offen",
+      "historisch": [
+        "NOR12147774",
+        "NOR12158116",
+        "NOR12159440",
+        "NOR40028890",
+        "NOR40059877",
+        "NOR40077345",
+        "NOR40117106",
+        "NOR40188936"
+      ]
+    },
+    {
+      "kurz": "BStG 1971",
+      "gesetzesnummer": "10011428",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40188940",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Strassenverlauf.lean"
+      ],
+      "notiz": "Verzeichnis 1 Bundesstraßen A (Bundesautobahnen), Fassung vom Stichtag (Gruppe strassenverlauf)"
+    },
+    {
+      "kurz": "BStG 1971",
+      "gesetzesnummer": "10011428",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40188941",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Strassenverlauf.lean"
+      ],
+      "notiz": "Verzeichnis 2 Bundesstraßen S (Bundesschnellstraßen), Fassung vom Stichtag (Gruppe strassenverlauf)"
+    }
+  ]
+}

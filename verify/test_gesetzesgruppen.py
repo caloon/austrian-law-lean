@@ -676,6 +676,65 @@ class Grafiken(unittest.TestCase):
         self.assertTrue(all(e["label"][0] in "AS" for e in a["eintraege"]))
         self.assertTrue(all(e["label"][0] in "BL" for e in b["eintraege"]))
 
+    def test_strassenverlauf_karte_aus_den_instanzen(self) -> None:
+        d = self.daten["strassenverlauf"]
+        self.assertTrue(d["formal"])
+        self.assertEqual(len(d["zeilen"]), 160)
+        self.assertFalse(any(z["gekuerzt"] for z in d["zeilen"]), "der Kurztitel kommt aus der Instanz, nicht gekürzt")
+        zeile = {z["nr"]: z for z in d["zeilen"]}
+        # Gemeinden aus dem Wortlaut, wo der Kurztitel keine nennt (Burgenland, LGBl. Nr. 13/2018: „im Gemeindegebiet von Mannersdorf an der Rabnitz“)
+        self.assertEqual([o["gemeinde"] for o in zeile["20001166"]["orte"]], ["Mannersdorf an der Rabnitz"])
+        # keine Gemeinde im Kurztitel, Langtitel oder Wortlaut: nicht geraten, mit Grund
+        grund = {n["zeile"]: n["grund"] for n in d["nicht_zugeordnet"] if n["ort"] is None}
+        i = next(i for i, z in enumerate(d["zeilen"]) if z["nr"] == "20001468")
+        self.assertEqual(zeile["20001468"]["orte"], [])
+        self.assertEqual(grund[i], "nennt keine Gemeinde im Titel oder Text")
+        self.assertEqual(len(grund), 9)
+        # jede Gemeinde der Karte liegt in einem Land, das die Verordnung berührt, soweit sie Länder nennt
+        inst = gg.strassenverlauf_instanzen(gg.ROOT / d["datei"])
+        for z in d["zeilen"]:
+            laender = inst[z["nr"]]["laender"]
+            for o in z["orte"]:
+                if laender and o["land"]:
+                    self.assertIn(o["land"], laender, (z["nr"], o["name"]))
+
+    def test_strassenverlauf_instanzen_lesen(self) -> None:
+        import tempfile
+        text = ('def daten : List Verordnung := [\n'
+                '  { titel := "Bestimmung des Straßenverlaufes der B 70 b Packer Straße im Bereich der Gemeinden Köflach und Maria Lankowitz", '
+                'art := .bestimmung, fundstelle := Fundstelle.bgbl ⟨BglTeil.alt, 1, 1990⟩,\n'
+                '    gesetzesnummer := "10000001", nor := "NOR1", bestimmungen := ["NOR2"],\n'
+                '    strassen := [⟨.bundesstrasse, 70, "b"⟩, ⟨.autobahn, 2, ""⟩], strassenLangtitel := [⟨.bundesstrasse, 70, "b"⟩],\n'
+                '    gemeinden := ["Köflach", "Maria Lankowitz"],\n    laender := ["Steiermark"], abschnittKm := none,\n'
+                '    ersetzt := [] },\n'
+                '  { titel := "Straßenverlauf der Bundesstraßen in Wien", art := .verlauf,\n'
+                '    gesetzesnummer := "10000002", nor := "NOR3", bestimmungen := [],\n'
+                '    strassen := [], strassenLangtitel := [],\n    gemeinden := [],\n    laender := [], abschnittKm := none,\n    ersetzt := [] }\n]\n')
+        with tempfile.TemporaryDirectory() as t:
+            pfad = Path(t) / "D.lean"
+            pfad.write_text(text, encoding="utf-8")
+            r = gg.strassenverlauf_instanzen(pfad)
+        self.assertEqual(r["10000001"], {"titel": "Bestimmung des Straßenverlaufes der B 70 b Packer Straße im Bereich der Gemeinden Köflach und Maria Lankowitz",
+                                         "strassen": ["B 70b", "A 2"], "orte": [("Köflach", "ort", "text"), ("Maria Lankowitz", "ort", "text")],
+                                         "laender": {"Steiermark"}})
+        self.assertEqual(r["10000002"], {"titel": "Straßenverlauf der Bundesstraßen in Wien", "strassen": [], "orte": [], "laender": set()})
+        self.assertEqual(gg.strassenverlauf_instanzen(Path("/nicht/vorhanden.lean")), {})
+
+    def test_zuordnung_laender_aus_der_instanz(self) -> None:
+        orte = gg.Orte({**json.loads((gg.ROOT / "site" / "gruppen-geo.json").read_text(encoding="utf-8")), "frueher": {}, "ortschaften": {}})
+        def namen(inst: dict) -> dict:
+            return {n: (t["land"] if t else None) for n, t, _ in gg.sc_orte_zuordnen(orte, inst)}
+        ort = ("Gmünd", "ort", "text")
+        self.assertEqual(namen({"orte": [ort], "strassen": [], "laender": {"Kärnten"}}), {"Gmünd": "Kärnten"})
+        self.assertEqual(namen({"orte": [ort], "strassen": [], "laender": {"Niederösterreich"}}), {"Gmünd": "Niederösterreich"})
+        self.assertEqual(namen({"orte": [ort], "strassen": [], "laender": set()}), {"Gmünd": None}, "ohne Land nicht geraten")
+        # beide Länder möglich: Die Gemeinde „Gmünd“ (Niederösterreich) heißt genau so, die in Kärnten „Gmünd in Kärnten“; der genaue Name hat Vorrang
+        self.assertEqual(namen({"orte": [ort], "strassen": [], "laender": {"Kärnten", "Niederösterreich"}}), {"Gmünd": "Niederösterreich"})
+        # Name und Länder der Verordnung widersprechen einander (BGBl. II Nr. 366/2005: Kurztitel „Stadt Wien“, Wortlaut Oberösterreich): nicht geraten
+        r = gg.sc_orte_zuordnen(orte, {"orte": [("Wien", "ort", "text")], "strassen": [], "laender": {"Oberösterreich"}})
+        self.assertIsNone(r[0][1])
+        self.assertIn("widersprechen", r[0][2])
+
     def test_volle_titel(self) -> None:
         voll = gg.volle_titel()
         self.assertTrue(voll)
@@ -859,9 +918,13 @@ class OrteKeineGemeinde(unittest.TestCase):
     def test_gruppe_strassen(self) -> None:
         d = self.daten["strassenverlauf"]
         offen = [n for n in d["nicht_zugeordnet"] if n["ort"]]
-        self.assertEqual(offen, [], "jeder Ort im Titel ist einer Gemeinde zugeordnet")
+        # Ausnahmen: BGBl. II Nr. 366/2005 (Kurztitel und Wortlaut widersprechen einander) und BGBl. Nr. 237/1994 (der Langtitel schreibt „Feistritz
+        # an der Gailtal“, der Wortlaut „Feistritz an der Gail“): nicht geraten
+        self.assertEqual(sorted((d["zeilen"][n["zeile"]]["nr"], n["ort"]) for n in offen),
+                         [("10012307", "Feistritz an der Gailtal"), ("20004415", "Wien")])
         for n in d["nicht_zugeordnet"]:
-            self.assertEqual(n["grund"], "nennt keine Gemeinde im Titel")
+            if n["ort"] is None:
+                self.assertEqual(n["grund"], "nennt keine Gemeinde im Titel oder Text")
         k = d["karte"]
         hohl = {o["name"] for o in k["orte"] if o["ort"]}
         self.assertIn("Gundersdorf", hohl)
