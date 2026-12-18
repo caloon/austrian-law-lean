@@ -261,7 +261,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
       ],
       "notiz": "Abs 1"
     },

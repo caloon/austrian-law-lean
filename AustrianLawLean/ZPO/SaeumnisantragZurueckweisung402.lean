@@ -34,7 +34,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 401 (0 Tr
 * § 402, OGH **RS0037755** (`ECLI:AT:OGH0002:1974:RS0037755`, 1Ob37/74; 3Ob165/93; 4Ob40/95; 2Ob109/16t; 8ObA64/21a; 10ObS24/23m; 2023-07-24): »Die Schlüssigkeit einer Klage, bei deren Fehlen das Klagebegehren abzuweisen ist, ist erst zu prüfen, wenn zuvor feststeht, dass überhaupt unter Beachtung prozessualer Gesichtspunkte ein VU gefällt werden darf.« Einordnung: Die Schlüssigkeit wird erst nach den prozessualen Voraussetzungen geprüft; die Prüfreihenfolge steht in `Versaeumungsurteil396.erledigung396`; nicht modelliert.
 * § 402, OGH **RS0040884** (`ECLI:AT:OGH0002:1947:RS0040884`, 1Ob80/47; 4Ob71/81; 4Ob27/21f; 2021-03-15): »Der Antrag auf Erlassung des Versäumungsurteiles darf nicht zurückgewiesen werden, wenn der Beklagte angeblich wegen Erkrankung nicht erscheinen kann.« Einordnung: Der Antrag auf Versäumungsurteil darf nicht zurückgewiesen werden, wenn der Beklagte angeblich wegen Erkrankung nicht erscheinen kann; modelliert in `Hindernisse402`, `zurueckweisungWegenHindernis`.
 * § 402, OGH **RS0040890** (`ECLI:AT:OGH0002:1947:RS0040890`, 1Ob80/47; 1Ob942/52; 1Ob653/57; 5Ob545/59; 2Ob128/72; 2Ob129/72; 7Ob60/73 (7Ob61/73 - 7Ob62/73); 8Ob181/76; 3Ob99/78; 3Ob45/80; 8Ob531/81; 1Ob48/82; 1982-12-01): »Wenn das Erstgericht den Antrag auf Erlassung des Versäumungsurteiles zurückgewiesen hat, und das Rekursgericht diesen Beschluß ohne Rechtskraftvorbehalt aufgehoben hat, ist der Revisionsrekurs zulässig.« Einordnung: Wurde der Zurückweisungsbeschluss vom Rekursgericht ohne Rechtskraftvorbehalt aufgehoben, ist der Revisionsrekurs zulässig; steht in Spannung zu RS0035691 (siehe Spannungen); Rechtsmittelrecht, nicht modelliert; nicht modelliert.
-* § 402, OGH **RW0000001** (`ECLI:AT:OLG0009:1995:RW0000001`, 4R117/85; 1995-10-16): »Mangels Antrages der erschienenen Partei bzw. bei Nichterstattung der Berufungsbeantwortung, mangels eines Antrages der klagenden Partei, kann die Urteilsfällung nicht gemäß § 402 Abs 1 Z 1 ZPO vorbehalten werden.« Einordnung: Ohne Antrag der erschienenen Partei kann die Urteilsfällung nicht nach Abs 1 Z 1 vorbehalten werden; modelliert in `urteilsfaellungVorbehalten`.
+* § 402, OLG Wien (zweite Instanz, Rechtssatz RW0000001; nicht OGH) **RW0000001** (`ECLI:AT:OLG0009:1995:RW0000001`, 4R117/85; 1995-10-16): »Mangels Antrages der erschienenen Partei bzw. bei Nichterstattung der Berufungsbeantwortung, mangels eines Antrages der klagenden Partei, kann die Urteilsfällung nicht gemäß § 402 Abs 1 Z 1 ZPO vorbehalten werden.« Einordnung: Ohne Antrag der erschienenen Partei kann die Urteilsfällung nicht nach Abs 1 Z 1 vorbehalten werden; modelliert in `urteilsfaellungVorbehalten`.
 * § 403, OGH **RS0035691** (`ECLI:AT:OGH0002:1957:RS0035691`, 1Ob653/57; 5Ob545/59; 8Ob531/80; 1980-10-02): »Unzulässigkeit eines Revisionsrekurses gegen den ohne Rechtskraftvorbehalt ergangenen Beschluß des Rekursgerichtes, mit dem der Beschluß des Erstgerichtes, durch den der Antrag des Klägers auf Fällung eines Versäumungsurteiles wegen nicht rechtzeitiger Beibringung der Vollmacht des Beklagtenvertreters (gemäß § 38 ZPO) abgewiesen wurde, aufgehoben wird und dem Erstgericht die neuerliche Entscheidung unter Abstandnahme vom Weisungsgrund nach Prüfung der Schlüssigkeit aufgetragen wird.« Einordnung: Gegen den ohne Rechtskraftvorbehalt ergangenen Beschluss des Rekursgerichts, der die Abweisung des Antrags (Vollmacht des Beklagtenvertreters) aufhebt und neue Entscheidung nach Prüfung der Schlüssigkeit aufträgt, ist der Revisionsrekurs unzulässig; steht in Spannung zu RS0040890 (siehe Spannungen); nicht modelliert; nicht modelliert.
 * § 403, OGH **RS0040894** (`ECLI:AT:OGH0002:1956:RS0040894`, 7Ob267/56; 1956-05-30): »Hat die erste Instanz den Antrag auf Fällung eines Versäumungsurteiles mit Beschluß abgewiesen und die zweite Instanz diese Entscheidung mittels Urteil anstatt mittels Beschlusses bestätigt, so ist dagegen trotz der verfehlten Entscheidungsform ein weiteres Rechtsmittel unzulässig.« Einordnung: Bestätigt die zweite Instanz die Abweisung des Antrags in Urteilsform statt als Beschluss, ist ein weiteres Rechtsmittel trotz der verfehlten Form unzulässig; Rechtsmittelrecht, nicht modelliert; nicht modelliert.
 
@@ -70,7 +70,7 @@ Das Modul `SaeumnisantragZurueckweisung402` bildet § 401, § 402, § 403 in 17 
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
 * Die Offenkundigkeit des Hindernisses ist eine Wertung der Eingabe; die Voreinstellung ist `offen`.
-* Die Achttagesfrist des § 402 ist eine gerichtliche Frist; ob § 126 Abs 2 sie verschiebt, bleibt offen.
+* Die Achttagesfrist des § 402 ist eine gerichtliche Frist (Ordnungsfrist). § 126 Abs 1 nennt gesetzliche und richterliche Fristen, Abs 2 das Ende ‚einer Frist‘ ohne Einschränkung; offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen.
 
 ## Nicht modelliert
 
@@ -174,7 +174,7 @@ def antragZurueckzuweisen (h : Hindernisse402) : Ausgang :=
   else zurueckweisungWegenHindernis h.hindernis h.offenkundig
 
 /-- **§ 402 Abs 1 Z 1 Satz 2:** Fehlt der Ladungsnachweis, kann sich der Richter auf Antrag der erschienenen Partei die Urteilsfällung bis zu einem von ihm bestimmten Tag vorbehalten und die
-    Verhandlung schließen (`besteht`); ohne Antrag der erschienenen Partei nicht (OGH-Landesgerichts-Rechtssatz RW0000001, `ausgeschlossen`); fehlt der Nachweis nicht, regelt der Satz nichts.
+    Verhandlung schließen (`besteht`); ohne Antrag der erschienenen Partei nicht (OLG Wien, Rechtssatz RW0000001, zweite Instanz; `ausgeschlossen`); fehlt der Nachweis nicht, regelt der Satz nichts.
     Der Tag des Vorbehalts ist vom Richter zu bestimmen und hier nicht modelliert.
     * @key p402/abs1/z1/satz2 -/
 def urteilsfaellungVorbehalten (ladungsnachweisFehlt antragDerErschienenenPartei : Bool) : Ausgang :=
@@ -190,7 +190,7 @@ def urteilNachZustellnachweis (nachweisInFristEingelangt : Bool) (ladungRechtzei
   if nachweisInFristEingelangt then Ausgang.ausWertung ladungRechtzeitigZugestellt else .nichtGeregelt
 
 /-- **§ 402 Abs 1 Z 1 Satz 3:** Ende der Achttagesfrist ab dem Einlangen des Zustellungsscheins (oder dem Abschluss der Erhebungen; der Eingangstag zählt nicht mit, § 125 Abs 1). Es ist eine
-    gerichtliche Frist (Ordnungsfrist); ob § 126 Abs 2 sie verschiebt, ist nicht entschieden: `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
+    gerichtliche Frist (Ordnungsfrist); § 126 Abs 1 nennt gesetzliche und richterliche Fristen, Abs 2 das Ende ‚einer Frist‘ ohne Einschränkung; offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen: `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
     * @key p402/abs1/z1/satz3 -/
 def urteilsfristEnde (k : Fristkalender) (einlangenOderAbschlussDerErhebungen : Tag) : Ende :=
   tagesfristEndeOffen k einlangenOderAbschlussDerErhebungen 8

@@ -63,7 +63,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 412 (30 Treffer), § 413 (1 Treffer), § 414 (5 Treffer), § 415 (7 Treffer), § 416 (48 Treffer), § 417 (29 Treffer), § 417a (3 Treffer), § 418 (3 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
-* § 412, OGH **RG0000203** (`ECLI:AT:OLG0639:2023:RG0000203`, 6R5/23m; 2023-01-25): »1. Eine Kostenentscheidung nach Klagsrückziehung bei Richterwechsel ist kein Anwendungsfall des § 412 ZPO; 2. Das Recht beider Parteien auf Erörterung des schriftlichen Gutachtens besteht unabhängig von dessen Ergebnissen.« Einordnung: Eine Kostenentscheidung nach Klagsrückziehung bei Richterwechsel ist kein Anwendungsfall des § 412; modelliert bei § 425 Abs 3 im Modul zu den Beschlüssen; nicht modelliert.
+* § 412, OLG Graz (zweite Instanz, Rechtssatz RG0000203; nicht OGH) **RG0000203** (`ECLI:AT:OLG0639:2023:RG0000203`, 6R5/23m; 2023-01-25): »1. Eine Kostenentscheidung nach Klagsrückziehung bei Richterwechsel ist kein Anwendungsfall des § 412 ZPO; 2. Das Recht beider Parteien auf Erörterung des schriftlichen Gutachtens besteht unabhängig von dessen Ergebnissen.« Einordnung: Eine Kostenentscheidung nach Klagsrückziehung bei Richterwechsel ist kein Anwendungsfall des § 412; modelliert bei § 425 Abs 3 im Modul zu den Beschlüssen; nicht modelliert.
 * § 412, OGH **RS0036711** (`ECLI:AT:OGH0002:1986:RS0036711`, 1Ob28/86; 10Ob127/00z; 3Ob235/01g; 9Ob106/03h; 10Ob37/15m; 1Ob39/15i; 2015-10-22): »Zeugen sind im Verfahren mündlich zu vernehmen; schriftliche Zeugenaussagen sind dem österreichischen Recht fremd. Schriftliche Zeugenaussagen laufen sowohl dem Grundsatz der Unmittelbarkeit als auch dem Gebot der Mündlichkeit zuwider und sind somit als Beweismittel unzulässig.« Einordnung: Zeugen sind mündlich zu vernehmen; schriftliche Zeugenaussagen sind dem österreichischen Recht fremd; Beweisrecht, nicht modelliert; nicht modelliert.
 * § 412, OGH **RS0037410** (`ECLI:AT:OGH0002:1959:RS0037410`, 5Ob322/59; 5Ob568/59; 5Ob235/60; 6Ob251/61; 5Ob180/63; 5Ob376/63; 8Ob335/64; 2Ob121/66; 5Ob121/67; 4Ob49/70; 7Ob9/72; 6Ob34/72; 5Ob298/74; 5Ob31/75; 8Ob8/78; 1Ob772/78; 2Ob564/78; 6Ob635/79; 8Ob198/79 (8Ob268/79); 1Ob632/80; 8Ob578/93; 9ObA63/23i; 2023-09-27): »Der Rechtssatz, dass jeder Verstoß gegen die Unmittelbarkeit von Amts wegen wahrzunehmen sei und daher einer Rüge nicht bedürfe, lässt sich in dieser Allgemeinheit aus dem Gesetz nicht ableiten. Die Verlesung von Aussagen, die nicht vom erkennenden Richter aufgenommen wurden, bildet dann keinen Verfahrensmangel, wenn sie nicht gerügt und auch ein Antrag auf Wiederholung der Beweisaufnahme vor dem erkennenden Richter nicht gestellt wurde. Die Parteien können auf die Befolgung des Grundsatzes, dass die Beweise von dem Richter aufzunehmen sind, der die Entscheidung fällt, wirksam verzichten. (Ausdrückliche Ablehnung von 2 Ob 748/52 und 6 Ob 23/59).« Einordnung: Nicht jeder Verstoß gegen die Unmittelbarkeit ist von Amts wegen wahrzunehmen; Rechtsmittelrecht, nicht modelliert; nicht modelliert.
 * § 412, OGH **RS0040328** (`ECLI:AT:OGH0002:1971:RS0040328`, 5Ob25/71; 1Ob30/74; 3Ob510/84; 4Ob391/85; 7Ob145/07k; 8Ob69/20k; 2021-02-23): »Es bedeutet keinen Mangel des Berufungsverfahrens, wenn das Berufungsgericht ohne Fassung eines Beweisbeschlusses zusätzliche Feststellungen aus einem in Erster Instanz eingeholten und im Akt befindlichen Sachverständigengutachten trifft, zumal dann, wenn dieses Gutachten mit Einverständnis beider Parteien in der Berufungsverhandlung verlesen wurde.« Einordnung: Das Berufungsgericht darf zusätzliche Feststellungen aus einem im Akt befindlichen Gutachten ohne Beweisbeschluss treffen; Berufungsverfahren, nicht modelliert; nicht modelliert.
@@ -71,7 +71,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 412 (30 T
 * § 412, OGH **RS0041480** (`ECLI:AT:OGH0002:1950:RS0041480`, 1Ob204/50; 4Ob124/54; 1Ob135/52; 4Ob319/63; 7Ob313/65; 6Ob79/73 (6Ob80/73); 4Ob507/76; 7Ob47/76; 3Ob505/77; 7Ob767/81; 8Ob578/93; 5Ob262/01t; 8Ob126/07y; 5Ob137/09x; 1Ob110/24v; 2024-10-09): »Eine Verletzung des Unmittelbarkeitsprinzipes (Unterlassen der Beweiswiederholung bei Richterwechsel) stellt keinen Nichtigkeitsgrund, wohl aber eine Mangelhaftigkeit des Verfahrens dar. Ist dieser Mangel in erster Instanz unterlaufen, so wird er durch eine Wiederholung aller Beweise, auf die sich das erstgerichtliche Urteil stützt, geheilt.« Einordnung: Die Verletzung des Unmittelbarkeitsprinzips (Unterlassen der Beweiswiederholung bei Richterwechsel) ist keine Nichtigkeit, sondern ein Verfahrensmangel; Rechtsmittelrecht, nicht modelliert; nicht modelliert.
 * § 412, OGH **RS0041499** (`ECLI:AT:OGH0002:1979:RS0041499`, 5Ob305/79; 2Nd25/92; 1Ob39/15i; 9Ob27/15h; 6Ob111/15i; 9ObA63/23i; 2023-09-27): »Der im Zivilprozess herrschende Unmittelbarkeitsgrundsatz ist verzichtbar.« Einordnung: Der Unmittelbarkeitsgrundsatz im Zivilprozess ist verzichtbar; modelliert in `verhandlungNeuDurchzufuehren`.
 * § 412, OGH **RS0128841** (`ECLI:AT:OGH0002:2013:RS0128841`, 2Ob254/12k; 6Ob111/15i; 2015-12-21): »Wird einem Zeugen seine in einem Parallelverfahren getätigte Aussage wörtlich vorgelesen und erhebt er diese in einem bestimmten Umfang zu seiner Aussage im neuen Verfahren, um darauf aufbauend weiter einvernommen und befragt zu werden, liegt darin weder ein Verstoß gegen den Unmittelbarkeitsgrundsatz noch gegen § 477 Abs 1 Z 2 ZPO iVm § 412 ZPO.« Einordnung: Das wörtliche Vorlesen einer Aussage aus einem Parallelverfahren verstößt nicht gegen die Unmittelbarkeit, wenn der Zeuge sie zu seiner Aussage erhebt; Beweisrecht, nicht modelliert; nicht modelliert.
-* § 412, OGH **RW0000755** (`ECLI:AT:OLG0009:2013:RW0000755`, 7Rs76/13t; 7Rs83/13t; 2013-06-27): »Eine nur vorübergehende Abwesenheit eines Senatsmitglieds während der mündlichen Verhandlung ist unzulässig und kann nicht damit gerechtfertigt werden, dass der abwesende Richter zur „Suche nach einem Sachverständigen im Haus“ benötigt wird. § 11b ASGG ermöglicht dem Vorsitzenden in einem arbeits- und sozialgerichtlichen Verfahren, einzelne Tagsatzungen auch ohne fachkundige Laienrichter durchzuführen. Das setzt freilich die ausdrückliche Zustimmung der Streitteile voraus und verlangt, dass der Vorsitzende alleine verhandelt, auch wenn einer der beiden fachkundigen Laienrichter anwesend ist. Liegt die ausdrückliche Zustimmung nicht vor oder wird mit dem zweiten fachkundigen Laienrichter weiter verhandelt, liegt ein Verstoß gegen § 11b ASGG vor. Eine qualifiziert vertretene Partei muss dies allerdings nach § 37 ASGG iVm § 260 Abs 4 ZPO rügen. Die Rügeobliegenheit nach § 37 ASGG iVm § 260 Abs 4 ZPO ist bereits dann erfüllt, wenn der Parteienvertreter hätte erkennen können, dass das Gericht nicht gesetzmäßig besetzt ist. Von einer Anwältin kann erwartet werden, dass sie während ihres mündlichen Vorbringens den gesamten Senat und nicht nur den Vorsitzenden im Auge behält.« Einordnung: Eine nur vorübergehende Abwesenheit eines Senatsmitglieds während der mündlichen Verhandlung ist unzulässig; Landesgerichts-Rechtssatz, nicht modelliert (die Teilnahme an der ganzen Verhandlung ist Tatsache der Eingabe von `urteilFaellenBefugt`); nicht modelliert.
+* § 412, OLG Wien (zweite Instanz, Rechtssatz RW0000755; nicht OGH) **RW0000755** (`ECLI:AT:OLG0009:2013:RW0000755`, 7Rs76/13t; 7Rs83/13t; 2013-06-27): »Eine nur vorübergehende Abwesenheit eines Senatsmitglieds während der mündlichen Verhandlung ist unzulässig und kann nicht damit gerechtfertigt werden, dass der abwesende Richter zur „Suche nach einem Sachverständigen im Haus“ benötigt wird. § 11b ASGG ermöglicht dem Vorsitzenden in einem arbeits- und sozialgerichtlichen Verfahren, einzelne Tagsatzungen auch ohne fachkundige Laienrichter durchzuführen. Das setzt freilich die ausdrückliche Zustimmung der Streitteile voraus und verlangt, dass der Vorsitzende alleine verhandelt, auch wenn einer der beiden fachkundigen Laienrichter anwesend ist. Liegt die ausdrückliche Zustimmung nicht vor oder wird mit dem zweiten fachkundigen Laienrichter weiter verhandelt, liegt ein Verstoß gegen § 11b ASGG vor. Eine qualifiziert vertretene Partei muss dies allerdings nach § 37 ASGG iVm § 260 Abs 4 ZPO rügen. Die Rügeobliegenheit nach § 37 ASGG iVm § 260 Abs 4 ZPO ist bereits dann erfüllt, wenn der Parteienvertreter hätte erkennen können, dass das Gericht nicht gesetzmäßig besetzt ist. Von einer Anwältin kann erwartet werden, dass sie während ihres mündlichen Vorbringens den gesamten Senat und nicht nur den Vorsitzenden im Auge behält.« Einordnung: Eine nur vorübergehende Abwesenheit eines Senatsmitglieds während der mündlichen Verhandlung ist unzulässig; Landesgerichts-Rechtssatz, nicht modelliert (die Teilnahme an der ganzen Verhandlung ist Tatsache der Eingabe von `urteilFaellenBefugt`); nicht modelliert.
 * § 413, OGH **RS0041520** (`ECLI:AT:OGH0002:1951:RS0041520`, 1Ob518/51; 1Ob10/93; 10Ob60/15v; 2015-07-30): »Es stellt keinen Nichtigkeitsgrund und auch keinen Verfahrensmangel dar, wenn der Vorsitzende des Berufungssenates zugleich als Berichterstatter tätig ist.« Einordnung: Es ist weder Nichtigkeitsgrund noch Verfahrensmangel, wenn der Vorsitzende des Berufungssenats zugleich Berichterstatter ist; Rechtsmittelrecht, nicht modelliert; nicht modelliert.
 * § 414, OGH **RS0037024** (`ECLI:AT:OGH0002:1975:RS0037024`, 4Ob66/75 (4Ob65/75); 1975-11-18): »Die Ankündigung "Entscheidung ergeht schriftlich" ist der Fällung der Entscheidung nicht gleichzusetzen, schließt die Anwendbarkeit des § 194 ZPO also nicht aus.« Einordnung: Die Ankündigung „Entscheidung ergeht schriftlich“ ist der Fällung nicht gleichzusetzen; nicht modelliert; nicht modelliert.
 * § 414, OGH **RS0040733** (`ECLI:AT:OGH0002:1984:RS0040733`, 2Ob63/83; 9ObA32/89; 8Ob1655/92; 1992-10-22): »Unter erkennendem Gericht ist jenes zu verstehen, welches durch seinen ausgeübten Entscheidungswillen das Urteil gefällt hat. Maßgebend für die Beurteilung seiner vorschriftsmäßigen Besetzung ist somit der Zeitpunkt der Urteilsfällung.« Einordnung: Erkennendes Gericht ist, wer durch seinen Entscheidungswillen das Urteil fällt; maßgebend für die Besetzung ist der Zeitpunkt der Urteilsfällung; modelliert im Modul zu § 390 (`Endurteil390`), hier nur der Hinweis; nicht modelliert.
@@ -116,7 +116,7 @@ Eine belegte Spannung zwischen Wortlaut und Rechtsprechung gibt es in diesem Abs
 
 Das Modul `Urteilsfaellung412` bildet § 412, § 413, § 414, § 415, § 416, § 417, § 417a, § 418 in 45 Definitionen und Typen ab; alle 15 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
-* **Besetzung und Beratung (`richterwechsel_beispiele`):** Befugnis nur für Richter, die an der Verhandlung teilgenommen haben; bei geänderter Besetzung ist neu zu verhandeln, außer bei Verzicht auf die Unmittelbarkeit; die Beratung ist nicht öffentlich.
+* **Besetzung und Beratung (`richterwechsel_beispiele`):** Die Fällung ist nur den Richtern möglich, die an der Verhandlung teilgenommen haben (notwendige, nicht hinreichende Bedingung); bei geänderter Besetzung ist neu zu verhandeln, außer bei Verzicht auf die Unmittelbarkeit; die Beratung ist nicht öffentlich.
 * **Verkündung (`verkuendung_beispiele`, `abgabefrist_beispiele`):** Sofortige Verkündung nach Möglichkeit, unabhängig von der Anwesenheit, beim Versäumungsurteil durch Bekanntgabe ersetzbar; die Abfassungsfrist von vier Wochen mit dem Feiertagsfall.
 * **Abfassung durch einen anderen Richter (`abfassung_beispiele`, `abfassen_oder_nicht_gefaellt`):** Nur bei dauernder Verhinderung; sonst gilt das Urteil als nicht gefällt.
 * **Spätere Fällung (`faellungsfrist_beispiele`, `fristereignis415_ohne_weitere_ereignisse`):** Vier Wochen ab dem Fristereignis, keine Verkündung.
@@ -126,7 +126,7 @@ Das Modul `Urteilsfaellung412` bildet § 412, § 413, § 414, § 415, § 416, §
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`; feststehende Mängel schlagen offene Wertungen.
-* Die Fristen der §§ 414, 415 und 417a sind gerichtliche Fristen (Ordnungsfristen); das Ende ist `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
+* Die Fristen der §§ 414, 415 und 417a sind gerichtliche Fristen (Ordnungsfristen). § 126 Abs 1 nennt gesetzliche und richterliche Fristen, Abs 2 das Ende ‚einer Frist‘ ohne Einschränkung; offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen; das Ende ist `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
 * Treffen mehrere Fristbeginne des § 415 zu, gilt der späteste (Wortlautfrage oben).
 
 ## Nicht modelliert
@@ -139,12 +139,14 @@ Nicht abgebildet sind die Rechtsmittelfragen zu den Urteilen (Verletzung der Unm
 
 ## Mutationstest
 
-Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 120 Mutanten, 115 gültig, 112 getötet, 3 überlebt, 5 ungültig (Fehler in einer Definition; zählen nicht).
-* **Sätze ohne brechenden Mutanten (2 von 15):** `feststellungenAusgang_monoton`, `ausfertigung_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
+Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu gelaufen am 18. Dezember 2026): 118 Mutanten, 112 gültig, 109 getötet, 3 überlebt, 6 ungültig (Fehler in einer Definition; zählen nicht).
+* **Sätze ohne brechenden Mutanten (3 von 15):** `fristereignis415_ohne_weitere_ereignisse`, `feststellungenAusgang_monoton`, `ausfertigung_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
 * **Definitionen ohne gültigen Mutanten (10):** `beratungOeffentlich`, `berichterstatterBestellbar`, `sofortigeFaellungUndVerkuendung`, `entscheidungsgruendeZuVerkuenden`, `verkuendungVonAnwesenheitAbhaengig`, `verkuendungBeschraenkbar`, `kostenfestsetzungVorbehaltbar`, `fristgebotVerletzungAnfechtbar`, `feststellungenAusgang`, `gekuerzteAusfertigungIstUrteil`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 18 gebildet, 9 gültig, 9 getötet, 0 überlebt.
 * **Überlebende (3), alle gleichwertig:** 3 Vertauschungen von Ereignistag und Tagesanzahl in `tagesfristEnde` oder `tagesfristEndeOffen` (in `abgabefristEnde`, `faellungsfristEnde`, `gekuerzteAbfassungFristEnde`; beide gehen nur als Summe ein, die Addition ist kommutativ).
-* **Gezielte Handmutanten (5, alle getötet):**
+* **Gezielte Handmutanten (7, alle getötet):**
+  * `fristereignis415`: fehlendes Ereignis verschiebt das Fristereignis um einen Tag (`bisher + 1`): bricht `fristereignis415_ohne_weitere_ereignisse`, `faellungsfrist_beispiele`.
+  * `urteilFaellenNurMitTeilnahme`: Teilnahme als hinreichende Bedingung (`besteht`): bricht `richterwechsel_beispiele`.
   * `feststellungenAusgang`: offen entschieden: bricht `ausfertigung_beispiele`, `feststellungenAusgang_monoton`.
   * `berichterstatterBestellbar`: Wertung verneint: bricht `richterwechsel_beispiele`.
   * `sofortigeFaellungUndVerkuendung`: Wertung verneint: bricht `verkuendung_beispiele`.
@@ -166,9 +168,10 @@ open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEndeOffen)
 
 /-! ## Richterwechsel, Beratung (§§ 412, 413) -/
 
-/-- **§ 412 Abs 1:** Das Urteil kann nur von den Richtern gefällt werden, die an der dem Urteil zugrunde liegenden mündlichen Verhandlung teilgenommen haben (`besteht` bei Teilnahme, sonst `ausgeschlossen`).
+/-- **§ 412 Abs 1:** Das Urteil kann „nur von denjenigen Richtern gefällt werden“, die an der dem Urteil zugrunde liegenden mündlichen Verhandlung teilgenommen haben. Die Teilnahme ist eine notwendige Bedingung: Ohne
+    sie ist die Fällung `ausgeschlossen`; mit ihr folgt daraus nicht schon, dass das Urteil gefällt werden darf (weitere Voraussetzungen, etwa die Reife der Sache, regelt der Satz nicht): `nichtGeregelt`.
     * @key p412/abs1 -/
-def urteilFaellenBefugt (anVerhandlungTeilgenommen : Bool) : Ausgang := if anVerhandlungTeilgenommen then .besteht else .ausgeschlossen
+def urteilFaellenNurMitTeilnahme (anVerhandlungTeilgenommen : Bool) : Ausgang := if anVerhandlungTeilgenommen then .nichtGeregelt else .ausgeschlossen
 
 /-- **§ 412 Abs 2:** Muss vor der Urteilsschöpfung eine Änderung in der Person des Vorsitzenden oder eines der übrigen Senatsmitglieder eintreten, ist die mündliche Verhandlung vor dem geänderten Senat unter Benützung
     der Klage, der zu den Akten gebrachten Beweise und des Verhandlungsprotokolls von neuem durchzuführen (`besteht`). Der Unmittelbarkeitsgrundsatz ist verzichtbar (OGH RS0041499): bei Verzicht entfällt
@@ -236,7 +239,7 @@ def schriftstueckAuszuhaendigen (parteiAnwaltlichVertreten urteilInTagsatzungVer
   if urteilInTagsatzungVerkuendet && !parteiAnwaltlichVertreten then .besteht else .nichtGeregelt
 
 /-- **§ 414 Abs 3:** Ende der Frist von vier Wochen (28 Tage; der Verkündungstag zählt nicht mit, § 125 Abs 1), binnen der der Vorsitzende das Urteil in schriftlicher Abfassung zur Ausfertigung abzugeben hat.
-    Es ist eine Frist des Gerichts (Ordnungsfrist); ob § 126 Abs 2 sie verschiebt, ist nicht entschieden: `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
+    Es ist eine Frist des Gerichts (Ordnungsfrist). § 126 Abs 1 nennt gesetzliche und richterliche Fristen, Abs 2 das Ende ‚einer Frist‘ ohne Einschränkung; offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen: `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
     * @key p414/abs3 -/
 def abgabefristEnde (k : Fristkalender) (verkuendung : Tag) : Ende := tagesfristEndeOffen k verkuendung 28
 
@@ -282,10 +285,13 @@ def alsNichtGefaelltAnzusehen (inGegenwartAllerParteienVerkuendet alleDauerndVer
     entnehmen; Annahme: der späteste der zutreffenden Tage (Wortlautfrage).
     * @key p415/t1/satz1 -/
 def fristereignis415 (schlussDerVerhandlung : Tag) (rechtskraeftigeZurueckweisungDerAblehnung einlangenDerAktenUeberBeweisaufnahme : Option Tag) : Tag :=
-  max schlussDerVerhandlung (max (rechtskraeftigeZurueckweisungDerAblehnung.getD 0) (einlangenDerAktenUeberBeweisaufnahme.getD 0))
+  let spaeter (bisher : Tag) (weiteres : Option Tag) : Tag := match weiteres with
+    | some t => max bisher t
+    | none => bisher
+  spaeter (spaeter schlussDerVerhandlung rechtskraeftigeZurueckweisungDerAblehnung) einlangenDerAktenUeberBeweisaufnahme
 
 /-- **§ 415 Satz 1:** Kann das Urteil nicht sofort nach Schluss der mündlichen Verhandlung gefällt werden, ist es binnen vier Wochen (28 Tage, das Ereignis zählt nicht mit, § 125 Abs 1) zu fällen und vom Vorsitzenden in
-    schriftlicher Abfassung samt vollständigen Entscheidungsgründen zur Ausfertigung abzugeben. Ordnungsfrist: `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
+    schriftlicher Abfassung samt vollständigen Entscheidungsgründen zur Ausfertigung abzugeben. Ordnungsfrist (§ 126 Abs 1 nennt gesetzliche und richterliche Fristen, Abs 2 das Ende ‚einer Frist‘ ohne Einschränkung; offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen): `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
     * @key p415/t1/satz1 -/
 def faellungsfristEnde (k : Fristkalender) (ereignis : Tag) : Ende := tagesfristEndeOffen k ereignis 28
 
@@ -417,7 +423,7 @@ def unstatthaftesAnzufuehren (unstatthaftesVorbringenOderAusgeschlosseneBeweiseV
 def gekuerzteFormMoeglich (a : Urteilsart414) : Ausgang := if istSaeumnisAnerkenntnisOderVerzicht a then .besteht else .nichtGeregelt
 
 /-- **§ 417a Abs 1 und Abs 2 Satz 1:** Ende der Frist von vierzehn Tagen, binnen der der Vorsitzende die gekürzte schriftliche Abfassung zur Ausfertigung abzugeben hat, ab dem Zeitpunkt, ab dem für jede Partei die
-    Berufungsanmeldungsfrist (§ 461 Abs 2) abgelaufen ist (der Tag zählt nicht mit, § 125 Abs 1; Ordnungsfrist: `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden).
+    Berufungsanmeldungsfrist (§ 461 Abs 2) abgelaufen ist (der Tag zählt nicht mit, § 125 Abs 1; Ordnungsfrist: § 126 Abs 1 nennt gesetzliche und richterliche Fristen, Abs 2 das Ende ‚einer Frist‘ ohne Einschränkung; offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen; `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden).
     * @key p417a/abs2/satz1 -/
 def gekuerzteAbfassungFristEnde (k : Fristkalender) (ablaufDerAnmeldefristFuerJedePartei : Tag) : Ende := tagesfristEndeOffen k ablaufDerAnmeldefristFuerJedePartei 14
 
@@ -483,9 +489,9 @@ def auszugErteilbar (ausfertigungenAnParteienZugestellt : Bool) : Ausgang := if 
 
 /-! ## Sätze und Beispiele -/
 
-/-- Richterwechsel: ohne Teilnahme keine Befugnis; bei geänderter Besetzung ist neu zu verhandeln, außer bei Verzicht auf die Unmittelbarkeit. -/
+/-- Richterwechsel: ohne Teilnahme ist die Fällung ausgeschlossen (die Teilnahme allein genügt nicht: nicht geregelt); bei geänderter Besetzung ist neu zu verhandeln, außer bei Verzicht auf die Unmittelbarkeit. -/
 theorem richterwechsel_beispiele :
-    urteilFaellenBefugt true = .besteht ∧ urteilFaellenBefugt false = .ausgeschlossen ∧
+    urteilFaellenNurMitTeilnahme true = .nichtGeregelt ∧ urteilFaellenNurMitTeilnahme false = .ausgeschlossen ∧
     verhandlungNeuDurchzufuehren true false = .besteht ∧ verhandlungNeuDurchzufuehren true true = .ausgeschlossen ∧
     verhandlungNeuDurchzufuehren false false = .nichtGeregelt ∧ verhandlungNeuDurchzufuehren false true = .nichtGeregelt ∧
     beratungOeffentlich = .ausgeschlossen ∧ berichterstatterBestellbar .ja = .besteht ∧

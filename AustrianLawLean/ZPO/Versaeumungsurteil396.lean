@@ -81,7 +81,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 396 (117 
 * § 399, OGH **RS0041060** (`ECLI:AT:OGH0002:1994:RS0041060`, 4Ob48/94 (4Ob49/94); 1994-06-28): »Infolge des Säumnisantrages des Klägers gemäß § 399 ZPO ist nicht nur die Gegenseite, sondern auch er selbst von neuen tatsächlichen Vorbringen ausgeschlossen. Erst später eingetretene Umstände können nur insoweit Beachtung finden, als sie zu jenen gehören, die nach § 401 Abs 1 ZPO von Amts wegen zu berücksichtigen sind.« Einordnung: Nach dem Säumnisantrag nach § 399 ist auch der Antragsteller von neuem Vorbringen ausgeschlossen; beruht auf der früheren Fassung, nicht übertragen; nicht modelliert.
 * § 399, OGH **RS0111095** (`ECLI:AT:OGH0002:1998:RS0111095`, 2Ob274/98b; 1998-10-29): »§ 399 ZPO ist für die erste Tagsatzung zur mündlichen Streitverhandlung, die nach schriftlich aufgetragener Klagebeantwortung anberaumt wird, auf die Fälle der Beklagtensäumnis zu reduzieren. Bei Säumnis des Klägers in dieser Tagsatzung ist ein echtes Versäumungsurteil gegen ihn zu fällen,gegen das Widerspruch erhoben werden kann.« Einordnung: Beschreibt § 399 für die erste Tagsatzung nach Klagebeantwortung als auf Beklagtensäumnis reduziert und lässt Widerspruch gegen das echte Versäumungsurteil gegen den Kläger zu; beruht auf der Fassung vor 2002 und steht mit RS0040874 in Spannung (siehe dort); nicht modelliert.
 * § 399, OGH **RS0114762** (`ECLI:AT:OGH0002:2001:RS0114762`, 7Ob291/00w; 2001-02-14): »Ein unechtes, kontradiktorisches Versäumungsurteil ist nach Durchführung eines Beweisverfahrens auszufertigen. Die Erlassung eines unechten Versäumungsurteiles (hier: negatives Versäumungsurteil) in Form eines Urteilsvermerkes ist nicht zulässig.« Einordnung: Ein unechtes, kontradiktorisches Versäumungsurteil ist nach Durchführung eines Beweisverfahrens auszufertigen; Ausfertigung, nicht modelliert; nicht modelliert.
-* § 399, OGH **RW0000656** (`ECLI:AT:OLG0009:2005:RW0000656`, 16R77/05v; 2005-04-25): »Erlässt das Erstgericht entgegen §§ 396 Abs.2, 399 ZPO idF der ZVN 2002 trotz Vorbringens der beklagten Partei zur Hauptsache infolge Fernbleibens der beklagten Partei in einer späteren Tagsatzung ein Versäumungsurteil, so ist dieses gemäß §477 Abs.1 Z 4 ZPO nichtig.« Einordnung: Ein Versäumungsurteil entgegen §§ 396 Abs 2, 399 trotz Vorbringens zur Hauptsache ist nichtig; Landesgerichts-Rechtssatz, nicht modelliert (Nichtigkeit als Rechtsmittelgrund); nicht modelliert.
+* § 399, OLG Wien (zweite Instanz, Rechtssatz RW0000656; nicht OGH) **RW0000656** (`ECLI:AT:OLG0009:2005:RW0000656`, 16R77/05v; 2005-04-25): »Erlässt das Erstgericht entgegen §§ 396 Abs.2, 399 ZPO idF der ZVN 2002 trotz Vorbringens der beklagten Partei zur Hauptsache infolge Fernbleibens der beklagten Partei in einer späteren Tagsatzung ein Versäumungsurteil, so ist dieses gemäß §477 Abs.1 Z 4 ZPO nichtig.« Einordnung: Ein Versäumungsurteil entgegen §§ 396 Abs 2, 399 trotz Vorbringens zur Hauptsache ist nichtig; Landesgerichts-Rechtssatz, nicht modelliert (Nichtigkeit als Rechtsmittelgrund); nicht modelliert.
 
 Gelesen und als nicht einschlägig gestrichen: Rechtssätze zur Wiederaufnahme (RS0040999, RS0041113); Rechtssätze zur Sicherstellungsexekution nach der Exekutionsordnung (RS0117815, RW0000507); Rechtssatz zum Einheitssatz im Kostenrecht (RW0000986).
 
@@ -103,7 +103,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zur Wiederaufnahme (
 
 **Rechtsprechung:** OGH RS0111095: »§ 399 ZPO ist für die erste Tagsatzung zur mündlichen Streitverhandlung, die nach schriftlich aufgetragener Klagebeantwortung anberaumt wird, auf die Fälle der Beklagtensäumnis zu reduzieren. Bei Säumnis des Klägers in dieser Tagsatzung ist ein echtes Versäumungsurteil gegen ihn zu fällen,gegen das Widerspruch erhoben werden kann.« OGH RS0040874: »Ein nach (rechtzeitiger) Erstattung der Klagebeantwortung ergangenes Versäumungsurteil kann nicht mit Widerspruch bekämpft werden. Ein solcher Widerspruch kann auch nicht als Berufung umgedeutet werden.«
 
-**Modell:** `widerspruchZulaessig` folgt dem Wortlaut und RS0040874: Widerspruch nur gegen das Versäumungsurteil wegen nicht rechtzeitiger Klagebeantwortung, nicht gegen das nach rechtzeitiger Beantwortung ergangene (`widerspruch_nur_gegen_klagebeantwortung`). RS0111095 (1998) beschreibt § 399 in einer älteren Fassung; ob er für die geltende Fassung noch gilt, ist nicht geprüft und im Modell nicht abgebildet.
+**Modell:** `widerspruchZulaessig` nimmt die Lesart als Pflichtparameter (`Lesart397a`, kein Standardwert): Nach dem Wortlaut steht der Widerspruch gegen das Versäumungsurteil wegen nicht rechtzeitiger Klagebeantwortung zu und die anderen Arten sind nicht geregelt; nach RS0040874 (mit RS0130319 für das klagestattgebende Urteil wegen Versäumung der vorbereitenden Tagsatzung, ein Rechtssatz zu § 442a) ist der Widerspruch dort ausgeschlossen; nach RS0111095 steht er gegen das Versäumungsurteil gegen den Kläger in der ersten Tagsatzung zu. `lesarten_397a_verschieden` zeigt den Unterschied. RS0111095 (1998) beschreibt § 399 in einer älteren Fassung; ob er für die geltende Fassung noch gilt, ist nicht geprüft.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -111,24 +111,26 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zur Wiederaufnahme (
 * **Folge der Fristüberschreitung (§ 397 Satz 2):** Der Text sagt nichts; das Modell wertet nur, ob die Entscheidung noch innerhalb der Frist ergeht (`innerhalbDerFrist`).
 * **Rubrik (§ 396 Abs 2a):** Der Text schreibt die Vorlage vor, sagt aber nichts über die Folge des Fehlens; das Modell kennt nur ‚vorgelegt‘ und ‚nicht geregelt‘ (`rubrikVorgelegt`).
 * **Zurücknahme des Widerspruchs (§ 397a Abs 5):** Der Text lässt „die Vorschriften über die Zurücknahme der Klage sinngemäß“ anwenden. Welche Regeln der §§ 237 ff das sind (Zustimmung, Kosten), sagt der Text nicht; das Modell übernimmt nur die Form (`widerspruchsruecknahmeForm`).
-* **Säumnis und Feiertagsverschiebung:** Ob eine gerichtlich gesetzte Frist wie die Klagebeantwortungsfrist unter § 126 Abs 2 fällt, sagt der Text nicht; die Frist ist Eingabe (`beantwortungVersaeumt` mit `Ende`).
+* **Säumnis und Feiertagsverschiebung:** Die Klagebeantwortungsfrist ist eine richterliche Frist; § 126 Abs 1 nennt richterliche Fristen, und Abs 2 spricht vom Ende ‚einer Frist‘ ohne Einschränkung, nach dem Wortlaut gilt die Verschiebung für sie. Das Ende ist Eingabe des Moduls (`beantwortungVersaeumt` mit `Ende`); wie es zustande kommt (verschoben oder nicht), ist daher nicht im Modul entschieden.
 
 ## Befunde
 
-Das Modul `Versaeumungsurteil396` bildet § 396, § 397, § 397a, § 398, § 399, § 400 in 39 Definitionen und Typen ab; alle 24 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
+Das Modul `Versaeumungsurteil396` bildet § 396, § 397, § 397a, § 398, § 399, § 400 in 40 Definitionen und Typen ab; alle 26 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
 * **Prüfung des Antrags (`erledigung_beispiele`, `voreinstellung_offen`, `ohne_antrag_nichtGeregelt`, `prozesseinrede_schliesst_aus`, `keine_saeumnis_nichtGeregelt`, `erledigung_monoton_saeumnis`, `erledigung_monoton_schluessigkeit`, `erledigung_monoton_widerlegung`):** Ohne Antrag oder Säumnis regelt § 396 nichts, eine unerledigte Prozesseinrede schließt das Urteil aus, erst dann zählen Schlüssigkeit und Widerlegung; ohne Angabe sind sie offen.
 * **Säumnis (`saeumnis_beispiele`, `eintritt_unabhaengig_vom_antragserfordernis`):** Die Säumnis folgt aus dem Ende der gerichtlich gesetzten Frist; die Folgen treten von selbst ein, auch wo § 145 einen Antrag verlangte.
 * **Zuständigkeit und Frist (`zustaendigkeit_beispiele`, `entscheidungsfrist_beispiele`):** Der Einzelrichter entscheidet ohne Verhandlung binnen acht Tagen; Weihnachten 2026 zeigt den Grenzfall der Verschiebung.
-* **Widerspruch (`widerspruchsfrist_beispiele`, `widerspruch_nur_gegen_klagebeantwortung`, `widerspruch_inhalt_und_form_beispiele`, `aufhebung_beispiele`, `widerspruchskosten_summe`, `ruecknahme_beispiele`):** Vierzehn Tage Frist, nicht verlängerbar, Inhalt und Zurücknahme, Aufhebung, Rechtsmittelausschluss nur bei zulässigem Widerspruch, Kosten und Rücknahme.
-* **Kein Antrag, Einlassung, Entfernung (`neues_vorbringen_beispiele`, `lesarten_398_verschieden`, `nach_einlassung_kein_versaeumungsurteil`, `einlassung_trennt_abs2_und_399`, `gleichstellung_beispiele`):** Übermittlung neuen Vorbringens, Rückfall in die Lage vor der Säumnis, kein Versäumungsurteil nach Einlassung, Gleichstellung des Entfernten mit dem Ausgebliebenen.
+* **Widerspruch (`widerspruchsfrist_beispiele`, `widerspruch_gegen_klagebeantwortung`, `lesarten_397a_verschieden`, `widerspruch_inhalt_und_form_beispiele`, `aufhebung_beispiele`, `widerspruchskosten_summe`, `ruecknahme_beispiele`):** Vierzehn Tage Frist, nicht verlängerbar, Inhalt und Zurücknahme, Aufhebung, Rechtsmittelausschluss nur bei zulässigem Widerspruch, Kosten und Rücknahme.
+* **Kein Antrag, Einlassung, Entfernung (`neues_vorbringen_beispiele`, `lesarten_398_verschieden`, `nach_einlassung_kein_versaeumungsurteil`, `einlassung_schliesst_abs2_aus`, `gleichstellung_beispiele`):** Übermittlung neuen Vorbringens, Rückfall in die Lage vor der Säumnis, kein Versäumungsurteil nach Einlassung, Gleichstellung des Entfernten mit dem Ausgebliebenen.
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`; feststehende Umstände schlagen offene.
 * Die Schlüssigkeit der Klage, die Säumnis (aus dem Fristende) und die Widerlegung des Vorbringens sind Wertungen der Eingabe; die Voreinstellung ist `offen`.
-* Die Frist zur Klagebeantwortung ist Eingabe (`Ende`); die achttägige Entscheidungsfrist des § 397 ist eine gerichtliche Frist, bei der offen bleibt, ob § 126 Abs 2 sie verschiebt.
+* Die Frist zur Klagebeantwortung ist Eingabe (`Ende`); die achttägige Entscheidungsfrist des § 397 ist eine gerichtliche Frist (Ordnungsfrist): § 126 Abs 1 nennt gesetzliche und richterliche Fristen, Abs 2 das Ende ‚einer Frist‘ ohne Einschränkung; offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen.
 * Die Widerspruchsfrist von vierzehn Tagen ist eine Parteifrist (§ 126 Abs 2 ZPO).
+* Die Prozesseinrede nach § 396 Abs 3 („noch wahrzunehmende“) geht als festgestellte Lage ein (Bool); ob eine Einrede noch wahrzunehmen ist, ist ein Rechtsbegriff, den das Modell nicht prüft. Wer das nicht sagen kann, hat die Prüfung noch nicht abgeschlossen (nicht als „nein“ einzugeben).
+* Der Widerspruch gegen andere Arten des Versäumungsurteils als das wegen nicht rechtzeitiger Klagebeantwortung hängt von der Lesart ab (`Lesart397a`, Pflichtparameter).
 
 ## Nicht modelliert
 
@@ -136,12 +138,15 @@ Nicht abgebildet sind die Wiederaufnahme gegen ein Versäumungsurteil (OGH RS004
 
 ## Mutationstest
 
-Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 98 Mutanten, 93 gültig, 91 getötet, 2 überlebt, 5 ungültig (Fehler in einer Definition; zählen nicht).
-* **Sätze ohne brechenden Mutanten (6 von 24):** `erledigung_monoton_saeumnis`, `erledigung_monoton_schluessigkeit`, `erledigung_monoton_widerlegung`, `saeumnis_beispiele`, `eintritt_unabhaengig_vom_antragserfordernis`, `aufhebung_unabhaengig_von_tagsatzung`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
+Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu gelaufen am 18. Dezember 2026): 101 Mutanten, 96 gültig, 94 getötet, 2 überlebt, 5 ungültig (Fehler in einer Definition; zählen nicht).
+* **Sätze ohne brechenden Mutanten (7 von 26):** `widerspruch_gegen_klagebeantwortung`, `erledigung_monoton_saeumnis`, `erledigung_monoton_schluessigkeit`, `erledigung_monoton_widerlegung`, `saeumnis_beispiele`, `eintritt_unabhaengig_vom_antragserfordernis`, `aufhebung_unabhaengig_von_tagsatzung`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
-* **Definitionen ohne gültigen Mutanten (8):** `beantwortungVersaeumt`, `eintrittDerFolgen396`, `innerhalbDerFrist`, `widerspruchZulaessig`, `wiedereinsetzungNebenWiderspruch`, `weiteresAnbringenImWiderspruch`, `widerspruchsfristVerlaengerbar`, `aufhebungsbeschlussZustellungNoetig`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 8 gebildet, 8 gültig, 8 getötet, 0 überlebt.
+* **Definitionen ohne gültigen Mutanten (7):** `beantwortungVersaeumt`, `eintrittDerFolgen396`, `innerhalbDerFrist`, `wiedereinsetzungNebenWiderspruch`, `weiteresAnbringenImWiderspruch`, `widerspruchsfristVerlaengerbar`, `aufhebungsbeschlussZustellungNoetig`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 7 gebildet, 7 gültig, 7 getötet, 0 überlebt (`widerspruchZulaessig` hat seit der Lesart gültige Mutanten des Werkzeugs).
 * **Überlebende (2), alle gleichwertig:** 2 Vertauschungen von Ereignistag und Tagesanzahl in `tagesfristEnde` oder `tagesfristEndeOffen` (in `entscheidungsfristEnde`, `widerspruchsfristEnde`; beide gehen nur als Summe ein, die Addition ist kommutativ).
-* **Gezielte Handmutanten (13, alle getötet):**
+* **Gezielte Handmutanten (16, alle getötet):**
+  * `widerspruchZulaessig`: Widerspruch gegen das Urteil wegen Klagebeantwortung ‚nicht geregelt‘: bricht `widerspruch_gegen_klagebeantwortung`.
+  * `widerspruchZulaessig`: Lesart RS0111095 verneint den Widerspruch gegen das Urteil gegen den Kläger: bricht `lesarten_397a_verschieden`.
+  * `widerspruchZulaessig`: Lesart ‚nur Wortlaut‘ entscheidet (ausgeschlossen statt nicht geregelt): bricht `lesarten_397a_verschieden`.
   * `erledigung396`: Säumnis offen entschieden: bricht `erledigung_beispiele`, `erledigung_monoton_saeumnis`, `voreinstellung_offen`.
   * `erledigung396`: Schlüssigkeit offen entschieden: bricht `erledigung_beispiele`, `erledigung_monoton_schluessigkeit`.
   * `erledigung396`: Widerlegung offen entschieden: bricht `erledigung_beispiele`, `erledigung_monoton_widerlegung`.
@@ -158,7 +163,7 @@ Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 98 Mutanten, 93 gü
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 396, 397, 397a, 398, 399, 400 ZPO, OGH RS0037755, RS0037860, RS0036666, RS0040927, RS0040948, RS0123260, RS0125462, RS0130319, RS0040874, RS0040957, RS0126664, RS0040081 | `ohne_antrag_nichtGeregelt`, `prozesseinrede_schliesst_aus`, `keine_saeumnis_nichtGeregelt`, `erledigung_monoton_saeumnis`, `erledigung_monoton_schluessigkeit`, `erledigung_monoton_widerlegung`, `erledigung_beispiele`, `voreinstellung_offen`, `saeumnis_beispiele`, `eintritt_unabhaengig_vom_antragserfordernis`, `zustaendigkeit_beispiele`, `entscheidungsfrist_beispiele`, `widerspruchsfrist_beispiele`, `widerspruch_nur_gegen_klagebeantwortung`, `aufhebung_beispiele`, `widerspruch_inhalt_und_form_beispiele`, `widerspruchskosten_summe`, `ruecknahme_beispiele`, `neues_vorbringen_beispiele`, `lesarten_398_verschieden`, `nach_einlassung_kein_versaeumungsurteil`, `einlassung_trennt_abs2_und_399`, `gleichstellung_beispiele`
+-- Modultabelle: §§ 396, 397, 397a, 398, 399, 400 ZPO, OGH RS0037755, RS0037860, RS0036666, RS0040927, RS0040948, RS0123260, RS0125462, RS0130319, RS0040874, RS0040957, RS0126664, RS0040081 | `ohne_antrag_nichtGeregelt`, `prozesseinrede_schliesst_aus`, `keine_saeumnis_nichtGeregelt`, `erledigung_monoton_saeumnis`, `erledigung_monoton_schluessigkeit`, `erledigung_monoton_widerlegung`, `erledigung_beispiele`, `voreinstellung_offen`, `saeumnis_beispiele`, `eintritt_unabhaengig_vom_antragserfordernis`, `zustaendigkeit_beispiele`, `entscheidungsfrist_beispiele`, `widerspruchsfrist_beispiele`, `widerspruch_gegen_klagebeantwortung`, `aufhebung_beispiele`, `widerspruch_inhalt_und_form_beispiele`, `widerspruchskosten_summe`, `ruecknahme_beispiele`, `neues_vorbringen_beispiele`, `lesarten_398_verschieden`, `nach_einlassung_kein_versaeumungsurteil`, `einlassung_schliesst_abs2_aus`, `gleichstellung_beispiele`
 
 namespace AustrianLawLean.ZPO.Versaeumungsurteil396
 
@@ -200,7 +205,7 @@ instance : Verfeinerbar Erledigung396 := Verfeinerbar.flach Erledigung396.offen
 structure Lage396 where
   /-- Der Kläger hat den Antrag auf Erlassung des Versäumungsurteils gestellt (Satz 1: „auf Antrag“). -/
   antragDesKlaegers : Bool
-  /-- Eine noch wahrzunehmende Prozesseinrede des Beklagten ist unerledigt (Abs 3). -/
+  /-- Es steht fest, dass eine noch wahrzunehmende Prozesseinrede des Beklagten unerledigt ist (Abs 3). ‚Noch wahrzunehmend‘ ist ein Rechtsbegriff; das Feld ist ein Bool und gibt nur die festgestellte Lage wieder (Annahme, siehe Annahmen), keine offene Wertung. -/
   prozesseinredeUnerledigt : Bool
   /-- Die Klagebeantwortung ist nicht rechtzeitig erstattet worden (siehe `beantwortungVersaeumt`). -/
   saeumnis : Wertung := .offen
@@ -283,12 +288,12 @@ def verhandlungAnzuberaumen (a : Antrag397) (imFallDes396Abs1 : Bool) : Ausgang 
   if a = .versaeumungsurteil && imFallDes396Abs1 then .ausgeschlossen else .nichtGeregelt
 
 /-- **§ 397 Satz 2:** Ende der Entscheidungsfrist von acht Tagen ab dem Einlangen des Antrags (der Beginn ist dem Wortlaut nicht ausdrücklich zu entnehmen; Annahme: Einlangen des Antrags,
-    der Eingangstag zählt nicht mit, § 125 Abs 1). Es ist eine Frist des Gerichts (Ordnungsfrist); ob § 126 Abs 2 sie auf den nächsten Werktag verschiebt, ist nicht entschieden: `Ende.offen`
+    der Eingangstag zählt nicht mit, § 125 Abs 1). Es ist eine Frist des Gerichts (Ordnungsfrist). § 126 Abs 1 nennt gesetzliche und richterliche Fristen, Abs 2 das Ende ‚einer Frist‘ ohne Einschränkung; offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen: `Ende.offen`
     zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
     * @key p397/t1/satz2 -/
 def entscheidungsfristEnde (k : Fristkalender) (antragEingelangt : Tag) : Ende := tagesfristEndeOffen k antragEingelangt 8
 
-/-- Ist die Entscheidung am Tag `entschiedenAm` noch innerhalb der Achttagesfrist ergangen (Wertung)? Die Folge einer Überschreitung ist nicht ausdrücklich geregelt.
+/-- Ist die Entscheidung am Tag der Entscheidung (Eingabe entschiedenAm) noch innerhalb der Achttagesfrist ergangen (Wertung)? Die Folge einer Überschreitung ist nicht ausdrücklich geregelt.
     * Keine eigene Stelle des Gesetzes; Auswertung der Frist aus § 397 Satz 2. -/
 def innerhalbDerFrist (k : Fristkalender) (antragEingelangt entschiedenAm : Tag) : Wertung :=
   (entscheidungsfristEnde k antragEingelangt).rechtzeitig entschiedenAm
@@ -299,20 +304,46 @@ def innerhalbDerFrist (k : Fristkalender) (antragEingelangt entschiedenAm : Tag)
 inductive Versaeumungsurteilsart where
   /-- Wegen nicht rechtzeitig erstatteter Klagebeantwortung (§ 396 Abs 1). -/
   | wegenKlagebeantwortung
-  /-- Nach rechtzeitiger Klagebeantwortung wegen Ausbleibens in einer Tagsatzung (§ 396 Abs 2). -/
+  /-- Nach rechtzeitiger Klagebeantwortung wegen Ausbleibens des Beklagten in einer Tagsatzung (§ 396 Abs 2). -/
   | nachRechtzeitigerKlagebeantwortung
-  /-- Wegen Versäumung der vorbereitenden Tagsatzung (klagestattgebend). -/
-  | wegenVorbereitenderTagsatzung
+  /-- Nach rechtzeitiger Klagebeantwortung wegen Säumnis des Klägers in der ersten Tagsatzung, ein „echtes“ Versäumungsurteil gegen den Kläger (OGH RS0111095). -/
+  | gegenKlaegerInErsterTagsatzung
+  /-- Wegen Versäumung der vorbereitenden Tagsatzung, klagestattgebend (OGH RS0130319, ein Rechtssatz zu § 442a). -/
+  | klagestattgebendWegenVorbereitenderTagsatzung
   deriving DecidableEq, Repr
 
-/-- **§ 397a Abs 1 Satz 1:** Gegen ein Versäumungsurteil wegen nicht rechtzeitig erstatteter Klagebeantwortung steht dem Säumigen der Widerspruch zu (`besteht`). Nach rechtzeitiger
-    Klagebeantwortung ergangene Versäumungsurteile können nicht mit Widerspruch bekämpft werden (OGH RS0040874), ebenso nicht das wegen Versäumung der vorbereitenden Tagsatzung
-    erlassene klagestattgebende (RS0130319): `ausgeschlossen`.
+/-- Lesart zu der Frage, gegen welche Versäumungsurteile außer dem wegen nicht rechtzeitiger Klagebeantwortung ein Widerspruch zusteht. Der Wortlaut von § 397a Abs 1 Satz 1 nennt nur dieses; die
+    Rechtsprechung geht auseinander (RS0040874 gegen RS0111095). Die Lesart ist ein Pflichtparameter ohne Standardwert, das Modell entscheidet sie nicht (Satz `lesarten_397a_verschieden`).
+    * Wortlautfrage und Spannung, keine Stelle des Gesetzes. -/
+inductive Lesart397a where
+  /-- Nur der Wortlaut: Zu den anderen Arten sagt Abs 1 Satz 1 nichts. -/
+  | nurWortlaut
+  /-- OGH RS0040874: Ein nach rechtzeitiger Klagebeantwortung ergangenes Versäumungsurteil kann nicht mit Widerspruch bekämpft werden (auch das gegen den Kläger); dazu RS0130319 für das klagestattgebende
+      Urteil wegen Versäumung der vorbereitenden Tagsatzung. -/
+  | rs0040874
+  /-- OGH RS0111095 (Fassung vor der ZVN 2002, Geltung nicht geprüft): Gegen das Versäumungsurteil gegen den Kläger in der ersten Tagsatzung kann Widerspruch erhoben werden; sonst wie RS0040874. -/
+  | rs0111095
+  deriving DecidableEq, Repr
+
+/-- **§ 397a Abs 1 Satz 1:** Gegen ein Versäumungsurteil wegen nicht rechtzeitig erstatteter Klagebeantwortung steht dem Säumigen der Widerspruch zu (`besteht`, in jeder Lesart). Zu den anderen Arten
+    sagt der Wortlaut nichts (`nichtGeregelt`); nach RS0040874 ist der Widerspruch gegen ein nach rechtzeitiger Klagebeantwortung ergangenes Versäumungsurteil ausgeschlossen, ebenso nach RS0130319 gegen das
+    klagestattgebende Urteil wegen Versäumung der vorbereitenden Tagsatzung (`ausgeschlossen`); nach RS0111095 besteht er gegen das Versäumungsurteil gegen den Kläger in der ersten Tagsatzung.
     * @key p397a/abs1/satz1 -/
-def widerspruchZulaessig : Versaeumungsurteilsart → Ausgang
+def widerspruchZulaessig (l : Lesart397a) : Versaeumungsurteilsart → Ausgang
   | .wegenKlagebeantwortung => .besteht
-  | .nachRechtzeitigerKlagebeantwortung => .ausgeschlossen
-  | .wegenVorbereitenderTagsatzung => .ausgeschlossen
+  | .nachRechtzeitigerKlagebeantwortung =>
+    match l with
+    | .nurWortlaut => .nichtGeregelt
+    | _ => .ausgeschlossen
+  | .gegenKlaegerInErsterTagsatzung =>
+    match l with
+    | .nurWortlaut => .nichtGeregelt
+    | .rs0040874 => .ausgeschlossen
+    | .rs0111095 => .besteht
+  | .klagestattgebendWegenVorbereitenderTagsatzung =>
+    match l with
+    | .nurWortlaut => .nichtGeregelt
+    | _ => .ausgeschlossen
 
 /-- **§ 397a Abs 1 Satz 1:** Der Widerspruch ist mit vorbereitendem Schriftsatz zu erheben (`besteht`, sonst `ausgeschlossen`).
     * @key p397a/abs1/satz1 -/
@@ -368,8 +399,8 @@ def aufhebungsbeschlussZustellungNoetig : Ausgang := .ausgeschlossen
 /-- **§ 397a Abs 3 Satz 3:** Ein Rechtsmittel gegen den Aufhebungsbeschluss ist nicht zulässig (`ausgeschlossen`), aber nur, wenn ihm ein zulässiger Widerspruch zugrunde liegt; war der
     Widerspruch unzulässig, ist der Beschluss anfechtbar (OGH RS0040927, RS0040948: der Ausschluss bezieht sich nur auf den Aufhebungsbeschluss).
     * @key p397a/abs3/satz3 -/
-def aufhebungsbeschlussAnfechtbar (widerspruchZulaessig : Bool) : Ausgang :=
-  if widerspruchZulaessig then .ausgeschlossen else .besteht
+def aufhebungsbeschlussAnfechtbar (widerspruchWarZulaessig : Bool) : Ausgang :=
+  if widerspruchWarZulaessig then .ausgeschlossen else .besteht
 
 /-- **§ 397a Abs 4:** Der Partei, die den Widerspruch erhoben hat, ist der Ersatz aller Kosten aufzuerlegen, die durch ihre Versäumung und die Verhandlung über den Widerspruch verursacht wurden
     (Beträge in Cent; z. B. frustrierter Tagsatzungsbesuch, Antrag auf das Versäumungsurteil: OGH RS0125462).
@@ -570,11 +601,26 @@ theorem widerspruchsfrist_beispiele :
     behandlungDesWiderspruchs kalender2026 (tagNr 2026 12 11) (tagNr 2026 12 29) = .zurueckweisen ∧
     widerspruchsfristVerlaengerbar = .ausgeschlossen := by decide
 
-/-- Der Widerspruch steht nur gegen das Versäumungsurteil wegen nicht rechtzeitiger Klagebeantwortung zu. -/
-theorem widerspruch_nur_gegen_klagebeantwortung :
-    widerspruchZulaessig .wegenKlagebeantwortung = .besteht ∧
-    widerspruchZulaessig .nachRechtzeitigerKlagebeantwortung = .ausgeschlossen ∧
-    widerspruchZulaessig .wegenVorbereitenderTagsatzung = .ausgeschlossen ∧
+/-- Der Widerspruch steht gegen das Versäumungsurteil wegen nicht rechtzeitiger Klagebeantwortung in jeder Lesart zu. -/
+theorem widerspruch_gegen_klagebeantwortung (l : Lesart397a) :
+    widerspruchZulaessig l .wegenKlagebeantwortung = .besteht := by
+  cases l <;> rfl
+
+/-- Zu den anderen Arten des Versäumungsurteils unterscheiden sich die Lesarten: Nach dem Wortlaut nicht geregelt, nach RS0040874 ausgeschlossen, nach RS0111095 beim Urteil gegen den Kläger in der
+    ersten Tagsatzung zulässig. -/
+theorem lesarten_397a_verschieden :
+    widerspruchZulaessig .nurWortlaut .nachRechtzeitigerKlagebeantwortung = .nichtGeregelt ∧
+    widerspruchZulaessig .rs0040874 .nachRechtzeitigerKlagebeantwortung = .ausgeschlossen ∧
+    widerspruchZulaessig .rs0111095 .nachRechtzeitigerKlagebeantwortung = .ausgeschlossen ∧
+    widerspruchZulaessig .nurWortlaut .gegenKlaegerInErsterTagsatzung = .nichtGeregelt ∧
+    widerspruchZulaessig .rs0040874 .gegenKlaegerInErsterTagsatzung = .ausgeschlossen ∧
+    widerspruchZulaessig .rs0111095 .gegenKlaegerInErsterTagsatzung = .besteht ∧
+    widerspruchZulaessig .nurWortlaut .klagestattgebendWegenVorbereitenderTagsatzung = .nichtGeregelt ∧
+    widerspruchZulaessig .rs0040874 .klagestattgebendWegenVorbereitenderTagsatzung = .ausgeschlossen ∧
+    widerspruchZulaessig .rs0111095 .klagestattgebendWegenVorbereitenderTagsatzung = .ausgeschlossen := by decide
+
+/-- Formgerechter Widerspruch. -/
+theorem widerspruch_form_beispiele :
     widerspruchFormgerecht true = .besteht ∧ widerspruchFormgerecht false = .ausgeschlossen := by decide
 
 /-- Der Aufhebungsbeschluss wird nicht zugestellt und ist nur bei zulässigem Widerspruch unanfechtbar; bei unzulässigem Widerspruch anfechtbar (RS0040927). Die Tagsatzung nach § 170 ist unerheblich. -/
@@ -634,8 +680,8 @@ theorem nach_einlassung_kein_versaeumungsurteil :
     versaeumungsurteilBeiAusbleiben true true false false = .nichtGeregelt ∧
     rubrikVorgelegt true = .besteht ∧ rubrikVorgelegt false = .nichtGeregelt := by decide
 
-/-- Einlassung schließt § 396 Abs 2 und § 399 gegenseitig aus: wer sich eingelassen hat und ausbleibt, hat nie ein Versäumungsurteil nach Abs 2 gegen sich. -/
-theorem einlassung_trennt_abs2_und_399 (b a e : Bool) (h : e = true) :
+/-- Einlassung schließt § 396 Abs 2 aus: wer sich eingelassen hat und ausbleibt, hat nie ein Versäumungsurteil nach Abs 2 gegen sich. Bewiesen ist nur diese Richtung; dass § 399 nur nach Einlassung gilt, steht in der Definition `versaeumungsurteilBeiAusbleiben` und in `nach_einlassung_kein_versaeumungsurteil`, nicht in diesem Satz. -/
+theorem einlassung_schliesst_abs2_aus (b a e : Bool) (h : e = true) :
     versaeumungsurteilBeiAusbleiben b a e true = .nichtGeregelt := by
   simp [versaeumungsurteilBeiAusbleiben, h]
 

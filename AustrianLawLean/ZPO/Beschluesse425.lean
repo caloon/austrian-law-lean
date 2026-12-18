@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 425 (42 Treffer), § 426 (12 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
-* § 425, OGH **RG0000203** (`ECLI:AT:OLG0639:2023:RG0000203`, 6R5/23m; 2023-01-25): »1. Eine Kostenentscheidung nach Klagsrückziehung bei Richterwechsel ist kein Anwendungsfall des § 412 ZPO; 2. Das Recht beider Parteien auf Erörterung des schriftlichen Gutachtens besteht unabhängig von dessen Ergebnissen.« Einordnung: Eine Kostenentscheidung nach Klagsrückziehung bei Richterwechsel ist kein Anwendungsfall des § 412; modelliert in `beschlussFassenBefugt`.
+* § 425, OLG Graz (zweite Instanz, Rechtssatz RG0000203; nicht OGH) **RG0000203** (`ECLI:AT:OLG0639:2023:RG0000203`, 6R5/23m; 2023-01-25): »1. Eine Kostenentscheidung nach Klagsrückziehung bei Richterwechsel ist kein Anwendungsfall des § 412 ZPO; 2. Das Recht beider Parteien auf Erörterung des schriftlichen Gutachtens besteht unabhängig von dessen Ergebnissen.« Einordnung: Eine Kostenentscheidung nach Klagsrückziehung bei Richterwechsel ist kein Anwendungsfall des § 412; modelliert in `beschlussFassenBefugt`.
 * § 425, OGH **RS0040727** (`ECLI:AT:OGH0002:1958:RS0040727`, 1Ob263/58; 5Ob140/73; 7Ob255/75 (7Ob256/75); 2Ob518/77; 1Ob716/81; 6Ob590/83; 1Ob504/90; 1Ob711/89; 6Ob111/19w; 8Ob56/19x; 7Ob13/21v; 1Ob63/23f; 3Ob67/23h; 2Ob31/24h; 7Ob132/24y; 2Ob11/26w; 10ObS12/26a; 8Ob45/26i; 9Ob44/26z; 10ObS89/26z; 2026-10-19): »Für die Beurteilung, ob ein Urteil oder ein Beschluss vorliegt, ist nicht die tatsächlich gewählte, sondern die vom Gesetz vorgesehene Form der Entscheidung maßgebend. Hat also das Erstgericht das Klagebegehren auf Feststellung der außerehelichen Vaterschaft mit Urteil deshalb abgewiesen, weil bereits die Vaterschaft eines anderen Mannes rechtskräftig festgestellt wurde, demnach rechtskräftig entschiedene Streitsache vorliegt, und hat das Berufungsgericht das Ersturteil mit Urteil aus demselben Grunde bestätigt, so liegen in Wirklichkeit zwei übereinstimmende Beschlüsse vor, sodass ein Revisionsrekurs gemäß § 528 ZPO unzulässig ist.« Einordnung: Für die Beurteilung, ob ein Urteil oder ein Beschluss vorliegt, ist die vom Gesetz vorgesehene Form maßgebend, nicht die tatsächlich gewählte; modelliert in `massgeblicheForm`.
 * § 425, OGH **RS0041398** (`ECLI:AT:OGH0002:1952:RS0041398`, 3Ob34/52; 2Ob74/58; 5Ob137/63; 1Ob86/69 (1Ob87/69); 5Ob256/70; 8Ob28/71; 4Ob552/72; 3Ob14/75; 4Ob367/76; 4Ob397/78; 1Ob548/80; 7Ob604/85 (7Ob605/85); 1Ob618/92; 1Ob12/93; 2Ob7/00v; 1Ob88/01z; 3Ob153/02z; 3Ob155/04x; 3Ob127/06g; 10Ob10/06b; 5Ob38/07k; 3Ob140/08x; 2Ob19/11z; 1Ob46/15v; 9Ob61/16k; 3Ob211/25p; 2026-03-25): »Auch Beschlüsse sind der materiellen Rechtskraft teilhaft, soweit sie Entscheidungen über materielle Rechtsverhältnisse enthalten.« Einordnung: Beschlüsse sind der materiellen Rechtskraft teilhaft, soweit sie über materielle Rechtsverhältnisse entscheiden; modelliert in `gerichtGebundenAnBeschluss`.
 * § 425, OGH **RS0041790** (`ECLI:AT:OGH0002:1977:RS0041790`, 3Ob61/77; 5Ob586/81 (5Ob587/81); 5Ob703/81; 8Ob41/24y; 4Ob53/25k; 5Ob147/25s; 2025-10-30): »Auch fehlerhafte Beschlüsse sind der Rechtskraft fähig. Sie werden bei Unterlassung ihrer Anfechtung rechtskräftig und sind dann für das weitere Verfahren verbindlich.« Einordnung: Auch fehlerhafte Beschlüsse werden bei Unterlassung der Anfechtung rechtskräftig und sind verbindlich; modelliert in `gerichtGebundenAnBeschluss`.
@@ -40,7 +40,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 425 (42 T
 * § 426, OGH **RS0124526** (`ECLI:AT:OGH0002:2009:RS0124526`, 8Ob165/08k; 2009-01-27): »§ 124 ZPO ist auch im Konkursverfahren anzuwenden. Dies hat zur Folge, dass der Beginn richterlicher Fristen auch bei Verkündung des Fristerteilungsbeschlusses hier: nach § 110 Abs 4 KO mangels anderer Festlegung im Beschluss erst mit der Zustellung desselben Beschlusses beginnt, es sei denn, es wäre der Beschluss überhaupt nicht zuzustellen. Macht das Konkursgericht von der nach § 124 ZPO ausdrücklich vorgesehenen Möglichkeit einer abweichenden Anordnung, etwa in dem Sinne, dass die Frist bereits mit der Tagsatzung beginnt, nicht Gebrauch, so kommt die Zweifelsregelung zum Tragen, dass auch für die bei der Verkündung anwesenden Parteien der Fristenlauf erst mit der Zustellung des die Frist anordnenden Beschlusses beginnt, es sei denn, es bedürfte - ausnahmsweise - einer solchen Zustellung nicht.« Einordnung: § 124 ist im Konkursverfahren anzuwenden; der Beginn richterlicher Fristen liegt auch bei Verkündung des Fristerteilungsbeschlusses erst bei der Zustellung; Konkursrecht, nicht modelliert; nicht modelliert.
 * § 426, OGH **RS0124527** (`ECLI:AT:OGH0002:2009:RS0124527`, 8Ob165/08k; 2009-01-27): »§ 426 Abs 1 ZPO ist auch im Konkursverfahren anzuwenden. Dabei kommt es für die Frage, ob die Zustellung einer schriftlichen Ausfertigung des mündlich verkündeten Beschlusses (an bei der Verkündung anwesende Parteien) erforderlich ist, nicht darauf an, ob ein zulässiges Rechtsmittel der Partei auch erfolgreich sein wird, sondern nur darauf, ob das Rechtsmittel gegen diesen Beschluss grundsätzlich zulässig ist. Da auch gegen die Fristbestimmung nach § 110 Abs 4 KO grundsätzlich Rekurs erhoben werden kann, ist die Zustellung einer schriftlichen Ausfertigung des mündlich verkündeten Beschlusses nur dann nicht erforderlich, wenn die betreffende Partei (hier: der Masseverwalter) auf die Zustellung verzichtet hat.« Einordnung: Es kommt nicht darauf an, ob das Rechtsmittel erfolgreich sein wird, sondern ob es grundsätzlich zulässig ist; bei Verzicht auf die Zustellung ist sie nicht erforderlich; modelliert in `ausfertigungAnAnwesende`.
 * § 426, OGH **RS0124528** (`ECLI:AT:OGH0002:2009:RS0124528`, 8Ob165/08k; 2009-01-27): »Hat der - in der Prüfungstagsatzung anwesende - Masseverwalter auf die Zustellung einer schriftlichen Beschlussausfertigung des mündlich verkündeten Fristbestimmungsbeschlusses nach § 110 Abs 4 KO nicht verzichtet, so beginnt für ihn die Frist zur Erhebung der Klage nach § 110 KO nicht bereits mit der mündlichen Beschlussverkündung in der Tagsatzung, weil es in diesem Fall an den Voraussetzungen für den Beginn des Laufs der Frist nach § 124 ZPO in Verbindung mit § 171 KO mangelt.« Einordnung: Hat der anwesende Masseverwalter nicht auf die Zustellung verzichtet, beginnt die Frist für ihn erst mit der Zustellung; Konkursrecht, nicht modelliert; nicht modelliert.
-* § 426, OGH **RW0000522** (`ECLI:AT:OLG0009:2000:RW0000522`, 4R180/00w; 2000-10-10): »Der Beschluss kann nicht vor Zustellung an die Parteien angefochten werden (abweichend von SZ 21/2 und JBl.1961, 326).« Einordnung: Ein Beschluss kann nicht vor der Zustellung an die Parteien angefochten werden; Landesgerichts-Rechtssatz, steht in Spannung zu RS0112323 und zu RS0041679 (Rechtsmittel schon ab Bindung); nicht modelliert; nicht modelliert.
+* § 426, OLG Wien (zweite Instanz, Rechtssatz RW0000522; nicht OGH) **RW0000522** (`ECLI:AT:OLG0009:2000:RW0000522`, 4R180/00w; 2000-10-10): »Der Beschluss kann nicht vor Zustellung an die Parteien angefochten werden (abweichend von SZ 21/2 und JBl.1961, 326).« Einordnung: Ein Beschluss kann nicht vor der Zustellung an die Parteien angefochten werden; Landesgerichts-Rechtssatz, steht in Spannung zu RS0112323 und zu RS0041679 (Rechtsmittel schon ab Bindung); nicht modelliert; nicht modelliert.
 
 Gelesen und als nicht einschlägig gestrichen: Rechtssätze ohne Bezug zur Beschlussform (Bindung an einen Überweisungsbeschluss nach § 44 JN RS0002439, Handlung im Exekutionsverfahren RS0002161, Rekurs gegen Beschluss in Entmündigungssache RS0041450); Rechtssätze zur Rechtskraft in Grundbuchssachen (RS0041511, RS0041483).
 
@@ -51,13 +51,13 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze ohne Bezug zur Besch
 
 **Wortlaut:** § 426 Abs 3 ZPO (`NOR40243672`): „Wenn die Zustellung einer schriftlichen Ausfertigung nicht zu erfolgen hat, so begründet die mündliche Verkündung die Wirkungen der Zustellung.“
 
-**Rechtsprechung:** OLG-Rechtssatz RW0000522 (Landesgericht): »Der Beschluss kann nicht vor Zustellung an die Parteien angefochten werden (abweichend von SZ 21/2 und JBl.1961, 326).« OGH RS0112323: »Die Zustellung einer Beschlußausfertigung nach § 79 Abs 4 GOG ist für die Frage der Anfechtbarkeit ohne jede Bedeutung, weil die Wirksamkeit des Beschlusses gemäß § 426 Abs 3 ZPO bereits durch dessen mündliche Verkündung eintritt.«
+**Rechtsprechung:** OLG Wien, Rechtssatz RW0000522 (zweite Instanz): »Der Beschluss kann nicht vor Zustellung an die Parteien angefochten werden (abweichend von SZ 21/2 und JBl.1961, 326).« OGH RS0112323: »Die Zustellung einer Beschlußausfertigung nach § 79 Abs 4 GOG ist für die Frage der Anfechtbarkeit ohne jede Bedeutung, weil die Wirksamkeit des Beschlusses gemäß § 426 Abs 3 ZPO bereits durch dessen mündliche Verkündung eintritt.«
 
 **Modell:** `wirkungenDerZustellung` folgt dem Wortlaut und RS0112323: wo keine Zustellung vorgeschrieben ist, wirkt die Verkündung wie die Zustellung; wo sie vorgeschrieben ist, tritt die Wirkung erst mit ihr ein. Die Anfechtbarkeit vor der Zustellung (RW0000522; für Urteile ab der Bindung nach RS0041679 im Modul zu den Urteilen) ist nicht modelliert; RW0000522 beruht nach eigener Angabe auf einer abweichenden Meinung gegenüber älteren Entscheidungen.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Sinngemäße Anwendung des § 412 (§ 425 Abs 3):** Der Text sagt nicht, ob nur Beschlüsse auf Grund mündlicher Verhandlung gemeint sind; das Modell nimmt das an (`beschlussFassenBefugt`; RG0000203: die Kostenentscheidung nach Klagsrückziehung ist kein Fall des § 412).
+* **Sinngemäße Anwendung des § 412 (§ 425 Abs 3):** Der Text sagt nicht, ob nur Beschlüsse auf Grund mündlicher Verhandlung gemeint sind; das Modell nimmt das an (`beschlussFassenNurMitTeilnahme`; RG0000203: die Kostenentscheidung nach Klagsrückziehung ist kein Fall des § 412).
 * **Sinngemäße Anwendung des § 414 Abs 4 (§ 426 Abs 2a):** Welche Sätze des § 414 Abs 4 für Beschlüsse gelten, sagt der Text nicht; das Modell bildet nur die Abfassung durch ein anderes Senatsmitglied ab (`abfassungDesBeschlussesDurchAnderesMitglied`).
 * **„In diesen Fällen“ (§ 426 Abs 2):** Der Text verweist für die Abwesenden auf die Fälle des Abs 1 Satz 2 und nennt zusätzlich die Leitung des Verfahrens; das Modell liest beides als ‚Rechtsmittel oder Exekutionsrecht‘ und die Wertung (`ausfertigungAnAbwesende`).
 
@@ -76,7 +76,7 @@ Das Modul `Beschluesse425` bildet § 425, § 426 in 9 Definitionen und Typen ab;
 
 ## Nicht modelliert
 
-Nicht abgebildet sind die Rechtskraft der Beschlüsse in einzelnen Verfahren (Grundbuchssachen RS0041511, RS0041483, Überweisungsbeschluss RS0002439), die Konkursfragen zur Zustellung (RS0122416, RS0124526, RS0124528), die Echtheit der Beschlussausfertigung (RS0041627), die Einordnung rechtsgestaltender Beschlüsse (RS0106423, RS0106424), die Rechtsmittelfragen (interne Verfügung RS0132191, Rekursverfahren RS0041445) und die Anfechtung vor der Zustellung (RW0000522, Spannung oben). Die Rechtssätze zum Exekutionsverfahren und zur Entmündigungssache sind als nicht einschlägig gestrichen.
+Nicht abgebildet ist die Übertragung von § 412 Abs 2 (neue Verhandlung bei Wechsel in der Besetzung) auf Beschlüsse: § 425 Abs 3 ordnet die sinngemäße Anwendung des § 412 an, das Modell überträgt nur Abs 1 (`beschlussFassenNurMitTeilnahme`). Nicht abgebildet sind außerdem die Rechtskraft der Beschlüsse in einzelnen Verfahren (Grundbuchssachen RS0041511, RS0041483, Überweisungsbeschluss RS0002439), die Konkursfragen zur Zustellung (RS0122416, RS0124526, RS0124528), die Echtheit der Beschlussausfertigung (RS0041627), die Einordnung rechtsgestaltender Beschlüsse (RS0106423, RS0106424), die Rechtsmittelfragen (interne Verfügung RS0132191, Rekursverfahren RS0041445) und die Anfechtung vor der Zustellung (RW0000522, Spannung oben). Die Rechtssätze zum Exekutionsverfahren und zur Entmündigungssache sind als nicht einschlägig gestrichen.
 
 ## Mutationstest
 
@@ -92,7 +92,7 @@ Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 24 Mutanten, 24 gü
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 425, 426 ZPO, OGH RG0000203, RS0040727, RS0041398, RS0041790, RS0112323, RS0124527 | `form_beispiele`, `bindung_beispiele`, `bindung_monoton`, `richterwechsel_beschluss_beispiele`, `zustellung_beispiele`, `zustellung_abwesende_monoton`, `wirkungen_beispiele`
+-- Modultabelle: §§ 425, 426 ZPO, OLG RG0000203, OGH RS0040727, RS0041398, RS0041790, RS0112323, RS0124527 | `form_beispiele`, `bindung_beispiele`, `bindung_monoton`, `richterwechsel_beschluss_beispiele`, `zustellung_beispiele`, `zustellung_abwesende_monoton`, `wirkungen_beispiele`
 
 namespace AustrianLawLean.ZPO.Beschluesse425
 
@@ -122,12 +122,13 @@ def massgeblicheForm (urteilVorgeschrieben : Bool) (_gewaehlteForm : Form425) : 
 def gerichtGebundenAnBeschluss (prozessleitend : Wertung) : Ausgang := Ausgang.ausWertung (Wertung.nicht prozessleitend)
 
 /-- **§ 425 Abs 3:** Die Vorschriften des § 412 sind auf Beschlüsse des Gerichts sinngemäß anzuwenden: ein auf Grund mündlicher Verhandlung gefasster Beschluss kann nur von den Richtern gefasst werden, die an der
-    Verhandlung teilgenommen haben (`Urteilsfaellung412.urteilFaellenBefugt`). Beschlüsse ohne mündliche Verhandlung sind davon nicht erfasst (`nichtGeregelt`; die Kostenentscheidung nach Klagsrücknahme bei Richterwechsel ist
-    kein Anwendungsfall des § 412, OGH RG0000203).
+    Verhandlung teilgenommen haben (`Urteilsfaellung412.urteilFaellenNurMitTeilnahme`): Ohne Teilnahme ist das Fassen `ausgeschlossen`, mit Teilnahme regelt die Vorschrift nichts weiter (`nichtGeregelt`; die Teilnahme ist
+    notwendige, nicht hinreichende Bedingung). Beschlüsse ohne mündliche Verhandlung sind davon nicht erfasst (`nichtGeregelt`; die Kostenentscheidung nach Klagsrücknahme bei Richterwechsel ist
+    kein Anwendungsfall des § 412, OLG Graz, Rechtssatz RG0000203). Die Regel des § 412 Abs 2 (neue Verhandlung bei Besetzungswechsel) ist über ‚sinngemäß‘ nicht übertragen (siehe ‚Nicht modelliert‘).
     * @key p425/abs3/satz1
     * @key p425/abs3/satz2 -/
-def beschlussFassenBefugt (aufGrundMuendlicherVerhandlung anVerhandlungTeilgenommen : Bool) : Ausgang :=
-  if aufGrundMuendlicherVerhandlung then AustrianLawLean.ZPO.Urteilsfaellung412.urteilFaellenBefugt anVerhandlungTeilgenommen else .nichtGeregelt
+def beschlussFassenNurMitTeilnahme (aufGrundMuendlicherVerhandlung anVerhandlungTeilgenommen : Bool) : Ausgang :=
+  if aufGrundMuendlicherVerhandlung then AustrianLawLean.ZPO.Urteilsfaellung412.urteilFaellenNurMitTeilnahme anVerhandlungTeilgenommen else .nichtGeregelt
 
 /-! ## Verkündung und Zustellung der Beschlüsse (§ 426) -/
 
@@ -193,8 +194,8 @@ theorem bindung_monoton : Monoton gerichtGebundenAnBeschluss := by
 
 /-- Richterwechsel bei Beschlüssen. -/
 theorem richterwechsel_beschluss_beispiele :
-    beschlussFassenBefugt true true = .besteht ∧ beschlussFassenBefugt true false = .ausgeschlossen ∧
-    beschlussFassenBefugt false false = .nichtGeregelt ∧ beschlussFassenBefugt false true = .nichtGeregelt := by decide
+    beschlussFassenNurMitTeilnahme true true = .nichtGeregelt ∧ beschlussFassenNurMitTeilnahme true false = .ausgeschlossen ∧
+    beschlussFassenNurMitTeilnahme false false = .nichtGeregelt ∧ beschlussFassenNurMitTeilnahme false true = .nichtGeregelt := by decide
 
 /-- Verkündung und Zustellung: bei Rechtsmittel oder Exekutionsmöglichkeit; bei Verzicht nicht; für Abwesende immer in diesen Fällen, sonst je nach Verfahrensleitung. -/
 theorem zustellung_beispiele :

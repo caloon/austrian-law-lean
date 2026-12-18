@@ -1,11 +1,11 @@
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 
 /-!
-# Urteilsinhalt, Bindung an die Anträge, Leistungsfrist (§§ 404, 405, 406, 407, 408, 409, 410 ZPO)
+# Urteilsinhalt, Bindung an die Anträge, Leistungsfrist, Rechtskraft (§§ 404, 405, 406, 407, 408, 409, 410, 411 ZPO)
 
-Das Modul erfasst, was das Urteil enthalten darf und muss: die Erledigung aller Hauptsacheanträge und das gemeinschaftliche Urteil bei verbundenen Rechtsstreitigkeiten (§ 404), die Bindung des Gerichts an die Anträge (§ 405), die Fälligkeit bei der Verurteilung und die Alimente für die Zukunft (§ 406), die Sicherheitsleistung bei Geldrenten (§ 407), die Entschädigung für mutwillige Prozessführung (§ 408), die Leistungsfrist mit ihrem Beginn (§ 409) und die Lösungsbefugnis (§ 410). Unbestimmte Begriffe („offenbar notwendig“, „offenbar mutwillig“, „erheblich verschlechtert“) sind Wertungen der Eingabe; die Leistungsfrist ist eine gerichtliche Frist, deren Ende über die Bausteine der Fristberechnung läuft.
+Das Modul erfasst, was das Urteil enthalten darf und muss: die Erledigung aller Hauptsacheanträge und das gemeinschaftliche Urteil bei verbundenen Rechtsstreitigkeiten (§ 404), die Bindung des Gerichts an die Anträge (§ 405), die Fälligkeit bei der Verurteilung und die Alimente für die Zukunft (§ 406), die Sicherheitsleistung bei Geldrenten (§ 407), die Entschädigung für mutwillige Prozessführung (§ 408), die Leistungsfrist mit ihrem Beginn (§ 409), die Lösungsbefugnis (§ 410) und die Rechtskraft des Urteils mit ihrem Umfang (§ 411). Unbestimmte Begriffe („offenbar notwendig“, „offenbar mutwillig“, „erheblich verschlechtert“) sind Wertungen der Eingabe; die Leistungsfrist ist eine richterliche Frist, deren Ende über die Bausteine der Fristberechnung läuft (§ 126 Abs 1 nennt gesetzliche und richterliche Fristen).
 
-Fassung: RIS, geltende Fassung vom 18. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 404 (`NOR12020541`), § 405 (`NOR12020542`), § 406 (`NOR12020543`), § 407 (`NOR12020544`), § 408 (`NOR12020545`), § 409 (`NOR12020546`), § 410 (`NOR12020547`).
+Fassung: RIS, geltende Fassung vom 18. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 404 (`NOR12020541`), § 405 (`NOR12020542`), § 406 (`NOR12020543`), § 407 (`NOR12020544`), § 408 (`NOR12020545`), § 409 (`NOR12020546`), § 410 (`NOR12020547`), § 411 (`NOR12020548`).
 
 Zitate:
 * **§ 404 ZPO:**
@@ -33,12 +33,17 @@ Zitate:
   * § 409 Abs 3: „Die Fristen sind, wenn gegen das Urteil innerhalb der Rechtsmittelfrist kein Rechtsmittel eingelegt oder wenn das eingelegte Rechtsmittel vor der Entscheidung der höheren Instanz zurückgenommen (§ 484) wurde, von dem Tage an zu berechnen, mit dem das Urteil gegenüber der zur Leistung verpflichteten Person wirksam geworden ist (§ 416), sonst von dem Tage nach Eintritt der Rechtskraft.“
 * **§ 410 ZPO:**
   * § 410: „Wird in einem Urtheile ein Gegenstand zuerkannt, der nicht in einem Geldbetrage besteht, so ist zugleich auszusprechen, dass sich der Beklagte durch Zahlung des Geldbetrages, welchen der Kläger in der Klage oder während der Verhandlung anstatt dieses Gegenstandes anzunehmen sich bereit erklärt hat, von der Leistung dieses Gegenstandes befreien könne.“
+* **§ 411 ZPO:**
+  * § 411 Abs 1 Satz 1: „Durch ein Rechtsmittel nicht mehr anfechtbare Urtheile sind der Rechtskraft insoweit theilhaft, als in dem Urtheile über einen durch Klage oder Widerklage geltend gemachten Anspruch oder über ein im Laufe des Processes streitig gewordenes Rechtsverhältnis oder Recht entschieden ist, hinsichtlich dessen gemäß §§.“
+  * § 411 Abs 1 Satz 2: „236 oder 259 die Feststellung des Bestehens oder Nichtbestehens begehrt wurde.“
+  * § 411 Abs 1 Satz 3: „Die Entscheidung über den Bestand oder Nichtbestand einer vom Beklagten zur Compensation geltend gemachten Gegenforderung ist der Rechtskraft nur bis zur Höhe des Betrages theilhaft, mit welchem aufgerechnet werden soll.“
+  * § 411 Abs 2: „Die Rechtskraft des Urtheiles ist von amtswegen zu berücksichtigen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 404 (5 Treffer), § 405 (335 Treffer), § 406 (124 Treffer), § 407 (6 Treffer), § 408 (20 Treffer), § 409 (37 Treffer), § 410 (28 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
+Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 404 (5 Treffer), § 405 (335 Treffer), § 406 (124 Treffer), § 407 (6 Treffer), § 408 (20 Treffer), § 409 (37 Treffer), § 410 (28 Treffer), § 411 (577 Treffer; für § 411 am 18. Dezember 2026 nachgetragen). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 * § 404, OGH **RS0006324** (`ECLI:AT:OGH0002:1961:RS0006324`, 6Ob416/61; 1961-11-08): »Unzulässigkeit (Nichtigkeit) bedingter Entscheidungen.« Einordnung: Bedingte Entscheidungen sind unzulässig (nichtig); modelliert in `bedingteEntscheidungZulaessig`.
 * § 404, OGH **RS0037168** (`ECLI:AT:OGH0002:1990:RS0037168`, 3Ob131/90 (3Ob132/90, 3Ob133/90); 1990-12-19): »Ergeht in verbundenen Rechtssachen eine gemeinsame Entscheidung, so ist sie dem gemeinsamen Parteienvertreter nur einmal zuzustellen; andernfalls ist nur die erste Zustellung maßgeblich.« Einordnung: In verbundenen Rechtssachen ist die gemeinsame Entscheidung dem gemeinsamen Parteienvertreter nur einmal zuzustellen; Zustellungsrecht, nicht modelliert (Abs 2 ist in `gemeinschaftlichesUrteil` abgebildet); nicht modelliert.
 * § 404, OGH **RS0040898** (`ECLI:AT:OGH0002:1984:RS0040898`, 3Ob592/84 (3Ob593/84); 1984-12-12): »Eine spruchmäßige "Feststellung", daß die Stellung einer bestimmten Art des Begehrens, etwa eines Leistungsbegehrens, zur Durchsetzung eines bestimmten Anspruches ungeachtet seiner mangelnden materiellen Berechtigung an sich "richtig", nämlich zur Durchsetzung dieses Anspruches geeignet, sei, ist in den Zivilverfahrensvorschriften nicht vorgesehen.« Einordnung: Eine spruchmäßige ‚Feststellung‘, dass die Stellung eines bestimmten Begehrens zur Durchsetzung des Anspruchs richtig war, ist nicht zulässig; Spruchfassung im Einzelfall, nicht modelliert; nicht modelliert.
@@ -56,16 +61,16 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 404 (5 Tr
 * § 405, OGH **RS0041089** (`ECLI:AT:OGH0002:1974:RS0041089`, 5Ob116/74; 8Ob4/78; 4Ob343/78; 8Ob130/82; 7Ob673/82; 7Ob25/86; 2Ob39/86; 1Ob570/95; 9ObA144/00t; 10Ob87/01v; 10Ob209/02m; 9ObA218/02b; 5Ob38/04f; 1Ob11/06h; 9Ob36/07w; 10Ob39/07v; 2Ob290/06w; 7Ob6/07v; 3Ob82/08t; 9Ob71/09w; 4Ob118/11y; 5Ob135/12g; 10ObS128/12i; 4Ob65/14h; 5Ob117/14p; 1Ob109/14g; 8ObA29/15w; 8Ob52/15b; 4Ob16/17g; 4Ob83/17k; 6Ob228/16x; 8Ob159/18t; 4Ob108/20s; 4Ob181/21b; 4Ob216/22a; 1Ob148/23f; 9Ob73/23k; 9Ob9/24z; 2Ob67/25d; 4Ob41/26x; 2026-09-15): »Verstoß gegen § 405 ZPO stellt keine unrichtige Beurteilung im Sinne des § 503 Z 4 ZPO sondern eine Mangelhaftigkeit dar.« Einordnung: Ein Verstoß gegen § 405 ist eine Mangelhaftigkeit, keine unrichtige rechtliche Beurteilung; Rechtsmittelgrund, nicht modelliert; nicht modelliert.
 * § 406, OGH **RS0000841** (`ECLI:AT:OGH0002:1985:RS0000841`, 8Ob529/84; 4Ob7/02m; 9Ob73/07m; 5Ob55/24k; 5Ob113/25s; 2026-07-14): »Nachträgliche Änderungen des Sachverhalts ermöglichen gegen Unterhaltstitel eine neue Klage. Diese ist auf Aufhebung bzw Teilaufhebung eines Exekutionstitels gerichtet und daher keine gewöhnliche Feststellungsklage, sondern ein besonderer Rechtsbehelf in Bezug auf die Sonderregelung des § 406 Satz 2 ZPO.« Einordnung: Nachträgliche Änderungen des Sachverhalts ermöglichen gegen Unterhaltstitel eine neue Klage; Rechtsbehelf gegen den Titel, nicht modelliert; nicht modelliert.
 * § 406, OGH **RS0004877** (`ECLI:AT:OGH0002:1975:RS0004877`, 5Ob41/75; 5Ob103/75 (5Ob104/75); 1Ob212/75; 1Ob258/71 (1Ob259/71); 4Ob367/82; 4Ob366/86; 4Ob125/98f; 4Ob199/98p; 4Ob117/00k; 4Ob123/03x; 7Ob150/15g; 6Ob194/18z; 6Ob228/18z; 7Ob164/25f; 2025-10-22): »Auch bei einstweiligen Verfügungen kommt es in Ansehung der Sachverhaltsvoraussetzungen auf den Zeitpunkt der Erlassung der einstweiligen Verfügung an.« Einordnung: Auch bei einstweiligen Verfügungen kommt es auf den Zeitpunkt der Erlassung an; Provisorialverfahren, nicht modelliert; nicht modelliert.
-* § 406, OGH **RS0036969** (`ECLI:AT:OGH0002:1953:RS0036969`, 3Ob730/53; 3Ob147/57; 7Ob48/64; 5Ob247/65; 6Ob2/68; 7Ob75/72; 5Ob70/73; 6Ob121/73; 2Ob516/77; 2Ob131/78 (2Ob132/78); 2Ob159/78; 8Ob514/79; 3Ob588/81; 5Ob677/81; 1Ob510/82; 2Ob525/82; 7Ob15/83; 5Ob591/83; 6Ob813/82; 3Ob93/83; 6Ob593/84; 9ObS2/87; 10ObS314/88; 4Ob630/88; 10ObS312/91; 4Ob501/93; 10ObS130/93; 10ObS262/93; 8Ob2042/96v; 6Ob150/99y; 3Ob263/02a; 5Ob95/09w; 3Ob252/09v; 16Ok8/10; 7Ob192/12d; 4Ob51/13y; 3Ob216/13f; 1Ob222/15a; 7Ob139/15i; 2Ob103/15h; 1Ob93/16g; 10ObS27/17v; 9ObA124/17a; 1Ob62/18a; 6Ob190/18m; 5Ob5/25h; 5Ob76/25z; 2025-11-20): »Maßgebend ist der Schluss der Verhandlung, nicht der Zeitpunkt der Urteilsschöpfung.« Einordnung: Maßgebend ist der Schluss der Verhandlung, nicht der Zeitpunkt der Urteilsschöpfung; modelliert in `verurteilungZulaessig`.
+* § 406, OGH **RS0036969** (`ECLI:AT:OGH0002:1953:RS0036969`, 3Ob730/53; 3Ob147/57; 7Ob48/64; 5Ob247/65; 6Ob2/68; 7Ob75/72; 5Ob70/73; 6Ob121/73; 2Ob516/77; 2Ob131/78 (2Ob132/78); 2Ob159/78; 8Ob514/79; 3Ob588/81; 5Ob677/81; 1Ob510/82; 2Ob525/82; 7Ob15/83; 5Ob591/83; 6Ob813/82; 3Ob93/83; 6Ob593/84; 9ObS2/87; 10ObS314/88; 4Ob630/88; 10ObS312/91; 4Ob501/93; 10ObS130/93; 10ObS262/93; 8Ob2042/96v; 6Ob150/99y; 3Ob263/02a; 5Ob95/09w; 3Ob252/09v; 16Ok8/10; 7Ob192/12d; 4Ob51/13y; 3Ob216/13f; 1Ob222/15a; 7Ob139/15i; 2Ob103/15h; 1Ob93/16g; 10ObS27/17v; 9ObA124/17a; 1Ob62/18a; 6Ob190/18m; 5Ob5/25h; 5Ob76/25z; 2025-11-20): »Maßgebend ist der Schluss der Verhandlung, nicht der Zeitpunkt der Urteilsschöpfung.« Einordnung: Maßgebend ist der Schluss der Verhandlung, nicht der Zeitpunkt der Urteilsschöpfung; modelliert in `verurteilungNachFaelligkeit`.
 * § 406, OGH **RS0037998** (`ECLI:AT:OGH0002:1975:RS0037998`, 1Ob19/75; 1Ob588/88; 9Ob13/03g; 1Ob14/04x; 3Ob57/05m; 3Ob31/05p; 10Ob58/13x; 4Ob88/25g; 2025-09-11): »Schutzwürdiges Interesse der Ehegattin an einem Urteil auf Alimente für die Zukunft, selbst wenn der beklagte Gatte mit Unterhaltsleistungen nicht säumig war, jedoch die Unterhaltspflicht mit der Behauptung bestreitet, die Gattin habe den Unterhaltsanspruch verwirkt.« Einordnung: Schutzwürdiges Interesse an einem Urteil auf künftige Alimente, wenn der Beklagte die Unterhaltspflicht bestreitet, auch ohne Verzug; ein Fall der drohenden Verletzung (Wertung `verzugOderDrohendeVerletzung`); nicht modelliert.
-* § 406, OGH **RS0041080** (`ECLI:AT:OGH0002:1977:RS0041080`, 6Ob521/77; 8Ob185/81; 7Ob631/83; 2Ob155/89; 6Ob154/99m; 8Ob63/02a; 7Ob212/02f; 7Ob44/12i; 9Ob59/20x; 2Ob48/26m; 2026-07-28): »Der Grundsatz, daß die tatsächlichen Verhältnisse im Zeitpunkt des Schlusses der Verhandlung erster Instanz für die zu treffende Entscheidung maßgeblich sind, gilt auch dann, wenn es sich um einen Anspruch auf künftig fällig werdende Alimente handelt.« Einordnung: Maßgebend sind die tatsächlichen Verhältnisse beim Schluss der Verhandlung erster Instanz, auch bei künftig fällig werdenden Alimenten; im Modul als maßgeblicher Zeitpunkt Eingabe von `verurteilungZulaessig`; nicht modelliert.
-* § 406, OGH **RS0041109** (`ECLI:AT:OGH0002:1981:RS0041109`, 1Ob591/81; 7Ob643/95; 4Ob213/11v; 10Ob58/13x; 4Ob88/25g; 1Ob13/26g; 2026-03-10): »Eine Verurteilung zu künftigen Leistungen gemäß § 406 zweiter Satz ZPO setzt entweder eingetretenen Schuldnerverzug oder zumindest eine drohende Verletzung der künftigen Verpflichtungen voraus (Hier: Ausgedingsleistungen).« Einordnung: Eine Verurteilung zu künftigen Leistungen setzt eingetretenen Schuldnerverzug oder zumindest eine drohende Verletzung der künftigen Verpflichtungen voraus; modelliert in `verurteilungZulaessig`.
-* § 406, OGH **RS0047184** (`ECLI:AT:OGH0002:1974:RS0047184`, 3Ob126/74; 5Ob794/81; 1Ob588/88; 6Ob567/93; 6Ob15/98v; 9Ob13/03g; 3Ob57/05m; 10Ob58/13x; 2Ob32/14s; 5Ob152/15m; 8Ob39/16t; 4Ob88/25g; 1Ob13/26g; 2026-03-10): »Die Verurteilung des Unterhaltspflichtigen zu künftigen Unterhaltsleistungen hat eine bereits eingetretene oder zumindest drohende Verletzung des Unterhaltsanspruches des Unterhaltsberechtigten zur Voraussetzung.« Einordnung: Die Verurteilung zu künftigem Unterhalt setzt eine bereits eingetretene oder zumindest drohende Verletzung des Unterhaltsanspruchs voraus; modelliert in `verurteilungZulaessig`.
+* § 406, OGH **RS0041080** (`ECLI:AT:OGH0002:1977:RS0041080`, 6Ob521/77; 8Ob185/81; 7Ob631/83; 2Ob155/89; 6Ob154/99m; 8Ob63/02a; 7Ob212/02f; 7Ob44/12i; 9Ob59/20x; 2Ob48/26m; 2026-07-28): »Der Grundsatz, daß die tatsächlichen Verhältnisse im Zeitpunkt des Schlusses der Verhandlung erster Instanz für die zu treffende Entscheidung maßgeblich sind, gilt auch dann, wenn es sich um einen Anspruch auf künftig fällig werdende Alimente handelt.« Einordnung: Maßgebend sind die tatsächlichen Verhältnisse beim Schluss der Verhandlung erster Instanz, auch bei künftig fällig werdenden Alimenten; im Modul als maßgeblicher Zeitpunkt Eingabe von `verurteilungNachFaelligkeit`; nicht modelliert.
+* § 406, OGH **RS0041109** (`ECLI:AT:OGH0002:1981:RS0041109`, 1Ob591/81; 7Ob643/95; 4Ob213/11v; 10Ob58/13x; 4Ob88/25g; 1Ob13/26g; 2026-03-10): »Eine Verurteilung zu künftigen Leistungen gemäß § 406 zweiter Satz ZPO setzt entweder eingetretenen Schuldnerverzug oder zumindest eine drohende Verletzung der künftigen Verpflichtungen voraus (Hier: Ausgedingsleistungen).« Einordnung: Eine Verurteilung zu künftigen Leistungen setzt eingetretenen Schuldnerverzug oder zumindest eine drohende Verletzung der künftigen Verpflichtungen voraus; modelliert in `verurteilungNachFaelligkeit`.
+* § 406, OGH **RS0047184** (`ECLI:AT:OGH0002:1974:RS0047184`, 3Ob126/74; 5Ob794/81; 1Ob588/88; 6Ob567/93; 6Ob15/98v; 9Ob13/03g; 3Ob57/05m; 10Ob58/13x; 2Ob32/14s; 5Ob152/15m; 8Ob39/16t; 4Ob88/25g; 1Ob13/26g; 2026-03-10): »Die Verurteilung des Unterhaltspflichtigen zu künftigen Unterhaltsleistungen hat eine bereits eingetretene oder zumindest drohende Verletzung des Unterhaltsanspruches des Unterhaltsberechtigten zur Voraussetzung.« Einordnung: Die Verurteilung zu künftigem Unterhalt setzt eine bereits eingetretene oder zumindest drohende Verletzung des Unterhaltsanspruchs voraus; modelliert in `verurteilungNachFaelligkeit`.
 * § 406, OGH **RS0109183** (`ECLI:AT:OGH0002:1997:RS0109183`, 5Ob498/97i; 5Ob165/00a; 9ObA330/00w; 5Ob131/03f; 8ObA102/03p; 3Ob129/05z; 5Ob155/06i; 5Ob80/08p; 3Ob104/11g; 3Ob21/12b; 1Ob253/11d; 4Ob212/12y; 1Ob150/14m; 3Ob198/16p; 5Ob161/16m; 5Ob115/18z; 2Ob22/22g; 3Ob98/23t; 5Ob5/25h; 3Ob69/26g; 2026-06-23): »§ 234 ZPO stellt nach der herrschenden Irrelevanztheorie insofern eine Ausnahme gegenüber § 406 ZPO dar, als für die Frage der Aktivlegitimation und Passivlegitimation der Zeitpunkt der Streitanhängigkeit entscheidet; für die anderen Entscheidungsgrundlagen bleibt es bei der Maßgeblichkeit des Zeitpunktes des Schlusses der Verhandlung der Tatsacheninstanz. Auf letzteren Zeitpunkt kommt es auch für die Frage der Möglichkeit der Begründung von Wohnungseigentum im Zuge eines Teilungsverfahrens an (hier: Kläger veräußert einen Teil seines Miteigentumsanteils nach Streitanhängigkeit aber vor Schluss der mündlichen Streitverhandlung erster Instanz an einen Dritten).« Einordnung: Für die Aktiv- und Passivlegitimation entscheidet der Zeitpunkt der Streitanhängigkeit (§ 234), für die übrigen Entscheidungsgrundlagen bleibt der Schluss der Verhandlung maßgebend; Ausnahmeregel zu § 406, nicht modelliert; nicht modelliert.
 * § 407, OGH **RS0041110** (`ECLI:AT:OGH0002:1957:RS0041110`, 2Ob301/57; 2Ob590/59 (2Ob591/59); 1960-01-19): »Regressansprüche für an die Witwe zu leistenden Unterhalt können auch für die Zukunft geltend gemacht werden.« Einordnung: Regressansprüche für an die Witwe zu leistenden Unterhalt können auch für die Zukunft geltend gemacht werden; Anspruchsgrundlage im Einzelfall, nicht modelliert; nicht modelliert.
 * § 407, OGH **RS0041155** (`ECLI:AT:OGH0002:1961:RS0041155`, 5Ob91/61; 1961-04-19): »Zuspruch künftigen Schadenersatzes ist nur bei Körperverletzung, Tötung oder Freiheitsentziehung, nicht aber bei Vertragsverletzung zulässig.« Einordnung: Zuspruch künftigen Schadenersatzes ist nur bei Körperverletzung, Tötung oder Freiheitsentziehung zulässig, nicht bei Vertragsverletzung; modelliert in `rentengrundErfasst`.
 * § 407, OGH **RS0041164** (`ECLI:AT:OGH0002:1963:RS0041164`, 2Ob120/63; 1963-05-09): »Der Sicherungsanspruch nach § 407 ZPO besteht nur bei offenbarer Notwendigkeit, wenn nämlich die künftige Vollstreckung der Rentenforderung gefährdet ist. Diese Voraussetzung ist zu verneinen, wenn der Rentenanspruch des Verletzten durch die zur Verfügung stehende Haftpflichtversicherungssumme gedeckt ist.« Einordnung: Der Sicherungsanspruch besteht nur bei offenbarer Notwendigkeit, wenn die künftige Vollstreckung der Rentenforderung gefährdet ist; modelliert in `sicherheitsleistungImUrteil`.
-* § 407, OGH **RS0105174** (`ECLI:AT:RG00002:1940:RS0105174`, 8RG119/40 - GZ vom OGH vergeben; 1940-11-14): »RG 14.11.1940, VIII 119 Voraussetzung des Erkenntnisses auf Sicherheitsleistung ist, daß der Verpflichtete vermögensunsicher geworden ist, dh, daß die künftige Vollstreckung der Rentenforderung gefährdet ist. "Inzwischen" heißt, nach Schluß der mündlichen Verhandlung.« Einordnung: Voraussetzung ist, dass der Verpflichtete vermögensunsicher geworden ist; ‚inzwischen‘ heißt nach Schluss der mündlichen Verhandlung; steht hinter der Wertung `vermoegenErheblichVerschlechtert`, nicht als eigene Regel modelliert; nicht modelliert.
+* § 407, Reichsgericht (kein OGH-Rechtssatz; Spruch RG vom 14. 11. 1940, im RIS als Rechtssatz geführt) **RS0105174** (`ECLI:AT:RG00002:1940:RS0105174`, 8RG119/40 - GZ vom OGH vergeben; 1940-11-14): »RG 14.11.1940, VIII 119 Voraussetzung des Erkenntnisses auf Sicherheitsleistung ist, daß der Verpflichtete vermögensunsicher geworden ist, dh, daß die künftige Vollstreckung der Rentenforderung gefährdet ist. "Inzwischen" heißt, nach Schluß der mündlichen Verhandlung.« Einordnung: Reichsgerichts-Spruch von 1940 (Rechtslage und Instanz vor der heutigen Gerichtsorganisation, nicht vom OGH); danach ist Voraussetzung, dass der Verpflichtete vermögensunsicher geworden ist, und ‚inzwischen‘ heißt nach Schluss der mündlichen Verhandlung; steht hinter der Wertung `vermoegenErheblichVerschlechtert`, nicht als eigene Regel modelliert; nicht modelliert.
 * § 407, OGH **RS0107697** (`ECLI:AT:OGH0002:1997:RS0107697`, 3Ob4/97b; 5Ob81/98t; 7Ob164/01w; 4Ob172/03b; 3Ob156/06x; 8Ob95/25s; 3Ob51/26k; 2026-04-29): »Auch eine befristete Bankgarantie ist als Sicherheitsleistung geeignet, wenn sie weder zusätzliche Bedingungen noch Effektivklauseln enthält. Wird sie nicht rechtzeitig prolongiert, ist das Gericht verpflichtet, sie rechtzeitig abzurufen.« Einordnung: Eine befristete Bankgarantie ist als Sicherheitsleistung geeignet, wenn sie keine zusätzlichen Bedingungen enthält; Art der Sicherheit, nicht modelliert; nicht modelliert.
 * § 408, OGH **RS0041171** (`ECLI:AT:OGH0002:1990:RS0041171`, 4Ob44/90 (4Ob45/90); 9ObA2218/96h; 10ObS142/07s; 6Ob41/18z; 9ObA96/21i; 2022-02-17): »Da der Entschädigungsbetrag nach § 408 ZPO immer nur der siegreichen Partei - neben dem Hauptanspruch und Kostenanspruch - zuerkannt werden kann, kommt der Zuspruch von Verfahrenskosten, die dem Antragsteller im Hinblick auf den für ihn negativen Verfahrensausgang auferlegt und - als eigene Kosten - von ihm selbst zu tragen sind, begrifflich nicht in Frage. Das gilt auch für die Kosten eines Zwischenstreites, der zum Nachteil des Entschädigungswerbers ausgegangen ist, weil er eben in diesem Umfang nicht siegende Partei ist.« Einordnung: Der Entschädigungsbetrag kann immer nur der siegreichen Partei zuerkannt werden; modelliert in `entschaedigungMoeglich`.
 * § 408, OGH **RS0041173** (`ECLI:AT:OGH0002:1952:RS0041173`, 1Ob495/52; 2Ob438/52; 10ObS142/07s; 17Ob28/09f; 3Ob116/19h; 4Ob5/20v; 4Ob179/23m; 2024-03-19): »Der Entschädigungsanspruch nach § 408 ZPO stellt keine Mutwillensstrafe oder Buße, sondern einen materiellrechtlichen Schadenersatzanspruch dar, der dem Grunde und der Höhe nach bewiesen werden muss. Der Hinweis auf § 273 ZPO bedeutet nur, dass über die Höhe des Schadens nach freiem Ermessen mit Übergehung der angebotenen Beweise zu entscheiden ist.« Einordnung: Der Entschädigungsanspruch ist ein materiellrechtlicher Schadenersatzanspruch, der dem Grunde und der Höhe nach bewiesen werden muss; die Höhe ist nach freiem Ermessen zu bestimmen; modelliert in `freieBemessungDesBetrags`.
@@ -96,7 +101,15 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 404 (5 Tr
 * § 410, OGH **RS0041514** (`ECLI:AT:OGH0002:1994:RS0041514`, 10Ob504/94; 7Ob164/10h; 3Ob147/12g; 2012-09-19): »Beim Anbot im Sinne des § 410 ZPO handelt es sich materiellrechtlich um eine einseitige empfangsbedürftige Willenserklärung des Gläubigers, die mit ihrem Zugang an den Erklärungsempfänger für den Gläubiger bindend wurde.« Einordnung: Das Anbot ist materiellrechtlich eine einseitige empfangsbedürftige Willenserklärung des Gläubigers, die mit Zugang bindend wird; materielles Recht, nicht modelliert; nicht modelliert.
 * § 410, OGH **RS0112038** (`ECLI:AT:OGH0002:1999:RS0112038`, 6Ob71/99f; 5Ob119/19i; 2019-11-27): »Die Ablehnung eines Ausspruchs über die vom Kläger dem Beklagten gemäß § 410 ZPO eingeraumte Lösungsbefugnis ist mit Rekurs anfechtbar.« Einordnung: Die Ablehnung eines Ausspruchs über die vom Kläger eingeräumte Lösungsbefugnis ist mit Rekurs anfechtbar; modelliert in `ablehnungDesAusspruchsAnfechtbar`.
 
-Gelesen und als nicht einschlägig gestrichen: Rechtssätze zur Wertsicherung und Bemessung von Renten nach dem ABGB (RS0019225, RS0031369), materielles Schadenersatzrecht; Rechtssatz zu den Voraussetzungen eines öffentlich-rechtlichen Versorgungsanspruchs der früheren Ehefrau (RS0038005), materielles Unterhaltsrecht; Rechtssatz zur Belastungsübernahme nach § 1404 ABGB (RS0033314), materielles Recht; Rechtssatz, der nur auf RS0041265 verweist (RW0000916).
+* § 411, OGH **RS0041180** (`ECLI:AT:OGH0002:1980:RS0041180`, 1Ob581/80; 1Ob525/90; 1Ob667/90; 7Ob612/93; 1Ob536/94; 6Ob211/98t; 10ObS218/01h; 5Ob11/02g; 4Ob151/07w; 1Ob83/08z; 5Ob214/10x; 7Ob214/10m; 5Ob212/10b; 1Ob200/14i; 7Ob60/15x; 1Ob28/15x; 1Ob79/16y; 8Ob26/17g; 9ObA37/17g; 5Ob64/18z; 2Ob33/18v; 4Ob99/18i; 2Ob137/18p; 9ObA83/18y; 3Ob181/18s; 2Ob122/20k; 10ObS113/22y; 10ObS104/22z; 10ObS140/22v; 6Ob143/22f; 1Ob94/23i; 2Ob51/24z; 2Ob52/24x; 2Ob108/24g; 5Ob113/25s; 2026-07-14): »Die bloße Lösung als Vorfrage in den Entscheidungsgründen löst die Bindungswirkung nicht aus. Eine zwei Entscheidungsgegenständen gemeinsame Vorfrage könnte daher in beiden Prozessen verschieden beurteilt werden.« Einordnung: Die bloße Lösung einer Vorfrage in den Entscheidungsgründen löst keine Bindungswirkung aus; modelliert in `rechtskraftErfasst` (Gegenstand `vorfrageInDenGruenden`).
+* § 411, OGH **RS0042580** (`ECLI:AT:OGH0002:1950:RS0042580`, 2Ob423/50; 5Ob237/64; 6Ob701/89; 6Ob621/93; 8ObA212/94; 1Ob200/97m; 1Ob245/08y; 3Ob89/20i; 3Ob69/26g; 2Ob31/26m; 2026-10-21): »Die Wirkungen der Rechtskraft erstreckt sich sowohl auf Gesamtrechtsnachfolger wie auf Einzelrechtsnachfolger der Parteien.« Einordnung: Die Rechtskraft wirkt für und gegen Gesamt- und Einzelrechtsnachfolger; Rechtsnachfolge ist im Text von § 411 nicht geregelt (Wirkung auf Dritte), nicht modelliert; nicht modelliert.
+* § 411, OGH **RS0111150** (`ECLI:AT:OGH0002:1998:RS0111150`, 1Ob256/98y; 1Ob109/00m; 7Ob44/02z; 9ObA112/04t; 3Ob129/05z; 4Ob42/18g; 1Ob37/18z; 6Ob97/21i; 3Ob69/26g; 2Ob31/26m; 2026-10-21): »Die Erstreckung der Wirkungen der materiellen Rechtskraft auf Einzelrechtsnachfolger ist eine Funktion des Rechtsübergangs an sich. Sie bedarf keines weiteren konstitutiven Akts.« […] »Eine neue Klage des Rechtsnachfolgers beziehungsweise gegen diesen löst daher im Verhältnis zur anderen Partei des Vorprozesses auch die Bindungswirkung der materiellen Rechtskraft aus, soweit der Klagegrund beziehungsweise Einwendungsgrund innerhalb der objektiven Grenzen der materiellen Rechtskraft liegt.« Einordnung: Erstreckung auf Einzelrechtsnachfolger; subjektive Grenzen der Rechtskraft, nicht modelliert; nicht modelliert.
+* § 411, OGH **RS0041582** (`ECLI:AT:OGH0002:1959:RS0041582`, 5Ob27/58; 1Ob4/63 (1Ob5/63); 1Ob247/68; 5Ob269/69; 1Ob25/72; 1Ob129/72; 1Ob174/73; 1Ob129/74; 2Ob177/79; 2Ob153/82; 9ObA14/87; 2Ob570/88; 1Ob561/92; 1Ob12/93; 7Ob503/94; 3Ob502/95; 1Ob5/94; 3Ob125/95; 5Ob502/96; 9Ob290/97f; 5Ob240/00f; 6Ob273/01t; 1Ob33/02p; 1Ob201/02v; 2Ob71/07s; 1Ob5/10g; 5Ob17/10a; 7Ob116/11a; 5Ob220/10d; 5Ob47/17y; 10Ob27/18w; 6Ob3/19p; 5Ob179/21s; 5Ob103/23t; 2Ob31/26m; 2026-10-21): »Wird derselbe Anspruch auf Grund eines anderen Sachvorbringens geltend gemacht als dem Gerichte im Vorprozess vorlag, dann steht die Rechtskraft des früheren Urteiles der neuerlichen Einklagung des Anspruches nicht entgegen.« Einordnung: Wird derselbe Anspruch auf anderes Sachvorbringen gestützt, steht die Rechtskraft nicht entgegen; Streitgegenstandslehre (objektive Grenzen), nicht modelliert; nicht modelliert.
+* § 411, OGH **RS0040727** (`ECLI:AT:OGH0002:1958:RS0040727`, 1Ob263/58; 5Ob140/73; 7Ob255/75 (7Ob256/75); 2Ob518/77; 1Ob716/81; 6Ob590/83; 1Ob504/90; 1Ob711/89; 6Ob111/19w; 8Ob56/19x; 7Ob13/21v; 1Ob63/23f; 3Ob67/23h; 2Ob31/24h; 7Ob132/24y; 2Ob11/26w; 10ObS12/26a; 8Ob45/26i; 9Ob44/26z; 10ObS89/26z; 2026-10-19): »Für die Beurteilung, ob ein Urteil oder ein Beschluss vorliegt, ist nicht die tatsächlich gewählte, sondern die vom Gesetz vorgesehene Form der Entscheidung maßgebend.« Einordnung: Ob ein Urteil oder ein Beschluss vorliegt, bestimmt die vom Gesetz vorgesehene Form (Rechtsmittelrecht); modelliert im Modul zu §§ 425 und 426 (`massgeblicheForm`); hier nicht modelliert.
+* § 411, OGH **RS0107779** (`ECLI:AT:OGH0002:1997:RS0107779`, 3Ob16/97t; 2Ob159/99t; 1Ob204/03m; 8ObA28/06k; 7Ob213/08m; 6Ob64/13z; 4Ob188/13w; 9Ob2/15g; 5Ob205/15f; 4Ob16/17g; 5Ob117/17t; 4Ob69/18b; 10ObS61/22a; 10Ob48/23s; 4Ob63/24d; 10ObS5/25w; 6Ob90/26t; 2026-09-29): »Ein Verstoß gegen die Teilrechtskraft im Sinn des § 466 ZPO begründet einen ungeschriebenen Nichtigkeitsgrund nach § 477 ZPO.« Einordnung: Ein Verstoß gegen die Teilrechtskraft ist ein ungeschriebener Nichtigkeitsgrund; Rechtsmittelrecht, nicht modelliert; nicht modelliert.
+* § 411, OGH **RS0040743** (`ECLI:AT:OGH0002:1954:RS0040743`, 3Ob336/54 (3Ob337/54); 3Ob505/57; 1Ob411/53; 2Ob107/57; 2Ob312/58; 1Ob241/60; 6Ob187/61; 5Ob8/66; 4Ob15/69; 4Ob13/72; 1Ob65/75; 7Ob802/76 (7Ob803/76-7Ob807/76); 4Ob552/78 (4Ob553/78); 6Ob553/90; 1Ob8/90; 5Ob261/02x; 5Ob242/02b; 1Ob178/04i; 2Ob144/09d; 5Ob212/10b; 2Ob58/15s; 7Ob165/16i; 4Ob123/17t; 1Ob166/24d; 7Ob108/25w; 3Ob68/26k; 2026-07-20): »In das Verfahren über den Grund des Anspruches sind vielmehr sämtliche das Bestehen des Anspruches betreffende Behauptungen der Parteien verwiesen.« […] »Um den Eintritt der rechtskräftigen Feststellung des aufrechten Bestandes der Schadenersatzforderung zu verhindern, muss die beklagte Partei noch vor dem Schluss der Verhandlung erster Instanz, die den Grund des Anspruches betrifft, sämtliche Einwendungen dazu vorbringen.« Einordnung: Im Zwischenurteil über den Grund erwächst der Bestand des Anspruchs in Rechtskraft; alle Einwendungen zum Bestehen sind vorher vorzubringen; Zwischenurteil (§ 393, siehe das Modul zu §§ 391 bis 395), hier nicht modelliert; nicht modelliert.
+
+Gelesen und als nicht einschlägig gestrichen: Rechtssätze zur Wertsicherung und Bemessung von Renten nach dem ABGB (RS0019225, RS0031369), materielles Schadenersatzrecht; Rechtssatz zu den Voraussetzungen eines öffentlich-rechtlichen Versorgungsanspruchs der früheren Ehefrau (RS0038005), materielles Unterhaltsrecht; Rechtssatz zur Belastungsübernahme nach § 1404 ABGB (RS0033314), materielles Recht; Rechtssatz, der nur auf RS0041265 verweist (RW0000916); zu § 411: Rechtssätze zur Rechtskraft im außerstreitigen Unterhaltsverfahren und zur Umstandsklausel (RS0107666, RS0007161) und zur Rechtskraft von Bescheiden im sozialgerichtlichen Leistungsverfahren (RS0110119), ein anderes Verfahren als das Urteil nach der ZPO.
 
 ## Spannungen
 
@@ -107,49 +120,61 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zur Wertsicherung un
 
 **Rechtsprechung:** OGH RS0047184: »Die Verurteilung des Unterhaltspflichtigen zu künftigen Unterhaltsleistungen hat eine bereits eingetretene oder zumindest drohende Verletzung des Unterhaltsanspruches des Unterhaltsberechtigten zur Voraussetzung.« OGH RS0041109: »Eine Verurteilung zu künftigen Leistungen gemäß § 406 zweiter Satz ZPO setzt entweder eingetretenen Schuldnerverzug oder zumindest eine drohende Verletzung der künftigen Verpflichtungen voraus (Hier: Ausgedingsleistungen).«
 
-**Modell:** `verurteilungZulaessig` folgt den Rechtssätzen: ein nach dem maßgebenden Zeitpunkt fälliger Aliment-Anspruch führt nur bei eingetretenem oder drohendem Verzug zur Verurteilung (Wertung); ohne diese Voraussetzung ist die Verurteilung ausgeschlossen, auch wenn der Wortlaut sie zulässt (`faelligkeit_beispiele`). Der Wortlaut nennt die Voraussetzung nicht.
+**Modell:** `verurteilungNachFaelligkeit` folgt den Rechtssätzen: ein nach dem maßgebenden Zeitpunkt fälliger Aliment-Anspruch führt nur bei eingetretenem oder drohendem Verzug zur Verurteilung (Wertung, Befugnis nach Satz 2); ohne diese Voraussetzung ist die Verurteilung ausgeschlossen, auch wenn der Wortlaut sie zulässt (`faelligkeit_beispiele`). Der Wortlaut nennt die Voraussetzung nicht. Die eingetretene Fälligkeit nach Satz 1 („nur zulässig, wenn“) ist eine notwendige Bedingung und macht die Verurteilung nicht schon zulässig (`eingetretene_faelligkeit_genuegt_nicht`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Beginn der Leistungsfrist (§ 409 Abs 3):** Der Text rechnet „von dem Tage an“, an dem das Urteil wirksam geworden ist, bzw. „von dem Tage nach“ dem Eintritt der Rechtskraft; die Frist zählt nach § 125 Abs 1 vom Tag nach dem Ereignis. Das Modell nimmt in beiden Fällen den Ereignistag als Bezugstag (`fristEreignis`); bei „von dem Tage an“ könnte der Wirksamkeitstag selbst mitzählen.
-* **Fristverschiebung der Leistungsfrist:** Ob § 126 Abs 2 eine vom Gericht bestimmte Frist verschiebt, sagt der Text nicht; das Ende ist `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden (`leistungsfristEnde`).
+* **Beginn der Leistungsfrist (§ 409 Abs 3):** Der Text rechnet im ersten Fall „von dem Tage an“, an dem das Urteil wirksam geworden ist, im zweiten „von dem Tage nach“ dem Eintritt der Rechtskraft; § 125 Abs 1 lässt den Tag des Ereignisses nicht mitzählen. Ob der Wirksamkeitstag im ersten Fall mitzählt (Ende 13 Tage danach) oder nicht (14 Tage danach), ist offen. Das Modell führt die Lesart als Pflichtparameter (`Lesart409`, kein Standardwert) und zeigt den Unterschied an einem Beispiel (`lesarten_409_verschieden`: 14. gegen 15. 12. 2026, 24. gegen 28. 12. 2026); `leistungsfristEndeOffen` gibt bei verschiedenen Enden `offen`. Im zweiten Fall wirkt die Lesart nicht.
+* **Fristverschiebung der Leistungsfrist:** § 126 Abs 1 nennt gesetzliche und richterliche Fristen, und Abs 2 spricht vom Ende ‚einer Frist‘ ohne Einschränkung; die Leistungsfrist ist eine richterliche Frist, ihr Ende verschiebt sich nach dem Wortlaut (`leistungsfristEnde`). Offen ist nur, ob an das Gericht gerichtete Ordnungsfristen als ‚Fristen‘ im Sinn des Abs 2 gelten; das betrifft die Leistungsfrist nicht.
+* **Reine Unterlassung (§ 409 Abs 1 Satz 1):** Der Wortlaut nennt „die Verbindlichkeit zu einer Leistung“ ohne Einschränkung; dass bei reinen Unterlassungsansprüchen keine Frist zu setzen ist, stützt sich allein auf OGH RS0041265 und RS0041260 (`leistungsfristZuBestimmen`).
+* **Bezug des Relativsatzes (§ 411 Abs 1 Satz 1):** ‚hinsichtlich dessen gemäß §§ 236 oder 259 die Feststellung begehrt wurde‘ kann sich auf das Rechtsverhältnis oder Recht allein oder auch auf den durch Klage oder Widerklage geltend gemachten Anspruch beziehen. Das Modell nimmt das Erste an (sonst wäre jedes Leistungsurteil ohne Feststellungsbegehren nicht rechtskraftfähig); der Text sagt es nicht ausdrücklich.
+* **Teilbetrag bei der Gegenforderung (§ 411 Abs 1 Satz 3):** ‚nur bis zur Höhe des Betrages, mit welchem aufgerechnet werden soll‘ nennt eine Obergrenze; ob die Rechtskraft darüber hinaus bei einer Gegenforderung, die kleiner als der Aufrechnungsbetrag ist, den Rest erfasst, sagt der Text nicht (`rechtskraftGegenforderung` fragt nach einem Betrag und vergleicht ihn mit dem Aufrechnungsbetrag).
 * **„Offenbar notwendig“ (§ 407 Abs 1):** Der Text nennt keinen Maßstab; der Rechtssatz RS0041164 nennt die Gefährdung der künftigen Vollstreckung; im Modell eine Wertung (`sicherheitsleistungImUrteil`).
 * **Arbeit oder Geschäft (§ 409 Abs 2):** Die „angemessene Frist“ bestimmt das Gericht; sie ist keine Zahl im Modell (`Frist409.angemessen`).
 
 ## Befunde
 
-Das Modul `Urteilsinhalt404` bildet § 404, § 405, § 406, § 407, § 408, § 409, § 410 in 33 Definitionen und Typen ab; alle 12 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
+Das Modul `Urteilsinhalt404` bildet § 404, § 405, § 406, § 407, § 408, § 409, § 410, § 411 in 39 Definitionen und Typen ab; alle 21 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
 * **Urteilsinhalt (`erledigungspflicht_beispiele`, `abweisung_beispiele`, `gemeinschaftliches_urteil_beispiele`):** Die Hauptsacheanträge sind zu erledigen, soweit nicht früher entschieden oder abgesondert vorbehalten; bedingte Entscheidungen sind unzulässig; die Verbindung nach § 187 erlaubt das gemeinschaftliche Urteil.
 * **Bindung an die Anträge (`antragsbindung_beispiele`, `eventualbegehren_beispiele`):** Ohne Antrag kein Zuspruch, auch nicht von Früchten, Zinsen und Nebenforderungen; ein Minus ist zulässig; das Eventualbegehren entfällt bei Stattgebung des Hauptbegehrens.
-* **Fälligkeit (`faelligkeit_beispiele`, `verurteilung_monoton`):** Verurteilung nur bei Fälligkeit zur Zeit des Schlusses der Verhandlung; Alimente für die Zukunft nur bei Verzug oder drohender Verletzung.
+* **Fälligkeit (`faelligkeit_beispiele`, `verurteilung_monoton`, `eingetretene_faelligkeit_genuegt_nicht`, `fehlende_faelligkeit_schliesst_aus`):** Die Fälligkeit zur Zeit des Schlusses der Verhandlung ist notwendig (fehlt sie, ist die Verurteilung ausgeschlossen), aber nicht hinreichend (sie macht die Verurteilung nicht schon zulässig); Alimente für die Zukunft nur bei Verzug oder drohender Verletzung.
 * **Sicherheit, Mutwille (`sicherheit_beispiele`, `mutwillen_beispiele`):** Sicherheitsleistung bei Geldrenten wegen Tötung, Körperverletzung oder Freiheitsentziehung; Entschädigung für mutwillige Prozessführung nur der siegenden Partei und mit ziffernmäßigem Antrag.
-* **Leistungsfrist und Lösungsbefugnis (`leistungsfrist_beispiele`, `leistungsfristende_beispiele`, `loesungsbefugnis_beispiele`):** Vierzehn Tage bei Geld und Sachen, angemessene Frist bei Arbeit, keine bei reiner Unterlassung; Fristbeginn mit der Wirksamkeit oder der Rechtskraft; Weihnachten 2026 als Verschiebungsfall; Lösungsbefugnis nur bei Stattgebung.
+* **Leistungsfrist und Lösungsbefugnis (`leistungsfrist_beispiele`, `leistungsfristende_beispiele`, `loesungsbefugnis_beispiele`):** Vierzehn Tage bei Geld und Sachen, angemessene Frist bei Arbeit, keine bei reiner Unterlassung; Fristbeginn mit der Wirksamkeit oder der Rechtskraft, im ersten Fall mit Lesart als Pflichtparameter (`lesarten_409_verschieden`, `lesart_409_nur_ohne_rechtsmittel`); Weihnachten 2026 als Verschiebungsfall; Lösungsbefugnis nur bei Stattgebung.
+* **Rechtskraft (`rechtskraft_beispiele`, `gegenforderung_beispiele`, `gegenforderung_nicht_ueber_aufrechnung`, `rechtskraft_von_amts_wegen`, `beruecksichtigung_beispiele`):** Nicht mehr anfechtbare Urteile erwachsen in Rechtskraft über Ansprüche aus Klage oder Widerklage und über Feststellungen nach § 236 oder § 259, nur soweit entschieden ist; die Vorfrage in den Gründen erwächst nicht (RS0041180); die Gegenforderung nur bis zum Aufrechnungsbetrag; die Rechtskraft ist von Amts wegen zu berücksichtigen, die Einrede ist unerheblich.
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
 * Beträge sind in Cent; der maßgebende Zeitpunkt der Fälligkeit ist der Schluss der Verhandlung (OGH RS0036969).
+* Fristbeginn § 409 Abs 3: Lesart des Wirksamkeitstags ist Pflichtparameter; die Leistungsfrist ist eine richterliche Frist nach § 126 Abs 1 und verschiebt sich nach Abs 2.
+* § 411: Der Relativsatz ‚hinsichtlich dessen …‘ bezieht sich auf das Rechtsverhältnis oder Recht (Wortlautfrage); Rechtskraft setzt voraus, dass über den Gegenstand entschieden ist (‚insoweit als‘).
 * Die Wertungen (drohende Verletzung, offenbare Notwendigkeit, Mutwillen, Verschlechterung der Vermögensverhältnisse) sind Eingabe.
 
 ## Nicht modelliert
 
-Nicht abgebildet sind das Rechtsmittelrecht (Mangelhaftigkeit statt unrichtiger rechtlicher Beurteilung RS0041089, Rüge der nicht gänzlichen Erledigung RS0039606, zu kurze Leistungsfrist RS0132632), das Konkursrecht (RS0123111, RS0035890), das Streitgegenstands- und Antragsrecht (RS0037610, RS0037551, RS0031014, RS0008751), das Provisorialverfahren (RS0004877), das materielle Recht der Lösungsbefugnis (RS0017669, RS0041470, RS0041514, RS0024633) und die Art der Sicherheit (RS0107697). Die Rechtssätze zur Wertsicherung von Renten, zum öffentlich-rechtlichen Versorgungsanspruch der früheren Ehefrau, zur Belastungsübernahme und der Verweis RW0000916 sind als nicht einschlägig gestrichen.
+Nicht abgebildet sind das Rechtsmittelrecht (Mangelhaftigkeit statt unrichtiger rechtlicher Beurteilung RS0041089, Rüge der nicht gänzlichen Erledigung RS0039606, zu kurze Leistungsfrist RS0132632), das Konkursrecht (RS0123111, RS0035890), das Streitgegenstands- und Antragsrecht (RS0037610, RS0037551, RS0031014, RS0008751), das Provisorialverfahren (RS0004877), das materielle Recht der Lösungsbefugnis (RS0017669, RS0041470, RS0041514, RS0024633) und die Art der Sicherheit (RS0107697); zu § 411 die Wirkung auf Rechtsnachfolger (RS0042580, RS0111150), die objektiven Grenzen (Sachvorbringen RS0041582, Zwischenurteil RS0040743), die Rechtsmittelfolgen (RS0107779) und die Abgrenzung von Urteil und Beschluss (RS0040727, siehe das Modul zu §§ 425 und 426). Die Rechtssätze zur Wertsicherung von Renten, zum öffentlich-rechtlichen Versorgungsanspruch der früheren Ehefrau, zur Belastungsübernahme und der Verweis RW0000916 sind als nicht einschlägig gestrichen.
 
 ## Mutationstest
 
-Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 50 Mutanten, 47 gültig, 46 getötet, 1 überlebt, 3 ungültig (Fehler in einer Definition; zählen nicht).
-* **Sätze ohne brechenden Mutanten (1 von 12):** `erledigungspflicht_beispiele`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
-* **Definitionen ohne Killer (1):** `leistungsfristEnde`; der einzige Mutant ist gleichwertig (siehe Überlebende), gezielter Mutant unten.
-* **Definitionen ohne gültigen Mutanten (7):** `urteilMussErledigen`, `bedingteEntscheidungZulaessig`, `hauptsacheDurchAntragAufhaltbar`, `leistungsfristZuBestimmen`, `ausspruchAnfechtbar`, `ablehnungDesAusspruchsAnfechtbar`, `exekutionAufAbfindungsleistung`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 11 gebildet, 11 gültig, 11 getötet, 0 überlebt.
+Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu gelaufen am 18. Dezember 2026): 64 Mutanten, 60 gültig, 59 getötet, 1 überlebt, 4 ungültig (Fehler in einer Definition; zählen nicht).
+* **Sätze ohne brechenden Mutanten (2 von 21):** `erledigungspflicht_beispiele`, `rechtskraft_von_amts_wegen`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
+* **Definitionen ohne Killer (0):** – (der einzige gleichwertige Mutant von `leistungsfristEnde` überlebt, siehe Überlebende; die übrigen Mutanten werden getötet).
+* **Definitionen ohne gültigen Mutanten (8):** `urteilMussErledigen`, `bedingteEntscheidungZulaessig`, `hauptsacheDurchAntragAufhaltbar`, `leistungsfristZuBestimmen`, `ausspruchAnfechtbar`, `ablehnungDesAusspruchsAnfechtbar`, `exekutionAufAbfindungsleistung`, `rechtskraftZuBeruecksichtigen`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 12 gebildet, 12 gültig, 12 getötet, 0 überlebt.
 * **Überlebende (1), alle gleichwertig:** 1 Vertauschungen von Ereignistag und Tagesanzahl in `tagesfristEnde` oder `tagesfristEndeOffen` (in `leistungsfristEnde`; beide gehen nur als Summe ein, die Addition ist kommutativ).
-* **Gezielte Handmutanten (2, alle getötet):**
-  * `leistungsfristEnde`: Frist um einen Tag länger: bricht `leistungsfristende_beispiele`.
+* **Gezielte Handmutanten (8, alle getötet):**
+  * `rechtskraftZuBeruecksichtigen`: Einrede wirksam gemacht: bricht `rechtskraft_von_amts_wegen`, `beruecksichtigung_beispiele`.
+  * `rechtskraftErfasst`: Entscheidung negiert: bricht `rechtskraft_beispiele`, `beruecksichtigung_beispiele`.
+  * `rechtskraftErfasst`: Vorfrage ‚nicht geregelt‘ statt ausgeschlossen: bricht `rechtskraft_beispiele`.
+  * `rechtskraftGegenforderung`: strenge statt weiter Grenze: bricht `gegenforderung_beispiele`, `gegenforderung_nicht_ueber_aufrechnung`.
+  * `verurteilungNachFaelligkeit`: Fälligkeit als hinreichende Bedingung (`besteht`): bricht `faelligkeit_beispiele`, `eingetretene_faelligkeit_genuegt_nicht`.
+  * `fristBezugstag`: Wirksamkeitstag zählt mit wie nicht: bricht `leistungsfristende_beispiele`, `lesarten_409_verschieden`.
   * `leistungsfristZuBestimmen`: Arbeit oder Geschäft verneint: bricht `leistungsfrist_beispiele`.
+  * `rechtskraftZuBeruecksichtigen`: `besteht` durch ‚nicht geregelt‘ ersetzt: bricht `beruecksichtigung_beispiele`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 404, 405, 406, 407, 408, 409, 410 ZPO, OGH RS0006324, RS0040903, RS0037485, RS0037603, RS0037625, RS0036969, RS0041109, RS0047184, RS0041155, RS0041164, RS0041171, RS0041173, RS0041191, RS0041260, RS0041265, RS0123981, RS0001415, RS0041467, RS0041477, RS0041484, RS0112038 | `erledigungspflicht_beispiele`, `abweisung_beispiele`, `gemeinschaftliches_urteil_beispiele`, `antragsbindung_beispiele`, `eventualbegehren_beispiele`, `faelligkeit_beispiele`, `verurteilung_monoton`, `sicherheit_beispiele`, `mutwillen_beispiele`, `leistungsfrist_beispiele`, `leistungsfristende_beispiele`, `loesungsbefugnis_beispiele`
+-- Modultabelle: §§ 404, 405, 406, 407, 408, 409, 410, 411 ZPO, OGH RS0006324, RS0040903, RS0037485, RS0037603, RS0037625, RS0036969, RS0041109, RS0047184, RS0041155, RS0041164, RS0041171, RS0041173, RS0041191, RS0041260, RS0041265, RS0123981, RS0001415, RS0041467, RS0041477, RS0041484, RS0112038, RS0041180 | `erledigungspflicht_beispiele`, `abweisung_beispiele`, `gemeinschaftliches_urteil_beispiele`, `antragsbindung_beispiele`, `eventualbegehren_beispiele`, `faelligkeit_beispiele`, `verurteilung_monoton`, `sicherheit_beispiele`, `mutwillen_beispiele`, `leistungsfrist_beispiele`, `leistungsfristende_beispiele`, `lesarten_409_verschieden`, `loesungsbefugnis_beispiele`, `rechtskraft_beispiele`, `gegenforderung_beispiele`, `rechtskraft_von_amts_wegen`
 
 namespace AustrianLawLean.ZPO.Urteilsinhalt404
 
@@ -158,7 +183,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEndeOffen)
+open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 
 /-! ## Inhalt des Urteils (§ 404) -/
 
@@ -217,7 +242,7 @@ def nebenforderungOhneAntrag (z : Zuspruch405) (beantragt : Bool) : Ausgang :=
   | .hauptsache => .nichtGeregelt
   | _ => zuspruchBefugt beantragt
 
-/-- Liegt ein Zuspruch von `zugesprochen` Cent innerhalb des beantragten Betrages `beantragt`? Ein Minus gegenüber dem Antrag ist zulässig (OGH RS0037485); ein Mehr überschreitet § 405.
+/-- Liegt ein Zuspruch (zugesprochen, in Cent) innerhalb des beantragten Betrages? Ein Minus gegenüber dem Antrag ist zulässig (OGH RS0037485); ein Mehr überschreitet § 405.
     * @key p405/t1/satz1 -/
 def zuspruchInnerhalbAntrag (beantragt zugesprochen : Nat) : Bool := decide (zugesprochen ≤ beantragt)
 
@@ -237,13 +262,15 @@ inductive Anspruch406 where
   | sonstigerLeistungsanspruch
   deriving DecidableEq, Repr
 
-/-- **§ 406 Satz 1 und 2:** Die Verurteilung zu einer Leistung ist nur zulässig, wenn die Fälligkeit zur Zeit der Urteilsschöpfung bereits eingetreten ist (Satz 1; maßgebend ist der Schluss der
-    Verhandlung, OGH RS0036969: `massgebend`); bei Ansprüchen auf Alimente kann auch zu Leistungen verurteilt werden, die erst nach Erlassung des Urteils fällig werden (Satz 2). Das setzt nach OGH
-    RS0047184 und RS0041109 voraus, dass die Verletzung des Anspruchs bereits eingetreten oder zumindest drohend ist (Wertung `verzugOderDrohendeVerletzung`).
+/-- **§ 406 Satz 1 und 2:** Die Verurteilung zu einer Leistung ist nach Satz 1 „nur zulässig, wenn“ die Fälligkeit zur Zeit der Urteilsschöpfung bereits eingetreten ist (maßgebend ist der Schluss der
+    Verhandlung, OGH RS0036969: Eingabe massgebend). Die Fälligkeit ist damit eine notwendige Bedingung: Fehlt sie, ist die Verurteilung `ausgeschlossen` (außer bei Alimenten nach Satz 2); ist sie
+    eingetreten, folgt daraus nicht schon die Zulässigkeit, der Satz regelt dann nichts (`nichtGeregelt`; weitere Voraussetzungen wie der Antrag nach § 405 sind nicht Gegenstand dieses Satzes). Bei
+    Ansprüchen auf Alimente kann nach Satz 2 auch zu Leistungen verurteilt werden, die erst nach Erlassung des Urteils fällig werden (Befugnis, `besteht`); das setzt nach OGH RS0047184 und RS0041109
+    voraus, dass die Verletzung des Anspruchs bereits eingetreten oder zumindest drohend ist (Wertung, Eingabe verzugOderDrohendeVerletzung): ohne sie ist die Verurteilung `ausgeschlossen`.
     * @key p406/t1/satz1
     * @key p406/t1/satz2 -/
-def verurteilungZulaessig (a : Anspruch406) (faelligkeit massgebend : Tag) (verzugOderDrohendeVerletzung : Wertung) : Ausgang :=
-  if faelligkeit ≤ massgebend then .besteht
+def verurteilungNachFaelligkeit (a : Anspruch406) (faelligkeit massgebend : Tag) (verzugOderDrohendeVerletzung : Wertung) : Ausgang :=
+  if faelligkeit ≤ massgebend then .nichtGeregelt
   else match a with
     | .sonstigerLeistungsanspruch => .ausgeschlossen
     | .alimente =>
@@ -276,7 +303,8 @@ def sicherheitsleistungImUrteil (g : Rentengrund) (antrag : Bool) (offenbarNotwe
   if rentengrundErfasst g && antrag then Ausgang.ausWertung offenbarNotwendig else .nichtGeregelt
 
 /-- **§ 407 Abs 1 Satz 2:** Wurde im Prozess kein Antrag gestellt, kann der Berechtigte nachträglich im Klageweg Sicherheitsleistung verlangen, falls die Vermögensverhältnisse des Verpflichteten sich
-    inzwischen erheblich verschlechtert haben (Wertung; „inzwischen“ ist nach dem Schluss der Verhandlung); bei anderem Rentengrund regelt der Satz nichts.
+    inzwischen erheblich verschlechtert haben (Wertung; „inzwischen“ heißt nach einem Reichsgerichts-Spruch von 1940, im RIS als RS0105174 geführt und kein OGH-Rechtssatz, nach dem Schluss der Verhandlung);
+    bei anderem Rentengrund regelt der Satz nichts.
     * @key p407/abs1/satz2 -/
 def nachtraeglicheSicherheit (g : Rentengrund) (vermoegenErheblichVerschlechtert : Wertung) : Ausgang :=
   if rentengrundErfasst g then Ausgang.ausWertung vermoegenErheblichVerschlechtert else .nichtGeregelt
@@ -338,7 +366,7 @@ def leistungsfristZuBestimmen : Leistung409 → Ausgang
   | .arbeitOderGeschaeft => .besteht
   | .reineUnterlassung => .ausgeschlossen
 
-/-- **§ 409 Abs 1 Satz 2 und Abs 2 Satz 1:** Die Frist beträgt, sofern im Gesetz nicht etwas anderes bestimmt ist (Eingabe `abweichendNachGesetz`), vierzehn Tage; bei der Verpflichtung zur Verrichtung
+/-- **§ 409 Abs 1 Satz 2 und Abs 2 Satz 1:** Die Frist beträgt, sofern im Gesetz nicht etwas anderes bestimmt ist (Eingabe abweichendNachGesetz), vierzehn Tage; bei der Verpflichtung zur Verrichtung
     einer Arbeit oder eines Geschäftes hat das Gericht eine angemessene Frist zu bestimmen, bei reiner Unterlassung gibt es keine Frist.
     * @key p409/abs1/satz2
     * @key p409/abs2/satz1 -/
@@ -353,17 +381,41 @@ def leistungsfrist (a : Leistung409) (abweichendNachGesetz : Option Nat) : Frist
     * @key p409/abs2/satz2 -/
 def fristDarfErntearbeitenNichtHindern (hindertDieFrist : Bool) : Ausgang := if hindertDieFrist then .ausgeschlossen else .nichtGeregelt
 
-/-- **§ 409 Abs 3:** Das Ereignis, von dem an die Frist zu berechnen ist: wurde innerhalb der Rechtsmittelfrist kein Rechtsmittel eingelegt oder ein eingelegtes vor der Entscheidung der höheren Instanz
-    zurückgenommen, der Tag, mit dem das Urteil gegenüber dem Verpflichteten wirksam geworden ist (§ 416); sonst der Tag nach Eintritt der Rechtskraft. Annahme (Wortlautfrage unten): in beiden Fällen
-    zählt der Ereignistag nicht mit (§ 125 Abs 1); dies ist beim Wortlaut „von dem Tage an“ für den ersten Fall nicht zwingend.
-    * @key p409/abs3 -/
-def fristEreignis (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) : Tag :=
-  if keinRechtsmittelOderZurueckgenommen then wirksamGewordenAm else rechtskraftAm
+/-- Lesart zum Beginn der Leistungsfrist im ersten Fall des § 409 Abs 3 (‚von dem Tage an, mit dem das Urteil … wirksam geworden ist‘, Satzteil des Wortlauts mit Auslassung). Der Text lässt offen, ob der Wirksamkeitstag mitzählt; die Lesart
+    ist ein Pflichtparameter, das Modell entscheidet sie nicht (Satz `lesarten_409_verschieden` zeigt den Unterschied).
+    * Wortlautfrage, keine Stelle des Gesetzes. -/
+inductive Lesart409 where
+  /-- Der Wirksamkeitstag ist der Tag des Ereignisses und zählt nach § 125 Abs 1 nicht mit: Die Frist von 14 Tagen endet 14 Tage danach. -/
+  | wirksamkeitstagZaehltNicht
+  /-- „von dem Tage an“ wörtlich: Der Wirksamkeitstag ist der erste Tag der Frist und zählt mit: Die Frist von 14 Tagen endet 13 Tage danach. -/
+  | wirksamkeitstagZaehltMit
+  deriving DecidableEq, Repr
 
-/-- **§ 409 Abs 3 und Abs 1 Satz 2:** Ende der Leistungsfrist von `tage` Tagen. Es ist eine vom Gericht bestimmte Frist (Ordnungsfrist); ob § 126 Abs 2 sie auf den nächsten Werktag verschiebt, ist nicht entschieden:
-    `Ende.offen` zwischen rechnerischem und verschobenem Ende, wo sie sich unterscheiden.
+/-- **§ 409 Abs 3:** Der Bezugstag, von dem die Frist nach Tagen gezählt wird (Ereignistag im Sinn des § 125 Abs 1; die Frist endet nach der Zahl der Tage ab ihm): Wurde innerhalb der Rechtsmittelfrist
+    kein Rechtsmittel eingelegt oder ein eingelegtes vor der Entscheidung der höheren Instanz zurückgenommen, ist es der Tag, mit dem das Urteil gegenüber dem Verpflichteten wirksam geworden ist (§ 416),
+    je nach Lesart zählt dieser Tag nicht mit (Bezugstag ist er selbst) oder als erster Tag mit (Bezugstag ist der Vortag); sonst gilt „von dem Tage nach Eintritt der Rechtskraft“: Der erste Tag der Frist
+    ist der Tag nach der Rechtskraft, Bezugstag ist der Rechtskrafttag; die Lesart wirkt dann nicht (Satz `lesart_409_nur_ohne_rechtsmittel`).
     * @key p409/abs3 -/
-def leistungsfristEnde (k : Fristkalender) (ereignis : Tag) (tage : Nat) : Ende := tagesfristEndeOffen k ereignis tage
+def fristBezugstag (l : Lesart409) (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) : Tag :=
+  if keinRechtsmittelOderZurueckgenommen then
+    match l with
+    | .wirksamkeitstagZaehltNicht => wirksamGewordenAm
+    | .wirksamkeitstagZaehltMit => wirksamGewordenAm - 1
+  else rechtskraftAm
+
+/-- **§ 409 Abs 3 und Abs 1 Satz 2:** Ende der Leistungsfrist von tage Tagen für eine Lesart. Die Leistungsfrist ist eine richterliche Frist; § 126 Abs 1 nennt gesetzliche und richterliche Fristen, nach
+    Abs 2 ist der nächste Werktag (kein Samstag, Sonntag, Feiertag oder Karfreitag) der letzte Tag (`tagesfristEnde`). Dass die Leistungsfrist eine Frist des § 126 ist, ist nach dem Wortlaut nicht fraglich
+    (offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen, das betrifft die Leistungsfrist nicht).
+    * @key p409/abs3 -/
+def leistungsfristEnde (l : Lesart409) (k : Fristkalender) (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) (tage : Nat) : Tag :=
+  tagesfristEnde k (fristBezugstag l keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm) tage
+
+/-- Ende der Leistungsfrist, wenn die Lesart offen ist: ein bestimmter Tag, wenn beide Lesarten übereinstimmen, sonst `offen` zwischen dem Ende nach der Lesart ‚Wirksamkeitstag zählt mit‘ und dem nach
+    ‚zählt nicht‘.
+    * Hilfsdefinition zu § 409 Abs 3. -/
+def leistungsfristEndeOffen (k : Fristkalender) (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) (tage : Nat) : Ende :=
+  Ende.aus (leistungsfristEnde .wirksamkeitstagZaehltMit k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm tage)
+    (leistungsfristEnde .wirksamkeitstagZaehltNicht k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm tage)
 
 /-- Ohne richterlichen Ausspruch einer Leistungsfrist ist das Urteil sofort vollstreckbar; es tritt keine „gesetzliche Exekutionsstundung“ ein (OGH RS0123981; `ausgeschlossen`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 409 Abs 1. -/
@@ -390,6 +442,54 @@ def ablehnungDesAusspruchsAnfechtbar : Ausgang := .besteht
 /-- Zur Hereinbringung einer Abfindungsleistung aufgrund der Alternativermächtigung darf keine Exekution bewilligt werden (OGH RS0001415, RS0041477: `ausgeschlossen`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 410. -/
 def exekutionAufAbfindungsleistung : Ausgang := .ausgeschlossen
+
+/-! ## Rechtskraft des Urteils (§ 411) -/
+
+/-- Worüber das Urteil entschieden hat (§ 411 Abs 1 Satz 1). -/
+inductive Gegenstand411 where
+  /-- Ein durch Klage oder Widerklage geltend gemachter Anspruch. -/
+  | anspruchDurchKlageOderWiderklage
+  /-- Ein im Laufe des Prozesses streitig gewordenes Rechtsverhältnis oder Recht, hinsichtlich dessen nach § 236 oder § 259 die Feststellung des Bestehens oder Nichtbestehens begehrt wurde. -/
+  | feststellungNach236Oder259
+  /-- Ein im Laufe des Prozesses streitig gewordenes Rechtsverhältnis oder Recht, hinsichtlich dessen keine Feststellung begehrt wurde. -/
+  | streitigesRechtsverhaeltnisOhneFeststellungsbegehren
+  /-- Eine Vorfrage, die nur in den Entscheidungsgründen beantwortet wurde (OGH RS0041180). -/
+  | vorfrageInDenGruenden
+  deriving DecidableEq, Repr
+
+/-- **§ 411 Abs 1 Satz 1 und 2:** Durch ein Rechtsmittel nicht mehr anfechtbare Urteile sind der Rechtskraft insoweit teilhaft, als über einen durch Klage oder Widerklage geltend gemachten Anspruch oder über ein
+    streitig gewordenes Rechtsverhältnis oder Recht entschieden ist, hinsichtlich dessen nach § 236 oder § 259 die Feststellung begehrt wurde. Ist das Urteil noch anfechtbar, regelt der Absatz nichts
+    (`nichtGeregelt`); ist über den Gegenstand nicht entschieden, ist er von der Rechtskraft nicht erfasst (`ausgeschlossen`, ‚insoweit als‘ begrenzt die Rechtskraft auf das Entschiedene).
+    Annahme (Wortlautfrage unten): Der Relativsatz „hinsichtlich dessen …“ bezieht sich auf das Rechtsverhältnis oder Recht, nicht auf den durch Klage oder Widerklage geltend gemachten Anspruch. Ein
+    Rechtsverhältnis ohne Feststellungsbegehren nennt der Satz nicht (`nichtGeregelt`); die bloße Lösung einer Vorfrage in den Gründen löst nach OGH RS0041180 keine Bindungswirkung aus (`ausgeschlossen`).
+    * @key p411/abs1/satz1
+    * @key p411/abs1/satz2 -/
+def rechtskraftErfasst (nichtMehrAnfechtbar : Bool) (g : Gegenstand411) (entschieden : Bool) : Ausgang :=
+  if !nichtMehrAnfechtbar then .nichtGeregelt
+  else if !entschieden then .ausgeschlossen
+  else match g with
+    | .anspruchDurchKlageOderWiderklage => .besteht
+    | .feststellungNach236Oder259 => .besteht
+    | .streitigesRechtsverhaeltnisOhneFeststellungsbegehren => .nichtGeregelt
+    | .vorfrageInDenGruenden => .ausgeschlossen
+
+/-- **§ 411 Abs 1 Satz 3:** Die Entscheidung über den Bestand oder Nichtbestand einer vom Beklagten zur Kompensation geltend gemachten Gegenforderung ist der Rechtskraft nur bis zur Höhe des Betrages teilhaft,
+    mit dem aufgerechnet werden soll (Beträge in Cent). Der Eingabewert betrag ist der Betrag der Gegenforderung, für den gefragt wird, ob die Entscheidung rechtskräftig ist: bis zur Höhe des Aufrechnungsbetrages `besteht`
+    die Rechtskraft, darüber hinaus ist sie `ausgeschlossen`. Ist das Urteil noch anfechtbar, regelt der Satz nichts (`nichtGeregelt`).
+    * @key p411/abs1/satz3 -/
+def rechtskraftGegenforderung (nichtMehrAnfechtbar : Bool) (betrag aufgerechnet : Nat) : Ausgang :=
+  if !nichtMehrAnfechtbar then .nichtGeregelt
+  else if betrag ≤ aufgerechnet then .besteht
+  else .ausgeschlossen
+
+/-- **§ 411 Abs 2:** Die Rechtskraft des Urteils ist von Amts wegen zu berücksichtigen: Besteht sie nach Abs 1 (`besteht`), ist sie zu berücksichtigen, auch wenn keine Partei sie einwendet (Satz
+    `rechtskraft_von_amts_wegen`); steht sie nicht fest, regelt der Absatz nichts (`nichtGeregelt`); ist sie offen, bleibt es `offen`.
+    * @key p411/abs2 -/
+def rechtskraftZuBeruecksichtigen (rechtskraft : Ausgang) (_einredeErhoben : Bool) : Ausgang :=
+  match rechtskraft with
+  | .besteht => .besteht
+  | .offen => .offen
+  | _ => .nichtGeregelt
 
 /-! ## Sätze und Beispiele -/
 
@@ -420,21 +520,31 @@ theorem antragsbindung_beispiele :
 theorem eventualbegehren_beispiele :
     eventualbegehrenZuEntscheiden true = .ausgeschlossen ∧ eventualbegehrenZuEntscheiden false = .besteht := by decide
 
-/-- Fälligkeit zur Zeit der Urteilsschöpfung; Alimente für die Zukunft nur bei Verzug oder drohender Verletzung. -/
+/-- Fälligkeit zur Zeit der Urteilsschöpfung als notwendige Bedingung (nicht als hinreichende); Alimente für die Zukunft nur bei Verzug oder drohender Verletzung. -/
 theorem faelligkeit_beispiele :
-    verurteilungZulaessig .sonstigerLeistungsanspruch (tagNr 2026 12 1) (tagNr 2026 12 1) .nein = .besteht ∧
-    verurteilungZulaessig .sonstigerLeistungsanspruch (tagNr 2026 12 2) (tagNr 2026 12 1) .ja = .ausgeschlossen ∧
-    verurteilungZulaessig .alimente (tagNr 2026 12 2) (tagNr 2026 12 1) .ja = .besteht ∧
-    verurteilungZulaessig .alimente (tagNr 2026 12 2) (tagNr 2026 12 1) .nein = .ausgeschlossen ∧
-    verurteilungZulaessig .alimente (tagNr 2026 12 2) (tagNr 2026 12 1) .offen = .offen ∧
-    verurteilungZulaessig .alimente (tagNr 2026 12 1) (tagNr 2026 12 1) .nein = .besteht := by decide
+    verurteilungNachFaelligkeit .sonstigerLeistungsanspruch (tagNr 2026 12 1) (tagNr 2026 12 1) .nein = .nichtGeregelt ∧
+    verurteilungNachFaelligkeit .sonstigerLeistungsanspruch (tagNr 2026 12 2) (tagNr 2026 12 1) .ja = .ausgeschlossen ∧
+    verurteilungNachFaelligkeit .alimente (tagNr 2026 12 2) (tagNr 2026 12 1) .ja = .besteht ∧
+    verurteilungNachFaelligkeit .alimente (tagNr 2026 12 2) (tagNr 2026 12 1) .nein = .ausgeschlossen ∧
+    verurteilungNachFaelligkeit .alimente (tagNr 2026 12 2) (tagNr 2026 12 1) .offen = .offen ∧
+    verurteilungNachFaelligkeit .alimente (tagNr 2026 12 1) (tagNr 2026 12 1) .nein = .nichtGeregelt := by decide
 
 /-- Die Verurteilung ist monoton in der Wertung der drohenden Verletzung. -/
 theorem verurteilung_monoton (a : Anspruch406) (f m : Tag) :
-    Monoton (fun w : Wertung => verurteilungZulaessig a f m w) := by
+    Monoton (fun w : Wertung => verurteilungNachFaelligkeit a f m w) := by
   intro z z' h
   simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
-  cases a <;> by_cases hf : f ≤ m <;> simp [verurteilungZulaessig, hf] <;> cases z <;> cases z' <;> revert h <;> decide
+  cases a <;> by_cases hf : f ≤ m <;> simp [verurteilungNachFaelligkeit, hf] <;> cases z <;> cases z' <;> revert h <;> decide
+
+/-- Die eingetretene Fälligkeit allein macht die Verurteilung nicht zulässig (§ 406 Satz 1: „nur zulässig, wenn“ nennt eine notwendige Bedingung): Der Satz regelt dann nichts, bei jedem Anspruch und jeder Wertung. -/
+theorem eingetretene_faelligkeit_genuegt_nicht (a : Anspruch406) (f m : Tag) (w : Wertung) (h : f ≤ m) :
+    verurteilungNachFaelligkeit a f m w = .nichtGeregelt := by
+  simp [verurteilungNachFaelligkeit, h]
+
+/-- Fehlt die Fälligkeit zur Zeit der Urteilsschöpfung, ist die Verurteilung zu einer Leistung, die kein Alimentenanspruch ist, ausgeschlossen, welche Wertung auch eingegeben wird. -/
+theorem fehlende_faelligkeit_schliesst_aus (f m : Tag) (w : Wertung) (h : ¬ f ≤ m) :
+    verurteilungNachFaelligkeit .sonstigerLeistungsanspruch f m w = .ausgeschlossen := by
+  simp [verurteilungNachFaelligkeit, h]
 
 /-- Sicherheitsleistung nur bei den genannten Rentengründen, auf Antrag und bei offenbarer Notwendigkeit; die Nachforderung durch Klage und die Erhöhung hängen von der Verschlechterung ab. -/
 theorem sicherheit_beispiele :
@@ -463,12 +573,29 @@ theorem leistungsfrist_beispiele :
     fristDarfErntearbeitenNichtHindern true = .ausgeschlossen ∧ fristDarfErntearbeitenNichtHindern false = .nichtGeregelt ∧
     gesetzlicheExekutionsstundung false = .ausgeschlossen ∧ gesetzlicheExekutionsstundung true = .nichtGeregelt := by decide
 
-/-- Fristbeginn und Fristende: ohne Rechtsmittel gilt der Wirksamkeitstag, sonst die Rechtskraft; Beispiel mit der Weihnachtsverschiebung (Ereignis 11. 12. 2026 + 14 Tage = 25. 12., verschoben 28. 12.). -/
+/-- Fristbeginn und Fristende: ohne Rechtsmittel gilt der Wirksamkeitstag (je nach Lesart als Bezugstag selbst oder als Vortag des ersten Tages), sonst der Rechtskrafttag als Bezugstag; Beispiel mit der
+    Weihnachtsverschiebung (Bezugstag 11. 12. 2026 + 14 Tage = Freitag, 25. 12., Feiertag, verschoben auf Montag, 28. 12.). -/
 theorem leistungsfristende_beispiele :
-    fristEreignis true (tagNr 2026 12 1) (tagNr 2026 12 20) = tagNr 2026 12 1 ∧
-    fristEreignis false (tagNr 2026 12 1) (tagNr 2026 12 20) = tagNr 2026 12 20 ∧
-    leistungsfristEnde kalender2026 (tagNr 2026 12 11) 14 = .offen (tagNr 2026 12 25) (tagNr 2026 12 28) ∧
-    leistungsfristEnde kalender2026 (tagNr 2026 12 1) 14 = .am (tagNr 2026 12 15) := by decide
+    fristBezugstag .wirksamkeitstagZaehltNicht true (tagNr 2026 12 1) (tagNr 2026 12 20) = tagNr 2026 12 1 ∧
+    fristBezugstag .wirksamkeitstagZaehltMit true (tagNr 2026 12 1) (tagNr 2026 12 20) = tagNr 2026 11 30 ∧
+    fristBezugstag .wirksamkeitstagZaehltNicht false (tagNr 2026 12 1) (tagNr 2026 12 20) = tagNr 2026 12 20 ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = tagNr 2026 12 28 ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = tagNr 2026 12 15 ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 12 1) (tagNr 2026 12 1) 14 = tagNr 2026 12 15 := by decide
+
+/-- Die Lesarten zum Fristbeginn sind verschieden: Wurde das Urteil am 1. 12. 2026 wirksam, endet die Leistungsfrist von 14 Tagen am 14. 12. (Wirksamkeitstag zählt mit) oder am 15. 12. (zählt nicht); bei
+    der Wirksamkeit am 11. 12. am 24. 12. oder, wegen des Feiertags am 25. 12., am 28. 12. Das Ende ist dann `offen` (kein einzelner Tag). -/
+theorem lesarten_409_verschieden :
+    leistungsfristEnde .wirksamkeitstagZaehltMit kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = tagNr 2026 12 14 ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = tagNr 2026 12 15 ∧
+    leistungsfristEnde .wirksamkeitstagZaehltMit kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = tagNr 2026 12 24 ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = tagNr 2026 12 28 ∧
+    leistungsfristEndeOffen kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = .offen (tagNr 2026 12 14) (tagNr 2026 12 15) ∧
+    leistungsfristEndeOffen kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = .offen (tagNr 2026 12 24) (tagNr 2026 12 28) := by decide
+
+/-- Im zweiten Fall des § 409 Abs 3 („von dem Tage nach Eintritt der Rechtskraft“) wirkt die Lesart nicht: Beide Lesarten ergeben dasselbe Ende, das Ende steht fest. -/
+theorem lesart_409_nur_ohne_rechtsmittel (k : Fristkalender) (w r : Tag) (n : Nat) :
+    leistungsfristEnde .wirksamkeitstagZaehltMit k false w r n = leistungsfristEnde .wirksamkeitstagZaehltNicht k false w r n := rfl
 
 /-- Lösungsbefugnis: nur bei stattgebendem Urteil über einen Nicht-Geld-Gegenstand und erklärtem Anbot des Klägers. -/
 theorem loesungsbefugnis_beispiele :
@@ -476,5 +603,36 @@ theorem loesungsbefugnis_beispiele :
     loesungsbefugnisAuszusprechen false false true = .nichtGeregelt ∧ loesungsbefugnisAuszusprechen false true false = .nichtGeregelt ∧
     ausspruchAnfechtbar = .ausgeschlossen ∧ ablehnungDesAusspruchsAnfechtbar = .besteht ∧
     exekutionAufAbfindungsleistung = .ausgeschlossen := by decide
+
+/-- Rechtskraft nach Abs 1: Anspruch aus Klage oder Widerklage und Feststellung nach § 236 oder § 259 ja; Rechtsverhältnis ohne Feststellungsbegehren nicht geregelt; Vorfrage in den Gründen nein
+    (OGH RS0041180); nicht entschieden: nein; noch anfechtbar: nicht geregelt. -/
+theorem rechtskraft_beispiele :
+    rechtskraftErfasst true .anspruchDurchKlageOderWiderklage true = .besteht ∧
+    rechtskraftErfasst true .feststellungNach236Oder259 true = .besteht ∧
+    rechtskraftErfasst true .streitigesRechtsverhaeltnisOhneFeststellungsbegehren true = .nichtGeregelt ∧
+    rechtskraftErfasst true .vorfrageInDenGruenden true = .ausgeschlossen ∧
+    rechtskraftErfasst true .anspruchDurchKlageOderWiderklage false = .ausgeschlossen ∧
+    rechtskraftErfasst false .anspruchDurchKlageOderWiderklage true = .nichtGeregelt ∧
+    rechtskraftErfasst false .vorfrageInDenGruenden true = .nichtGeregelt := by decide
+
+/-- Rechtskraft der Entscheidung über die Gegenforderung nur bis zur Höhe des Aufrechnungsbetrages (hier 1 000 Euro = 100 000 Cent): Grenzfall genau 100 000 Cent ja, 100 001 Cent nein. -/
+theorem gegenforderung_beispiele :
+    rechtskraftGegenforderung true 100000 100000 = .besteht ∧ rechtskraftGegenforderung true 100001 100000 = .ausgeschlossen ∧
+    rechtskraftGegenforderung true 0 100000 = .besteht ∧ rechtskraftGegenforderung false 100000 100000 = .nichtGeregelt := by decide
+
+/-- Die Gegenforderung ist nie über den Aufrechnungsbetrag hinaus rechtskräftig: Ist das Urteil nicht mehr anfechtbar und liegt der Betrag darüber, ist die Rechtskraft ausgeschlossen. -/
+theorem gegenforderung_nicht_ueber_aufrechnung (betrag aufgerechnet : Nat) (h : aufgerechnet < betrag) :
+    rechtskraftGegenforderung true betrag aufgerechnet = .ausgeschlossen := by
+  simp [rechtskraftGegenforderung, Nat.not_le.mpr h]
+
+/-- Von Amts wegen: Ob eine Partei die Rechtskraft einwendet, ändert nichts (Abs 2). -/
+theorem rechtskraft_von_amts_wegen (r : Ausgang) : rechtskraftZuBeruecksichtigen r true = rechtskraftZuBeruecksichtigen r false := by
+  cases r <;> rfl
+
+/-- Die Rechtskraft ist zu berücksichtigen, wenn sie nach Abs 1 besteht, auch ohne Einrede; bei ausgeschlossener oder nicht geregelter Rechtskraft regelt Abs 2 nichts. -/
+theorem beruecksichtigung_beispiele :
+    rechtskraftZuBeruecksichtigen (rechtskraftErfasst true .anspruchDurchKlageOderWiderklage true) false = .besteht ∧
+    rechtskraftZuBeruecksichtigen (rechtskraftErfasst true .vorfrageInDenGruenden true) false = .nichtGeregelt ∧
+    rechtskraftZuBeruecksichtigen .offen true = .offen := by decide
 
 end AustrianLawLean.ZPO.Urteilsinhalt404

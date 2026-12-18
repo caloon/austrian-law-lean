@@ -107,7 +107,7 @@ def module : List Modul :=
     { name := "Urkundenbeweis292", bestimmungen := "§§ 292, 293, 294, 296, 297, 298", kurz := "§§ 292, 293, …", nor := "NOR40072247" },
     { name := "Urteilsberichtigung419", bestimmungen := "§§ 419, 423, 424", kurz := "§§ 419, 423, 424", nor := "NOR40243671" },
     { name := "Urteilsfaellung412", bestimmungen := "§§ 412, 413, 414, 415, 416, 417, 417a, 418", kurz := "§§ 412, 413, …", nor := "NOR12020549" },
-    { name := "Urteilsinhalt404", bestimmungen := "§§ 404, 405, 406, 407, 408, 409, 410", kurz := "§§ 404, 405, …", nor := "NOR12020541" },
+    { name := "Urteilsinhalt404", bestimmungen := "§§ 404, 405, 406, 407, 408, 409, 410, 411", kurz := "§§ 404, 405, …", nor := "NOR12020541" },
     { name := "Verbindung187", bestimmungen := "§§ 187 bis 192", kurz := "§§ 187 bis 192", nor := "NOR12020320" },
     { name := "Verfahrensgang", bestimmungen := "§§ 27, 125, 126, 222, 244, 248, 464, 501, 502", kurz := "§§ 27, 125, …", nor := "NOR40106053" },
     { name := "Verfahrenshilfe", bestimmungen := "§§ 63, 64, 66, 71", kurz := "§§ 63, 64, 66, 71", nor := "NOR40132674" },
@@ -131,7 +131,7 @@ def module : List Modul :=
     { name := "ZustellungZivilprozess", bestimmungen := "§§ 87 bis 93", kurz := "§§ 87 bis 93", nor := "NOR40124563" },
     { name := "Zustellungsbevollmaechtigter", bestimmungen := "§§ 97 bis 100, 103, 106", kurz := "§§ 97 bis 100, 103, 106", nor := "NOR40105042" } ]
 
-/-- Die 131 Verweise zwischen verschiedenen Modulen. -/
+/-- Die 133 Verweise zwischen verschiedenen Modulen. -/
 def verweise : List Verweis :=
   [ { von := "Augenschein368", nach := "UrkundenVorlage299", anzahl := 3, beispiel := "§ 369 → § 301" },
     { von := "Augenschein368", nach := "UrkundenVorlageVerweigerung305", anzahl := 3, beispiel := "§ 369 → § 305" },
@@ -222,8 +222,10 @@ def verweise : List Verweis :=
     { von := "Urteilsfaellung412", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 417 → § 75a" },
     { von := "Urteilsfaellung412", nach := "VerhandlungsSchluss193", anzahl := 1, beispiel := "§ 415 → § 193" },
     { von := "Urteilsinhalt404", nach := "Endurteil390", anzahl := 1, beispiel := "§ 404 → § 390" },
+    { von := "Urteilsinhalt404", nach := "Klagsaenderung235", anzahl := 1, beispiel := "§ 411 → § 236" },
     { von := "Urteilsinhalt404", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 409 → § 416" },
     { von := "Urteilsinhalt404", nach := "Verbindung187", anzahl := 1, beispiel := "§ 404 → § 187" },
+    { von := "Urteilsinhalt404", nach := "VorbereitendeTagsatzung257", anzahl := 1, beispiel := "§ 411 → § 259" },
     { von := "Verbindung187", nach := "Klagebeantwortung239", anzahl := 1, beispiel := "§ 189 → § 239" },
     { von := "Verbindung187", nach := "Streitgenossenschaft", anzahl := 1, beispiel := "§ 190 → § 16" },
     { von := "Verfahrensgang", nach := "Beweisregeln266", anzahl := 1, beispiel := "§ 244 → § 269" },

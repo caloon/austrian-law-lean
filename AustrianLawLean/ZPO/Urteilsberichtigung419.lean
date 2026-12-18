@@ -65,18 +65,18 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssatz zu Vermerken im Pfänd
 
 **Rechtsprechung:** OGH RS0041797: »Im Falle der Berichtigung eines Urteiles (§ 419 ZPO) beginnen die Rechtsmittelfristen erst mit der Zustellung der berichtigten Urteilsausfertigung (Spruch Nr 8 neu).« OGH RS0041760: »Bei der Frage, ob die Berichtigung eines Exekutionstitels die Rechtsmittelfrist und damit auch die Leistungsfrist neuerlich in Lauf setzt, ist nur entscheidend, ob die durch die Entscheidung beschwerte Partei auch ohne Berichtigung keinen Zweifel über den wirklichen Inhalt des Titels haben konnte.« OGH RS0041765: »Im Falle der Berichtigung des Berufungsurteils in der nach § 528 Abs 1 ZPO unanfechtbaren Kostenentscheidung beginnt die Revisionsfrist nicht mit der Zustellung der berichtigten Ausfertigung der Berufungsentscheidung neu zu laufen.«
 
-**Modell:** `rechtsmittelfristBeginntNeu` nimmt die Lesart als Pflichtparameter (`Lesart419`): nach RS0041797 beginnen die Fristen stets mit der Zustellung der berichtigten Ausfertigung, nach RS0041760 nur bei Zweifel der beschwerten Partei über den wirklichen Inhalt; nach RS0041765 nicht bei der unanfechtbaren Kostenentscheidung. `rechtsmittelfrist_lesarten` zeigt den Unterschied; die Lesarten stimmen bei feststehendem Zweifel überein (`lesarten_stimmen_bei_zweifel_ueberein`).
+**Modell:** `rechtsmittelfristBeginntNeu` nimmt die Lesart als Pflichtparameter (`Lesart419`) mit drei Lesarten: nach RS0041797 beginnen die Fristen stets mit der Zustellung der berichtigten Ausfertigung (auch bei der unanfechtbaren Kostenentscheidung), oder stets mit der Ausnahme aus RS0041765 (nicht bei der unanfechtbaren Kostenentscheidung); nach RS0041760 nur bei Zweifel der beschwerten Partei über den wirklichen Inhalt, ebenfalls mit der Ausnahme. Ob die Ausnahme auch zum ‚stets‘ gehört, ist offen und im Modell eine Lesart, keine Entscheidung. `rechtsmittelfrist_lesarten` zeigt den Unterschied; die beiden Lesarten mit Ausnahme stimmen bei feststehendem Zweifel überein (`lesarten_stimmen_bei_zweifel_ueberein`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **„Offenbare Unrichtigkeiten“ (§ 419 Abs 1):** Der Text nennt keinen Maßstab; der Rechtssatz RS0041362 verlangt, dass der Irrtum aus dem ganzen Zusammenhang ohne Weiteres erkennbar ist (Wertung, `berichtigungMoeglich`).
 * **Berichtigung und Änderung des Entscheidungswillens (§ 419 Abs 1):** Der Text sagt nicht, wo die Grenze zur inhaltlichen Änderung liegt; RS0041519 nennt den wahren Entscheidungswillen (`entscheidungswille_nie_berichtigbar`).
-* **Ergänzung bei ausdrücklicher Ablehnung (§ 423 Abs 1):** Der Text spricht vom „übergangenen“ Anspruch; nach RS0041531 genügt das versehentliche Übergehen, nicht die abgelehnte Entscheidung (`ergaenzungGeboten`).
+* **Ergänzung bei ausdrücklicher Ablehnung (§ 423 Abs 1):** Der Text spricht vom „übergangenen“ Anspruch; nach RS0041531 genügt das versehentliche Übergehen, nicht die abgelehnte Entscheidung (`luecke423Vorhanden`).
 * **Ort der Antragstellung (§ 423 Abs 2):** „bei dem Prozeßgericht“; das Modell prüft Rechtzeitigkeit und Ort gemeinsam (`ergaenzungsantragRechtzeitig`).
 
 ## Befunde
 
-Das Modul `Urteilsberichtigung419` bildet § 419, § 423, § 424 in 23 Definitionen und Typen ab; alle 10 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
+Das Modul `Urteilsberichtigung419` bildet § 419, § 423, § 424 in 24 Definitionen und Typen ab; alle 10 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
 * **Berichtigung (`berichtigung_beispiele`, `berichtigung_monoton`, `urschrift_beispiele`):** Schreib- und Rechnungsfehler, Abweichungen der Ausfertigung und übergangene Angaben jederzeit, andere Unrichtigkeiten nur, wenn offenbar; keine Berichtigung zur Änderung des Entscheidungswillens; Urschrift, Zustellung und Abforderung.
 * **Rechtsmittelfristen (`rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`):** Die beiden Lesarten und die Ausnahme für die unanfechtbare Kostenentscheidung.
@@ -94,12 +94,16 @@ Nicht abgebildet sind die Rechtsmittelfragen zur Ergänzung und Berichtigung (R�
 
 ## Mutationstest
 
-Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 25 Mutanten, 23 gültig, 22 getötet, 1 überlebt, 2 ungültig (Fehler in einer Definition; zählen nicht).
-* **Sätze ohne brechenden Mutanten (6 von 10):** `berichtigung_beispiele`, `berichtigung_monoton`, `entscheidungswille_nie_berichtigbar`, `lesarten_stimmen_bei_zweifel_ueberein`, `rechtsmittelfrist_monoton`, `ergaenzung_beispiele`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
+Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu gelaufen am 18. Dezember 2026): 30 Mutanten, 27 gültig, 26 getötet, 1 überlebt, 3 ungültig (Fehler in einer Definition; zählen nicht).
+* **Sätze ohne brechenden Mutanten (4 von 10):** `berichtigung_beispiele`, `berichtigung_monoton`, `entscheidungswille_nie_berichtigbar`, `rechtsmittelfrist_monoton`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** –
-* **Definitionen ohne gültigen Mutanten (9):** `berichtigungMoeglich`, `berichtigungFristgebunden`, `muendlicheVerhandlungNoetig`, `abgesondertesRechtsmittelGegenZurueckweisung`, `anordnungInHoehererInstanz`, `ausfertigungDerBerichtigtenUrschriftZuzustellen`, `ergaenzungGeboten`, `verhandlungsumfangZulaessig`, `ergaenzungHemmtRechtsmittelfrist`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 19 gebildet, 18 gültig, 18 getötet, 0 überlebt.
+* **Definitionen ohne gültigen Mutanten (9):** `berichtigungMoeglich`, `berichtigungFristgebunden`, `muendlicheVerhandlungNoetig`, `abgesondertesRechtsmittelGegenZurueckweisung`, `anordnungInHoehererInstanz`, `ausfertigungDerBerichtigtenUrschriftZuzustellen`, `luecke423Vorhanden`, `verhandlungsumfangZulaessig`, `ergaenzungHemmtRechtsmittelfrist`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 19 gebildet, 18 gültig, 18 getötet, 0 überlebt (die Handmutanten der früheren `ergaenzungGeboten` gelten für die umbenannte `luecke423Vorhanden`, gleicher Rumpf; sie sind unten für den neuen Namen wiederholt).
 * **Überlebende (1), alle gleichwertig:** 1 Vertauschungen von Ereignistag und Tagesanzahl in `tagesfristEnde` oder `tagesfristEndeOffen` (in `ergaenzungsfristEnde`; beide gehen nur als Summe ein, die Addition ist kommutativ).
-* **Gezielte Handmutanten (3, alle getötet):**
+* **Gezielte Handmutanten (7, alle getötet):**
+  * `luecke423Vorhanden`: übergangener Anspruch ‚nicht geregelt‘: bricht `ergaenzung_beispiele`.
+  * `luecke423Vorhanden`: abgelehnte Entscheidung als Lücke (`besteht`): bricht `ergaenzung_beispiele`.
+  * `rechtsmittelfristBeginntNeu`: Ausnahme der unanfechtbaren Kostenentscheidung in der Lesart ‚stets mit Ausnahme‘ entfällt: bricht `lesarten_stimmen_bei_zweifel_ueberein`, `rechtsmittelfrist_lesarten`.
+  * `ergaenzungsurteilZuFaellen`: ohne Antrag `besteht`: bricht `ergaenzung_beispiele`.
   * `berichtigungMoeglich`: offen entschieden: bricht `berichtigung_beispiele`, `berichtigung_monoton`.
   * `rechtsmittelfristBeginntNeu`: offen entschieden: bricht `rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`.
   * `rechtsmittelfristBeginntNeu`: Lesarten weichen bei Zweifel ab: bricht `lesarten_stimmen_bei_zweifel_ueberein`, `rechtsmittelfrist_lesarten`.
@@ -186,24 +190,29 @@ def ausfertigungDerBerichtigtenUrschriftZuzustellen : Ausgang := .besteht
 def berichtigungInAbgefordertenAusfertigungenErsichtlich (abforderungMoeglichUndTunlich : Bool) : Ausgang :=
   if abforderungMoeglichUndTunlich then .besteht else .nichtGeregelt
 
-/-- Zwei Lesarten, ob die Rechtsmittelfristen nach einer Berichtigung neu beginnen. -/
+/-- Lesarten, ob die Rechtsmittelfristen nach einer Berichtigung neu beginnen. Die Rechtssätze gehen auseinander, und ob die Ausnahme der unanfechtbaren Kostenentscheidung (RS0041765) auch zu der
+    Aussage ‚stets‘ (RS0041797) gehört, ist offen: Jede Lesart sagt deshalb, wie sie mit der Ausnahme verfährt. -/
 inductive Lesart419 where
-  /-- Rechtssatz RS0041797: Die Rechtsmittelfristen beginnen erst mit der Zustellung der berichtigten Ausfertigung. -/
+  /-- Rechtssatz RS0041797 wörtlich: Die Rechtsmittelfristen beginnen stets erst mit der Zustellung der berichtigten Ausfertigung, auch bei einer unanfechtbaren Kostenentscheidung. -/
   | stetsNeuerBeginn
-  /-- Rechtssätze RS0041760 und RS0041765: nur, wenn die beschwerte Partei ohne die Berichtigung Zweifel über den wirklichen Inhalt der Entscheidung hatte. -/
+  /-- RS0041797 mit der Ausnahme aus RS0041765: stets, außer die Berichtigung betrifft nur die nach § 528 Abs 1 unanfechtbare Kostenentscheidung. -/
+  | stetsAusserBeiUnanfechtbarerKostenentscheidung
+  /-- Rechtssätze RS0041760 und RS0041765: nur, wenn die beschwerte Partei ohne die Berichtigung Zweifel über den wirklichen Inhalt der Entscheidung hatte; bei der unanfechtbaren Kostenentscheidung nicht. -/
   | nurBeiZweifel
   deriving DecidableEq, Repr
 
-/-- Beginnen die Rechtsmittelfristen nach der Berichtigung neu (`besteht`) oder nicht (`ausgeschlossen`)? Die Lesart ist Pflichtparameter (Spannung im Kopf). Nach der zweiten Lesart hängt es davon ab,
-    ob die beschwerte Partei auch ohne Berichtigung Zweifel hatte (Wertung `zweifelOhneBerichtigung`); bei einer nach § 528 Abs 1 unanfechtbaren Kostenentscheidung beginnt die Revisionsfrist nicht neu
-    (RS0041765, `unanfechtbarerTeil`).
+/-- Beginnen die Rechtsmittelfristen nach der Berichtigung neu (`besteht`) oder nicht (`ausgeschlossen`)? Die Lesart ist Pflichtparameter (Spannung im Kopf). Nach der Lesart ‚nur bei Zweifel‘ hängt es davon ab,
+    ob die beschwerte Partei auch ohne Berichtigung Zweifel hatte (Wertung, Eingabe zweifelOhneBerichtigung); bei einer nach § 528 Abs 1 unanfechtbaren Kostenentscheidung beginnt die Revisionsfrist
+    nicht neu (RS0041765), in den beiden Lesarten, die die Ausnahme übernehmen.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 419. -/
 def rechtsmittelfristBeginntNeu (l : Lesart419) (zweifelOhneBerichtigung : Wertung) (berichtigungBetrifftNurUnanfechtbarenTeil : Bool) : Ausgang :=
-  if berichtigungBetrifftNurUnanfechtbarenTeil then .ausgeschlossen
-  else match l with
-    | .stetsNeuerBeginn => .besteht
-    | .nurBeiZweifel =>
-      match zweifelOhneBerichtigung with
+  match l with
+  | .stetsNeuerBeginn => .besteht
+  | .stetsAusserBeiUnanfechtbarerKostenentscheidung =>
+    if berichtigungBetrifftNurUnanfechtbarenTeil then .ausgeschlossen else .besteht
+  | .nurBeiZweifel =>
+    if berichtigungBetrifftNurUnanfechtbarenTeil then .ausgeschlossen
+    else match zweifelOhneBerichtigung with
       | .ja => .besteht
       | .nein => .ausgeschlossen
       | .offen => .offen
@@ -224,11 +233,12 @@ inductive Luecke423 where
   | keine
   deriving DecidableEq, Repr
 
-/-- **§ 423 Abs 1:** Wenn in dem Urteil ein Anspruch, über den zu entscheiden war, übergangen oder über die begehrte Erstattung der Prozesskosten nicht oder nur unvollständig erkannt wurde, ist das Urteil durch eine
-    nachträgliche Entscheidung zu ergänzen (Ergänzungsurteil; `besteht`). Eine Ergänzung kommt nur beim versehentlichen Übergehen in Betracht: hat das Gericht die Entscheidung abgelehnt, ist sie ausgeschlossen
-    (OGH RS0041531); ohne Lücke regelt der Absatz nichts.
+/-- **§ 423 Abs 1:** Wenn in dem Urteil ein Anspruch, über den zu entscheiden war, übergangen oder über die begehrte Erstattung der Prozesskosten nicht oder nur unvollständig erkannt wurde, ist das Urteil
+    durch eine nachträgliche Entscheidung zu ergänzen (Ergänzungsurteil). Die Lücke ist die Voraussetzung dieser Ergänzung; ob ergänzt wird, hängt nach Abs 2 vom Antrag in der Frist ab
+    (`ergaenzungsurteilZuFaellen`). Diese Definition sagt nur, ob eine Lücke im Sinn des Absatzes vorliegt (`besteht`; hat das Gericht die Entscheidung abgelehnt, nach OGH RS0041531 `ausgeschlossen`;
+    ohne Lücke regelt der Absatz nichts).
     * @key p423/abs1 -/
-def ergaenzungGeboten : Luecke423 → Ausgang
+def luecke423Vorhanden : Luecke423 → Ausgang
   | .anspruchUebergangen => .besteht
   | .kostenNichtErkannt => .besteht
   | .kostenUnvollstaendigErkannt => .besteht
@@ -244,6 +254,19 @@ def ergaenzungsfristEnde (k : Fristkalender) (zustellung : Tag) : Tag := tagesfr
     * @key p423/abs2 -/
 def ergaenzungsantragRechtzeitig (k : Fristkalender) (zustellung eingebracht : Tag) (beimProzessgericht : Bool) : Ausgang :=
   if beimProzessgericht && decide (eingebracht ≤ ergaenzungsfristEnde k zustellung) then .besteht else .ausgeschlossen
+
+/-- **§ 423 Abs 1 und 2:** Ist das Urteil durch ein Ergänzungsurteil zu ergänzen? Die Lücke nach Abs 1 (`luecke423Vorhanden`), der Antrag und seine Rechtzeitigkeit beim Prozessgericht nach Abs 2
+    (`ergaenzungsantragRechtzeitig`) werden zusammengesetzt: Nur wenn die Lücke besteht und der Antrag rechtzeitig beim Prozessgericht gestellt ist, besteht die Pflicht zur Ergänzung (`besteht`). Ist der Antrag
+    verspätet oder beim falschen Gericht, ist sie `ausgeschlossen`; fehlt der Antrag, regelt die Vorschrift nichts (`nichtGeregelt`; der nicht erledigte Teil scheidet aus, `nichtErledigtesScheidetAus`). Hat
+    das Gericht die Entscheidung abgelehnt oder gibt es keine Lücke, gilt der Ausgang der Lücke.
+    * @key p423/abs1
+    * @key p423/abs2 -/
+def ergaenzungsurteilZuFaellen (luecke : Luecke423) (k : Fristkalender) (zustellung eingebracht : Tag) (antragGestellt beimProzessgericht : Bool) : Ausgang :=
+  match luecke423Vorhanden luecke with
+  | .besteht =>
+    if !antragGestellt then .nichtGeregelt
+    else ergaenzungsantragRechtzeitig k zustellung eingebracht beimProzessgericht
+  | a => a
 
 /-- **§ 423 Abs 3 Satz 1:** Das Gericht entscheidet nach vorhergehender mündlicher Verhandlung, wenn es eine solche für notwendig hält (`besteht`); sonst regelt der Satz nichts (Entscheidung ohne Verhandlung).
     * @key p423/abs3/satz1 -/
@@ -312,19 +335,21 @@ theorem urschrift_beispiele :
     berichtigungInAbgefordertenAusfertigungenErsichtlich true = .besteht ∧
     berichtigungInAbgefordertenAusfertigungenErsichtlich false = .nichtGeregelt := by decide
 
-/-- Rechtsmittelfristen nach Berichtigung: die beiden Lesarten weichen bei fehlendem Zweifel ab. -/
+/-- Rechtsmittelfristen nach Berichtigung: die Lesarten weichen bei fehlendem Zweifel und bei der unanfechtbaren Kostenentscheidung ab. -/
 theorem rechtsmittelfrist_lesarten :
     rechtsmittelfristBeginntNeu .stetsNeuerBeginn .nein false = .besteht ∧
     rechtsmittelfristBeginntNeu .nurBeiZweifel .nein false = .ausgeschlossen ∧
     rechtsmittelfristBeginntNeu .nurBeiZweifel .ja false = .besteht ∧
     rechtsmittelfristBeginntNeu .nurBeiZweifel .offen false = .offen ∧
-    rechtsmittelfristBeginntNeu .stetsNeuerBeginn .ja true = .ausgeschlossen ∧
+    rechtsmittelfristBeginntNeu .stetsNeuerBeginn .ja true = .besteht ∧
+    rechtsmittelfristBeginntNeu .stetsAusserBeiUnanfechtbarerKostenentscheidung .ja true = .ausgeschlossen ∧
+    rechtsmittelfristBeginntNeu .stetsAusserBeiUnanfechtbarerKostenentscheidung .nein false = .besteht ∧
     rechtsmittelfristBeginntNeu .nurBeiZweifel .ja true = .ausgeschlossen ∧
     rechtsmittelfristBeginntNeu .stetsNeuerBeginn .nein false ≠ rechtsmittelfristBeginntNeu .nurBeiZweifel .nein false := by decide
 
-/-- Die Lesarten stimmen überein, wenn ein Zweifel feststeht. Definition ausgesprochen, Beweis `rfl`. -/
+/-- Die Lesarten ‚stets mit Ausnahme‘ und ‚nur bei Zweifel‘ stimmen überein, wenn ein Zweifel feststeht (die dritte Lesart weicht bei der unanfechtbaren Kostenentscheidung ab). Definition ausgesprochen, Beweis `rfl`. -/
 theorem lesarten_stimmen_bei_zweifel_ueberein (b : Bool) :
-    rechtsmittelfristBeginntNeu .stetsNeuerBeginn .ja b = rechtsmittelfristBeginntNeu .nurBeiZweifel .ja b := by
+    rechtsmittelfristBeginntNeu .stetsAusserBeiUnanfechtbarerKostenentscheidung .ja b = rechtsmittelfristBeginntNeu .nurBeiZweifel .ja b := by
   cases b <;> rfl
 
 /-- Die Rechtsmittelfrist ist monoton in der Wertung des Zweifels. -/
@@ -336,9 +361,15 @@ theorem rechtsmittelfrist_monoton (l : Lesart419) (b : Bool) :
 
 /-- Ergänzung: nur bei versehentlichem Übergehen. -/
 theorem ergaenzung_beispiele :
-    ergaenzungGeboten .anspruchUebergangen = .besteht ∧ ergaenzungGeboten .kostenNichtErkannt = .besteht ∧
-    ergaenzungGeboten .kostenUnvollstaendigErkannt = .besteht ∧ ergaenzungGeboten .entscheidungAbgelehnt = .ausgeschlossen ∧
-    ergaenzungGeboten .keine = .nichtGeregelt := by decide
+    luecke423Vorhanden .anspruchUebergangen = .besteht ∧ luecke423Vorhanden .kostenNichtErkannt = .besteht ∧
+    luecke423Vorhanden .kostenUnvollstaendigErkannt = .besteht ∧ luecke423Vorhanden .entscheidungAbgelehnt = .ausgeschlossen ∧
+    luecke423Vorhanden .keine = .nichtGeregelt ∧
+    ergaenzungsurteilZuFaellen .anspruchUebergangen kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) true true = .besteht ∧
+    ergaenzungsurteilZuFaellen .anspruchUebergangen kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 25) true true = .ausgeschlossen ∧
+    ergaenzungsurteilZuFaellen .anspruchUebergangen kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) false true = .nichtGeregelt ∧
+    ergaenzungsurteilZuFaellen .anspruchUebergangen kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) true false = .ausgeschlossen ∧
+    ergaenzungsurteilZuFaellen .entscheidungAbgelehnt kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) true true = .ausgeschlossen ∧
+    ergaenzungsurteilZuFaellen .keine kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) true true = .nichtGeregelt := by decide
 
 /-- Antragsfrist: Zustellung am 10. 12. 2026 → Ende 24. 12.; Zustellung am 11. 12. → 25. 12. (Feiertag), verschoben auf Montag 28. 12. (§ 126 Abs 2). -/
 theorem antragsfrist_beispiele :

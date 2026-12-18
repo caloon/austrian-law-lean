@@ -167,8 +167,10 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Urteilsfaellung412" -> "SchriftsatzInhalt" [label="§ 417 → § 75a"];
   "Urteilsfaellung412" -> "VerhandlungsSchluss193" [label="§ 415 → § 193"];
   "Urteilsinhalt404" -> "Endurteil390" [label="§ 404 → § 390"];
+  "Urteilsinhalt404" -> "Klagsaenderung235" [label="§ 411 → § 236"];
   "Urteilsinhalt404" -> "Urteilsfaellung412" [label="§ 409 → § 416"];
   "Urteilsinhalt404" -> "Verbindung187" [label="§ 404 → § 187"];
+  "Urteilsinhalt404" -> "VorbereitendeTagsatzung257" [label="§ 411 → § 259"];
   "Verbindung187" -> "Klagebeantwortung239" [label="§ 189 → § 239"];
   "Verbindung187" -> "Streitgenossenschaft" [label="§ 190 → § 16"];
   "Verfahrensgang" -> "Beweisregeln266" [label="§ 244 → § 269"];
