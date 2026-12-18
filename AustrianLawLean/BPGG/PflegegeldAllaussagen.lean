@@ -22,7 +22,8 @@ Extremitäten mit funktioneller Umsetzung möglich sind oder 2. ein gleichzuacht
 * **Stufe 4 und höher:** `stufe_s4_gdw` (über 160 Stunden, und bis 180 Stunden immer, darüber nur ohne eines der Merkmale), `stufe_s5_gdw`, `stufe_s6_gdw`, `stufe_s7_gdw`
   (jeweils über 180 Stunden mit genau dem Merkmal, das nach der Rangfolge der Modelldefinition `ueber180` zählt). Stufe 5, 6 oder 7 gibt es nie bis einschließlich 180 Stunden
   (`stufe_ab_5_nur_ueber_180`), auch nicht mit Merkmal.
-* **Kein Anspruch** ohne voraussichtlich sechsmonatigen Bedarf oder bis einschließlich 65 Stunden, und nur dann (`keine_stufe_gdw`).
+* **Keine Stufe nach § 4** ohne voraussichtlich sechsmonatigen Bedarf oder bis einschließlich 65 Stunden, und nur dann (`keine_stufe_gdw`; die übrigen
+  Anspruchsvoraussetzungen, etwa der Personenkreis, sind nicht modelliert).
 * **Merkmale und Bedarf wirken nie gegen den Anspruch:** Jedes zusätzlich zutreffende Merkmal und jede zusätzliche Minute senkt die Stufe nie
   (`stufe_monoton_alles`; verallgemeinert `Pflegegeld.stufe_monoton`, das die Merkmale festhält).
 * **Geld folgt der Stufe:** Bei Beträgen, die nicht fallen (`Staffel`), zahlt eine höhere Stufe nie weniger (`betrag_mono_stufe`), bei der Treppe aus

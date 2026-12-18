@@ -68,8 +68,8 @@ theorem frage_sechzig_dezember : erhoeht ⟨1966, 12, 14⟩ ⟨2026, 12, 31⟩ t
 open AustrianLawLean.KOVG.Rente in
 open AustrianLawLean.Grundlagen in
 /-- **Frage:** Ich bin eine schwerbeschädigte Frau, geboren am 29. 2. 1968. Ab wann bekomme ich die Erhöhung der Grundrente?
-**Antwort:** Im Modell ab 1. 3. 2023: Das 55. Lebensjahr ist im Modell am 28. 2. 2023 vollendet (kein 29. Februar im Jahr 2023), die
-Erhöhung gilt vom Ersten des folgenden Monats. Für einen Mann mit demselben Geburtsdatum begänne sie fünf Jahre später, am 1. 3. 2028
+**Antwort:** Im Modell ab 1. 3. 2023: Der 55. Geburtstag ist im Modell der 28. 2. 2023 (kein 29. Februar im Jahr 2023), das Lebensjahr
+ist also im Februar 2023 vollendet, und die Erhöhung gilt vom Ersten des folgenden Monats. Für einen Mann mit demselben Geburtsdatum begänne sie fünf Jahre später, am 1. 3. 2028
 (`RenteAllaussagen.beginn_frau_fuenf_frueher`). Das ist die Lesart des Modells für den Schalttag (Geburtstag am 28. 2.); mit dem 1. 3. als Geburtstag und Vollendung mit Ablauf des Vortags ergibt sich dasselbe Datum. -/
 theorem frage_frau_schalttag : erhoehungBeginn ⟨1968, 2, 29⟩ false = ⟨2023, 3, 1⟩ ∧
     erhoehungBeginn ⟨1968, 2, 29⟩ true = ⟨2028, 3, 1⟩ := by decide

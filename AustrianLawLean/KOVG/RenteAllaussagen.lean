@@ -41,14 +41,20 @@ Keine eigene. Die Abfrage `KOVG §11` (VwGH) findet keine Entscheidung zu den Hu
   Vollendung mit Ablauf des Vortags des Geburtstags; bei Geburt am Monatsersten beginnt die Erhöhung am Geburtstag selbst). Das gilt auch für den 29. Februar.
 * **Folgerungen:** Einmal erhöht, bleibt es (`erhoeht_mono_stichtag`); wer früher geboren ist, bekommt die Erhöhung nie später
   (`beginn_mono_geburt`); Frauen bekommen sie bei gleichem Geburtsdatum genau fünf Jahre früher
-  (`beginn_frau_fuenf_frueher`); die Erhöhung gilt nie vor der Vollendung (`erhoeht_nach_vollendung`) und spätestens vom
-  Ersten des Monats nach dem Tag der Vollendung (`erhoehung_spaetestens_naechster_monat`).
+  (`beginn_frau_fuenf_frueher`); die Erhöhung gilt nie vor der Vollendung (`erhoeht_nach_vollendung`) und für Schwerbeschädigte
+  spätestens vom Ersten des Monats nach dem Tag der Vollendung (`erhoehung_spaetestens_naechster_monat`).
+* **Lesart am Monatsersten (`lesarten_geburt_monatserster`):** Bei Geburt am 1. 12. 1966 beginnt die Erhöhung im Modell am
+  1. 12. 2026; mit Vollendung erst nach Ablauf des Geburtstags (`Datum.vollendetNachAblauf`) wäre sie an diesem Tag noch nicht
+  erreicht.
 
 **Annahmen:** (1) Die Hundertsätze wie in `KOVG/Rente.lean`; Rohwerte über 100 vH sind keine Minderung und haben keinen Hundertsatz. (2) Lesart: Das
-Lebensjahr ist mit Ablauf des Vortags des Geburtstags vollendet (Konvention des Repositoriums, VwGH 95/08/0240; im Modell
-`Datum.vollendetAmAnfang`, der Beginn des Geburtstags ist derselbe Zeitpunkt). Wer am Monatsersten geboren ist, hat es
-daher noch im Vormonat vollendet, und die Erhöhung beginnt am Geburtstag selbst (1. 12. 1966 führt auf den 1. 12. 2026);
-liest man die Vollendung erst im Geburtstagsmonat, wäre es der Folgemonat (1. 1. 2027). Wer an einem 29. Februar geboren ist, feiert den Geburtstag in einem Nicht-Schaltjahr am 28. Februar. (3) Die
+Lebensjahr ist mit Ablauf des Vortags des Geburtstags vollendet (Konvention von `Grundlagen/Lebensalter.lean` nach VwGH
+19. 3. 1996, 95/08/0240, ECLI:AT:VWGH:1996:1995080240.X02; im Modell `Datum.vollendetAmAnfang`, der Beginn des Geburtstags ist
+derselbe Zeitpunkt). Wer am Monatsersten geboren ist, hat es daher noch im Vormonat vollendet, und die Erhöhung beginnt am
+Geburtstag selbst (1. 12. 1966 führt auf den 1. 12. 2026). Nach VwGH 13. 3. 1985, 84/03/0354 (ECLI:AT:VWGH:1985:1984030354.X01,
+zu § 4 VStG; im Erkenntnis: Vollendung am Geburtstag selbst) fiele die Vollendung in den Dezember, und die Erhöhung begänne im
+Folgemonat (1. 1. 2027); `Grundlagen/Lebensalter.lean` führt diese Frage als offen. Den Unterschied zeigt
+`lesarten_geburt_monatserster`; für alle anderen Geburtstage gehen beide Lesarten gleich aus (der Erste des Folgemonats). Wer an einem 29. Februar geboren ist, feiert den Geburtstag in einem Nicht-Schaltjahr am 28. Februar. (3) Die
 Datumsangaben müssen gültige Kalendertage sein.
 
 ## Nicht modelliert
@@ -185,8 +191,9 @@ theorem erhoeht_nach_vollendung (geb d : Datum) (m s : Bool) (hg : geb.gueltig =
   simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
   omega
 
-/-- § 11 Abs 2 KOVG: Ist das Lebensjahr an einem Tag `d` vollendet, gilt die Erhöhung spätestens ab dem Ersten des
-folgenden Monats (im Modell, Lesart wie bei `erhoeht_iff`; gerechnet ab dem Tag der Vollendung, nicht ab dem Geburtstag). -/
+/-- § 11 Abs 2 KOVG: Ist das Lebensjahr an einem Tag `d` vollendet, gilt die Erhöhung für Schwerbeschädigte (`s = true`) spätestens
+ab dem Ersten des folgenden Monats (im Modell, Lesart wie bei `erhoeht_iff`; gerechnet ab dem Tag der Vollendung, nicht ab dem
+Geburtstag). -/
 theorem erhoehung_spaetestens_naechster_monat (geb d : Datum) (m s : Bool) (hg : geb.gueltig = true)
     (hd : d.gueltig = true) (hs : s = true)
     (h : Datum.vollendetAmAnfang geb d (if m then 60 else 55) = true) :
@@ -212,6 +219,22 @@ theorem erhoehung_spaetestens_naechster_monat (geb d : Datum) (m s : Bool) (hg :
     beq_iff_eq] at h ⊢
   simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
   by_cases h12 : d.monat = 12 <;> simp [h12] <;> omega
+
+/-- Lesart (§ 11 Abs 2 KOVG, Vollendung des Lebensjahres), Unterschied an einem Beispiel: Geburt am 1. 12. 1966 (Mann,
+schwerbeschädigt). Am 1. 12. 2026 ist das 60. Lebensjahr nach der Lesart des Modells (`Datum.vollendetAmAnfang`, Ablauf des
+Vortags, VwGH 95/08/0240) vollendet und die Erhöhung gilt; nach der Gegenlesart (Vollendung im Lauf des Geburtstags, vgl. VwGH
+84/03/0354; im Modell `Datum.vollendetNachAblauf`, das erst ab dem Folgetag gilt) fällt die Vollendung in den Dezember 2026, die
+Erhöhung begänne erst am 1. 1. 2027. Bei Geburt
+am 14. 12. 1966 sind beide Lesarten am 1. 1. 2027 erfüllt und am 1. 12. 2026 nicht. -/
+theorem lesarten_geburt_monatserster :
+    erhoeht ⟨1966, 12, 1⟩ ⟨2026, 12, 1⟩ true true = true ∧
+    Datum.vollendetAmAnfang ⟨1966, 12, 1⟩ ⟨2026, 12, 1⟩ 60 = true ∧
+    Datum.vollendetNachAblauf ⟨1966, 12, 1⟩ ⟨2026, 12, 1⟩ 60 = false ∧
+    Datum.vollendetNachAblauf ⟨1966, 12, 1⟩ ⟨2027, 1, 1⟩ 60 = true ∧
+    Datum.vollendetAmAnfang ⟨1966, 12, 14⟩ ⟨2026, 12, 1⟩ 60 = false ∧
+    Datum.vollendetNachAblauf ⟨1966, 12, 14⟩ ⟨2026, 12, 1⟩ 60 = false ∧
+    Datum.vollendetAmAnfang ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ 60 = true ∧
+    Datum.vollendetNachAblauf ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ 60 = true := by decide
 
 /-! ## Beispiele zu den Sätzen -/
 

@@ -47,8 +47,8 @@ Zur Rundung der Höchstbeitragsgrundlage und zur Aufwertung (§ 108 Abs 3) fand 
 (Alle Befunde gelten unter den Lesarten oben und für die Fassungen im Kopf; die Beträge für 2027 und später hängen an der nicht
 kundgemachten Aufwertungszahl.)
 
-* **Aufwertung ohne Rückgang (`hbgFolgejahr_nie_kleiner`, `hbgFolgejahr_sinkt_gdw`):** Bei einer Aufwertungszahl von mindestens 1,000
-  sinkt die Höchstbeitragsgrundlage nie. Allgemein sinkt sie genau dann, wenn `vorjahr * az + 500 < vorjahr * 1000` gilt; für 231 Euro
+* **Aufwertung ohne Rückgang (`hbgFolgejahr_nie_kleiner`):** Bei einer Aufwertungszahl von mindestens 1,000
+  sinkt die Höchstbeitragsgrundlage nie. Allgemein sinkt sie genau dann, wenn `vorjahr * az + 500 < vorjahr * 1000` gilt (`hbgFolgejahr_sinkt_gdw`, ausgewiesen: entfaltet die Definition); für 231 Euro
   also genau bei einer Aufwertungszahl von höchstens 0,997 (`hbgFolgejahr_231_sinkt_gdw`).
 * **Der Zuschlag 2027 hält die Grenze bei mindestens 231 Euro bei Aufwertungszahlen von 0,977 bis 0,997 (`hbg2027_unter_231_gdw`):** Ohne Zuschlag sänke die
   Höchstbeitragsgrundlage dort unter 231 Euro (`hbgFolgejahr_231_sinkt_gdw`); mit Zuschlag liegt sie erst bei einer Aufwertungszahl
@@ -57,7 +57,7 @@ kundgemachten Aufwertungszahl.)
   mindestens zwei Euro mehr als 2027 (`hbg2028_mindestens_plus_2`, scharf bei genau 1,000).
 * **Kette 2027 und 2028 (`hbg_kette_mindestens_238`):** Sind beide Aufwertungszahlen mindestens 1,000, beträgt die
   Höchstbeitragsgrundlage 2028 mindestens 238 Euro.
-* **Eine Höchstbeitragsgrundlage wirkt gedeckelt und genau (`beitragsgrundlage_gdw`, `beitragsgrundlage_ab_grenze`):** Die
+* **Eine Höchstbeitragsgrundlage wirkt gedeckelt und genau (`beitragsgrundlage_gdw`, `beitragsgrundlage_ab_grenze`; ausgewiesen: entfalten `min`):** Die
   Beitragsgrundlage ist das laufende Entgelt genau dann, wenn es die Höchstbeitragsgrundlage mal Tage nicht übersteigt; darüber ist sie
   genau diese Grenze. Sie wächst mit der Höchstbeitragsgrundlage und mit den Tagen (`beitragsgrundlage_monoton_hbg`).
 * **Mehrere Beschäftigungen (`summe_cons`, `summe_hoechstens`, `zwei_jobs_nie_weniger`):** Die Summe der Beitragsgrundlagen ist höchstens
@@ -65,7 +65,7 @@ kundgemachten Aufwertungszahl.)
   Summe nie kleiner als bei einer Beschäftigung mit dem gesamten Entgelt; gleich ist sie, solange das gesamte Entgelt die Grenze nicht
   übersteigt (`zwei_jobs_gleich_unter_grenze`). Das folgt aus § 45 Abs 2 Satz 1 in der Lesart des Modells; ob später eine
   Beitragserstattung für die Summe greift (andere Bestimmungen), ist nicht modelliert.
-* **Höchstbeitrag eines Monats (`beitrag_monat_hoechstens`, `beitrag_ab_grenze_gleich`):** Der Beitrag aus einem Monatsentgelt ist nie
+* **Höchstbeitrag eines Monats aus laufendem Entgelt (`beitrag_monat_hoechstens`, `beitrag_ab_grenze_gleich`; ohne Sonderzahlungen):** Der Beitrag aus einem Monatsentgelt ist nie
   höher als der Beitrag aus 30 mal der täglichen Höchstbeitragsgrundlage und erreicht ihn bei jedem laufenden Entgelt ab dieser Grenze.
   2026 beträgt dieser Höchstbeitrag der Pensionsversicherung im Modell (abgerundete Cent, Lesart) für die versicherte Person 710,32 Euro, für den Dienstgeber 869,71 Euro
   (`hoechstbeitrag_pv_2026`).
@@ -114,7 +114,7 @@ theorem hbgFolgejahr_nie_kleiner (v az : Nat) (h : 1000 ≤ az) : v ≤ hbgFolge
 example : hbgFolgejahrEuro 231 1000 = 231 ∧ hbgFolgejahrEuro 231 1001 = 231 := by decide
 
 /-- Die Höchstbeitragsgrundlage sinkt (bei jeder Aufwertungszahl) genau dann, wenn `v * az + 500 < v * 1000`
-    (kaufmännische Rundung, siehe Kopf). -/
+    (kaufmännische Rundung, siehe Kopf; ausgewiesen: entfaltet `hbgFolgejahrEuro` mit einer Rechenregel der Division). -/
 theorem hbgFolgejahr_sinkt_gdw (v az : Nat) :
     hbgFolgejahrEuro v az < v ↔ v * az + 500 < v * 1000 := by
   unfold hbgFolgejahrEuro
@@ -190,7 +190,7 @@ example : hbg2028Euro (hbg2027Euro 1000) 1000 = 238 := by decide
 /-! ## Beitragsgrundlage mit Höchstbeitragsgrundlage -/
 
 /-- § 45 Abs 1 Satz 1: Die Beitragsgrundlage ist das laufende Entgelt genau dann, wenn es die Höchstbeitragsgrundlage mal Tage nicht
-    übersteigt. -/
+    übersteigt (ausgewiesen: entfaltet `min` in `beitragsgrundlage`). -/
 theorem beitragsgrundlage_gdw (hbgTag tage : Nat) (e : Entgelt) :
     beitragsgrundlage hbgTag tage e = e.laufend ↔ e.laufend ≤ hbgTag * tage := by
   unfold beitragsgrundlage

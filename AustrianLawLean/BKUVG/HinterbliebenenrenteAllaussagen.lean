@@ -138,7 +138,7 @@ theorem gekuerzt_mono (hoechst summe a b : Nat) (h : a ≤ b) : gekuerzt hoechst
   · simp only [gekuerzt, hc, ite_false]
     exact Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
 
-/-- § 116 Satz 1 und 2: Das Höchstausmaß übersteigt für jede Bemessungsgrundlage nie 80 v. H.; mit Versehrtenrente `v` auch nie diese. -/
+/-- § 116 Satz 1 und 2 (ausgewiesen: entfaltet `min` in `hoechstausmass`): Das Höchstausmaß übersteigt für jede Bemessungsgrundlage nie 80 v. H.; mit Versehrtenrente `v` auch nie diese. -/
 theorem hoechstausmass_hoechstens (bgl : Nat) (v : Option Nat) :
     hoechstausmass bgl v ≤ bgl * 80 / 100 ∧ ∀ w, v = some w → hoechstausmass bgl v ≤ w := by
   unfold hoechstausmass
@@ -184,7 +184,7 @@ theorem witwe_vier_einfache_gekuerzt (bgl : Nat) (h : 20 ≤ bgl) :
   simp [witwenrenteBasis, waisenrente, hoechstausmass]
   omega
 
-/-- Grenzen beidseitig: 9 Cent noch keine Kürzung, 10 Cent Kürzung (Witwe erhöht, zwei doppelt Verwaiste); 19 Cent keine Kürzung, 20 Cent Kürzung (Witwe, vier einfach Verwaiste). -/
+/-- Grenzen der Sätze beidseitig (darunter wird nicht durchgängig nicht gekürzt, siehe die Docstrings der Sätze): 9 Cent keine Kürzung, ab 10 Cent immer Kürzung (Witwe erhöht, zwei doppelt Verwaiste); 19 Cent keine Kürzung, ab 20 Cent immer Kürzung (Witwe, vier einfach Verwaiste). -/
 theorem beispiel_schwellen :
     (hoechstausmass 9 none < 9 * 40 / 100 + waisenrente 9 true + waisenrente 9 true) = False ∧
     (hoechstausmass 10 none < 10 * 40 / 100 + waisenrente 10 true + waisenrente 10 true) ∧
@@ -221,7 +221,7 @@ theorem beispiel_mono : gekuerzt 240000 300000 90000 ≤ gekuerzt 240000 300000 
 theorem beispiel_hoechstausmass : hoechstausmass 300000 (some 150000) ≤ 150000 :=
   (hoechstausmass_hoechstens 300000 (some 150000)).2 _ rfl
 
-/-- § 112 Abs 2, Altersgrenze scharf (ohne Minderung der Erwerbsfähigkeit): Die erhöhte Rente gebührt der Witwe ab genau 60, dem Witwer ab genau 65 Jahren,
+/-- § 112 Abs 2, Altersgrenze scharf (ohne Minderung der Erwerbsfähigkeit; ausgewiesen: entfaltet die Definition `erhoeht`): Die erhöhte Rente gebührt der Witwe ab genau 60, dem Witwer ab genau 65 Jahren,
     nicht früher; für jedes Lebensalter. -/
 theorem erhoeht_gdw_alter (h : Hinterbliebener) (alter : Nat) :
     erhoeht h alter false false = true ↔ (match h with | .witwe => 60 | .witwer => 65) ≤ alter := by

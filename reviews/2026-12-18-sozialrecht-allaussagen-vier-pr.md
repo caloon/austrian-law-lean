@@ -106,3 +106,20 @@ Klasse 3: Fragen zu Zwei Jobs und HBG 2027 benennen jetzt, dass das Beispiel nur
 (`zwei_jobs_gleich_unter_grenze`, `hbg2027_unter_231_gdw`); B-KUVG-Überschrift und Docstring sagen „scharf für n = 2 und 3, größeres n nicht
 gezeigt“. KOVG-Lesart (Vollendung mit Ablauf des Vortags): bleibt als im Kopf genannte Lesart, die frühere Prüfung (`reviews/2026-12-16-kovg-rente-allaussagen.md`)
 hat den Fall Geburt am Monatsersten behandelt und mit Beispiel gezeigt; kein weiterer Satz in diesem Beitrag. Klasse 4: nicht geändert.
+
+## Erledigung in der Schlussprüfung (zweiter Durchgang, Claude)
+
+* **3.4 (KOVG, fest verdrahtete Lesart):** behoben. Neuer Satz `KOVG.RenteAllaussagen.lesarten_geburt_monatserster` stellt beide Lesarten an der Geburt
+  am 1. 12. 1966 nebeneinander (Modell: Erhöhung ab 1. 12. 2026, `Datum.vollendetAmAnfang`; Gegenlesart `Datum.vollendetNachAblauf`: am 1. 12. 2026 noch nicht
+  vollendet, also erst ab 1. 1. 2027) und zeigt, dass beide bei Geburt am 14. 12. gleich ausgehen. Der Kopf nennt beide Entscheidungen mit Datum und ECLI
+  (VwGH 95/08/0240 und 84/03/0354) und verweist auf `Grundlagen/Lebensalter.lean`, wo die Frage offen geführt wird; die Befunde haben dazu eine eigene Zeile.
+* **4.2:** `hbgFolgejahr_sinkt_gdw`, `beitragsgrundlage_gdw`, `hoechstausmass_hoechstens` und `erhoeht_gdw_alter` sind jetzt im Docstring als ausgewiesen gekennzeichnet,
+  ebenso in den Befunden des ASVG-Moduls.
+* **4.3:** Docstring von `beispiel_schwellen` sagt jetzt „ab 10 Cent immer“ bzw. „ab 20 Cent immer“ und verweist für die Werte darunter auf die Sätze.
+* **4.4:** Die Antwort beginnt mit „Im Modell nein“. Dazu: Die Fragen nennen jetzt Kinder unter 18 Jahren (§ 115 Abs 1), und die zweite Frage beschreibt doppelt
+  verwaiste Kinder so, dass sie zur Witwe passen (Kinder des Verstorbenen aus früherer Ehe, deren Mutter ebenfalls gestorben ist).
+* **4.5:** Die Antwort sagt jetzt „der 55. Geburtstag ist im Modell der 28. 2. 2023“ statt „am 28. 2. 2023 vollendet“.
+* **4.6:** Docstring und Befundzeile von `erhoehung_spaetestens_naechster_monat` nennen die Voraussetzung „schwerbeschädigt“.
+* **4.9:** Der Befund heißt jetzt „Höchstbeitrag eines Monats aus laufendem Entgelt … ohne Sonderzahlungen“.
+* BPGG: „Kein Anspruch“ in der Übersicht heißt jetzt „Keine Stufe nach § 4“ (die übrigen Anspruchsvoraussetzungen sind nicht modelliert).
+* Nicht geändert: 4.1 (die Hypothese `az ≤ 1000` ist überflüssig, aber richtig und im Docstring genannt), 4.7 (Basismodul), 4.8 (Rechtsprechungsabschnitte der Basismodule).
