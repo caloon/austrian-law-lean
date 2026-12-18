@@ -58,8 +58,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/AStG/VerfahrenAllaussagen.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
-        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean",
+        "AustrianLawLean/Fragen/StreitbeilegungFristen.lean"
       ]
     },
     {
@@ -73,8 +75,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/AStG/VerfahrenAllaussagen.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
-        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean",
+        "AustrianLawLean/Fragen/StreitbeilegungFristen.lean"
       ]
     },
     {
@@ -129,7 +133,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AStG/Verfahren.lean"
+        "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/AStG/VerfahrenAllaussagen.lean",
+        "AustrianLawLean/Fragen/StreitbeilegungFristen.lean"
       ]
     },
     {
