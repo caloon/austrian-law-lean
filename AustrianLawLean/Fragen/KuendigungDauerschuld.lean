@@ -16,7 +16,9 @@ open AustrianLawLean.KSchG.Wiederkehrend AustrianLawLean.KSchG.WiederkehrendAlla
     spät bin?
     **Antwort:** Im Modell nach § 15 Abs 1 und 4 KSchG: Bis einschließlich Monat 10 (zwei Monate Frist), dann endet der Vertrag mit
     Monat 12; „Monat n“ meint den Zeitpunkt n Monate nach Vertragsbeginn. Kündige ich im Monat 11, läuft die Frist im Monat 13 ab und die Kündigung wirkt zum nächsten Termin, Monat 18.
-    Gerechnet wird in ganzen Monaten, Tage innerhalb eines Monats kennt das Modell nicht. -/
+    Gerechnet wird in ganzen Monaten, Tage innerhalb eines Monats kennt das Modell nicht. Vorbehalt: Fällt der letzte Tag der Frist auf einen Sonn- oder Feiertag, ist
+    nicht gesagt, dass er auf den nächsten Werktag rückt; die Frist ist zurückgerechnet (`Grundlagen.Fristende`: das Ende liegt höchstens beim vorangehenden Werktag,
+    nie beim nächsten), also nicht auf eine spätere Kündigung hoffen. -/
 theorem frage_abo_monat_10_und_11 :
     (∀ e, wirksamZum regelAbs1 e = 12 ↔ e ≤ 10) ∧ wirksamZum regelAbs1 11 = 18 :=
   ⟨fun e => by

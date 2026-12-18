@@ -14,7 +14,10 @@ wird zum nächsten nach Ablauf der Kündigungsfrist liegenden Kündigungstermin 
   nachher zum Ablauf jeweils eines halben Jahres“ ist als Raster erster Termin + 6 k Monate gelesen
   (`istTermin`); Zeitpunkte „Monat n“ sind n ganze Monate nach Vertragsbeginn. (b) „nach Ablauf der
   Kündigungsfrist“ (Abs 4) ist als „nicht vor Ablauf“ gelesen: Endet die Frist genau an einem Termin, gilt
-  dieser. Bei strengem „nach“ wäre die Höchstverspätung sechs statt fünf Monate.
+  dieser. Bei strengem „nach“ wäre die Höchstverspätung sechs statt fünf Monate. Diese Lesart folgt zum Teil schon aus Abs 1:
+  Wird genau zwei Monate vor einem Termin gekündigt, ist die Frist eingehalten und die Kündigung wirkt zu diesem Termin
+  (`rechtzeitig_gdw`, mit Gleichheit); Abs 4 betrifft nur Kündigungen, die nicht fristgerecht sind. Die Lesart (b) ist also vor allem
+  ein Grenzfall, den Abs 1 mitentscheidet.
 * **Sätze unter diesen Lesarten:** `wirksamZum_ist_frueheste` (Abs 4: der früheste Termin, der nicht vor
   Fristablauf liegt), `rechtzeitig_gdw` (Abs 1: eine Kündigung mit eingehaltener Frist wirkt zum ersten
   Termin), `verspaetung_hoechstens_fuenf` mit Schärfe `verspaetung_fuenf_erreicht`, `wirksamZum_mono_frist`
@@ -28,6 +31,15 @@ wird zum nächsten nach Ablauf der Kündigungsfrist liegenden Kündigungstermin 
 ## Nicht modelliert
 
 Wie im Modul `AustrianLawLean.KSchG.Wiederkehrend`: tagesgenaue Fristen, Abs 2 und 3 über die Parameter hinaus.
+
+Zu den Fristen im Sinn von `Grundlagen.Fristende` (Bericht `reviews/2026-12-18-fristende-verjaehrung.md`): Das Modul rechnet nur in
+ganzen Monaten und verschiebt nichts; es legt auch kein Ergebnis fest, das an einem freien Tag hängt. Auf Tagesebene hätten die zwei
+Fristen verschiedene Arten. Die Kündigungsfrist nach Abs 1 („unter Einhaltung einer zweimonatigen Frist zum Ablauf des ersten Jahres“) ist vom
+Termin zurückgerechnet (`Fristfunktion.rueckwaerts`): Ihr Ende liegt zwischen dem rechnerischen Tag und dem vorangehenden Werktag,
+nie beim nächsten. Der Zeitpunkt nach Abs 4 („nächsten nach Ablauf der Kündigungsfrist liegenden Kündigungstermin“) läuft vom
+Zugang vorwärts als reiner Zeitablauf (`Fristfunktion.zeitablauf`, keine Verschiebung). Eine Tagesrechnung wäre eine eigene Arbeit; eine
+Entscheidung zur Kündigung nach § 15 KSchG an einem freien Tag wurde nicht gesucht. Die Antworten der Fragen (`AustrianLawLean.Fragen.KuendigungDauerschuld`)
+tragen den Vorbehalt, dass der Monat n ein Zeitpunkt ist, kein Kalendertag.
 
 Keine Rechtsauskunft. Siehe README.
 -/

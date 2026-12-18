@@ -5,7 +5,22 @@ import AustrianLawLean.KJSG.Querschnitt
 
 Ergänzt `KJSG.Querschnitt`, das die Regeln nur an einzelnen Werten prüft (`decide`) und einen
 Allsatz (`ab_16_keine_ausgehzeit`) enthält. Hier stehen Aussagen für alle Alter, alle Uhrzeiten und
-alle Stoffe. Keine Definition des Querschnitts wird geändert.
+alle Stoffe. Keine Definition des Querschnitts wird geändert; neu ist nur die Hilfsdefinition `abgabeVerbotenAlleWaren`
+(die andere Lesart von § 12 Abs 5, nur zum Vergleich).
+
+**Überschneidung mit `AustrianLawLean.Jugendschutz.Allaussagen` (Pull Request #1162):** Dass mit dem Alter nichts strenger
+wird, steht dort für alle neun Länder, für Kärnten über `Jugendschutz.darf_aelter_nie_strenger`,
+`Jugendschutz.darfAbgeben_aelter_nie_strenger` und `Jugendschutz.aufenthalt_aelter_nie_strenger`. `stoffVerboten_alter_antiton`,
+`abgabeVerboten_alter_antiton` und `aufenthaltErlaubt_alter_monoton` sind Sonderfälle derselben Aussage, hier auf den
+Grundfunktionen des Querschnitts; nur `stoffVerboten_alter_antiton` ist etwas stärker, weil es auch bei ärztlicher Anordnung
+gilt. Neu in diesem Modul sind vor allem die scharfen Grenzen, die Promillelücke (`promille_luecke_stoffVerboten`), die Aussagen
+über die Grenzminuten und die Lesart zu § 12 Abs 5 (`abgabe_lesart_unterschied`).
+
+**Entfaltungssätze:** Mehrere Sätze beweisen mit `simp` nur, was die Definition schon festlegt (`erwachsen_nichts_verboten`,
+`stoffVerboten_ort_handlung_egal`, `abgabeVerboten_ort_egal`, `privat_aufenthalt_immer_erlaubt`, `grund_wirkungslos_bei_veranstaltung`,
+`grund_hilft_am_oeffentlichen_ort`, die scharfen Grenzen `bierWein_verbot_gdw_unter_16` und `spirituose_nikotin_verbot_gdw_unter_18`
+sowie die `…_gdw`-Sätze). Sie sind im Docstring als ausgewiesen gekennzeichnet; sie zeigen, was die Definition sagt, und belegen
+nicht, dass das Gesetz es so sagt.
 
 Fassung und Dokumentnummern wie in `KJSG.Querschnitt` (RIS, geltende Fassung am 3. Dezember 2026;
 § 8: LKT40008519, § 12: LKT40012420; der Wortlaut von § 4 steht dort).
@@ -51,7 +66,9 @@ triftiger Grund), nicht für das ganze Gesetz.
   vergleichbare Stoffe sowie sonstige Waren, die Kinder oder Jugendliche nach dieser Bestimmung nicht erwerben, besitzen und
   konsumieren dürfen“. Bezieht sich der Relativsatz auf alle genannten Waren, ist die Abgabe erlaubt, soweit der Erwerb nach
   Abs 4 Satz 2 erlaubt ist; bezieht er sich nur auf ‚sonstige Waren‘, bleibt sie verboten. Der Satzbau entscheidet das nicht.
-  Das Modell lässt sie verboten (feste Lesart, `heilzweck_nur_rauschmittel`; der Name meint nur Konsum und Besitz). In `stoffVerboten` sind Ort und Handlung ohne Einfluss, weil § 12 keine
+  Das Modell lässt sie verboten (feste Lesart, `heilzweck_nur_rauschmittel`; der Name meint nur Konsum und Besitz); die andere
+  Lesart steht als Vergleich in `abgabeVerbotenAlleWaren`, und `abgabe_lesart_unterschied` zeigt an einer 15-Jährigen mit ärztlicher
+  Anordnung, wo sie abweichen. In `stoffVerboten` sind Ort und Handlung ohne Einfluss, weil § 12 keine
   Ortsbeschränkung nennt (`stoffVerboten_ort_handlung_egal`); die Promillegrenze des Abs 2 Satz 2 trifft
   nur den Konsum und steht außerhalb dieser Funktion.
 * **Die Promillegrenze fehlt in `stoffVerboten` (Grenze des Modells):** Für 16- und 17-Jährige ist
@@ -109,7 +126,8 @@ theorem abgabeVerboten_alter_antiton (a b : Nat) (hab : a ≤ b) (s : Stoff) (o 
   cases s <;> simp [abgabeVerboten, jung] at hb ⊢ <;> omega
 
 /-- Ab 18 Jahren ist in diesen beiden Funktionen nichts mehr verboten (§ 3 Abs 1: Erwachsene sind keine
-    Jugendlichen; die Weitergabe nach Abs 3 ist nicht modelliert), und zwar für jeden Stoff, jede Handlung, jeden Ort und mit oder ohne ärztliche Anordnung. -/
+    Jugendlichen; die Weitergabe nach Abs 3 ist nicht modelliert), und zwar für jeden Stoff, jede Handlung, jeden Ort und mit oder ohne ärztliche Anordnung
+    (ausgewiesen: entfaltet die Definitionen). -/
 theorem erwachsen_nichts_verboten (alter : Nat) (h18 : 18 ≤ alter) (s : Stoff) (h : Handlung)
     (o : Ort) (m : Bool) :
     stoffVerboten alter s h o m = false ∧ abgabeVerboten alter s o = false := by
@@ -119,12 +137,12 @@ theorem erwachsen_nichts_verboten (alter : Nat) (h18 : 18 ≤ alter) (s : Stoff)
 /-- **Keine Ortsbeschränkung, keine Handlungsunterscheidung (§ 12), für alle Orte und Handlungen:**
     In `stoffVerboten` hängt das Verbot von Alter, Stoff und ärztlicher Anordnung ab, von nichts sonst
     (die Promillegrenze nur für den Konsum steht außerhalb). Das verallgemeinert
-    `privat_auch_verboten` (dort nur der private Raum). -/
+    `privat_auch_verboten` (dort nur der private Raum). Ausgewiesen: entfaltet die Definition, die `_h` und `_o` gar nicht liest. -/
 theorem stoffVerboten_ort_handlung_egal (alter : Nat) (s : Stoff) (h h' : Handlung) (o o' : Ort)
     (m : Bool) : stoffVerboten alter s h o m = stoffVerboten alter s h' o' m := by
   simp [stoffVerboten]
 
-/-- Dasselbe für die Abgabe: Der Ort ist ohne Einfluss. -/
+/-- Dasselbe für die Abgabe: Der Ort ist ohne Einfluss (ausgewiesen: entfaltet die Definition). -/
 theorem abgabeVerboten_ort_egal (alter : Nat) (s : Stoff) (o o' : Ort) :
     abgabeVerboten alter s o = abgabeVerboten alter s o' := by
   simp [abgabeVerboten]
@@ -146,19 +164,49 @@ theorem heilzweck_nur_rauschmittel (alter : Nat) (hj : alter < 18) (s : Stoff) (
   have : jung alter = true := by simp [jung, hj]
   cases s <;> simp [stoffVerboten, abgabeVerboten, this]
 
+/-- Die andere Lesart von § 12 Abs 5 (nicht die des Modells, nur zum Vergleich): Der Relativsatz (‚die … nach dieser Bestimmung nicht
+    erwerben, besitzen und konsumieren dürfen‘) bezieht sich auf alle genannten Waren, also auch auf Rausch- und Suchtmittel. Dann ist die
+    Abgabe nur verboten, wenn dem jungen Menschen der Erwerb verboten ist, und bei ärztlicher Anordnung zu Heilzwecken (§ 12 Abs 4
+    Satz 2) erlaubt. `aerztlicheAnordnung` ist wie `medizinisch` in `stoffVerboten` zu lesen. -/
+def abgabeVerbotenAlleWaren (alter : Nat) (s : Stoff) (o : Ort) (aerztlicheAnordnung : Bool) : Bool :=
+  stoffVerboten alter s .erwerben o aerztlicheAnordnung
+
+/-- Die beiden Lesarten von § 12 Abs 5 stimmen ohne ärztliche Anordnung überein (für alle Alter, Stoffe und Orte) und weichen nur
+    bei ärztlicher Anordnung ab (ausgewiesen: folgt aus `abgabeVerboten_gdw_stoffVerboten`). -/
+theorem abgabe_lesarten_gleich_ohne_anordnung (alter : Nat) (s : Stoff) (o : Ort) :
+    abgabeVerbotenAlleWaren alter s o false = abgabeVerboten alter s o :=
+  (abgabeVerboten_gdw_stoffVerboten alter s .erwerben o).symm
+
+/-- **Gegenbeispiel für die andere Lesart (§ 12 Abs 5):** Für eine 15-Jährige mit ärztlicher Anordnung zu Heilzwecken bleibt die
+    Abgabe eines Rauschmittels nach dem Modell (`abgabeVerboten`) verboten, nach der anderen Lesart (`abgabeVerbotenAlleWaren`) ist sie
+    erlaubt; ohne Anordnung sind beide Lesarten gleich. Das Beispiel zeigt nur den Unterschied; welche Lesart gilt, ist offen. -/
+theorem abgabe_lesart_unterschied :
+    abgabeVerboten 15 .rauschmittel Ort.privat = true ∧
+    abgabeVerbotenAlleWaren 15 .rauschmittel Ort.privat true = false ∧
+    abgabeVerbotenAlleWaren 15 .rauschmittel Ort.privat false = true := by
+  decide
+
 /-- **Bier und Wein (§ 12 Abs 1), scharfe Grenze für jedes Alter:** Verboten genau bis zum vollendeten
-    16. Lebensjahr, also genau für Alter 0 bis 15. -/
+    16. Lebensjahr, also genau für Alter 0 bis 15 (ausgewiesen: entfaltet `stoffVerboten`, mit Allquantor über das Alter). -/
 theorem bierWein_verbot_gdw_unter_16 (alter : Nat) (h : Handlung) (o : Ort) (m : Bool) :
     stoffVerboten alter .bierWein h o m = true ↔ alter < 16 := by
   simp [stoffVerboten, jung]
   omega
 
 /-- **Spirituosen und Tabak (§ 12 Abs 2 Satz 1, Abs 3), scharfe Grenze für jedes Alter:** Verboten
-    genau bis zur Volljährigkeit, für alle Alter 0 bis 17. -/
+    genau bis zur Volljährigkeit, für alle Alter 0 bis 17 (ausgewiesen: entfaltet `stoffVerboten`, mit Allquantor über das Alter). -/
 theorem spirituose_nikotin_verbot_gdw_unter_18 (alter : Nat) (h : Handlung) (o : Ort) (m : Bool)
     (s : Stoff) (hs : s = .spirituose ∨ s = .nikotin) :
     stoffVerboten alter s h o m = true ↔ alter < 18 := by
   rcases hs with rfl | rfl <;> simp [stoffVerboten, jung]
+
+/-- **Abgabe von Spirituosen (§ 12 Abs 5), scharfe Grenze für jedes Alter und jeden Ort:** Die Abgabe ist im Modell genau
+    für Alter 0 bis 17 verboten (ohne ärztliche Anordnung; ausgewiesen: folgt aus `abgabeVerboten_gdw_stoffVerboten` und
+    `spirituose_nikotin_verbot_gdw_unter_18`). -/
+theorem abgabeVerboten_spirituose_gdw_unter_18 (alter : Nat) (o : Ort) :
+    abgabeVerboten alter .spirituose o = true ↔ alter < 18 := by
+  rw [abgabeVerboten_gdw_stoffVerboten alter .spirituose .konsumieren o]
+  exact spirituose_nikotin_verbot_gdw_unter_18 alter .konsumieren o false .spirituose (Or.inl rfl)
 
 /-- Beispiele für die scharfen Grenzen: 15 gegen 16 bei Bier und Wein, 17 gegen 18 bei Spirituosen. -/
 example :
@@ -257,14 +305,15 @@ theorem aufenthaltErlaubt_alter_monoton (x : Aufenthalt) (b : Nat) (hab : x.alte
 
 /-- Ein Aufenthalt an einem Ort, der weder allgemein zugänglich noch eine öffentliche Veranstaltung
     ist (etwa zu Hause), ist für jedes Alter, jede Uhrzeit, mit und ohne Begleitung erlaubt (§ 8
-    Abs 1 erfasst nur die genannten Orte). -/
+    Abs 1 erfasst nur die genannten Orte; ein nicht allgemein zugängliches Vereinslokal oder ein Gastgewerbebetrieb ist ein genannter
+    Ort, wird vom Modell aber über `allgemeinZugaenglich` abgebildet, siehe Befunde). Ausgewiesen: entfaltet die Definition. -/
 theorem privat_aufenthalt_immer_erlaubt (x : Aufenthalt) (h1 : x.ort.allgemeinZugaenglich = false)
     (h2 : x.ort.oeffentlicheVeranstaltung = false) : aufenthaltErlaubt x = true := by
   simp [aufenthaltErlaubt, h1, h2]
 
 /-- **Triftiger Grund (§ 8 Abs 2) bei einer öffentlichen Veranstaltung wirkungslos (Lesart zu „an
     allgemein zugänglichen Orten“; die Orte ‚allgemein zugänglich‘ und ‚Veranstaltung‘ trennt das Modell):** Ob ein Grund vorliegt, ändert nichts, für jeden Aufenthalt an einer
-    öffentlichen Veranstaltung. -/
+    öffentlichen Veranstaltung (ausgewiesen: entfaltet die Definition). -/
 theorem grund_wirkungslos_bei_veranstaltung (x : Aufenthalt) (g : Bool)
     (hv : x.ort.oeffentlicheVeranstaltung = true) :
     aufenthaltErlaubt { x with rechtfertigenderGrund := g } =
@@ -272,7 +321,7 @@ theorem grund_wirkungslos_bei_veranstaltung (x : Aufenthalt) (g : Bool)
   simp [aufenthaltErlaubt, hv]
 
 /-- Der triftige Grund macht einen Aufenthalt an einem allgemein zugänglichen Ort, der keine
-    öffentliche Veranstaltung ist, für jedes Alter und jede Uhrzeit erlaubt (§ 8 Abs 2). -/
+    öffentliche Veranstaltung ist, für jedes Alter und jede Uhrzeit erlaubt (§ 8 Abs 2; ausgewiesen: entfaltet die Definition). -/
 theorem grund_hilft_am_oeffentlichen_ort (x : Aufenthalt) (ho : x.ort.allgemeinZugaenglich = true)
     (hv : x.ort.oeffentlicheVeranstaltung = false) :
     aufenthaltErlaubt { x with rechtfertigenderGrund := true } = true := by

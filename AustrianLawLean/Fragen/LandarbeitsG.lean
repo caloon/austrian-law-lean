@@ -81,9 +81,11 @@ theorem frage_ruhepause_zwei_mal_15 :
 
 /-- **Frage:** Ich arbeite neun Stunden am Tag und habe eine Pause von 20 und eine von 10 Minuten. Das sind zusammen 30 Minuten: Reicht das?
     **Antwort:** Nein, nach der Lesart des Modells (**Lesart**, Issue #927): § 162 Satz 1 LAG verlangt „eine Ruhepause von mindestens einer halben Stunde“, Satz 2 lässt (Lesart) nur zwei Pausen von je einer Viertelstunde zu, und
-    eine andere Teilung kann nach Satz 3 durch Kollektivvertrag oder Betriebsvereinbarung zugelassen werden (nicht modelliert; dass sonst keine andere Teilung gilt, ist Lesart). Eine Entscheidung zu § 162 LAG 2021 wurde im RIS nicht gefunden; auch zu § 11 AZG fand sich keine zur Zusammenrechnung (RS0102995 verlangt nur, dass die Pausen im Voraus umfangmäßig feststehen, und trägt diese Antwort nicht). Mit einer abweichenden Regelung nach Satz 3 kann es anders sein. -/
+    eine andere Teilung kann nach Satz 3 durch Kollektivvertrag oder Betriebsvereinbarung zugelassen werden (nicht modelliert; dass sonst keine andere Teilung gilt, ist Lesart). Eine Entscheidung zu § 162 LAG 2021 wurde im RIS nicht gefunden; auch zu § 11 AZG fand sich keine zur Zusammenrechnung (RS0102995 verlangt nur, dass die Pausen im Voraus umfangmäßig feststehen, und trägt diese Antwort nicht). Mit einer abweichenden Regelung nach Satz 3 kann es anders sein.
+    Zum Vergleich die andere Lesart (`LAG.Ruhezeit.ruhepauseGenuegtSumme`: Pausen werden zusammengezählt, die Summe von 30 Minuten genügt): Nach ihr genügte 20 + 10, nach dem Modell nicht; das Beispiel zeigt nur den Unterschied und entscheidet ihn nicht. -/
 theorem frage_ruhepause_zwanzig_zehn :
-    LAG.Ruhezeit.ruhepauseGenuegt 540 false [20, 10] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [20, 10] = false := by
+    LAG.Ruhezeit.ruhepauseGenuegt 540 false [20, 10] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [20, 10] = false ∧
+    LAG.Ruhezeit.ruhepauseGenuegtSumme 540 false [20, 10] = true := by
   decide
 
 /-- **Frage:** Im Schichtbetrieb auf einem Gutsbetrieb habe ich in vier Wochen zweimal nur 24 Stunden Wochenruhe, dafür zweimal 48 Stunden. Ist das zulässig?

@@ -51,7 +51,7 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
 Stand der Suche (Issue #927, teilweise; Abfrage im RIS am 16. 12. 2026): Zu § 11 AZG, dessen Absatz 1 Satz 1 mit § 162 Satz 1 LAG
 wörtlich übereinstimmt, gibt es keine Rechtssätze, die sagen, ob kürzere Pausen (etwa 20 und 10 Minuten) zusammenzuzählen sind
 (Norm „AZG § 11“, Suchtext „Ruhepause“, Justiz: RS0051930, RS0102995, RS0051919, RS0118915; VwGH: 2011/02/0227, 94/11/0108,
-88/08/0114; in den Treffern ist keine Aussage dazu erkennbar; die Suche lief nur über Rechtssätze, einzelne Kurzinformationen sind gekürzt). Als **Analogie** zu § 11 AZG (nicht zu § 162 LAG; keine Entscheidung zum LAG 2021):
+88/08/0114, Ra 2015/12/0051 (zum BDG); in den Treffern ist keine Aussage dazu erkennbar; die Suche lief nur über Rechtssätze, einzelne Kurzinformationen sind gekürzt; VwGH 93/18/0025 unten stammt aus einer zweiten Abfrage mit dem Suchtext ‚Arbeitsunterbrechungen‘). Als **Analogie** zu § 11 AZG (nicht zu § 162 LAG; keine Entscheidung zum LAG 2021):
 
 * OGH RS0102995 (ECLI:AT:OGH0002:1996:RS0102995, Kette von 8 ObA 2216/96g, 29. 8. 1996, bis 9 ObA 53/25x, 23. 9. 2025):
   »Der Zweck der Ruhepausen ist die Erholung des Arbeitnehmers; eine solche ist nur dann gewährleistet, wenn diese Pausen im voraus,
@@ -61,9 +61,13 @@ wörtlich übereinstimmt, gibt es keine Rechtssätze, die sagen, ob kürzere Pau
   im Laufe des Nachmittags‘ können nur als der Anzahl und der Dauer nach nicht genau fixierte Arbeitsunterbrechungen angesehen werden
   und sind solcherart nicht als Ruhepausen iSd § 11 Abs 1 AZG … sondern als Arbeitszeit zu qualifizieren.« Das betrifft unbestimmte Unterbrechungen, nicht
   zwei bestimmte Pausen.
-* Unterschied im Wortlaut: § 11 Abs 1 Satz 2 AZG nennt zusätzlich „drei Ruhepausen von je zehn Minuten“; § 162 Satz 2 LAG nur zwei von
+* Unterschied im Wortlaut: § 11 Abs 1 Satz 2 AZG (`NOR40196082`) nennt zusätzlich „drei Ruhepausen von je zehn Minuten“; § 162 Satz 2 LAG nur zwei von
   je einer Viertelstunde, Satz 3 sieht „eine andere Teilung“ durch Kollektivvertrag oder Betriebsvereinbarung vor (Befugnis; dass nur so eine andere Teilung möglich ist, ist ein Schluss aus Satz 2 und 3, also eine Lesart). Zehnminutenpausen
   tragen im LAG also keine Teilung nach Satz 2 (`ruhepause_keine_zusammenzaehlung`; `teilungErlaubt` bildet nur Satz 2 ab, eine Regelung nach Satz 3 ist nicht modelliert).
+  Das AZG regelt die Teilung dichter: Abs 1 Satz 4 verlangt „Ein Teil der Ruhepause muß mindestens zehn Minuten betragen“ (Satz 3 lässt eine
+  andere Teilung durch Betriebsvereinbarung oder das Arbeitsinspektorat zu), Abs 5 Satz 2 bei verkürzter Ruhepause „muß ein Teil mindestens
+  15 Minuten betragen“. Im LAG gibt es keine solche Regel. Nach dem AZG-Wortlaut wäre 20 + 10 Minuten mit einer Zulassung nach Satz 3 möglich;
+  das LAG sagt dazu nichts. Die Analogie zum AZG trägt also nicht weit.
 
 ## Befunde
 
@@ -219,6 +223,21 @@ theorem ruhepause_keine_zusammenzaehlung (t : Nat) (b : Bool) (pausen : List Nat
   simp [ruhepauseGenuegt, h1, h2, h3]
 
 example : ruhepauseGenuegt 540 false [20, 10] = false ∧ ruhepauseGenuegt 540 true [20, 10] = false := by decide
+
+/-- Die andere Lesart (nicht die des Modells): Kürzere Pausen werden zusammengezählt, und eine Summe von mindestens 30 Minuten
+    genügt. Sie steht hier nur, um den Unterschied zu zeigen. Das Modell `ruhepauseGenuegt` hält es mit der Einzelpause. -/
+def ruhepauseGenuegtSumme (tagesarbeitszeitMinuten : Nat) (teilungErlaubt : Bool) (pausen : List Nat) : Bool :=
+  ruhepauseGenuegt tagesarbeitszeitMinuten teilungErlaubt pausen ||
+    decide (30 ≤ pausen.foldl (fun summe p => summe + p) 0)
+
+/-- Gegenbeispiel für die andere Lesart: Bei neun Stunden Tagesarbeitszeit und Pausen von 20 und 10 Minuten (zusammen 30) genügt es
+    nach der Lesart mit Zusammenzählung, nach der Lesart des Modells nicht (weder ohne noch mit erlaubter Teilung); eine einzige Pause
+    von 30 Minuten genügt in beiden Lesarten. Der Rechtssatz RS0102995 und § 162 LAG entscheiden das nicht (siehe oben, ‚Stand der
+    Suche‘); gezeigt wird nur, worauf die Antwort der Frage zu 20 und 10 Minuten im Fragenmodul `AustrianLawLean.Fragen.LandarbeitsG` beruht. -/
+theorem ruhepause_lesart_summe_unterschied :
+    ruhepauseGenuegt 540 false [20, 10] = false ∧ ruhepauseGenuegtSumme 540 false [20, 10] = true ∧
+    ruhepauseGenuegt 540 false [30] = true ∧ ruhepauseGenuegtSumme 540 false [30] = true := by
+  decide
 
 /-- Befund (§ 162, beidseitig): Bei sechs Stunden (360 Minuten) ist keine Pause nötig, bei 361 Minuten ohne Pause nicht mehr ausreichend;
     30 Minuten genügen, 29 nicht; zwei Pausen zu 15 Minuten genügen nur bei erlaubter Teilung, 14 und 15 nicht. -/

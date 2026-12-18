@@ -129,3 +129,31 @@ Nachtrag bei der Endprüfung (18. 12. 2026, Claude):
   `rechtzeitig_gdw` (Verweis auf `wirksam_zum_ist_termin` für ‚sonst danach‘) und die Grenzminuten-Prosa (Wortlaut statt ‚Sinn‘)
   umformuliert.
 * Hausstil: eigene Wörter (‚nicht verboten‘, ‚immer erlaubt‘) nicht mehr in „…“.
+
+## Review und Fix (18. 12. 2026, Review zu PR #1165)
+
+Review: `reviews/2026-12-18-pr1165-review.md` (Urteil: nach Fixes mergen; kein Fund der Klasse 1). Die Fixes wurden ohne Lean-Bau
+eingearbeitet (kleine, syntaktisch einfache Änderungen); das lokale Gate mit Bau läuft danach. Lokal geprüft: `tools/zitate.py --offline`
+(nur das Bestandszitat in `LAG/Ruhezeit.lean`), `verify/zitate_gate.py`, `tools/module_erzeugen.py --pruefen`, `verify/check_sources.sh`,
+`tools/stand_daten.py pruefen`. Hinweis zum Gate: In der CI fehlt der Zwischenspeicher, dort werden Dateien mit fehlenden Texten übersprungen;
+die Aussage „Gate grün“ gilt für die CI nur mit dieser Einschränkung.
+
+| Fund | Erledigung |
+|---|---|
+| M1 | `LAG/Ruhezeit.lean`: `NOR40196082` steht hinter „§ 11 Abs 1 Satz 2 AZG“, das Zitat wird gegen den AZG-Text geprüft. |
+| S1 | `KSchG/WiederkehrendAllaussagen.lean` („Nicht modelliert“): Abs 1 ist zurückgerechnet (`Fristfunktion.rueckwaerts`), Abs 4 reiner Zeitablauf (`Fristfunktion.zeitablauf`), Verweis auf `Grundlagen.Fristende` und `reviews/2026-12-18-fristende-verjaehrung.md`. Frage 1 (`frage_abo_monat_10_und_11`) mit Vorbehalt zu Sonn- und Feiertagen. `site/befunde.md` nennt die Monatsrechnung ohne Kalender. |
+| S2 | `Fragen/KaerntnerJugendschutz.lean`: `frage_bier_mit_16` und `frage_schnaps_mit_17` tragen jetzt den Allsatz (`bierWein_verbot_gdw_unter_16`, neu `abgabeVerboten_spirituose_gdw_unter_18`); die Prosa zu `frage_ausgehzeit_16` behauptet für 15-Jährige nur noch, was `erlaubteZeit` zeigt. |
+| S3 | `KJSG/Allaussagen.lean`: Entfaltungssätze im Docstring als ausgewiesen gekennzeichnet; Absatz im Kopf. |
+| S4 | Kopf von `KJSG/Allaussagen.lean` nennt die Überschneidung mit `Jugendschutz.Allaussagen` (PR #1162); der Befund in `site/befunde.md` wiederholt „älter ist nie strenger“ nicht mehr. |
+| S5 | Neu `abgabeVerbotenAlleWaren` (andere Lesart von § 12 Abs 5), `abgabe_lesarten_gleich_ohne_anordnung`, `abgabe_lesart_unterschied` (Gegenbeispiel: 15-Jährige mit ärztlicher Anordnung). |
+| S6 | Neu `ruhepauseGenuegtSumme` und `ruhepause_lesart_summe_unterschied` in `LAG/Ruhezeit.lean`; die Frage `frage_ruhepause_zwanzig_zehn` nennt die andere Lesart und trägt das Beispiel. |
+| K1, K2 | `site/befunde.md`: Schranke als ganzzahlige Fassung von `hoechstens_halbes_jahr_nach_fristablauf`, Schärfe neu; Bedingung „Fristablauf nicht vor dem ersten Termin“. |
+| K3 | Kopf des KSchG-Moduls: Lesart (b) folgt zum Teil schon aus Abs 1 (Grenzfall). |
+| K4 | `stand/K-JSG-10000260.json` (§ 4: `Allaussagen`; §§ 8, 12: Fragenmodul) und `stand/AZG-10008238.json` (`LAG/Ruhezeit.lean`). |
+| K5 | `LAG/Ruhezeit.lean`: vierter VwGH-Treffer (Ra 2015/12/0051), 93/18/0025 stammt aus einer zweiten Abfrage. |
+| K6 | `LAG/Ruhezeit.lean`: AZG § 11 Abs 1 Satz 4 und Abs 5 regeln die Teilung dichter, das LAG nicht. |
+| K7 | Docstring von `privat_aufenthalt_immer_erlaubt` nennt die Grenze (Vereinslokal, Gastgewerbebetrieb). |
+
+Nicht geändert: die Modultabelle von `KJSG/Allaussagen.lean` (die ersten beiden Schlüsselsätze sind Sonderfälle der Sätze aus PR #1162).
+Nicht geprüft (kein Bau): die neuen Beweise (`abgabeVerboten_spirituose_gdw_unter_18`, `abgabe_lesart_unterschied`, `ruhepause_lesart_summe_unterschied`)
+und die geänderten Fragen-Theoreme; sie müssen im Gate übersetzen.

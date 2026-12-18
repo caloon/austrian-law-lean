@@ -12,21 +12,23 @@ namespace AustrianLawLean.Fragen.KaerntnerJugendschutz
 open KJSG Grundlagen
 
 /-- **Frage:** Ich bin 16 und trinke zu Hause in Kärnten ein Bier. Ist das nach § 12 Abs 1 K-JSG verboten?
-**Antwort:** Nein nach § 12 Abs 1 (nach Abs 2 Satz 2 je nach Promillewert doch verboten): Dort ist Alkohol nur bis zum vollendeten 16. Lebensjahr verboten (für jedes Alter
-genau unter 16), und § 12 nennt keinen Ort. Aber Abs 2 Satz 2 begrenzt den Konsum für Jugendliche ab 16 auf weniger als
+**Antwort:** Nein nach § 12 Abs 1 (nach Abs 2 Satz 2 je nach Promillewert doch verboten): Dort sind Bier und Wein nur bis zum vollendeten 16. Lebensjahr verboten (im Modell für jedes Alter
+genau unter 16, für jede Handlung und jeden Ort), und § 12 nennt keinen Ort. Aber Abs 2 Satz 2 begrenzt den Konsum für Jugendliche ab 16 auf weniger als
 0,5 Promille: Nach dem Blutwert ist das Bier bei 0,5 Promille verboten, bei 0,4 nicht. Annahmen: Bier ohne gebrannten Alkohol; Blutalkohol in
 Zehntelpromille; das Modell kennt nur den Blutwert (die Atemluftgrenze von 0,25 mg/l, die der Wortlaut mit „oder“ danebenstellt, ist nicht modelliert). `stoffVerboten` allein zeigt die Promillegrenze nicht. -/
 theorem frage_bier_mit_16 :
+    (∀ (alter : Nat) (h : Handlung) (o : Ort) (m : Bool), stoffVerboten alter .bierWein h o m = true ↔ alter < 16) ∧
     stoffVerboten 16 .bierWein .konsumieren Ort.privat false = false ∧
     bierWeinKonsumMitPromilleErlaubt 16 4 = true ∧ bierWeinKonsumMitPromilleErlaubt 16 5 = false :=
-  by decide
+  ⟨fun alter h o m => bierWein_verbot_gdw_unter_16 alter h o m, by decide⟩
 
 /-- **Frage:** Ich bin 17. Darf mir in Kärnten jemand einen Schnaps verkaufen oder schenken?
 **Antwort:** Nein. Spirituosen (Getränke mit gebranntem Alkohol über 0,5 Vol.-%) sind bis zum vollendeten 18. Lebensjahr verboten (für jedes Alter 0 bis 17, § 12 Abs 2 Satz 1; für Unter-16-Jährige schon nach Abs 1) und
 das Abgabeverbot (§ 12 Abs 5) folgt dem Konsumverbot ohne Heilzweck im Modell. Annahme: Getränk mit gebranntem Alkohol (mehr als 0,5 Vol.-%); Abgabe an den Jungen, kein Fall einer ärztlichen Anordnung. -/
 theorem frage_schnaps_mit_17 :
+    (∀ (alter : Nat) (o : Ort), abgabeVerboten alter .spirituose o = true ↔ alter < 18) ∧
     abgabeVerboten 17 .spirituose Ort.privat = true ∧ abgabeVerboten 18 .spirituose Ort.privat = false :=
-  by decide
+  ⟨fun alter o => abgabeVerboten_spirituose_gdw_unter_18 alter o, by decide⟩
 
 /-- **Frage:** Mein Kind ist 13 und trifft sich mit Freunden auf der Straße. Ist der Aufenthalt um 22:59 Uhr allein in Ordnung,
 um 23:01 Uhr?
@@ -39,7 +41,7 @@ theorem frage_kind_23_uhr :
 
 /-- **Frage:** Mein 16-jähriger Sohn kommt um 3 Uhr nachts allein heim. Gibt es in Kärnten noch eine Ausgehzeit?
 **Antwort:** Nein, ab dem vollendeten 16. Lebensjahr nicht mehr (§ 8 Abs 1 lit b: nur bis zum vollendeten 16.; Abs 3 bis 5 sind nicht modelliert). Das gilt für jeden
-Aufenthalt; ein 15-Jähriger darf um 3 Uhr nur mit Aufsichtsperson (oder triftigem Grund an einem allgemein zugänglichen Ort); die Ausnahme minderjähriger Aufsichtspersonen nach § 4 Abs 2 prüft `aufenthaltErlaubt` nicht. -/
+Aufenthalt; für einen 15-Jährigen ist 3 Uhr im Modell keine erlaubte Zeit (`erlaubteZeit`); ob sein Aufenthalt trotzdem erlaubt ist (mit Aufsichtsperson oder triftigem Grund), prüft `aufenthaltErlaubt`, und die Ausnahme minderjähriger Aufsichtspersonen nach § 4 Abs 2 prüft auch das nicht. -/
 theorem frage_ausgehzeit_16 :
     (∀ x : Aufenthalt, 16 ≤ x.alter → aufenthaltErlaubt x = true) ∧
     erlaubteZeit 15 (Uhrzeit.um 3 0) = false :=
