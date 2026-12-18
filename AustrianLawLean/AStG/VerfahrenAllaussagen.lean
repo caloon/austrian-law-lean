@@ -34,8 +34,8 @@ Alle Befunde gelten für die Rechnung des Modells (Tagesfrist ohne Eingangstag, 
 * **Die Lage der Löschung geht nie zurück** (`loeschlage_rang_mono`, `ueberfaellig_bleibt`): Was an einem Tag überfällig ist, bleibt
   es an jedem späteren Tag; der Zeitraum ist nie leer (`loeschzeitraum_nie_leer`).
 * **Einreichfrist in Tagen** (`nicht_ablehnbar_binnen_365_tagen`, `ablehnbar_nach_obergrenze`, `ablehnbar_zwoelf_monate_nach_366`):
-  Eine Beschwerde, die höchstens 365 Tage nach dem Vorbringen eingeht, wird nie wegen der Einreichfrist abgelehnt, gleich welche
-  Frist die Verfahrensregeln setzen. Bei zwölf Monaten ist sie nach mehr als 366 Tagen immer ablehnbar; der 366. Tag ist es je nach Datum, beide Fälle kommen vor
+  Eine Beschwerde, die höchstens 365 Tage nach dem Vorbringen eingeht, wird nie wegen der Einreichfrist abgelehnt, welche zulässige
+  Frist (mindestens zwölf Monate) die Verfahrensregeln auch setzen (**Lesart des Moduls** `AStG.Verfahren`: eine kürzere Frist trägt keine Ablehnung; der Wortlaut lässt offen, ob sie stattdessen als ein Jahr gilt). Bei zwölf Monaten ist sie nach mehr als 366 Tagen immer ablehnbar; der 366. Tag ist es je nach Datum, beide Fälle kommen vor
   (`einreichfrist_schranken_erreicht`). Ein späteres Vorbringen verschiebt sie nie nach vorn (`ablehnbar_spaeteres_vorbringen`).
 * **Abstand der Fristenden** (`verstaendigung_vor_ergebnisfrist`): Beginnen die drei Wochen des § 6 Abs 7 und die 90 Tage des § 14 am selben Tag (**Annahme**: das
   Gesetz knüpft die eine an die „vollständigen Unterlagen“, die andere an die „vollständige Beschwerde“), liegen die rechnerischen Fristenden 69 Tage

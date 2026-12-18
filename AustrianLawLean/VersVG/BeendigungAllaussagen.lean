@@ -53,7 +53,7 @@ Widerruf einer Kündigung und ist nicht modelliert). Die Sätze dieses Moduls si
   `ohne_belehrung_nie_verfristet` in `Beendigung` setzt deshalb ausdrücklich `erloschen r = false` voraus. Annahme des Modells: Schein samt Belehrung und
   „Informationen vollständig“ sind getrennte Eingaben, die einzeln fehlen können (`informationenVollstaendig = none` bei gesetztem `scheinMitBelehrung`);
   ob das im Gesetz so vorkommt (Abs 2 Z 1 und 4 sind Teil von Schein und Belehrung, Z 2 und 3 nicht), sagt das Modell nicht.
-* **Der Verbraucher kann nie zu einem Termin vor dem dritten Jahrestag kündigen** (`verbraucher_termin_nicht_vor_drei_jahren`): gilt für jeden gültigen Beginn ab 2000. Dass der dritte Jahrestag selbst möglich ist, zeigt nur das Beispiel (Beginn 1. 3. 2026), kein ∀-Satz.
+* **Nach § 8 Abs 3 Satz 1 (im Modell) ist die Kündigung des Verbrauchers nie zu einem Termin vor dem dritten Jahrestag zulässig** (`verbraucher_termin_nicht_vor_drei_jahren`): gilt für jeden gültigen Beginn ab 2000. Dass der dritte Jahrestag selbst möglich ist, zeigt nur das Beispiel (Beginn 1. 3. 2026), kein ∀-Satz.
 
 **Annahmen:** Wie `Beendigung`, insbesondere die Lesart zu § 8 Abs 3: „Ende des dritten Jahres“ ist der dritte Jahrestag des Beginns, und die Monatsfristen (Erklärung einen Monat vor dem Termin, § 96) werden rechnerisch mit `plusMonate` ohne Verschiebung gerechnet; Daten gültig und ab dem Jahr 2000, soweit eine Voraussetzung `gueltig` und `2000 ≤ jahr` im Satz steht.
 

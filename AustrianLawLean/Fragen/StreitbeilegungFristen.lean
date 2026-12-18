@@ -17,8 +17,7 @@ open AustrianLawLean.Grundlagen
 /-- **Frage:** Die Verfahrensregeln der Schlichtungsstelle verlangen eine Beschwerde „binnen eines Jahres“. Ich habe mich beim Händler am
     20. Mai 2027 beschwert und reiche am 19. Mai 2028 bei der Stelle ein, also 365 Tage später. Kann sie mich wegen der Frist abweisen?
     **Antwort:** Nein. Eine Beschwerde, die höchstens 365 Tage nach dem Vorbringen beim Unternehmer eingeht, trägt nie eine Ablehnung wegen der
-    Einreichfrist des § 6 Abs 6 Z 4 AStG, welche Frist die Verfahrensregeln auch festsetzen (zulässig ist nur eine Frist von mindestens
-    einem Jahr). Nach mehr als 366 Tagen ist sie bei einer Frist von zwölf Monaten immer verspätet, der 366. Tag hängt davon ab, ob in die Frist ein
+    Einreichfrist des § 6 Abs 6 Z 4 AStG, welche zulässige Frist (mindestens ein Jahr) die Verfahrensregeln auch festsetzen (Lesart des Moduls: eine kürzere Frist trägt keine Ablehnung; der Wortlaut lässt offen, ob sie stattdessen als ein Jahr gilt). Nach mehr als 366 Tagen ist sie bei einer Frist von zwölf Monaten immer verspätet, der 366. Tag hängt davon ab, ob in die Frist ein
     29. Februar fällt. Ob die Stelle im Einzelfall ablehnen darf, hängt außerdem daran, dass die Ablehnung den Zugang zum Verfahren nicht
     erheblich beeinträchtigt (§ 6 Abs 6 letzter Satz); das prüft das Modell nicht. -/
 theorem frage_einreichfrist_365_tage :
