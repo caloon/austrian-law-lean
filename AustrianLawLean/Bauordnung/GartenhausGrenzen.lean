@@ -8,8 +8,8 @@ kleineres Häuschen nie strenger behandelt wird. Dieses Modul beweist die **scha
 Gartenhaus im Hausgarten des Modells (`Lage.hausgarten`) mit 2,50 m Höhe, 3 m längster Seite und
 dreiseitiger Zugänglichkeit steht für **jede** Grundfläche in Quadratdezimetern fest, welches Verfahren
 jedes der neun Länder verlangt (je Land ein Satz mit „wenn Grundfläche höchstens …, dann …, sonst …“).
-Daraus folgen zwei Aussagen für alle Grundflächen: Über 40 m² verlangt kein Land mehr eine bloße Mitteilung,
-Anzeige oder Freistellung (`ueber_40_qm_immer_bewilligung`), und zwischen 10 m² und 12 m² liegt ein
+Daraus folgen zwei Aussagen für alle Grundflächen: Über 40 m² verlangt kein Land mit Antwort mehr eine bloße Mitteilung,
+Anzeige oder Freistellung (`ueber_40_qm_immer_bewilligung`; für das Burgenland weiß das Modell es dort nicht, `none`), und zwischen 10 m² und 12 m² liegt ein
 Streifen, in dem Wien, Salzburg, Oberösterreich und Tirol frei sind, Niederösterreich aber nicht
 (`streifen_10_bis_12`).
 
@@ -25,7 +25,7 @@ Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4.
 
 ## Befunde
 
-* **Die Grenzen je Land (`grenze_wien` bis `grenze_burgenland`):** Im Hausgarten mit 2,50 m Höhe, 3 m
+* **Die Grenzen je Land (`grenze_wien` bis `grenze_burgenland`, ausgewiesen: sie entfalten die Querschnitte):** Im Hausgarten mit 2,50 m Höhe, 3 m
   längster Seite, dreiseitiger Zugänglichkeit und eingehaltenen Abstandsflächen gilt für jede Grundfläche
   `f` (in dm²; 100 dm² sind 1 m²): Wien frei bis 12 m², darüber Baubewilligung; Niederösterreich frei bis
   10 m², darüber Baubewilligung (das vereinfachte Verfahren gibt es nur bis 10 m² und 3 m und tritt dort
@@ -34,7 +34,7 @@ Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4.
   Mitteilung bis 40 m², darüber vereinfachte Baubewilligung; Tirol frei bis 15 m², darüber Baubewilligung;
   Vorarlberg Anzeige bis 25 m², darüber Baubewilligung; Kärnten Mitteilung bis 25 m², darüber
   Baubewilligung; Burgenland Mitteilung bis 20 m², darüber `none` (das Modell weiß es nicht, nicht „frei“).
-* **Über 40 m² verlangt kein Land etwas Milderes als die Bewilligung (`ueber_40_qm_immer_bewilligung`):**
+* **Über 40 m² verlangt kein Land mit Antwort etwas Milderes als die Bewilligung (`ueber_40_qm_immer_bewilligung`):**
   Für jede Grundfläche über 40 m² antwortet jedes Land mit Baubewilligung (auch im vereinfachten
   Verfahren) oder, im Burgenland, mit `none`; nie mit frei, Mitteilung oder Anzeige. Die Aussage gilt
   für die Annahmen des Modells (Hausgarten, 2,50 m, 3 m, freistehend), nicht für jedes Gartenhaus.
@@ -66,7 +66,7 @@ nach Verfahren unterschieden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Gartenhaus in den neun Bauordnungen, Querschnitte der Länder (nach Grundfläche) | `grenze_wien`, `ueber_40_qm_immer_bewilligung`, `streifen_10_bis_12`, `frei_obergrenzen`, `hoehe_seite_ohne_einfluss`
+-- Modultabelle: Gartenhaus in den neun Bauordnungen, Querschnitte der Länder (nach Grundfläche) | `nie_frei_in_vier_laendern`, `ueber_40_qm_immer_bewilligung`, `streifen_10_bis_12`, `frei_obergrenzen`, `hoehe_seite_ohne_einfluss`
 
 namespace AustrianLawLean.Bauordnung.GartenhausGrenzen
 

@@ -15,9 +15,9 @@ open Grundlagen Grundlagen.Bauen Bauordnung.GartenhausGrenzen
 
 /-- **Frage:** Mein Gartenhaus hat 11 m² Grundfläche (2,50 m hoch, freistehend). In welchen Ländern darf ich
     es im Hausgarten ohne Baubewilligung, Anzeige oder Mitteilung aufstellen?
-    **Antwort:** Ja in Wien, Salzburg, Oberösterreich und Tirol (dort ist es frei), Nein in Niederösterreich
-    (Baubewilligung); in der Steiermark, in Kärnten und im Burgenland genügt eine Mitteilung, in Vorarlberg
-    eine Anzeige (`streifen_10_bis_12`, `grenze_steiermark`, `grenze_kaernten`, `grenze_burgenland`,
+    **Antwort (im Modell):** In Wien, Salzburg, Oberösterreich und Tirol (dort ist es frei); in den übrigen fünf
+    Ländern nicht: Niederösterreich verlangt die Baubewilligung, die Steiermark, Kärnten und das Burgenland eine
+    Mitteilung, Vorarlberg eine Anzeige (`streifen_10_bis_12`, `grenze_steiermark`, `grenze_kaernten`, `grenze_burgenland`,
     `grenze_vorarlberg`). -/
 theorem frage_elf_quadratmeter :
     Bauordnung.verfahren .wien (haus (qm 11)) Lage.hausgarten = some .frei ∧

@@ -21,7 +21,7 @@ der 4-Euro-Grenze sind dort Lesarten (`BagatellLesart`). Was ein Satz über das 
 * **Monatsbetrag (`monatsEntschaedigungCent_monoton`, `monatsEntschaedigungCent_null_gdw`):** Bei gleicher Laufzeit steigt der Betrag je verfehltem Monat
   mit dem Bahnanteil nie ab. Im Modell ist er null, solange der Monatsanteil unter 2,60 Euro liegt (259 Cent null, 260 Cent 50 Cent). Annahme:
   anwendbare Karte nach § 3 und Laufzeit über null (für die Nullgrenze; die Monotonie braucht das nicht); die Lesart ist das Abschneiden von Cent-Bruchteilen (das Gesetz sagt „mindestens 10%“ und rundet danach).
-* **Sechs-Monats-Grenze (`unaufgefordert_gdw_ab_sechs_monate`):** Das Modell wählt die Auszahlungsart „unaufgefordert“ genau ab einer Laufzeit von
+* **Sechs-Monats-Grenze (`unaufgefordert_gdw_ab_sechs_monate`, ausgewiesen: liest die erste Verzweigung von `zeitkartenEntschaedigungNach`):** Das Modell wählt die Auszahlungsart „unaufgefordert“ genau ab einer Laufzeit von
   sechs Monaten (§ 4 Abs 5 gegenüber § 5), für jede Karte und beide Einstellungen der Bagatellgrenze. Für Laufzeit 0 und Karten außerhalb von § 3 hat diese Art keine Rechtsaussage.
 * **Bagatell-Lesarten (`einzelmonat_nie_mehr_als_gesamtbetrag`, `bagatell_null_oder_mindestens_400`):** Die Lesart je Einzelmonat zahlt nie mehr aus als die Lesart
   je Gesamtbetrag der Karte; unter sechs Monaten ist die ausgezahlte Summe mit Bagatellgrenze beider Lesarten null oder mindestens 400 Cent. Welche Lesart das Gesetz
@@ -35,7 +35,7 @@ die Verkehrsart: dieses Modul sagt dazu nichts.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 5 EisbBFG (Allaussagen) | `runde50Cent_abstand`, `monatsEntschaedigungCent_monoton`, `unaufgefordert_gdw_ab_sechs_monate`, `einzelmonat_nie_mehr_als_gesamtbetrag`
+-- Modultabelle: §§ 4, 5 EisbBFG (Allaussagen) | `runde50Cent_abstand`, `monatsEntschaedigungCent_monoton`, `bagatell_null_oder_mindestens_400`, `einzelmonat_nie_mehr_als_gesamtbetrag`
 
 namespace AustrianLawLean.EisbBFG.Entschaedigung
 
@@ -105,7 +105,8 @@ entscheidet das nicht; die Nullgrenze liegt im Modell bei 260 Cent, bei genauer 
 example : 259 / 10 = 25 ∧ runde50Cent (259 / 10) = 0 ∧ runde50Cent 26 = 50 := by decide
 
 /-- §§ 4 Abs 5, 5 EisbBFG (Modell): Es wird genau dann unaufgefordert ausgezahlt, wenn die Laufzeit mindestens sechs Monate beträgt, für jede
-Karte, jede Lesart und beide Einstellungen der Bagatellgrenze. -/
+Karte, jede Lesart und beide Einstellungen der Bagatellgrenze. *Ausgewiesen:* liest die erste Verzweigung von
+`zeitkartenEntschaedigungNach`; dass ab sechs Monaten auch keine Bagatellgrenze greift, zeigt `ab_sechs_monaten_keine_bagatellgrenze`. -/
 theorem unaufgefordert_gdw_ab_sechs_monate (l : BagatellLesart) (z : Zeitkarte) (b : Bool) :
     (zeitkartenEntschaedigungNach l z b).1 = true ↔ 6 ≤ z.laufzeitMonate := by
   unfold zeitkartenEntschaedigungNach

@@ -109,4 +109,8 @@ Keine Rechtsauskunft. Siehe README.
 | Klasse 2, `frage_fuenfundvierzig_quadratmeter` | Antwort umformuliert: „Nein“ nur für die acht Länder mit Antwort, das Burgenland bleibt `none` (weder „Nein“ noch „frei“). |
 | Klasse 3.1, Lesart Abschneiden | Beispiel in `EisbBFG/ZeitkarteAllaussagen.lean` ergänzt, das 259 Cent (Modell 0) gegen die genaue Rechnung (50) zeigt, Nullgrenze 260 gegen 251 im Docstring. |
 | Klasse 3.2, Fristende über `plusMonate` | Vorbestehende, im Kopf offengelegte Lesart; nicht geändert. Steht unter „Offene Fragen“ im PR-Text. |
-| Klasse 4, 1 bis 7 | Zur Kenntnis genommen, nicht geändert (Docstrings und Modultabellen bleiben; keine falsche Aussage). |
+| Klasse 4.1, Entfaltungen als Schlüsselsatz | Modultabellen: `grenze_wien` durch `nie_frei_in_vier_laendern`, `unaufgefordert_gdw_ab_sechs_monate` durch `bagatell_null_oder_mindestens_400` ersetzt; beide Entfaltungen im Docstring und im Befund als ausgewiesen gekennzeichnet, mit Verweis auf `ab_sechs_monaten_keine_bagatellgrenze` (zugleich 4.6). |
+| Klasse 4.2, Vorlage-Fall | Eigener Satz `zustimmung_bei_vorlage_fehlt` (an jedem Stichtag, ohne Annahme zum Fristende) mit Beispiel am Tag der Vorlage. |
+| Klasse 4.4, `frage_elf_quadratmeter` | Antwort umformuliert: die übrigen fünf Länder stehen im Nein-Teil. |
+| Dazu (Schlussdurchsicht) | Modulkopf von `Bauordnung/GartenhausGrenzen.lean` und `site/befunde.md`: „kein Land mit Antwort“ statt „kein Land“, Burgenland über 20 m² als `none` genannt (wie der Klasse-2-Fund). |
+| Klasse 4.3, 4.5, 4.7 | Zur Kenntnis genommen, nicht geändert (schwächer als das Modell oder Darstellung; keine falsche Aussage). |

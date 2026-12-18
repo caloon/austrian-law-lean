@@ -363,6 +363,19 @@ example :
     ausgang { mustereinreichung with zustimmungBeiFristende := false } ⟨2027, 6, 14⟩ = .schwebend := by
   decide
 
+/-- **Satz (Zustimmung fehlt schon bei der Vorlage):** Fehlt die Zustimmung des Grundeigentümers bei der Vorlage, ist die
+    Einreichung ohne rechtskräftige Untersagung oder Versagung an **jedem** Stichtag `unvollstaendig`, auch vor dem Ende des
+    dreimonatigen Zeitraums (Analogie zu VwGH 2006/05/0265 wie oben). *Ausgewiesen:* folgt aus den ersten Zeilen von `ausgang`. -/
+theorem zustimmung_bei_vorlage_fehlt (e : Einreichung) (stichtag : Datum)
+    (hu : e.untersagt = false) (hv : e.einwendungen ≠ .versagung) (h : e.zustimmungBeiVorlage = false) :
+    ausgang e stichtag = .unvollstaendig := by
+  have hv' : (e.einwendungen = .versagung) = False := by simp [hv]
+  simp [ausgang, hu, hv', h]
+
+/-- Beispiel dazu: ohne Zustimmung bei der Vorlage schon am Tag der Vorlage (15. 3. 2027) unvollständig. -/
+example : ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 3, 15⟩ = .unvollstaendig :=
+  zustimmung_bei_vorlage_fehlt _ _ rfl (by decide) rfl
+
 /-- **Satz (vor dem Fristende noch offen, Vereinfachung zu VwGH 2006/05/0265):** Vor dem Ende des dreimonatigen Zeitraums
     ist die Einreichung, deren Zustimmung bei der Vorlage vorlag, nicht schon wegen einer am Ende fehlenden Zustimmung
     `unvollstaendig`, sondern `schwebend` (ohne Untersagung, Versagung und solange sie wirksam ist, ohne Baubeginn). Für
