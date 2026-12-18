@@ -11,7 +11,7 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
 ## Was bewiesen ist (Aussagen mit `∀`)
 
 * **Der Status des Rücktritts ist für jede Eingabe genau beschrieben** (`status_ausgeschlossen_gdw`, `status_fristLaeuftNicht_gdw`,
-  `status_rechtzeitig_gdw`, `status_verfristet_gdw`): ausgeschlossen heißt ausgenommen nach Abs 7; die Frist läuft nicht, wenn die
+  `status_rechtzeitig_gdw`, `status_verfristet_gdw`; ausgewiesen: sie entfalten die Definition `status`): ausgeschlossen heißt ausgenommen nach Abs 7; die Frist läuft nicht, wenn die
   Informationen fehlen und das Recht nicht nach Abs 5 erloschen ist; rechtzeitig heißt Absendung spätestens am 14. bzw. 30. Tag nach
   dem späteren der beiden Tage (Vertrag, Informationen); sonst verfristet.
 * **Der letzte Tag der Frist, scharf für jeden Beginn** (`rechtzeitig_am_letzten_tag`, `verfristet_am_tag_danach`): für jeden Beginntag
@@ -28,8 +28,9 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
   Eine Kündigung des Verbrauchers zu einem Termin vor dem dritten Jahrestag ist für jeden Beginn unzulässig (ersetzt die vier Beispiele
   in `verbraucher_nicht_vor_drei_jahren`).
 * **§ 96** (`kuendigungNachFall_gdw`, `kuendigungNachFall_letzter_tag`, `kuendigungNachFall_tag_danach`, `wirkung_versicherer_28_bis_31`):
-  die Frist von einem Monat endet für jeden Abschluss am Tag `plusMonate verh 1` (einschließlich), ein Tag später ist die Kündigung unzulässig; die Kündigung des
-  Versicherers kann frühestens 28 bis 31 Tage nach der Erklärung wirken: der früheste Wirkungstag liegt so (`Datum.monatsfrist_laenge`).
+  die Frist von einem Monat endet für jeden Abschluss am Tag `plusMonate verh 1` (einschließlich), ein Tag später ist die Kündigung unzulässig; das
+  rechnerische Ende der Kündigungsfrist des Versicherers (der Tag, den `fruehesteWirkungVersicherer` liefert) liegt 28 bis 31 Tage nach der Erklärung
+  (`Datum.monatsfrist_laenge`). Ob die Kündigung an diesem Tag oder erst mit seinem Ablauf, also am Folgetag, wirkt, sagt § 96 Abs 2 Satz 2 nicht.
 
 ## Grenzen des Modells (Gegenbeispiele, keine Aussagen über das Gesetz)
 
@@ -44,7 +45,8 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
 ## Rechtsprechung
 
 Keine eigene. Die Rechtsprechung zu § 5c und § 8 VersVG steht im Kopf von `Beendigung` (keine Treffer zu § 5c, RS0130859 zu § 8 betrifft den
-Widerruf einer Kündigung und ist nicht modelliert). Die Sätze dieses Moduls sind Aussagen über das Modell, keine Rechtsprechungssätze.
+Widerruf einer Kündigung und ist nicht modelliert). Zu § 96 VersVG ist Rechtsprechung nicht abgefragt; die Sätze zu § 96 rechnen nur die Monatsfristen
+des Wortlauts nach. Die Sätze dieses Moduls sind Aussagen über das Modell, keine Rechtsprechungssätze.
 
 ## Befunde
 
@@ -65,7 +67,7 @@ Verschiebung von Fristenden nach § 903 ABGB, Widerruf einer Kündigung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5c, 8, 96 VersVG (Ergänzung zu `VersVG/Beendigung.lean`; Rechtsprechung dort) | `status_rechtzeitig_gdw`, `rechtzeitig_am_letzten_tag`, `erloschen_schlaegt_fehlende_information`, `verbraucher_termin_nicht_vor_drei_jahren`, `verbraucher_modellgrenze_103_jahre`, `kuendigungNachFall_tag_danach`, `wirkung_versicherer_28_bis_31`
+-- Modultabelle: §§ 5c, 8, 96 VersVG (Ergänzung zu `VersVG/Beendigung.lean`; Rechtsprechung dort) | `rechtzeitig_am_letzten_tag`, `erloschen_schlaegt_fehlende_information`, `verbraucher_termin_nicht_vor_drei_jahren`, `verbraucher_modellgrenze_103_jahre`, `kuendigungNachFall_tag_danach`, `wirkung_versicherer_28_bis_31`
 
 namespace AustrianLawLean.VersVG.BeendigungAllaussagen
 
@@ -88,7 +90,7 @@ theorem status_ausgeschlossen_gdw (r : Ruecktritt) : status r = .ausgeschlossen 
     · split <;> (try split) <;> simp_all
 
 /-- Die Frist läuft genau dann (noch) nicht, wenn kein Ausschluss nach Abs 7, kein Erlöschen nach Abs 5 und noch nicht alle
-    Informationen erhalten sind. -/
+    Informationen erhalten sind (ausgewiesen: entfaltet die Definition `status`). -/
 theorem status_fristLaeuftNicht_gdw (r : Ruecktritt) :
     status r = .fristLaeuftNicht ↔
       r.ausgenommen = false ∧ erloschen r = false ∧ r.informationenVollstaendig = none := by
@@ -97,7 +99,7 @@ theorem status_fristLaeuftNicht_gdw (r : Ruecktritt) :
     simp <;> split <;> simp_all
 
 /-- Rechtzeitig heißt: nicht ausgenommen, nicht erloschen, Informationen erhalten und Absendung spätestens am 14. (Lebensversicherung:
-    30.) Tag nach dem späteren der Tage Vertragsabschluss und Informationen (§ 5c Abs 1, 2, 4). -/
+    30.) Tag nach dem späteren der Tage Vertragsabschluss und Informationen (§ 5c Abs 1, 2, 4; ausgewiesen: entfaltet die Definition `status`). -/
 theorem status_rechtzeitig_gdw (r : Ruecktritt) :
     status r = .rechtzeitig ↔
       r.ausgenommen = false ∧ erloschen r = false ∧
@@ -108,7 +110,7 @@ theorem status_rechtzeitig_gdw (r : Ruecktritt) :
     simp
 
 /-- Verfristet heißt: nicht ausgenommen und entweder nach Abs 5 erloschen oder Informationen erhalten und die Absendung nach dem
-    letzten Tag der Frist. -/
+    letzten Tag der Frist (ausgewiesen: entfaltet die Definition `status`). -/
 theorem status_verfristet_gdw (r : Ruecktritt) :
     status r = .verfristet ↔
       r.ausgenommen = false ∧
@@ -204,7 +206,7 @@ theorem lebensversicherung_bleibt_rechtzeitig (r : Ruecktritt) (hl : r.lebensver
   tag_omega
 
 /-- Das Erlöschen nach Abs 5: genau dann, wenn Schein samt Belehrung zugegangen ist und die Erklärung nach Ablauf eines Monats danach
-    abgesendet wurde. -/
+    abgesendet wurde (ausgewiesen: entfaltet die Definition `erloschen`; dass auch hier die Absendung zählt, ist die Lesart von `Beendigung`). -/
 theorem erloschen_gdw (r : Ruecktritt) :
     erloschen r = true ↔
       ∃ z, r.scheinMitBelehrung = some z ∧ (plusMonate z 1).toTag < r.abgesendet.toTag := by
@@ -218,7 +220,7 @@ theorem erloschen_schlaegt_fehlende_information (r : Ruecktritt) (h7 : r.ausgeno
   rw [status_verfristet_gdw]
   exact ⟨h7, Or.inl he⟩
 
-/-- Jeder mögliche Rücktritt liegt, wenn Schein samt Belehrung zugegangen ist, spätestens einen Monat danach (Abs 5, für jeden Fall; die Voraussetzung `h7` ist ohnehin erfüllt, da ein Ausschluss nie „möglich“ ist, sie dient der Klarheit). -/
+/-- Jeder mögliche Rücktritt liegt, wenn Schein samt Belehrung zugegangen ist, spätestens einen Monat danach (Abs 5, für jeden Fall; die Voraussetzung `h7` folgt schon aus `hm`, da ein Ausschluss nie „möglich“ ist; der Beweis verwendet sie). -/
 theorem moeglich_bis_erloschen (r : Ruecktritt) (z : Datum) (hz : r.scheinMitBelehrung = some z)
     (h7 : r.ausgenommen = false) (hm : moeglich (status r) = true) :
     r.abgesendet.toTag ≤ (plusMonate z 1).toTag := by
@@ -257,7 +259,7 @@ theorem verzicht_gdw (m : Nat) : verzichtZulaessig m = true ↔ m ≤ 24 := by
 
 /-- § 8 Abs 3 Satz 1: Die Kündigung des Verbrauchers ist genau dann zulässig, wenn er Verbraucher ist, die Laufzeit über 36 Monate beträgt, der Termin
     einer der Jahrestage ist (der dritte bis einschließlich 102., Modellgrenze, siehe `verbraucher_modellgrenze_103_jahre`) und die Erklärung
-    mindestens einen Monat davor liegt. -/
+    mindestens einen Monat davor liegt (ausgewiesen: entfaltet die Definition). -/
 theorem verbraucherKuendigung_gdw (v : Bool) (l : Nat) (beginn termin erkl : Datum) :
     verbraucherKuendigungZulaessig v l beginn termin erkl = true ↔
       v = true ∧ 36 < l ∧ (∃ n, n < 100 ∧ (plusMonate beginn (12 * (n + 3))).toTag = termin.toTag) ∧
@@ -332,8 +334,9 @@ theorem kuendigungNachFall_tag_danach (verh a : Datum) (ha : a.toTag = (plusMona
   · rw [kuendigungNachFall_gdw] at h
     tag_omega
 
-/-- Die Kündigung des Versicherers wirkt für jede Erklärung (gültiges Datum ab 2000) der früheste Wirkungstag liegt 28 bis 31 Tage danach (§ 96 Abs 2 Satz 2:
-    „Kündigungsfrist von einem Monat“; rechnerisches Ende, ohne Verschiebung). -/
+/-- Für jede Erklärung der Kündigung durch den Versicherer (gültiges Datum ab 2000) liegt der Tag, den `fruehesteWirkungVersicherer` liefert, 28 bis 31 Tage
+    nach der Erklärung (§ 96 Abs 2 Satz 2: „Kündigungsfrist von einem Monat“; rechnerisches Ende der Frist, ohne Verschiebung). Ob die Kündigung an diesem
+    Tag oder erst am Folgetag wirkt, lässt der Wortlaut offen; der Satz sagt nur, wo das rechnerische Fristende liegt. -/
 theorem wirkung_versicherer_28_bis_31 (erkl : Datum) (hd : erkl.gueltig = true) (h2000 : 2000 ≤ erkl.jahr) :
     erkl.toTag + 28 ≤ fruehesteWirkungVersicherer erkl ∧ fruehesteWirkungVersicherer erkl ≤ erkl.toTag + 31 :=
   Grundlagen.Datum.monatsfrist_laenge erkl hd h2000

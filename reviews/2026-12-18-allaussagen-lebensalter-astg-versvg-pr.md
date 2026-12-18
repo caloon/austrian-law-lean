@@ -191,4 +191,14 @@ Fix: im Docstring „(Anwendung von `lt_iff_le_folgetag` auf die Definition)“.
 | A2 | 3 | Annahme „Ende des dritten Jahres = Jahrestag“ steht unter dem Befund und in der Antwort; Ergebnis der Frage hängt nicht davon ab; bleibt als gekennzeichnete Lesart |
 | A4 / B2 | 3 | FSG-Befund: „kann großzügiger sein“ statt „großzügiger“ |
 | B4 | 3 | Lebensalter-Befund nennt die zivilrechtliche Lesart und verweist auf die Spannungen im Modulkopf |
-| A3, A5, A6, A7 bis A10, B5 bis B10 | 3/4 | nicht geändert: Formulierungs- und Kennzeichnungsfragen ohne Einfluss auf Ergebnis oder Aussage; im PR-Text unter offenen Punkten genannt |
+| A5, A6, B2, A4 | 3 | FSG-Teil aus dem Beitrag genommen (siehe Kopf); die Abfrage der Rechtsprechung zu § 30a Abs 4 FSG steht noch aus |
+| A2 (Nachtrag) | 3 | Antwort sagt jetzt „nach der Annahme des Modells ist der erste Termin …“ |
+| A3, B9 | 3/4 | Docstring von `wirkung_versicherer_28_bis_31` und Modulkopf neu gefasst: der Satz sagt, wo das rechnerische Fristende liegt; ob die Kündigung an diesem Tag oder am Folgetag wirkt, ist als offen genannt |
+| A7, B8 | 4 | `loeschlage_sicher`: Satz vervollständigt („abhängen“), belegte Ausgänge nur am 1096. Tag genannt |
+| A8, B7 | 4 | Docstring von `verstaendigung_vor_ergebnisfrist` in Annahme, Herkunft und Aussage geteilt |
+| A9 | 4 | `frage_loeschung_spaetestens`: Frage ohne „darf“ als Ja-Nein-Frage neu gefasst (Antworten beginnen mit Ja, Nein oder Offen) |
+| A10 | 4 | `frage_ruecktritt_ohne_bedingungen`: rechnerische Monatsfrist genannt; außerdem (Endprüfung) als Lesart von `VersVG.Beendigung` genannt, dass auch für das Erlöschen nach Abs 5 der Tag der Absendung zählt; das Nein zum 10. März hängt davon nicht ab |
+| B5 | 4 | `status_fristLaeuftNicht_gdw`, `status_rechtzeitig_gdw`, `status_verfristet_gdw`, `erloschen_gdw`, `verbraucherKuendigung_gdw` als „ausgewiesen“ gekennzeichnet, `status_rechtzeitig_gdw` aus der Modultabelle genommen, Kopf entsprechend |
+| B6 | 4 | Docstring von `moeglich_bis_erloschen`: `h7` folgt aus `hm`, der Beweis verwendet sie |
+| B10 | 4 | Docstring von `nach_ablauf_gdw_folgetag`: als Anwendung von `lt_iff_le_folgetag` auf die Definition ausgewiesen |
+| (Endprüfung) | 4 | VersVG-Kopf, Abschnitt Rechtsprechung: zu § 96 VersVG nicht abgefragt, die Sätze rechnen nur die Monatsfristen des Wortlauts nach |

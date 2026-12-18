@@ -137,8 +137,8 @@ theorem loeschlage_gdw (m h : Datum)
 
 /-- **Satz (sichere Bereiche der Lage, § 8 Abs 2 Satz 2):** Für jede gültige Mitteilung ab 2000 und jeden Tag `h`, gezählt in Tagen
     nach dem Tag der Mitteilung: Bis 1095 Tage danach ist die Löschung noch nicht fällig; von 1097 bis 1184 Tagen danach ist sie im
-    Zeitraum; nach mehr als 1188 Tagen ist sie überfällig. Dazwischen kann die Lage vom Datum der Mitteilung ab
-    (`loeschlage_band_beispiele`). -/
+    Zeitraum; nach mehr als 1188 Tagen ist sie überfällig. Dazwischen kann die Lage vom Datum der Mitteilung abhängen
+    (`loeschlage_band_beispiele`; beide Ausgänge sind dort nur für den 1096. Tag belegt). -/
 theorem loeschlage_sicher (m h : Datum) (hd : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) :
     (Datum.toTag h ≤ Datum.toTag m + 1095 → loeschlage m h = .nochNichtFaellig) ∧
     (Datum.toTag m + 1097 ≤ Datum.toTag h → Datum.toTag h ≤ Datum.toTag m + 1184 → loeschlage m h = .imZeitraum) ∧
@@ -235,8 +235,9 @@ theorem ablehnbar_spaeteres_vorbringen (v v' e : Datum) (m : Nat) (hv : v.guelti
 
 /-! ## § 6 Abs 7 und § 14: Abstand der beiden Fristenden -/
 
-/-- **Satz (ausgewiesen: Folgerung aus `Verfahren.verstaendigung_gdw` und `Verfahren.mitteilung_rechtzeitig_gdw`; der 69-Tage-Teil gilt ohne die Voraussetzung) (Anwendung auf beide Fristen bei gleichem Beginn; Annahme: Eingang der vollständigen Unterlagen und Eingang der vollständigen
-    Beschwerde fallen auf denselben Tag):** Ist die Verständigung über die Ablehnung nach § 6 Abs 7 feststehend rechtzeitig
+/-- **Satz (beide Fristen bei gleichem Beginn):** Annahme: Der Eingang der vollständigen Unterlagen (§ 6 Abs 7) und der Eingang der vollständigen
+    Beschwerde (§ 14 Abs 1) fallen auf denselben Tag `eingang`. Ausgewiesen: Der Satz folgt aus `Verfahren.verstaendigung_gdw` und
+    `Verfahren.mitteilung_rechtzeitig_gdw`; der Teil über die 69 Tage gilt auch ohne die Voraussetzung `h`. Ist die Verständigung über die Ablehnung nach § 6 Abs 7 feststehend rechtzeitig
     (`Verfahren.verstaendigung_gdw`), dann ist eine Mitteilung am selben Tag auch nach § 14 Abs 1 feststehend rechtzeitig, mit jeder Verlängerung und
     jeder Wertung zu „hochkomplex“ (`Verfahren.mitteilung_rechtzeitig_gdw`); die rechnerischen Fristenden liegen 69 Tage auseinander (drei Wochen
     gegenüber 90 Tagen). -/

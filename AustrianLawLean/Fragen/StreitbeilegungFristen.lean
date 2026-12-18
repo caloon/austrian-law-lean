@@ -27,10 +27,10 @@ theorem frage_einreichfrist_365_tage :
   refine ⟨fun m => VerfahrenAllaussagen.nicht_ablehnbar_binnen_365_tagen _ _ m hd (by decide) (by decide +kernel), ?_⟩
   exact (VerfahrenAllaussagen.ablehnbar_zwoelf_monate_nach_366 _ _ hd (by decide)).2 (by decide +kernel)
 
-/-- **Frage:** Die Schlichtungsstelle hat mir am 15. März 2027 das Ergebnis meines Verfahrens mitgeteilt und darf meine Daten nach drei
-    Jahren löschen. Ab wann muss sie spätestens gelöscht haben?
-    **Antwort:** Die Löschung ist in einem Zeitraum von drei Monaten nach Ablauf von drei Jahren ab der Mitteilung vorzunehmen (§ 8 Abs 2
-    AStG). Nach der Rechnung des Modells läuft das dritte Jahr am 15. März 2030 ab, der Zeitraum geht vom 16. März bis 15. Juni 2030; ab dem
+/-- **Frage:** Die Schlichtungsstelle hat mir am 15. März 2027 das Ergebnis meines Verfahrens mitgeteilt. Ist die Löschung meiner Daten
+    am 16. Juni 2030 überfällig?
+    **Antwort:** Ja, im Modell. Die Löschung ist in einem Zeitraum von drei Monaten nach Ablauf von drei Jahren ab der Mitteilung vorzunehmen (§ 8 Abs 2
+    AStG). Nach der Rechnung des Modells (ohne Verschiebung über freie Tage; der 15. Juni 2030 ist ein Samstag) läuft das dritte Jahr am 15. März 2030 ab, der Zeitraum geht vom 16. März bis 15. Juni 2030; ab dem
     16. Juni 2030 ist die Löschung überfällig. Allgemein ist die Löschung bei jeder gültigen Mitteilung ab 2000 spätestens nach mehr als 1188 Tagen überfällig, wann genau, hängt vom
     Datum ab. Ob die Stelle früher löschen darf, sagt der Satz nicht. -/
 theorem frage_loeschung_spaetestens :

@@ -492,7 +492,8 @@ theorem lebensalter_hoechstens_ein_jahr_je_tag (geb stichtag : Datum)
 
 /-- Die Ablaufregel (OGH RS0103987, `vollendetNachAblauf`) ist die zivilrechtliche Regel, um einen Tag
     verschoben: Das `n`-te Lebensjahr gilt nach Ablauf des Geburtstags genau dann als vollendet, wenn der
-    Folgetag des `n`-ten Geburtstags am oder vor dem Stichtag liegt (für gültige Daten). -/
+    Folgetag des `n`-ten Geburtstags am oder vor dem Stichtag liegt (für gültige Daten; ausgewiesen: `lt_iff_le_folgetag`, angewandt auf die
+    Definition `vollendetNachAblauf`). -/
 theorem nach_ablauf_gdw_folgetag (geb stichtag : Datum) (n : Nat)
     (hgeb : geb.gueltig = true) (hs : stichtag.gueltig = true) :
     vollendetNachAblauf geb stichtag n = true ↔

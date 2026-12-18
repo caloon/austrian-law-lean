@@ -14,8 +14,10 @@ open AustrianLawLean.VersVG.Beendigung
 /-- **Frage:** Ich habe am 20. Jänner 2026 den Versicherungsschein samt ordnungsgemäßer Rücktrittsbelehrung bekommen, die Versicherungsbedingungen
     habe ich bis heute nicht erhalten. Kann ich am 10. März 2026 noch (mit Absendung der Erklärung an diesem Tag) vom Vertrag zurücktreten? **Antwort:** Nein: Das Rücktrittsrecht erlischt spätestens einen
     Monat nach Zugang des Versicherungsscheins einschließlich einer Belehrung (§ 5c Abs 5 VersVG), auch wenn die 14-Tage-Frist wegen der fehlenden
-    Bedingungen nie zu laufen begann. Am 20. Februar 2026 wäre es noch gegangen. Annahme: Die Belehrung war ordnungsgemäß (Abs 3 letzter Satz); der Vertrag
-    ist kein Großrisiko und nicht im Fernabsatz geschlossen (Abs 7). -/
+    Bedingungen nie zu laufen begann. Im Modell wäre es am 20. Februar 2026 noch gegangen. Annahmen: Die Belehrung war ordnungsgemäß (Abs 3 letzter Satz); der Vertrag
+    ist kein Großrisiko und nicht im Fernabsatz geschlossen (Abs 7); der Monat des Abs 5 wird rechnerisch (`plusMonate`, ohne Verschiebung bei einem freien Tag)
+    gerechnet, und wie für die Frist nach Abs 4 zählt auch für das Erlöschen der Tag der Absendung (Lesart des Moduls `VersVG.Beendigung`; Abs 5 sagt das nicht
+    ausdrücklich). Das Nein zum 10. März hängt von den beiden letzten Annahmen nicht ab. -/
 theorem frage_ruecktritt_ohne_bedingungen :
     let r : Ruecktritt :=
       { zustandegekommen := ⟨2026, 1, 5⟩, scheinMitBelehrung := some ⟨2026, 1, 20⟩, abgesendet := ⟨2026, 3, 10⟩ }
@@ -24,7 +26,7 @@ theorem frage_ruecktritt_ohne_bedingungen :
 
 /-- **Frage:** Ich bin Verbraucher und habe am 1. März 2026 eine Versicherung auf fünf Jahre abgeschlossen. Kann ich sie zum 1. März 2028 kündigen? **Antwort:**
     Nein: Ein Verbraucher kann einen Vertrag, den er für mehr als drei Jahre eingegangen ist, zum Ende des dritten Jahres oder jedes darauffolgenden Jahres mit einer
-    Frist von einem Monat kündigen (§ 8 Abs 3 Satz 1 VersVG); der erste Termin ist der 1. März 2029 (Erklärung spätestens am 1. Februar 2029),
+    Frist von einem Monat kündigen (§ 8 Abs 3 Satz 1 VersVG); nach der Annahme des Modells ist der erste Termin der 1. März 2029 (Erklärung spätestens am 1. Februar 2029),
     für jeden Beginn nie vor dem dritten Jahrestag (`VersVG.BeendigungAllaussagen.verbraucher_termin_nicht_vor_drei_jahren`). Annahmen des Modells: „Ende des dritten Jahres“ ist der dritte
     Jahrestag des Versicherungsbeginns (gültiges Datum ab 2000), und die Monatsfrist wird rechnerisch (`plusMonate`, ohne Verschiebung) gerechnet. -/
 theorem frage_verbraucher_kuendigung_zwei_jahre :
