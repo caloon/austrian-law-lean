@@ -15,7 +15,7 @@ Wortlaut (aus dem Modul `Hinterbliebenenrente`, dort gegen das RIS geprüft):
 
 * **Kürzung für beliebig viele Renten (`kuerzung_summe_hoechstens`):** Für jede Liste von Renten, deren Summe das Höchstausmaß übersteigt,
   ist die Summe der gekürzten Renten nicht höher als das Höchstausmaß. `Hinterbliebenenrente.kuerzung_innerhalb_hoechstausmass` zeigt das nur für zwei Renten.
-* **Rundungsverlust scharf (`kuerzung_verlust_hoechstens`, `verlust_zwei_erreicht`, `verlust_drei_erreicht`):** Übersteigt die Summe von `n` Renten das Höchstausmaß, bleibt die Summe der
+* **Rundungsverlust höchstens `n - 1` Cent, scharf für n = 2 und 3 (`kuerzung_verlust_hoechstens`, `verlust_zwei_erreicht`, `verlust_drei_erreicht`):** Übersteigt die Summe von `n` Renten das Höchstausmaß, bleibt die Summe der
   gekürzten Renten um höchstens `n - 1` Cent unter dem Höchstausmaß. Das gilt unter der Lesart des Modells, dass jede gekürzte Rente auf Cent abgerundet wird
   (der Wortlaut „verhältnismäßig“ sagt nichts zur Rundung); die Schranke ist nur für zwei und drei Renten (mit Ein-Cent-Beträgen, ohne Bezug zu §§ 112, 115) als erreicht gezeigt, nicht für allgemeines `n`.
 * **Kürzung ordnungstreu (`gekuerzt_mono`):** Eine höhere Rente bleibt auch nach der Kürzung nicht niedriger als eine geringere (Lesart der Abrundung).
@@ -90,7 +90,7 @@ theorem kuerzung_summe_hoechstens (l : List Nat) (hoechst : Nat) (hgr : hoechst 
   exact Nat.le_of_mul_le_mul_left h3 hs
 
 /-- § 116 Satz 3 (Lesart: Abrundung): Bei `n` Renten, deren Summe das Höchstausmaß übersteigt, bleibt die Summe der gekürzten Renten um
-    höchstens `n - 1` Cent unter dem Höchstausmaß (der Wortlaut sagt nichts zur Rundung; die Schranke ist scharf: `verlust_zwei_erreicht`, `verlust_drei_erreicht`). -/
+    höchstens `n - 1` Cent unter dem Höchstausmaß (der Wortlaut sagt nichts zur Rundung; die Schranke ist für n = 2 und n = 3 erreicht: `verlust_zwei_erreicht`, `verlust_drei_erreicht`; für größeres n nicht gezeigt). -/
 theorem kuerzung_verlust_hoechstens (l : List Nat) (hoechst : Nat) (hgr : hoechst < l.sum) :
     hoechst + 1 ≤ (l.map (gekuerzt hoechst l.sum)).sum + l.length := by
   have hs : 0 < l.sum := by omega

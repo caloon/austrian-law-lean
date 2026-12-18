@@ -50,7 +50,7 @@ kundgemachten Aufwertungszahl.)
 * **Aufwertung ohne Rückgang (`hbgFolgejahr_nie_kleiner`, `hbgFolgejahr_sinkt_gdw`):** Bei einer Aufwertungszahl von mindestens 1,000
   sinkt die Höchstbeitragsgrundlage nie. Allgemein sinkt sie genau dann, wenn `vorjahr * az + 500 < vorjahr * 1000` gilt; für 231 Euro
   also genau bei einer Aufwertungszahl von höchstens 0,997 (`hbgFolgejahr_231_sinkt_gdw`).
-* **Der Zuschlag 2027 hält 231 Euro bei Aufwertungszahlen von 0,977 bis 0,997 (`hbg2027_unter_231_gdw`):** Ohne Zuschlag sänke die
+* **Der Zuschlag 2027 hält die Grenze bei mindestens 231 Euro bei Aufwertungszahlen von 0,977 bis 0,997 (`hbg2027_unter_231_gdw`):** Ohne Zuschlag sänke die
   Höchstbeitragsgrundlage dort unter 231 Euro (`hbgFolgejahr_231_sinkt_gdw`); mit Zuschlag liegt sie erst bei einer Aufwertungszahl
   2027 von höchstens 0,976 unter den 231 Euro von 2026.
 * **2028: ein bis zwei Euro mehr als nach der alten Regel (`hbg2028_gegen_alte_regel`)** und bei Aufwertungszahl mindestens 1,000
@@ -132,7 +132,7 @@ theorem hbgFolgejahr_231_sinkt_gdw (az : Nat) (h : az ≤ 1000) :
 example : hbgFolgejahrEuro 231 997 = 230 ∧ hbgFolgejahrEuro 231 998 = 231 := by decide
 
 /-- § 108 Abs 3 Satz 1 ab 1. Jänner 2027: Die Höchstbeitragsgrundlage 2027 liegt unter den 231 Euro von 2026 genau dann, wenn die
-    Aufwertungszahl 2027 höchstens 0,976 beträgt (der Zuschlag von 5 Euro hält sie bei 0,977 bis 0,997 auf 231 Euro, wo sie ohne Zuschlag sänke). -/
+    Aufwertungszahl 2027 höchstens 0,976 beträgt (der Zuschlag von 5 Euro hält sie bei 0,977 bis 0,997 bei mindestens 231 Euro, wo sie ohne Zuschlag sänke). -/
 theorem hbg2027_unter_231_gdw (az : Nat) : hbg2027Euro az < 231 ↔ az ≤ 976 := by
   unfold hbg2027Euro
   rw [Nat.div_lt_iff_lt_mul (by omega)]
