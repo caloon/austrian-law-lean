@@ -49,7 +49,8 @@ theorem wirksamZum_ist_frueheste (r : Regel) (e t : Nat) (ht : istTermin r t = t
   split <;> omega
 
 /-- § 15 Abs 1 KSchG, „unter Einhaltung einer zweimonatigen Frist zum Ablauf des ersten Jahres“: Die Kündigung wirkt genau dann
-    zum ersten Termin, wenn die Frist bis dahin eingehalten ist; sonst liegt der Zeitpunkt nach dem ersten Termin. -/
+    zum ersten Termin, wenn die Frist bis dahin eingehalten ist; sonst liegt der Zeitpunkt (zusammen mit `wirksam_zum_ist_termin`)
+    nach dem ersten Termin. -/
 theorem rechtzeitig_gdw (r : Regel) (e : Nat) :
     wirksamZum r e = r.ersterTermin ↔ e + r.frist ≤ r.ersterTermin := by
   unfold wirksamZum
@@ -84,8 +85,8 @@ theorem wirksamZum_mono_frist (t f f' e : Nat) (h : f ≤ f') :
   simp only
   split <;> split <;> omega
 
-/-- Ist der erste Termin einer Regel höchstens Monat 12 und liegt Monat 12 auf ihrem Halbjahresraster, ist die
-    Frist höchstens zwei Monate (also erster Termin 0, 6 oder 12), so wirkt jede Kündigung nie später als nach der
+/-- Ist der erste Termin einer Regel höchstens Monat 12 und liegt Monat 12 auf ihrem Halbjahresraster (erster Termin
+    also 0, 6 oder 12) und ist die Frist höchstens zwei Monate, so wirkt jede Kündigung nie später als nach der
     gesetzlichen Regel (Abs 1): Das Raster von Abs 1 liegt in dem der Vereinbarung. -/
 theorem abs1_raster_nicht_schlechter (r : Regel) (h1 : r.ersterTermin ≤ 12)
     (h2 : (12 - r.ersterTermin) % 6 = 0) (h3 : r.frist ≤ 2) (e : Nat) :
@@ -103,8 +104,8 @@ theorem abs1_raster_nicht_schlechter (r : Regel) (h1 : r.ersterTermin ≤ 12)
 
 /-- Grenze des Modells: `vereinbarungWirksam` vergleicht Termin und Frist nur einzeln mit Abs 1. Die Regel mit erstem
     Termin im Monat 11 und Frist 2 gilt als wirksam, lässt eine Kündigung im Monat 10 aber erst zum Monat 17
-    wirken, die gesetzliche Regel zum Monat 12 (Gegenbeispiel zu einer Umkehrung von `abs1_raster_nicht_schlechter`
-    ohne die Rasterbedingung). Das ist keine Aussage darüber, ob die Vereinbarung nach § 2 Abs 2 KSchG
+    wirken, die gesetzliche Regel zum Monat 12 (Gegenbeispiel zu `abs1_raster_nicht_schlechter`
+    ohne die Rasterbedingung `h2`). Das ist keine Aussage darüber, ob die Vereinbarung nach § 2 Abs 2 KSchG
     zum Nachteil des Verbrauchers abweicht. -/
 theorem vereinbarung_raster_verschoben :
     vereinbarungWirksam false false { ersterTermin := 11, frist := 2 } = true ∧

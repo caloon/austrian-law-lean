@@ -40,26 +40,31 @@ triftiger Grund), nicht für das ganze Gesetz.
   `abgabeVerboten_alter_antiton`); ein ausgehverbotener Aufenthalt bleibt es, wenn man ihn bei
   gleichen Umständen jünger denkt (`aufenthaltErlaubt_alter_monoton`). Bei den Stoffverboten folgt das
   aus dem Wortlaut der Altersgrenzen (§ 12 Abs 1 bis 3), bei den Ausgehzeiten aus der Schachtelung der
-  Zeiträume (§ 8 Abs 1 lit a und b).
+  Zeiträume (§ 8 Abs 1 lit a und b). Die Ausnahme minderjähriger Aufsichtspersonen (§ 4 Abs 2) hängt selbst vom
+  Alter des Kindes ab und steht nicht in `aufenthaltErlaubt`; für sie gilt diese Monotonie nicht ohne Weiteres.
+  Verheiratete Jugendliche und Präsenz-, Ausbildungs- oder Zivildiener (§ 3 Abs 1) sind nicht modelliert.
 * **Die Abgabe folgt dem Konsumverbot ohne Heilzweck (Modellaussage über zwei Hilfsdefinitionen):** Das
   Modell verbietet die Abgabe (§ 12 Abs 5) genau dann, wenn `stoffVerboten` dem jungen Menschen ohne
   ärztliche Anordnung die Handlung verbietet (`abgabeVerboten_gdw_stoffVerboten`; gleiche Lücke bei der
-  Promillegrenze, s. u.). Der Satz zeigt nur, dass die beiden Definitionen übereinstimmen. Der Wortlaut von Abs 5 knüpft an „nach dieser Bestimmung“
-  verbotene Waren an; ob die Abgabe aufgrund ärztlicher Anordnung (etwa durch eine Apotheke)
-  verboten bleibt, ist offen; der Satzbau („nach dieser Bestimmung nicht erwerben … dürfen“) spricht eher dafür, dass sie erlaubt ist, wenn der Erwerb nach Abs 4 Satz 2 erlaubt ist. Das Modell lässt sie dennoch verboten (feste Lesart gegen diesen Satzbau, nicht vom Wortlaut getragen; der Name unten meint nur Konsum und Besitz,
-  `heilzweck_nur_rauschmittel`). In `stoffVerboten` sind Ort und Handlung ohne Einfluss, weil § 12 keine
+  Promillegrenze, s. u.). Der Satz zeigt nur, dass die beiden Definitionen übereinstimmen. Ob die Abgabe aufgrund
+  ärztlicher Anordnung (etwa durch eine Apotheke) verboten bleibt, ist offen: Abs 5 nennt „Rausch- und Suchtmittel und
+  vergleichbare Stoffe sowie sonstige Waren, die Kinder oder Jugendliche nach dieser Bestimmung nicht erwerben, besitzen und
+  konsumieren dürfen“. Bezieht sich der Relativsatz auf alle genannten Waren, ist die Abgabe erlaubt, soweit der Erwerb nach
+  Abs 4 Satz 2 erlaubt ist; bezieht er sich nur auf ‚sonstige Waren‘, bleibt sie verboten. Der Satzbau entscheidet das nicht.
+  Das Modell lässt sie verboten (feste Lesart, `heilzweck_nur_rauschmittel`; der Name meint nur Konsum und Besitz). In `stoffVerboten` sind Ort und Handlung ohne Einfluss, weil § 12 keine
   Ortsbeschränkung nennt (`stoffVerboten_ort_handlung_egal`); die Promillegrenze des Abs 2 Satz 2 trifft
   nur den Konsum und steht außerhalb dieser Funktion.
 * **Die Promillegrenze fehlt in `stoffVerboten` (Grenze des Modells):** Für 16- und 17-Jährige ist
   Bier und Wein nach § 12 Abs 1 nicht verboten (`bierWein_verbot_gdw_unter_16`); die Grenze von
   0,5 Promille aus Abs 2 Satz 2 steht nur in `bierWeinKonsumMitPromilleErlaubt`. Wer nur
   `stoffVerboten` (oder darauf aufbauend `Jugendschutz.darf`) liest, erhält für einen 16-Jährigen mit
-  0,5 Promille „nicht verboten“, obwohl Abs 2 Satz 2 es verbietet (`promille_luecke_stoffVerboten`).
+  0,5 Promille ‚nicht verboten‘, obwohl Abs 2 Satz 2 es nach dem Blutwert verbietet (`promille_luecke_stoffVerboten`;
+  die Atemluftgrenze von 0,25 mg/l, die der Wortlaut mit „oder“ danebenstellt, ist nicht modelliert).
   Eine Frage nach Kärnten muss deshalb beide Funktionen kennen.
 * **Grenzminuten (Lesart, nicht Wortlaut):** Das Modell lässt für Kinder 23:00 Uhr und 5:00 Uhr
   sowie für 14- und 15-Jährige 1:00 Uhr und 5:00 Uhr als erlaubte Zeit zu (`Uhrzeit.zwischen`
   schließt beide Grenzen ein, siehe `Grundlagen.Uhrzeit`). Der Wortlaut verbietet den Aufenthalt „von
-  23.00 Uhr bis 5.00 Uhr“; nach seinem Sinn wäre 23:00 Uhr bereits verboten. Die Sätze
+  23.00 Uhr bis 5.00 Uhr“; das „von 23.00 Uhr“ spricht dafür, dass 23:00 Uhr bereits verboten ist. Die Sätze
   `grenzminuten_lesart_kind` und `grenzminuten_lesart_jugendlich` zeigen genau, welche Minuten im Modell
   erlaubt sind, und kennzeichnen sie als Lesart. Ob 5:00 Uhr bereits wieder erlaubt ist, entscheidet
   der Wortlaut ebenfalls nicht („bis 5.00 Uhr“).
@@ -67,7 +72,7 @@ triftiger Grund), nicht für das ganze Gesetz.
   der keine öffentliche Veranstaltung ist, und bei einer Veranstaltung nicht (Abs 2 nennt nur „allgemein
   zugänglichen Orten“; bei einem Straßenfest, das beide Merkmale hat, ist das Modell strenger als der Wortlaut, denn dort ist es auch ein allgemein zugänglicher Ort: Lesart). Gastgewerbebetriebe,
   Buschenschanken und Vereinslokale (Abs 1) bildet das Modell über `allgemeinZugaenglich` ab; ein nicht
-  öffentlich zugängliches Vereinslokal wäre im Modell „immer erlaubt“ (Grenze des Modells) (`grund_wirkungslos_bei_veranstaltung`,
+  öffentlich zugängliches Vereinslokal wäre im Modell ‚immer erlaubt‘ (Grenze des Modells) (`grund_wirkungslos_bei_veranstaltung`,
   `grund_hilft_am_oeffentlichen_ort`).
 
 ## Nicht modelliert
@@ -134,7 +139,7 @@ theorem abgabeVerboten_gdw_stoffVerboten (alter : Nat) (s : Stoff) (h : Handlung
 /-- Bei ärztlicher Anordnung zu Heilzwecken (§ 12 Abs 4 Satz 2) entfällt nur das Verbot für
     Rauschmittel. Die Abgabe bleibt im Modell verboten: Lesart, Abs 5 hat keine ausdrückliche
     Heilzweck-Ausnahme; ob die Abgabe auf ärztliche Anordnung trotz Abs 4 Satz 2 verboten bleibt,
-    ist offen; der Satzbau von Abs 5 („nach dieser Bestimmung nicht erwerben … dürfen“) spricht eher für das Gegenteil, das Modell wählt die strengere Lesart (der zweite Teil des Satzes entfaltet nur die Definition `abgabeVerboten`). Für alle Alter unter 18 und alle Orte. -/
+    ist offen (hängt am Bezug des Relativsatzes in Abs 5, siehe Befunde), das Modell wählt die strengere Lesart (der zweite Teil des Satzes entfaltet nur die Definition `abgabeVerboten`). Für alle Alter unter 18 und alle Orte. -/
 theorem heilzweck_nur_rauschmittel (alter : Nat) (hj : alter < 18) (s : Stoff) (h : Handlung) (o : Ort) :
     stoffVerboten alter s h o true = (if s = .rauschmittel then false else stoffVerboten alter s h o false) ∧
     (s = .rauschmittel → abgabeVerboten alter s o = true) := by
@@ -188,7 +193,7 @@ theorem promille_monoton_alter (a1 a2 bak : Nat) (h : a1 ≤ a2)
 
 /-- **Grenze des Modells (Gegenbeispiel):** Ein 16-Jähriger mit 0,5 Promille (5 Zehntelpromille)
     nimmt Bier: `stoffVerboten` meldet „nicht verboten“ (§ 12 Abs 1 verbietet nur bis 16), die
-    Promillegrenze des Abs 2 Satz 2 verbietet es. Die beiden Funktionen zusammen ergeben die Antwort;
+    Promillegrenze des Abs 2 Satz 2 verbietet es nach dem Blutwert (Atemluftgrenze nicht modelliert). Die beiden Funktionen zusammen ergeben die Antwort;
     `stoffVerboten` allein ist für 16- und 17-Jährige bei Bier und Wein nicht das ganze § 12. -/
 theorem promille_luecke_stoffVerboten :
     stoffVerboten 16 .bierWein .konsumieren Ort.privat false = false ∧
@@ -217,7 +222,7 @@ theorem erlaubteZeit_gdw (a : Nat) (t : Uhrzeit) : erlaubteZeit a t = true ↔
       omega
 
 /-- **Mit dem Alter wird die erlaubte Zeit nicht kürzer, für alle Alter und Uhrzeiten (§ 8 Abs 1,
-    Schachtelung der Zeiträume lit a in lit b):** Ist ein Zeitpunkt für das Alter `a` erlaubt, dann auch
+    Schachtelung der Zeiträume: der von lit b liegt in dem von lit a):** Ist ein Zeitpunkt für das Alter `a` erlaubt, dann auch
     für jedes Alter `b ≥ a`. -/
 theorem erlaubteZeit_alter_monoton (t : Uhrzeit) (a b : Nat) (hab : a ≤ b)
     (h : erlaubteZeit a t = true) : erlaubteZeit b t = true := by
@@ -258,7 +263,7 @@ theorem privat_aufenthalt_immer_erlaubt (x : Aufenthalt) (h1 : x.ort.allgemeinZu
   simp [aufenthaltErlaubt, h1, h2]
 
 /-- **Triftiger Grund (§ 8 Abs 2) bei einer öffentlichen Veranstaltung wirkungslos (Lesart zu „an
-    allgemein zugänglichen Orten“; die Orte „allgemein zugänglich“ und „Veranstaltung“ trennt das Modell):** Ob ein Grund vorliegt, ändert nichts, für jeden Aufenthalt an einer
+    allgemein zugänglichen Orten“; die Orte ‚allgemein zugänglich‘ und ‚Veranstaltung‘ trennt das Modell):** Ob ein Grund vorliegt, ändert nichts, für jeden Aufenthalt an einer
     öffentlichen Veranstaltung. -/
 theorem grund_wirkungslos_bei_veranstaltung (x : Aufenthalt) (g : Bool)
     (hv : x.ort.oeffentlicheVeranstaltung = true) :
@@ -275,7 +280,7 @@ theorem grund_hilft_am_oeffentlichen_ort (x : Aufenthalt) (ho : x.ort.allgemeinZ
 
 /-- **Grenzminuten, Kinder (Lesart):** Im Modell sind für Kinder 5:00 und 23:00 Uhr erlaubt (beide
     Grenzen eingeschlossen, `Uhrzeit.zwischen`), 4:59 und 23:01 Uhr nicht. Der Wortlaut „von 23.00 Uhr bis
-    5.00 Uhr“ verbietet nach seinem Sinn schon 23:00 Uhr; das Modell weicht in dieser Minute davon ab (ob 5:00 Uhr
+    5.00 Uhr“ spricht dafür, dass schon 23:00 Uhr verboten ist; das Modell weicht in dieser Minute davon ab (Lesart) (ob 5:00 Uhr
     schon wieder erlaubt ist, sagt der Wortlaut nicht), siehe `Grundlagen.Uhrzeit`. -/
 theorem grenzminuten_lesart_kind :
     erlaubteZeit 13 (Uhrzeit.um 22 59) = true ∧ erlaubteZeit 13 (Uhrzeit.um 23 0) = true ∧

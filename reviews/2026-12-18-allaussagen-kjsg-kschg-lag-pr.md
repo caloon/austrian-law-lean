@@ -116,3 +116,16 @@ Wortlaut verbietet nach seinem Sinn schon 23:00 Uhr“ (Wortlaut und Sinn sind h
 | 3 | `Fragen/KaerntnerJugendschutz.lean`: Antwort nennt die Lesart (Blutwert, Atemluftgrenze nicht modelliert) dort, wo das Ergebnis steht. |
 | 4 | `LAG/Ruhezeit.lean` und `Fragen/LandarbeitsG.lean`: Satz als Entfaltung von `ruhepauseGenuegt` ausgewiesen; „nur“/„vorbehalten“ zu Satz 3 als Befugnis und Lesart formuliert. |
 | 5 bis 11 | Klasse 3 und 4: nicht geändert. Die Fragen verweisen auf die Sätze des Moduls; die Beispiele und Sätze sind unverändert richtig (Fund 6: Beisatz T1 und VwGH-Rechtssatz stehen auf den gespeicherten Seiten der RIS-Website, Zitat »…« gegen sie gelesen). |
+
+Nachtrag bei der Endprüfung (18. 12. 2026, Claude):
+
+* Fund 2: Der Kopf nennt jetzt den Relativsatz von § 12 Abs 5 wörtlich und beide Bezüge (alle Waren oder nur ‚sonstige Waren‘);
+  die frühere Aussage, der Satzbau spreche eher für die Erlaubnis, ist gestrichen, denn der Bezug ist nicht eindeutig.
+* Fund 3: Auch Befund, Docstring von `promille_luecke_stoffVerboten` und `site/befunde.md` nennen jetzt den Blutwert und die nicht
+  modellierte Atemluftgrenze; die Frage `frage_bier_mit_16` sprach widersprüchlich von ‚kumulativ‘ und ‚alternativ‘ und nennt jetzt
+  nur, was das Modell rechnet.
+* Fund 7 und 8: Befund „Mit dem Alter wird nichts strenger“ nennt § 4 Abs 2 und § 3 Abs 1 als Vorbehalt.
+* Fund 10 und 11: Richtung der Schachtelung berichtigt; Docstrings von `abs1_raster_nicht_schlechter`, `vereinbarung_raster_verschoben`,
+  `rechtzeitig_gdw` (Verweis auf `wirksam_zum_ist_termin` für ‚sonst danach‘) und die Grenzminuten-Prosa (Wortlaut statt ‚Sinn‘)
+  umformuliert.
+* Hausstil: eigene Wörter (‚nicht verboten‘, ‚immer erlaubt‘) nicht mehr in „…“.
