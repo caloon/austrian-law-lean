@@ -54,6 +54,8 @@ Keine eigene. Die Sätze sind Aussagen über das Modell (Rechnung in Minuten und
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4, 5 BPGG (Allaussagen zu `BPGG/Pflegegeld.lean`) | `stufe_s1_gdw`, `stufe_s7_gdw`, `stufe_ab_5_nur_ueber_180`, `stufe_monoton_alles`, `pflegegeld_monoton`
+
 namespace AustrianLawLean.BPGG.PflegegeldAllaussagen
 
 open AustrianLawLean.BPGG.Pflegegeld

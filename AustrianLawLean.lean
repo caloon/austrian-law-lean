@@ -413,6 +413,7 @@ import AustrianLawLean.AStG.Verfahren
 import AustrianLawLean.AStG.Verjaehrungshemmung
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
 import AustrianLawLean.ASVG.BemessungKrankengeld
 import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Dienstgeberhaftung
@@ -541,6 +542,7 @@ import AustrianLawLean.BKUVG.Angehoerige
 import AustrianLawLean.BKUVG.Beitraege
 import AustrianLawLean.BKUVG.Dienstunfall
 import AustrianLawLean.BKUVG.Hinterbliebenenrente
+import AustrianLawLean.BKUVG.HinterbliebenenrenteAllaussagen
 import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Versehrtenrente
@@ -560,6 +562,7 @@ import AustrianLawLean.BPGG.Gesetzeskopf
 import AustrianLawLean.BPGG.InkrafttretenBPGG
 import AustrianLawLean.BPGG.MitwirkungQualitaetBPGG
 import AustrianLawLean.BPGG.Pflegegeld
+import AustrianLawLean.BPGG.PflegegeldAllaussagen
 import AustrianLawLean.BPGG.Pflegekarenzgeld
 import AustrianLawLean.BPGG.ProjekteVerweisungenBPGG
 import AustrianLawLean.BPGG.SachleistungenZuwendungen
@@ -1117,6 +1120,7 @@ import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.Fragen.Behinderung
+import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BestattungLaender
@@ -1200,6 +1204,7 @@ import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.Heizkosten
+import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.Hunde
 import AustrianLawLean.Fragen.HundefuehrenNoe
 import AustrianLawLean.Fragen.Immobiliengesellschaft
@@ -1637,6 +1642,7 @@ import AustrianLawLean.KommStG.Kommunalsteuer
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Rente
+import AustrianLawLean.KOVG.RenteAllaussagen
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel

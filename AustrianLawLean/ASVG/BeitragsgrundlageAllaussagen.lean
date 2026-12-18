@@ -82,6 +82,8 @@ kundgemachten Aufwertungszahl.)
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 45, 51, 108 Abs 3 ASVG (Höchstbeitragsgrundlage und Beiträge für jede Aufwertungszahl und jedes Entgelt) | `hbgFolgejahr_monoton`, `hbgFolgejahr_nie_kleiner`, `hbgFolgejahr_231_sinkt_gdw`, `hbg2027_unter_231_gdw`
+
 namespace AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
 
 open AustrianLawLean.ASVG.Beitragsgrundlage
