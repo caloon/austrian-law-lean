@@ -24,7 +24,7 @@ theorem frage_studienberechtigung_mathematik :
 
 /-- **Frage:** Bei mir sind Fremdsprache und Fachbereich nach § 3 Abs 2 entfallen, Deutsch und Mathematik
     werden mir anerkannt. Ist das zulässig? **Antwort:** Nein im Modell: Die Anerkennung ist nur zulässig, soweit zumindest eine Teilprüfung vor der
-    Prüfungskommission abzulegen ist (§ 8b Abs 4 BRPG); im Modell zählen entfallene Teilprüfungen dabei nicht (Lesart, die Materialien sprechen dafür),
+    Prüfungskommission abzulegen ist (§ 8b Abs 4 BRPG); im Modell zählen entfallene Teilprüfungen dabei nicht (Lesart A; die Materialien sagen dazu nichts ausdrücklich, Kopf von `BRPG/AnerkennungAllaussagen`),
     also ist die Anerkennung hier unzulässig. Zählte man sie mit, wäre die Berufsreifeprüfung bestanden. -/
 theorem frage_alles_anerkannt_oder_entfallen :
     gesamt ⟨⟨.anerkannt, 0⟩, ⟨.anerkannt, 0⟩, ⟨.entfallen, 0⟩, ⟨.entfallen, 0⟩⟩ = .anerkennungUnzulaessig ∧

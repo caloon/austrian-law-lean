@@ -319,7 +319,8 @@ def gesamtEntfallZaehlt (s : Pruefungsstand) : Gesamt :=
   else .laeuft
 
 /-- **Abstand der Lesarten bei Abs 4:** Die beiden Gesamtbeurteilungen unterscheiden sich genau dann, wenn alle vier
-    Teilprüfungen entfallen oder anerkannt sind und mindestens eine entfallen ist; dann ist Lesart A Anerkennung unzulässig (`.anerkennungUnzulaessig`), Lesart B „Bestanden“. -/
+    Teilprüfungen entfallen oder anerkannt sind und mindestens eine entfallen ist; dann ist Lesart A Anerkennung unzulässig (`.anerkennungUnzulaessig`), Lesart B „Bestanden“. Der Satz beweist nur, **wann** die beiden Gesamtbeurteilungen verschieden ausgehen (`≠`); die
+    Ausgänge selbst zeigt das Beispiel unten. -/
 theorem gesamt_lesarten_abstand (s : Pruefungsstand) :
     gesamt s ≠ gesamtEntfallZaehlt s ↔
       (∀ t ∈ s.liste, t.stand = .anerkannt ∨ t.stand = .entfallen) ∧ ∃ t ∈ s.liste, t.stand = .entfallen := by

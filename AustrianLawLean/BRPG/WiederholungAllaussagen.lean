@@ -45,7 +45,7 @@ mehreren Teilen den Beginn setzt. Keine Aussage über die Auslegung durch Gerich
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 7 Abs 4 BRPG: Sätze für alle Eingaben zu `BRPG/Pruefung` (Monotonie der Wiederholungsfrist, Abstand der Lesarten Prüfungstag/Beurteilung höchstens drei Tage über dem Abstand der Anknüpfungstage, Antrittszahl) | `fruehesteWiederholung_mono`, `lesarten_abstand`, `lesarten_verschieden`, `wiederholungZulaessig_mono`, `weitererAntritt_antiton`
+-- Modultabelle: § 7 Abs 4 BRPG: Sätze für alle Eingaben zu `BRPG/Pruefung` (Monotonie der Wiederholungsfrist, Abstand der Lesarten Prüfungstag/Beurteilung höchstens drei Tage über dem Abstand der Anknüpfungstage) | `fruehesteWiederholung_mono`, `lesarten_abstand`, `lesarten_verschieden`, `wiederholungZulaessig_mono`
 
 namespace AustrianLawLean.BRPG.WiederholungAllaussagen
 

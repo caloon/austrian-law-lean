@@ -107,7 +107,7 @@ angetreten ist; die Wiederholung einer davon ist keine weitere.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 1 und § 4 Abs 3 BRPG; keine Rechtsprechung zur Norm selbst (gesucht, Kopf) | `ausbildung_30_bis_35_monate`, `dienstpruefung_monoton`, `bhs_module_unter_drei_jahren_offen`, `vierte_ohne_zugang_nie`, `letzte_vor_neunzehn_nie`, `neunzehn_grenzen`
+-- Modultabelle: § 1 Abs 1 und § 4 Abs 3 BRPG; keine Rechtsprechung zur Norm selbst (gesucht, Kopf) | `ausbildung_30_bis_35_monate`, `dienstpruefung_monoton`, `bhs_module_andere_lesart`, `vierte_ohne_zugang_nie`, `letzte_vor_neunzehn_nie`, `neunzehn_grenzen`
 
 namespace AustrianLawLean.BRPG.Zugang
 
@@ -251,6 +251,16 @@ theorem dienstpruefung_monoton (e : Bool) (m m' : Nat) (h : m ≤ m')
     `ja`. Die Vorbildung hat kein Feld für eine Berufstätigkeit, deshalb gibt es keine Dauer, die noch zu prüfen wäre
     (ausgewiesen: entfaltet `genuegt`). -/
 theorem bhs_module_ohne_taetigkeit : genuegt .bhsModule = .ja := rfl
+
+/-- Die andere Lesart zu Z 10 zweite Alternative (Wortlaut allein, „jeweils gemeinsam mit …“ gilt auch hier): die Module der
+    ersten vier Semester genügen nur mit mindestens 36 Monaten Berufstätigkeit. Nur zum Vergleich, nicht Teil von `genuegt`. -/
+def bhsModuleMitTaetigkeit (berufstaetigkeitMonate : Nat) : Wertung :=
+  Wertung.ofBool (decide (dreiJahre ≤ berufstaetigkeitMonate))
+
+/-- Unterschied der Lesarten zu Z 10 zweite Alternative an einem Beispiel: mit 35 Monaten Berufstätigkeit genügt der Abschluss
+    der Module nach den Materialien (`ja`), nach der anderen Lesart nicht (`nein`). -/
+theorem bhs_module_andere_lesart :
+    genuegt .bhsModule = .ja ∧ bhsModuleMitTaetigkeit 35 = .nein ∧ bhsModuleMitTaetigkeit 36 = .ja := by decide
 
 /-- Z 10 erste Alternative (Schulstufen 10 und 11, jeweils mit Berufstätigkeit, ausgewiesen: entfaltet `genuegt`):
     ab 36 Monaten `ja`, darunter `nein`. -/
