@@ -312,8 +312,9 @@ inductive Ausgang
     Abs 13 unwirksam, entfällt auch eine schon eingetretene Bewilligungsfiktion. **Vereinfachung (VwGH 2006/05/0265):** Die
     Zustimmung bei der Vorlage fehlt, sobald sie fehlt, `unvollstaendig` gilt dann an jedem Stichtag; die Zustimmung am Ende
     des dreimonatigen Zeitraums (`untersagungsfristEnde`) ist erst von diesem Tag an maßgeblich, davor bleibt der Ausgang
-    `schwebend`, auch wenn `zustimmungBeiFristende` schon `false` ist (der Rechtssatz sagt „bei Beendigung des dreimonatigen
-    Zeitraums nicht mehr gegeben“; ob eine schon zurückgezogene Zustimmung vorher schadet, sagt er nicht). -/
+    `schwebend`, auch wenn `zustimmungBeiFristende` schon `false` ist (der Rechtssatz, wörtlich im Kopf, knüpft an die Vorlage und an
+    die Beendigung des dreimonatigen Zeitraums an und sagt ‚jedenfalls‘ zu diesen Zeitpunkten; ob eine schon vorher
+    zurückgezogene Zustimmung früher schadet, sagt er nicht, darum bis dahin `schwebend` und nicht schon `unvollstaendig`). -/
 def ausgang (e : Einreichung) (stichtag : Datum) : Ausgang :=
   if e.untersagt then .untersagt
   else if e.einwendungen = .versagung then .versagt
