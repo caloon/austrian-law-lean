@@ -27,4 +27,4 @@ Die Schreibung „Priglitz“ steht also nur im Kurztitel der konsolidierten Fas
 
 Die Gruppe [Gemeindewappen und Gemeindefarben in Niederösterreich](../gesetze/gruppen/gemeindewappen-noe.html) führt den Ort aus dem Kurztitel („Priglitz“, `ort`) und die
 Gemeinde aus dem Wortlaut („Prigglitz“, `gemeinde`); der Kurztitel bleibt in den Daten unverändert. Die Prüfung `gemeindeImTitel` zeigt den Unterschied als `nein`
-(Hinweis, kein Verstoß). Die Zuordnung zur Gemeinde Prigglitz steht mit Beleg in `tools/gesetzesgruppen.py` (`GW_ZUORDNUNG`).
+(Hinweis, kein Verstoß). Die Zuordnung zur Gemeinde Prigglitz steht mit Beleg in `tools/gesetzesgruppen.py`.
