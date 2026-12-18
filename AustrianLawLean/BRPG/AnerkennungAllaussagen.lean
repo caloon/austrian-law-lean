@@ -14,12 +14,12 @@ Reife- und Diplomprüfung entsprechen.“ § 8b Abs 4: „Die Anerkennung von Pr
 zuständigen Prüfungskommission (§ 5) abzulegen ist.“ (Auszüge, Wortlaut wie im Kopf von `Pruefung`.)
 
 Materialien (gelesen am 15. Dezember 2026 auf parlament.gv.at; Auslegungshilfen, keine Rechtsprechung):
-* **ErläutRV 368 BlgNR XXVIII. GP**, Art. 5 Z 7 und 8 (zu § 8b Abs 2a, 3 und 4, BGBl. I Nr. 2/2026): »Die bisherige Anrechnungsbestimmung des Abs. 2 zweiter Satz soll im neuen Abs. 2a bestehen bleiben und
-  aufgrund der Änderung der Rechtslage ergänzt werden.« Und: »Um die Anrechnung dieser Teilprüfungen weiterhin zu gewährleisten, soll eine terminologische Klarstellung erfolgen und die Anrechnung der
-  Pflichtfächer ‚Mathematik‘ und ‚Lebende Fremdsprachen‘ zu gewährleisten, wenn diese dem Anforderungsniveau der Reife- bzw. Reife- und Diplomprüfung entsprechen.« Zu Abs 3 und 4: »Hier erfolgt eine
-  Anpassung der Verweise aufgrund des neuen Abs. 2a.«
-* **ErläutRV 975 BlgNR XXII. GP**, Art. 12 (zu § 8b, BGBl. I Nr. 91/2005): »Wie bereits derzeit soll jedenfalls eine Teilprüfung vor der zuständigen Externistenprüfungskommission abzulegen sein, die dann
-  jedenfalls das (Gesamt)Zeugnis über die Berufsreifeprüfung auszustellen hat (§ 9a).«
+* **ErläutRV 368 BlgNR XXVIII. GP**, Art. 5 Z 7 und 8 (zu § 8b Abs 2a, 3 und 4, BGBl. I Nr. 2/2026): ‚Die bisherige Anrechnungsbestimmung des Abs. 2 zweiter Satz soll im neuen Abs. 2a bestehen bleiben und
+  aufgrund der Änderung der Rechtslage ergänzt werden.‘ Und: ‚Um die Anrechnung dieser Teilprüfungen weiterhin zu gewährleisten, soll eine terminologische Klarstellung erfolgen und die Anrechnung der
+  Pflichtfächer ‚Mathematik‘ und ‚Lebende Fremdsprachen‘ zu gewährleisten, wenn diese dem Anforderungsniveau der Reife- bzw. Reife- und Diplomprüfung entsprechen.‘ Zu Abs 3 und 4: ‚Hier erfolgt eine
+  Anpassung der Verweise aufgrund des neuen Abs. 2a.‘
+* **ErläutRV 975 BlgNR XXII. GP**, Art. 12 (zu § 8b, BGBl. I Nr. 91/2005): ‚Wie bereits derzeit soll jedenfalls eine Teilprüfung vor der zuständigen Externistenprüfungskommission abzulegen sein, die dann
+  jedenfalls das (Gesamt)Zeugnis über die Berufsreifeprüfung auszustellen hat (§ 9a).‘
 
 ## Rechtsprechung
 
@@ -35,14 +35,14 @@ Keine. Abgefragt am 15. Dezember 2026: Norm „BRPG §8b“ bei Justiz und beim 
 * **Abs 2a, die Reichweite von „sofern diese“ (Issue #1055, erste Frage):** Das Modul `Pruefung` bezieht den Nachsatz nur auf die zweite Gruppe (Lesart A). Die Lesart B bezieht ihn auf beide Gruppen
   (`anerkennungNiveau`, das Niveau der Studienberechtigungsprüfung als eigene Wertung `niveauStud`). Die beiden Lesarten gehen genau dann verschieden aus, wenn die Quelle eine Studienberechtigungsprüfung im richtigen Fach (Mathematik oder
   Fremdsprache) ist und das Niveau nicht `ja` ist (`lesarten_verschieden_gdw`; Einzelheiten `lesarten_abstand`), und Lesart A ist der Sonderfall der Lesart B mit „Niveau erreicht“ (`lesart_a_ist_niveau_ja`). Die Materialien (ErläutRV 368 BlgNR XXVIII. GP) sagen, die
-  bisherige Anrechnungsbestimmung »soll im neuen Abs. 2a bestehen bleiben« und die Ergänzung betreffe die Pflichtfächer ‚Mathematik‘ und ‚Lebende Fremdsprachen‘ im Zusammenhang mit den autonomen Prüfungen. Das
-  passt zu Lesart A; dieselben Materialien sprechen aber auch von einer »terminologischen Klarstellung« der Niveaustufen und von der Anrechnung, »wenn diese dem Anforderungsniveau« entsprechen, und das lässt sich auch im Sinn der Lesart B lesen. Eine ausdrückliche Aussage über den Nachsatz gibt es nicht: Die Entscheidung bleibt eine **Lesart** (Materialien mehrdeutig, keine Rechtsprechung).
+  bisherige Anrechnungsbestimmung ‚soll im neuen Abs. 2a bestehen bleiben‘ und die Ergänzung betreffe die Pflichtfächer ‚Mathematik‘ und ‚Lebende Fremdsprachen‘. Das
+  passt zu Lesart A; dieselben Materialien sprechen aber auch von einer ‚terminologischen Klarstellung‘ der Niveaustufen und von der Anrechnung, ‚wenn diese dem Anforderungsniveau‘ entsprechen, und das lässt sich auch im Sinn der Lesart B lesen. Eine ausdrückliche Aussage über den Nachsatz gibt es nicht: Die Entscheidung bleibt eine **Lesart** (Materialien mehrdeutig, keine Rechtsprechung).
 * **Abs 4 und § 9, die Ausgänge der Gesamtbeurteilung sind genau bestimmt** (`gesamt_unzulaessig_gdw`, `gesamt_bestanden_gdw`, `gesamt_gescheitert_gdw`): Die Anerkennungsgrenze greift genau dann, wenn jede der vier Teilprüfungen entfallen oder
   anerkannt ist (`Pruefung.alle_anerkannt_unzulaessig` beweist nur diese Richtung); „Bestanden“ gilt genau dann, wenn jede Teilprüfung erledigt ist und mindestens eine vor der Kommission abgelegt wurde; „gescheitert“ genau dann, wenn eine
   Teilprüfung weder erledigt ist noch einen weiteren Antritt hat (Teilergebnis „gescheitert“). Ist auch nur eine Teilprüfung noch abzulegen oder beurteilt, lautet das Ergebnis nie „Anerkennung unzulässig“ (`abgelegt_nie_unzulaessig`; das führt nicht von selbst zu „Bestanden“).
 * **Abs 4, die Frage der entfallenen Teilprüfungen (Issue #1055, zweite Frage):** Zählt eine nach § 3 Abs 2 entfallene Teilprüfung als „abzulegen“ (Lesart B, `gesamtEntfallZaehlt`), lautet das Ergebnis in genau den
   Fällen anders, in denen alle vier Teilprüfungen entfallen oder anerkannt und mindestens eine entfallen ist (`gesamt_lesarten_abstand`): dort „Bestanden“ statt „Anerkennung unzulässig“. Die Materialien
-  (ErläutRV 975 BlgNR XXII. GP zum Entwurf 2005: »jedenfalls eine Teilprüfung vor der zuständigen Externistenprüfungskommission abzulegen«; ErläutRV 368 BlgNR XXVIII. GP: zu Abs 4 nur »Anpassung der Verweise«) sagen nichts ausdrücklich zu entfallenen Teilprüfungen;
+  (ErläutRV 975 BlgNR XXII. GP zum Entwurf 2005: ‚jedenfalls eine Teilprüfung vor der zuständigen Externistenprüfungskommission abzulegen‘; ErläutRV 368 BlgNR XXVIII. GP: zu Abs 4 nur ‚Anpassung der Verweise‘) sagen nichts ausdrücklich zu entfallenen Teilprüfungen;
   die erste Stelle gibt höchstens ein Zweckargument für Lesart A (entfallene zählen nicht), der Wortlaut „abzulegen ist“ ebenso. Lesart B ist mechanisch ein Gegenstück, aber nicht gleich stark: Sie ließe „Bestanden“ auch zu, wenn keine Prüfung vor
   der Kommission stattfand, und im Modell auch bei entfallenem Deutsch oder entfallener Mathematik, die nach § 3 Abs 2 nie entfallen (`Stand` schließt das nicht aus). Auch hier bleibt es eine **Lesart**, eine Entscheidung gibt es nicht.
   Alle Sätze gelten für das Modell `Pruefung` (vier Teilprüfungen mit Stand und Fehlversuchen) und unter dessen Annahmen, nicht für das ganze Gesetz.

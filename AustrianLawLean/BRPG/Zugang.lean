@@ -62,7 +62,7 @@ Rechtsprechungssatz zu den beiden Normen ist das alles nicht.
   `dienstpruefung_monoton`):** 36 Monate genügen, 35 nicht; mehr Dienstzeit schadet nie.
 * **Z 10 zweite Alternative braucht keine Berufstätigkeit (`bhs_module_ohne_taetigkeit`):** Die Materialien
   (ErläutRV 577 BlgNR XXIII. GP, zu Z 10) halten die dreijährige berufliche Tätigkeit bei Schulen für Berufstätige für
-  „entbehrlich“. Das Modell folgt dieser Lesart: Der Abschluss der Module der ersten vier Semester genügt (`ja`). Die
+  ‚entbehrlich‘ (wörtlich: ‚bei Schulen für Berufstätige erscheint dieses Erfordernis entbehrlich‘). Das Modell folgt dieser Lesart: Der Abschluss der Module der ersten vier Semester genügt (`ja`). Die
   erste Alternative (Schulstufen 10 und 11) braucht die drei Jahre in jedem Fall (`bhs_schulstufen_grenze`: ab 36 Monaten
   `ja`, darunter `nein`). Der Wortlaut („jeweils gemeinsam mit … sowie …“) entscheidet das nicht allein; die Lesart stützt
   sich auf die Materialien, nicht auf eine Entscheidung (Annahme 6).
@@ -87,10 +87,13 @@ gleich 36 Monate), nicht die Zeit vom ersten bis zum letzten Schultag. (3) „Zu
 vervollständigt wird; die Zahl der Teilprüfungen, die tatsächlich zu absolvieren sind, hängt von Entfall und Anerkennung
 ab (siehe `BRPG/Pruefung.lean`). (4) Altersgrenze nach der Konvention des Repositories: Das Lebensjahr ist am Anfang des
 Geburtstags vollendet (§ 903 Satz 1 ABGB, `vollendetAmAnfang`). (5) Z 3: Der Relativsatz „mit deren erfolgreichem Abschluss zumindest eine Berufsberechtigung für ein […] Berufsbild
-verbunden ist“ bezieht sich nach den Materialien (ErläutRV 368 BlgNR XXVIII. GP, zu Z 3; dort heißt es sinngemäß, neben den
-berufsbildenden mittleren Schulen sollten auch Schulen mit eigenem Organisationsstatut mit Berufsberechtigung zugelassen
-werden) nur auf lit. b; lit. a verlangt ihn nicht (Lesart nach Materialien). (6) Z 10: Die berufliche Tätigkeit
-(„jeweils gemeinsam mit …“) gehört nach den Materialien (ErläutRV 577 BlgNR XXIII. GP, zu Z 10) nur zur ersten
+verbunden ist“ steht nach lit. b; der Wortlaut lässt beide Bezüge zu. Die Materialien (ErläutRV 368 BlgNR XXVIII. GP, zu Z 3, am
+18. Dezember 2026 auf parlament.gv.at gelesen) sagen: ‚Neben den bereits bisher umfassten berufsbildenden mittleren Schulen nach dem
+Schulorganisationsgesetz und den land- und forstwirtschaftlichen Fachschulen sollen auch Schulen mit eigenem Organisationsstatut, mit
+deren erfolgreichem Abschluss zumindest eine Berufsberechtigung verbunden ist, eine Zulassung zur Berufsreifeprüfung ermöglichen.‘
+Das Modell liest den Relativsatz daher nur auf lit. b bezogen (Lesart nach Materialien, keine Rechtsprechung; Vergleichssatz
+`mittlere_schule_andere_lesart`). (6) Z 10: Die berufliche Tätigkeit
+(„jeweils gemeinsam mit …“) gehört nach den Materialien (ErläutRV 577 BlgNR XXIII. GP, zu Z 10, am 18. Dezember 2026 auf parlament.gv.at gelesen) nur zur ersten
 Alternative: Für Schulen für Berufstätige halten sie das Erfordernis für entbehrlich. Die Module der ersten vier Semester
 einer Schule für Berufstätige genügen daher allein (Lesart nach Materialien). (7) § 4 Abs 3 Satz 2 zählt
 Teilprüfungen: Das Feld der bisherigen Antritte ohne Zugang zählt die anderen Teilprüfungen, zu denen der Kandidat schon ohne den Zugang
@@ -271,6 +274,17 @@ theorem bhs_schulstufen_grenze (m : Nat) :
   · intro h
     have h' : ¬ (36 ≤ m) := by omega
     simp [genuegt, dreiJahre, h', Wertung.ofBool]
+
+/-- Die andere Lesart zu Z 3 lit. a (Relativsatz „mit deren erfolgreichem Abschluss …“ gilt auch hier): ohne Berufsberechtigung genügt
+    die mittlere Schule nicht. Nur zum Vergleich, nicht Teil von `genuegt`. -/
+def mittlereSchuleMitBerufsberechtigung (dauerMonate : Nat) (berufsberechtigung : Bool) : Wertung :=
+  Wertung.ofBool (decide (dreiJahre ≤ dauerMonate) && berufsberechtigung)
+
+/-- Unterschied der Lesarten zu Z 3 lit. a an einem Beispiel: eine 36 Monate lange mittlere Schule ohne Berufsberechtigung
+    genügt nach den Materialien (`ja`), nach der anderen Lesart nicht (`nein`). -/
+theorem mittlere_schule_andere_lesart :
+    genuegt (.mittlereSchule 36) = .ja ∧ mittlereSchuleMitBerufsberechtigung 36 false = .nein ∧
+    mittlereSchuleMitBerufsberechtigung 36 true = .ja := by decide
 
 /-- Z 3 lit. a für jede Dauer (ausgewiesen: entfaltet `genuegt`): ab 36 Monaten `ja`, unter 36 Monaten `nein`.
     Eine Berufsberechtigung kommt in `genuegt` nicht vor (Kopf, Annahme 5). -/

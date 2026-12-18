@@ -310,8 +310,9 @@ theorem reife_klausur_ja :
     anerkennung (.studienberechtigung .mathematik) .deutsch = .nein := by decide
 
 /-- **Studienberechtigungsprüfung je Fach (§ 8b Abs 2a, Nachtrag zu Issue #1056):** „Lebende Fremdsprache 2“ erkennt die
-    Fremdsprache an (`ja`); ein Studienberechtigungsprüfungsfach Deutsch oder Fachbereich erkennt nichts an (`nein`), obwohl
-    es das gleiche Fach wie die Teilprüfung ist (Beispiele; die Quelle `studienberechtigung` nennt nur Mathematik und
+    Fremdsprache an (`ja`); bei einem Studienberechtigungsprüfungsfach Deutsch oder Fachbereich ist das Ergebnis des Modells `nein`, obwohl
+    es das gleiche Fach wie die Teilprüfung ist; das ist keine Aussage des Gesetzes, denn Abs 2a nennt solche Quellen nicht
+    (Beispiele; die Quelle `studienberechtigung` nennt nur Mathematik und
     Fremdsprache, siehe Kopf, Annahme 5). -/
 theorem studienberechtigung_je_fach :
     anerkennung (.studienberechtigung .fremdsprache) .fremdsprache = .ja ∧

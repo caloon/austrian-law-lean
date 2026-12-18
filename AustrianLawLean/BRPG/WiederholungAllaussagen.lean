@@ -7,7 +7,7 @@ Fassung: wie `AustrianLawLean.BRPG.Pruefung` (RIS, geltende Fassung am 13. Dezem
 Dieses Modul ändert keine Definition von `Pruefung`; es beweist für alle gültigen Daten (ab dem Jahr 2000, dem Bereich
 von `Datum.toTag`), was dort noch fehlt: die Monotonie der Frist, den Vergleich der beiden Lesarten des Fristbeginns
 und die Zahl der Antritte. Den Abstand von 60 bis 63 Tagen (`wiederholung_abstand`) beweist `Pruefung` schon für alle
-gültigen Daten ab 2000; er wird hier benutzt. Alle Sätze mit Daten gelten unter dieser Voraussetzung.
+gültigen Daten ab 2000; er wird hier benutzt. Alle Sätze mit Daten gelten unter dieser Voraussetzung und unter der Annahme, dass die Frist nur durch Zeitablauf endet (keine Verschiebung des Fristendes auf einen Werktag, `Fristfunktion.zeitablauf`); die Zahlen 60 bis 63 und 59 bis 62 Tage gelten nur so.
 
 § 7 Abs 4 BRPG: „Nicht bestandene Teilprüfungen oder Teilprüfungen, die gemäß Abs. 3 nicht beurteilt wurden, dürfen
 jeweils nach Ablauf von zwei Monaten höchstens dreimal wiederholt werden.“
