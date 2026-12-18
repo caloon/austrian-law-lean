@@ -2288,6 +2288,7 @@ import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
 import AustrianLawLean.UGB.Ablieferungshindernisse
+import AustrianLawLean.UGB.AbnahmeStueckgueterHaftungVerfrachter
 import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
 import AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit
 import AustrianLawLean.UGB.AllgemeineVorschriften
@@ -2295,10 +2296,12 @@ import AustrianLawLean.UGB.AnhangAngaben
 import AustrianLawLean.UGB.AnlagevermoegenWertansaetze
 import AustrianLawLean.UGB.AnmeldungAufloesungAusscheiden
 import AustrianLawLean.UGB.AnmeldungErloeschensEinsichtsrecht
+import AustrianLawLean.UGB.AnnahmeZahlungsStattFrachtVerlust
 import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
 import AustrianLawLean.UGB.AnwendungsbereichBuecher
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.BesatzungSegelfertigkeitHaefen
+import AustrianLawLean.UGB.BesichtigungAnzeigeFrachtzahlung
 import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
@@ -2306,6 +2309,7 @@ import AustrianLawLean.UGB.BuecherVorlageGericht
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent
 import AustrianLawLean.UGB.EntschaedigungBetreibungskosten
+import AustrianLawLean.UGB.FautfrachtTeilladungStueckgueter
 import AustrianLawLean.UGB.FautfrachtZusammengesetzteReisen
 import AustrianLawLean.UGB.Firma
 import AustrianLawLean.UGB.FirmaAnmeldungUnterscheidbarkeit
@@ -2341,7 +2345,9 @@ import AustrianLawLean.UGB.Ladeschein
 import AustrianLawLean.UGB.LageberichtPflichten
 import AustrianLawLean.UGB.Lagergeschaeft
 import AustrianLawLean.UGB.LiegegeldLadezeitBerechnung
+import AustrianLawLean.UGB.LiegegeldVerhinderungHinterlegung
 import AustrianLawLean.UGB.LiquidationGesellschaft
+import AustrianLawLean.UGB.LoeschplatzLoeschzeitUeberliegezeit
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.UGB.OffenlegungKleineMittelgrosse
