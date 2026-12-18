@@ -3,7 +3,7 @@ import AustrianLawLean.KommStG.Kommunalsteuer
 /-!
 # Kommunalsteuer: der Steuersatz des § 9 für jede Bemessungsgrundlage (Allaussagen)
 
-Fassung: RIS, geltende Fassung am 17. Dezember 2026. § 9 KommStG 1993 (`NOR40025065`), § 5 Abs 1
+Fassung: RIS, geltende Fassung am 17. Dezember 2026. KommStG 1993 (Gesetzesnummer `10004841`): § 9 (`NOR40025065`), § 5 Abs 1
 (`NOR40259170`). Dieses Modul ändert `KommStG.Kommunalsteuer` nicht; es beweist, was dort für
 einzelne Werte (`sprung_bei_1460`, `beispiel_4000`) oder nur als Abschätzung (`bis_1095_steuerfrei`)
 steht, für jede Bemessungsgrundlage.
@@ -50,7 +50,7 @@ Rechenform.
   Bemessungsgrundlage, deren Steuer zwischen 10,95 und 43,80 Euro liegt. Für jeden Cent mehr Lohn
   steigt die Steuer um höchstens einen Cent, außer von 1 460,00 auf 1 460,01 Euro (32,85 Euro mehr).
 * **Oberhalb der Freigrenze ist es genau 3 % abgerundet (`steuer_ab_grenze_abgerundet`).**
-* **Aufteilen auf mehrere Unternehmen kann die Steuer senken, erhöht sie nie (`aufteilung`):** Die Summe der
+* **Aufteilen auf zwei Unternehmen kann die Steuer senken, erhöht sie nie (`aufteilung`):** Die Summe der
   Steuern zweier Unternehmen ist höchstens die Steuer auf die zusammengerechneten Löhne; im Beispiel
   `aufteilung_beispiel` 21,90 Euro gegen 87,60 Euro. Ob eine solche Aufteilung anzuerkennen ist,
   entscheidet dieses Modul nicht.

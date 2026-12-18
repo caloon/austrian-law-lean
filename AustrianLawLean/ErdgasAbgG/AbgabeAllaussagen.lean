@@ -18,9 +18,10 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
 
 ## Befunde
 
-* **Der Satz nimmt nie ab und hat nur vier Werte** (`satz_nur_vier_werte`, `satz_monoton_zeit`, `satz_none_gdw`): Für jeden Zeitpunkt
+* **Der Satz nimmt ab Mai 2022 nie ab und hat nur vier Werte** (`satz_nur_vier_werte`, `satz_monoton_zeit`, `satz_none_gdw`): Für jeden Zeitpunkt
   (Monate 1 bis 12; die Sätze rechnen mit dem Monatsindex) und jeden Energieträger ist der Satz 1 196, 6 600, 380 oder 2 100 Millicent je m³ (oder nicht modelliert, genau vor dem 1. Mai 2022);
-  zu einem späteren Zeitpunkt ist er nie niedriger als zu einem früheren. Biogas hat denselben Satz wie Erdgas (`satz_biogas_wie_erdgas`),
+  zu einem späteren Zeitpunkt ist er nie niedriger als zu einem früheren (beide ab Mai 2022; für Vorgänge nach dem 30. April 2022 senkte
+  § 8 Abs 6 den Satz von 0,066 auf 0,01196 Euro je m³, davor rechnet das Modell nicht). Biogas hat denselben Satz wie Erdgas (`satz_biogas_wie_erdgas`),
   Wasserstoff stets einen niedrigeren (`satz_wasserstoff_unter_erdgas`); Biogas und Wasserstoff sind nach dem Stand vom 7. Dezember 2026
   aber nicht Steuergegenstand (`steuergegenstand` in `Abgabe`, Kundmachungsvorbehalt), der Satz gälte erst mit Kundmachung. Der Sprung am 1. Jänner 2025 ist der einzige Wechsel zwischen
   Mai 2022 und Dezember 2026 (`satz_konstant_zwischen`).
@@ -41,12 +42,13 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
   Treibstoff wird für keinen Stoff vergütet. Erdgas zum Verheizen nie, Wasserstoff zum Verheizen, wenn nachweislich versteuert, genau mit Kundmachung
   (`verheizen_erdgas_nie`, `verheizen_wasserstoff_gdw_kundmachung`). Die Kundmachung ändert nie einen bestehenden Grund
   (`kundmachung_aendert_nichts_bestehendes`); ohne sie gibt es Gründe nur für Erdgas (`ohne_kundmachung_nur_erdgas`).
-* **Antrag und Fälligkeit für jedes Jahr und jeden Monat** (`antrag_gdw`, `antrag_scharf`, `faelligkeit_index`): Der Antrag ist genau dann
+* **Antrag und Fälligkeit für jedes Jahr und jeden Monat** (`antrag_gdw`, `antrag_scharf`, `faelligkeit_index`; ausgewiesen: sie entfalten
+  `antragRechtzeitig` und `faelligkeit`): Der Antrag ist genau dann
   rechtzeitig, wenn er spätestens im Jahr nach der Verwendung gestellt wird (das nächste Jahr ja, das übernächste nie); die Fälligkeit
   liegt für jeden Monat genau zwei Monate später. Das Modell prüft nicht, dass der Antrag nach der Verwendung liegt: Ein Antrag in einem
   Jahr vor der Verwendung gilt als rechtzeitig (`antrag_vor_verwendung`; Grenze des Modells, nicht des Gesetzes).
 * **Steuerbarkeit für jeden Sachverhalt des Modells** (`tatbestaende_ausserhalb`, `lieferung_gdw`, `verbrauch_gdw`,
-  `selbsthergestellt_nur_mehr`, `haftender_nie_schuldner`; Weiterlieferung nur ganz oder gar nicht, Lesart in `Vorgang.zurWeiterlieferung`): Außerhalb des Steuergebiets entsteht nie ein Tatbestand. Die Lieferung ist Tatbestand genau bei Lieferung im
+  `selbsthergestellt_nur_mehr`, `haftender_nie_schuldner`; `lieferung_gdw` und `verbrauch_gdw` sind ausgewiesen: sie entfalten `tatbestaende`; Weiterlieferung nur ganz oder gar nicht, Lesart in `Vorgang.zurWeiterlieferung`): Außerhalb des Steuergebiets entsteht nie ein Tatbestand. Die Lieferung ist Tatbestand genau bei Lieferung im
   Steuergebiet ohne Bestimmung zur Weiterlieferung, der Verbrauch genau bei Verbrauch durch ein Erdgasunternehmen, von selbst hergestelltem
   oder von verbrachtem Erdgas im Steuergebiet. Die Rolle des Haftenden nach § 4 Abs 2 (Netzbetreiber) ist nie die des Schuldners nach § 4 Abs 1 (Rollen, nicht Personen).
 
@@ -65,7 +67,7 @@ Verwendung mit mehreren Zwecken). Die Rundung je Lieferung ist nicht modelliert 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3 bis 6, 8 ErdgasAbgG (Sätze, Rundung, Vergütung und Fristen für alle Eingaben) | `satz_nur_vier_werte`, `satz_monoton_zeit`, `satz_none_gdw`, `cent_erdgas_voll`, `rundung_teilung`, `verguetung_gdw`, `kundmachung_aendert_nichts_bestehendes`, `antrag_gdw`, `faelligkeit_index`, `lieferung_gdw`, `verbrauch_gdw`
+-- Modultabelle: §§ 1, 3 bis 6, 8 ErdgasAbgG (Sätze, Rundung, Vergütung und Fristen für alle Eingaben) | `satz_monoton_zeit`, `satz_wasserstoff_unter_erdgas`, `cent_erdgas_voll`, `cent_erdgas_genau_gdw`, `abgabe_teilung_erdgas`, `kundmachung_aendert_nichts_bestehendes`, `selbsthergestellt_nur_mehr`
 
 namespace AustrianLawLean.ErdgasAbgG.AbgabeAllaussagen
 
@@ -94,7 +96,8 @@ theorem satz_nur_vier_werte (z : Zeitpunkt) (t : Energietraeger) (a : Nat) (h : 
 example : satz ⟨2023, 1⟩ .erdgas = some 1196 ∧ satz ⟨2026, 1⟩ .erdgas = some 6600 ∧
     satz ⟨2023, 1⟩ .wasserstoff = some 380 ∧ satz ⟨2026, 1⟩ .wasserstoff = some 2100 := by decide
 
-/-- Der Satz nimmt mit der Zeit nie ab: Ist er zu beiden Zeitpunkten bestimmt, ist er später nie niedriger. -/
+/-- Der Satz nimmt mit der Zeit nie ab: Ist er zu beiden Zeitpunkten bestimmt (also ab Mai 2022, `satz_none_gdw`), ist er später nie
+    niedriger. Über den 1. Mai 2022 hinweg gilt das nicht: Davor galten 0,066 Euro je m³, das Modell kennt diese Vorgänge nicht. -/
 theorem satz_monoton_zeit (z1 z2 : Zeitpunkt) (t : Energietraeger) (h : z1.index ≤ z2.index) (a b : Nat)
     (h1 : satz z1 t = some a) (h2 : satz z2 t = some b) : a ≤ b := by
   unfold satz Zeitpunkt.nichtVor at h1 h2
@@ -210,7 +213,7 @@ example : Verwendung.keine.herstellungTransportSpeicherung = false ∧ Verwendun
     Verwendung.keine.nachweislichVersteuert = false ∧ Verwendung.keine.zweck = .verheizen := by
   decide
 
-/-- § 3 Abs 2 ErdgasAbgG für jede Verwendung, jeden Stoff und jede Kundmachungslage: Es gibt einen Vergütungsgrund genau dann, wenn
+/-- § 3 Abs 2 ErdgasAbgG für jede Verwendung, jeden Stoff und jede Kundmachungslage (ausgewiesen: entfaltet `verguetungsgruende`): Es gibt einen Vergütungsgrund genau dann, wenn
     nachweislich versteuert wurde, der Stoff Steuergegenstand ist und der Zweck passt (Erdgas, Biogas: andere Zwecke oder
     Stromerzeugung; Wasserstoff: jeder Zweck außer Treibstoff). -/
 theorem verguetung_gdw (k : Bool) (t : Energietraeger) (v : Verwendung) :
@@ -299,7 +302,8 @@ example :
 
 /-! ## Fristen (§ 6 Abs 1 und 6) -/
 
-/-- § 6 Abs 6: Der Antrag ist genau dann rechtzeitig, wenn er spätestens im Kalenderjahr nach der Verwendung gestellt wird. -/
+/-- § 6 Abs 6: Der Antrag ist genau dann rechtzeitig, wenn er spätestens im Kalenderjahr nach der Verwendung gestellt wird (ausgewiesen:
+    entfaltet `antragRechtzeitig`). -/
 theorem antrag_gdw (verwendungsjahr antragsjahr : Nat) :
     antragRechtzeitig verwendungsjahr antragsjahr = true ↔ antragsjahr ≤ verwendungsjahr + 1 := by
   unfold antragRechtzeitig
@@ -320,7 +324,7 @@ theorem antrag_vor_verwendung (j : Nat) : antragRechtzeitig (j + 1) j = true := 
   simp
   omega
 
-/-- § 6 Abs 1 Satz 1: Für jeden Kalendermonat liegt der Fälligkeitsmonat genau zwei Monate später (Monatszahl nach `Zeitpunkt.index`),
+/-- § 6 Abs 1 Satz 1 (ausgewiesen: entfaltet `faelligkeit`): Für jeden Kalendermonat liegt der Fälligkeitsmonat genau zwei Monate später (Monatszahl nach `Zeitpunkt.index`),
     und er ist wieder ein Kalendermonat zwischen 1 und 12. -/
 theorem faelligkeit_index (z : Zeitpunkt) (h1 : 1 ≤ z.monat) (h2 : z.monat ≤ 12) :
     (faelligkeit z).index = z.index + 2 ∧ 1 ≤ (faelligkeit z).monat ∧ (faelligkeit z).monat ≤ 12 := by
@@ -339,14 +343,15 @@ theorem tatbestaende_ausserhalb (v : Vorgang) (h : v.imSteuergebiet = false) : A
   subst h
   simp [Abgabe.tatbestaende, Energieabgaben.Gemeinsam.tatbestaende]
 
-/-- Die Lieferung ist Tatbestand genau bei Lieferung im Steuergebiet, die nicht zur Weiterlieferung bestimmt ist (§ 1 Abs 1 Z 1). -/
+/-- Die Lieferung ist Tatbestand genau bei Lieferung im Steuergebiet, die nicht zur Weiterlieferung bestimmt ist (§ 1 Abs 1 Z 1; ausgewiesen:
+    entfaltet `tatbestaende`). -/
 theorem lieferung_gdw (v : Vorgang) :
     Tatbestand.lieferung ∈ Abgabe.tatbestaende v ↔ (v.imSteuergebiet = true ∧ v.geliefert = true ∧ v.zurWeiterlieferung = false) := by
   obtain ⟨a, b, c, d, e, f⟩ := v
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
     simp [Abgabe.tatbestaende, Energieabgaben.Gemeinsam.tatbestaende]
 
-/-- Der Verbrauch ist Tatbestand genau bei Verbrauch im Steuergebiet durch ein Erdgasunternehmen oder von selbst hergestelltem oder
+/-- Ausgewiesen (entfaltet `tatbestaende`): Der Verbrauch ist Tatbestand genau bei Verbrauch im Steuergebiet durch ein Erdgasunternehmen oder von selbst hergestelltem oder
     verbrachtem Erdgas (§ 1 Abs 1 Z 2). -/
 theorem verbrauch_gdw (v : Vorgang) :
     Tatbestand.verbrauch ∈ Abgabe.tatbestaende v ↔
@@ -378,7 +383,9 @@ theorem selbsthergestellt_nur_mehr (v : Vorgang) (t : Tatbestand) :
 example : Tatbestand.verbrauch ∈ Abgabe.tatbestaende ⟨true, false, false, false, true, false⟩ ∧
     Tatbestand.verbrauch ∉ Energieabgaben.Gemeinsam.tatbestaende false ⟨true, false, false, false, true, false⟩ := by decide
 
-/-- Der Haftende nach § 4 Abs 2 ist der Netzbetreiber, und zwar genau bei Verwendung des Netzes gegen Entgelt. -/
+/-- Der Haftende nach § 4 Abs 2 ist im Modell der Netzbetreiber, und zwar genau bei Verwendung des Netzes gegen Entgelt (ausgewiesen:
+    entfaltet `haftender`). Die übrigen Voraussetzungen des § 4 Abs 2 (Lieferung im oder Verbringung in das Steuergebiet, Entnahme aus dem
+    Netz dieses Betreibers) sind nicht Eingabe, sondern Annahme. -/
 theorem haftender_gdw (b : Bool) (p : Person) :
     haftender b = some p ↔ (b = true ∧ p = .netzbetreiber) := by
   cases b <;> simp [haftender, eq_comm]

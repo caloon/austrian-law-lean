@@ -44,7 +44,7 @@ und Parameter). Dieses Modul bewertet keine Lesart neu.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 67a EStG 1988 (Allaussagen; Rechtsprechung dort) | `litb_gdw`, `liegtVor_nein_gdw`, `liegtVor_ja_gdw`, `zehnJahresfrist_ja_gdw`, `zugeflossen_gdw`, `festSteuer_obere_schranke`, `festSteuer_scharf`, `besteuerungsweg_veranlagung_gdw`
+-- Modultabelle: § 67a EStG 1988 (Allaussagen; Rechtsprechung dort) | `litb_gdw`, `liegtVor_nein_gdw`, `liegtVor_ja_gdw`, `zehnJahresfrist_ja_gdw`, `beguenstigterTeil_haelt_grenze`, `festSteuer_obere_schranke`, `festSteuer_scharf`, `festerSatz_mono_zufluss`
 
 namespace AustrianLawLean.EStG.StartUpBeteiligungAllaussagen
 
@@ -303,7 +303,7 @@ example : beguenstigterTeilBp 900 101 = 100 ∧ 900 + beguenstigterTeilBp 900 10
 
 /-! ## Zufluss (Abs 1 und 3) -/
 
-/-- Der Vorteil ist für jeden Ereignisstand genau dann zugeflossen, wenn eine der Voraussetzungen der Z 1 bis 5 gegeben ist: Veräußerung, eine Beendigung ohne
+/-- Ausgewiesen (entfaltet `zugeflossen`): Der Vorteil ist für jeden Ereignisstand genau dann zugeflossen, wenn eine der Voraussetzungen der Z 1 bis 5 gegeben ist: Veräußerung, eine Beendigung ohne
     Aufschub (Anteile nicht zugleich stimmrechtslos und erfasst mit Erklärung am Lohnzettel), Aufhebung der Vinkulierung ohne Veräußerung oder Beendigung im selben Jahr,
     Liquidation, Tod oder Wegfall der Arbeitgeberpflichten. -/
 theorem zugeflossen_gdw (e : Ereignisse) :
@@ -351,16 +351,19 @@ example : zugeflossen { keineEreignisse with dienstverhaeltnisBeendet := true, a
 
 /-! ## Fester Satz und Besteuerungsweg (Abs 4) -/
 
-/-- Im Fall des Todes gilt der feste Satz bei jedem Fall (Fristen nicht maßgeblich; Abs 4 Z 2 Satz 2). -/
+/-- Im Fall des Todes gilt der feste Satz bei jedem Fall (Fristen nicht maßgeblich; Abs 4 Z 2 Satz 2; ausgewiesen: entfaltet `festerSatzAnwendbar`). -/
 theorem festerSatz_tod (f : Zuflussfall) (h : f.anlass = .tod) : festerSatzAnwendbar f = true := by
   simp [festerSatzAnwendbar, h]
 
-/-- Bei Beendigung des Dienstverhältnisses entscheidet allein die Dienstzeit; der Zuflusstag (Dreijahresfrist) spielt keine Rolle. -/
+/-- Bei Beendigung des Dienstverhältnisses entscheidet allein die Dienstzeit; die Dreijahresfrist spielt keine Rolle (Abs 4 Z 2 nennt nur die
+    Fälle des Abs 3 Z 1, 3, 4 und 5). Ausgewiesen: entfaltet `festerSatzAnwendbar`. Ist im Modell kein Ende des Dienstverhältnisses
+    eingetragen, rechnet `zweiJahreGedauert` bis zum Zuflusstag; nur bei eingetragenem Ende ist der Zuflusstag ohne Belang
+    (`zweiJahre_unabhaengig_vom_zufluss`). -/
 theorem festerSatz_beendigung (f : Zuflussfall) (h : f.anlass = .beendigung) :
     festerSatzAnwendbar f = zweiJahreGedauert f := by
   simp [festerSatzAnwendbar, h]
 
-/-- Bei Veräußerung, Aufhebung der Vinkulierung, Liquidation und Wegfall der Pflichten (Z 1, 3, 4, 5) braucht es Dienstzeit und Dreijahresfrist; alle vier Anlässe sind gleich streng. -/
+/-- Bei Veräußerung, Aufhebung der Vinkulierung, Liquidation und Wegfall der Pflichten (Z 1, 3, 4, 5) braucht es Dienstzeit und Dreijahresfrist; alle vier Anlässe sind gleich streng (ausgewiesen: entfaltet `festerSatzAnwendbar`). -/
 theorem festerSatz_uebrige (f : Zuflussfall) (h1 : f.anlass ≠ .tod) (h2 : f.anlass ≠ .beendigung) :
     festerSatzAnwendbar f = (zweiJahreGedauert f && dreiJahreAbgelaufen f) := by
   unfold festerSatzAnwendbar
@@ -406,7 +409,7 @@ example : festerSatzAnwendbar (musterFall .veraeusserung (some ⟨2024, 1, 1⟩)
     festerSatzAnwendbar (musterFall .veraeusserung (some ⟨2024, 1, 1⟩) ⟨2023, 6, 20⟩) = true ∧
     festerSatzAnwendbar (musterFall .veraeusserung (some ⟨2024, 1, 1⟩) ⟨2023, 6, 1⟩) = false := by decide +kernel
 
-/-- Die Aufteilung verliert keinen Cent (Lesart: die übrigen 25 % und alles, wofür der feste Satz nicht gilt, werden nach Abs 10 erfasst, wie das Modul annimmt):
+/-- Ausgewiesen (folgt aus `tarifBasisCent`, das den Rest als Differenz bildet): Die Aufteilung verliert keinen Cent (Lesart: die übrigen 25 % und alles, wofür der feste Satz nicht gilt, werden nach Abs 10 erfasst, wie das Modul annimmt):
     Mit festem Satz ergeben fester Teil und Rest den ganzen Vorteil, ohne ihn ist der Rest der ganze Vorteil. -/
 theorem fest_und_rest (f : Zuflussfall) (v : Nat) :
     (festerSatzAnwendbar f = true → festBasisCent v + tarifBasisCent f v = v) ∧
@@ -438,7 +441,9 @@ theorem fest_mono (v w : Nat) (h : v ≤ w) : festBasisCent v ≤ festBasisCent 
 
 example : festSteuerCent 1000 ≤ festSteuerCent 1001 := (fest_mono 1000 1001 (by decide)).2
 
-/-- Veranlagung genau dann, wenn das Dienstverhältnis beendet ist und der Zufluss nach dessen Ende liegt; solange es besteht, nie. -/
+/-- Veranlagung genau dann, wenn das Dienstverhältnis beendet ist und der Zufluss nach dessen Ende liegt; solange es besteht, nie (ausgewiesen:
+    entfaltet `besteuerungsweg`). Lesart des Ausgangsmoduls: Ein Zufluss am letzten Tag des Dienstverhältnisses liegt nicht „nach Beendigung“
+    (Abs 4 Z 3, `Datum.lt`). -/
 theorem besteuerungsweg_veranlagung_gdw (f : Zuflussfall) :
     besteuerungsweg f = .veranlagung ↔ ∃ e, f.dienstverhaeltnisEnde = some e ∧ Datum.lt e f.zuflussTag = true := by
   unfold besteuerungsweg
@@ -446,7 +451,7 @@ theorem besteuerungsweg_veranlagung_gdw (f : Zuflussfall) :
   | none => simp
   | some e => by_cases hl : Datum.lt e f.zuflussTag = true <;> simp [hl]
 
-/-- Solange das Dienstverhältnis besteht, ist der Weg der Lohnsteuerabzug. -/
+/-- Solange das Dienstverhältnis besteht, ist der Weg der Lohnsteuerabzug (ausgewiesen: entfaltet `besteuerungsweg`). -/
 theorem besteuerungsweg_bestehend (f : Zuflussfall) (h : f.dienstverhaeltnisEnde = none) :
     besteuerungsweg f = .lohnsteuerabzug := by
   simp [besteuerungsweg, h]
@@ -456,11 +461,11 @@ example : besteuerungsweg (musterFall .tod none ⟨2030, 1, 1⟩) = .lohnsteuera
 
 /-! ## Bemessung, Ausschüttung und Sozialversicherung -/
 
-/-- Bei Veräußerung hängt der Vorteil nicht vom gemeinen Wert ab. -/
+/-- Bei Veräußerung hängt der Vorteil nicht vom gemeinen Wert ab (ausgewiesen: entfaltet `vorteilCent`). -/
 theorem vorteil_veraeusserung (e g g' z : Nat) : vorteilCent .veraeusserung e g z = vorteilCent .veraeusserung e g' z := by
   simp [vorteilCent]
 
-/-- In allen anderen Fällen hängt der Vorteil nicht vom Erlös ab. -/
+/-- In allen anderen Fällen hängt der Vorteil nicht vom Erlös ab (ausgewiesen: entfaltet `vorteilCent`). -/
 theorem vorteil_sonst (a : Zufluss) (h : a ≠ .veraeusserung) (e e' g z : Nat) : vorteilCent a e g z = vorteilCent a e' g z := by
   simp [vorteilCent, h]
 

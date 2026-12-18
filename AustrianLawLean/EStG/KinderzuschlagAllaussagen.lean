@@ -52,7 +52,7 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 104 EStG 1988 (Allaussagen zu Bescheidjahr, Betrag, Rundung, 18. Geburtstag und Anspruch) | `kinderzuschlag_zu_gdw`, `valorisiere_nah`, `bescheidjahr_mono`, `vorAchtz_offen_hoechstens_ein_monat`
+-- Modultabelle: § 104 EStG 1988 (Allaussagen zu Bescheidjahr, Betrag, Rundung, 18. Geburtstag und Anspruch) | `valorisiere_nah`, `valorisiere_nie_niedriger`, `vorAchtz_offen_hoechstens_ein_monat`, `kinderzuschlag_mono_einkuenfte`
 
 namespace AustrianLawLean.EStG.Kinderzuschlag
 

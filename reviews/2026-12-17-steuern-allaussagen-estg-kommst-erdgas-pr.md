@@ -64,4 +64,14 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 5, Klasse 4: 8
 
 ## Erledigung
 
-Keine Klasse 1 oder 2. Klasse 3: Die Lesarten (Abrundung gegen § 204 BAO, Wirtschaftsjahr über zwölf Monate, Ortsangabe in § 1 Abs 1 Z 2 ErdgasAbgG, Abzug nach § 67a Abs 4 Z 1) stehen jetzt als Lesart im Kopf des jeweiligen Moduls; die fehlende `…W`-Sicht beim Kinderzuschlag ist Grenze des Ausgangsmoduls und im Kopf genannt, nicht geändert. Klasse 4: nicht geändert, soweit Prosa; Entfaltungssätze tragen im Docstring den Vermerk „ausgewiesen“.
+Keine Klasse 1 oder 2. Klasse 3: Die Lesarten (Abrundung gegen § 204 BAO, Wirtschaftsjahr über zwölf Monate, Ortsangabe in § 1 Abs 1 Z 2 ErdgasAbgG, Abzug nach § 67a Abs 4 Z 1) stehen jetzt als Lesart im Kopf des jeweiligen Moduls; die fehlende `…W`-Sicht beim Kinderzuschlag ist Grenze des Ausgangsmoduls und im Kopf genannt, nicht geändert. Klasse 4: nicht geändert, soweit Prosa; Entfaltungssätze tragen im Docstring den Vermerk „ausgewiesen“ (für `StartUpBeteiligungAllaussagen` und `AbgabeAllaussagen` erst mit dem Nachtrag unten).
+
+## Nachtrag (Endprüfung vor dem PR)
+
+Gegen den Gesetzestext (§ 67a und § 104 EStG, § 9 KommStG, §§ 3, 5, 6, 8 ErdgasAbgG im Zwischenspeicher) und die Diffs noch einmal gelesen:
+
+* `site/befunde.md`, Kinderzuschlag: Dort stand noch „der Betrag steigt nie“, obwohl `betrag_mono` „sinkt nie“ beweist (Klasse 1 aus `reviews/2026-12-16-estg-kinderzuschlag-allaussagen.md`, im Modul schon berichtigt, im Befund nicht). Berichtigt; „offen“ dort auf `lesartOffen` eingegrenzt, weil `betragOffen` ebenfalls offen ist.
+* ErdgasAbgG, `satz_monoton_zeit`, Befund im Kopf und in `site/befunde.md`: „Der Satz nimmt nie ab“ gilt nur ab Mai 2022 (davor rechnet das Modell nicht; für Vorgänge nach dem 30. April 2022 senkte § 8 Abs 6 den Satz von 0,066 auf 0,01196 Euro je m³). Eingeschränkt.
+* Klasse 4, Punkte 1, 3, 4, 5, 6: Entfaltungssätze in `StartUpBeteiligungAllaussagen` und `AbgabeAllaussagen` als ausgewiesen gekennzeichnet und aus den Modultabellen genommen (ebenso `kinderzuschlag_zu_gdw` und `bescheidjahr_mono`); `festerSatz_beendigung` nennt den Fall ohne eingetragenes Ende, `besteuerungsweg_veranlagung_gdw` die Lesart zum Zufluss am letzten Tag, `haftender_gdw` die übrigen Voraussetzungen des § 4 Abs 2 als Annahme; KommStG-Befund „zwei Unternehmen“ statt „mehrere“.
+* Stand: `KommStG/SteuerAllaussagen.lean` bei § 9 KommStG eingetragen.
+
