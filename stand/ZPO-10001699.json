@@ -4866,6 +4866,461 @@
       "dateien": [
         "AustrianLawLean/ZPO/Endurteil390.lean"
       ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "391",
+      "dokumentnummer": "NOR12020527",
+      "hash": "sha256:beb799e096556c4e96f453c5f31aeb4d059c07b530b607a7b53bb4ef6fdf20fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Teilurteil391.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "392",
+      "dokumentnummer": "NOR12020528",
+      "hash": "sha256:7ea5aca5dedc7797753b50afd87e53d4bb543a86c313b3d5740706b259839bf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Teilurteil391.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "393",
+      "dokumentnummer": "NOR40124566",
+      "hash": "sha256:24226b9afc03c2fa8b9f0cfb9e043f887a96802a9f1b24cb275b869485ed3620",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Teilurteil391.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "393a",
+      "dokumentnummer": "NOR40124579",
+      "hash": "sha256:0212192bcdc8bc18d9413b074d984a65a41f0ed8b199b2a5d0be144fd3af0d14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Teilurteil391.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "394",
+      "dokumentnummer": "NOR40030252",
+      "hash": "sha256:3f00c16e125062340b1bef27b61cc286cd95ac2f7f039c99a571f43ce1354b08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Teilurteil391.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "395",
+      "dokumentnummer": "NOR40030253",
+      "hash": "sha256:fc3c60e0b6daeb928a527e3daffade8fc576dd05d4b6c7fa9920cc0315b47ef8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Teilurteil391.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "396",
+      "dokumentnummer": "NOR40243667",
+      "hash": "sha256:11e756313c529cfaaeecd1d594b6b0c32ca94b9a09badf777a0da7f6051f690e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Versaeumungsurteil396.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "397",
+      "dokumentnummer": "NOR40030255",
+      "hash": "sha256:b1e953bfe39aa75b5483480f72211902e614084707ae5fb90b6abf2b14d7aa5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Versaeumungsurteil396.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "397a",
+      "dokumentnummer": "NOR40030256",
+      "hash": "sha256:05eadffb11c4da73e5a9e4548bcf8019ce4ab994c8b9845b16ae3e15873eecb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Versaeumungsurteil396.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "398",
+      "dokumentnummer": "NOR40057885",
+      "hash": "sha256:441ebd4b48f9f4df62efd4172fa9e2fab1a49e5f3d95c795288b0a07333c88d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Versaeumungsurteil396.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "399",
+      "dokumentnummer": "NOR40030258",
+      "hash": "sha256:7d9f0cf120688518f4b3878d4e5d4f7002d90b9a3bddb0b8ad7a820465a90827",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Versaeumungsurteil396.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "400",
+      "dokumentnummer": "NOR12020537",
+      "hash": "sha256:743dcc2a4e0a32b0263fb6fe6fabf649bb8b4ba5a31d48cb537281711a825392",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Versaeumungsurteil396.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "401",
+      "dokumentnummer": "NOR12020538",
+      "hash": "sha256:4e055cca8a94985ca12f1a322f394c690d9a2e6d74544df0ca2ab0502ec7e8b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/SaeumnisantragZurueckweisung402.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "402",
+      "dokumentnummer": "NOR40030259",
+      "hash": "sha256:a84c8e556fe63de7a352363b47a2a8fa57db59543f7dbd50d2ffaafef5d9b82f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/SaeumnisantragZurueckweisung402.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "403",
+      "dokumentnummer": "NOR12020540",
+      "hash": "sha256:422ba43c8fa0e0ad177caf80a4cab612a8ff06b0174353f55f64049dea4f9709",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/SaeumnisantragZurueckweisung402.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "404",
+      "dokumentnummer": "NOR12020541",
+      "hash": "sha256:81e62b8a88715c24027fa6fc5adb8a4bf0106b394bea20df84fd893b433fdeaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "405",
+      "dokumentnummer": "NOR12020542",
+      "hash": "sha256:2edbc586d5b92265a26fa5fe83f285daa3f32e84fcc1eeb0974a4fbdef987d7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "406",
+      "dokumentnummer": "NOR12020543",
+      "hash": "sha256:752dd3d644db113ce7e8226ead9c1670c45d142045a8803d5ebd5b86b1ab762e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "407",
+      "dokumentnummer": "NOR12020544",
+      "hash": "sha256:ebdd48486868541c42ca5a88c4bd6476623db28c5c0147fbf5accacbeeb3e8a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "408",
+      "dokumentnummer": "NOR12020545",
+      "hash": "sha256:23af50b1fed57598c79470978a52f9e00beb3c7d702a6ed15c8abbf347f9e1c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "409",
+      "dokumentnummer": "NOR12020546",
+      "hash": "sha256:1153633e9e901f3eed6973e117f57023f7b660f3aeaad64f2cafa39a6a609449",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "410",
+      "dokumentnummer": "NOR12020547",
+      "hash": "sha256:99084f5d1a4448cb86fb2d73f2162c54a102313d5a95ca0e1c538c3a82bfa9b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "412",
+      "dokumentnummer": "NOR12020549",
+      "hash": "sha256:f151234a930e880194f370a844f7fcc9981a19a09474b23c8a533e2fb3194abf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsfaellung412.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "413",
+      "dokumentnummer": "NOR12020550",
+      "hash": "sha256:eabfb16f1209bcb772dccaab6ddf2cc7d08dcdda8e4dddd2fb4cc82b75eb1566",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsfaellung412.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "414",
+      "dokumentnummer": "NOR40243668",
+      "hash": "sha256:2a19ca9bbef823f40631f626ec37fb4e3b0872831f774462f1273bbb12eeb810",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsfaellung412.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "415",
+      "dokumentnummer": "NOR12020552",
+      "hash": "sha256:0ec0fa0392bacfaed8bb936d77d8877229f98599beaf4f7f031464e02d584e1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsfaellung412.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "416",
+      "dokumentnummer": "NOR12020553",
+      "hash": "sha256:5cb1a78aac422cd631ab19cb03c4085c6350808cc5fb9bc779af69abe7206ce7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsfaellung412.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "417",
+      "dokumentnummer": "NOR40243669",
+      "hash": "sha256:adaefc91017d8e33ca6fa29af4a470f5b156956836a6b65beaecdd5402c7067c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsfaellung412.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "417a",
+      "dokumentnummer": "NOR12039807",
+      "hash": "sha256:e0ca5c5646a118e59f3438f11c3936d74fcbc720856fc0c6e2d33b3499330cf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsfaellung412.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "418",
+      "dokumentnummer": "NOR40243670",
+      "hash": "sha256:9f5d085b1b00909601d05df01920eeb69c8e71a00f342ca36006d98108327262",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsfaellung412.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "419",
+      "dokumentnummer": "NOR40243671",
+      "hash": "sha256:41272c5d117d8b6874cc7f9e955754bedeec219354d070f832705a1fc74b554c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsberichtigung419.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "423",
+      "dokumentnummer": "NOR12020561",
+      "hash": "sha256:33468ea281aab94906f2de418e5888fa9cd9cd2bb328fec2016b042b856b1c5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsberichtigung419.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "424",
+      "dokumentnummer": "NOR12020562",
+      "hash": "sha256:95e4ebec2c05010a3b71de0ac30b7bc04f8bc77a5f422d1835c800658e09df58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Urteilsberichtigung419.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "425",
+      "dokumentnummer": "NOR12020563",
+      "hash": "sha256:774c37c91fe9d72558e92788cc88bfd79bf5ece71d51c4764bc5094b744e6f65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Beschluesse425.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "426",
+      "dokumentnummer": "NOR40243672",
+      "hash": "sha256:1179e84d324cb7e1d8870cf2d080ef7c1ea4e0359ff1ac67d018e34e112c4a8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/ZPO/Beschluesse425.lean"
+      ]
     }
   ],
   "judikatur": [

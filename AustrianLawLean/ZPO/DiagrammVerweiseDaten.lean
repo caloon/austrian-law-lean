@@ -10,7 +10,7 @@ keine Rechtsaussage.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Fassung des Gesetzestextes: 2026-12-17
+-- Fassung des Gesetzestextes: 2026-12-18
 
 namespace AustrianLawLean.ZPO.DiagrammVerweiseDaten
 
@@ -38,12 +38,13 @@ structure Verweis where
   beispiel : String
   deriving DecidableEq, Repr
 
-/-- Die 83 Module der ZPO mit Modultabelle. -/
+/-- Die 90 Module der ZPO mit Modultabelle. -/
 def module : List Modul :=
   [ { name := "Akten218", bestimmungen := "§§ 218, 219", kurz := "§§ 218, 219", nor := "NOR12020352" },
     { name := "Augenschein368", bestimmungen := "§§ 368, 369, 370", kurz := "§§ 368, 369, 370", nor := "NOR12020504" },
     { name := "Auktorbenennung", bestimmungen := "§§ 22 bis 25", kurz := "§§ 22 bis 25", nor := "NOR40030158" },
     { name := "Auslandszustellung", bestimmungen := "§ 121", kurz := "§ 121", nor := "NOR40271316" },
+    { name := "Beschluesse425", bestimmungen := "§§ 425, 426", kurz := "§§ 425, 426", nor := "NOR12020563" },
     { name := "Bevollmaechtigte34", bestimmungen := "§§ 34 bis 39", kurz := "§§ 34 bis 39", nor := "NOR12020165" },
     { name := "Beweisaufnahme276", bestimmungen := "§§ 276, 277, 278, 279, 280, 281, 281a", kurz := "§§ 276, 277, …", nor := "NOR12020411" },
     { name := "BeweisaufnahmeAkten286", bestimmungen := "§§ 286, 287, 288, 289, 289a, 289b", kurz := "§§ 286, 287, …", nor := "NOR40243660" },
@@ -85,6 +86,7 @@ def module : List Modul :=
     { name := "Sachverstaendige351", bestimmungen := "§§ 351, 352, 353, 354", kurz := "§§ 351, 352, 353, 354", nor := "NOR12020487" },
     { name := "SachverstaendigenAblehnung355", bestimmungen := "§§ 355, 356", kurz := "§§ 355, 356", nor := "NOR12020491" },
     { name := "SachverstaendigenVerfahren364", bestimmungen := "§§ 364, 365, 366, 367", kurz := "§§ 364, 365, 366, 367", nor := "NOR12020500" },
+    { name := "SaeumnisantragZurueckweisung402", bestimmungen := "§§ 401, 402, 403", kurz := "§§ 401, 402, 403", nor := "NOR12020538" },
     { name := "SchriftsatzBeleidigung", bestimmungen := "§§ 86, 86a", kurz := "§§ 86, 86a", nor := "NOR12020219" },
     { name := "SchriftsatzInhalt", bestimmungen := "§§ 74 bis 78", kurz := "§§ 74 bis 78", nor := "NOR12020207" },
     { name := "SchriftsatzVerbesserung", bestimmungen := "§§ 79, 81 bis 85", kurz := "§§ 79, 81 bis 85", nor := "NOR12020212" },
@@ -95,6 +97,7 @@ def module : List Modul :=
     { name := "Streitgenossenschaft", bestimmungen := "§§ 11 bis 16", kurz := "§§ 11 bis 16", nor := "NOR12020142" },
     { name := "TagsatzungAnberaumung", bestimmungen := "§§ 130, 131, 132, 132a, 133", kurz := "§§ 130, 131, …", nor := "NOR12020263" },
     { name := "TagsatzungErstreckung", bestimmungen := "§§ 134 bis 139", kurz := "§§ 134 bis 139", nor := "NOR40254131" },
+    { name := "Teilurteil391", bestimmungen := "§§ 391, 392, 393, 393a, 394, 395", kurz := "§§ 391, 392, …", nor := "NOR12020527" },
     { name := "UnterbrechungAnwalt160", bestimmungen := "§§ 160 bis 162", kurz := "§§ 160 bis 162", nor := "NOR12020293" },
     { name := "UnterbrechungVerfahren", bestimmungen := "§§ 155 bis 159", kurz := "§§ 155 bis 159", nor := "NOR12020288" },
     { name := "UnterbrechungWirkung163", bestimmungen := "§§ 163 bis 167", kurz := "§§ 163 bis 167", nor := "NOR12020296" },
@@ -102,6 +105,9 @@ def module : List Modul :=
     { name := "UrkundenVorlage299", bestimmungen := "§§ 299, 300, 301, 302, 303, 304", kurz := "§§ 299, 300, …", nor := "NOR40243662" },
     { name := "UrkundenVorlageVerweigerung305", bestimmungen := "§§ 305, 306, 307, 308, 309, 310", kurz := "§§ 305, 306, …", nor := "NOR12020441" },
     { name := "Urkundenbeweis292", bestimmungen := "§§ 292, 293, 294, 296, 297, 298", kurz := "§§ 292, 293, …", nor := "NOR40072247" },
+    { name := "Urteilsberichtigung419", bestimmungen := "§§ 419, 423, 424", kurz := "§§ 419, 423, 424", nor := "NOR40243671" },
+    { name := "Urteilsfaellung412", bestimmungen := "§§ 412, 413, 414, 415, 416, 417, 417a, 418", kurz := "§§ 412, 413, …", nor := "NOR12020549" },
+    { name := "Urteilsinhalt404", bestimmungen := "§§ 404, 405, 406, 407, 408, 409, 410", kurz := "§§ 404, 405, …", nor := "NOR12020541" },
     { name := "Verbindung187", bestimmungen := "§§ 187 bis 192", kurz := "§§ 187 bis 192", nor := "NOR12020320" },
     { name := "Verfahrensgang", bestimmungen := "§§ 27, 125, 126, 222, 244, 248, 464, 501, 502", kurz := "§§ 27, 125, …", nor := "NOR40106053" },
     { name := "Verfahrenshilfe", bestimmungen := "§§ 63, 64, 66, 71", kurz := "§§ 63, 64, 66, 71", nor := "NOR40132674" },
@@ -113,6 +119,7 @@ def module : List Modul :=
     { name := "Verhandlungsoeffentlichkeit171", bestimmungen := "§§ 171 bis 175", kurz := "§§ 171 bis 175", nor := "NOR12039002" },
     { name := "Verhandlungsprotokoll207", bestimmungen := "§§ 207, 208, 209", kurz := "§§ 207, 208, 209", nor := "NOR40243649" },
     { name := "VersaeumungWiedereinsetzung", bestimmungen := "§§ 144 bis 150, 152 bis 154", kurz := "§§ 144, 145, …", nor := "NOR12020277" },
+    { name := "Versaeumungsurteil396", bestimmungen := "§§ 396, 397, 397a, 398, 399, 400", kurz := "§§ 396, 397, …", nor := "NOR40243667" },
     { name := "VorbereitendeTagsatzung257", bestimmungen := "§§ 257, 258, 259", kurz := "§§ 257, 258, 259", nor := "NOR40030237" },
     { name := "Wiedereroeffnung194", bestimmungen := "§§ 194, 195, 196", kurz := "§§ 194, 195, 196", nor := "NOR12020327" },
     { name := "ZeugenAusbleiben333", bestimmungen := "§§ 333, 334, 335, 336, 337, 338", kurz := "§§ 333, 334, …", nor := "NOR12020469" },
@@ -124,12 +131,13 @@ def module : List Modul :=
     { name := "ZustellungZivilprozess", bestimmungen := "§§ 87 bis 93", kurz := "§§ 87 bis 93", nor := "NOR40124563" },
     { name := "Zustellungsbevollmaechtigter", bestimmungen := "§§ 97 bis 100, 103, 106", kurz := "§§ 97 bis 100, 103, 106", nor := "NOR40105042" } ]
 
-/-- Die 111 Verweise zwischen verschiedenen Modulen. -/
+/-- Die 131 Verweise zwischen verschiedenen Modulen. -/
 def verweise : List Verweis :=
   [ { von := "Augenschein368", nach := "UrkundenVorlage299", anzahl := 3, beispiel := "§ 369 → § 301" },
     { von := "Augenschein368", nach := "UrkundenVorlageVerweigerung305", anzahl := 3, beispiel := "§ 369 → § 305" },
     { von := "Augenschein368", nach := "ZeugenLadung327", anzahl := 1, beispiel := "§ 368 → § 332" },
     { von := "Auktorbenennung", nach := "Nebenintervention", anzahl := 2, beispiel := "§ 25 → § 18" },
+    { von := "Beschluesse425", nach := "Urteilsfaellung412", anzahl := 2, beispiel := "§ 425 → § 412" },
     { von := "Bevollmaechtigte34", nach := "Auktorbenennung", anzahl := 1, beispiel := "§ 36 → § 25" },
     { von := "Beweisaufnahme276", nach := "VerhandlungsSchluss193", anzahl := 1, beispiel := "§ 278 → § 193" },
     { von := "BeweisaufnahmeAkten286", nach := "VerhandlungsSchluss193", anzahl := 1, beispiel := "§ 286 → § 193" },
@@ -184,6 +192,8 @@ def verweise : List Verweis :=
     { von := "SachverstaendigenVerfahren364", nach := "Gutachtenserstattung357", anzahl := 1, beispiel := "§ 366 → § 360" },
     { von := "SachverstaendigenVerfahren364", nach := "Sachverstaendige351", anzahl := 1, beispiel := "§ 366 → § 352" },
     { von := "SachverstaendigenVerfahren364", nach := "ZeugenLadung327", anzahl := 1, beispiel := "§ 365 → § 332" },
+    { von := "SaeumnisantragZurueckweisung402", nach := "Streitgenossenschaft", anzahl := 1, beispiel := "§ 402 → § 14" },
+    { von := "SaeumnisantragZurueckweisung402", nach := "Versaeumungsurteil396", anzahl := 1, beispiel := "§ 402 → § 396" },
     { von := "SchriftsatzInhalt", nach := "Prozessvertretung", anzahl := 1, beispiel := "§ 75 → § 28" },
     { von := "SchriftsatzVerbesserung", nach := "SchriftsatzInhalt", anzahl := 2, beispiel := "§ 84 → § 75" },
     { von := "SchriftsatzVerbesserung", nach := "VerfahrenshilfeFristlauf", anzahl := 1, beispiel := "§ 85 → § 73" },
@@ -194,6 +204,9 @@ def verweise : List Verweis :=
     { von := "TagsatzungAnberaumung", nach := "VorbereitendeTagsatzung257", anzahl := 1, beispiel := "§ 132a → § 258" },
     { von := "TagsatzungErstreckung", nach := "FristenFestsetzung", anzahl := 1, beispiel := "§ 136 → § 128" },
     { von := "TagsatzungErstreckung", nach := "TagsatzungAnberaumung", anzahl := 1, beispiel := "§ 134 → § 132a" },
+    { von := "Teilurteil391", nach := "Klagsaenderung235", anzahl := 1, beispiel := "§ 393 → § 236" },
+    { von := "Teilurteil391", nach := "Kostenentscheidung48", anzahl := 2, beispiel := "§ 392 → § 52" },
+    { von := "Teilurteil391", nach := "VorbereitendeTagsatzung257", anzahl := 1, beispiel := "§ 393 → § 259" },
     { von := "UnterbrechungAnwalt160", nach := "Bevollmaechtigte34", anzahl := 1, beispiel := "§ 160 → § 37" },
     { von := "UnterbrechungWirkung163", nach := "UnterbrechungAnwalt160", anzahl := 4, beispiel := "§ 165 → § 160" },
     { von := "UnterbrechungWirkung163", nach := "UnterbrechungVerfahren", anzahl := 6, beispiel := "§ 165 → § 155" },
@@ -201,11 +214,22 @@ def verweise : List Verweis :=
     { von := "UrkundenVorlageVerweigerung305", nach := "UrkundenVorlage299", anzahl := 2, beispiel := "§ 306 → § 299" },
     { von := "Urkundenbeweis292", nach := "Beweisregeln266", anzahl := 1, beispiel := "§ 296 → § 272" },
     { von := "Urkundenbeweis292", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 297 → § 75" },
+    { von := "Urteilsberichtigung419", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 419 → § 417" },
+    { von := "Urteilsfaellung412", nach := "Beweisaufnahme276", anzahl := 1, beispiel := "§ 417 → § 278" },
+    { von := "Urteilsfaellung412", nach := "Beweisregeln266", anzahl := 1, beispiel := "§ 417 → § 275" },
+    { von := "Urteilsfaellung412", nach := "Parteienvortraege176", anzahl := 1, beispiel := "§ 417 → § 179" },
+    { von := "Urteilsfaellung412", nach := "Prozessleitung180", anzahl := 1, beispiel := "§ 417 → § 180" },
+    { von := "Urteilsfaellung412", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 417 → § 75a" },
+    { von := "Urteilsfaellung412", nach := "VerhandlungsSchluss193", anzahl := 1, beispiel := "§ 415 → § 193" },
+    { von := "Urteilsinhalt404", nach := "Endurteil390", anzahl := 1, beispiel := "§ 404 → § 390" },
+    { von := "Urteilsinhalt404", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 409 → § 416" },
+    { von := "Urteilsinhalt404", nach := "Verbindung187", anzahl := 1, beispiel := "§ 404 → § 187" },
     { von := "Verbindung187", nach := "Klagebeantwortung239", anzahl := 1, beispiel := "§ 189 → § 239" },
     { von := "Verbindung187", nach := "Streitgenossenschaft", anzahl := 1, beispiel := "§ 190 → § 16" },
     { von := "Verfahrensgang", nach := "Beweisregeln266", anzahl := 1, beispiel := "§ 244 → § 269" },
     { von := "Verfahrensgang", nach := "Prozessvertretung", anzahl := 1, beispiel := "§ 27 → § 29" },
     { von := "Verfahrensgang", nach := "TagsatzungErstreckung", anzahl := 1, beispiel := "§ 222 → § 134" },
+    { von := "Verfahrensgang", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 464 → § 416" },
     { von := "Verfahrensgang", nach := "VerfahrenshilfeFristlauf", anzahl := 1, beispiel := "§ 464 → § 73" },
     { von := "Verfahrenshilfe", nach := "Parteieneid377", anzahl := 2, beispiel := "§ 66 → § 381" },
     { von := "Verfahrenshilfe", nach := "Prozessfaehigkeitsmangel", anzahl := 1, beispiel := "§ 64 → § 10" },
@@ -219,6 +243,9 @@ def verweise : List Verweis :=
     { von := "Vergleich204", nach := "TagsatzungErstreckung", anzahl := 1, beispiel := "§ 204 → § 134" },
     { von := "Verhandlungsoeffentlichkeit171", nach := "TagsatzungAnberaumung", anzahl := 1, beispiel := "§ 171 → § 132" },
     { von := "Verhandlungsprotokoll207", nach := "ProtokollWiderspruch210", anzahl := 1, beispiel := "§ 207 → § 210" },
+    { von := "Verhandlungsprotokoll207", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 207 → § 418" },
+    { von := "Versaeumungsurteil396", nach := "RuhenVerfahren168", anzahl := 4, beispiel := "§ 397a → § 170" },
+    { von := "Versaeumungsurteil396", nach := "VersaeumungWiedereinsetzung", anzahl := 3, beispiel := "§ 396 → § 144" },
     { von := "VorbereitendeTagsatzung257", nach := "Klage226", anzahl := 1, beispiel := "§ 257 → § 229" },
     { von := "VorbereitendeTagsatzung257", nach := "Klagsaenderung235", anzahl := 1, beispiel := "§ 259 → § 236" },
     { von := "VorbereitendeTagsatzung257", nach := "Parteienvortraege176", anzahl := 3, beispiel := "§ 258 → § 177" },
