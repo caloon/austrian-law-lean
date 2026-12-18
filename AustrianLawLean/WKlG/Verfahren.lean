@@ -48,25 +48,25 @@ Zitate:
 Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §8" --gericht Vwgh --text`, 11. 12. 2026): 48 Rechtssätze. Übernommen:
 
 * **VwGH 11. 5. 2010, 2009/05/0006** (`ECLI:AT:VWGH:2010:2009050006.X01`; gleichlautend VwGH 31. 3. 2008, 2005/05/0328,
-  `ECLI:AT:VWGH:2008:2005050328.X02`): „Das Baubewilligungsverfahren nach § 8 Wr. KlGG ist dadurch gekennzeichnet, dass
+  `ECLI:AT:VWGH:2008:2005050328.X02`): »Das Baubewilligungsverfahren nach § 8 Wr. KlGG ist dadurch gekennzeichnet, dass
   nach Vorlage der geforderten Unterlagen entweder die Ausführung gemäß § 8 Abs. 6 Wr. KlGG untersagt bzw. die Bewilligung
   bei Einschreiten von Nachbarn versagt (§ 8 Abs. 8 KlGG) wird oder das Vorhaben "als gemäß § 70 der Wr. BauO bewilligt"
   (§ 8 Abs. 10 Wr. KlGG) gilt. Ein über die Prüfung der Unterlagen hinausgehendes Beweisverfahren oder eine Verhandlung ist
-  nicht vorgesehen.“ Gestalt von `Ausgang` (drei Ausgänge, dazu `schwebend`, `unvollstaendig` und `unwirksam`).
-* **VwGH 26. 2. 2009, 2006/05/0265** (`ECLI:AT:VWGH:2009:2006050265.X01`): Die Zustimmung des Grundeigentümers „muss zudem
+  nicht vorgesehen.« Gestalt von `Ausgang` (drei Ausgänge, dazu `schwebend`, `unvollstaendig` und `unwirksam`).
+* **VwGH 26. 2. 2009, 2006/05/0265** (`ECLI:AT:VWGH:2009:2006050265.X01`): Die Zustimmung des Grundeigentümers »muss zudem
   jedenfalls zu Beginn und am Ende des dreimonatigen Zeitraums nach § 8 Abs. 6 leg. cit. liquid sein, das heißt sie muss
   zu diesen Zeitpunkten unzweifelhaft vorliegen. Liegt die Zustimmung des Grundeigentümers oder eines
   Grundmiteigentümers im Zeitpunkt der Vorlage der Baupläne nicht vor oder ist sie bei Beendigung des dreimonatigen
-  Zeitraums nicht mehr gegeben, erscheinen die vorgelegten Baupläne als nicht (mehr) vollständig.“ Der Rechtssatz betrifft
-  eine ältere Fassung („Gemäß § 8 Abs. 2 Z. 1 Wr KlGG sind die der Behörde vorzulegenden Baupläne vom Grundeigentümer zu
-  unterfertigen.“); die geltende Fassung verlangt die Zustimmung in Z 1a. Die Übertragung auf Z 1a ist **Analogie**. Satz:
+  Zeitraums nicht mehr gegeben, erscheinen die vorgelegten Baupläne als nicht (mehr) vollständig.« Der Rechtssatz betrifft
+  eine ältere Fassung (»Gemäß § 8 Abs. 2 Z. 1 Wr KlGG sind die der Behörde vorzulegenden Baupläne vom Grundeigentümer zu
+  unterfertigen.«); die geltende Fassung verlangt die Zustimmung in Z 1a. Die Übertragung auf Z 1a ist **Analogie**. Satz:
   `zustimmung_am_fristende`.
-* **VwGH 15. 3. 2011, 2008/05/0024** (`ECLI:AT:VWGH:2011:2008050024.X01`): „Auch bewilligungsfreie Bauführungen in
-  Kleingärten sind nämlich, wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig“; ebenso VwGH 13. 4. 2010,
-  2008/05/0133 (`ECLI:AT:VWGH:2010:2008050133.X03`): „Auch bewilligungsfreie Bauführungen können das Größenausmaß des
-  § 12 Abs. 1 Wr KlGG 1996 überschreiten und zu einem bauvorschriftswidrigen Zustand führen“, und VwGH 4. 3. 2008,
-  2005/05/0316 (`ECLI:AT:VWGH:2008:2005050316.X01`, Holzanbau mit 10,87 m², als Nebengebäude geprüft; der Rechtssatz nennt Nebengebäude „auf Grund
-  Nichtaufzählung in § 8 Wr KlGG nicht bewilligungspflichtig“). Satz: `bewilligungsfrei_aber_unzulaessig`.
+* **VwGH 15. 3. 2011, 2008/05/0024** (`ECLI:AT:VWGH:2011:2008050024.X01`): »Auch bewilligungsfreie Bauführungen in
+  Kleingärten sind nämlich, wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig«; ebenso VwGH 13. 4. 2010,
+  2008/05/0133 (`ECLI:AT:VWGH:2010:2008050133.X03`): »Auch bewilligungsfreie Bauführungen können das Größenausmaß des
+  § 12 Abs. 1 Wr KlGG 1996 überschreiten und zu einem bauvorschriftswidrigen Zustand führen«, und VwGH 4. 3. 2008,
+  2005/05/0316 (`ECLI:AT:VWGH:2008:2005050316.X01`, Holzanbau mit 10,87 m², als Nebengebäude geprüft; der Rechtssatz nennt Nebengebäude »auf Grund
+  Nichtaufzählung in § 8 Wr KlGG nicht bewilligungspflichtig«). Satz: `bewilligungsfrei_aber_unzulaessig`.
 
 ## Befunde
 
@@ -146,8 +146,8 @@ def verfahren (g : Gebiet) : Baufuehrung → Verfahren
   | .gemeinschaftsanlage => .bauordnungFuerWien
   | .sonstige => .wederBewilligungNochAnzeige
 
-/-- **Rechtsprechungssatz (VwGH 15. 3. 2011, 2008/05/0024: „Auch bewilligungsfreie Bauführungen in Kleingärten sind nämlich,
-    wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig“):** Ein Nebengebäude von 5 m² neben dem
+/-- **Rechtsprechungssatz (VwGH 15. 3. 2011, 2008/05/0024: »Auch bewilligungsfreie Bauführungen in Kleingärten sind nämlich,
+    wenn sie nicht entsprechend dem Gesetz durchgeführt werden, unzulässig«):** Ein Nebengebäude von 5 m² neben dem
     Mustervorhaben (dessen bebaute Fläche schon 35 m² ist) braucht weder Bewilligung noch Bauanzeige und ist doch unzulässig,
     bei jeder Wertung der übrigen Anforderungen. Ebenso (Anwendung, mit der Lesart in `verfahren`) der Schuppen mit 10,87 m² ohne Aufenthaltsraum (Übertragung des Maßstabs von 2005/05/0316, Lesart). -/
 theorem bewilligungsfrei_aber_unzulaessig (w : AustrianLawLean.Grundlagen.Wertung.Wertung) :
