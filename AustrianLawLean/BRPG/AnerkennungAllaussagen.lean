@@ -55,6 +55,8 @@ Abs 3 (Aufbewahrung). Das Niveau der Studienberechtigungsprüfung in Lesart B is
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 8b Abs 1, 2, 2a, 4 und § 9 BRPG; ErläutRV 368 BlgNR XXVIII. GP und 975 BlgNR XXII. GP (Materialien); keine Rechtsprechung (gesucht, Kopf) | `offen_abschliessend`, `offen_pflichtfach`, `lesarten_abstand`, `gesamt_unzulaessig_gdw`, `gesamt_bestanden_gdw`, `gesamt_lesarten_abstand`
+
 namespace AustrianLawLean.BRPG.AnerkennungAllaussagen
 
 open AustrianLawLean.Grundlagen
