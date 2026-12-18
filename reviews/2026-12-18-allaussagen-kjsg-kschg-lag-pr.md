@@ -157,3 +157,7 @@ die Aussage „Gate grün“ gilt für die CI nur mit dieser Einschränkung.
 Nicht geändert: die Modultabelle von `KJSG/Allaussagen.lean` (die ersten beiden Schlüsselsätze sind Sonderfälle der Sätze aus PR #1162).
 Nicht geprüft (kein Bau): die neuen Beweise (`abgabeVerboten_spirituose_gdw_unter_18`, `abgabe_lesart_unterschied`, `ruhepause_lesart_summe_unterschied`)
 und die geänderten Fragen-Theoreme; sie müssen im Gate übersetzen.
+
+## Gate (18. 12. 2026)
+
+Volles Gate nach dem Review-Commit grün (19 Spalten 0, mit Zwischenspeicher; die neuen Beweise übersetzen).
