@@ -129,3 +129,7 @@ Unabhängiges Review: `reviews/2026-12-18-fristende-verjaehrung-review.md` (Urte
 7. Annahme (10) in `Grundlagen/Fristende` und im Kopf von `RechnungslegungFristen` sowie je ein Satz in `AbschlusspruefungUnabhaengigkeit`, `BewertungGrundsaetze`, `BuchfuehrungInventar`, `StilleGesellschaftBeendigung`, `KonzernabschlussInhalt`: Die Einordnung der Rückblickfenster als zurückberechnete Frist und die der Einreichung als Handlungsfrist sind Analogien. 8. `CORRECTIONS.md`: RS0017546 mit der Einschränkung.
 
 **Prüfungen nach dem Fix:** geänderte Module und alle Importeure von `Grundlagen.Fristende` bzw. der geänderten Rechnungslegungs-, Pacht- und Kündigungsmodule einzeln gebaut (kein Gate, kein Vollbau); `tools/stellen.py --streng` 0 Fehler, `tools/hinweise.py --nur-fehler` 0 Fehler, `tools/module_erzeugen.py --pruefen` OK (`site/module.md` neu erzeugt), `verify/check_sources.sh` OK.
+
+## Gate (18. 12. 2026)
+
+Volles Gate nach den Review-Fixes: alle Spalten 0 außer `zitate=1` (Art 5 EuFrÜb wörtlich in `UGB/FirmenbuchVerlegungPublizitaet.lean`, EuFrÜb nicht in `stand/`). Das Zitat ist umschrieben; danach `tools/zitate.py --offline` für die Datei OK und das Modul gebaut.
