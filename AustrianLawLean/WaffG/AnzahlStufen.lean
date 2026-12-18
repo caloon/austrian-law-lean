@@ -54,6 +54,7 @@ Herabsetzung der Anzahl.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: § 23 Abs 2 und 2b WaffG: stufenweise Erhöhung der Anzahl der Kategorie-B-Waffen über mehrere Festsetzungen (Allaussagen) | `verlauf_hoechstens_zehn`, `verlauf_ab_grundzahl`, `zehn_braucht_vier_schritte`, `zehn_braucht_zwanzig_jahre`, `schnellster_weg`, `nur_abs2b_weg`
 
 namespace AustrianLawLean.WaffG.AnzahlStufen
 

@@ -38,6 +38,7 @@ seinen Tarif, gelten sie für Wien nur, solange Wien mehr verlangt als jedes and
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 1, 2 WFBG 2018 und Landestarife (Allaussagen zu `WFBG.Wohnbaufoerderungsbeitrag`) | `beitrag_monoton`, `beitrag_ueber_deckel_gleich`, `beitrag_abrundung`, `wien_gleich_gdw`, `wien_ab_267_mehr`, `wien_mehrbelastung_hoechstens`, `bemessung_zwei_gleich`
 
 namespace AustrianLawLean.WFBG.BeitragAllaussagen
 

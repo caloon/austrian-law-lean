@@ -434,6 +434,7 @@ import AustrianLawLean.AUeG.Haftung
 import AustrianLawLean.AUeG.Pflichten
 import AustrianLawLean.AUeG.Vereinbarung
 import AustrianLawLean.AuslBG.Punkte
+import AustrianLawLean.AuslBG.PunkteAllaussagen
 import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
 import AustrianLawLean.AVG.Akteneinsicht
 import AustrianLawLean.AVG.Anbringen
@@ -1102,6 +1103,7 @@ import AustrianLawLean.Fragen.Arbeitsvertragscheck
 import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufenthalt
+import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
 import AustrianLawLean.Fragen.AutoAbgaben
@@ -1371,6 +1373,7 @@ import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.Fragen.Wohnbaufoerderung
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
+import AustrianLawLean.Fragen.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.Fragen.WohnbaufoerderungVier
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
@@ -2563,6 +2566,7 @@ import AustrianLawLean.VwGVG.Wiederaufnahme
 import AustrianLawLean.VZKG.Basiskonto
 import AustrianLawLean.VZKG.Kontowechsel
 import AustrianLawLean.WaffG.Anzahl
+import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Kategorien
 import AustrianLawLean.WaffG.Registrierung
@@ -2589,6 +2593,7 @@ import AustrianLawLean.WettbG.Kronzeuge
 import AustrianLawLean.WEviG.Berichtigung
 import AustrianLawLean.WEviG.Eintragung
 import AustrianLawLean.WEviG.Kosten
+import AustrianLawLean.WFBG.BeitragAllaussagen
 import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.WG.Aufschub
 import AustrianLawLean.WG.Stellung
