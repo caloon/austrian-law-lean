@@ -95,7 +95,9 @@ Das Modell liest den Relativsatz daher nur auf lit. b bezogen (Lesart nach Mater
 `mittlere_schule_andere_lesart`). (6) Z 10: Die berufliche Tätigkeit
 („jeweils gemeinsam mit …“) gehört nach den Materialien (ErläutRV 577 BlgNR XXIII. GP, zu Z 10, am 18. Dezember 2026 auf parlament.gv.at gelesen) nur zur ersten
 Alternative: Für Schulen für Berufstätige halten sie das Erfordernis für entbehrlich. Die Module der ersten vier Semester
-einer Schule für Berufstätige genügen daher allein (Lesart nach Materialien). (7) § 4 Abs 3 Satz 2 zählt
+einer Schule für Berufstätige genügen daher allein (Lesart nach Materialien). Dieselbe Stelle sagt kurz davor: ‚Auch hier ist das
+Anknüpfen an eine Berufstätigkeit im Sinne der Intentionen des „Berufs“reifeprüfungsgesetzes wesensnotwendig.‘ Die Lesart stützt sich
+also nur auf den Klammersatz zur mindestens dreijährigen Tätigkeit; die Materialien begründen nicht, warum sie entbehrlich erscheint. (7) § 4 Abs 3 Satz 2 zählt
 Teilprüfungen: Das Feld der bisherigen Antritte ohne Zugang zählt die anderen Teilprüfungen, zu denen der Kandidat schon ohne den Zugang
 angetreten ist; die Wiederholung einer davon ist keine weitere.
 

@@ -4,7 +4,7 @@ import AustrianLawLean.BRPG.Pruefung
 # BRPG § 8b: Anerkennung und Anerkennungsgrenze für alle Eingaben (Vertiefung zu `BRPG.Pruefung`)
 
 Fassung: wie `AustrianLawLean.BRPG.Pruefung` (RIS, geltende Fassung am 13. Dezember 2026, Berufsreifeprüfungsgesetz, Gesetzesnummer `10010064`;
-§ 8b `NOR40275531`, § 9 `NOR40192074`, § 3 `NOR40192069`). Dieses Modul ändert keine Definition von `Pruefung`; es beweist für alle Eingaben, was dort an einzelnen
+§ 8b (`NOR40275531`), § 9 (`NOR40192074`), § 3 (`NOR40192069`)). Dieses Modul ändert keine Definition von `Pruefung`; es beweist für alle Eingaben, was dort an einzelnen
 Werten mit `decide` gezeigt ist, und macht an zwei Stellen den Abstand zwischen zwei Lesarten sichtbar (Issue #1055).
 
 Quellen: § 8b Abs 2a BRPG: „(2a) Weiters sind erfolgreich abgelegte Teilprüfungen von Studienberechtigungsprüfungen in den Pflichtfächern „Mathematik 3“ und „Lebende

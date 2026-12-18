@@ -3,7 +3,8 @@ import AustrianLawLean.BRPG.Pruefung
 /-!
 # Berufsreifeprüfung: die Wiederholungsfrist des § 7 Abs 4 für alle Eingaben
 
-Fassung: wie `AustrianLawLean.BRPG.Pruefung` (RIS, geltende Fassung am 13. Dezember 2026; § 7 `NOR40192072`).
+Fassung: wie `AustrianLawLean.BRPG.Pruefung` (RIS, geltende Fassung am 13. Dezember 2026, Berufsreifeprüfungsgesetz,
+Gesetzesnummer `10010064`; § 7 (`NOR40192072`)).
 Dieses Modul ändert keine Definition von `Pruefung`; es beweist für alle gültigen Daten (ab dem Jahr 2000, dem Bereich
 von `Datum.toTag`), was dort noch fehlt: die Monotonie der Frist, den Vergleich der beiden Lesarten des Fristbeginns
 und die Zahl der Antritte. Den Abstand von 60 bis 63 Tagen (`wiederholung_abstand`) beweist `Pruefung` schon für alle
