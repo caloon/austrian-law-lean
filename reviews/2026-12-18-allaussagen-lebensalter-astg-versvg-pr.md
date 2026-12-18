@@ -202,3 +202,49 @@ Fix: im Docstring „(Anwendung von `lt_iff_le_folgetag` auf die Definition)“.
 | B6 | 4 | Docstring von `moeglich_bis_erloschen`: `h7` folgt aus `hm`, der Beweis verwendet sie |
 | B10 | 4 | Docstring von `nach_ablauf_gdw_folgetag`: als Anwendung von `lt_iff_le_folgetag` auf die Definition ausgewiesen |
 | (Endprüfung) | 4 | VersVG-Kopf, Abschnitt Rechtsprechung: zu § 96 VersVG nicht abgefragt, die Sätze rechnen nur die Monatsfristen des Wortlauts nach |
+
+## Review und Fix (PR #1170, 18. 12. 2026)
+
+Zweite Prüfung des fertigen PR durch eine unabhängige Durchsicht: `reviews/2026-12-18-pr1170-review.md` (14 Punkte, Urteil „nach Fixes mergen“, kein Fund der Klasse 1). Alle `muss`- und `soll`-Punkte sind behoben; von den
+`kann`-Punkten sind Nr. 10, 11 und 13 (Befund-Absatz) eingearbeitet, Nr. 12 und 14 und die Reparatur der Definition in Nr. 4 bleiben offen (siehe unten).
+
+| Nr | Klasse | Erledigung |
+|---|---|---|
+| 1 (muss) | 3 | `Fragen/StreitbeilegungFristen.lean`: Beispieldaten so gewählt, dass die rechnerischen Enden Werktage sind (Einreichfrist: Vorbringen Dienstag, 18. 5. 2027, Ende Donnerstag, 18. 5. 2028, Eingang 17. 5. bzw. 22. 5. 2028; Löschung: Mitteilung Freitag, 12. 3. 2027, Ablauf der drei Jahre Dienstag, 12. 3. 2030, Ende Mittwoch, 12. 6. 2030, überfällig ab 13. 6.). Die Antworten sagen ausdrücklich ‚im rechnerischen Modell (ohne Verschiebung)‘ und nennen, was bei einem Ende an einem freien Tag offen ist. Ebenso in `AStG/VerfahrenAllaussagen.lean`: Kopf (allgemeiner Vorbehalt: ‚nie‘, ‚immer‘, ‚sicher‘ meinen die rechnerischen Enden), Docstrings von `loeschlage_sicher`, `ablehnbar_nach_obergrenze`, `ablehnbar_zwoelf_monate_nach_366` und die beiden Beispiele |
+| 2 | 3 | `VersVG/BeendigungAllaussagen.lean`, Kopf: neuer Absatz „Zählweise der Rücktrittsfrist (Annahme)“ mit dem Wortlaut ‚beginnt mit dem Tag‘ (§ 5c Abs 2) und § 902 Abs 1 ABGB (‚vorbehaltlich anderer Festsetzung‘); zählt der Beginntag mit, wäre der letzte Tag `b + 13` bzw. `b + 29`. ‚scharf‘ auf ‚im Modell‘ begrenzt, ‚ohne Verschiebung‘ ausdrücklich genannt |
+| 3 | 2 | `Fassung:`-Zeilen mit Gesetzesnummer und NOR im Kopf von `AStG/VerfahrenAllaussagen.lean`, `Fragen/StreitbeilegungFristen.lean` und `Fragen/Lebensalter.lean`; `stand/AStG-20009242.json` (§§ 6, 8, 14) und `stand/ABGB-10001622.json` (§§ 902, 903) mit `python3 tools/integrieren.py --eintraege …` nachgezogen, nicht von Hand |
+| 4 | 3 | `verbraucher_modellgrenze_103_jahre` als Gegenbeispiel zum Modell („ausgewiesen“) gekennzeichnet und aus der Modultabelle genommen; die Grenzen stehen im Kopf. Die Reparatur der Definition (`List.range 100` in `Beendigung.lean`) bleibt ein eigener Issue/PR |
+| 5 | 3 | `erloschen_schlaegt_fehlende_information` und `kuendigungNachFall_tag_danach` im Docstring als „ausgewiesen“ gekennzeichnet (Prüfreihenfolge in `status` bzw. Folgerung aus `kuendigungNachFall_gdw`), `verstaendigung_vor_ergebnisfrist` ebenfalls; alle drei aus Modultabelle und Kopf-Befunden genommen (die Aussage zum Erlöschen steht als Befund-Prosa mit dem Hinweis, dass sie die Prüfreihenfolge des Modells ist). Schlüsselsätze: `rechtzeitig_am_letzten_tag`, `verbraucher_termin_nicht_vor_drei_jahren`, `wirkung_versicherer_28_bis_31` |
+| 6 | 3 | `frage_verbraucher_kuendigung_zwei_jahre`: Antwort „Nein, nicht nach § 8 Abs 3 Satz 1 VersVG; andere Kündigungsrechte sind nicht geprüft“; Kopf und Docstring von `verbraucher_termin_nicht_vor_drei_jahren` und der Befund auf der Seite ebenso |
+| 7 | 2 | `frage_ruecktritt_ohne_bedingungen` und zwei Beispiele in `BeendigungAllaussagen`: Verträge nach dem 30. 9. 2026 (Vertrag 5. 10., Schein 20. 10., Rücktritt 10. 12. 2026; Monatsende am Freitag, 20. 11. 2026). Die Antwort nennt den zeitlichen Anwendungsbereich (§ 191c Abs 25 VersVG für Abs 7; Abs 1 bis 5 gelten für Verträge nach dem 31. 12. 2018, § 191c Abs 22 Satz 3; eine frühere Fassung von Abs 7 ist nicht geprüft) |
+| 8 | 4 | Eigene Wörter in ‚…‘ statt „…“: `AStG/VerfahrenAllaussagen.lean` (‚im Zeitraum‘, ‚früher‘, ‚hochkomplex‘), `VersVG/BeendigungAllaussagen.lean` (‚unzulässig‘, ‚genau dann‘, ‚möglich‘; der Feldname steht nicht mehr in Anführungszeichen), `Fragen/StreitbeilegungFristen.lean` (‚binnen eines Jahres‘), `Fragen/Lebensalter.lean` (nur noch „mit dem Anfang dieses Tages“ als Normwortlaut, ‚bis zur Vollendung‘), `Grundlagen/Lebensalter.lean` (‚ab der Geburt‘) |
+| 9 | 4 | `site/befunde.md` (AStG): „trägt die Einreichfrist nie eine Ablehnung“ statt „wird nie abgelehnt“, ‚im Modell (ohne Verschiebung)‘ bei ‚nach mehr als 366 Tagen‘ und ‚nach mehr als 1188 Tagen‘ |
+| 10 | 3 | `Fragen/Lebensalter.lean`: die Allaussage steht ausdrücklich bei `lebensalter_am_geburtstag` und `lebensalter_wechselpunkt`; der Instanz-Satz beweist nur den 29. 2. 2008 |
+| 11 | 2 | `site/befunde.md`: neuer Eintrag zu `VersVG.BeendigungAllaussagen` mit den Annahmen (Beginntag nicht mitgezählt, Jahrestag statt Ende des Versicherungsjahres, keine Verschiebung, nur § 8 Abs 3) und den Grenzen des Modells |
+| 12 | – | Vierte und fünfte Kopie von `folgetag_gueltig`/`lt_folgetag`: unverändert, ein gemeinsamer Hilfssatz in `Grundlagen/Datum.lean` ist eine eigene Aufgabe (nicht Teil dieses PR) |
+| 13 | 3 | Im Befund-Absatz: „rechnerisch, vor Verschiebung“ (Kopf von `AStG/VerfahrenAllaussagen.lean`, Fragen, Seite). Die Umstellung der Hauptmodule `AStG/Verfahren.lean` und `VersVG/Beendigung.lean` auf `Grundlagen.Fristende` bleibt eine eigene Aufgabe (Issue vom Hauptagenten anzulegen) |
+| 14 | – | `open AVG.Fristen` unverändert (wie `Beendigung`) |
+
+### Mutation (`tools/mutiere.py`, `-j 2`, `--zwischen-neu` bei Sätzen in Folgemodulen)
+
+* **`Grundlagen/Lebensalter.lean`** (Sätze dort und in `Fragen/Lebensalter.lean`): 12 Mutanten, 12 gültig, 12 getötet. Die zwei Kandidaten des Reviews:
+  (a) `lt` statt `le` in `lebensalter` (Zeile 192) bricht `lebensalter_charakterisierung`, `lebensalter_jahresdifferenz`, `schaltjahr_29_februar` und vier Beispiele, aber **nicht**
+  `lebensalter_am_geburtstag`: Dieser Satz stützte sich auf `lebensalter_wechselpunkt` und damit auf `lebensalter_charakterisierung` und brach darum nicht eigens (AGENTS.md 3: ein Satz, der nur aus anderen folgt, wird trotzdem eigens bewiesen).
+  Fix: `lebensalter_am_geburtstag` entfaltet `lebensalter` jetzt unmittelbar; der Mutant bricht ihn nun auch (an der Datei geprüft). Ohne Brecher bleiben nur Hilfssätze (`folgetag_gueltig`, `lt_folgetag`, `lt_iff_le_folgetag`, `am_geburtstag_unterschied`) und die drei Fragen
+  (die Mutanten brechen schon die Sätze der mutierten Datei, die Folgemodule werden dann nicht mehr übersetzt).
+  (b) `plusMonate … 2` statt `3` in `loeschzeitraumEnde` (`AStG/Verfahren.lean:409`) bricht `loeschzeitraum_laenge` (und `loeschlage_band_beispiele`, `loeschzeitraum_schranken_erreicht`); geprüft mit einem Hilfslauf, der die schon in `Verfahren.lean` gebrochenen Sätze durch `sorry` ersetzt
+  (sonst entsteht keine `.olean` und `mutiere.py` prüft die Sätze in `AStG/VerfahrenAllaussagen.lean` gar nicht).
+* **`AStG/Verfahren.lean`** (`loeschzeitraum*`, `loeschlage`, `ablehnbarWegenFrist`, Fristenden, `ergebnislage`, `einreichfristZulaessig`): 35 Mutanten, 24 gültig, 24 getötet, 0 überlebt (alle schon durch Sätze von `Verfahren.lean` selbst).
+  Mit dem `sorry`-Hilfslauf (22 gültig, 20 getötet, 2 Überlebende in `ergebnislage`, die `Verfahren.lean` selbst tötet): Die Sätze `loeschzeitraum_beginn_tage`, `loeschzeitraum_laenge`, `loeschzeitraum_nie_leer`, `loeschlage_gdw`, `ablehnbar_gdw`, `loeschlage_rang_mono` und die Beispiele brechen an Mutanten der Definitionen;
+  die Sätze, die nur aus `ablehnbar_gdw`, `loeschlage_gdw` und `Datum.monate_laenge` folgen (`plusJahre_drei`, `nicht_ablehnbar_binnen_365_tagen`, `ablehnbar_nach_obergrenze`, `ablehnbar_zwoelf_monate_nach_366`, `ablehnbar_spaeteres_vorbringen`, `loeschlage_sicher`, `ueberfaellig_bleibt`),
+  brechen an keinem Mutanten eigens, weil der Fehler schon an der Stufe darunter erscheint (Schichtung der Allaussagen; sie tragen Rechnung mit `omega`, die kein Mutant einer Definition der Datei trifft).
+* **`AStG/VerfahrenAllaussagen.lean`**: `rang` hatte zwei überlebende Mutanten (`imZeitraum => 0`, `ueberfaellig => 3`). Neuer Satz `rang_streng` (die Ränge sind streng geordnet; sonst wäre `loeschlage_rang_mono` mit einer konstanten Rangfunktion leer) tötet den ersten;
+  der zweite ist gleichwertig (nur die Ordnung zählt, nicht die Zahlen).
+* **`VersVG/Beendigung.lean`** (alle Mutanten, Sätze in `BeendigungAllaussagen` und `Fragen/VersicherungBeendigung`): 74 Mutanten, 68 gültig, 65 getötet, 3 überlebt: zwei gleichwertige (`3 ≤ n + 3` ist für jedes `n` wahr, ein Mutant `2 ≤ n + 3` oder `3 ≤ n + 4` ändert nichts),
+  und `terminVNZulaessig` mit `<` statt `≤`, das nur ein Beispiel ohne Grenzfall band. Neuer Satz `terminVNZulaessig_grenze` (§ 96 Abs 2 Satz 3: der Schluss der Versicherungsperiode selbst ist zulässig, der Tag danach nicht; ausgewiesen); der Mutant ist getötet.
+* `AStG/VerfahrenAllaussagen.lean` allein: 5 Mutanten (nur `rang`), 4 getötet, 1 gleichwertig (siehe oben).
+
+### Prüfungen nach den Fixes
+
+`lake build` der sechs geänderten Module (mit `--wfail`) ohne Fehler; `tools/hinweise.py` 0 Fehler, 0 Hinweise; `tools/zitate.py` für alle sechs Dateien ohne Fund (außer den elf Rechtssatz-Zitaten im Kopf von `Grundlagen/Lebensalter.lean`, die im Worktree ohne
+Zwischenspeicher nicht prüfbar sind und unverändert aus `main` stammen); `tools/module_erzeugen.py --pruefen` und `verify/check_sources.sh` ohne Fehler. Kein Gate, kein Vollbau, keine Seitenprüfung (Node).

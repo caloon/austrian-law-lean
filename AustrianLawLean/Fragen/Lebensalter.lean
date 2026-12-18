@@ -3,8 +3,10 @@ import AustrianLawLean.Grundlagen.Lebensalter
 /-!
 # Fragen: Wann ändert sich das Lebensalter? (§§ 902, 903 ABGB)
 
-Beispielfragen an das Modul `Grundlagen.Lebensalter`. Die Antworten gelten im Modell (Kalendertage, gültige Daten,
-Lebensalter nach der zivilrechtlichen Regel „ab Beginn des Geburtstags“ nach § 903 Satz 1 ABGB; die Ablaufregel
+Fassung: RIS, geltende Fassung am 3. Dezember 2026, ABGB (Gesetzesnummer `10001622`): § 902 (`NOR12018626`), § 903 (`NOR12018627`).
+
+Beispielfragen an das Modul `Grundlagen.Lebensalter`. Die Antworten gelten im Modell (Kalendertage, gültige Daten;
+Lebensalter nach der zivilrechtlichen Regel, § 903 Satz 1 ABGB: ein Recht, dessen Erwerbung an einen bestimmten Tag gebunden ist, wird „mit dem Anfang dieses Tages“ erworben, hier auf den Geburtstag angewandt; die Ablaufregel
 nach OGH RS0103987 ist als solche genannt). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -16,8 +18,8 @@ open AustrianLawLean.Grundlagen Datum
 29. Februar gibt?
 **Antwort:** Ja. Nach § 902 Abs 2 ABGB endet die Frist am letzten Tag des Monats, wenn der entsprechende Tag fehlt; im Modell gilt
 das Lebensalter am 28. Februar 2026 als 18 und am Tag davor als 17. Annahmen: zivilrechtliche Regel (§ 903 Satz 1 ABGB), § 902 Abs 2 ABGB (dem Wortlaut nach für Fristen) wird auf das Lebensalter
-übertragen (Analogie), ein anderes Gesetz ordnet nichts anderes an. Das Lebensalter wechselt für jedes gültige Geburtsdatum genau am Geburtstag
-(`lebensalter_am_geburtstag`, `lebensalter_wechselpunkt`). -/
+übertragen (Analogie), ein anderes Gesetz ordnet nichts anderes an. Dass das Lebensalter für jedes gültige Geburtsdatum genau am Geburtstag wechselt, zeigt nicht dieser Satz für ein Datum, sondern allgemein
+`lebensalter_am_geburtstag` und `lebensalter_wechselpunkt` (aus `Grundlagen.Lebensalter`); der dritte Teil des Satzes gilt für den 29. Februar 2008 und alle `n`. -/
 theorem frage_schalttagskind :
     lebensalter ⟨2008, 2, 29⟩ ⟨2026, 2, 27⟩ = 17 ∧ lebensalter ⟨2008, 2, 29⟩ ⟨2026, 2, 28⟩ = 18 ∧
     (∀ n : Nat, lebensalter ⟨2008, 2, 29⟩ (geburtstag ⟨2008, 2, 29⟩ n) = n) :=
@@ -36,7 +38,7 @@ theorem frage_zwei_jahre_an_einem_tag :
 /-- **Frage:** Eine Person ist am 15. Mai 2012 geboren. Ist sie am 15. Mai 2026 strafmündig im Sinn der Rechtsprechung zum JGG (OGH RS0103987)?
 **Antwort:** Nein, erst am 16. Mai 2026: Dort beginnt die Strafmündigkeit mit dem Ende des Tages des 14. Geburtstags. Im Modell ist das
 genau der Folgetag des 14. Geburtstags (`nach_ablauf_gdw_folgetag`), während das Lebensalter am 15. Mai 2026 zivilrechtlich schon 14 ist.
-Annahmen: Anwendung von RS0103987 (JGG) auf diesen Stichtag, gültige Daten; für § 4 Abs 1 VStG und für Pflichten „bis zur Vollendung“ siehe die Spannungen im Kopf von `Grundlagen.Lebensalter`. -/
+Annahmen: Anwendung von RS0103987 (JGG) auf diesen Stichtag, gültige Daten; für § 4 Abs 1 VStG und für Pflichten ‚bis zur Vollendung‘ siehe die Spannungen im Kopf von `Grundlagen.Lebensalter`. -/
 theorem frage_strafmuendig_folgetag :
     vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false ∧
     vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ 14 = true ∧

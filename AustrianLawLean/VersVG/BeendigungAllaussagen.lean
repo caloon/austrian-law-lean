@@ -14,20 +14,22 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
   `status_rechtzeitig_gdw`, `status_verfristet_gdw`; ausgewiesen: sie entfalten die Definition `status`): ausgeschlossen heißt ausgenommen nach Abs 7; die Frist läuft nicht, wenn die
   Informationen fehlen und das Recht nicht nach Abs 5 erloschen ist; rechtzeitig heißt Absendung spätestens am 14. bzw. 30. Tag nach
   dem späteren der beiden Tage (Vertrag, Informationen); sonst verfristet.
-* **Der letzte Tag der Frist, scharf für jeden Beginn** (`rechtzeitig_am_letzten_tag`, `verfristet_am_tag_danach`): für jeden Beginntag
+* **Der letzte Tag der Frist im Modell, scharf für jeden Beginn** (`rechtzeitig_am_letzten_tag`, `verfristet_am_tag_danach`): für jeden Beginntag
   `b` und jede Fristlänge (14 oder 30 Tage) ist die Absendung am Tag `b + 14` (bzw. `b + 30`) rechtzeitig und am Tag danach verfristet,
   wenn die Informationen vollständig sind, kein Erlöschen nach Abs 5 für diese Erklärung vorliegt (`erloschen … = false`) und kein Ausschluss nach Abs 7.
+  Das gilt **nur in der Zählweise des Modells** (siehe ‚Zählweise der Rücktrittsfrist‘ unten: Beginntag nicht mitgezählt, ohne Verschiebung über freie Tage); zählt der Beginntag mit, ist der letzte Tag `b + 13` (`b + 29`).
 * **Spätere Information, spätere Absendung, längere Frist** (`spaetere_information_bleibt_rechtzeitig`, `frueher_absenden_bleibt_moeglich`,
   `lebensversicherung_bleibt_rechtzeitig`): Wer die Informationen später erhält, hat nicht weniger Zeit (rechtzeitig bleibt rechtzeitig);
   wer früher absendet, behält die Möglichkeit zum Rücktritt; bei der Lebensversicherung (30 Tage) bleibt rechtzeitig, was mit 14 Tagen rechtzeitig war.
-* **Abs 5 begrenzt alles, auch das offene Recht** (`erloschen_gdw`, `erloschen_schlaegt_fehlende_information`, `moeglich_bis_erloschen`):
+* **Abs 5 begrenzt alles, auch das offene Recht** (`moeglich_bis_erloschen`; ausgewiesen: `erloschen_gdw` und `erloschen_schlaegt_fehlende_information`, sie entfalten `erloschen` und
+  die Prüfreihenfolge in `status`):
   Ist der Versicherungsschein samt Belehrung zugegangen, ist der Rücktritt höchstens einen Monat danach möglich, auch wenn weitere
   Informationen noch fehlen (Annahme des Modells: `informationenVollstaendig = none` und `scheinMitBelehrung = some …` können zugleich vorliegen).
 * **§ 8 im Allgemeinen** (`verlaengerung_gdw`, `kuendigungsfrist_gdw`, `verzicht_gdw`: ausgewiesen, sie entfalten nur die Definition;
   `verbraucherKuendigung_gdw`, `verbraucher_termin_nicht_vor_drei_jahren`, `verbraucher_frueher_erklaert_bleibt_zulaessig`):
-  Eine Kündigung des Verbrauchers zu einem Termin vor dem dritten Jahrestag ist für jeden Beginn unzulässig (ersetzt die vier Beispiele
-  in `verbraucher_nicht_vor_drei_jahren`).
-* **§ 96** (`kuendigungNachFall_gdw`, `kuendigungNachFall_letzter_tag`, `kuendigungNachFall_tag_danach`, `wirkung_versicherer_28_bis_31`):
+  Die Prüfung nach § 8 Abs 3 Satz 1 lässt zu einem Termin vor dem dritten Jahrestag für jeden Beginn keine Kündigung zu (ersetzt die vier Beispiele
+  in `verbraucher_nicht_vor_drei_jahren`; andere Kündigungsrechte sind nicht geprüft).
+* **§ 96** (`kuendigungNachFall_gdw`, `kuendigungNachFall_letzter_tag`, `wirkung_versicherer_28_bis_31`; ausgewiesen: `kuendigungNachFall_gdw`, `kuendigungNachFall_tag_danach` und `terminVNZulaessig_grenze` (§ 96 Abs 2 Satz 3), sie entfalten die Definitionen):
   die Frist von einem Monat endet für jeden Abschluss am Tag `plusMonate verh 1` (einschließlich), ein Tag später ist die Kündigung unzulässig; das
   rechnerische Ende der Kündigungsfrist des Versicherers (der Tag, den `fruehesteWirkungVersicherer` liefert) liegt 28 bis 31 Tage nach der Erklärung
   (`Datum.monatsfrist_laenge`). Ob die Kündigung an diesem Tag oder erst mit seinem Ablauf, also am Folgetag, wirkt, sagt § 96 Abs 2 Satz 2 nicht.
@@ -36,7 +38,8 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
 
 * **Obergrenze von 102 Jahren** (`verbraucher_modellgrenze_103_jahre`): `verbraucherKuendigungZulaessig` sucht den Jahrestag nur unter den
   ersten 100 Jahrestagen ab dem dritten (`List.range 100`), also bis zum 102. Jahrestag. Der Wortlaut („jedes darauffolgenden Jahres“) kennt keine
-  Obergrenze; für einen Termin ab dem 103. Jahrestag liefert das Modell „unzulässig“, bei jeder Laufzeit. Für die Praxis belanglos, für die Aussage „genau dann“ aber nur bis 102 Jahre.
+  Obergrenze; für einen Termin ab dem 103. Jahrestag liefert das Modell ‚unzulässig‘, bei jeder Laufzeit. Für die Praxis belanglos, für die Aussage ‚genau dann‘ aber nur bis 102 Jahre. Der Satz ist ein Gegenbeispiel zum Modell
+  (ausgewiesen, kein Befund über das Gesetz).
 * **Vertragsende nicht geprüft** (`verbraucher_termin_nach_vertragsende_nicht_geprueft`): Das Modell vergleicht den Termin nicht mit
   dem Ende der vereinbarten Laufzeit; ein Jahrestag nach dem Vertragsende gilt als zulässiger Termin. Das Gesetz sagt „zum Ende des dritten
   Jahres oder jedes darauffolgenden Jahres“ eines Vertrags, den der Verbraucher „für eine Dauer von mehr als drei Jahren eingegangen ist“;
@@ -50,12 +53,17 @@ des Wortlauts nach. Die Sätze dieses Moduls sind Aussagen über das Modell, kei
 
 ## Befunde
 
-* **Das Erlöschen nach Abs 5 schlägt die fehlenden Informationen** (`erloschen_schlaegt_fehlende_information`): Wer den Versicherungsschein samt
+* **Das Erlöschen nach Abs 5 schlägt im Modell die fehlenden Informationen** (Prüfreihenfolge von `status`, ausgewiesen in `erloschen_schlaegt_fehlende_information`; ein Satz über das Gesetz ist das nicht): Wer den Versicherungsschein samt
   Belehrung erhalten hat, aber noch nicht alle Informationen nach Abs 2, kann einen Monat nach dem Zugang nicht mehr zurücktreten;
   `ohne_belehrung_nie_verfristet` in `Beendigung` setzt deshalb ausdrücklich `erloschen r = false` voraus. Annahme des Modells: Schein samt Belehrung und
-  „Informationen vollständig“ sind getrennte Eingaben, die einzeln fehlen können (`informationenVollstaendig = none` bei gesetztem `scheinMitBelehrung`);
+  die Informationen nach Abs 2 sind getrennte Eingaben, die einzeln fehlen können (`informationenVollstaendig = none` bei gesetztem `scheinMitBelehrung`);
   ob das im Gesetz so vorkommt (Abs 2 Z 1 und 4 sind Teil von Schein und Belehrung, Z 2 und 3 nicht), sagt das Modell nicht.
-* **Nach § 8 Abs 3 Satz 1 (im Modell) ist die Kündigung des Verbrauchers nie zu einem Termin vor dem dritten Jahrestag zulässig** (`verbraucher_termin_nicht_vor_drei_jahren`): gilt für jeden gültigen Beginn ab 2000. Dass der dritte Jahrestag selbst möglich ist, zeigt nur das Beispiel (Beginn 1. 3. 2026), kein ∀-Satz.
+* **Nach § 8 Abs 3 Satz 1 (im Modell) trägt der Abs 3 nie eine Kündigung des Verbrauchers zu einem Termin vor dem dritten Jahrestag** (`verbraucher_termin_nicht_vor_drei_jahren`): gilt für jeden gültigen Beginn ab 2000. Andere Kündigungsrechte (§ 96, Sonderkündigungsrechte, Vereinbarung) sind nicht geprüft. Dass der dritte Jahrestag selbst möglich ist, zeigt nur das Beispiel (Beginn 1. 3. 2026), kein ∀-Satz.
+
+**Zählweise der Rücktrittsfrist (Annahme):** § 5c Abs 2 sagt: „Die Frist für die Ausübung des Rücktrittsrechts beginnt mit dem Tag, an dem der Versicherungsvertrag zustande gekommen ist“. Nach § 902 Abs 1 ABGB (`NOR12018626`) ist eine Frist
+„vorbehaltlich anderer Festsetzung“ so zu berechnen, dass bei einer nach Tagen bestimmten Frist der Tag nicht mitgezählt wird, in den das Ereignis fällt; ‚beginnt mit dem Tag‘ kann den Beginntag mitzählen (dann wäre der letzte Tag der 14. Tag einschließlich des
+Beginntags, also `b + 13`, bei der Lebensversicherung `b + 29`). Das Modell folgt `Beendigung` (Annahme 1: Beginntag nicht mitgezählt, als Rechenregel, nicht geprüft; keine Entscheidung dazu). `rechtzeitig_am_letzten_tag` und
+`verfristet_am_tag_danach` sagen also, wo der letzte Tag **im Modell** liegt, nicht, wo das Gesetz ihn setzt. Ebenso ist die Verschiebung eines Endes auf einem freien Tag (§ 903 Satz 3 ABGB) nicht modelliert.
 
 **Annahmen:** Wie `Beendigung`, insbesondere die Lesart zu § 8 Abs 3: „Ende des dritten Jahres“ ist der dritte Jahrestag des Beginns, und die Monatsfristen (Erklärung einen Monat vor dem Termin, § 96) werden rechnerisch mit `plusMonate` ohne Verschiebung gerechnet; Daten gültig und ab dem Jahr 2000, soweit eine Voraussetzung `gueltig` und `2000 ≤ jahr` im Satz steht.
 
@@ -67,7 +75,7 @@ Verschiebung von Fristenden nach § 903 ABGB, Widerruf einer Kündigung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5c, 8, 96 VersVG (Ergänzung zu `VersVG/Beendigung.lean`; Rechtsprechung dort) | `rechtzeitig_am_letzten_tag`, `erloschen_schlaegt_fehlende_information`, `verbraucher_termin_nicht_vor_drei_jahren`, `verbraucher_modellgrenze_103_jahre`, `kuendigungNachFall_tag_danach`, `wirkung_versicherer_28_bis_31`
+-- Modultabelle: §§ 5c, 8, 96 VersVG (Ergänzung zu `VersVG/Beendigung.lean`; Rechtsprechung dort) | `rechtzeitig_am_letzten_tag`, `verbraucher_termin_nicht_vor_drei_jahren`, `wirkung_versicherer_28_bis_31`
 
 namespace AustrianLawLean.VersVG.BeendigungAllaussagen
 
@@ -140,13 +148,13 @@ theorem verfristet_am_tag_danach (r : Ruecktritt) (d a : Datum) (hd : r.informat
   refine ⟨h7, Or.inr ⟨d, hd, ?_⟩⟩
   tag_omega
 
-/-- Beispiel zu den beiden Sätzen: Vertrag am 5. Jänner 2026, alle Informationen am 10. Jänner 2026 (Beginn: der 10. Jänner): der letzte Tag der
-    Frist ist der 24. Jänner, der Tag danach der 25. Jänner (wie im Beispiel in `Beendigung`). -/
+/-- Beispiel zu den beiden Sätzen (Vertrag nach dem 30. September 2026, also in der Fassung ab 1. Oktober 2026): Vertrag am Montag, 5. Oktober 2026, alle Informationen am Dienstag, 13. Oktober 2026 (Beginn: der 13. Oktober): der letzte Tag der
+    Frist ist im Modell Dienstag, der 27. Oktober, der Tag danach der 28. Oktober (beide Werktage, ohne freien Tag dazwischen). -/
 example :
     let r : Ruecktritt :=
-      { zustandegekommen := ⟨2026, 1, 5⟩, informationenVollstaendig := some ⟨2026, 1, 10⟩, abgesendet := ⟨2026, 1, 1⟩ }
-    status { r with abgesendet := ⟨2026, 1, 24⟩ } = .rechtzeitig ∧ status { r with abgesendet := ⟨2026, 1, 25⟩ } = .verfristet ∧
-    (⟨2026, 1, 24⟩ : Datum).toTag = max r.zustandegekommen.toTag (⟨2026, 1, 10⟩ : Datum).toTag + fristTage r.lebensversicherung := by
+      { zustandegekommen := ⟨2026, 10, 5⟩, informationenVollstaendig := some ⟨2026, 10, 13⟩, abgesendet := ⟨2026, 10, 1⟩ }
+    status { r with abgesendet := ⟨2026, 10, 27⟩ } = .rechtzeitig ∧ status { r with abgesendet := ⟨2026, 10, 28⟩ } = .verfristet ∧
+    (⟨2026, 10, 27⟩ : Datum).toTag = max r.zustandegekommen.toTag (⟨2026, 10, 13⟩ : Datum).toTag + fristTage r.lebensversicherung := by
   decide +kernel
 
 /-- Wer die Informationen später erhält, hat nicht weniger Zeit: Was mit dem früheren Informationstag rechtzeitig war, ist es auch mit dem
@@ -213,14 +221,15 @@ theorem erloschen_gdw (r : Ruecktritt) :
   unfold erloschen
   cases r.scheinMitBelehrung <;> simp
 
-/-- Ist das Recht nach Abs 5 erloschen, ist der Rücktritt verfristet, auch wenn die Informationen nach Abs 2 noch fehlen (außer bei
-    Ausschluss nach Abs 7): Das Erlöschen schlägt das offene Recht. Ergänzt `ohne_belehrung_nie_verfristet`, das `erloschen r = false` voraussetzt. -/
+/-- Ist das Recht nach Abs 5 erloschen, ist der Rücktritt im Modell verfristet, auch wenn die Informationen nach Abs 2 noch fehlen (außer bei
+    Ausschluss nach Abs 7): Das Erlöschen schlägt das offene Recht. Ausgewiesen: Der Satz folgt aus `status_verfristet_gdw`, also aus der Prüfreihenfolge in `status` (erst Abs 7, dann Abs 5, dann Abs 2);
+    er sagt, wie das Modell prüft. Ergänzt `ohne_belehrung_nie_verfristet`, das `erloschen r = false` voraussetzt. -/
 theorem erloschen_schlaegt_fehlende_information (r : Ruecktritt) (h7 : r.ausgenommen = false)
     (he : erloschen r = true) : status r = .verfristet := by
   rw [status_verfristet_gdw]
   exact ⟨h7, Or.inl he⟩
 
-/-- Jeder mögliche Rücktritt liegt, wenn Schein samt Belehrung zugegangen ist, spätestens einen Monat danach (Abs 5, für jeden Fall; die Voraussetzung `h7` folgt schon aus `hm`, da ein Ausschluss nie „möglich“ ist; der Beweis verwendet sie). -/
+/-- Jeder mögliche Rücktritt liegt, wenn Schein samt Belehrung zugegangen ist, spätestens einen Monat danach (Abs 5, für jeden Fall; die Voraussetzung `h7` folgt schon aus `hm`, da ein Ausschluss nie ‚möglich‘ ist; der Beweis verwendet sie). -/
 theorem moeglich_bis_erloschen (r : Ruecktritt) (z : Datum) (hz : r.scheinMitBelehrung = some z)
     (h7 : r.ausgenommen = false) (hm : moeglich (status r) = true) :
     r.abgesendet.toTag ≤ (plusMonate z 1).toTag := by
@@ -232,12 +241,12 @@ theorem moeglich_bis_erloschen (r : Ruecktritt) (z : Datum) (hz : r.scheinMitBel
     simp only [hz, decide_eq_false_iff_not] at he'
     tag_omega
 
-/-- Beispiel: Schein mit Belehrung am 20. Jänner 2026, die Informationen fehlen noch: Am 20. Februar 2026 noch möglich, am 21. Februar 2026 erloschen
-    (Abs 5), obwohl die Frist nach Abs 2 nie zu laufen begann. -/
+/-- Beispiel (Vertrag nach dem 30. September 2026): Schein mit Belehrung am Dienstag, 20. Oktober 2026, die Informationen fehlen noch: Am Freitag, 20. November 2026 noch möglich, am 21. November 2026 erloschen
+    (Abs 5), obwohl die Frist nach Abs 2 nie zu laufen begann. Das Ende am 20. November ist ein Werktag; im Modell ohne Verschiebung über freie Tage. -/
 example :
     let r : Ruecktritt :=
-      { zustandegekommen := ⟨2026, 1, 5⟩, scheinMitBelehrung := some ⟨2026, 1, 20⟩, abgesendet := ⟨2026, 2, 20⟩ }
-    status r = .fristLaeuftNicht ∧ status { r with abgesendet := ⟨2026, 2, 21⟩ } = .verfristet := by
+      { zustandegekommen := ⟨2026, 10, 5⟩, scheinMitBelehrung := some ⟨2026, 10, 20⟩, abgesendet := ⟨2026, 11, 20⟩ }
+    status r = .fristLaeuftNicht ∧ status { r with abgesendet := ⟨2026, 11, 21⟩ } = .verfristet := by
   decide
 
 /-! ## Kündigung (§ 8) -/
@@ -271,8 +280,8 @@ theorem verbraucherKuendigung_gdw (v : Bool) (l : Nat) (beginn termin erkl : Dat
   · rintro ⟨hv, hl, ⟨n, hn, h2⟩, he⟩
     exact ⟨⟨⟨hv, hl⟩, n, hn, by omega, h2⟩, he⟩
 
-/-- Für jeden Beginn (gültiges Datum ab 2000) ist eine zulässige Kündigung des Verbrauchers nie zu einem Termin vor dem dritten Jahrestag möglich:
-    der Termin liegt nicht vor dem Ende der ersten 36 Monate. Ersetzt die vier Termine eines Vertrags in `verbraucher_nicht_vor_drei_jahren`. -/
+/-- Für jeden Beginn (gültiges Datum ab 2000) ist eine nach der Prüfung des § 8 Abs 3 Satz 1 (`verbraucherKuendigungZulaessig`) zulässige Kündigung des Verbrauchers nie zu einem Termin vor dem dritten Jahrestag möglich
+    (andere Kündigungsrechte sind nicht geprüft): der Termin liegt nicht vor dem Ende der ersten 36 Monate. Ersetzt die vier Termine eines Vertrags in `verbraucher_nicht_vor_drei_jahren`. -/
 theorem verbraucher_termin_nicht_vor_drei_jahren (v : Bool) (l : Nat) (beginn termin erkl : Datum)
     (hb : beginn.gueltig = true) (h2000 : 2000 ≤ beginn.jahr)
     (h : verbraucherKuendigungZulaessig v l beginn termin erkl = true) :
@@ -300,7 +309,7 @@ example :
     verbraucherKuendigungZulaessig true 60 ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ ⟨2028, 2, 1⟩ = false := by
   decide +kernel
 
-/-- **Modellgrenze:** Der 103. Jahrestag des Vertrags (1. März 2129 bei Beginn am 1. März 2026) gilt für einen Vertrag auf 1 300 Monate nicht als zulässiger
+/-- **Modellgrenze (ausgewiesen: Gegenbeispiel zur Definition, kein Befund über das Gesetz):** Der 103. Jahrestag des Vertrags (1. März 2129 bei Beginn am 1. März 2026) gilt für einen Vertrag auf 1 300 Monate nicht als zulässiger
     Termin, der 102. (1. März 2128) schon, obwohl das Gesetz „jedes darauffolgenden Jahres“ sagt und keine Obergrenze nennt (`List.range 100` in der Definition). -/
 theorem verbraucher_modellgrenze_103_jahre :
     verbraucherKuendigungZulaessig true 1300 ⟨2026, 3, 1⟩ ⟨2128, 3, 1⟩ ⟨2128, 2, 1⟩ = true ∧
@@ -326,13 +335,19 @@ theorem kuendigungNachFall_letzter_tag (verh : Datum) :
   rw [kuendigungNachFall_gdw]
   exact Nat.le_refl _
 
-/-- Für jeden Abschluss der Verhandlungen ist die Kündigung am Tag nach dem Ende der Monatsfrist nicht mehr zulässig. -/
+/-- Für jeden Abschluss der Verhandlungen ist die Kündigung am Tag nach dem Ende der Monatsfrist nicht mehr zulässig (ausgewiesen: folgt aus `kuendigungNachFall_gdw` mit `omega`; im Modell ohne Verschiebung). -/
 theorem kuendigungNachFall_tag_danach (verh a : Datum) (ha : a.toTag = (plusMonate verh 1).toTag + 1) :
     kuendigungNachFallZulaessig verh a = false := by
   cases h : kuendigungNachFallZulaessig verh a
   · rfl
   · rw [kuendigungNachFall_gdw] at h
     tag_omega
+
+/-- § 96 Abs 2 Satz 3: Der Versicherungsnehmer kann nicht für einen späteren Zeitpunkt als den Schluss der laufenden Versicherungsperiode kündigen: Der Schluss
+    selbst ist als Termin zulässig, der Tag danach nicht (ausgewiesen: entfaltet die Definition `terminVNZulaessig`; bindet die Grenze, die sonst nur ein Beispiel in `Beendigung` ohne den Grenzfall zeigt). -/
+theorem terminVNZulaessig_grenze (periodenende : Tag) :
+    terminVNZulaessig periodenende periodenende = true ∧ terminVNZulaessig (periodenende + 1) periodenende = false := by
+  simp [terminVNZulaessig]
 
 /-- Für jede Erklärung der Kündigung durch den Versicherer (gültiges Datum ab 2000) liegt der Tag, den `fruehesteWirkungVersicherer` liefert, 28 bis 31 Tage
     nach der Erklärung (§ 96 Abs 2 Satz 2: „Kündigungsfrist von einem Monat“; rechnerisches Ende der Frist, ohne Verschiebung). Ob die Kündigung an diesem

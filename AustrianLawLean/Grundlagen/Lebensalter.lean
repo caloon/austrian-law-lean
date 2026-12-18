@@ -333,7 +333,7 @@ theorem lebensalter_monoton (geb s1 s2 : Datum)
 /-! ## Allaussagen: wann sich das Lebensalter ändert
 
 Die folgenden Sätze gelten für jedes gültige Geburtsdatum und jeden gültigen Stichtag, soweit nicht
-„ab der Geburt“ verlangt ist (Allaussagen, keine Stichproben; wo der Stichtag nicht vor der Geburt liegen darf,
+‚ab der Geburt‘ verlangt ist (Allaussagen, keine Stichproben; wo der Stichtag nicht vor der Geburt liegen darf,
 steht `le geb stichtag` als Voraussetzung). Sie sind Folgerungen aus der Definition von `geburtstag` (§ 902 Abs 2 ABGB) und
 `lebensalter`; sie lesen nichts Neues in das Gesetz hinein. -/
 
@@ -440,16 +440,18 @@ theorem lebensalter_wechselpunkt (geb stichtag : Datum) (n : Nat)
     have h4 : ¬ n + 1 ≤ lebensalter geb stichtag := fun hc => h2 (hn1.mpr hc)
     omega
 
-/-- Am `n`-ten Geburtstag selbst ist das Lebensalter genau `n` (zivilrechtlich: § 903 Satz 1 ABGB). -/
-theorem lebensalter_am_geburtstag (geb : Datum) (n : Nat) (hgeb : geb.gueltig = true) :
+/-- Am `n`-ten Geburtstag selbst ist das Lebensalter genau `n` (zivilrechtlich: § 903 Satz 1 ABGB). Der Beweis entfaltet `lebensalter` unmittelbar
+    (nicht über `lebensalter_wechselpunkt`), damit ein Fehler in der Definition (etwa `lt` statt `le`) diesen Satz selbst bricht; die Voraussetzung der Gültigkeit wird dabei nicht gebraucht und bleibt für bestehende Aufrufe. -/
+theorem lebensalter_am_geburtstag (geb : Datum) (n : Nat) (_hgeb : geb.gueltig = true) :
     lebensalter geb (geburtstag geb n) = n := by
-  have hg := geburtstag_gueltig geb n hgeb
-  have hle : le geb (geburtstag geb n) = true := by
-    have := geburtstag_monoton geb (Nat.zero_le n)
-    rwa [geburtstag_null geb hgeb] at this
-  rw [lebensalter_wechselpunkt geb _ n hgeb hg hle]
-  refine ⟨by simp [le], ?_⟩
-  exact geburtstag_streng_monoton geb (Nat.lt_succ_self n)
+  have hj : (geburtstag geb n).jahr = geb.jahr + n := rfl
+  have hle : le (geburtstag geb n) (geburtstag geb n) = true := by simp [le]
+  unfold lebensalter
+  by_cases h : geb.jahr + n ≤ geb.jahr
+  · simp only [hj, h, ↓reduceIte]; omega
+  · have e : geb.jahr + n - geb.jahr = n := by omega
+    simp only [hj, h, ↓reduceIte, e]
+    simp [hle]
 
 /-- Das Lebensalter weicht nie um mehr als ein Jahr von der Differenz der Kalenderjahre ab: Es ist
     `stichtag.jahr - geb.jahr` oder um eins kleiner (und 0, solange der Stichtag nicht in einem späteren
