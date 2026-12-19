@@ -41,10 +41,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §124b Z185" --gericht Vwgh` (2 Treffer).
-* **VwGH Ra 2022/13/0017 (RS L06, ECLI:AT:VWGH:2022:RA2022130017.L06)**, im Wortlaut: Für die Abgrenzung
-  zwischen dem Spekulationstatbestand nach § 30 Abs. 1 Z 2 EStG 1988 vor dem Budgetbegleitgesetz 2011
-  und der Besteuerung nach § 27 Abs. 4 und § 27a Abs. 3 Z 3 sei „bei einem Stillhalter […] auf das
-  Datum des Abschlusses der Derivatposition abzustellen“. **Anwendung** (nicht im Rechtssatz): Das
+* **VwGH Ra 2022/13/0017 (RS L06, ECLI:AT:VWGH:2022:RA2022130017.L06)**, im Wortlaut: Für die Abgrenzung zwischen dem Spekulationstatbestand nach § 30 Abs. 1 Z 2 EStG 1988 vor dem Budgetbegleitgesetz 2011 und der Besteuerung nach § 27 Abs. 4 und § 27a Abs. 3 Z 3 sei »bei einem Stillhalter […] auf das
+  Datum des Abschlusses der Derivatposition abzustellen«. **Anwendung** (nicht im Rechtssatz): Das
   Modell nimmt als Stichtag für Derivate den Zeitpunkt des Erwerbs (`Gegenstand.derivat`).
 * VwGH Ro 2024/15/0023 (Rechtssatz zu Z 185 und § 27 Abs 5 Z 7, Stiftungszuwendungen) betrifft nicht
   Wertpapiere und wird nicht verwendet.

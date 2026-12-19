@@ -40,15 +40,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "FHStG"` bei Justiz (2 Treffer), VwGH (25 Treffer, zehn angesehen) und VfGH (0 Treffer); dazu `FHStG §20` bei VwGH (2 Treffer).
 
-* **OGH 13. 6. 2019, 4 Ob 93/19h** (`ECLI:AT:OGH0002:2019:RS0132736`), Rechtssatz zu § 18 Abs 4 FHStG (Normbezeichnung im RIS; die Fassung ist die
-  vom 13. Juni 2019, `NOR40129982`): „§ 18 Abs 4 FHStG räumt keinen, das Ermessen der Studiengangsleitung ausschließenden unbedingten Rechtsanspruch auf
-  Wiederholung eines Studienjahres ein.“ Der Entscheidungstext wurde nicht gelesen (nur die beiden Rechtssätze); der Rechtssatz bezieht sich auf die alte
+* **OGH 13. 6. 2019, 4 Ob 93/19h** (`ECLI:AT:OGH0002:2019:RS0132736`), Rechtssatz zu § 18 Abs 4 FHStG (Normbezeichnung im RIS; die Fassung ist die vom 13. Juni 2019, `NOR40129982`): »§ 18 Abs 4 FHStG räumt keinen, das Ermessen der Studiengangsleitung ausschließenden unbedingten Rechtsanspruch auf
+  Wiederholung eines Studienjahres ein.« Der Entscheidungstext wurde nicht gelesen (nur die beiden Rechtssätze); der Rechtssatz bezieht sich auf die alte
   Fassung („ist möglich“, „zu beantragen“). Ob er auf die geltende Fassung („steht … das Recht … zu“) übertragbar ist, entscheidet das Modell nicht: Das ist eine
   Analogie (Parameter `uebertragung`), siehe „Spannungen“.
-* **OGH 13. 6. 2019, 4 Ob 93/19h** (`ECLI:AT:OGH0002:2019:RS0132735`), Rechtssatz zu § 18 FHStG: „Die Entscheidung des Kollegiums der Fachhochschule über eine
+* **OGH 13. 6. 2019, 4 Ob 93/19h** (`ECLI:AT:OGH0002:2019:RS0132735`), Rechtssatz zu § 18 FHStG: »Die Entscheidung des Kollegiums der Fachhochschule über eine
   Beschwerde gegen eine Entscheidung der Studiengangsleitung in Studien-, insbesondere Prüfungsangelegenheiten ist als privatrechtliches
   Streitentscheidungsverfahren aus dem privatrechtlichen Ausbildungsverhältnis aufgrund des Ausbildungsvertrags aufzufassen; den gebotenen Rechtsschutz
-  gewährleisten bei Streitigkeiten aus dem privatrechtlichen Ausbildungsverhältnis die ordentlichen Gerichte.“ Im Modell nicht abgebildet (Rechtsweg).
+  gewährleisten bei Streitigkeiten aus dem privatrechtlichen Ausbildungsverhältnis die ordentlichen Gerichte.« Im Modell nicht abgebildet (Rechtsweg).
 * **VwGH 27. 3. 2014, Ro 2014/10/0034** (`ECLI:AT:VWGH:2014:RO2014100034.J01`), Rechtssatz (zu FHStG § 20, Normbezeichnung im RIS): Dritten Personen kommt
   in Verfahren zur Nichtigerklärung von Beurteilungen weder ein Rechtsanspruch noch ein rechtliches Interesse zu. Betrifft § 20 FHG (Ungültigerklärung), nicht modelliert.
 

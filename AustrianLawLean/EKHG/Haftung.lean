@@ -62,32 +62,27 @@ RIS mit Leerzeichen als Tausendertrennung; sie werden hier nicht hochgerechnet.)
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EKHG §9" --gericht Justiz` (OGH, 191 Treffer).
-* **OGH RS0153202:** „Selbst ein Kraftfahrzeughalter, dem der Entlastungsbeweis nach § 9 EKHG
+* **OGH RS0153202:** »Selbst ein Kraftfahrzeughalter, dem der Entlastungsbeweis nach § 9 EKHG
   misslingt, haftet nicht, wenn die ihm zur Last gelegte Nichtbeachtung der gebotenen Sorgfalt derart
   geringfügig ist, dass sie gegenüber dem schwerwiegenden Verschulden des Geschädigten zu
-  vernachlässigen ist.“ (Im Modell Teil der Verschuldensteilung, Parameter.)
-* **OGH RS0058461:** „Eine außergewöhnliche Betriebsgefahr im Sinne der §§ 9 Abs 2 und 11 Abs 1 EKHG
+  vernachlässigen ist.« (Im Modell Teil der Verschuldensteilung, Parameter.)
+* **OGH RS0058461:** »Eine außergewöhnliche Betriebsgefahr im Sinne der §§ 9 Abs 2 und 11 Abs 1 EKHG
   ist immer dann anzunehmen, wenn durch die schon durch den Betrieb des Fahrzeuges gegebene
-  gewöhnliche Betriebsgefahr eine besondere Gefahrenlage hervorgerufen wird.“
-* **OGH RS0058444:** „Die Frage, ob der Unfall unmittelbar durch eine außergewöhnliche
+  gewöhnliche Betriebsgefahr eine besondere Gefahrenlage hervorgerufen wird.«
+* **OGH RS0058444:** »Die Frage, ob der Unfall unmittelbar durch eine außergewöhnliche
   Betriebsgefahr ausgelöst wurde, kann immer nur an Hand der Umstände des einzelnen Falles gelöst
-  werden.“ Daher ist sie im Modell ein Parameter.
+  werden.« Daher ist sie im Modell ein Parameter.
 * **OGH 7 Ob 132/18i** vom 31. 10. 2018, RS0132380 (JJR_20181031_OGH0002_0070OB00132_18I0000_001,
-  ECLI:AT:OGH0002:2018:0070OB00132.18I.1031.000; Entscheidung JJT_20181031_OGH0002_0070OB00132_18I0000_000),
-  **zur CMR, nicht zum EKHG** (Analogie): „Bei Schadensteilung gemäß Art 17 Abs 5 CMR wird nicht die
-  Haftungshöchstsumme geteilt, sondern geprüft, ob der Haftungsanteil des Frachtführers bei Verlust oder
-  Beschädigung die Haftungshöchstgrenzen des Art 23 Abs 3 bzw Art 25 Abs 2 CMR überschreitet.“ Im Text:
-  „Erst anschließend wird dann geprüft, ob der so berechnete Haftungsanteil des Frachtführers […] die
-  Haftungshöchstgrenzen […] überschreitet.“ Das entspricht der Reihenfolge von `ersatzKapital`; ob sie
+  ECLI:AT:OGH0002:2018:0070OB00132.18I.1031.000; Entscheidung JJT_20181031_OGH0002_0070OB00132_18I0000_000), **zur CMR, nicht zum EKHG** (Analogie) (`ECLI:AT:OGH0002:2018:RS0132380`): »Bei Schadensteilung gemäß Art 17 Abs 5 CMR wird nicht die Haftungshöchstsumme geteilt, sondern geprüft, ob der Haftungsanteil des Frachtführers bei Verlust oder Beschädigung die Haftungshöchstgrenzen des Art 23 Abs 3 bzw Art 25 Abs 2 CMR überschreitet.« Im Text (`ECLI:AT:OGH0002:2018:0070OB00132.18I.1031.000`): »Erst anschließend wird dann geprüft, ob der so berechnete Haftungsanteil des Frachtführers […] die
+  Haftungshöchstgrenzen […] überschreitet.« Das entspricht der Reihenfolge von `ersatzKapital`; ob sie
   auf § 15 EKHG übertragbar ist, hat der OGH dort nicht gesagt.
-* **OGH 8 Ob 13/77** vom 16. 2. 1977 (RS0038808, JJT_19770216_OGH0002_0080OB00013_7700000_000): Bei
-  Schadensteilung 1 : 2 (§ 7 Abs 1 EKHG) fügte der OGH dem Feststellungsausspruch die Haftung „im Rahmen
-  der Haftungshöchstbeträge des EKHG“ hinzu. Die Entscheidung nennt keine Rechenreihenfolge.
-* **OGH RS0109832** (Auszug): „bei Ansprüchen nach dem EKHG muss der Geschädigte nachweisen, dass die
-  Schädigung beim Betrieb des Fahrzeuges erfolgte.“
+* **OGH 8 Ob 13/77** vom 16. 2. 1977 (RS0038808, JJT_19770216_OGH0002_0080OB00013_7700000_000): Bei Schadensteilung 1 : 2 (§ 7 Abs 1 EKHG) fügte der OGH dem Feststellungsausspruch die Haftung »im Rahmen
+  der Haftungshöchstbeträge des EKHG« hinzu. Die Entscheidung nennt keine Rechenreihenfolge.
+* **OGH RS0109832** (Auszug): »bei Ansprüchen nach dem EKHG muss der Geschädigte nachweisen, dass die
+  Schädigung beim Betrieb des Fahrzeuges erfolgte.«
 
 Ausweichen vor einem Tier oder Dritten (Issue #13). Abgefragt zusätzlich: RIS-Volltextsuche in den
-Entscheidungstexten des OGH („außergewöhnliche Betriebsgefahr“ mit „Verreißen“, „Reh“, „Fuchs“, „Hund“).
+Entscheidungstexten des OGH (‚außergewöhnliche Betriebsgefahr‘ mit ‚Verreißen‘, ‚Reh‘, ‚Fuchs‘, „Hund“).
 * **ErläutRV 470 BlgNR VIII. GP, S. 11** (Regierungsvorlage zur Stammfassung BGBl. Nr. 48/1959, zu § 9;
   https://www.parlament.gv.at/dokument/VIII/I/470/imfname_332689.pdf, Materialien, keine
   Rechtsprechung): „Ähnlich zu beurteilen wäre der Fall, daß ein Kraftfahrer, weil ein Fußgänger knapp
@@ -101,31 +96,24 @@ Entscheidungstexten des OGH („außergewöhnliche Betriebsgefahr“ mit „Verr
   bestand. Unmittelbar ursächlich für den Schaden der Reisenden war diese Notbremsung.“ Zur Abgrenzung
   heißt es, nach diesen Beispielen „wird sich die Frage, ob der Unfall unmittelbar durch eine
   außergewöhnliche Betriebsgefahr ausgelöst wurde, vermutlich in jedem Einzelfall leicht lösen lassen“.
-* **OGH RS0058840** (Kernsatz, zuerst 2 Ob 274/74): „Die Berufung auf den Haftungsbefreiungsgrund des
+* **OGH RS0058840** (Kernsatz, zuerst 2 Ob 274/74): »Die Berufung auf den Haftungsbefreiungsgrund des
   § 9 EKHG versagt dort, wo die den Schaden unmittelbar verursachende Betriebsgefahr des
-  Kraftfahrzeuges, die durch das Verhalten des Dritten oder eines Tieres ausgelöst wurde, zu einer
-  außergewöhnlichen wird. Dies ist dann der Fall, wenn die durch die Eigentümlichkeit des gefährlichen
-  Betriebes bestehende, für den Schaden unmittelbar ursächliche Gefahr gegenüber dem Eingriff des
-  Dritten oder des Tieres übergewichtig und damit als Schadenursache verselbständigt wird.“ [T3]
-  (2 Ob 25/78): „Die Frage, ob ein Unfall unmittelbar durch eine außergewöhnliche Betriebsgefahr
-  ausgelöst wurde, kann immer nur an Hand der Umstände des einzelnen Falles gelöst werden.“ [T6]
+  Kraftfahrzeuges, die durch das Verhalten des Dritten oder eines Tieres ausgelöst wurde, zu einer außergewöhnlichen wird. Dies ist dann der Fall, wenn die durch die Eigentümlichkeit des gefährlichen Betriebes bestehende, für den Schaden unmittelbar ursächliche Gefahr gegenüber dem Eingriff des Dritten oder des Tieres übergewichtig und damit als Schadenursache verselbständigt wird.« [T3] (2 Ob 25/78): »Die Frage, ob ein Unfall unmittelbar durch eine außergewöhnliche Betriebsgefahr
+  ausgelöst wurde, kann immer nur an Hand der Umstände des einzelnen Falles gelöst werden.« [T6]
   (8 Ob 7/81): „Beis wie T3; Beisatz: Verreißen des Fahrzeuges.“ [T7] (2 Ob 50/82): „Schnellbremsung
   der Straßenbahn.“ Der OGH entscheidet also auch das Verreißen nach dem Einzelfall. Zu 8 Ob 7/81 steht
   kein Entscheidungstext im RIS (nur Rechtssätze); wie dort entschieden wurde, ist nicht nachgelesen.
   Eine Entscheidung, die bei jähem Verreißen die außergewöhnliche Betriebsgefahr verneint, wurde nicht
   gefunden.
-* **OGH 2 Ob 224/65** (SZ 38/152, ECLI:AT:OGH0002:1965:0020OB00224.65.0930.000; ein Insektenstich ins
-  Auge des Lenkers, der den Wagen verreißt, ein Insasse wurde getötet; der Ausschluss nach § 9 greift
-  nicht, offen blieb dort nur § 3 Z 2). Kein Ausweichen, sondern eine „Reflexhandlung des Lenkers, die
-  durch den Insektenstich ausgelöst worden war“: „auslösend war das Verhalten des Tieres
+* **OGH 2 Ob 224/65** (SZ 38/152, ECLI:AT:OGH0002:1965:0020OB00224.65.0930.000; ein Insektenstich ins Auge des Lenkers, der den Wagen verreißt, ein Insasse wurde getötet; der Ausschluss nach § 9 greift nicht, offen blieb dort nur § 3 Z 2). Kein Ausweichen, sondern eine »Reflexhandlung des Lenkers, die durch den Insektenstich ausgelöst worden war«: »auslösend war das Verhalten des Tieres
   (vorliegendenfalls der Insektenstich ins Auge des Beklagten), wodurch es zum Verreißen des Fahrzeuges
   nach rechts und zum Anprall des Wagens an den neben der Straße befindlichen Fahrleitungsmast kam; der
   Schaden wurde unmittelbar durch die im Betrieb rascher Fahrzeuge liegende außergewöhnliche
-  Betriebsgefahr verursacht.“
+  Betriebsgefahr verursacht.«
 * **OGH 2 Ob 25/78** (SZ 51/36): Ein Hase verklemmt sich im Vorderrad, der Pkw gerät nach rechts, der
-  Lenker gleicht durch „scharfes Gegenlenken nach links“ aus und stößt mit dem Gegenverkehr zusammen;
-  außergewöhnliche Betriebsgefahr bejaht. Dort auch: „Eine Ausnahme wird nur gemacht, wenn das
-  Verhalten des Geschädigten selbst die außergewöhnliche Betriebsgefahr herbeiführte“.
+  Lenker gleicht durch »scharfes Gegenlenken nach links« aus und stößt mit dem Gegenverkehr zusammen;
+  außergewöhnliche Betriebsgefahr bejaht. Dort auch: »Eine Ausnahme wird nur gemacht, wenn das
+  Verhalten des Geschädigten selbst die außergewöhnliche Betriebsgefahr herbeiführte«.
 * **OGH 2 Ob 252/03b** (RS0058467 [T8], ECLI:AT:OGH0002:2003:0020OB00252.03B.1030.000): Motorrad, ein
   Wildschwein überquert plötzlich die Straße, der Lenker versucht auszuweichen, Sturz und
   Ausschlittern; außergewöhnliche Betriebsgefahr gegenüber der Mitfahrerin bejaht. Dort auch, zum
@@ -141,9 +129,9 @@ Entscheidungstexten des OGH („außergewöhnliche Betriebsgefahr“ mit „Verr
   „in der Regel“ ([T14]: „Gerät ein Kraftfahrzeug ins Schleudern, sodass es von seinem Lenker nicht
   mehr voll beherrscht werden kann, so wird die von ihm ausgehende Gefahr in der Regel als
   außergewöhnliche Betriebsgefahr qualifiziert.“); im Modell bleibt es deshalb Einzelfall.
-* **OGH RS0010119** (2 Ob 460/61; eine Ankündigungstafel stürzt auf die Fahrbahn, kein Tier): „gerät er
+* **OGH RS0010119** (2 Ob 460/61; eine Ankündigungstafel stürzt auf die Fahrbahn, kein Tier): »gerät er
   aber beim Ausweichmanöver auf die linke Fahrbahnhälfte, so hat er für die so ausgelöste
-  außergewöhnliche Betriebsgefahr seines Fahrzeuges einzustehen.“
+  außergewöhnliche Betriebsgefahr seines Fahrzeuges einzustehen.«
 
 ## Spannungen
 

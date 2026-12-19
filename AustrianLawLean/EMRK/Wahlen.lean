@@ -22,14 +22,10 @@ VfGH (abgefragt: `ris.py judikatur "EMRK 1. ZP Art3" --gericht Vfgh --text`, 11 
   Bundespräsidentenwahl. Wahlen zu einem Staatsoberhaupt fallen von vornherein nicht unter Art3 des 1. ZPEMRK. Der Bundespräsident wirkt zwar durch
   die Beurkundung des verfassungsmäßigen Zustandekommens der Bundesgesetze am Gesetzgebungsverfahren mit, dadurch wird er aber nicht zu einem
   gesetzgebenden Organ iSv Art3 des 1. ZPEMRK.“ Das trägt: Bundespräsident `nein` (`Organ.gesetzgebend`).
-* **VfGH G319/2018 ua** (28. 2. 2019, ECLI:AT:VFGH:2019:G319.2018), im Wortlaut: „Kein Verstoß der angefochtenen Wortfolgen gegen Art3 des 1. ZPEMRK: Der
-  VfGH erachtete in VfSlg 20135/2017 die Regelungen des §22 NRWO bzw des §3 EuWEG, jeweils idF BGBl I 43/2011, … unter Zugrundelegung der Rsp
-  des EGMR und des EuGH als innerhalb des dem Gesetzgeber bei Einschränkungen des Wahlrechtes zustehenden (weiten) rechtspolitischen
-  Gestaltungsspielraums liegend.“ Der VfGH prüft hier den Ausschluss vom Wahlrecht nach § 22 NRWO (Nationalratswahl) am Art 3; das trägt, dass die
-  Nationalratswahl unter Art 3 fällt (`Organ.nationalrat`: `ja`, **Lesart** aus dieser Prüfung) und dass Einschränkungen des Wahlrechts am
-  „weiten rechtspolitischen Gestaltungsspielraum“ gemessen werden (`Sachverhalt.gestaltungsspielraum`). **VfGH WIV4/2016 ua** (2. 3. 2017,
-  ECLI:AT:VFGH:2017:WIV4.2016, VfSlg 20135/2017): das Gesetz „nimmt eine Abstufung vor, die auf die Art und Schwere der begangenen Straftat und das
-  Verhalten des Täters Bedacht nimmt“.
+* **VfGH G319/2018 ua** (28. 2. 2019, ECLI:AT:VFGH:2019:G319.2018), im Wortlaut (`JFR_20190228_18G00319_01`): »Kein Verstoß der angefochtenen Wortfolgen gegen Art3 des 1. ZPEMRK: Der
+  VfGH erachtete in VfSlg 20135/2017 die Regelungen des §22 NRWO bzw des §3 EuWEG, jeweils idF BGBl I 43/2011, … unter Zugrundelegung der Rsp des EGMR und des EuGH als innerhalb des dem Gesetzgeber bei Einschränkungen des Wahlrechtes zustehenden (weiten) rechtspolitischen Gestaltungsspielraums liegend.« Der VfGH prüft hier den Ausschluss vom Wahlrecht nach § 22 NRWO (Nationalratswahl) am Art 3; das trägt, dass die Nationalratswahl unter Art 3 fällt (`Organ.nationalrat`: `ja`, **Lesart** aus dieser Prüfung) und dass Einschränkungen des Wahlrechts am »weiten rechtspolitischen Gestaltungsspielraum« gemessen werden (`Sachverhalt.gestaltungsspielraum`). **VfGH WIV4/2016 ua** (2. 3. 2017,
+  ECLI:AT:VFGH:2017:WIV4.2016, VfSlg 20135/2017): das Gesetz »nimmt eine Abstufung vor, die auf die Art und Schwere der begangenen Straftat und das
+  Verhalten des Täters Bedacht nimmt«.
 * Die Altersgrenze (16 Jahre) und die Staatsbürgerschaft als Voraussetzung (§ 21 NRWO) sind in den gelesenen Rechtssätzen **nicht** am Art 3 geprüft;
   das Modell behandelt sie nicht als Einschränkung im Sinn dieses Moduls (`Wahlen.eingeschraenktDurchAusschluss`).
 

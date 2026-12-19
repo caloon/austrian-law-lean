@@ -57,21 +57,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FamLAG 1967 §2 Abs1 litb" --gericht Vwgh` (262 Treffer, 10 gezeigt).
-**VwGH Ra 2023/16/0067** (ECLI:AT:VWGH:2026:RA2023160067.L03), Rechtssatz im Wortlaut: „Eine
+**VwGH Ra 2023/16/0067** (ECLI:AT:VWGH:2026:RA2023160067.L03), Rechtssatz im Wortlaut: »Eine
 Studienbehinderung bewirkt nur dann eine Verlängerung der Studienzeit, wenn die Studienbehinderung
 während der gesetzlich festgelegten Studiendauer, für die ein Anspruch auf Familienbeihilfe besteht,
-vorgelegen ist“. Das Modul behandelt Verlängerungen der Studienzeit nur als Eingabe (die Überschreitung
+vorgelegen ist«. Das Modul behandelt Verlängerungen der Studienzeit nur als Eingabe (die Überschreitung
 nach Verlängerung); der Rechtssatz ist hier Quelle, nicht modelliert.
 
 Zu § 5 Abs 1 abgefragt (12. 12. 2026): `ris.py judikatur "FamLAG 1967 §10 Abs2" --gericht Vwgh` (37 Treffer, 20
-gelesen). **VwGH 2011/16/0086, 29. 9. 2011** (`ECLI:AT:VWGH:2011:2011160086.X06`), Rechtssatz: „ist für die Antwort
+gelesen). **VwGH 2011/16/0086, 29. 9. 2011** (`ECLI:AT:VWGH:2011:2011160086.X06`), Rechtssatz: »ist für die Antwort
 auf die Frage, ob die Einkommensgrenze des § 5 Abs. 1 FLAG überschritten wurde, zufolge der gesetzlichen
 Anordnung, dass § 10 Abs. 2 FLAG dabei nicht anzuwenden ist, hier eine ex-post-Betrachtung zum Ende des jeweiligen
-Kalenderjahres anzustellen.“ Deshalb rechnet `jahresbeihilfeNachKuerzungCent` mit dem Einkommen und der Beihilfe
-eines ganzen Kalenderjahres. **VwGH Ro 2021/16/0003, 20. 4. 2023** (`ECLI:AT:VWGH:2023:RO2021160003.J03`),
-Rechtssatz: Wegen § 5 Abs 1 stand „für dieses Jahr keine Familienbeihilfe“ zu, der Anspruch erlischt aber „dem
-Grunde nach nicht“, „sodass es für die Zuerkennung der Familienbeihilfe für spätere Zeiträume […] keines neuerlichen
-Antrags bedarf.“ Das Modell rechnet die Kürzung je Kalenderjahr und sagt über Folgejahre nichts.
+Kalenderjahres anzustellen.« Deshalb rechnet `jahresbeihilfeNachKuerzungCent` mit dem Einkommen und der Beihilfe
+eines ganzen Kalenderjahres. **VwGH Ro 2021/16/0003, 20. 4. 2023** (`ECLI:AT:VWGH:2023:RO2021160003.J03`), Rechtssatz: Wegen § 5 Abs 1 stand »für dieses Jahr keine Familienbeihilfe« zu, der Anspruch erlischt aber »dem Grunde nach nicht«, »sodass es für die Zuerkennung der Familienbeihilfe für spätere Zeiträume […] keines neuerlichen
+Antrags bedarf.« Das Modell rechnet die Kürzung je Kalenderjahr und sagt über Folgejahre nichts.
 
 Die Monate, in denen die Altersstufen des § 8 Abs 2 wechseln und die Altersgrenzen des § 2 Abs 1 enden, rechnet
 `FLAG.Kalender` aus dem Geburtsdatum (§ 10 Abs 2).

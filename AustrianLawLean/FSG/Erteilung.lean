@@ -43,18 +43,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: VwGH, Norm „FSG 1997 §3“ (119 Treffer, 10 gelesen) und „FSG 1997 §5“ am 10. Dezember 2026.
 
-* **VwGH Ra 2018/11/0122** (6. Juli 2020, `ECLI:AT:VWGH:2020:RA2018110122.L06`): „Unter persönlichen Beziehungen sind im Kontext mit § 5 Abs. 2 FSG 1997 all jene zu verstehen, die einen Menschen aus in seiner Person
-  liegenden Gründen mit jenem Ort verbinden, an dem er auch wohnt. Demzufolge sind in einem solchen Fall die Lebensumstände im Sinne eines beweglichen Systems einer Gesamtbetrachtung zu unterziehen“. Im Modell nur
+* **VwGH Ra 2018/11/0122** (6. Juli 2020, `ECLI:AT:VWGH:2020:RA2018110122.L06`): »Unter persönlichen Beziehungen sind im Kontext mit § 5 Abs. 2 FSG 1997 all jene zu verstehen, die einen Menschen aus in seiner Person
+  liegenden Gründen mit jenem Ort verbinden, an dem er auch wohnt. Demzufolge sind in einem solchen Fall die Lebensumstände im Sinne eines beweglichen Systems einer Gesamtbetrachtung zu unterziehen«. Im Modell nur
   die 185-Tage-Schwelle (`wohnsitzGenuegt`), nicht die Würdigung der Bindungen; Entscheidung zu § 30 Abs 2 FSG, der auf § 5 Abs 1 Z 1 verweist.
-* **VwGH 2000/11/0053** (26. Februar 2002, `ECLI:AT:VWGH:2002:2000110053.X01`): Das FSG kenne keinen bescheidmäßigen Ausspruch, „für welche Zeit keine neue Lenkberechtigung erteilt werden darf“, weil „diese Rechtsfolge bereits im
-  Gesetz selbst, und zwar im § 3 Abs. 2 FSG 1997, normiert ist“; die Behörde habe mit der Anordnung, „dem Beschwerdeführer dürfe vor Ablauf des 22. März 2001 eine neue Lenkberechtigung nicht erteilt werden“, nur „in
-  unzweckmäßiger Weise zum Ausdruck gebracht“, dass die Lenkberechtigung „für den Zeitraum der angenommenen Verkehrsunzuverlässigkeit (6. November 1998 bis 22. März 2001) entzogen werde“. Anwendung: Eine Entziehungsdauer
-  bis 22. März 2001 verbietet die Erteilung bis zum Ablauf dieses Tages; früheste Erteilung am 23. März (`entziehung_vwgh_2002`). Dazu VwGH Ra 2021/11/0059 (17. März 2022, `ECLI:AT:VWGH:2022:RA2021110059.L03`): Die Rechtsfolge
-  „Unzulässigkeit der Wiedererteilung einer Lenkberechtigung vor Ablauf der Entziehungsdauer“ ergebe sich „aus § 3 Abs. 2 FSG 1997“.
-* **VwGH Ra 2023/02/0049** (18. April 2023, `ECLI:AT:VWGH:2023:RA2023020049.L01`): „Für die Annahme, dass das im Zuge der amtsärztlichen Untersuchung erstellte Gutachten die behördliche Erteilung einer
-  Lenkberechtigung ersetze, gibt es keine gesetzliche Grundlage.“ Anwendung: `Ergebnis.erteilbar` ist ein Ergebnis der Prüfung durch die Behörde, nicht des Gutachtens.
-* **VwGH Ra 2020/11/0115** (11. September 2020, `ECLI:AT:VWGH:2020:RA2020110115.L01`): „Im Verfahren zur Erteilung der Lenkberechtigung, welches mit Rechtsgestaltungsbescheid zu erledigen ist, bleibt angesichts des
-  subsidiären Charakters kein Raum für einen Feststellungsbescheid betreffend das Vorliegen einer Erteilungsvoraussetzung“. Anwendung: Das Modell kennt nur das Ergebnis `Ergebnis`; eine gesonderte Feststellung einer
+* **VwGH 2000/11/0053** (26. Februar 2002, `ECLI:AT:VWGH:2002:2000110053.X01`): Das FSG kenne keinen bescheidmäßigen Ausspruch, »für welche Zeit keine neue Lenkberechtigung erteilt werden darf«, weil »diese Rechtsfolge bereits im Gesetz selbst, und zwar im § 3 Abs. 2 FSG 1997, normiert ist«; die Behörde habe mit der Anordnung, »dem Beschwerdeführer dürfe vor Ablauf des 22. März 2001 eine neue Lenkberechtigung nicht erteilt werden«, nur »in unzweckmäßiger Weise zum Ausdruck gebracht«, dass die Lenkberechtigung »für den Zeitraum der angenommenen Verkehrsunzuverlässigkeit (6. November 1998 bis 22. März 2001) entzogen werde«. Anwendung: Eine Entziehungsdauer
+  bis 22. März 2001 verbietet die Erteilung bis zum Ablauf dieses Tages; früheste Erteilung am 23. März (`entziehung_vwgh_2002`). Dazu VwGH Ra 2021/11/0059 (17. März 2022, `ECLI:AT:VWGH:2022:RA2021110059.L03`): Die Rechtsfolge »Unzulässigkeit der Wiedererteilung einer Lenkberechtigung vor Ablauf der Entziehungsdauer« ergebe sich »aus § 3 Abs. 2 FSG 1997«.
+* **VwGH Ra 2023/02/0049** (18. April 2023, `ECLI:AT:VWGH:2023:RA2023020049.L01`): »Für die Annahme, dass das im Zuge der amtsärztlichen Untersuchung erstellte Gutachten die behördliche Erteilung einer
+  Lenkberechtigung ersetze, gibt es keine gesetzliche Grundlage.« Anwendung: `Ergebnis.erteilbar` ist ein Ergebnis der Prüfung durch die Behörde, nicht des Gutachtens.
+* **VwGH Ra 2020/11/0115** (11. September 2020, `ECLI:AT:VWGH:2020:RA2020110115.L01`): »Im Verfahren zur Erteilung der Lenkberechtigung, welches mit Rechtsgestaltungsbescheid zu erledigen ist, bleibt angesichts des
+  subsidiären Charakters kein Raum für einen Feststellungsbescheid betreffend das Vorliegen einer Erteilungsvoraussetzung«. Anwendung: Das Modell kennt nur das Ergebnis `Ergebnis`; eine gesonderte Feststellung einer
   einzelnen Voraussetzung (etwa der gesundheitlichen Eignung) gibt es nicht. Zum Feststellungsbegehren nach § 13 Abs 1 siehe `FSG/Pruefung`.
 
 ## Befunde

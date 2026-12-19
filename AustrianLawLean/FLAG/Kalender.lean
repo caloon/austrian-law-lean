@@ -36,27 +36,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt (12. 12. 2026): `ris.py judikatur "FamLAG 1967 §10 Abs2" --gericht Vwgh` (37 Treffer, 20 gelesen),
 `ris.py judikatur "FamLAG 1967 §2" --suchworte "Geburtstag" --gericht Vwgh` (ein Treffer: 2601/77).
 
-* **VwGH Ra 2023/16/0125, 28. 8. 2025** (`ECLI:AT:VWGH:2025:RA2023160125.L01`), Rechtssatz: „Werden somit die
+* **VwGH Ra 2023/16/0125, 28. 8. 2025** (`ECLI:AT:VWGH:2025:RA2023160125.L01`), Rechtssatz: »Werden somit die
   Voraussetzungen für den Anspruch auf Familienbeihilfe nicht bereits mit Beginn eines Monats, sondern erst im
   Laufe dieses Monats erfüllt, entsteht der Anspruch dennoch bereits mit Beginn dieses Monats. Fallen - im
   umgekehrten Fall - die Voraussetzungen für den Anspruch auf Familienbeihilfe nicht erst mit Ende eines Monats,
-  sondern schon im Laufe dieses Monats weg, erlischt der Anspruch dennoch erst mit Ablauf dieses Monats.“
+  sondern schon im Laufe dieses Monats weg, erlischt der Anspruch dennoch erst mit Ablauf dieses Monats.«
   Darauf beruht `altersgrenzeImMonat`: Der Monat, in dem die Altersgrenze erreicht wird, zählt noch ganz.
-* **VwGH Ra 2018/16/0003, 26. 4. 2018** (`ECLI:AT:VWGH:2018:RA2018160003.L01`), Rechtssatz: „Der gesetzlich
+* **VwGH Ra 2018/16/0003, 26. 4. 2018** (`ECLI:AT:VWGH:2018:RA2018160003.L01`), Rechtssatz: »Der gesetzlich
   festgelegte Anspruchszeitraum ist der Monat. Das Bestehen des Familienbeihilfenanspruchs für ein Kind kann
-  somit von Monat zu Monat anders zu beurteilen sein“. Deshalb rechnet das Modell mit Monaten
+  somit von Monat zu Monat anders zu beurteilen sein«. Deshalb rechnet das Modell mit Monaten
   (`monatsnummer`), nicht mit Tagen.
 * **VwGH 2601/77, 29. 9. 1978** (`ECLI:AT:VWGH:1978:1977002601.X01`, Normen unter anderem FamLAG 1967 § 2,
   § 5 Abs 1, § 10 Abs 2), Rechtssatz: „Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung
   des Geburtsjahres anknüpfende Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt“. Das ist die Lesart
   `Vollendung.amGeburtstag`. Der Rechtssatz sagt nichts über die Altersstufen des § 8 Abs 2; sie nach ihm zu
   rechnen, ist eine **Anwendung**.
-* **VwGH 95/08/0240, 19. 3. 1996** (`ECLI:AT:VWGH:1996:1995080240.X02`, zu Karenzurlaubserweiterungsgesetz und
-  AlVG; Wortlaut in `Grundlagen.Lebensalter`): „Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem
-  zweiten Geburtstag VORANGEHENDEN Tages vollendet.“ Für ein am Ersten eines Monats geborenes Kind ist dieser
-  Vortag der letzte Tag des Vormonats. Der Rechtssatz nennt 2601/77 ausdrücklich als abweichend („anders E
-  29.9.1978, 2601/1977, VwSlg 5301 F/1978, ergangen zu § 5 Abs 1 FamLAG“). Seine Wendung, die Frist ende
-  „um 0,00 Uhr des nach § 902 Abs 2 ABGB errechneten letzten Tages“, betrifft das Ende der Frist des § 31 AlVG,
+* **VwGH 95/08/0240, 19. 3. 1996** (`ECLI:AT:VWGH:1996:1995080240.X02`, zu Karenzurlaubserweiterungsgesetz und AlVG; Wortlaut in `Grundlagen.Lebensalter`): »Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages vollendet.« Für ein am Ersten eines Monats geborenes Kind ist dieser Vortag der letzte Tag des Vormonats. Der Rechtssatz nennt 2601/77 ausdrücklich als abweichend (»anders E 29.9.1978, 2601/1977, VwSlg 5301 F/1978, ergangen zu § 5 Abs 1 FamLAG«). Seine Wendung, die Frist ende »um 0,00 Uhr des nach § 902 Abs 2 ABGB errechneten letzten Tages«, betrifft das Ende der Frist des § 31 AlVG,
   nicht die Zuordnung der Vollendung zu einem Monat.
 
 ## Lesarten

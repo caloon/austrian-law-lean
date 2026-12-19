@@ -16,7 +16,7 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VfGH G94/2017** (29. 11. 2017, ECLI:AT:VFGH:2017:G94.2017): „Im Lichte dessen gebietet es Art7 EMRK, bei Änderung der Rechtslage nach Begehung der Straftat die für den Angeklagten mildere Strafe zu verhängen.“ Das Modell: Obergrenze der Strafe ist bei Änderung der Rechtslage die mildere der beiden Strafdrohungen (`Strafhoehe`).
+* **VfGH G94/2017** (29. 11. 2017, ECLI:AT:VFGH:2017:G94.2017): »Im Lichte dessen gebietet es Art7 EMRK, bei Änderung der Rechtslage nach Begehung der Straftat die für den Angeklagten mildere Strafe zu verhängen.« Das Modell: Obergrenze der Strafe ist bei Änderung der Rechtslage die mildere der beiden Strafdrohungen (`Strafhoehe`).
 * Ebenso die Linie von **VfGH G368/2020 ua** (23. 6. 2021, ECLI:AT:VFGH:2021:G368.2020; Rechtssatz gelesen, hier nur genannt) und **VfGH G72/2014** (2. 12. 2014; Rückwirkungsanordnung in § 135 Abs 27 KFG: Verstoß gegen Art 7 Abs 1, nur als Leitsatz gelesen).
 * Die Rechtsprechung des EGMR zu Art 7 (Vorhersehbarkeit, Klarheitsgebot, Begriff der „Strafe“, Verjährung) ist hier **nicht geprüft**.
 

@@ -44,20 +44,8 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VfGH G52/2024** (6. 10. 2025, `ECLI:AT:VFGH:2025:G52.2024`, VfSlg 20750, Rechtssatz): „Aufhebung des §2b Abs1 FMedG idF
-  BGBl I 35/2015. Fristsetzung: Inkrafttreten der Aufhebung mit Ablauf des 31.03.2027.“ Und: „Die Entnahme und Lagerung von
-  Eizellen (ausnahmslos) ist nach geltender Rechtslage unzulässig, wenn dafür keine medizinische Indikation iSd §2b Abs1
-  zweiter Halbsatz FMedG vorliegt.“ Und: „Das ausnahmslose Verbot der Methode der medizinisch nicht indizierten
-  Eizellentnahme und -aufbewahrung ist jedoch […] zur Erreichung solcher Ziele nicht erforderlich“. Der Wortlaut des Abs 1
-  ist als Erlaubnis gefasst („dürfen auch […] wenn“); dass er die Entnahme von **Eizellen** ohne Indikation verbietet, sagt
-  der VfGH (`vorsorge_vor_april_2027`). Der Volltext (Rn 26) sagt dasselbe für Eierstockgewebe: „Die Entnahme und Lagerung von
-  Eizellen oder von Eierstockgewebe für eine künftige medizinisch unterstützte Fortpflanzung ohne einen solchen medizinischen
-  Grund ("Social Egg Freezing") ist demnach unzulässig.“ Für Samen und Hodengewebe sagt er es nicht; das Modell liest Abs 1
-  für sie ebenso als Verbot (Umkehrschluss aus „dürfen auch […] wenn“, **Lesart**). Zum Umfang der Aufhebung: „Die
-  Formulierung der Bestimmung des §2b Abs1 FMedG lässt es im vorliegenden Kontext nicht zu, bei der Abgrenzung des
-  Aufhebungsumfanges zwischen der Entnahme und Aufbewahrung von Eizellen und Eierstockgewebe einerseits und der Entnahme und
-  Aufbewahrung von Samen und Hodengewebe andererseits zu differenzieren.“ Aufgehoben ist also der ganze Abs 1. Der VfGH nennt außerdem den Zweck des Abs 2: „um einerseits die Entscheidungsfähigkeit der
-  Spenderin und andererseits die Erfolgsaussichten einer In-vitro-Fertilisation mit den gespendeten Eizellen zu wahren“.
+* **VfGH G52/2024** (6. 10. 2025, `ECLI:AT:VFGH:2025:G52.2024`, VfSlg 20750, Rechtssatz): »Aufhebung des §2b Abs1 FMedG idF BGBl I 35/2015. Fristsetzung: Inkrafttreten der Aufhebung mit Ablauf des 31.03.2027.« Und: »Die Entnahme und Lagerung von Eizellen (ausnahmslos) ist nach geltender Rechtslage unzulässig, wenn dafür keine medizinische Indikation iSd §2b Abs1 zweiter Halbsatz FMedG vorliegt.« Und: »Das ausnahmslose Verbot der Methode der medizinisch nicht indizierten Eizellentnahme und -aufbewahrung ist jedoch […] zur Erreichung solcher Ziele nicht erforderlich«. Der Wortlaut des Abs 1 ist als Erlaubnis gefasst („dürfen auch […] wenn“); dass er die Entnahme von **Eizellen** ohne Indikation verbietet, sagt der VfGH (`vorsorge_vor_april_2027`). Der Volltext (Rn 26) sagt dasselbe für Eierstockgewebe (`JFT_20251006_24G00052_00`): »Die Entnahme und Lagerung von Eizellen oder von Eierstockgewebe für eine künftige medizinisch unterstützte Fortpflanzung ohne einen solchen medizinischen Grund ("Social Egg Freezing") ist demnach unzulässig.« Für Samen und Hodengewebe sagt er es nicht; das Modell liest Abs 1 für sie ebenso als Verbot (Umkehrschluss aus „dürfen auch […] wenn“, **Lesart**). Zum Umfang der Aufhebung: »Die Formulierung der Bestimmung des §2b Abs1 FMedG lässt es im vorliegenden Kontext nicht zu, bei der Abgrenzung des Aufhebungsumfanges zwischen der Entnahme und Aufbewahrung von Eizellen und Eierstockgewebe einerseits und der Entnahme und Aufbewahrung von Samen und Hodengewebe andererseits zu differenzieren.« Aufgehoben ist also der ganze Abs 1. Der VfGH nennt außerdem den Zweck des Abs 2: »um einerseits die Entscheidungsfähigkeit der
+  Spenderin und andererseits die Erfolgsaussichten einer In-vitro-Fertilisation mit den gespendeten Eizellen zu wahren«.
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "FMedG §2b"`, `"FMedG §14"`, `"FMedG §20"` (Justiz): kein Treffer;
   `"FortpflanzungsmedizinG"` (VfGH): G52/2024 nennt §§ 2b Abs 1, 3, 17; G230/2021 und G8/2016 nennen §§ 14 und 20 nur als
   Gegenstand der Anträge. Landesverwaltungsgerichte (14. 12. 2026): Verwaltungsgericht Wien VGW-101/092/6960/2024

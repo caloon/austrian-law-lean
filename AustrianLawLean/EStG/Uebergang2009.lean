@@ -15,7 +15,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Übergangsbestimmungen eines Änderungsgesetzes nicht unter der Normbezeichnung dieses Artikels (eine solche Abfrage ergibt 0 Treffer, das hieße nicht „keine Rechtsprechung“). Für Abs. 2 siehe die Rechtsprechung im Modul `StGB.Uebergang2009Nr135`; für das EStG 1988 wurde keine eigene abgefragt.
+Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Übergangsbestimmungen eines Änderungsgesetzes nicht unter der Normbezeichnung dieses Artikels (eine solche Abfrage ergibt 0 Treffer, das hieße nicht ‚keine Rechtsprechung‘). Für Abs. 2 siehe die Rechtsprechung im Modul `StGB.Uebergang2009Nr135`; für das EStG 1988 wurde keine eigene abgefragt.
 
 ## Spannungen
 

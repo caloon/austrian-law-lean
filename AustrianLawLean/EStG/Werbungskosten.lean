@@ -72,13 +72,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EStG 1988 §16 Abs3" --gericht Vwgh` (8 Treffer).
-* VwGH 22.1.2025, Ro 2023/13/0009, ECLI:AT:VWGH:2025:RO2023130009.J06 (Stammrechtssatz, GRS wie
-  2006/15/0117; er betrifft das Pauschale nach § 17 Abs 6 mit der Verordnung BGBl. II 2001/382, das
-  „an die Stelle des Werbungskostenpauschbetrages gemäß § 16 Abs. 3 EStG 1988“ tritt): „Sind die
+* VwGH 22.1.2025, Ro 2023/13/0009, ECLI:AT:VWGH:2025:RO2023130009.J06 (Stammrechtssatz, GRS wie 2006/15/0117; er betrifft das Pauschale nach § 17 Abs 6 mit der Verordnung BGBl. II 2001/382, das »an die Stelle des Werbungskostenpauschbetrages gemäß § 16 Abs. 3 EStG 1988« tritt): »Sind die
   tatsächlichen Werbungskosten höher als das Pauschale, dann sind die gesamten Werbungskosten
   nachzuweisen. Das Pauschale ist dann grundsätzlich nicht mehr zu berücksichtigen. Lediglich die in
   § 16 Abs. 3 letzter Satz aufgezählten Aufwendungen sind ohne Anrechnung auf das
-  Werbungskostenpauschale abzusetzen.“ Die Übertragung auf den Pauschbetrag von 132 Euro ist eine
+  Werbungskostenpauschale abzusetzen.« Die Übertragung auf den Pauschbetrag von 132 Euro ist eine
   **Analogie** (derselbe Satz nennt § 16 Abs 3 als das, was das Pauschale ersetzt); das Modell macht sie
   in `werbungskostenAbzugCent`.
 

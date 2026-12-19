@@ -53,7 +53,7 @@ Zitat:
 
 ## Rechtsprechung
 
-Abgefragt: Volltextsuche „Freiwilliges Sozialjahr“ beim VwGH (0 Treffer) und bei der Justiz (1 Treffer, nicht
+Abgefragt: Volltextsuche ‚Freiwilliges Sozialjahr‘ beim VwGH (0 Treffer) und bei der Justiz (1 Treffer, nicht
 einschlägig); `ris.py judikatur "FamLAG 1967 §2 Abs1 litl"` beim VwGH (1 Treffer). Entscheidungen des
 Bundesfinanzgerichts sind über `ris.py` nicht abfragbar.
 

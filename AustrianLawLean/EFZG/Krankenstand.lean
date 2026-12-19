@@ -55,32 +55,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH zu § 5 EFZG (9 Treffer am 4. 12. 2026).
-* **OGH RS0109426** (zuletzt 8ObA52/25t, 2025-11-27): „Der auf dem Arbeitsvertrag beruhende Anspruch
+* **OGH RS0109426** (zuletzt 8ObA52/25t, 2025-11-27): »Der auf dem Arbeitsvertrag beruhende Anspruch
   auf Entgeltfortzahlung im Krankheitsfall, der nur besteht, so lange das Arbeitsverhältnis aufrecht
-  ist, soll auch über die rechtliche Dauer des Arbeitsverhältnisses hinaus gewahrt werden.“ Daraus
+  ist, soll auch über die rechtliche Dauer des Arbeitsverhältnisses hinaus gewahrt werden.« Daraus
   folgt (**Anwendung**): Wo § 5 nicht greift, etwa bei einer Kündigung vor dem Krankenstand, endet der
   Anspruch mit dem Arbeitsverhältnis, wie es § 9 Abs 3 AngG für Angestellte ausdrücklich sagt. Das
   Modell nennt diesen Fall beim EFZG `nichtGeregelt`, weil der Wortlaut ihn nicht regelt.
-* **OGH RS0119136** (zuletzt 8ObA4/23f, 2023-05-24): „Unter einer "Arbeitsverhinderung" im Sinne des
+* **OGH RS0119136** (zuletzt 8ObA4/23f, 2023-05-24): »Unter einer "Arbeitsverhinderung" im Sinne des
   § 5 EFZG ist nur jene Arbeitsverhinderung zu verstehen, die zum Zeitpunkt des Ausspruches der
-  Kündigung bereits vorlag.“ Eine neue, unabhängige Erkrankung nach der Kündigung verlängert nichts.
+  Kündigung bereits vorlag.« Eine neue, unabhängige Erkrankung nach der Kündigung verlängert nichts.
   Das Modell unterscheidet ebenso nach dem Zeitpunkt des Ausspruchs.
 
 Abgefragt (Review 6. 12. 2026): OGH zu § 2 EFZG.
-* **OGH RS0111429** (ECLI:AT:OGH0002:1999:RS0111429, zuletzt 2025-11-27): „Bei ununterbrochen
+* **OGH RS0111429** (ECLI:AT:OGH0002:1999:RS0111429, zuletzt 2025-11-27): »Bei ununterbrochen
   fortdauernder krankheitsbedingter Arbeitsverhinderung entsteht mit Beginn des nächsten
   Arbeitsjahres ein neuer Entgeltfortzahlungsanspruch auch dann, wenn der Arbeitnehmer zuerst wegen
   Ausschöpfung des Entgeltfortzahlungsanspruches kein Entgelt mehr erhalten hatte (Abgehen von
-  8 ObA 2132/96d).“ Im Modell: `krankheitImNeuenArbeitsjahr`.
-* **OGH RS0124306** (ECLI:AT:OGH0002:2008:RS0124306, zuletzt 2009-02-24): Der Anspruch nach § 2
-  Abs 5 EFZG sei bei durchgehender Verhinderung wegen Arbeitsunfalls oder Berufskrankheit „auch dann
-  mit der sich aus § 2 Abs 5 Satz 1 und 2 EFZG ergebenden Höhe begrenzt, wenn diese in das neue
-  Arbeitsjahr hinreicht“; ein neuerlicher Anspruch nach Satz 3 setze voraus, „dass der Arbeitnehmer
-  seine Arbeit zwischenzeitig wieder aufgenommen hat“.
-* **OGH RS0126339** (ECLI:AT:OGH0002:2010:RS0126339, zuletzt 2025-11-27): „Endet das Arbeitsverhältnis
+  8 ObA 2132/96d).« Im Modell: `krankheitImNeuenArbeitsjahr`.
+* **OGH RS0124306** (ECLI:AT:OGH0002:2008:RS0124306, zuletzt 2009-02-24): Der Anspruch nach § 2 Abs 5 EFZG sei bei durchgehender Verhinderung wegen Arbeitsunfalls oder Berufskrankheit »auch dann mit der sich aus § 2 Abs 5 Satz 1 und 2 EFZG ergebenden Höhe begrenzt, wenn diese in das neue Arbeitsjahr hinreicht«; ein neuerlicher Anspruch nach Satz 3 setze voraus, »dass der Arbeitnehmer
+  seine Arbeit zwischenzeitig wieder aufgenommen hat«.
+* **OGH RS0126339** (ECLI:AT:OGH0002:2010:RS0126339, zuletzt 2025-11-27): »Endet das Arbeitsverhältnis
   vor Beginn des neuen Arbeitsjahres und kann daher kein neues Arbeitsjahr zu laufen beginnen, so
   gibt § 5 EFZG trotz weiterdauernden Krankenstandes keine geeignete Grundlage dafür ab, einen neuen
-  Entgeltfortzahlungsanspruch nach § 2 Abs 1 EFZG entstehen zu lassen (Abgehen von 9 ObA 115/05k).“
+  Entgeltfortzahlungsanspruch nach § 2 Abs 1 EFZG entstehen zu lassen (Abgehen von 9 ObA 115/05k).«
 
 Abgefragt (Issue #93, 9. 12. 2026, teilweise): Gilt der Anspruch auf halbes Entgelt (Abs 1 Satz 3) auch bei
 Arbeitsunfall und Berufskrankheit? Keine Entscheidung gefunden, die es ausspricht oder verneint. Was die
@@ -94,9 +91,8 @@ Quellen stützen (Lesart des Modells bleibt: nein):
   Wochen je Arbeitsunfall oder Berufskrankheit“ ausgeschöpft werden. Die Vorlage kannte für Arbeiter noch kein
   halbes Entgelt (nach Dauer 4, 6, 8, 10 Wochen; halbes Entgelt nannte sie nur für das Angestelltengesetz).
   Der Satz über das halbe Entgelt kam erst später in das Gesetz; Ausschussbericht nicht gelesen.
-* **Rechtsprechung:** OGH 4 Ob 52/76 (15. 6. 1976, SZ 49/80, RS0058468) verweist auf diese Materialien (und darauf, dass der Satz 3 des Abs 5 dort noch fehlte);
-  eine Aussage zum halben Entgelt bei Arbeitsunfall wurde dort nicht gefunden; OGH 8 ObA 44/08s (14. 10. 2008) beschreibt den Anspruch nach Abs 5 als „mit der
-  sich aus § 2 Abs 5 Satz 1 und 2 EFZG ergebenden Höhe begrenzt“ (RS0124306, siehe oben). OGH 10 ObS 261/95
+* **Rechtsprechung:** OGH 4 Ob 52/76 (15. 6. 1976, SZ 49/80, RS0058468) verweist auf diese Materialien (und darauf, dass der Satz 3 des Abs 5 dort noch fehlte); eine Aussage zum halben Entgelt bei Arbeitsunfall wurde dort nicht gefunden; OGH 8 ObA 44/08s (14. 10. 2008) beschreibt den Anspruch nach Abs 5 als (`ECLI:AT:OGH0002:2008:RS0124306`) »mit der
+  sich aus § 2 Abs 5 Satz 1 und 2 EFZG ergebenden Höhe begrenzt« (RS0124306, siehe oben). OGH 10 ObS 261/95
   (26. 3. 1996, SZ 69/79, RS0104901) sagt zu § 17a BAG, der Gesetzgeber habe eine dem § 2 Abs 5 Satz 3 EFZG entsprechende Beschränkung „bewußt unterlassen hat und
   damit die Lehrlinge bessergestellt hat als die Arbeitnehmer, für die das EFZG gilt“. Keine dieser Stellen entscheidet ausdrücklich, ob nach acht (zehn) Wochen Arbeitsunfall
   noch halbes Entgelt zusteht. Der Schluss auf „nein“ ist **Lesart** aus Wortlaut und Systematik.

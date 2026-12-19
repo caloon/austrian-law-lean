@@ -60,9 +60,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* Quelle für die Modellierung: VwGH 9.3.2026, Ra 2024/15/0009, ECLI:AT:VWGH:2026:RA2024150009.L01
-  (Stammrechtssatz Ra 2020/15/0111): „Der Steuertarif nach § 33 EStG 1988 bemisst sich nach dem
-  Gesamteinkommen“. Deshalb ist die Eingabe des Tarifs eine einzige Zahl, das Einkommen.
+* Quelle für die Modellierung: VwGH 9.3.2026, Ra 2024/15/0009, ECLI:AT:VWGH:2026:RA2024150009.L01 (Stammrechtssatz Ra 2020/15/0111): »Der Steuertarif nach § 33 EStG 1988 bemisst sich nach dem
+  Gesamteinkommen«. Deshalb ist die Eingabe des Tarifs eine einzige Zahl, das Einkommen.
 * Offen: Der Progressionsvorbehalt (ebenda, L03 und L06) als Satz. Dafür braucht es zuerst die
   Progression des Durchschnittssteuersatzes.
 

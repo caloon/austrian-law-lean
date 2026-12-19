@@ -53,14 +53,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "EStG 1988 §67 Abs1" --gericht Vwgh` (41 Treffer, die ersten zehn
 gesichtet).
-* VwGH 26.11.2025, Ra 2024/15/0019, ECLI:AT:VWGH:2025:RA2024150019.L02 (Stammrechtssatz GRS wie
-  Ra 2019/13/0093): „Eine direkte Zuordnung des einzigen (einheitlichen) Sozialversicherungs-Beitrags
+* VwGH 26.11.2025, Ra 2024/15/0019, ECLI:AT:VWGH:2025:RA2024150019.L02 (Stammrechtssatz GRS wie Ra 2019/13/0093): »Eine direkte Zuordnung des einzigen (einheitlichen) Sozialversicherungs-Beitrags
   zu einem der beiden (steuerlichen) Bezüge (laufend oder sonstige) ist im Gesetz nicht vorgesehen.
   […] Der Beitrag ist demnach anteilig (entsprechend dem Verhältnis der Höhen der beiden Bezüge)
-  zuzuordnen.“ Umgesetzt in `svAnteilSonstigeCent`.
-* VwGH 22.9.2021, Ro 2021/13/0004, ECLI:AT:VWGH:2021:RO2021130004.J03: „Für die Besteuerung von
+  zuzuordnen.« Umgesetzt in `svAnteilSonstigeCent`.
+* VwGH 22.9.2021, Ro 2021/13/0004, ECLI:AT:VWGH:2021:RO2021130004.J03: »Für die Besteuerung von
   sonstigen Bezügen sind nach § 67 Abs. 2 EStG 1988 die vom Arbeitgeber zugeflossenen, auf das
-  Kalenderjahr umgerechneten laufenden Bezüge maßgeblich.“
+  Kalenderjahr umgerechneten laufenden Bezüge maßgeblich.«
 
 ## Befunde
 

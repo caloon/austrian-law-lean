@@ -24,9 +24,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FPG 2005 §80" --gericht Vwgh --text` (die ersten zehn Rechtssätze). Mehrere Rechtssätze (VwGH Ra 2022/21/0169, Ro 2022/21/0014: „zehn Monate“, Folgeantrag nach § 76 Abs 6) betreffen die Fassung vor dem 12. Juni 2026 und werden nicht als Rechtssätze zur geltenden Fassung verwendet.
-* **VwGH Ra 2023/21/0101 (ECLI:AT:VWGH:2026:RA2023210101.L03, Stammrechtssatz):** „Schubhaft zur Sicherung der Abschiebung kann stets nur dann rechtens sein, wenn eine Abschiebung auch tatsächlich in Frage kommt. Steht hingegen von vornherein fest, dass diese Maßnahme nicht durchführbar ist, so darf die Schubhaft nicht verhängt werden. Es sind daher Feststellungen zur möglichen Realisierbarkeit der Abschiebung innerhalb der zulässigen Schubhaftdauer
-  zu treffen“. Das Modell trägt die Realisierbarkeit als Parameter `abschiebungRealisierbar` (`ohne_realisierbarkeit_aufzuheben`).
-* **VwGH Ro 2022/21/0008 (ECLI:AT:VWGH:2024:RO2022210008.J02):** „Unabhängig von der in § 80 Abs. 2 bis 5 FPG normierten abstrakten Schubhafthöchstdauer ist Schubhaft (immer) nur dann gerechtfertigt, wenn der Eingriff zum Zweck der Maßnahme notwendig ist und nur soweit der Freiheitsentzug nicht zum Zweck der Maßnahme außer Verhältnis steht“. Das Modell: Die Höchstdauer ist eine Obergrenze, keine Erlaubnis (`zulaessigBis` ist nur
+* **VwGH Ra 2023/21/0101 (ECLI:AT:VWGH:2026:RA2023210101.L03, Stammrechtssatz):** »Schubhaft zur Sicherung der Abschiebung kann stets nur dann rechtens sein, wenn eine Abschiebung auch tatsächlich in Frage kommt. Steht hingegen von vornherein fest, dass diese Maßnahme nicht durchführbar ist, so darf die Schubhaft nicht verhängt werden. Es sind daher Feststellungen zur möglichen Realisierbarkeit der Abschiebung innerhalb der zulässigen Schubhaftdauer
+  zu treffen«. Das Modell trägt die Realisierbarkeit als Parameter `abschiebungRealisierbar` (`ohne_realisierbarkeit_aufzuheben`).
+* **VwGH Ro 2022/21/0008 (ECLI:AT:VWGH:2024:RO2022210008.J02):** »Unabhängig von der in § 80 Abs. 2 bis 5 FPG normierten abstrakten Schubhafthöchstdauer ist Schubhaft (immer) nur dann gerechtfertigt, wenn der Eingriff zum Zweck der Maßnahme notwendig ist und nur soweit der Freiheitsentzug nicht zum Zweck der Maßnahme außer Verhältnis steht«. Das Modell: Die Höchstdauer ist eine Obergrenze, keine Erlaubnis (`zulaessigBis` ist nur
   eine notwendige Bedingung).
 
 ## Modellannahmen (Lesart)

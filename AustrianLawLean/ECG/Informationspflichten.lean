@@ -33,14 +33,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "ECG §5" --gericht Justiz` (2 Treffer):
-* **RS0118401** (§ 5 Abs 1 Z 3): „Aus der vom Gesetzgeber gewählten Formulierung „einschließlich seiner
+* **RS0118401** (§ 5 Abs 1 Z 3): »Aus der vom Gesetzgeber gewählten Formulierung „einschließlich seiner
   elektronischen Postadresse“ ist abzuleiten, dass neben dieser mindestens ein anderer individueller
   Kommunikationsweg (arg.: „in Verbindung treten“) angegeben werden muss, worunter etwa Telefon oder
-  Telefax fallen.“ Im Modell: `weitererKommunikationsweg` zusätzlich zu `email` (Anwendung des
+  Telefax fallen.« Im Modell: `weitererKommunikationsweg` zusätzlich zu `email` (Anwendung des
   Rechtssatzes auf das Modell).
-* **RS0129253:** Ob ein Diensteanbieter § 5 Abs 1 ECG erfüllt, ist nach den Umständen des Einzelfalls
-  zu prüfen, „ob der Nutzer die zur Identifizierung des Diensteanbieters sowie die zur
-  Ermöglichung der Kontaktaufnahme notwendigen Daten ständig, leicht und unmittelbar erlangen kann“.
+* **RS0129253:** Ob ein Diensteanbieter § 5 Abs 1 ECG erfüllt, ist nach den Umständen des Einzelfalls zu prüfen, »ob der Nutzer die zur Identifizierung des Diensteanbieters sowie die zur
+  Ermöglichung der Kontaktaufnahme notwendigen Daten ständig, leicht und unmittelbar erlangen kann«.
   Im Modell: Parameter `staendigLeichtUnmittelbar`.
 
 ## Befunde

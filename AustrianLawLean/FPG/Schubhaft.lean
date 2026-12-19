@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FPG 2005 §76" --gericht Vwgh --text` (die ersten zehn Rechtssätze).
-* **VwGH Ra 2026/21/0026 (ECLI:AT:VWGH:2026:RA2026210026.L02, Stammrechtssatz):** „Die Frage, ob konkret von einem Sicherungsbedarf bzw. von Fluchtgefahr auszugehen ist, der nur durch Schubhaft und nicht auch durch gelindere Mittel begegnet werden könne, ist stets eine solche des Einzelfalles“. Das Modell: Fluchtgefahr, Sicherungsbedarf und die Erreichbarkeit des Zwecks sind Parameter.
+* **VwGH Ra 2026/21/0026 (ECLI:AT:VWGH:2026:RA2026210026.L02, Stammrechtssatz):** »Die Frage, ob konkret von einem Sicherungsbedarf bzw. von Fluchtgefahr auszugehen ist, der nur durch Schubhaft und nicht auch durch gelindere Mittel begegnet werden könne, ist stets eine solche des Einzelfalles«. Das Modell: Fluchtgefahr, Sicherungsbedarf und die Erreichbarkeit des Zwecks sind Parameter.
 * Mehrere Rechtssätze derselben Abfrage (etwa VwGH Ra 2025/21/0094 zu § 76 Abs 6 und § 40 Abs 5 BFA-VG) sprechen von Absätzen und Fällen, die der geltenden Fassung seit 12. Juni 2026 nicht ohne Weiteres entsprechen; sie werden hier nicht als Rechtssätze zur geltenden Fassung verwendet.
 
 ## Modellannahmen (Lesart)

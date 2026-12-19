@@ -24,15 +24,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 `ris.py judikatur "ErbStG 1955 §1" --gericht Vfgh`: vier Rechtssätze. Die für die Aufhebung maßgebenden:
-* **VfGH G54/06 ua vom 7. 3. 2007** (ECLI:AT:VFGH:2007:G54.2006): „Aufhebung des §1 Abs1 Z1 ErbStG 1955
-  mit E v 07.03.07, G54/06 ua, (VfSlg 18093/2007) unter Fristsetzung bis zum Ablauf des 31.07.08.“ Das
-  aufgehobene Gesetz ist „auf alle bis zum Ablauf dieser Frist verwirklichten Tatbestände (mit Ausnahme
-  des Anlassfalles) anzuwenden.“ (Wortlaut des Rechtssatzes, abgefragt über G119/08 vom 2. 12. 2008.)
-* **VfGH G23/07 ua vom 15. 6. 2007** (ECLI:AT:VFGH:2007:G23.2007): „Gleichheitswidrigkeit des
-  Grundtatbestandes der Besteuerung von Schenkungen unter Lebenden in §1 Abs1 Z2 ErbStG 1955“, Fristsetzung
-  bis 31. 7. 2008, und: „Ob nach Aufhebung des Grundtatbestandes der Schenkungssteuer für
+* **VfGH G54/06 ua vom 7. 3. 2007** (ECLI:AT:VFGH:2007:G54.2006) (`ECLI:AT:VFGH:2008:G119.2008`): »Aufhebung des §1 Abs1 Z1 ErbStG 1955 mit E v 07.03.07, G54/06 ua, (VfSlg 18093/2007) unter Fristsetzung bis zum Ablauf des 31.07.08.« Das aufgehobene Gesetz ist (`ECLI:AT:VFGH:2008:G119.2008`) »auf alle bis zum Ablauf dieser Frist verwirklichten Tatbestände (mit Ausnahme
+  des Anlassfalles) anzuwenden.« (Wortlaut des Rechtssatzes, abgefragt über G119/08 vom 2. 12. 2008.)
+* **VfGH G23/07 ua vom 15. 6. 2007** (ECLI:AT:VFGH:2007:G23.2007) (`JFR_09929385_07G00023_01`): »Gleichheitswidrigkeit des Grundtatbestandes der Besteuerung von Schenkungen unter Lebenden in §1 Abs1 Z2 ErbStG 1955«, Fristsetzung bis 31. 7. 2008, und: »Ob nach Aufhebung des Grundtatbestandes der Schenkungssteuer für
   Grundbesitzschenkungen eine Steuerpflicht im Bereich der Grunderwerbsteuer besteht, hat der Gerichtshof
-  im vorliegenden Verfahren nicht zu beurteilen.“
+  im vorliegenden Verfahren nicht zu beurteilen.«
 VwGH zu § 34 ErbStG: 0 Treffer. Alles Weitere zum Altrecht (Tarif § 8, Steuerklassen, Befreiungen
 nach § 15) ist nicht modelliert.
 

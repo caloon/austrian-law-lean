@@ -47,7 +47,7 @@ Unionsrecht. Das Modell rechnet deshalb mit jeder Zahl `k` von Mandaten; die Bei
 ## Rechtsprechung
 
 Abgefragt (RIS-Website, 11. 12. 2026): VfGH, Suchfeld Norm „EuWO“ (keine Treffer) und Suchworte
-„Europawahlordnung“ (13 Treffer: neun Entscheidungen über Wahlanfechtungen, zwei Rechtssätze dazu, B598/97 und
+‚Europawahlordnung‘ (13 Treffer: neun Entscheidungen über Wahlanfechtungen, zwei Rechtssätze dazu, B598/97 und
 G144/96). Über die Schnittstelle (`ris.py judikatur`, VfGH): Norm „EuropawahlO §77“ keine Treffer, „EuropawahlO
 §80“ fünf (siehe `EuWO.Wahlvorschlag`). Zur Sperrklausel und zu den Vorzugsstimmen der
 EuWO hat keiner der Treffer in der Sache entschieden.

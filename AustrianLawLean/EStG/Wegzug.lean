@@ -49,13 +49,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (siehe `EStG/Wertpapiere`).
-* **VwGH Ro 2020/15/0016 (RS J03, ECLI:AT:VWGH:2020:RO2020150016.J03)**, im Wortlaut: „Als steuerpflichtiges
+* **VwGH Ro 2020/15/0016 (RS J03, ECLI:AT:VWGH:2020:RO2020150016.J03)**, im Wortlaut: »Als steuerpflichtiges
   Realisieren der Veräußerung gleichgestellt ist die Entnahme […] oder das sonstige Ausscheiden der
   Wertpapiere aus dem Depot. Die Übertragung auf ein anderes Depot desselben Steuerpflichtigen bei
-  derselben depotführenden Stelle gilt aber nicht als Veräußerung.“
-* **VwGH Ro 2020/15/0016 (RS J05, ECLI:AT:VWGH:2020:RO2020150016.J05)**, im Wortlaut: „[…] setzt § 27
+  derselben depotführenden Stelle gilt aber nicht als Veräußerung.«
+* **VwGH Ro 2020/15/0016 (RS J05, ECLI:AT:VWGH:2020:RO2020150016.J05)**, im Wortlaut: »[…] setzt § 27
   Abs. 6 Z 2 EStG 1988 betreffend die Ausnahme von der Veräußerungsfiktion (bei Entnahme oder
-  Ausscheiden aus dem Depot) das Weiterbestehen der Steuerpflicht voraus.“
+  Ausscheiden aus dem Depot) das Weiterbestehen der Steuerpflicht voraus.«
 
 ## Befunde
 

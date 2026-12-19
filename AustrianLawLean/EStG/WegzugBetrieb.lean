@@ -48,15 +48,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §6 Z6" --gericht Vwgh` (3 Rechtssätze, alle zu VwGH 2005/15/0076).
-* **VwGH 2005/15/0076 (RS X01, ECLI:AT:VWGH:2008:2005150076.X01)**, im Wortlaut: „§ 6 Z. 6 EStG 1988 gilt auch
+* **VwGH 2005/15/0076 (RS X01, ECLI:AT:VWGH:2008:2005150076.X01)**, im Wortlaut: »§ 6 Z. 6 EStG 1988 gilt auch
   für die vollständige Verlegung von Betrieben vom Inland in das Ausland. Unter die Bestimmung fällt somit
-  auch die Verlegung des Betriebes ins Ausland beim Belassen des Wohnsitzes im Inland.“
-* **VwGH 2005/15/0076 (RS X02, ECLI:AT:VWGH:2008:2005150076.X02)**, im Wortlaut: „§ 6 Z. 6 EStG 1988 will
-  hintanhalten, dass in Österreich eingetretene Wertsteigerungen der Besteuerung entzogen werden.“
-* **VwGH 2005/15/0076 (RS X04, ECLI:AT:VWGH:2008:2005150076.X04)**, im Wortlaut: Die Benachteiligung bei
-  Betriebsverlegung in einen anderen Staat „ist dann gerechtfertigt, wenn es sich bei dem Staat, in welchen
+  auch die Verlegung des Betriebes ins Ausland beim Belassen des Wohnsitzes im Inland.«
+* **VwGH 2005/15/0076 (RS X02, ECLI:AT:VWGH:2008:2005150076.X02)**, im Wortlaut: »§ 6 Z. 6 EStG 1988 will
+  hintanhalten, dass in Österreich eingetretene Wertsteigerungen der Besteuerung entzogen werden.«
+* **VwGH 2005/15/0076 (RS X04, ECLI:AT:VWGH:2008:2005150076.X04)**, im Wortlaut: Die Benachteiligung bei Betriebsverlegung in einen anderen Staat »ist dann gerechtfertigt, wenn es sich bei dem Staat, in welchen
   der Betrieb verlegt wird, um einen solchen handelt, mit dem keine Amtshilfe und damit kein
-  Informationsaustausch besteht“. (Zur alten Fassung ohne Ratenzahlung; sie erklärt, warum das Gesetz
+  Informationsaustausch besteht«. (Zur alten Fassung ohne Ratenzahlung; sie erklärt, warum das Gesetz
   EU/EWR-Staaten und andere Staaten unterschiedlich behandelt. Das ist **Lehre**, kein Satz des Modells.)
 
 ## Verwaltungspraxis (Richtlinie, bindet keine Gerichte)

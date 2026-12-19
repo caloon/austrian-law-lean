@@ -58,9 +58,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 gelesen).
-* **VwGH Ra 2025/15/0103** (Rechtssatz, 3. Juni 2026, Stammrechtssatz): „Führt ein Steuerpflichtiger
-  mehrere Betriebe, kann er für jeden Betrieb gesondert entscheiden, ob er die Pauschalierung in
-  Anspruch nimmt“. Das Modell betrachtet nur einen Betrieb.
+* **VwGH Ra 2025/15/0103** (Rechtssatz, 3. Juni 2026, Stammrechtssatz): »Führt ein Steuerpflichtiger mehrere Betriebe, kann er für jeden Betrieb gesondert entscheiden, ob er eine Pauschalierung in Anspruch nimmt«. Das Modell betrachtet nur einen Betrieb.
 * Die übrigen Treffer betreffen § 17 Abs 6 (Werbungskostenpauschalen) und ältere Fassungen.
 
 ## Befunde

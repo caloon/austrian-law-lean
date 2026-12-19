@@ -74,23 +74,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "ErbStG §8" --gericht Vwgh` (38 Treffer), „ErbStG §14“ (5), „ErbStG §12 Abs1 Z1
 lit b“ (8), `"ErbStG 1955 §1" --gericht Vfgh` (4). Die Spruchtexte von G54/06 und G23/07 wurden im RIS selbst
 gelesen (Entscheidungstexte `JFT_09929693_06G00054_00` und `JFT_09929385_07G00023_00`).
-* **VfGH G54/06 ua vom 7. 3. 2007** (VfSlg 18093/2007, ECLI:AT:VFGH:2007:G54.2006), Spruch: „§1 Abs1 Z1 des
-  Bundesgesetzes vom 30. Juni 1955, betreffend die Erhebung einer Erbschafts- und Schenkungssteuer
-  (Erbschafts- und Schenkungssteuergesetz 1955), BGBl. Nr. 141, wird als verfassungswidrig aufgehoben.“ „Die
-  verfassungswidrige Bestimmung ist auch in den zu Zl. 2004/16/0143, Zl. 2005/16/0065, Zl. 2006/16/0081, 0082 und
-  Zl. 2006/16/0209 beim Verwaltungsgerichtshof anhängigen Verfahren nicht mehr anzuwenden.“ „Die Aufhebung tritt
-  mit Ablauf des 31. Juli 2008 in Kraft.“ „Frühere gesetzliche Bestimmungen treten nicht wieder in Kraft.“
-  Begründung: „pauschale Vervielfachung von historischen Einheitswerten“ (§ 19 Abs 2) sei „als eine taugliche
-  Grundlage für eine sachgerechte Erbschaftsbesteuerung nicht in Frage kommt“ (Rechtssatz); die Länge der Frist
+* **VfGH G54/06 ua vom 7. 3. 2007** (VfSlg 18093/2007, ECLI:AT:VFGH:2007:G54.2006), Spruch: »§1 Abs1 Z1 des Bundesgesetzes vom 30. Juni 1955, betreffend die Erhebung einer Erbschafts- und Schenkungssteuer (Erbschafts- und Schenkungssteuergesetz 1955), BGBl. Nr. 141, wird als verfassungswidrig aufgehoben.« »Die verfassungswidrige Bestimmung ist auch in den zu Zl. 2004/16/0143, Zl. 2005/16/0065, Zl. 2006/16/0081, 0082 und Zl. 2006/16/0209 beim Verwaltungsgerichtshof anhängigen Verfahren nicht mehr anzuwenden.« »Die Aufhebung tritt mit Ablauf des 31. Juli 2008 in Kraft.« »Frühere gesetzliche Bestimmungen treten nicht wieder in Kraft.« Begründung: »pauschale Vervielfachung von historischen Einheitswerten« (§ 19 Abs 2) sei »als eine taugliche
+  Grundlage für eine sachgerechte Erbschaftsbesteuerung nicht in Frage kommt« (Rechtssatz); die Länge der Frist
   trage dem Umstand Rechnung, dass die Bewertung von Grundbesitz neu geregelt werden müsse.
-* **VfGH G23/07 ua vom 15. 6. 2007** (ECLI:AT:VFGH:2007:G23.2007), Spruch: „§1 Abs1 Z2 des Bundesgesetzes vom
+* **VfGH G23/07 ua vom 15. 6. 2007** (ECLI:AT:VFGH:2007:G23.2007), Spruch: »§1 Abs1 Z2 des Bundesgesetzes vom
   30. Juni 1955 […] wird als verfassungswidrig aufgehoben. […] Die Aufhebung tritt mit Ablauf des 31. Juli 2008 in
-  Kraft. Frühere gesetzliche Bestimmungen treten nicht wieder in Kraft.“ (Die Auslassung steht für den
+  Kraft. Frühere gesetzliche Bestimmungen treten nicht wieder in Kraft.« (Die Auslassung steht für den
   Titel des Gesetzes und für die Verpflichtung zur Kundmachung.) Der Spruch nennt anders als G54/06 keine
   VwGH-Verfahren; Anlassfall war B1983/06 (Bescheid aufgehoben, Rechtssatz).
-* **VfGH G119/08 vom 2. 12. 2008** (Rechtssatz, ECLI:AT:VFGH:2008:G119.2008): Im Fall einer Fristsetzung ist das
-  aufgehobene Gesetz „auf alle bis zum Ablauf dieser Frist verwirklichten Tatbestände (mit Ausnahme des
-  Anlassfalles) anzuwenden“.
+* **VfGH G119/08 vom 2. 12. 2008** (Rechtssatz, ECLI:AT:VFGH:2008:G119.2008): Im Fall einer Fristsetzung ist das aufgehobene Gesetz »auf alle bis zum Ablauf dieser Frist verwirklichten Tatbestände (mit Ausnahme des
+  Anlassfalles) anzuwenden«.
 * **VwGH 2008/16/0121 vom 26. 5. 2011** (Rechtssätze X04 bis X06): § 8 Abs 1 und 2 seien „die nach Steuerklassen
   und Höhe der Erwerbe progressiven Tarifstufen und ein entsprechender Härteausgleich“; Abs 4 lit a stelle „nicht
   auf Steuerklassen, sondern auf ein davon unabhängiges familienrechtliches Naheverhältnis ab“; Abs 4 sei als

@@ -20,18 +20,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VfGH (abgefragt: `ris.py judikatur "EMRK 7. ZP Art5" --gericht Vfgh --text`, 2 Treffer, beide gelesen; Justiz: 0 Treffer):
 
-* **VfGH G227/92** (18. 12. 1993, ECLI:AT:VFGH:1993:G227.1992, zum Ehenamen nach § 93 ABGB), im Wortlaut: „Darf der Gesetzgeber ohne Verstoß gegen den Gleichheitssatz
+* **VfGH G227/92** (18. 12. 1993, ECLI:AT:VFGH:1993:G227.1992, zum Ehenamen nach § 93 ABGB), im Wortlaut: »Darf der Gesetzgeber ohne Verstoß gegen den Gleichheitssatz
   davon ausgehen, daß die notwendige Einigung auf einen gemeinsamen Familiennamen mangels ausdrücklicher Bestimmung auf den Namen des Mannes erfolgt ist, so kann
   auch kein Verstoß gegen Art5 7. ZP EMRK vorliegen. In dem dieser Annahme zugrundeliegenden Konzept haben nämlich die Ehegatten untereinander durchaus „gleiche
-  Rechte und Pflichten privatrechtlicher Art hinsichtlich der Eheschließung“.“ Das trägt: Der VfGH leitet das Fehlen eines Verstoßes gegen Art 5 aus dem Gleichheitssatz ab
+  Rechte und Pflichten privatrechtlicher Art hinsichtlich der Eheschließung“.« Das trägt: Der VfGH leitet das Fehlen eines Verstoßes gegen Art 5 aus dem Gleichheitssatz ab
   (`Ergebnis.keinVerstoss .gleichheitssatz`). Die Umkehrung (ein Verstoß gegen den Gleichheitssatz sei ein Verstoß gegen Art 5) steht im Rechtssatz **nicht**.
-* **VfGH G154/93; G171/94** (10. 10. 1995, ECLI:AT:VFGH:1995:G154.1993, zum Wort „allein“ in § 177 Abs 1 ABGB), im Wortlaut des Rechtssatzes: „Indem sie in den von ihr
-  erfaßten Beziehungen Differenzierungen nach dem Geschlecht verbietet, schließt sie Regelungen nicht aus, die nach Auflösung der Ehe den früheren Ehegatten in bezug auf die aus
-  der Ehe hervorgegangenen Kinder unterschiedliche Rechtspositionen zuweisen, sofern diese nur nicht an das Geschlecht anknüpfen.“ Der Rechtssatz liest Art 5 als Verbot von
-  Differenzierungen nach dem Geschlecht (siehe Spannung) und lässt ihn auch nach Auflösung der Ehe gelten. Die **Kinderklausel (Satz 2) nennt er nicht**: Das Kindeswohl und die
-  Verhältnismäßigkeit des Eingriffs prüft er an Art 8 EMRK und am Gleichheitssatz (so der Leitsatz: „sachliche Rechtfertigung der angefochtenen Bestimmung durch Bedachtnahme auf das
+* **VfGH G154/93; G171/94** (10. 10. 1995, ECLI:AT:VFGH:1995:G154.1993, zum Wort „allein“ in § 177 Abs 1 ABGB), im Wortlaut des Rechtssatzes: »Indem sie in den von ihr erfaßten Beziehungen Differenzierungen nach dem Geschlecht verbietet, schließt sie Regelungen nicht aus, die nach Auflösung der Ehe den früheren Ehegatten in bezug auf die aus der Ehe hervorgegangenen Kinder unterschiedliche Rechtspositionen zuweisen, sofern diese nur nicht an das Geschlecht anknüpfen.« Der Rechtssatz liest Art 5 als Verbot von Differenzierungen nach dem Geschlecht (siehe Spannung) und lässt ihn auch nach Auflösung der Ehe gelten. Die **Kinderklausel (Satz 2) nennt er nicht**: Das Kindeswohl und die Verhältnismäßigkeit des Eingriffs prüft er an Art 8 EMRK und am Gleichheitssatz (so der Leitsatz: »sachliche Rechtfertigung der angefochtenen Bestimmung durch Bedachtnahme auf das
   Kindeswohl und Verhältnismäßigkeit des Eingriffs; … keine Verletzung des Grundsatzes der Gleichheit (der Rechte und Pflichten) von Mann und Frau in den familienrechtlichen
-  Beziehungen“). Dass die Kinderklausel als Rechtfertigung trägt (`Ergebnis.keinVerstoss .kinderklausel`), ist im Modell der **Wortlaut** des Satzes 2, **kein** Inhalt dieses Rechtssatzes.
+  Beziehungen«). Dass die Kinderklausel als Rechtfertigung trägt (`Ergebnis.keinVerstoss .kinderklausel`), ist im Modell der **Wortlaut** des Satzes 2, **kein** Inhalt dieses Rechtssatzes.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 
