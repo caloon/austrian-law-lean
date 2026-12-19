@@ -63,9 +63,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "PRG §12" --gericht Justiz` (ein Treffer):
-* **RWH0000089** (Handelsgericht Wien 50 R 179/24s, Rechtssatz zu § 12 Abs 1): „Bei der Berechnung einer
+* **RWH0000089** (Handelsgericht Wien 50 R 179/24s, Rechtssatz zu § 12 Abs 1): »Bei der Berechnung einer
   Preisminderung nach § 12 Abs 1 PRG ist der Pauschalpreis der Pauschalreise als Bemessungsgrundlage
-  heranzuziehen auch wenn der Reisemangel den Transport nicht betraf.“ Das Modell rechnet daher mit dem
+  heranzuziehen auch wenn der Reisemangel den Transport nicht betraf.« Das Modell rechnet daher mit dem
   Pauschalpreis (`preisminderung`); wie hoch die Minderung für einen betroffenen Tag ist, bleibt
   Wertung (`prozent`).
 
@@ -90,7 +90,7 @@ Das Versäumnis einer Meldung kann daher bei der Festsetzung der Preisminderung 
 Issue #24 gelöst: Die unterlassene Mitteilung kann auch die Preisminderung kürzen, aber nur, soweit eine
 Meldung die Dauer der Vertragswidrigkeit begrenzt hätte (`preisminderungMitMitteilung`). Eine Entscheidung
 des OGH zu § 12 Abs 1 PRG und der Mitteilung (§ 11 Abs 2 PRG) gibt es im RIS nicht (Abfragen
-„PRG“, „PRG §11“, „PRG §12“, „KSchG §31e“ und Volltext „Pauschalreise“, „Reisemangel“, „Reisemängel“,
+„PRG“, „PRG §11“, „PRG §12“, „KSchG §31e“ und Volltext „Pauschalreise“, ‚Reisemangel‘, ‚Reisemängel‘,
 „Reiseveranstaltungsvertrag“, Stand 9. Dezember 2026); zu § 31e KSchG alt stehen im RIS keine Entscheidungen
 zu einer Rügepflicht oder Kürzung der Minderung. Die Rn 40 steht in den Gründen, nicht im Tenor.
 

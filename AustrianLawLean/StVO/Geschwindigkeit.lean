@@ -71,60 +71,39 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **VwGH Ra 2025/11/0097** (8. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110097.L03`, Stammrechtssatz
-  VwGH Ro 2025/11/0004 vom 7. April 2026): Dass zwischen der Geschwindigkeitsüberschreitung nach
-  § 7 Abs 3 Z 4 FSG und der Entziehung nach § 26 Abs 3 FSG „eine gewisse Zeitspanne liegt, ist bei
-  diesem Entziehungstatbestand geradezu systemimmanent“, weil nach § 26 Abs 4 erst der
+* **VwGH Ra 2025/11/0097** (8. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110097.L03`, Stammrechtssatz VwGH Ro 2025/11/0004 vom 7. April 2026): Dass zwischen der Geschwindigkeitsüberschreitung nach § 7 Abs 3 Z 4 FSG und der Entziehung nach § 26 Abs 3 FSG »eine gewisse Zeitspanne liegt, ist bei
+  diesem Entziehungstatbestand geradezu systemimmanent«, weil nach § 26 Abs 4 erst der
   erstinstanzliche Strafbescheid abzuwarten ist. Im Modell: Der Zeitpunkt der Entziehung ändert die
   Dauer nicht (das Modell kennt keine Zeitpunkte); die Quelle steht hier, weil sie den Wortlaut des
   Abs 4 bestätigt.
 * Fixe Dauer, Mindestdauer und Prognose (VwGH Ra 2025/11/0054): siehe `FSG/Entziehung.lean`.
-* **VwGH 2005/11/0023** (23. Jänner 2007, `ECLI:AT:VWGH:2007:2005110023.X01`): „Die Überschreitung der
-  zulässigen Höchstgeschwindigkeit erfüllt daher - für sich allein - noch nicht den Tatbestand des § 7
-  Abs. 3 Z. 3 FSG 1997 (vgl. allerdings § 7 Abs. 3 Z. 4 FSG).“ Entscheidend ist, dass sie „mit
-  besonderer Rücksichtslosigkeit erfolgte oder unter Umständen, die das Verhalten des Lenkers so wie in
-  den § 7 Abs. 3 Z. 3 legcit demonstrativ aufgezählten Fällen als an sich geeignet erscheinen lassen,
-  besonders gefährliche Verhältnisse herbeizuführen“; die Verlängerung des Bremsweges stellt „als
-  physikalisch zwingende Folge noch keinen (zusätzlichen) Umstand“ dar. Im Fall war die Überschreitung um
-  53 km/h „durch das Nachfahren eines Sicherheitswachebeamten und durch Messung mit einem geeichten
-  Tachometer, somit unter Verwendung technischer Hilfsmittel festgestellt“ (Quelle für das Feld
+* **VwGH 2005/11/0023** (23. Jänner 2007, `ECLI:AT:VWGH:2007:2005110023.X01`): »Die Überschreitung der zulässigen Höchstgeschwindigkeit erfüllt daher - für sich allein - noch nicht den Tatbestand des § 7 Abs. 3 Z. 3 FSG 1997 (vgl. allerdings § 7 Abs. 3 Z. 4 FSG).« Entscheidend ist, dass sie »mit besonderer Rücksichtslosigkeit erfolgte oder unter Umständen, die das Verhalten des Lenkers so wie in den § 7 Abs. 3 Z. 3 legcit demonstrativ aufgezählten Fällen als an sich geeignet erscheinen lassen, besonders gefährliche Verhältnisse herbeizuführen«; die Verlängerung des Bremsweges stellt »als physikalisch zwingende Folge noch keinen (zusätzlichen) Umstand« dar. Im Fall war die Überschreitung um 53 km/h »durch das Nachfahren eines Sicherheitswachebeamten und durch Messung mit einem geeichten
+  Tachometer, somit unter Verwendung technischer Hilfsmittel festgestellt« (Quelle für das Feld
   `technischGemessen`). Im Modell: `geschwindigkeit_allein_entscheidet_nicht`,
   `anwendung_vwgh_2005_11_0023`.
-* **VwGH 2002/11/0135** (23. März 2004, `ECLI:AT:VWGH:2004:2002110135.X01`; welche Fassung am Tag des angefochtenen Bescheids
-  galt, ist nicht abgefragt, die am Tag der Entscheidung geltende ist `NOR40030439`):
-  Für Z 3 ist es „im Gegensatz zu der in § 7 Abs. 3 Z 4 FSG 1997 geregelten - auch nicht wesentlich, ob
-  die Überschreitung der Geschwindigkeit mit einem technischen Hilfsmittel gemessen wurde“; ein solches
-  Verhalten „wird verwirklicht, wenn im Ortsgebiet auf einer Straße mit einer Mehrzahl von
+* **VwGH 2002/11/0135** (23. März 2004, `ECLI:AT:VWGH:2004:2002110135.X01`; welche Fassung am Tag des angefochtenen Bescheids galt, ist nicht abgefragt, die am Tag der Entscheidung geltende ist `NOR40030439`): Für Z 3 ist es »im Gegensatz zu der in § 7 Abs. 3 Z 4 FSG 1997 geregelten - auch nicht wesentlich, ob die Überschreitung der Geschwindigkeit mit einem technischen Hilfsmittel gemessen wurde«; ein solches Verhalten »wird verwirklicht, wenn im Ortsgebiet auf einer Straße mit einer Mehrzahl von
   Hauseinfahrten und mehreren abgestellten Fahrzeugen eine gravierend hohe Geschwindigkeit (hier: rund
-  die doppelte der im Ortsgebiet zulässigen) eingehalten wird“. Im Modell als **Anwendung** auf das
+  die doppelte der im Ortsgebiet zulässigen) eingehalten wird«. Im Modell als **Anwendung** auf das
   heutige Recht: `anwendung_vwgh_2002_11_0135`.
-* **VwGH Ra 2018/11/0187** (14. November 2018, `ECLI:AT:VWGH:2018:RA2018110187.L04`): „Dass diese
-  Judikatur nicht auf die Rechtslage nach der FSG-Novelle BGBl. I Nr. 117/2010 zu übertragen wäre, ist […]
-  nicht zu erkennen“; zu dieser Judikatur: „Geschwindigkeitsexzesse hat der VwGH
+* **VwGH Ra 2018/11/0187** (14. November 2018, `ECLI:AT:VWGH:2018:RA2018110187.L04`): »Dass diese Judikatur nicht auf die Rechtslage nach der FSG-Novelle BGBl. I Nr. 117/2010 zu übertragen wäre, ist […] nicht zu erkennen«; zu dieser Judikatur: »Geschwindigkeitsexzesse hat der VwGH
   bereits dann als gegeben angesehen, wenn im Ortsgebiet die erlaubte Höchstgeschwindigkeit von 50 km/h
   um 50 km/h überschritten wurde […] oder außerhalb des Ortsgebiets die erlaubte Höchstgeschwindigkeit
-  von 100 km/h um 67 km/h überschritten wurde“.
-* **VwGH Ra 2024/11/0062** (24. Juni 2024, `ECLI:AT:VWGH:2024:RA2024110062.L01`), zur heutigen Fassung mit
-  „jedenfalls“: Die „in § 7 Abs. 3 Z 3 lit. a FSG bloß demonstrativ genannten Überschreitungen der
-  jeweils zulässigen Höchstgeschwindigkeit, die jedenfalls geeignet sind, besonders gefährliche
-  Verhältnisse herbeizuführen“, lassen „nicht den Schluss“ zu, bei einer Fahrgeschwindigkeit „von ca. 30
-  bis 40 km/h könne ein "Wheelie" keinesfalls diese Eignung aufweisen“. Der Fall betrifft kein
+  von 100 km/h um 67 km/h überschritten wurde«.
+* **VwGH Ra 2024/11/0062** (24. Juni 2024, `ECLI:AT:VWGH:2024:RA2024110062.L01`), zur heutigen Fassung mit „jedenfalls“: Die »in § 7 Abs. 3 Z 3 lit. a FSG bloß demonstrativ genannten Überschreitungen der jeweils zulässigen Höchstgeschwindigkeit, die jedenfalls geeignet sind, besonders gefährliche Verhältnisse herbeizuführen«, lassen „nicht den Schluss“ zu, bei einer Fahrgeschwindigkeit »von ca. 30
+  bis 40 km/h könne ein "Wheelie" keinesfalls diese Eignung aufweisen«. Der Fall betrifft kein
   Geschwindigkeitsdelikt. Dass unter der „jedenfalls“-Schwelle auch eine bloße Überschreitung samt
   Umständen unter Z 3 fallen kann, ist daher **Lesart**, gestützt auf das „insbesondere“ im Wortlaut, auf
   diesen Rechtssatz, auf VwGH Ra 2025/11/0136 (unten) und auf die ältere Rechtsprechung oben (Anwendung auf
   die heutige Fassung). Im Modell:
   Unter der „jedenfalls“-Schwelle ist Z 3 eine Wertung (`entziehungMitWertung`), über ihr ist sie
   gleichgültig (`wertung_gleichgueltig_ueber_jedenfalls`).
-* **VwGH Ra 2025/11/0136** (28. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110136.L01`): „Es ist darauf hinzuweisen,
+* **VwGH Ra 2025/11/0136** (28. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110136.L01`): »Es ist darauf hinzuweisen,
   dass die Aufzählung der Verhaltensweisen, die geeignet sind, besonders gefährliche Verhältnisse
   herbeizuführen und damit eine bestimmte Tatsache iSd § 7 Abs. 1 FSG begründen, in § 7 Abs. 3 Z 3 FSG
-  lediglich eine demonstrative ist“. Die unmittelbarste Stütze der Lesart oben; dass gerade eine bloße
+  lediglich eine demonstrative ist«. Die unmittelbarste Stütze der Lesart oben; dass gerade eine bloße
   Überschreitung samt Umständen unter der „jedenfalls“-Schwelle darunterfällt, sagt auch dieser Rechtssatz
   nicht ausdrücklich.
-* **VwGH Ra 2020/11/0229** (4. März 2021, `ECLI:AT:VWGH:2021:RA2020110229.L01`): Ein „Wheelie“-Überholmanöver
-  „in Verbindung mit dem Überfahren der Sperrlinie (nach den Feststellungen noch dazu im Bereich eines
-  Schutzweges) und der erheblichen Geschwindigkeitsüberschreitung“ als Verhalten nach Z 3 zu werten,
-  „bewegt sich … innerhalb der Leitlinien der hg. Judikatur“. Ein Beispiel für Umstände neben der
+* **VwGH Ra 2020/11/0229** (4. März 2021, `ECLI:AT:VWGH:2021:RA2020110229.L01`): Ein „Wheelie“-Überholmanöver »in Verbindung mit dem Überfahren der Sperrlinie (nach den Feststellungen noch dazu im Bereich eines Schutzweges) und der erheblichen Geschwindigkeitsüberschreitung« als Verhalten nach Z 3 zu werten, »bewegt sich … innerhalb der Leitlinien der hg. Judikatur«. Ein Beispiel für Umstände neben der
   Geschwindigkeit, die das Modell nur gesammelt als Wertung kennt.
 * Abgefragt am 11. Dezember 2026: `ris.py judikatur "FSG §7" --gericht Vwgh` mit den Suchworten
   „Messtoleranz“ (kein Treffer, Messtoleranzen bleiben nicht modelliert), „Geschwindigkeitsüberschreitung

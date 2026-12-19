@@ -61,40 +61,35 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "PassG §14" --gericht Vwgh` und `ris.py judikatur "PassG §15" --gericht
 Vwgh` (192 und 143 Treffer, je die ersten zehn gesichtet).
-* **VwGH Ra 2025/01/0055** (ECLI:AT:VWGH:2025:RA2025010055.L02, § 14 Abs 1 Z 4 und 5), im Wortlaut:
-  „Zur Begründung der Prognose einer Gefährdung im Sinn des § 14 Abs. 1 Z 5 (und auch Z 4) PassG 1992
+* **VwGH Ra 2025/01/0055** (ECLI:AT:VWGH:2025:RA2025010055.L02, § 14 Abs 1 Z 4 und 5), im Wortlaut: »Zur Begründung der Prognose einer Gefährdung im Sinn des § 14 Abs. 1 Z 5 (und auch Z 4) PassG 1992
   ist zwar nicht Voraussetzung, dass der Betreffende tatsächlich schon einmal ein Reisedokument für
   den verpönten Zweck benützt hat; vielmehr ist es nach dem Wortlaut dieser Bestimmungen hinreichend,
   dass Tatsachen die Annahme rechtfertigen, es werde in Zukunft zu einer entsprechenden Gefährdung
   kommen. Dabei ist aber das Gesamtverhalten des Fremden in Betracht zu ziehen und auf Grund
   konkreter Feststellungen eine Beurteilung dahin vorzunehmen, ob und im Hinblick auf welche Umstände
-  diese Gefährdungsannahme gerechtfertigt ist“ (Gleichlautend Ra 2025/01/0205, Ra 2026/01/0144).
-* **VwGH Ra 2025/01/0055** (ECLI:AT:VWGH:2025:RA2025010055.L03, § 14 Abs 1 Z 3 und § 15 Abs 1),
-  im Wortlaut: „Sowohl durch die Verweigerung der Ausstellung eines Reisepasses gemäß § 14 Abs. 1 Z 3
+  diese Gefährdungsannahme gerechtfertigt ist« (Gleichlautend Ra 2025/01/0205, Ra 2026/01/0144).
+* **VwGH Ra 2025/01/0055** (ECLI:AT:VWGH:2025:RA2025010055.L03, § 14 Abs 1 Z 3 und § 15 Abs 1), im Wortlaut: »Sowohl durch die Verweigerung der Ausstellung eines Reisepasses gemäß § 14 Abs. 1 Z 3
   PassG 1992 als auch durch die Entziehung des Reisepasses wird das unionsrechtlich zustehende Recht
   auf Freizügigkeit eingeschränkt. […] Bloß allgemeine Aussagen hinsichtlich des Erfahrungswissens
   ohne das Anführen konkreter Tatsachen, auf welche die Annahme nach § 14 Abs. 1 Z 3 PassG 1992
-  gestützt wird, werden diesen Anforderungen an die Prognose nicht gerecht“. Derselbe Beschluss
-  (ECLI:AT:VWGH:2025:RA2025010055.L04): die Grundsätze der Verhältnismäßigkeit „sind auch im
-  Hinblick auf die Versagungsgründe des § 14 Abs. 1 Z 4 und 5 PassG 1992 von Bedeutung“.
-* **VwGH Ra 2021/01/0026** (ECLI:AT:VWGH:2023:RA2021010026.L01, § 14 Abs 1 Z 3 lit a), im
-  Wortlaut: „Die Stichhaltigkeit der strafrechtlichen Vorwürfe, die der eingeleiteten Strafverfolgung
+  gestützt wird, werden diesen Anforderungen an die Prognose nicht gerecht«. Derselbe Beschluss
+  (ECLI:AT:VWGH:2025:RA2025010055.L04): die Grundsätze der Verhältnismäßigkeit »sind auch im
+  Hinblick auf die Versagungsgründe des § 14 Abs. 1 Z 4 und 5 PassG 1992 von Bedeutung«.
+* **VwGH Ra 2021/01/0026** (ECLI:AT:VWGH:2023:RA2021010026.L01, § 14 Abs 1 Z 3 lit a), im Wortlaut: »Die Stichhaltigkeit der strafrechtlichen Vorwürfe, die der eingeleiteten Strafverfolgung
   zugrunde liegen, ist als solche weder Tatbestandserfordernis dieses Passversagungsgrundes, noch ist
   die Passbehörde oder das VwG (sondern vielmehr das Strafgericht) zu einer entsprechenden
-  inhaltlichen Prüfung berufen“.
-* **VwGH Ro 2022/01/0010** (ECLI:AT:VWGH:2025:RO2022010010.J02, § 14 Abs 1 Z 1 und § 3 Abs 2a), im
-  Wortlaut: „Vermag der Passwerber den Nachweis dieses identitätsbezogenen Datums, dessen Eintragung
+  inhaltlichen Prüfung berufen«.
+* **VwGH Ro 2022/01/0010** (ECLI:AT:VWGH:2025:RO2022010010.J02, § 14 Abs 1 Z 1 und § 3 Abs 2a), im Wortlaut: »Vermag der Passwerber den Nachweis dieses identitätsbezogenen Datums, dessen Eintragung
   er beantragt, zur Festlegung seiner Identität nicht zweifelsfrei zu erbringen, ist ihm die
   Ausstellung des Reisepasses mit den beantragten Eintragungen gemäß § 14 Abs. 1 Z 1 PassG zu
-  versagen“ (dort für akademische Grade).
-* **VwGH Ra 2026/01/0124** (5. November 2026, ECLI:AT:VWGH:2026:RA2026010124.L08, § 10a Abs 1 und § 15
-  Abs 3), im Wortlaut: „Dieselben Erwägungen gelten für die in § 15 Abs. 3 PassG 1992 geregelte
+  versagen« (dort für akademische Grade).
+* **VwGH Ra 2026/01/0124** (5. November 2026, ECLI:AT:VWGH:2026:RA2026010124.L08, § 10a Abs 1 und § 15 Abs 3), im Wortlaut: »Dieselben Erwägungen gelten für die in § 15 Abs. 3 PassG 1992 geregelte
   (bescheidmäßig auszusprechende) Entziehung eines nicht zur Entwertung vorgelegten Reisepasses, dessen
   Gültigkeit nicht länger als fünf Jahre abgelaufen ist. Demnach unterliegen lediglich Reisepässe,
-  deren Gültigkeitsdauer länger als fünf Jahre abgelaufen ist, nicht der Entziehung.“ Und
-  (ECLI:AT:VWGH:2026:RA2026010124.L09): „Länger als fünf Jahre abgelaufene Reisepässe stellen keine
+  deren Gültigkeitsdauer länger als fünf Jahre abgelaufen ist, nicht der Entziehung.« Und
+  (ECLI:AT:VWGH:2026:RA2026010124.L09): »Länger als fünf Jahre abgelaufene Reisepässe stellen keine
   gültigen Reisedokumente mehr dar und sind nicht mehr zur Entwertung vorzulegen, zu entziehen oder
-  deren Wiedererlangung nach Verlust zu melden“. **Modelländerung:** Der Entziehungsgrund des Abs 3
+  deren Wiedererlangung nach Verlust zu melden«. **Modelländerung:** Der Entziehungsgrund des Abs 3
   (`Entziehungsfakten.nichtZurEntwertungVorgelegt`) gilt nur noch bis zum fünften Jahrestag des Ablaufs, wie Abs 1
   (Theorem `abs3_nach_fuenf_jahren_nicht_mehr`); vorher entzog das Modell auch länger abgelaufene
   Pässe. Die Vorlagepflicht (§ 10a Abs 1) war schon so modelliert.

@@ -80,16 +80,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "SMG §27"` und `"SMG §27 Abs2"` beim Justiz (OGH). Im Wortlaut der
 Rechtssätze:
-* **RS0124624** (ECLI:AT:OGH0002:2008:RS0124624): „Unter dem ‚ausschließlich persönlichen Gebrauch‘
+* **RS0124624** (ECLI:AT:OGH0002:2008:RS0124624): »Unter dem ‚ausschließlich persönlichen Gebrauch‘
   iSd Bestimmung des § 27 Abs 2 SMG ist nicht nur der Eigenkonsum, sondern auch das uneigennützige
-  Handeln für den persönlichen Gebrauch eines anderen […] zu verstehen.“ Das Modell kennt nur das
+  Handeln für den persönlichen Gebrauch eines anderen […] zu verstehen.« Das Modell kennt nur das
   Merkmal `persoenlicherGebrauch`; der Aufrufer entscheidet, ob es vorliegt.
-* **RS0126214** (ECLI:AT:OGH0002:2010:RS0126214): Ob ausschließlich zum persönlichen Gebrauch gehandelt
-  wurde, richtet sich nicht nach einer Gesamtbetrachtung, vielmehr ist „jeder einzelne […]
-  Suchtgiftbezug gesondert zu betrachten“. Deshalb beschreibt eine `Tat` genau einen Bezug mit seiner
+* **RS0126214** (ECLI:AT:OGH0002:2010:RS0126214): Ob ausschließlich zum persönlichen Gebrauch gehandelt wurde, richtet sich nicht nach einer Gesamtbetrachtung, vielmehr ist »jeder einzelne […]
+  Suchtgiftbezug gesondert zu betrachten«. Deshalb beschreibt eine `Tat` genau einen Bezug mit seiner
   eigenen Menge.
-* **RS0131857** (ECLI:AT:OGH0002:2017:RS0131857): Die geringeren Strafdrohungen für den persönlichen
-  Gebrauch (§§ 27 Abs 2 und 5, 28 Abs 4, 28a Abs 3 SMG) „beziehen sich auf den Strafsatz“ und sind
+* **RS0131857** (ECLI:AT:OGH0002:2017:RS0131857): Die geringeren Strafdrohungen für den persönlichen Gebrauch (§§ 27 Abs 2 und 5, 28 Abs 4, 28a Abs 3 SMG) »beziehen sich auf den Strafsatz« und sind
   Gegenstand des Schuldspruchs. Das Modell rechnet daher den Strafsatz, nicht eine Strafbefugnis.
 
 ## Befunde

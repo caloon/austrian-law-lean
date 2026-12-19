@@ -83,17 +83,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "StPO §198" --gericht Justiz`.
-* **OGH RS0126734** (ECLI:AT:OGH0002:2011:RS0126734, Normen JGG § 7, StPO § 198): „Die für eine
+* **OGH RS0126734** (ECLI:AT:OGH0002:2011:RS0126734, Normen JGG § 7, StPO § 198): »Die für eine
   diversionelle Erledigung unentbehrliche Verantwortungsübernahme erfordert die bei allen
   Diversionsvarianten vorgesehene innere Bereitschaft zur Schadensgutmachung oder zum
-  Tatfolgenausgleich, welche nur bei entsprechendem Unrechtsbewusstsein möglich ist.“ Im Modell
+  Tatfolgenausgleich, welche nur bei entsprechendem Unrechtsbewusstsein möglich ist.« Im Modell
   steckt das in den Parametern `bestrafungGeboten` und `verantwortungUebernommen`: wer keine
   Verantwortung übernimmt, bekommt keine Diversion. Das ist eine **Anwendung** des Rechtssatzes,
   er nennt die Parameter nicht.
-* **OGH RS0124801** (ECLI:AT:OGH0002:2009:RS0124801, Normen StPO § 198, § 281 Abs 1 Z 10a): „Die
+* **OGH RS0124801** (ECLI:AT:OGH0002:2009:RS0124801, Normen StPO § 198, § 281 Abs 1 Z 10a): »Die
   Darstellung einer Diversionsrüge ist - unter Beachtung der Notwendigkeit des kumulativen
   Vorliegens der Voraussetzungen nach § 198 StPO - auf der Basis der Urteilsfeststellungen
-  methodisch korrekt zu entwickeln“. Das „kumulativ“ bildet `ergebnis` ab (alle Voraussetzungen
+  methodisch korrekt zu entwickeln«. Das „kumulativ“ bildet `ergebnis` ab (alle Voraussetzungen
   zugleich, `diversion_nur_wenn_alles_erfuellt`).
 
 ## Befunde

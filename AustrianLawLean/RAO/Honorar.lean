@@ -17,11 +17,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "RAO §16" --gericht Justiz --text` (17 Treffer, die ersten zehn gelesen).
-* **OGH RS0038729 (Stammrechtssatz):** „Die Vereinbarung, daß ein Rechtsanwalt für die Vertretung in einer Rückstellungssache 1/10 des ersiegten Kapitals bekommen solle, verstößt gegen das Verbot der quota litis und zieht absolute Nichtigkeit dieser Vereinbarung nach sich.“ Und: „Mangels einer erlaubten Vereinbarung können daher auch in einer Rückstellungssache nur tarifmäßige Vertretungskosten begehrt werden.“ Der Satz betrifft die Rückstellungssache; die Übertragung auf andere Streitsachen ist **Anwendung** (der Wortlaut des § 879 Abs 2 Z 2 ABGB ist allgemein).
-* **OGH RS0024529:** „Das ‚Ansichlösen‘ der Streitsache ist jede auch nur teilweise Übertragung des Eigentums oder Zession sowie jede anderweitige Verfügung, durch die der Rechtsanwalt Teilhaber der Streitsache wird.“
-* **OGH RS0038371:** „Auch ein zivilrechtlich zulässiges Erfolgshonorar darf zu dem für den Fall des Mißerfolges vereinbarten Entgelt nicht in krassem Mißverhältnis stehen; das Erfolgshonorar darf nicht etwa so gestaffelt sein, daß es einer Streitanteilsvereinbarung gleichkommt.“
-* **OGH RS0119465:** „Der unabhängig von einer Honorarforderung erfolgende Verkauf der in Streit verfangenen Sache an den Rechtsanwalt ist von § 16 Abs 1 RAO und § 879 Abs 2 Z 2 ABGB nicht umfasst.“
-* **OGH RS0038770:** „Die standeswidrige Vereinbarung eines zu hohen Honorars durch einen Rechtsanwalt muss nicht sittenwidrig sein. Ihre Sittenwidrigkeit ist nach § 879 Abs 2 Z 4 ABGB zu beurteilen.“
+* **OGH RS0038729 (Stammrechtssatz):** »Die Vereinbarung, daß ein Rechtsanwalt für die Vertretung in einer Rückstellungssache 1/10 des ersiegten Kapitals bekommen solle, verstößt gegen das Verbot der quota litis und zieht absolute Nichtigkeit dieser Vereinbarung nach sich.« Und: »Mangels einer erlaubten Vereinbarung können daher auch in einer Rückstellungssache nur tarifmäßige Vertretungskosten begehrt werden.« Der Satz betrifft die Rückstellungssache; die Übertragung auf andere Streitsachen ist **Anwendung** (der Wortlaut des § 879 Abs 2 Z 2 ABGB ist allgemein).
+* **OGH RS0024529:** »Das ‚Ansichlösen‘ der Streitsache ist jede auch nur teilweise Übertragung des Eigentums oder Zession sowie jede anderweitige Verfügung, durch die der Rechtsanwalt Teilhaber der Streitsache wird.«
+* **OGH RS0038371:** »Auch ein zivilrechtlich zulässiges Erfolgshonorar darf zu dem für den Fall des Mißerfolges vereinbarten Entgelt nicht in krassem Mißverhältnis stehen; das Erfolgshonorar darf nicht etwa so gestaffelt sein, daß es einer Streitanteilsvereinbarung gleichkommt.«
+* **OGH RS0119465:** »Der unabhängig von einer Honorarforderung erfolgende Verkauf der in Streit verfangenen Sache an den Rechtsanwalt ist von § 16 Abs 1 RAO und § 879 Abs2 Z 2 ABGB nicht umfasst.«
+* **OGH RS0038770:** »Die standeswidrige Vereinbarung eines zu hohen Honorars durch einen Rechtsanwalt muss nicht sittenwidrig sein. Ihre Sittenwidrigkeit ist nach § 879 Abs 2 Z 4 ABGB zu beurteilen.«
 
 ## Befunde
 

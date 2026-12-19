@@ -25,8 +25,8 @@ Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StPO §65“ (6 Treffer), „S
 
 * **Privatbeteiligter nur, wer Opfer ist (OGH RS0130256, erste Entscheidung 11 Os 2/15a, 11. 8. 2015, zuletzt 15 Os 123/19f, 4. 12. 2019):** siehe `StPO.Rechte`
   (`privatbeteiligt_nur_wenn_opfer`); hier angewendet auf die Hinterbliebenen.
-* **Fahrlässigkeitsdelikte und schwere Schuld (OGH RS0128762):** „Fahrlässigkeitsdelikte indizieren schon vom
-  Unrecht her betrachtet in der Regel kein schweres Verschulden“ (Wortlaut des Rechtssatzes, im RIS gelesen);
+* **Fahrlässigkeitsdelikte und schwere Schuld (OGH RS0128762):** »Fahrlässigkeitsdelikte indizieren schon vom
+  Unrecht her betrachtet in der Regel kein schweres Verschulden« (Wortlaut des Rechtssatzes, im RIS gelesen);
   die schwere Schuld bleibt Parameter (`Fall.schwereSchuld`).
 * Zu § 198 Abs 2 Z 3 (Tod eines Angehörigen) habe ich unter den 40 Treffern der Abfrage „StPO §198“ keinen
   einschlägigen Rechtssatz gefunden; die Wertung bleibt Parameter.

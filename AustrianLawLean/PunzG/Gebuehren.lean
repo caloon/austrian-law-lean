@@ -38,8 +38,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen `ris.py judikatur "PunzierungsG 2000" --gericht Vwgh --text` (2 Treffer, beide gesichtet; die Schreibweise „PunzG 2000“ liefert 0 Treffer, so
 führt das RIS die Norm), `--gericht Vfgh` und `--gericht Justiz` (je 0 Treffer):
 * **VwGH 2013/16/0099, 29. 5. 2013** (`ECLI:AT:VWGH:2013:2013160099.X02`), Rechtssatz zur Punzierungskontrollgebühr nach § 20 PunzG (der Fassung bis
-  31. Dezember 2019): „Ungeachtet der Bezeichnung als Gebühr handelt es sich bei dieser nämlich nicht um eine solche iSd Terminologie der
-  Finanzwissenschaft […], sondern um eine Steuer (die ohne Gegenleistung der Gebietskörperschaft erhoben wird).“ Die Aussage betrifft die seit 1. Jänner 2020
+  31. Dezember 2019): »Ungeachtet der Bezeichnung als Gebühr handelt es sich bei dieser nämlich nicht um eine solche iSd Terminologie der
+  Finanzwissenschaft […], sondern um eine Steuer (die ohne Gegenleistung der Gebietskörperschaft erhoben wird).« Die Aussage betrifft die seit 1. Jänner 2020
   entfallene Abgabe (§ 33 Abs 7); zum Kostenersatz nach § 13 liegt keine Entscheidung vor. Der Kostenersatz nach § 13 ist dagegen schon im
   Gesetz als Bundesverwaltungsabgabe bezeichnet.
 

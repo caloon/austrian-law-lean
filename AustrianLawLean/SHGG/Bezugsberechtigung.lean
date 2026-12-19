@@ -31,11 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "Sozialhilfe-GrundsatzG §5" --gericht Vfgh` (so heißt die Norm im RIS; mit
 „SH-GG“, „SHG-G“ und dem ausgeschriebenen Titel gab es 0 Treffer, weshalb diese Datei zuerst „keine
 Rechtsprechung“ angab). Die Aufhebung einzelner Teile des § 5 (Anmerkung im Gesetz: BGBl. I
-Nr. 108/2019) beruht auf VfGH G 164/2019 u. a. (`ECLI:AT:VFGH:2019:G164.2019`). Für § 4 sagt der
-Rechtssatz: abgewiesen wurde der Antrag unter anderem gegen „§4 Abs1 und Abs2 Z3“ SH-GG. § 4 Abs 1 und
-Abs 2 Z 3 (ausreisepflichtige Fremde) wurden also nicht aufgehoben. Zu den übrigen Ziffern des Abs 2
-nimmt der Rechtssatz nur bei der Zulässigkeit Stellung („Keine Erforderlichkeit der Mitanfechtung des
-§4 Abs2 Z1, Z2 und Z4 SH-GG“).
+Nr. 108/2019) beruht auf VfGH G 164/2019 u. a. (`ECLI:AT:VFGH:2019:G164.2019`). Für § 4 sagt der Rechtssatz: abgewiesen wurde der Antrag unter anderem gegen „§4 Abs1 und Abs2 Z3“ SH-GG. § 4 Abs 1 und Abs 2 Z 3 (ausreisepflichtige Fremde) wurden also nicht aufgehoben. Zu den übrigen Ziffern des Abs 2 nimmt der Rechtssatz nur bei der Zulässigkeit Stellung (»Keine Erforderlichkeit der Mitanfechtung des
+§4 Abs2 Z1, Z2 und Z4 SH-GG«).
 
 ## Befunde
 

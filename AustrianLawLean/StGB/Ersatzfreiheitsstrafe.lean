@@ -15,13 +15,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen am 14. 12. 2026: `ris.py judikatur "StGB §19 Abs3" --gericht Justiz --text` (12 Treffer, alle gelesen) und `ris.py judikatur "StGB §19" --gericht Justiz` (82 Treffer, die ersten 50 mit Rechtssatz
 durchgesehen); Volltextsuche mit den Suchworten ungerade, aufgerundet, halber Tag und aufzurunden (jeweils mit und ohne Norm): kein Treffer. **Zur Frage, wie bei einer ungeraden Zahl von Tagessätzen zu runden ist, fand sich
 im RIS keine Entscheidung und kein Rechtssatz.** Die Rechtssätze zu Abs 3 sagen zur Form der Ersatzfreiheitsstrafe:
-* **OGH RS0090380** (10 Os 80/78, bestätigt 15 Os 1/96, 18. 4. 1996): Die Ersatzfreiheitsstrafe „ist stets in Tagen - und nicht in Wochen oder Monaten - auszumessen“ (ebenso RS0090404 und RS0096843: Bemessung in Monaten ist nichtig).
+* **OGH RS0090380** (10 Os 80/78, bestätigt 15 Os 1/96, 18. 4. 1996): Die Ersatzfreiheitsstrafe »ist stets in Tagen - und nicht in Wochen oder Monaten - auszumessen« (ebenso RS0090404 und RS0096843: Bemessung in Monaten ist nichtig).
   Das Modell rechnet deshalb in ganzen Tagen (`ersatzTage`).
-* **OGH RS0090409** (13 Os 131/76, 20. 9. 1976): „Auch für die Ersatzfreiheitsstrafe gilt § 18 Abs 2 StGB.“ Die Mindestdauer ist also ein Tag; mit der Untergrenze von zwei Tagessätzen (Abs 1) erreichen beide Lesarten sie
+* **OGH RS0090409** (13 Os 131/76, 20. 9. 1976): »Auch für die Ersatzfreiheitsstrafe gilt § 18 Abs 2 StGB.« Die Mindestdauer ist also ein Tag; mit der Untergrenze von zwei Tagessätzen (Abs 1) erreichen beide Lesarten sie
   (`mindestens_ein_tag`).
-* **OGH RS0088486** (9 Os 160/76 u. a., 19. 12. 1990, zu § 11 Z 1 JGG): Die Ersatzfreiheitsstrafe darf „zufolge der Umrechnungsschlüssel des § 19 Abs 3 StGB“ die Hälfte des Höchstmaßes der angedrohten Freiheitsstrafe nicht
-  übersteigen. Das nennt das Verhältnis zwei zu eins einen „Umrechnungsschlüssel“, sagt aber nichts über eine ungerade Zahl.
-* **OGH RS0090354** (11 Os 60/75, 10. 12. 1976): Die Gleichsetzung von zwei Tagessätzen mit einem Tag Ersatzfreiheitsstrafe sei, „um die Freiheit nicht unterzubewerten“, erfolgt (Hinweis auf EBRV 1971, 97; im Original nicht
+* **OGH RS0088486** (9 Os 160/76 u. a., 19. 12. 1990, zu § 11 Z 1 JGG): Die Ersatzfreiheitsstrafe darf »zufolge der Umrechnungsschlüssel des § 19 Abs 3 StGB« die Hälfte des Höchstmaßes der angedrohten Freiheitsstrafe nicht übersteigen. Das nennt das Verhältnis zwei zu eins einen »Umrechnungsschlüssel«, sagt aber nichts über eine ungerade Zahl.
+* **OGH RS0090354** (11 Os 60/75, 10. 12. 1976): Die Gleichsetzung von zwei Tagessätzen mit einem Tag Ersatzfreiheitsstrafe sei, »um die Freiheit nicht unterzubewerten«, erfolgt (Hinweis auf EBRV 1971, 97; im Original nicht
   nachgelesen). Der Rechtssatz sagt, dass es bei dem dort behandelten Zeitraum auf die Zahl der Tagessätze und nicht auf die Dauer der Ersatzfreiheitsstrafe ankommt; zur Rundung sagt er nichts.
 
 ## Lesarten: wie wird bei ungerader Zahl gerundet?

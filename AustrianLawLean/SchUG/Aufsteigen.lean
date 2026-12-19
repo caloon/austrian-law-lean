@@ -87,18 +87,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: VwGH zu § 25 SchUG (79 Treffer am 4. 12. 2026, die ersten zehn gelesen).
-* **VwGH Ra 2018/10/0005 (2018-04-24), Rechtssatz** (`ECLI:AT:VWGH:2018:RA2018100005.L01`): Wer trotz
-  „Nicht genügend“ nach § 25 Abs 2 zum Aufsteigen berechtigt ist und zur Wiederholungsprüfung antritt,
-  „so bleibt gemäß § 23 Abs. 1d SchUG 1986 die Berechtigung zum Aufsteigen ohne Rücksicht auf die
-  Beurteilung seiner Leistungen bei der Wiederholungsprüfung erhalten.“ Das trägt
+* **VwGH Ra 2018/10/0005 (2018-04-24), Rechtssatz** (`ECLI:AT:VWGH:2018:RA2018100005.L01`): Wer trotz „Nicht genügend“ nach § 25 Abs 2 zum Aufsteigen berechtigt ist und zur Wiederholungsprüfung antritt, »so bleibt gemäß § 23 Abs. 1d SchUG 1986 die Berechtigung zum Aufsteigen ohne Rücksicht auf die
+  Beurteilung seiner Leistungen bei der Wiederholungsprüfung erhalten.« Das trägt
   `berechtigung_bleibt`.
-* **VwGH Ra 2023/10/0437 (2024-02-12), Rechtssatz** (`ECLI:AT:VWGH:2024:RA2023100437.L01`): Der VwGH
-  hält an seiner Rechtsprechung fest, „dass sich ein Schüler, der ausschließlich den Weg der
+* **VwGH Ra 2023/10/0437 (2024-02-12), Rechtssatz** (`ECLI:AT:VWGH:2024:RA2023100437.L01`): Der VwGH hält an seiner Rechtsprechung fest, »dass sich ein Schüler, der ausschließlich den Weg der
   Wiederholungsprüfung beschritten hat, ohne die am Ende des Unterrichtsjahres ergangene Entscheidung
   der Klassenkonferenz, wonach er zum Aufsteigen in die nächste Schulstufe mangels Erfüllung der
   Voraussetzungen des § 25 Abs. 2 (dort: lit. c) SchUG 1986 nicht berechtigt sei, zu bekämpfen, die
   Unabänderlichkeit der ersten Entscheidung der Klassenkonferenz samt Begründung entgegenhalten lassen
-  müsse (eine Art von "Teilrechtskraft").“ Nicht modelliert; siehe `SchUG.Widerspruch`.
+  müsse (eine Art von "Teilrechtskraft").« Nicht modelliert; siehe `SchUG.Widerspruch`.
 
 ## Befunde
 

@@ -61,11 +61,10 @@ Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StVO §3“ (212 Treffer), „
 „FSG 1997 §7 Abs3“ (391) und „FSG 1997 §7 Abs3 Z2“ (4). Rechtssätze im RIS selbst gelesen.
 
 * **Vertrauensgrundsatz entfällt, wenn das Fehlverhalten rechtzeitig erkennbar ist (OGH RS0073173,
-  `ECLI:AT:OGH0002:1972:RS0073173`; erste Entscheidung 11 Os 56/72, 17. 5. 1972, zuletzt 2 Ob 32/25g, 29. 4. 2025):**
-  „Der Vertrauensgrundsatz kommt demjenigen nicht zugute, der das unrichtige oder zumindest verkehrsbedenkliche
+  `ECLI:AT:OGH0002:1972:RS0073173`; erste Entscheidung 11 Os 56/72, 17. 5. 1972, zuletzt 2 Ob 32/25g, 29. 4. 2025):** »Der Vertrauensgrundsatz kommt demjenigen nicht zugute, der das unrichtige oder zumindest verkehrsbedenkliche
   Verhalten des anderen bereits in einem Zeitpunkt erkennen kann, in dem für ihn noch eine zumutbare Reaktion
   möglich war (vgl Lotheissen in ZVR 1962,337 ff; ZVR 1966/174), der eine solche Reaktionshandlung aber
-  unterlässt.“ Das ist eine **Präzisierung**: § 3 Abs 1 StVO (`NOR40128455`) nimmt das Vertrauen nur dem, der
+  unterlässt.« Das ist eine **Präzisierung**: § 3 Abs 1 StVO (`NOR40128455`) nimmt das Vertrauen nur dem, der
   „annehmen“ „müsste“, dass es sich um Kinder oder die anderen genannten Personen handelt („außer er müsste
   annehmen, dass es sich um Kinder, […] oder um Personen handelt, aus deren augenfälligem Gehaben geschlossen
   werden muss, dass sie unfähig sind, die Gefahren des Straßenverkehrs einzusehen“). Wann man „annehmen
@@ -74,48 +73,36 @@ Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StVO §3“ (212 Treffer), „
   dessen Verstoß rechtzeitig erkennbar war, was die Präzisierung ausmacht, und `vertrauen_enger_als_wortlaut`,
   dass sie das Vertrauen nur einengt.
 * **Kein Vorwurf bei Nichtvorhersehbarkeit (OGH RS0073181, `ECLI:AT:OGH0002:1966:RS0073181`; 11 Os 123/66,
-  17. 11. 1966, zuletzt 2 Ob 208/22k, 22. 11. 2022):** „Insolange ein bestimmtes verkehrswidriges Verhalten eines
+  17. 11. 1966, zuletzt 2 Ob 208/22k, 22. 11. 2022):** »Insolange ein bestimmtes verkehrswidriges Verhalten eines
   anderen Verkehrsteilnehmers für den Täter nicht vorhersehbar ist, kann ihm daraus, dass er ein solches Verhalten
-  des anderen bei seiner eigenen Fahrweise nicht in Rechnung stellte, kein Vorwurf gemacht werden.“ (Bestätigung
+  des anderen bei seiner eigenen Fahrweise nicht in Rechnung stellte, kein Vorwurf gemacht werden.« (Bestätigung
   und Ausformung des Wortlauts; im Modell steckt das in `vertrauen`.)
 * **Vertrauensgrundsatz und erlaubtes Risiko (OGH RS0114575, 11 Os 57/00, 1. 8. 2000, und 12 Os 99/07m,
-  27. 9. 2007):** Ein Pkw-Lenker, der im Ortsgebiet mit 48 km/h an einem im Haltestellenbereich stehenden Omnibus
-  mit 1,5 m Seitenabstand vorbeifährt und ein hervorkommendes zwölfjähriges Kind verletzt, handelt „im Rahmen des
-  erlaubten Risikos und damit objektiv nicht sorgfaltswidrig“, sofern die sonstigen Umstände keine geringere
-  Geschwindigkeit erfordern; „Dabei ist zu berücksichtigen, dass sich der Vertrauensgrundsatz nach § 3 StVO auch
+  27. 9. 2007):** Ein Pkw-Lenker, der im Ortsgebiet mit 48 km/h an einem im Haltestellenbereich stehenden Omnibus mit 1,5 m Seitenabstand vorbeifährt und ein hervorkommendes zwölfjähriges Kind verletzt, handelt »im Rahmen des erlaubten Risikos und damit objektiv nicht sorgfaltswidrig«, sofern die sonstigen Umstände keine geringere Geschwindigkeit erfordern; »Dabei ist zu berücksichtigen, dass sich der Vertrauensgrundsatz nach § 3 StVO auch
   auf nicht wahrnehmbare Personen erstreckt und ein im Haltestellenbereich stehender Bus für sich allein keine
-  unklare Verkehrssituation darstellt.“ Der Rechtssatz betrifft § 88; zu § 80 **Analogie**.
-* **Grobe Fahrlässigkeit bei Geschwindigkeitsüberschreitung (OGH RS0135382, 12 Os 19/25y, 2. 4. 2025):** siehe
-  `StGB.FahrlaessigeToetung`. Entscheidungstext Randnummer 12: „Auch auf Autobahnen muss die Geschwindigkeit so
+  unklare Verkehrssituation darstellt.« Der Rechtssatz betrifft § 88; zu § 80 **Analogie**.
+* **Grobe Fahrlässigkeit bei Geschwindigkeitsüberschreitung (OGH RS0135382, 12 Os 19/25y, 2. 4. 2025):** siehe `StGB.FahrlaessigeToetung`. Entscheidungstext Randnummer 12 (`ECLI:AT:OGH0002:2025:0120OS00019.25Y.0402.000`): »Auch auf Autobahnen muss die Geschwindigkeit so
   gewählt werden, dass das Fahrzeug beim Auftauchen eines Hindernisses rechtzeitig angehalten oder das Hindernis
-  zumindest umfahren werden kann“ (es folgt der Verweis auf RS0074680 und RS0074750).
-* **Rauschzustand im Straßenverkehr (OGH RS0092315, `ECLI:AT:OGH0002:1988:RS0092315`, 13 Os 67/88, 4. 8. 1988;
-  zur Vorgängerbestimmung, „§ 81 Z 2 StGB“):** „§ 81 Z 2 StGB stellt nur auf einen die Zurechnungsfähigkeit nicht
+  zumindest umfahren werden kann« (es folgt der Verweis auf RS0074680 und RS0074750).
+* **Rauschzustand im Straßenverkehr (OGH RS0092315, `ECLI:AT:OGH0002:1988:RS0092315`, 13 Os 67/88, 4. 8. 1988; zur Vorgängerbestimmung, „§ 81 Z 2 StGB“):** »§ 81 Z 2 StGB stellt nur auf einen die Zurechnungsfähigkeit nicht
   ausschließenden Rauschzustand ab, der zufolge der Bestimmung des § 5 Abs 1 StVO jedenfalls bei Vorliegen eines
-  Blutalkoholgehalts von mindestens 0,8 Promille unwiderleglich vermutet wird (absolute Fahruntüchtigkeit).“ Die
-  Rechtsprechung lässt Fahruntüchtigkeit auch bei geringerem Umfang zu (RS0092296: „Ein Rauschzustand liegt schon
+  Blutalkoholgehalts von mindestens 0,8 Promille unwiderleglich vermutet wird (absolute Fahruntüchtigkeit).« Die
+  Rechtsprechung lässt Fahruntüchtigkeit auch bei geringerem Umfang zu (RS0092296: »Ein Rauschzustand liegt schon
   dann vor, wenn durch Genuß von Alkohol die Fahrtüchtigkeit derart beeinträchtigt ist, daß dies eine
-  Gefahrenquelle bedeutet“); das Modell folgt § 5 Abs 1 und 1a StVO (`rauschNachStVO`, Anwendung auf Abs 2).
+  Gefahrenquelle bedeutet«); das Modell folgt § 5 Abs 1 und 1a StVO (`rauschNachStVO`, Anwendung auf Abs 2).
 * **Verwaltungsübertretung und gerichtliche Tat (OGH RS0116747, `ECLI:AT:OGH0002:2002:RS0116747`; 15 Os 18/02,
-  22. 8. 2002, zuletzt 15 Os 111/17p, 14. 3. 2018):** „Bei tateinheitlichem Zusammentreffen von Lenken eines
+  22. 8. 2002, zuletzt 15 Os 111/17p, 14. 3. 2018):** »Bei tateinheitlichem Zusammentreffen von Lenken eines
   Kraftfahrzeuges in einem durch Alkohol oder Suchtgift beeinträchtigten Zustand (§ 5 Abs 1 iVm § 99 Abs 1 lit b
   StVO) und der dadurch fahrlässig verschuldeten Tötung oder Körperverletzung (§ 81 Abs 1 Z 2 oder § 88 Abs 1
   und Abs 3 iVm § 81 Z 2 StGB) wird die Verwaltungsübertretung zufolge der in § 99 Abs 6 lit c StVO ausdrücklich
   statuierten Subsidiarität von der-somit nur scheinbar ideell konkurrierenden-strafbaren Handlung nach §§ 81
   oder 88 StGB verdrängt, sodass gesetzmäßig nur wegen des gerichtlichen Tatbestandes verurteilt und bestraft
-  werden darf.“ (Bestätigung des Wortlauts von § 99 Abs 6 lit c, `verwaltungsstrafe_bei_gericht`.) Dazu EGMR
-  (OGH RS0122564, `ECLI:AT:AUSL000:1995:RS0122564`): Eine Bestrafung „sowohl wegen § 81 Z 2 StGB als auch wegen
+  werden darf.« (Bestätigung des Wortlauts von § 99 Abs 6 lit c, `verwaltungsstrafe_bei_gericht`.) Dazu EGMR
+  (OGH RS0122564, `ECLI:AT:AUSL000:1995:RS0122564`): Eine Bestrafung »sowohl wegen § 81 Z 2 StGB als auch wegen
   § 5 StVO verstößt gegen das Doppelbestrafungsverbot nach Art 4 7.ZPMRK, da sich beide Entscheidungen auf
-  dasselbe Verhalten des Beschwerdeführers stützen.“
+  dasselbe Verhalten des Beschwerdeführers stützen.«
 * **Entziehung der Lenkberechtigung bei gerichtlich strafbarer Alkoholfahrt (VwGH Ra 2019/11/0061, 13. 6. 2022,
-  Rechtssatz `ECLI:AT:VWGH:2022:RA2019110061.L03`):** „Wird beim Lenken eines Kraftfahrzeuges ein Verhalten gesetzt,
-  welches ein Tatbild gemäß § 99 Abs. 1 bis 1b StVO 1960 verwirklicht, gelangt die in § 26 Abs. 2 FSG 1997 für ein
-  solches Delikt normierte Mindestentziehungszeit auch dann zur Anwendung, wenn zufolge der Subsidiaritätsbestimmung
-  des § 99 Abs. 6 lit. c StVO 1960 eine Verwaltungsübertretung nicht vorliegt.“ Und: „Es würde auch einen nicht erklärbaren Wertungswiderspruch
-  bedeuten, wenn bei Begehung eines (nun) eine Verwaltungsübertretung gemäß § 99 Abs. 1 bis 1b StVO 1960
-  verwirklichenden Alkoholdeliktes die Lenkberechtigung zumindest für den in § 26 Abs. 2 FSG 1997 vorgesehenen
-  Zeitraum zu entziehen wäre, nicht aber in jenen Fällen, in welchen durch eine vergleichbare Tat auf Grund
-  ihrer Folgen der Tatbestand einer gerichtlich strafbaren Handlung verwirklicht wird.“ Das ist eine
+  Rechtssatz `ECLI:AT:VWGH:2022:RA2019110061.L03`):** »Wird beim Lenken eines Kraftfahrzeuges ein Verhalten gesetzt, welches ein Tatbild gemäß § 99 Abs. 1 bis 1b StVO 1960 verwirklicht, gelangt die in § 26 Abs. 2 FSG 1997 für ein solches Delikt normierte Mindestentziehungszeit auch dann zur Anwendung, wenn zufolge der Subsidiaritätsbestimmung des § 99 Abs. 6 lit. c StVO 1960 eine Verwaltungsübertretung nicht vorliegt.« Und (`ECLI:AT:VWGH:2022:RA2019110061.L00`): »Es würde auch einen nicht erklärbaren Wertungswiderspruch bedeuten, wenn bei Begehung eines (nun) eine Verwaltungsübertretung gemäß § 99 Abs. 1 bis 1b StVO 1960 verwirklichenden Alkoholdeliktes die Lenkberechtigung zumindest für den in § 26 Abs. 2 FSG vorgesehenen Zeitraum zu entziehen wäre, nicht aber in jenen Fällen, in welchen durch eine vergleichbare Tat auf Grund ihrer Folgen der Tatbestand einer gerichtlich strafbaren Handlung verwirklicht wird.« Das ist eine
   **Präzisierung**: § 26 Abs 2 FSG (`NOR40277412`) knüpft an ein „Delikt gemäß § 99 Abs. 1 StVO 1960“, nicht an
   eine Verwaltungsübertretung; § 99 Abs 6 lit c (`NOR40280099`) sagt nur, dass eine Verwaltungsübertretung nicht
   vorliegt, nicht, dass kein Delikt vorliegt. Der Wortlaut sagt über die Entziehungsdauer bei

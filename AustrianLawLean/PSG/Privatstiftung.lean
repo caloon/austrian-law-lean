@@ -65,20 +65,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen: `ris.py judikatur "PSG §34" --gericht Justiz` (7 Treffer) und `"PSG §5"` (4 Treffer).
-* **RS0115134** (OGH, ECLI:AT:OGH0002:2001:RS0115134): „Vor Errichtung der Privatstiftung ist der
-  Stifter bei der Gestaltung der Stiftungserklärung weitgehend frei. Nach Entstehen der
-  Privatstiftung als Rechtsträger ist diese vom Stifter allerdings vollständig getrennt. Er ist nicht
-  Mitglied der Stiftung oder Eigentümer des Stiftungsvermögens. Durch die Errichtung der Stiftung hat
-  der Stifter den Zugriff auf das Vermögen verloren.“ und „Einflussmöglichkeiten können sich nur aus
+* **RS0115134** (OGH, ECLI:AT:OGH0002:2001:RS0115134): »Vor Errichtung der Privatstiftung ist der Stifter bei der Gestaltung der Stiftungserklärung weitgehend frei. Nach Entstehen der Privatstiftung als Rechtsträger ist diese vom Stifter allerdings vollständig getrennt. Er ist nicht Mitglied der Stiftung oder Eigentümer des Stiftungsvermögens. Durch die Errichtung der Stiftung hat der Stifter den Zugriff auf das Vermögen verloren.« und »Einflussmöglichkeiten können sich nur aus
   der Stiftungserklärung und aus dem Recht zur Änderung der Stiftungserklärung oder zum Widerruf der
-  Stiftung ergeben.“ Das trägt `widerruf_nur_mit_vorbehalt`.
-* **RS0118046** (OGH, ECLI:AT:OGH0002:2003:RS0118046): Das vorbehaltene Widerrufsrecht ist „kein
-  höchstpersönliches Recht, sondern eine vermögensrechtliche Angelegenheit im Sinne des § 273 ABGB“;
+  Stiftung ergeben.« Das trägt `widerruf_nur_mit_vorbehalt`.
+* **RS0118046** (OGH, ECLI:AT:OGH0002:2003:RS0118046): Das vorbehaltene Widerrufsrecht ist »kein
+  höchstpersönliches Recht, sondern eine vermögensrechtliche Angelegenheit im Sinne des § 273 ABGB«;
   der Widerruf kann vom Sachwalter erklärt werden und wird mit der gerichtlichen Genehmigung
   wirksam. Nicht modelliert.
-* **RS0119643** (OGH, ECLI:AT:OGH0002:2004:RS0119643): „Personen, deren Begünstigtenstellung
+* **RS0119643** (OGH, ECLI:AT:OGH0002:2004:RS0119643): »Personen, deren Begünstigtenstellung
   aufschiebend bedingt oder (für die Zukunft) befristet ist, sind noch nicht Begünstigte im Sinn des
-  § 5 PSG und haben keinen Auskunftsanspruch.“ Das Modell setzt das in `aktuellBegunstigt` um.
+  § 5 PSG und haben keinen Auskunftsanspruch.« Das Modell setzt das in `aktuellBegunstigt` um.
 
 ## Befunde
 

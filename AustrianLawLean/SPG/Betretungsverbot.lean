@@ -63,13 +63,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "SPG §38a" --gericht Vwgh` (86 Treffer, die ersten zehn gesichtet; gelesen
 wurden die Rechtssätze zu Ro 2024/01/0008 und Ro 2023/01/0009).
-* **VwGH Ro 2024/01/0008** (ECLI:AT:VWGH:2025:RO2024010008.J02): „Ein Annäherungsverbot ist mit einem
+* **VwGH Ro 2024/01/0008** (ECLI:AT:VWGH:2025:RO2024010008.J02): »Ein Annäherungsverbot ist mit einem
   Betretungsverbot untrennbar verbunden. Es ist daher weder möglich, ein für sich alleinstehendes
-  Betretungsverbot, noch ein Annäherungsverbot ohne Betretungsverbot zu erlassen.“ Das Modell kennt
+  Betretungsverbot, noch ein Annäherungsverbot ohne Betretungsverbot zu erlassen.« Das Modell kennt
   deshalb nur ein gemeinsames Verbot (`Verbot`).
-* **VwGH Ro 2023/01/0009** (ECLI:AT:VWGH:2024:RO2023010009.J07): Die Wirksamkeit des Betretungs- und
-  Annäherungsverbots „ist nicht von der Zurechnungsfähigkeit des Adressaten im Zeitpunkt der
-  Anordnung“ abhängig. Das Modell fragt deshalb nicht nach der Zurechnungsfähigkeit.
+* **VwGH Ro 2023/01/0009** (ECLI:AT:VWGH:2024:RO2023010009.J07): Die Wirksamkeit des Betretungs- und Annäherungsverbots »ist nicht von der Zurechnungsfähigkeit des Adressaten im Zeitpunkt der
+  Anordnung« abhängig. Das Modell fragt deshalb nicht nach der Zurechnungsfähigkeit.
 
 ## Spannungen
 

@@ -76,13 +76,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "StPO §173" --gericht Justiz`.
-* **OGH RS0134434** (Norm StPO § 173 Abs 2 Z 3 lit b): „Nicht bloß leichte Folgen iSd § 173 Abs 2 Z 3
+* **OGH RS0134434** (Norm StPO § 173 Abs 2 Z 3 lit b): »Nicht bloß leichte Folgen iSd § 173 Abs 2 Z 3
   lit b StPO liegen bei Vermögensdelikten nur bei einem Vermögensschaden deutlich über der
-  Bagatellgrenze (vgl § 141 StGB) aus einer Tat (nicht durch Zusammenrechnung) vor“. Das Modell
+  Bagatellgrenze (vgl § 141 StGB) aus einer Tat (nicht durch Zusammenrechnung) vor«. Das Modell
   stuft die Tatbegehungsgefahr insgesamt als Parameter ein (`tatbegehungsgefahr`), dieser
   Rechtssatz fließt nicht in eine Definition ein.
-* **OGH RS0131863** (Normen StPO § 170, § 173 Abs 1, Abs 5): „Eine Substitution der Festnahme
-  (§ 170 StPO) durch gelindere Mittel sieht das Gesetz nicht vor.“ Das Modell kennt gelindere Mittel
+* **OGH RS0131863** (Normen StPO § 170, § 173 Abs 1, Abs 5): »Eine Substitution der Festnahme
+  (§ 170 StPO) durch gelindere Mittel sieht das Gesetz nicht vor.« Das Modell kennt gelindere Mittel
   nur bei der Untersuchungshaft (`gelindereMittelGenuegen`), nicht bei der Festnahme.
 * **OGH RS0061196** (Normen GRBG § 2 Abs 1, StPO § 173, § 180): Bei gegebenem dringenden
   Tatverdacht rechtfertigt bereits ein Haftgrund die Aufrechterhaltung der Untersuchungshaft; der

@@ -63,15 +63,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen: `ris.py judikatur "StPO §191"` und `"StPO §284"`, je `--gericht Justiz`.
-* **OGH RS0124922** (Normen StPO § 8, § 191 Abs 1): „§ 191 StPO normiert ein amtswegig
+* **OGH RS0124922** (Normen StPO § 8, § 191 Abs 1): »§ 191 StPO normiert ein amtswegig
   wahrzunehmendes, auf verfahrensökonomischen Überlegungen beruhendes prozessuales
-  Verfolgungshindernis“. Das Modell führt die Einstellung nach § 191 als eigenen Ausgang
+  Verfolgungshindernis«. Das Modell führt die Einstellung nach § 191 als eigenen Ausgang
   (`einstellung191`); die weiteren Aussagen des Rechtssatzes (Feststellungen zur Tatbegehung sind
   tunlichst zu vermeiden) sind nicht modelliert.
-* **OGH RS0099992** (Normen StPO § 284 Abs 1, § 285a Z 1): Hat der Angeklagte „nach
-  Urteilsverkündung lediglich das Rechtsmittel der Berufung angemeldet“, liegt darin kein Verzicht
-  auf weitere Rechtsmittel; unterlässt er aber „die fristgerechte Anmeldung auch der
-  Nichtigkeitsbeschwerde“, ist eine dennoch ausgeführte Nichtigkeitsbeschwerde zurückzuweisen. Das
+* **OGH RS0099992** (Normen StPO § 284 Abs 1, § 285a Z 1): Hat der Angeklagte »nach Urteilsverkündung lediglich das Rechtsmittel der Berufung angemeldet«, liegt darin kein Verzicht auf weitere Rechtsmittel; unterlässt er aber »die fristgerechte Anmeldung auch der
+  Nichtigkeitsbeschwerde«, ist eine dennoch ausgeführte Nichtigkeitsbeschwerde zurückzuweisen. Das
   Modell prüft nur die Fristen je Rechtsmittel getrennt (`anmeldungRechtzeitig`).
 
 ## Befunde

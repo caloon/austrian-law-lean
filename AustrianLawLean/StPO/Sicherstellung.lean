@@ -20,9 +20,9 @@ Zitate (wörtlich):
 
 Gelesen am 11. 12. 2026 im RIS (Rechtssatz und, wo genannt, Volltext):
 
-* **VfGH G352/2021, 14. 12. 2023** (ECLI:AT:VFGH:2023:G352.2021; Volltext JFT_20231214_21G00352_00, siehe `Praxisfaelle.Handysicherstellung`): Aufhebung von § 110 Abs 1 Z 1 und Abs 4 sowie § 111 Abs 2 StPO idF BGBl. I Nr. 19/2004; die Aufhebung tritt **mit Ablauf des 31. Dezember 2024** in Kraft. Die Sicherstellung von Datenträgern bei einem bloßen Anfangsverdacht, angeordnet nur von der Staatsanwaltschaft ohne richterliche Bewilligung, verstoße gegen das Grundrecht auf Datenschutz (§ 1 Abs 2 DSG) iVm Art 8 Abs 2 EMRK; „Wirksamer Rechtsschutz setzt eine richterliche Kontrolle voraus“; das Gericht habe Datenkategorien, Dateninhalte und Zeitraum festzulegen.
+* **VfGH G352/2021, 14. 12. 2023** (ECLI:AT:VFGH:2023:G352.2021; Volltext JFT_20231214_21G00352_00, siehe `Praxisfaelle.Handysicherstellung`): Aufhebung von § 110 Abs 1 Z 1 und Abs 4 sowie § 111 Abs 2 StPO idF BGBl. I Nr. 19/2004; die Aufhebung tritt **mit Ablauf des 31. Dezember 2024** in Kraft. Die Sicherstellung von Datenträgern bei einem bloßen Anfangsverdacht, angeordnet nur von der Staatsanwaltschaft ohne richterliche Bewilligung, verstoße gegen das Grundrecht auf Datenschutz (§ 1 Abs 2 DSG) iVm Art 8 Abs 2 EMRK; »Wirksamer Rechtsschutz setzt eine richterliche Kontrolle voraus«; das Gericht habe Datenkategorien, Dateninhalte und Zeitraum festzulegen.
 * **VfGH G167/2026 ua, 7. 10. 2026** (ECLI:AT:VFGH:2026:G167.2026): Ablehnung des Antrags zu § 516 Abs 13 StPO; die Unterscheidung zwischen ab dem 1. 1. 2025 angeordneten Beschlagnahmen von Datenträgern und Daten und davor angeordneten Sicherstellungen sei sachlich gerechtfertigt (Normenzeile: § 516 Abs 13 StPO idF BGBl. I Nr. 65/2025).
-* **OGH RS0143683** (15Os22/26p, § 115f Abs 3): Der Zeitraum betreffe die „im Zeitpunkt der Beschlagnahme am Datenträger“ vorhandenen Daten (nur genannt, nicht modelliert).
+* **OGH RS0143683** (15Os22/26p, § 115f Abs 3): Der Zeitraum betreffe die »im Zeitpunkt der Beschlagnahme am Datenträger« vorhandenen Daten (nur genannt, nicht modelliert).
 
 ## Modell
 

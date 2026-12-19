@@ -46,15 +46,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "StGB §46"` (43 Treffer, ausgewertet die ersten 43 Rechtssätze; überwiegend zur Prognose, zur Untersuchungshaft und zum Widerruf), `"StVG §152"`, `"StVG §133a"` (Justiz). Für das Modell von Belang:
-* **RS0087340 (OGH 9Os110/76, 22.9.1976, noch zur früheren Fassung des § 46 StGB):** „Die gemäß § 1 Z 5 StVG kürzeste zu messende Strafzeit ist eine Stunde; daher sind Minuten jeweils zu Gunsten des
-  Verurteilten abzurunden oder aufzurunden (bei der Berechnung des Strafdrittels oder der Strafhälfte auf die volle Stunde aufzurunden, bei der Berechnung der Probezeit darauf abzurunden).“ Die Hälfte und zwei Drittel
+* **RS0087340 (OGH 9Os110/76, 22.9.1976, noch zur früheren Fassung des § 46 StGB):** »Die gemäß § 1 Z 5 StVG kürzeste zu messende Strafzeit ist eine Stunde; daher sind Minuten jeweils zu Gunsten des
+  Verurteilten abzurunden oder aufzurunden (bei der Berechnung des Strafdrittels oder der Strafhälfte auf die volle Stunde aufzurunden, bei der Berechnung der Probezeit darauf abzurunden).« Die Hälfte und zwei Drittel
   einer in ganzen Tagen gemessenen Strafe sind ganze Stunden; bei der tagesgenauen Rechnung des Moduls ist keine Rundung nötig (die Hälfte wird deshalb ohne Rundung verglichen: `haelfteErreicht`, `zweiDrittelErreicht`).
-* **RG0000164 (OLG Graz 9Bs356/17x, 23.10.2017, zu § 46 Abs 1 StGB, §§ 17, 19 JGG):** „Werden die wegen einer Erwachsenenstraftat verhängte zweimonatige Freiheitsstrafe und die wegen der Straftat eines jungen
-  Erwachsenen verhängte sechswöchige Freiheitsstrafe hintereinander verbüßt, kann eine bedingte Entlassung frühestens nach zwei Monaten erfolgen.“ Das Zusammentreffen mehrerer Strafen ist nicht modelliert.
-* **RS0124405 (OGH 12Os131/08v u. a., 7.9.2022, zu § 133a StVG):** „§ 133a StVG ist kein Unterfall der bedingten Entlassung sondern ein Rechtsinstitut sui generis, ist doch die Fortsetzung des Strafvollzugs einzig an die
-  Missachtung der vom Verurteilten eingegangenen Verpflichtungen und nicht an sonstige Bedingungen wie eine neuerliche Verurteilung (§ 53 Abs 1 StGB) oder an weitere Voraussetzungen (vgl Abs 2 leg cit) geknüpft.“
-  Das Modell behandelt das Absehen daher in eigenen Funktionen (`absehen`) und nicht als Stufe der bedingten Entlassung.
-Eine Entscheidung dazu, ob die Vorhaft für die „mindestens drei Monate“ zählt, wurde nicht gefunden; die Zählung ist unten als Lesart ausgewiesen.
+* **RG0000164 (OLG Graz 9Bs356/17x, 23.10.2017, zu § 46 Abs 1 StGB, §§ 17, 19 JGG):** »Werden die wegen einer Erwachsenenstraftat verhängte zweimonatige Freiheitsstrafe und die wegen der Straftat eines jungen
+  Erwachsenen verhängte sechswöchige Freiheitsstrafe hintereinander verbüßt, kann eine bedingte Entlassung frühestens nach zwei Monaten erfolgen.« Das Zusammentreffen mehrerer Strafen ist nicht modelliert.
+* **RS0124405 (OGH 12Os131/08v u. a., 7.9.2022, zu § 133a StVG):** »§ 133a StVG ist kein Unterfall der bedingten Entlassung sondern ein Rechtsinstitut sui generis, ist doch die Fortsetzung des Strafvollzugs einzig an die Missachtung der vom Verurteilten eingegangenen Verpflichtungen und nicht an sonstige Bedingungen wie eine neuerliche Verurteilung (§ 53 Abs 1 StGB) oder an weitere Voraussetzungen (vgl Abs 2 leg cit) geknüpft.« Das Modell behandelt das Absehen daher in eigenen Funktionen (`absehen`) und nicht als Stufe der bedingten Entlassung. Eine Entscheidung dazu, ob die Vorhaft für die „mindestens aber drei Monate“ zählt, wurde nicht gefunden; die Zählung ist unten als Lesart ausgewiesen.
 
 ## Befunde
 

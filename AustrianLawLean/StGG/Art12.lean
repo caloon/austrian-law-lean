@@ -34,30 +34,27 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Alle Zitate sind aus dem RIS gelesen.
 
-* **Ausübungsvorbehalt.** VwGH 23. 9. 1998, 97/01/1065 (Rechtssatz `JWR_1997011065_19980923X05`): Der
-  „"Ausübungsvorbehalt" des Art 12 Abs 2 StGG ändert nichts am Grundsatz der vollen Versammlungsfreiheit sowie
+* **Ausübungsvorbehalt.** VwGH 23. 9. 1998, 97/01/1065 (Rechtssatz `JWR_1997011065_19980923X05`): Der »"Ausübungsvorbehalt" des Art 12 Abs 2 StGG ändert nichts am Grundsatz der vollen Versammlungsfreiheit sowie
   daran, daß es sich verbietet, a) den Geltungsbereich dieses Grundrechtes mit dem des VersammlungsG
-  gleichzusetzen und b) nur dieses Gesetz als "Besonderes Gesetz" iSd Art 12 StGG anzusehen.“ Ebenso (Rechtssatz
-  `JWR_1997011065_19980923X06`): „Die Versammlung kann jeden rechtlich nicht verbotenen Zweck verfolgen.“
+  gleichzusetzen und b) nur dieses Gesetz als "Besonderes Gesetz" iSd Art 12 StGG anzusehen.« Ebenso (Rechtssatz
+  `JWR_1997011065_19980923X06`): »Die Versammlung kann jeden rechtlich nicht verbotenen Zweck verfolgen.«
 * **Kernbereich der Versammlungsfreiheit.** VwGH 29. 9. 2021, Ra 2021/01/0181 (Rechtssatz
-  `JWR_2021010181_20210929L06`): „Der VfGH betonte in seiner jüngeren Rechtsprechung mehrfach, dass Maßnahmen, welche
+  `JWR_2021010181_20210929L06`): »Der VfGH betonte in seiner jüngeren Rechtsprechung mehrfach, dass Maßnahmen, welche
   die Freiheit der Versammlung in besonders gravierender Weise beeinträchtigen und bei denen daher eine strengere
   Kontrolle geboten ist, den Kernbereich des Grundrechts auf Versammlungsfreiheit berühren. Dazu zählt der VfGH die
   Auflösung der Versammlung selbst, die auf § 6 VersammlungsG 1953 gestützte Untersagung im Vorfeld des Stattfindens
-  einer Versammlung und die Frage, ob eine Versammlung iSd Art. 11 MRK vorliegt“.
+  einer Versammlung und die Frage, ob eine Versammlung iSd Art. 11 MRK vorliegt«.
 * **Kernbereich der Vereinsfreiheit, Zuständigkeit.** VwGH 27. 2. 2018, Ra 2017/01/0105 (Rechtssatz
-  `JWR_2017010105_20180227L02`): Die behördliche Auflösung eines Vereins (§ 29 VerG) und die Erklärung nach § 12 VerG
-  „sind […] Entscheidungen, die den Kernbereich der Vereinsfreiheit betreffen. Eingriffe sind nur zulässig, wenn sie
+  `JWR_2017010105_20180227L02`): Die behördliche Auflösung eines Vereins (§ 29 VerG) und die Erklärung nach § 12 VerG »sind […] Entscheidungen, die den Kernbereich der Vereinsfreiheit betreffen. Eingriffe sind nur zulässig, wenn sie
   zur Erreichung der in Art. 11 Abs. 2 EMRK genannten Ziele zwingend notwendig sind. Eine Entscheidung darüber
   obliegt (Anm: wie bisher) dem VfGH […]. Fragen des Eingriffs in den Kernbereich der Grundrechte auf Versammlungs- und
   Vereinsfreiheit betreffen sohin Rechtssachen, die gemäß Art. 133 Abs. 5 B-VG (nach wie vor) von der Zuständigkeit
-  des VwGH ausgeschlossen sind“.
-* **Ausländischer Veranstalter.** VfGH 9. 3. 2001, B333/99 (Rechtssatz `JFR_09989691_99B00333_01`): Der Schweizer
-  Staatsangehörige „vermag sich auf die Verfassungsbestimmung des Art12 StGG nicht zu berufen. Für ihn kommt Art11
-  EMRK zum Tragen.“
-* **Bestrafung als Eingriff.** VfGH 30. 11. 1995, B1495/94 (Rechtssatz `JFR_10048870_94B01495_01`): „Auch eine
+  des VwGH ausgeschlossen sind«.
+* **Ausländischer Veranstalter.** VfGH 9. 3. 2001, B333/99 (Rechtssatz `JFR_09989691_99B00333_01`): Der Schweizer Staatsangehörige »vermag sich auf die Verfassungsbestimmung des Art12 StGG nicht zu berufen. Für ihn kommt Art11
+  EMRK zum Tragen.«
+* **Bestrafung als Eingriff.** VfGH 30. 11. 1995, B1495/94 (Rechtssatz `JFR_10048870_94B01495_01`): »Auch eine
   Bestrafung wegen Übertretung des VersammlungsG greift in das verfassungsgesetzlich gewährleistete Recht auf
-  Versammlungsfreiheit ein“.
+  Versammlungsfreiheit ein«.
 
 ## Befunde
 

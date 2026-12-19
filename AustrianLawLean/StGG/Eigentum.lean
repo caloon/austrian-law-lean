@@ -36,10 +36,7 @@ Alle Rechtssätze sind aus dem RIS gelesen (Abfragen `ris.py judikatur "StGG Art
 das Erkenntnis G86/2026 wurde im Volltext gelesen, die übrigen nur im Rechtssatz.
 
 * **Der erste Satz von Art 5 gilt auch für Eigentumsbeschränkungen; öffentliches Interesse und Verhältnismäßigkeit.** VfGH G86/2026
-  (30. 9. 2026, ECLI:AT:VFGH:2026:G86.2026, Rn 24): „Nach der ständigen Rechtsprechung des Verfassungsgerichtshofes […] gilt der
-  erste Satz des Art5 StGG auch für Eigentumsbeschränkungen. Der Gesetzgeber kann aber angesichts des in Art1 1. ZPEMRK
-  enthaltenen Gesetzesvorbehaltes Eigentumsbeschränkungen verfügen, soweit die Eigentumsbeschränkung im öffentlichen Interesse
-  liegt […] und nicht unverhältnismäßig ist […].“ Das Erfordernis „öffentliches Interesse“ steht nicht im Wortlaut von Art 5;
+  (30. 9. 2026, ECLI:AT:VFGH:2026:G86.2026, Rn 24): »Nach der ständigen Rechtsprechung des Verfassungsgerichtshofes […] gilt der erste Satz des Art5 StGG auch für Eigentumsbeschränkungen. Der Gesetzgeber kann aber angesichts des in Art1 1. ZPEMRK enthaltenen Gesetzesvorbehaltes Eigentumsbeschränkungen verfügen, soweit die Eigentumsbeschränkung im öffentlichen Interesse liegt […] und nicht unverhältnismäßig ist […].« Das Erfordernis »öffentliches Interesse« steht nicht im Wortlaut von Art 5;
   das Modell stützt es auf diesen Rechtssatz, nicht auf den Wortlaut.
 * **Wirtschaftliche Zumutbarkeit.** G86/2026 Rn 27 zitiert VfSlg 13.587/1993: Verpflichtungen im besonderen öffentlichen Interesse,
   „die mit einer erheblichen Vermögensbelastung verbunden sind“, dürfen einem Liegenschaftseigentümer „nur auferlegt werden dürfen,
@@ -51,32 +48,19 @@ das Erkenntnis G86/2026 wurde im Volltext gelesen, die übrigen nur im Rechtssat
   Eigentümers hingegen von vornherein nicht in Betracht kommt“. Rn 25: „der Schutz des Orts- und Landschaftsbildes“ liegt „im
   öffentlichen Interesse“. Spruch: Aufhebung mit Ablauf des 31. 10. 2027 (Praxisfall 30).
 * **Formelle und materielle Enteignung, Eigentumsbeschränkung, Entschädigung.** VfGH G202/2020 ua, V408/2020 ua (14. 7. 2020,
-  VfSlg 20.397, ECLI:AT:VFGH:2020:G202.2020), Betretungsverbot für Betriebsstätten nach dem COVID-19-Maßnahmengesetz: „Da das
-  zivilrechtliche Eigentumsrecht jedoch unangetastet geblieben ist und keine Vermögensverschiebung stattfand, bewirkte […] keine
-  Enteignung im formellen Sinn. Angesichts der kurzen Geltungsdauer des Betretungsverbotes kann auch nicht davon gesprochen werden,
-  dass dieses in seinen Wirkungen einer formellen Enteignung gleichgekommen wäre (sogenannte materielle Enteignung). Es handelte sich
-  um eine gravierende Eigentumsbeschränkung, welche die betroffenen Unternehmen dulden mussten.“ Zur Entschädigung: „Der
-  Gesetzgeber ist nicht verpflichtet, eine Entschädigung vorzusehen, hat jedoch stets zu prüfen, ob die Eigentumsbeschränkung im
-  konkreten Fall dem Grundsatz der Verhältnismäßigkeit entspricht. Gemäß stRsp des VfGH kann in jenen Fällen eine Entschädigung
-  verfassungsrechtlich geboten sein, in denen einem Einzelnen oder einer Gruppe von Personen ein sachlich nicht gerechtfertigtes
-  ‚Sonderopfer‘ auferlegt wird. […] Darüber hinaus können aber auch gravierende, unverhältnismäßige Eigentumsbeschränkungen in
-  speziellen Einzelfällen eine Entschädigungspflicht begründen.“ Im entschiedenen Fall (Leitsatz): „Zuerkennung einer darüber
-  hinausgehenden Entschädigung für den Verdienstentgang verfassungsrechtlich nicht geboten“; der Rechtssatz begründet das mit der
-  „Einbettung“ des Betretungsverbots in ein „umfangreiches Maßnahmen- und Rettungspaket“ (Kurzarbeitsbeihilfe, Härtefallfonds,
-  Krisenbewältigungsfonds) und damit, dass alle Handels- und Dienstleistungsunternehmen betroffen waren: Aus dem Grundrecht könne
-  „in der vorliegenden Konstellation“ keine Verpflichtung abgeleitet werden, „einen darüber hinaus gehenden Anspruch auf
-  Entschädigung“ vorzusehen. Das ist eine Aussage über diese Konstellation, kein allgemeiner Satz.
+  VfSlg 20.397, ECLI:AT:VFGH:2020:G202.2020), Betretungsverbot für Betriebsstätten nach dem COVID-19-Maßnahmengesetz: »Da das zivilrechtliche Eigentumsrecht jedoch unangetastet geblieben ist und keine Vermögensverschiebung stattfand, bewirkte […] keine Enteignung im formellen Sinn. Angesichts der kurzen Geltungsdauer des Betretungsverbotes kann auch nicht davon gesprochen werden, dass dieses in seinen Wirkungen einer formellen Enteignung gleichgekommen wäre (sogenannte materielle Enteignung). Es handelte sich um eine gravierende Eigentumsbeschränkung, welche die betroffenen Unternehmen dulden mussten.« Zur Entschädigung: »Der Gesetzgeber ist nicht verpflichtet, eine Entschädigung vorzusehen, hat jedoch stets zu prüfen, ob die Eigentumsbeschränkung im konkreten Fall dem Grundsatz der Verhältnismäßigkeit entspricht. Gemäß stRsp des VfGH kann in jenen Fällen eine Entschädigung verfassungsrechtlich geboten sein, in denen einem Einzelnen oder einer Gruppe von Personen ein sachlich nicht gerechtfertigtes ‚Sonderopfer‘ auferlegt wird. […] Darüber hinaus können aber auch gravierende, unverhältnismäßige Eigentumsbeschränkungen in speziellen Einzelfällen eine Entschädigungspflicht begründen.« Im entschiedenen Fall (Leitsatz): »Zuerkennung einer darüber hinausgehenden Entschädigung für den Verdienstentgang verfassungsrechtlich nicht geboten«; der Rechtssatz begründet das mit der „Einbettung“ des Betretungsverbots in ein »umfangreiches Maßnahmen- und Rettungspaket« (Kurzarbeitsbeihilfe, Härtefallfonds, Krisenbewältigungsfonds) und damit, dass alle Handels- und Dienstleistungsunternehmen betroffen waren: Aus dem Grundrecht könne »in der vorliegenden Konstellation« keine Verpflichtung abgeleitet werden, »einen darüber hinaus gehenden Anspruch auf
+  Entschädigung« vorzusehen. Das ist eine Aussage über diese Konstellation, kein allgemeiner Satz.
 * **Keine Entschädigungspflicht aus Art 5.** VfGH B221/95 (26. 2. 1996, VfSlg 14.405), Weideverbot nach der Tiroler Waldordnung:
-  „Eine Entschädigungspflicht läßt sich aus Art5 StGG nicht ableiten“ (mit Verweis auf VfSlg 9911/1983); die Beschränkung
-  „liegt (soweit überhaupt ein Privatrecht vorliegt) im öffentlichen Interesse“.
+  »Eine Entschädigungspflicht läßt sich aus Art5 StGG nicht ableiten« (mit Verweis auf VfSlg 9911/1983); die Beschränkung
+  »liegt (soweit überhaupt ein Privatrecht vorliegt) im öffentlichen Interesse«.
 * **Abtretung von Grundflächen.** VfGH B1653/99 (2. 10. 2002, VfSlg 16.652), Wiener Bauordnung: „Eine Abtretung von Grundflächen zu
   Verkehrsflächen anlässlich einer Abteilungsbewilligung stellt eine Enteignung dar.“ Die Entschädigungsregel („voller
   Grundwert“) ist Landesrecht und nicht modelliert. Zu Straßenfluchtlinien mit Einlösung nach zehn Jahren (Landesrecht, Tirol) siehe
   VfGH V7/01 (3. 12. 2003, VfSlg 17.073) und B312/09 (29. 9. 2010, VfSlg 19.173): nur gelesen, nicht modelliert.
 * **Widmung.** VfGH V41/2013 (17. 9. 2013, VfSlg 19.780), Rückwidmung von Bauland in Grünland nach dem Oö Raumordnungsgesetz: Die
-  Interessenabwägung ist „auf Grund des Art5 StGG und des Art1 1. ZPEMRK geboten“; die Widmung muss den Raumordnungszielen besser
+  Interessenabwägung ist »auf Grund des Art5 StGG und des Art1 1. ZPEMRK geboten«; die Widmung muss den Raumordnungszielen besser
   entsprechen als die bisherige Nutzung. Landesrecht, nicht modelliert (Anschluss: `Raumordnung/*`, Fall 7.21).
-* **Art 7 StGG:** Zu Art 7 StGG liegt im RIS (VfGH, Suchworte „Hörigkeitsverband“, „unablösbare Leistung“) kein Rechtssatz vor;
+* **Art 7 StGG:** Zu Art 7 StGG liegt im RIS (VfGH, Suchworte ‚Hörigkeitsverband‘, ‚unablösbare Leistung‘) kein Rechtssatz vor;
   der Wortlaut ist nur zitiert, nicht modelliert.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)

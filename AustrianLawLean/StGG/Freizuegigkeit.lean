@@ -37,36 +37,24 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **Maßstab für Beschränkungen der Freizügigkeit nach Art 4 StGG und Art 2 Abs 1 des 4. ZP.** VfGH V90/2021 ua (24. 6. 2021, ECLI:AT:VFGH:2021:V90.2021, Volltext
-  gelesen), Ausreiseverordnung der Bezirkshauptmannschaft Schwaz: „Gemäß Art4 Abs1 StGG unterliegt die Freizügigkeit der Person
-  innerhalb des Staatsgebietes keiner Beschränkung. […] Die Freizügigkeit ist nicht schrankenlos gewährleistet. […] Einschränkungen
-  der durch Art4 Abs1 StGG und Art2 Abs1 4. ZPEMRK gewährleisteten Freizügigkeit sind daher verfassungsrechtlich nur zulässig, wenn sie gesetzlich zum Zwecke eines legitimen öffentlichen Interesses vorgesehen
-  und zur Zielerreichung geeignet, erforderlich sowie verhältnismäßig im engeren Sinn sind (vgl VfGH 14.7.2020, V363/2020)“. Dieselbe Passage steht wörtlich in V363/2020 (14. 7. 2020, VfSlg 20.398; nur der Rechtssatz
-  gelesen): Art 4 Abs 1 StGG „schützt davor, durch die Staatsgewalt daran gehindert zu werden, sich an einen bestimmten Ort oder in
-  ein bestimmtes, räumlich begrenztes Gebiet zu begeben“; ein „allgemeines Betretungsverbot des öffentlichen Raumes“ ist von der
-  Ermächtigung des § 2 COVID-19-MaßnahmenG nicht gedeckt. Art 2
-  Abs 4 des 4. ZP „spielt“ dort „keine Rolle“; als Ziel kam der Gesundheitsschutz im Sinn von Art 2 Abs 3 des 4. ZP in Betracht;
-  es handle sich „um keinen schwerwiegenden Eingriff“; die Verordnung wurde als verfassungs- und gesetzmäßig angesehen, die Anträge wurden
+* **Maßstab für Beschränkungen der Freizügigkeit nach Art 4 StGG und Art 2 Abs 1 des 4. ZP.** VfGH V90/2021 ua (24. 6. 2021, ECLI:AT:VFGH:2021:V90.2021, Volltext gelesen), Ausreiseverordnung der Bezirkshauptmannschaft Schwaz (`JFT_20210624_21V00090_00`): »Gemäß Art4 Abs1 StGG unterliegt die Freizügigkeit der Person innerhalb des Staatsgebietes keiner Beschränkung. […] Die Freizügigkeit ist nicht schrankenlos gewährleistet. […] Einschränkungen der durch Art4 Abs1 StGG und Art2 Abs1 4. ZPEMRK gewährleisteten Freizügigkeit sind daher verfassungsrechtlich nur zulässig, wenn sie gesetzlich zum Zwecke eines legitimen öffentlichen Interesses vorgesehen und zur Zielerreichung geeignet, erforderlich sowie verhältnismäßig im engeren Sinn sind (vgl VfGH 14.7.2020, V363/2020)«. Dieselbe Passage steht wörtlich in V363/2020 (14. 7. 2020, VfSlg 20.398; nur der Rechtssatz gelesen): Art 4 Abs 1 StGG (`JFT_20210624_21V00090_00`) »schützt davor, durch die Staatsgewalt daran gehindert zu werden, sich an einen bestimmten Ort oder in ein bestimmtes, räumlich begrenztes Gebiet zu begeben«; ein „allgemeines Betretungsverbot des öffentlichen Raumes“ ist von der Ermächtigung des § 2 COVID-19-MaßnahmenG nicht gedeckt. Art 2 Abs 4 des 4. ZP „spielt“ dort „keine Rolle“; als Ziel kam der Gesundheitsschutz im Sinn von Art 2 Abs 3 des 4. ZP in Betracht; es handle sich »um keinen schwerwiegenden Eingriff«; die Verordnung wurde als verfassungs- und gesetzmäßig angesehen, die Anträge wurden
   abgewiesen (Praxisfall 31).
 * **Art 6 StGG und das 4. ZP: Personenkreis.** VfGH B76/77 (29. 6. 1979, VfSlg 8611, ECLI:AT:VFGH:1979:B76.1979): „Nach Art. 6
   StGG ist das Recht auf unbegrenzten Aufenthalt im Bundesgebiet nur österreichischen Staatsbürgern gewährleistet.“ Art 3 des
-  4. ZP „schützt […] ausschließlich österreichische Staatsbürger“. „Nach Art. 2 Abs. 1 des 4. ZPMRK ist wohl jedermann, der sich
-  rechtmäßig auf österreichischem Staatsgebiet aufhält, das Recht garantiert, sich dort frei zu bewegen und seinen Wohnsitz frei zu
-  wählen“; „Fremde“ sind durch Art 2 „gegen eine Einzelausweisung aus dem Bundesgebiet verfassungsgesetzlich nicht geschützt“. Ebenso VfGH B794/86 (26. 6. 1987,
-  VfSlg 11.397; Leitsatz und Rechtssatz gelesen) zu Art 4 und 6 StGG und Art 2 des 4. ZP: „Ausländern ist ein Recht auf Aufenthalt im Bundesgebiet
-  verfassungsgesetzlich nicht gewährleistet“ (ständige Rechtsprechung, VfSlg 3913/1961, 8611/1979, 9174/1981). Ob Art 4 StGG selbst Ausländern zusteht, sagt keiner der gelesenen
+  4. ZP „schützt […] ausschließlich österreichische Staatsbürger“. „Nach Art. 2 Abs. 1 des 4. ZPMRK ist wohl jedermann, der sich rechtmäßig auf österreichischem Staatsgebiet aufhält, das Recht garantiert, sich dort frei zu bewegen und seinen Wohnsitz frei zu wählen“; „Fremde“ sind durch Art 2 „gegen eine Einzelausweisung aus dem Bundesgebiet verfassungsgesetzlich nicht geschützt“. Ebenso VfGH B794/86 (26. 6. 1987, VfSlg 11.397; Leitsatz und Rechtssatz gelesen) zu Art 4 und 6 StGG und Art 2 des 4. ZP: »Ausländern ist ein Recht auf Aufenthalt im Bundesgebiet
+  verfassungsgesetzlich nicht gewährleistet« (ständige Rechtsprechung, VfSlg 3913/1961, 8611/1979, 9174/1981). Ob Art 4 StGG selbst Ausländern zusteht, sagt keiner der gelesenen
   Rechtssätze ausdrücklich; das Modell behandelt ihn als Jedermann-Recht (Lesart).
-* **Ausreisefreiheit.** VfGH E3489/2022 ua (16. 6. 2023, VfSlg 20.616): Nach Art 2 Abs 2 des 4. ZP „steht es jedermann frei, jedes
-  Land (einschließlich seines eigenen) zu verlassen“; die Versagung eines Fremdenpasses ist ein Eingriff und verlangt eine
+* **Ausreisefreiheit.** VfGH E3489/2022 ua (16. 6. 2023, VfSlg 20.616): Nach Art 2 Abs 2 des 4. ZP »steht es jedermann frei, jedes
+  Land (einschließlich seines eigenen) zu verlassen«; die Versagung eines Fremdenpasses ist ein Eingriff und verlangt eine
   Abwägung im Einzelfall (der Rechtssatz gibt dazu die Rechtsprechung des EGMR wieder; Leitsatz: Verletzung durch Versagung eines
   Fremdenpasses ohne Verhältnismäßigkeitsprüfung). Nur der Rechtssatz ist gelesen.
-* **Freizügigkeit des Vermögens.** VfGH B1293/93 (28. 2. 1994, VfSlg 13.671): „keine Verletzung des Rechts auf Freizügigkeit des
-  Vermögens mangels Geltung dieses Rechts für Liegenschaftsbewegungen“ (Ausländergrunderwerb nach dem Tiroler Grundverkehrsgesetz 1983).
+* **Freizügigkeit des Vermögens.** VfGH B1293/93 (28. 2. 1994, VfSlg 13.671): »keine Verletzung des Rechts auf Freizügigkeit des
+  Vermögens mangels Geltung dieses Rechts für Liegenschaftsbewegungen« (Ausländergrunderwerb nach dem Tiroler Grundverkehrsgesetz 1983).
   Nur die Kurzfassung des Rechtssatzes ist gelesen. Ebenso VfGH B237/10 (6. 10. 2010, VfSlg 19.195, Oö Grundverkehrsgesetz 1994): Art 4 StGG
-  „bezieht sich nur auf die örtliche Bewegung als solche, die bei Liegenschaften nicht in Betracht kommt“; B870/90 (10. 6. 1991,
+  »bezieht sich nur auf die örtliche Bewegung als solche, die bei Liegenschaften nicht in Betracht kommt«; B870/90 (10. 6. 1991,
   VfSlg 12.704, Ausländergrunderwerb): „bezieht sich nur auf die örtliche Bewegung als solche; dies kommt bei Liegenschaften schon begrifflich
   nicht in Frage“ (mit Verweis auf VfSlg 7535/1975 und 8086/1977); B576/78 (28. 6. 1980, VfSlg 8876, Ktn Ausländergrunderwerbsgesetz): das Recht
-  „bezieht sich nicht auf Liegenschaften“. Nur die Rechtssätze sind gelesen. Der Schutzbereich ist also die örtliche Bewegung; Landesrecht
+  »bezieht sich nicht auf Liegenschaften«. Nur die Rechtssätze sind gelesen. Der Schutzbereich ist also die örtliche Bewegung; Landesrecht
   und Unionsrecht sind nicht modelliert (Frage 6).
 * **Immanenter Gesetzesvorbehalt.** VfGH V90/2021 ua: Schon VfSlg 3447/1958 habe zu Seuchenmaßnahmen ausgeführt, sie müssten durch
   öffentliche Rücksichten geboten sein; „in der Folge“ habe der VfGH „den, Art4 Abs1 StGG immanenten Gesetzesvorbehalt“ dadurch begrenzt

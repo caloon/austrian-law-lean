@@ -25,7 +25,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "PartG 2012 §5" --gericht Vwgh --text` (7 Treffer, alle gelesen: Rechenschaftspflicht, Zurechnung der Gliederungen und Geldbußen nach der Fassung vor 2023, keiner zu den Fristen) und `ris.py judikatur "PartG 2012 §6" --gericht Vfgh` (kein Treffer).
-* **VwGH Ro 2023/03/0029** (ECLI:AT:VWGH:2023:RO2023030029.J05): „Die - im dritten Abschnitt des PartG 2012 (§§ 5 bis 7) normierte - Rechenschaftspflicht von politischen Parteien dient der Transparenz der Parteienfinanzierung“. Eine Aussage zu den Fristen enthält der Rechtssatz nicht.
+* **VwGH Ro 2023/03/0029** (ECLI:AT:VWGH:2023:RO2023030029.J05): »Die - im dritten Abschnitt des PartG 2012 (§§ 5 bis 7) normierte - Rechenschaftspflicht von politischen Parteien dient der Transparenz der Parteienfinanzierung«. Eine Aussage zu den Fristen enthält der Rechtssatz nicht.
 
 ## Befunde
 

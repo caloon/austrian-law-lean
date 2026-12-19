@@ -75,69 +75,65 @@ Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StVO 1960 §16“ (8 Treffer, 
 Rechtssätze, die § 17 Abs 3 nennen (unten); eine eigene Abfrage „StVO 1960 §17“ wurde nicht gemacht (Rechtssätze zu § 17 nicht vollständig
 gelesen). Wortlaut der Rechtssätze:
 
-* **Überholstrecke überblicken, Versuch abbrechen (OGH RS0074083 `ECLI:AT:OGH0002:1964:RS0074083`):** „Der Lenker eines Fahrzeuges darf
+* **Überholstrecke überblicken, Versuch abbrechen (OGH RS0074083 `ECLI:AT:OGH0002:1964:RS0074083`):** »Der Lenker eines Fahrzeuges darf
   grundsätzlich nur dann überholen, wenn er in der Lage ist, die Überholstrecke zu überblicken und sich von der Möglichkeit eines gefahrlosen
   Überholens zu überzeugen. Er hat den Versuch eines Überholmanövers abzubrechen und sich wieder hinter das vor ihm fahrende Fahrzeug
-  einzureihen, sobald er auf der Überholstrecke ein Hindernis oder sonst die Möglichkeit einer Gefährdung erkennt.“ (Präzisierung zu Abs 1
+  einzureihen, sobald er auf der Überholstrecke ein Hindernis oder sonst die Möglichkeit einer Gefährdung erkennt.« (Präzisierung zu Abs 1
   lit a; `ueberholenErgebnis` setzt die Wertung `gefaehrdungOderPlatz` des Aufrufers voraus.)
-* **Rücksicht auf Fußgänger am Fahrbahnrand (OGH RS0074075 `ECLI:AT:OGH0002:1964:RS0074075`):** „Beim Überholen ist auch auf Fußgänger, die sich
-  am Rande der Fahrbahn oder knapp neben dieser bewegen, Rücksicht zu nehmen.“
-* **Zweck des Verbots auf Kreuzungen (OGH RS0074174 `ECLI:AT:OGH0002:1962:RS0074174`):** „Die Vorschrift des § 16 Abs 2 lit c StVO 1960 dient, wie den
+* **Rücksicht auf Fußgänger am Fahrbahnrand (OGH RS0074075 `ECLI:AT:OGH0002:1964:RS0074075`):** »Beim Überholen ist auch auf Fußgänger, die sich
+  am Rande der Fahrbahn oder knapp neben dieser bewegen, Rücksicht zu nehmen.«
+* **Zweck des Verbots auf Kreuzungen (OGH RS0074174 `ECLI:AT:OGH0002:1962:RS0074174`):** »Die Vorschrift des § 16 Abs 2 lit c StVO 1960 dient, wie den
   Erläuternden Bemerkungen zu dieser Gesetzesstelle zu entnehmen ist, nur dem Zweck, an nicht geregelten Kreuzungen den Vorrang der von rechts
-  kommenden Fahrzeuge wahren zu können, und nicht der Sicherheit des Verkehrs im allgemeinen.“ (Auslegung des Zwecks; das Modell trägt sie nicht,
+  kommenden Fahrzeuge wahren zu können, und nicht der Sicherheit des Verkehrs im allgemeinen.« (Auslegung des Zwecks; das Modell trägt sie nicht,
   weil es den Zweck nicht abfragt.)
-* **Ungenügende Sicht auch durch andere Verkehrsteilnehmer (OGH RS0074167 `ECLI:AT:OGH0002:1968:RS0074167`):** „Als Grund für ungenügende Sicht
+* **Ungenügende Sicht auch durch andere Verkehrsteilnehmer (OGH RS0074167 `ECLI:AT:OGH0002:1968:RS0074167`):** »Als Grund für ungenügende Sicht
   kommen nicht nur ungünstige Witterungsverhältnisse und Beleuchtungsverhältnisse in Betracht, sondern auch Sichtbehinderung durch andere
-  Verkehrsteilnehmer, so daß der Lenker den Verkehrsablauf nicht völlig überblicken kann.“ Das ist eine **Präzisierung** der Wertung
+  Verkehrsteilnehmer, so daß der Lenker den Verkehrsablauf nicht völlig überblicken kann.« Das ist eine **Präzisierung** der Wertung
   `sichtUngenuegend` (Abs 2 lit b).
-* **Abbremsen des Eingeholten als Warnzeichen (OGH RS0074080 `ECLI:AT:OGH0002:1963:RS0074080`):** „Hat ein Kraftfahrer seine Überholabsicht nicht
+* **Abbremsen des Eingeholten als Warnzeichen (OGH RS0074080 `ECLI:AT:OGH0002:1963:RS0074080`):** »Hat ein Kraftfahrer seine Überholabsicht nicht
   angezeigt und bremst dennoch der Lenker des Fahrzeuges, das überholt werden soll, bei Beginn des Überholvorganges plötzlich sein Fahrzeug ab, so
-  muß der Überholende dieses Abbremsen in bedenklichem Sinne als Zeichen einer möglicherweise drohende Gefahr auslegen.“ Und OGH RS0074127
-  (`ECLI:AT:OGH0002:1961:RS0074127`): „Überholen relativ knapp vor einem entgegenkommenden Kraftfahrzeug mit brüskem Zurücklenken unmittelbar nach dem
-  Überholen wieder nach rechts wegen der geringen Straßenbreite verstößt gegen die Vorschriften des § 16 Abs 1 lit a - c StVO 1960.“ (Einzelfälle.)
-* **Verschuldensteilung (OGH RS0058972 `ECLI:AT:OGH0002:1968:RS0058972`):** „Verschuldensteilung bei Verkehrsunfall im Verhältnis 1 : 1 zwischen einem
-  das Überholverbot nach § 16 (1) StVO 1960 verletzenden und einem nicht ganz rechts fahrenden Verkehrsteilnehmer.“ (Einzelfall der Haftung, nicht
+  muß der Überholende dieses Abbremsen in bedenklichem Sinne als Zeichen einer möglicherweise drohende Gefahr auslegen.« Und OGH RS0074127
+  (`ECLI:AT:OGH0002:1961:RS0074127`): »Überholen relativ knapp vor einem entgegenkommenden Kraftfahrzeug mit brüskem Zurücklenken unmittelbar nach dem
+  Überholen wieder nach rechts wegen der geringen Straßenbreite verstößt gegen die Vorschriften des § 16 Abs 1 lit a - c StVO 1960.« (Einzelfälle.)
+* **Verschuldensteilung (OGH RS0058972 `ECLI:AT:OGH0002:1968:RS0058972`):** »Verschuldensteilung bei Verkehrsunfall im Verhältnis 1 : 1 zwischen einem
+  das Überholverbot nach § 16 (1) StVO 1960 verletzenden und einem nicht ganz rechts fahrenden Verkehrsteilnehmer.« (Einzelfall der Haftung, nicht
   modelliert.)
-* **Abbiegen nach links, Vertrauen auf Rechtsüberholen (OGH RS0079255 `ECLI:AT:OGH0002:1963:RS0079255`):** Wer die Absicht „rechtzeitig angezeigt (§ 11 Abs 2) und
+* **Abbiegen nach links, Vertrauen auf Rechtsüberholen (OGH RS0079255 `ECLI:AT:OGH0002:1963:RS0079255`):** Wer die Absicht »rechtzeitig angezeigt (§ 11 Abs 2) und
   sich davon überzeugt, dass niemand zum Überholen angesetzt hat (§ 12 Abs 1), dann ist er nicht verpflichtet, unmittelbar vor dem Abbiegen nach
   links noch einmal den nachfolgenden Verkehr zu beobachten. Er darf vielmehr darauf vertrauen (§ 3), dass ein nachfolgender Kraftfahrzeugführer dieses
   Manöver wahrnehmen und sich vorschriftsmäßig verhalten und ihn rechts überholen werde (§ 15 Abs 2 lit a). In diesem Falle braucht er auch an
-  Kreuzungen (§ 2 Abs 1 Z 17) nicht damit zu rechnen, links überholt zu werden (§ 16 Abs 2 lit c).“ (Vertrauensgrundsatz, siehe `StGB.Verkehrsunfall`.)
-* **Vorbeifahren an anhaltenden Fahrzeugen (OGH RS0073366 `ECLI:AT:OGH0002:1968:RS0073366`, RS0059090 `ECLI:AT:OGH0002:1968:RS0059090`):** „Das Verbot, an Fahrzeugen
-  vorbeizufahren, die anhalten, um den Verkehr auf einer Querstraße oder Gleisanlage nicht zu behindern, ist nicht auf den Fall der ‚blockierten
-  Straße‘ (§ 18 Abs 3) beschränkt.“ Der Rechtssatz spricht von Fahrzeugen, die anhalten, „um den Verkehr auf einer Querstraße oder Gleisanlage nicht zu
-  behindern“; das geltende § 17 Abs 3 nennt Fahrzeuge, die vor einem Schutzweg anhalten, um Fußgängern das Überqueren zu ermöglichen. Der Rechtssatz
+  Kreuzungen (§ 2 Abs 1 Z 17) nicht damit zu rechnen, links überholt zu werden (§ 16 Abs 2 lit c).« (Vertrauensgrundsatz, siehe `StGB.Verkehrsunfall`.)
+* **Vorbeifahren an anhaltenden Fahrzeugen (OGH RS0073366 `ECLI:AT:OGH0002:1968:RS0073366`, RS0059090 `ECLI:AT:OGH0002:1968:RS0059090`):** (`ECLI:AT:OGH0002:1968:RS0073366`) »Das Verbot, an Fahrzeugen vorbeizufahren, die anhalten, um den Verkehr auf einer Querstraße oder Gleisanlage nicht zu behindern, ist nicht auf den Fall der ‚blockierten Straße‘ (§ 18 Abs 3) beschränkt.« Der Rechtssatz spricht von Fahrzeugen, die anhalten, (`ECLI:AT:OGH0002:1968:RS0073366`) »um den Verkehr auf einer Querstraße oder Gleisanlage nicht zu
+  behindern«; das geltende § 17 Abs 3 nennt Fahrzeuge, die vor einem Schutzweg anhalten, um Fußgängern das Überqueren zu ermöglichen. Der Rechtssatz
   stammt von 1968 und bezieht sich **vermutlich** auf eine ältere Fassung des § 17 (das RIS hält keine Fassung vor den 1990er Jahren vor, geprüft ist es
   nicht). Das Modell folgt dem geltenden Wortlaut; der Rechtssatz steht nur als Quelle hier (**Vorsicht: vermutlich ältere Fassung**, nicht auf das Modell übertragen). RS0059090: Keine Mithaftung des
   Lenkers, der vor gemäß § 17 Abs 3 anhaltenden Fahrzeugen langsam einbiegt und ein entgegen § 18 Abs 3 vorbeifahrendes Fahrzeug nicht im frühestmöglichen
   Zeitpunkt wahrnimmt (Haftung, nicht modelliert).
-* **Zweck des § 18 Abs 1 (OGH RS0132713 `ECLI:AT:OGH0002:2019:RS0132713`, RS0027817 `ECLI:AT:OGH0002:1971:RS0027817`):** „Die Schutznorm des § 18 Abs 1 StVO dient der Hintanhaltung
-  aller Gefahren, die aus dem Hintereinanderfahren von Fahrzeugen entstehen.“ und „Der Schutzzweck der Bestimmung des § 18 Abs 1 StVO beschränkt sich nicht auf
-  das vordere Fahrzeug und dessen Insassen.“
-* **Wer auffährt, trägt in der Regel den Schaden (OGH RS0074244 `ECLI:AT:OGH0002:1965:RS0074244`):** „Wenn ein Fahrzeug von hinten auf ein anderes auffährt, hat in der Regel der
+* **Zweck des § 18 Abs 1 (OGH RS0132713 `ECLI:AT:OGH0002:2019:RS0132713`, RS0027817 `ECLI:AT:OGH0002:1971:RS0027817`):** (`ECLI:AT:OGH0002:2019:RS0132713`) »Die Schutznorm des § 18 Abs 1 StVO dient der Hintanhaltung aller Gefahren, die aus dem Hintereinanderfahren von Fahrzeugen entstehen.« und (`ECLI:AT:OGH0002:1971:RS0027817`) »Der Schutzzweck der Bestimmung des § 18 Abs 1 StVO beschränkt sich nicht auf
+  das vordere Fahrzeug und dessen Insassen.«
+* **Wer auffährt, trägt in der Regel den Schaden (OGH RS0074244 `ECLI:AT:OGH0002:1965:RS0074244`):** »Wenn ein Fahrzeug von hinten auf ein anderes auffährt, hat in der Regel der
   Lenker des aufgefahrenen Fahrzeuges den Schaden zu verantworten. Jeder Lenker muß mit einer jähen Bremsung des vor ihm fahrenden Fahrzeuges rechnen,
-  insbesondere wenn er sich einer Kreuzung oder einer Straßenbahnhaltestelle nähert.“ (Verschuldensverteilung, im Modell nicht abgebildet.)
-* **Keine Ausnahme für Motorradlenker (OGH RS0111574 `ECLI:AT:OGH0002:1999:RS0111574`):** „Im Hinblick auf die klare Rechtslage des § 18 Abs 1 StVO - für Motorradlenker sieht
+  insbesondere wenn er sich einer Kreuzung oder einer Straßenbahnhaltestelle nähert.« (Verschuldensverteilung, im Modell nicht abgebildet.)
+* **Keine Ausnahme für Motorradlenker (OGH RS0111574 `ECLI:AT:OGH0002:1999:RS0111574`):** »Im Hinblick auf die klare Rechtslage des § 18 Abs 1 StVO - für Motorradlenker sieht
   das Gesetz keine Ausnahme vor - kommt der Frage nach dem erforderlichen Tiefenabstand von im Pulk beziehungsweise im Windschatten hintereinander fahrenden
-  Motorradfahrern keine erhebliche Bedeutung im Sinne des § 502 Abs 1 ZPO zu.“ (Das Modell kennt keine Ausnahme je nach Fahrzeugart.)
-* **Begriff „Hintereinanderfahren“ (OGH RS0074263 `ECLI:AT:OGH0002:1985:RS0074263`):** „Von einem ‚Hintereinanderfahren‘ im Sinne des § 18 Abs 1 StVO ist dann zu sprechen, wenn
+  Motorradfahrern keine erhebliche Bedeutung im Sinne des § 502 Abs 1 ZPO zu.« (Das Modell kennt keine Ausnahme je nach Fahrzeugart.)
+* **Begriff „Hintereinanderfahren“ (OGH RS0074263 `ECLI:AT:OGH0002:1985:RS0074263`):** »Von einem ‚Hintereinanderfahren‘ im Sinne des § 18 Abs 1 StVO ist dann zu sprechen, wenn
   sich zwei oder mehrere Fahrzeuge in gleicher oder annähernd gleicher Spur nacheinander fortbewegen, wobei der Abstand nicht so groß ist, daß das Verhalten
-  des Vorausfahrenden unter Berücksichtigung aller in Betracht kommender Umstände keinerlei Einfluß mehr auf das des Nachfahrenden haben kann.“ (Tatbestandsvoraussetzung
+  des Vorausfahrenden unter Berücksichtigung aller in Betracht kommender Umstände keinerlei Einfluß mehr auf das des Nachfahrenden haben kann.« (Tatbestandsvoraussetzung
   von Abs 1: Parameter `hintereinanderfahren` fehlt im Modell; es setzt das Hintereinanderfahren voraus.)
-* **Auch der Überholende (OGH RS0074277 `ECLI:AT:OGH0002:1967:RS0074277`):** „Auch im Falle eines beabsichtigten Überholens hat der Überholende die Vorschrift des § 18 Abs 1 StVO zu beachten.“
-* **Kein Verschulden bei geringfügiger Überschreitung in Annäherungswerten (OGH RS0059106 `ECLI:AT:OGH0002:1968:RS0059106`):** „Eine nur in Annäherungswerten feststellbare geringfügige
-  Überschreitung des Tiefenabstandes während der Fahrt in einer Kolonne begründet kein zivilrechtliches Verschulden, wohl aber Halterhaftung.“ Das ist Zivilrecht (EKHG), nicht
+* **Auch der Überholende (OGH RS0074277 `ECLI:AT:OGH0002:1967:RS0074277`):** »Auch im Falle eines beabsichtigten Überholens hat der Überholende die Vorschrift des § 18 Abs 1 StVO zu beachten.«
+* **Kein Verschulden bei geringfügiger Überschreitung in Annäherungswerten (OGH RS0059106 `ECLI:AT:OGH0002:1968:RS0059106`):** »Eine nur in Annäherungswerten feststellbare geringfügige
+  Überschreitung des Tiefenabstandes während der Fahrt in einer Kolonne begründet kein zivilrechtliches Verschulden, wohl aber Halterhaftung.« Das ist Zivilrecht (EKHG), nicht
   die Verwaltungsübertretung; im Modell steckt es nicht (Wertung `ausreichend`).
-* **Blinken allein verlangt keine Bremsbereitschaft (OGH RS0074270 `ECLI:AT:OGH0002:1983:RS0074270`):** „Mit einem Fahrstreifenwechsel eines im benachbarten Fahrstreifen auf gleicher Höhe
+* **Blinken allein verlangt keine Bremsbereitschaft (OGH RS0074270 `ECLI:AT:OGH0002:1983:RS0074270`):** »Mit einem Fahrstreifenwechsel eines im benachbarten Fahrstreifen auf gleicher Höhe
   befindlichen Fahrzeuges muß allein deshalb, weil das andere Fahrzeug blinkt, nicht gerechnet werden; ein jähes Bremsen wird in diesem Fall objektiv durch die Verkehrssicherheit nicht
-  erfordert (wohl aber Berücksichtigung der Schrecksituation bei der Verschuldensabwägung zwischen dem jäh Bremsenden und dem Auffahrenden).“
-* **Zeitlicher Sicherheitsabstand und Verkehrszuverlässigkeit (VwGH Ra 2023/11/0128, 14. 10. 2025, `ECLI:AT:VWGH:2025:RA2023110128.L04`, Dokumentnummer `JWR_2023110128_20251014L03`):**
-  „Gemäß § 7 Abs. 3 Z 3 FSG begründet eine mit technischen Messgeräten festgestellte Unterschreitung des zeitlichen Sicherheitsabstands von 0,2 Sekunden beim Hintereinanderfahren
+  erfordert (wohl aber Berücksichtigung der Schrecksituation bei der Verschuldensabwägung zwischen dem jäh Bremsenden und dem Auffahrenden).«
+* **Zeitlicher Sicherheitsabstand und Verkehrszuverlässigkeit (VwGH Ra 2023/11/0128, 14. 10. 2025, `ECLI:AT:VWGH:2025:RA2023110128.L04`, Dokumentnummer `JWR_2023110128_20251014L03`):** »Gemäß § 7 Abs. 3 Z 3 FSG begründet eine mit technischen Messgeräten festgestellte Unterschreitung des zeitlichen Sicherheitsabstands von 0,2 Sekunden beim Hintereinanderfahren
   jedenfalls, also unabhängig von weiteren Voraussetzungen im Einzelfall, eine bestimmte Tatsache iSd § 7 Abs. 1 FSG. Daraus ist aber - wegen des demonstrativen Charakters der Aufzählung im Gesetz -
-  nicht abzuleiten, eine nicht durch technische Messgeräte festgestellte Unterschreitung des gebotenen Sicherheitsabstands könne keine bestimmte Tatsache begründen.“ Das bestätigt den Wortlaut des
+  nicht abzuleiten, eine nicht durch technische Messgeräte festgestellte Unterschreitung des gebotenen Sicherheitsabstands könne keine bestimmte Tatsache begründen.« Das bestätigt den Wortlaut des
   FSG und steht nur als Quelle hier (`bestimmteTatsacheAbstand` bildet den Wortlaut ab; die „nicht gemessene“ Unterschreitung bleibt `offen`).
-* **Messgenauigkeit ist Tatfrage (VwGH Ra 2018/02/0252, 27. 11. 2018, `ECLI:AT:VWGH:2018:RA2018020252.M01`):** „Die Messgenauigkeit von Abstands- und Geschwindigkeitskontrollsystemen stellt
-  keine Rechtsfrage, sondern eine Tatfrage dar (vgl. VwGH 12.6.2017, Ra 2017/02/0009).“ (Nicht modelliert.)
+* **Messgenauigkeit ist Tatfrage (VwGH Ra 2018/02/0252, 27. 11. 2018, `ECLI:AT:VWGH:2018:RA2018020252.M01`):** »Die Messgenauigkeit von Abstands- und Geschwindigkeitskontrollsystemen stellt
+  keine Rechtsfrage, sondern eine Tatfrage dar (vgl. VwGH 12.6.2017, Ra 2017/02/0009).« (Nicht modelliert.)
 
 ## Spannungen
 

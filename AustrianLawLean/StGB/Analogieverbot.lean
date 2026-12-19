@@ -15,25 +15,24 @@ Zitate:
 
 ## Rechtsprechung (nur Wortlaut der Rechtssätze; Zahl der Entscheidungen nach `Grundlagen.Rechtssatz`)
 
-* **Keine Erweiterung zulasten:** OGH RS0008831 (4 Entscheidungen, Teil b): „Ein Gesetz darf niemals extensiv zum Nachteil eines
-  Beschuldigten (Verurteilten) ausgelegt werden“. RS0107583 (1): „Durch Analogie oder Größenschluß kann nicht neues Strafrecht geschaffen
-  werden, für Tatsachenfeststellungen gilt dies jedoch nicht.“ VwGH (ECLI:AT:VWGH:2025:RA2024010068.L06, 1 Entscheidung, § 1 VStG): „Eine
+* **Keine Erweiterung zulasten:** OGH RS0008831 (4 Entscheidungen, Teil b): »Ein Gesetz darf niemals extensiv zum Nachteil eines
+  Beschuldigten (Verurteilten) ausgelegt werden«. RS0107583 (1): »Durch Analogie oder Größenschluß kann nicht neues Strafrecht geschaffen
+  werden, für Tatsachenfeststellungen gilt dies jedoch nicht.« VwGH (ECLI:AT:VWGH:2025:RA2024010068.L06, 1 Entscheidung, § 1 VStG): »Eine
   Ergänzung dieses Gesetzes durch Analogie oder jede andere Art von Lückenschließung (etwa durch Größenschluss) zum Nachteil des Täters
-  ist untersagt.“
-* **Wortsinn als Grenze:** RS0088691 (1): „Begrenzt - extensive Auslegung einer Strafbestimmung (das ist im Rahmen des äußerstmöglichen
+  ist untersagt.«
+* **Wortsinn als Grenze:** RS0088691 (1): »Begrenzt - extensive Auslegung einer Strafbestimmung (das ist im Rahmen des äußerstmöglichen
   Wortsinnes der Norm) ist auch zum Nachteil des Täters zulässig, exzessiv - ausdehnende Interpretation (das ist über diese Grenze hinaus)
-  in diese Richtung hin unzulässig“. RS0088977 (6): eine Auslegung über den Wortsinn hinaus „überschritte das strenge Gesetzlichkeitsprinzip
-  des § 1 Abs 1 StGB“. VwGH (ECLI:AT:VWGH:2025:RA2024010068.L02, 1): „Im Verwaltungsstrafrecht bildet daher der äußerst mögliche Wortsinn die
-  Grenze belastender Strafrechtsgewinnung“.
-* **Was das Analogieverbot verbietet:** RS0075142 (2): Es sei „nur das Verbot einer Analogie zum Zwecke der Rechtsneuschaffung (insbesondere
-  in malam partem) zu verstehen“.
-* **Zugunsten des Täters:** RS0088796 (2): „Fall einer zugunsten des Täters zulässigen Analogie“; RS0064076 (1): eine den Täter privilegierende
-  Rechtsanwendung sei „auch im Wege von Ähnlichkeitsschlüssen (Gesetzesanalogie) zulässig“.
-* **Strafverfahrensrecht:** RS0088780 (9): „In bezug auf strafprozessuale Vorschriften ist die Schließung einer unbeabsichtigten
-  Regelungslücke im Wege der Analogie generell zulässig.“ RS0105930 (1): „Kein Analogieverbot im Strafverfahrensrecht.“ Ob das auch für Eingriffe
+  in diese Richtung hin unzulässig«. RS0088977 (6): eine Auslegung über den Wortsinn hinaus »überschritte das strenge Gesetzlichkeitsprinzip
+  des § 1 Abs 1 StGB«. VwGH (ECLI:AT:VWGH:2025:RA2024010068.L02, 1): »Im Verwaltungsstrafrecht bildet daher der äußerst mögliche Wortsinn die
+  Grenze belastender Strafrechtsgewinnung«.
+* **Was das Analogieverbot verbietet:** RS0075142 (2): Es sei »nur das Verbot einer Analogie zum Zwecke der Rechtsneuschaffung (insbesondere
+  in malam partem) zu verstehen«.
+* **Zugunsten des Täters:** RS0088796 (2): »Fall einer zugunsten des Täters zulässigen Analogie«; RS0064076 (1): eine den Täter privilegierende Rechtsanwendung sei »auch im Wege von Ähnlichkeitsschlüssen (Gesetzesanalogie) zulässig«.
+* **Strafverfahrensrecht:** RS0088780 (9): »In bezug auf strafprozessuale Vorschriften ist die Schließung einer unbeabsichtigten
+  Regelungslücke im Wege der Analogie generell zulässig.« RS0105930 (1): »Kein Analogieverbot im Strafverfahrensrecht.« Ob das auch für Eingriffe
   in Rechte des Beschuldigten (Zwangsmaßnahmen) gilt, sagen beide Sätze nicht; das Modell folgt ihrem Wortlaut (`analogieZuLasten`).
-* **Nicht Strafrecht im engeren Sinn:** RS0088744 (1): Zulässigkeit der Analogie auch zum Nachteil des Täters, „soweit diese nicht materielles Strafrecht
-  (sondern bloß einen Adhäsionsanspruch, hier: § 24 (3) PresseG …) betrifft“ (nicht modelliert).
+* **Nicht Strafrecht im engeren Sinn:** RS0088744 (1): Zulässigkeit der Analogie auch zum Nachteil des Täters, »soweit diese nicht materielles Strafrecht
+  (sondern bloß einen Adhäsionsanspruch, hier: § 24 (3) PresseG …) betrifft« (nicht modelliert).
 
 ## Was modelliert ist
 

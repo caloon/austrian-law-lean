@@ -38,14 +38,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "StVG §99"` (fünf Treffer), `"StVG §99a"` (keine Treffer) und `"StVG §147"` (Justiz). Für das Modell von Belang:
-* **RS0088402 (OGH 10Os160/75, 18.12.1975, zu § 99 StVG):** „Dem § 99 StVG läßt sich eine Begrenzung der Zahl der Strafunterbrechungen nicht entnehmen; es ist darin nur die Dauer der jeweils gewährten Strafunterbrechung
-  mit höchstens acht Tagen begrenzt.“ Das Modell begrenzt deshalb nur die Dauer je Unterbrechung (`hoechstdauerTage`), nicht die Zahl der Unterbrechungen (der Rechtssatz stammt aus einer früheren Fassung des § 99; die
+* **RS0088402 (OGH 10Os160/75, 18.12.1975, zu § 99 StVG):** »Dem § 99 StVG läßt sich eine Begrenzung der Zahl der Strafunterbrechungen nicht entnehmen; es ist darin nur die Dauer der jeweils gewährten Strafunterbrechung
+  mit höchstens acht Tagen begrenzt.« Das Modell begrenzt deshalb nur die Dauer je Unterbrechung (`hoechstdauerTage`), nicht die Zahl der Unterbrechungen (der Rechtssatz stammt aus einer früheren Fassung des § 99; die
   Zahl der Ausgänge ist seit § 99a Abs 1 geregelt: `ausgang`).
-* **RS0088399 (OGH 14Os33/92, 31.3.1992, zu §§ 99 Abs 4, 147 Abs 2 StVG):** „Die Anordnung und/oder der Vollzug der Nichteinrechnung der außerhalb der Strafhaft verbrachten Zeit einer Unterbrechung der Freiheitsstrafe oder
-  eines Ausganges ist - ebenso wie die Nichteinrechnung einer im Hausarrest zugebrachten Zeit, jedoch aus anderen Gründen - nur bis zum Zeitpunkt der Entlassung (§ 148 StVG) möglich.“ Das Modell wendet die Nichteinrechnung auf das
+* **RS0088399 (OGH 14Os33/92, 31.3.1992, zu §§ 99 Abs 4, 147 Abs 2 StVG):** »Die Anordnung und/oder der Vollzug der Nichteinrechnung der außerhalb der Strafhaft verbrachten Zeit einer Unterbrechung der Freiheitsstrafe oder
+  eines Ausganges ist - ebenso wie die Nichteinrechnung einer im Hausarrest zugebrachten Zeit, jedoch aus anderen Gründen - nur bis zum Zeitpunkt der Entlassung (§ 148 StVG) möglich.« Das Modell wendet die Nichteinrechnung auf das
   Strafende an (`nachUnterbrechung`, `widerruf_verschiebt_strafende`); der Zeitpunkt der Anordnung ist nicht modelliert.
-* **RS0108630 (OGH 10ObS214/97m, 4.7.2018, zu §§ 99, 166 StVG):** „Während der Dauer der unwiderrufenen Unterbrechung des Strafvollzuges nach §§ 166, 99 StVG ruhen die Leistungen aus der Krankenversicherung gemäß § 89 Abs 1 Z 1 ASVG
-  nicht. Diese Zeiten, zu welchem Zweck auch immer die Unterbrechung bewilligt wurde, sind nicht Zeiten der Anhaltung.“ Nicht modelliert (Sozialversicherungsrecht).
+* **RS0108630 (OGH 10ObS214/97m, 4.7.2018, zu §§ 99, 166 StVG):** »Während der Dauer der unwiderrufenen Unterbrechung des Strafvollzuges nach §§ 166, 99 StVG ruhen die Leistungen aus der Krankenversicherung gemäß § 89 Abs 1 Z 1 ASVG
+  nicht. Diese Zeiten, zu welchem Zweck auch immer die Unterbrechung bewilligt wurde, sind nicht Zeiten der Anhaltung.« Nicht modelliert (Sozialversicherungsrecht).
 Die unbestimmten Begriffe („besonders gefährlich“, „nicht missbrauchen werde“, „benötigt“) sind Parameter des Modells.
 
 ## Befunde

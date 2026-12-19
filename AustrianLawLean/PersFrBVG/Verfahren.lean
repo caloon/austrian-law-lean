@@ -26,12 +26,11 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VfGH E4272/2019** (ECLI:AT:VFGH:2020:E4272.2019, 26. 6. 2020, Volltext im RIS gelesen): „Die gemäß Art6 Abs1 letzter Satz PersFrSchG gebotene Frist von einer Woche ist grundsätzlich ab dem Einlangen einer Beschwerde bei der
-  zuständigen Behörde zu berechnen“; der Verfassungsgesetzgeber habe „unabhängig von behördeninternen Vorgängen eine einwöchige Frist als Obergrenze festgelegt“. Im Anlassfall langte die Schubhaftbeschwerde am 15. 10. 2019
+* **VfGH E4272/2019** (ECLI:AT:VFGH:2020:E4272.2019, 26. 6. 2020, Volltext im RIS gelesen): »Die gemäß Art6 Abs1 letzter Satz PersFrSchG gebotene Frist von einer Woche ist grundsätzlich ab dem Einlangen einer Beschwerde bei der zuständigen Behörde zu berechnen«; der Verfassungsgesetzgeber habe »unabhängig von behördeninternen Vorgängen eine einwöchige Frist als Obergrenze festgelegt«. Im Anlassfall langte die Schubhaftbeschwerde am 15. 10. 2019
   um 18:04 Uhr beim Bundesverwaltungsgericht ein, die Frist endete am 22. 10. 2019, die Entscheidung am 23. 10. 2019 war verspätet und verletzte das Recht auf persönliche Freiheit (Praxisfall 20,
   `Praxisfaelle.SchubhaftWochenfrist`). `art6_obergrenze` und `pruefeArt6` rechnen so.
-* **OGH RS0112353** (ECLI:AT:OGH0002:1999:RS0112353): „Die im [...] Art 6 Abs 1 PersFrschG verfassungsrechtlich verankerte Frist von einer Woche gilt nur für die erstmalige Überprüfung der Rechtmäßigkeit des
-  Freiheitsentzuges durch ein Gericht oder durch eine unabhängige Behörde. Für die weitere Anhaltung von unbestimmter Dauer verlangt Art 6 Abs 2 PersFrschG hingegen nur deren Überprüfung in angemessenen Abständen“
+* **OGH RS0112353** (ECLI:AT:OGH0002:1999:RS0112353): »Die im [...] Art 6 Abs 1 PersFrschG verfassungsrechtlich verankerte Frist von einer Woche gilt nur für die erstmalige Überprüfung der Rechtmäßigkeit des
+  Freiheitsentzuges durch ein Gericht oder durch eine unabhängige Behörde. Für die weitere Anhaltung von unbestimmter Dauer verlangt Art 6 Abs 2 PersFrschG hingegen nur deren Überprüfung in angemessenen Abständen«
   (`Ueberpruefung.erstmalig`, `PruefungErgebnis.folgepruefung`).
 * **VfGH G164/2020 ua** (ECLI:AT:VFGH:2020:G164.2020, 7. 10. 2020): Der Freiheitsentzug könne unverhältnismäßig werden, wenn er eine Höchstdauer überschreitet (`PersFrBVG.Katalog`); Art 5 Abs 2 verlangt
   gelindere Mittel, wenn sie ausreichen (`Freilassung.gelindereMittelReichen`).
