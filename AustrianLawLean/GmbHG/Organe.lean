@@ -64,7 +64,10 @@ konkrete Straftat zum Katalog des § 15 Abs 1a gehört, ist ein Parameter. Die g
 steht in `GmbHG.Geschaeftsfuehrer15`; sie weicht am Jahrestag der Rechtskraft (dort `offen`), bei § 15
 Abs 1b (ausländische Verurteilung, dort eine eigene Wertung) und bei der Eignung (dort ‚nicht geregelt‘
 statt `true`) ab (Satz `organe_abgleich15`). Ob eine Entscheidung auf
-„angemessener Information“ beruht, ist ein Parameter (unbestimmter Rechtsbegriff).
+„angemessener Information“ beruht und ob der Geschäftsführer annehmen darf, „zum Wohle der
+Gesellschaft zu handeln“, sind Parameter (unbestimmte Rechtsbegriffe); der sichere Hafen verlangt alle
+drei Merkmale des § 25 Abs 1a. Die genauere Fassung mit Wertungen steht in
+`Haftung25.sorgfaltsgemaess25` (Satz `Haftung25.organe_abgleich_hafen25`, für alle Eingaben gleich).
 
 ## Nicht modelliert
 
@@ -142,8 +145,9 @@ def aussenWirksam (_beschraenkungVerletzt : Bool) : Bool := true
 /-- Handlungen eines Geschäftsführers, soweit § 25 sie unterscheidet. -/
 inductive Handlung where
   /-- Unternehmerische Entscheidung (§ 25 Abs 1a): `sachfremd`: von sachfremden Interessen geleitet;
-      `angemesseneInfo`: auf angemessener Informationsgrundlage. -/
-  | unternehmerischeEntscheidung (sachfremd angemesseneInfo : Bool)
+      `angemesseneInfo`: auf angemessener Informationsgrundlage; `zumWohl`: darf auf dieser Grundlage
+      annehmen, zum Wohle der Gesellschaft zu handeln. -/
+  | unternehmerischeEntscheidung (sachfremd angemesseneInfo zumWohl : Bool)
   /-- Vermögensverteilung entgegen Gesetz oder Gesellschaftsvertrag (§ 25 Abs 3 Z 1). -/
   | ausschuettungEntgegenGesetz
   /-- Zahlung nach Eintritt der materiellen Insolvenz (§ 25 Abs 3 Z 2 mit OGH RS0131905);
@@ -168,8 +172,8 @@ inductive Sorgfalt where
 /-- Sorgfaltsbefund nach § 25. Der sichere Hafen des Abs 1a sagt nie „pflichtwidrig“, sondern nur
     „jedenfalls sorgfaltsgemäß“; sonst bleibt die Frage offen. -/
 def sorgfalt : Handlung → Sorgfalt
-  | .unternehmerischeEntscheidung sachfremd info =>
-      if !sachfremd && info then .jedenfallsSorgfaltsgemaess else .offenNachAbs1
+  | .unternehmerischeEntscheidung sachfremd info zumWohl =>
+      if !sachfremd && info && zumWohl then .jedenfallsSorgfaltsgemaess else .offenNachAbs1
   | .ausschuettungEntgegenGesetz => .ersatzpflichtig
   | .zahlungNachInsolvenzreife ausnahme => if ausnahme then .nichtErsatzpflichtig else .ersatzpflichtig
 
@@ -218,9 +222,10 @@ theorem ausschuettung_nie_sorgfaltsgemaess :
     sorgfalt .ausschuettungEntgegenGesetz = .ersatzpflichtig ∧
     sorgfalt (.zahlungNachInsolvenzreife false) = .ersatzpflichtig ∧
     sorgfalt (.zahlungNachInsolvenzreife true) = .nichtErsatzpflichtig ∧
-    sorgfalt (.unternehmerischeEntscheidung false true) = .jedenfallsSorgfaltsgemaess ∧
-    sorgfalt (.unternehmerischeEntscheidung true true) = .offenNachAbs1 ∧
-    sorgfalt (.unternehmerischeEntscheidung false false) = .offenNachAbs1 := by
+    sorgfalt (.unternehmerischeEntscheidung false true true) = .jedenfallsSorgfaltsgemaess ∧
+    sorgfalt (.unternehmerischeEntscheidung true true true) = .offenNachAbs1 ∧
+    sorgfalt (.unternehmerischeEntscheidung false false true) = .offenNachAbs1 ∧
+    sorgfalt (.unternehmerischeEntscheidung false true false) = .offenNachAbs1 := by
   decide
 
 end AustrianLawLean.GmbHG.Organe
