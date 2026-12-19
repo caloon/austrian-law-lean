@@ -28,7 +28,7 @@ Alle Absätze und Sätze sind zugeordnet. Das hat `tools/stellen.py --streng` na
 |---|---|---|---|---|---|---|
 | `Stammeinlagen61` | §§ 61, 63 bis 65 | 13/13 | 16/16 | 25 | 3 | 22 |
 | `Kaduzierung66` | §§ 66 bis 71 | 16/16 | 26/26 | 31 | 2 | 22 |
-| `Nachschuesse72` | §§ 72 bis 74 | 11/11 | 11/11 | 22 | 1 | 20 |
+| `Nachschuesse72` | §§ 72 bis 74 | 11/11 | 11/11 | 24 | 1 | 20 |
 | `Geschaeftsanteile75` | §§ 75 bis 78 | 11/11 | 19/19 | 28 | 5 | 30 |
 | `Teilung79` | §§ 79 bis 81 (mit § 65 AktG) | 7/7 | 11/11 | 15 | 3 | 16 |
 | `Kapitalerhaltung82` | §§ 82, 83 | 10/10 | 11/11 | 27 | 4 | 14 |
@@ -99,7 +99,7 @@ Es gibt 18 Spannungen, je mit `Art`, Wortlaut, Rechtsprechung, Modell und unters
   * Die Rückzahlung nach § 74 rechnet über `Kapitalerhaltung82` (Rückersatz und Ausfallhaftung nach § 83), den Gläubigeraufruf wie § 55 über `Kapitalherabsetzung54` und die Haftung der Geschäftsführer über `Haftung25.ersatzpflichtZ1_25`.
 * **Mutation von Teil B nachgeholt:** Die Läufe von Teil B waren abgebrochen. Der Hauptagent hat sie mit `-j 2` nachgeholt (`~/scratch/mut/gmbhg-p4/`). Danach hat Teil B die Überlebenden behandelt, dabei kamen zwei Modellierungsfehler heraus:
   * `verweisung73` unterschied zwischen §§ 66 bis 69 nicht, darum war der übergebene Paragraph wirkungslos. Die Bausteine rechnen jetzt unmittelbar mit `anwendbar73`. `verweisung73` zeigt nur noch, dass §§ 70 und 71 nicht verwiesen sind.
-  * `verbot82` gab immer das Ergebnis des Wortlauts, darum war ein Parameter tot. Die Definition ist gestrichen. Statt ihrer zeigt `verbot82_abweichung_offen`: Wo Wortlaut und Rechtsprechung auseinandergehen, ist das Ergebnis `offen`.
+  * Die Zusammenfassung beider Sichten ‚verbot82‘ gab immer das Ergebnis des Wortlauts, darum war ein Argument tot. Nur diese Zusammenfassung ist gestrichen; die Regel rechnet weiter `verbotNach82` je Sicht. `verbot82_abweichung_offen` zeigt: Wo Wortlaut und Rechtsprechung auseinandergehen, ist das Ergebnis `offen`.
 * **Stand:**
   * `integrieren.py --eintraege` über die sechs Module: 22 Bestimmungen, 18 neu. Danach `ris.py stand --hash-nachtragen --gesetz GmbHG`: 18 neu, 0 Fehler.
   * In `stand/AktG-10002070.json` ist § 65 AktG (`NOR40167747`) als Verweisziel des § 81 Satz 3 neu. Angelegt ist er mit `integrieren.stand_mergen`, der Hash kam über `ris.py stand --hash-nachtragen --gesetz AktG`: 1 neu, 0 Fehler.
@@ -152,7 +152,7 @@ Für jede Abweichung gibt es einen Satz und einen Befund im Kopf. Kein älteres 
   * In `Nachschuesse72` sind die übrigen nicht gleichwertigen Überlebenden durch neue Teilsätze getötet. Betroffen waren `einforderungBeide72`, `verlust73`, `haftungsbetrag73`, `innerhalbDerGrenze74` (`<`/`≤`) und `pflichtZumPassivposten74`.
 * **Handmutanten:** Es gibt Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten, alle getötet. Die Kopien liegen unter `~/scratch/gmbhg/tmp-*/`, nicht im Repository.
 * **Nicht neu gelaufen:**
-  * Nach dem Streichen von `verbot82` ist `Kapitalerhaltung82` nicht neu gelaufen; die Änderung entfernt nur eine Definition.
+  * Nach dem Streichen der Zusammenfassung ‚verbot82‘ ist `Kapitalerhaltung82` nicht neu gelaufen; die Änderung entfernt nur eine Definition.
   * Für die geänderten Bausteine des § 73 lief nur der `--def`-Nachlauf.
 
 ## Einzelprüfungen (kein Gate)
@@ -171,14 +171,46 @@ Für jede Abweichung gibt es einen Satz und einen Befund im Kopf. Kein älteres 
 
   `PLAN.md` ist nicht angefasst.
 
+## Review und Fix
+
+Das Review zu PR #1181 (Head `f21c9191`) steht in `reviews/2026-12-19-gmbhg-paket-4-review.md`. Vor dem Fix ist `origin/main` (`5dd27c2e`, nur `tools/rechtsprechung.py` und `tools/zitate.py`) hineingemergt.
+
+| Punkt | Befund | Fix |
+|---|---|---|
+| 1 | § 82 Abs 1: Mit besonderer Bestimmung gab `anspruchAufGewinnanteil82` immer ‚nicht geregelt‘. | Auch mit besonderer Bestimmung ist ein Begehren über `verteilbar` `ausgeschlossen`; nur innerhalb bleibt das Verhältnis (Abs 2) ‚nicht geregelt‘. Zwei neue Beispiele an der Grenze. |
+| 2 | § 73 Abs 1: Eine später getroffene andere Bestimmung gab `offen`. | `Lesart73` mit `wortlaut` (`besteht`) und `vertragsaenderungGehtVor` (‚nicht geregelt‘), `anwendbarNach73` rechnet je Lesart, `anwendbar73` ist der Wortlaut. Satz `lesarten73_abweichung`: Die Lesarten weichen nur bei der späteren Bestimmung ab. |
+| 3 | `verweisung73` wurde von keinem Baustein benutzt. | Die Bausteine rechnen wieder über `verweisung73 b` mit ihrem Paragraphen (§ 66: `androhung73`, `ausschluss73`; § 67: `haftungDesVormanns73`; § 68: `verkauf73`; § 69: `verlust73`). Satz `verweisung73_umfang`: §§ 66 bis 69 wie `anwendbar73 b`, §§ 70 und 71 ‚nicht geregelt‘. |
+| 4 | `personen80` war ein Zählsatz ohne Rechtsfolge. | Gestrichen. `mitberechtigte80_und_gruendung` rechnet jetzt mit `rechtsausuebung80` (Grenze bei 72 Personen). |
+| 5 | Prosa: ‚nur zum Bilanzwert‘ (§ 68 Abs 2) und fehlende NOR-Nummern hinter Wortlaut-Zitaten. | ‚nur‘ entfernt. NOR-Nummern an allen `**Wortlaut:**`-Zeilen in `Geschaeftsanteile75` (5) und `Teilung79` (3) ergänzt, nicht nur an der genannten Stelle. |
+| 6 | Bericht und Kopf sprachen von ‚`verbot82` gestrichen‘. | Richtiggestellt: Gestrichen ist nur die damalige Zusammenfassung beider Sichten ‚verbot82‘; die Regel `verbotNach82` bleibt. |
+
+Mutation nach dem Fix, `-j 2`, nur `--def` über die geänderten Definitionen:
+
+| Modul | Mutanten | gültig | getötet | überlebt | ungültig |
+|---|---|---|---|---|---|
+| `Kapitalerhaltung82` (`anspruchAufGewinnanteil82`) | 11 | 9 | 9 | 0 | 2 |
+| `Nachschuesse72` (Definitionen zu § 73) | 14 | 11 | 6 | 5 | 3 |
+
+Die fünf Überlebenden in `Nachschuesse72` sind gleichwertig: vier Paragraphentausche innerhalb der §§ 66 bis 69 (`verweisung73` gibt für alle vier dasselbe) und die vertauschten Argumente von `anwenden73` in `verkauf73` (bereits im Kopf begründet). Drei Handmutanten (Tausch auf § 70 oder § 71, `offen` für die spätere Bestimmung im Wortlaut) sind getötet. Die Kopien liegen unter `~/scratch/gmbhg/tmp-review4/`.
+
+Prüfungen nach dem Fix:
+
+* `lake build` der geänderten Module sowie `lake build AustrianLawLean` (5795 Jobs) waren erfolgreich.
+* `stellen --streng`: 68/68 Absätze, 94/94 Sätze, 0 Fehler, 0 Warnungen.
+* `zitate` ist OK, `check_sources` endet mit Exit 0, `richtlinien_gate` meldet 0 Fehler.
+* `module_erzeugen --pruefen` ist OK.
+* Die Linkprüfung endet mit Exit 0; die eine Warnung betrifft BPGG (Bestand).
+* `hinweise`: 0 Fehler, 0 Hinweise, 158 Rechtssatz-Zitate geprüft.
+
 ## Offen und nicht geprüft
 
 * **Gate und Vollbau sind nicht gelaufen** (nicht verlangt). `verify/zitate_gate.py` ist ebenfalls nicht gelaufen, weil der RIS-Zwischenspeicher des Klons unvollständig ist.
-* **Kein Mensch hat den Inhalt geprüft, und es gab kein unabhängiges Review.** Der Hauptagent hat die Berichte der Teil-Agenten und die Prüfungen durchgesehen, die Module aber nicht Zeile für Zeile gegen den Text gelesen.
+* **Kein Mensch hat den Inhalt geprüft.** Der Hauptagent des Pakets hat die Berichte der Teil-Agenten und die Prüfungen durchgesehen, die Module aber nicht Zeile für Zeile gegen den Text gelesen. Das unabhängige Review des Projekt-Hauptagenten (`reviews/2026-12-19-gmbhg-paket-4-review.md`) ist ebenfalls maschinell; seine Befunde sind im Abschnitt „Review und Fix“ behandelt.
 * **Lesarten, die als Annahme im Kopf stehen:**
   * Folge einer zu kurzen Nachfrist (§ 66).
   * Beginn des Monats nach § 68 Abs 2.
   * § 73 verweist nur auf §§ 66 bis 69; die Preisgabe kennt der Text nicht.
+  * Eine später getroffene andere Bestimmung (§ 73 Abs 1): Wortlaut `besteht`, die Gegenlesart ‚Vertragsänderung geht vor‘ als eigene Sicht (`Lesart73`).
   * Welche Teile des § 65 AktG § 81 Satz 3 anwendet.
   * Mindestzahlung je Teil bei der Teilung (§ 79 Abs 4).
   * Der wirksame Ausschluss als Voraussetzung des § 68 Abs 1, angelehnt an RS0111451.

@@ -120,7 +120,7 @@ Das Modul `Kapitalerhaltung82` bildet §§ 82 und 83 in Definitionen und Sätzen
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1` (voller Lauf): 107 Mutanten, 87 gültig, 78 getötet, 9 überlebt, 20 ungültig. Zwei Überlebende sind mit neuen Teilsätzen getötet: `uebertrag82` mit `≤` statt `<` (`verteilbar82_beispiele`, ausgeschlossen gleich Bilanzgewinn) und `ausfallhaftung83` mit `ja` für einen offenen Rückersatz (`abgang83_beispiele`). Nachlauf mit `-j 2` über `uebertrag82`, `ausfallhaftung83` und `verbot82`: 19 Mutanten, 17 gültig, 14 getötet, 3 überlebt, 2 ungültig. `verbot82` (beide Sichten zusammen) ergab für alle Eingaben das Ergebnis des Wortlauts, sein Parameter `fremdvergleichGedeckt` wirkte nicht: Die Definition ist gestrichen, an ihrer Stelle zeigt `verbot82_abweichung_offen`, dass der Wortlaut dort `offen` ist, wo die Sichten abweichen. Damit entfallen zwei der Überlebenden.
+`tools/mutiere.py` mit `-j 1` (voller Lauf): 107 Mutanten, 87 gültig, 78 getötet, 9 überlebt, 20 ungültig. Zwei Überlebende sind mit neuen Teilsätzen getötet: `uebertrag82` mit `≤` statt `<` (`verteilbar82_beispiele`, ausgeschlossen gleich Bilanzgewinn) und `ausfallhaftung83` mit `ja` für einen offenen Rückersatz (`abgang83_beispiele`). Nachlauf mit `-j 2` über `uebertrag82`, `ausfallhaftung83` und die damalige Zusammenfassung beider Sichten ‚verbot82‘: 19 Mutanten, 17 gültig, 14 getötet, 3 überlebt, 2 ungültig. Diese Zusammenfassung ergab für alle Eingaben das Ergebnis des Wortlauts, ihr Argument für den Fremdvergleich wirkte nicht; sie ist gestrichen. Die Regel selbst bleibt: `verbotNach82` rechnet das Verbot je Sicht (Wortlaut und Rechtsprechung), und `verbot82_abweichung_offen` zeigt, dass der Wortlaut dort `offen` ist, wo die Sichten abweichen. Damit entfallen zwei der Überlebenden. Nachlauf nach dem Review mit `-j 2` über `anspruchAufGewinnanteil82` (Grenze des Abs 1 auch bei besonderer Bestimmung): 11 Mutanten, 9 gültig, 9 getötet, 0 überlebt, 2 ungültig.
 
 Gleichwertig und deshalb überlebend (Kleene-‚und‘ und ‚oder‘ sind kommutativ und assoziativ): vertauschte Glieder in `abs5_82`, `verbotNach82` (Rechtsprechung), `rueckersatz83` (Reihenfolge der drei Verstöße), `rueckgabeDritter83` und `ausfallhaftung83` (im vollen Lauf und im Nachlauf).
 
@@ -232,12 +232,12 @@ def anteil82 (betrag eingezahlt summeEingezahlt : Nat) : Option Nat :=
   if summeEingezahlt = 0 ∨ summeEingezahlt < eingezahlt then none
   else some (betrag * eingezahlt / summeEingezahlt)
 
-/-- **§ 82 Abs 1 und 2 (Anspruch auf den Anteil):** Hat der Gesellschafter Anspruch auf den begehrten Betrag? ‚In Ermangelung besonderer Bestimmungen des Gesellschaftsvertrages‘ nach dem Verhältnis der eingezahlten Stammeinlagen (Kreuzmultiplikation ohne Rundung): innerhalb `besteht`, darüber `ausgeschlossen` (Abs 1: ‚nur Anspruch auf den … Bilanzgewinn‘, und Abs 2 teilt ihn). Mit besonderer Bestimmung im Vertrag sagt Abs 2 nichts (‚nicht geregelt‘). Keine eingezahlten Stammeinlagen oder eine eigene über der Summe: `none`.
+/-- **§ 82 Abs 1 und 2 (Anspruch auf den Anteil):** Hat der Gesellschafter Anspruch auf den begehrten Betrag? ‚In Ermangelung besonderer Bestimmungen des Gesellschaftsvertrages‘ nach dem Verhältnis der eingezahlten Stammeinlagen (Kreuzmultiplikation ohne Rundung): innerhalb `besteht`, darüber `ausgeschlossen` (Abs 1: ‚nur Anspruch auf den … Bilanzgewinn‘, und Abs 2 teilt ihn). Mit besonderer Bestimmung im Vertrag sagt Abs 2 nichts; Abs 1 begrenzt aber jeden Anspruch auf den ganzen verteilbaren Betrag: darüber `ausgeschlossen`, innerhalb ‚nicht geregelt‘ (den Anteil bestimmt der Vertrag). Keine eingezahlten Stammeinlagen oder eine eigene über der Summe: `none`.
     * @key p82/abs1
     * @key p82/abs2 -/
 def anspruchAufGewinnanteil82 (besondereBestimmung : Bool) (verteilbar eingezahlt summeEingezahlt begehrt : Nat) : Option Ausgang :=
   if summeEingezahlt = 0 ∨ summeEingezahlt < eingezahlt then none
-  else if besondereBestimmung then some .nichtGeregelt
+  else if besondereBestimmung then some (if begehrt ≤ verteilbar then .nichtGeregelt else .ausgeschlossen)
   else some (if begehrt * summeEingezahlt ≤ verteilbar * eingezahlt then .besteht else .ausgeschlossen)
 
 /-! ## Zinsen und Vergütung (§ 82 Abs 3 und 4) -/
@@ -426,6 +426,8 @@ theorem gewinnanteil82_grenze :
     anspruchAufGewinnanteil82 false 1000000 70000 100000 700000 = some .besteht ∧
     anspruchAufGewinnanteil82 false 1000000 70000 100000 700001 = some .ausgeschlossen ∧
     anspruchAufGewinnanteil82 true 1000000 70000 100000 700001 = some .nichtGeregelt ∧
+    anspruchAufGewinnanteil82 true 1000000 70000 100000 1000000 = some .nichtGeregelt ∧
+    anspruchAufGewinnanteil82 true 1000000 70000 100000 1000001 = some .ausgeschlossen ∧
     anspruchAufGewinnanteil82 false 1000000 0 0 0 = none ∧
     anspruchAufGewinnanteil82 false 1000000 100001 100000 0 = none ∧
     anteil82 1000000 70000 100000 = some 700000 ∧ anteil82 100 1 3 = some 33 ∧

@@ -69,7 +69,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text: § 72 (9 Treffer, alle gelesen
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Beschränkung nicht nach dem Verhältnis (§ 72 Abs 2):** Wirkungslos ist die Bestimmung ‚ohne diese Beschränkung‘. Ob eine Beschränkung, die nicht nach dem Verhältnis der Stammeinlagen bemessen ist, die ganze Bestimmung wirkungslos macht oder nur nach Abs 3 im Verhältnis zu leisten ist, sagt der Text nicht: `offen` (`bestimmungWirksam72`).
-* **Spätere andere Bestimmung (§ 73 Abs 1):** Die Kaduzierung gilt, ‚wenn nicht gleichzeitig mit der Festsetzung der Nachschußpflicht‘ etwas anderes bestimmt ist. Ob eine später durch Vertragsänderung getroffene andere Bestimmung genügt, sagt der Text nicht: `offen` (`anwendbar73`).
+* **Spätere andere Bestimmung (§ 73 Abs 1):** Die Kaduzierung gilt, ‚wenn nicht gleichzeitig mit der Festsetzung der Nachschußpflicht‘ etwas anderes bestimmt ist. Der Wortlaut nimmt nur die gleichzeitig getroffene andere Bestimmung aus; eine später durch Vertragsänderung getroffene lässt den Verweis nach dem Wortlaut anwendbar (`anwendbar73`: `besteht`, Hauptlesart). Die Gegenlesart, nach der die spätere Vertragsänderung vorgeht (§ 49 erlaubt die Änderung des Vertrags), rechnet `anwendbarNach73` mit `Lesart73.vertragsaenderungGehtVor`; die beiden Lesarten weichen nur bei der späteren Bestimmung ab (`lesarten73_abweichung`).
 * **Verweis nur auf §§ 66 bis 69 (§ 73 Abs 1):** Die Ausfallhaftung der übrigen Gesellschafter (§ 70) und das Erlassverbot (§ 71) sind nicht genannt: § 73 macht sie nicht anwendbar (‚nicht geregelt‘, `verweisung73`). Eine Preisgabe des Geschäftsanteils kennt der österreichische Text nicht.
 * **‚in der im § 55 bestimmten Art veröffentlicht‘ (§ 74 Abs 2):** Ob nur die Veröffentlichung in den Bekanntmachungsblättern gemeint ist oder auch die Verständigung bekannter Gläubiger und der Inhalt nach § 55 Abs 2 Satz 2, sagt der Text nicht (`veroeffentlichtWie55_74`).
 * **Ende der drei Monate (§ 74 Abs 2):** ‚nicht vor Ablauf‘ ist eine Wartefrist für die Gesellschaft; ob ein Ende an einem freien Tag verschoben wird, sagt der Text nicht: zwischen keiner Verschiebung und Art 5 EuFrÜb (`sperrfristEnde74`). Weiter offen als die Meldefrist des § 55 Abs 2, die § 56 Abs 1 abwartet (`sperrfrist74_und_55`).
@@ -82,7 +82,7 @@ Das Modul `Nachschuesse72` bildet §§ 72 bis 74 in Definitionen und Sätzen ab;
 
 * **Abgleich mit `GmbHG.Vertragsaenderung49` (`einfuehrung72_nie_offen`, `einfuehrung72_beispiele`):** Weil nach § 72 Abs 3 sämtliche Gesellschafter nachschusspflichtig sind, sind alle Gesellschafter von der Einführung betroffen; dann stimmen Wortlaut (alle Betroffenen) und Rechtsprechung (RS0128294: alle Gesellschafter) in `Vertragsaenderung49.zustimmung50` für alle Zahlen überein, das Ergebnis ist nie `offen`. Nur wenn weniger Gesellschafter betroffen wären als es gibt, weichen die Sichten ab.
 * **Abgleich mit `GmbHG.Stammeinlagen61` (`nachschusspflicht72_wie_63`, `nachschusspflicht72_und_63`):** Für alle Beträge rechnet die Pflicht nach § 72 Abs 3 wie die Einforderung nach § 63 Abs 2 ohne andere Bestimmung, wenn die Stammeinlagen den Bareinlagen gleichen. Abweichung bei Sacheinlagen: § 63 verteilt nach den Bareinlagen, § 72 nach den Stammeinlagen.
-* **Abgleich mit `GmbHG.Kaduzierung66` (`ausschluss73_wie_66`, `androhung73_wie_66`, `verweisung73_beispiele`):** Ohne andere Bestimmung im Vertrag rechnet der Ausschluss wegen eines säumigen Nachschusses für alle Verfahren und Tage wie § 66 (auch die Monatsfrist, RS0059920). Mit gleichzeitig getroffener anderer Bestimmung ‚nicht geregelt‘, mit späterer `offen`. §§ 70 und 71 sind nicht verwiesen.
+* **Abgleich mit `GmbHG.Kaduzierung66` (`ausschluss73_wie_66`, `androhung73_wie_66`, `verweisung73_beispiele`):** Ohne andere Bestimmung im Vertrag rechnet der Ausschluss wegen eines säumigen Nachschusses für alle Verfahren und Tage wie § 66 (auch die Monatsfrist, RS0059920). Mit gleichzeitig getroffener anderer Bestimmung ‚nicht geregelt‘, mit späterer nach dem Wortlaut wie ohne (die Gegenlesart in `lesarten73_abweichung`). §§ 70 und 71 sind nicht verwiesen (`verweisung73_umfang`).
 * **Abgleich mit `GmbHG.Kapitalherabsetzung54` (`sperrfrist74_und_55`, `passivposten74_wie_58`):** Veröffentlichung am 8. 9. 2026: Die Meldefrist des § 55 endet am 9. 12. 2026 (Feiertag am 8. 12. verschoben), die Sperrfrist des § 74 im offenen Rahmen am 8. oder 9. 12.; Rückzahlung am 9. 12. `offen`, am 10. 12. zulässig, wo § 56 die Anmeldung ab dem 10. 12. zulässt. Der Passivposten des § 74 Abs 6 entspricht dem des § 58 Satz 2 für einen einzigen Betrag.
 * **Abgleich mit `GmbHG.Kapitalerhaltung82` und `GmbHG.Haftung25` (`haftung74_beispiele`, `empfaenger74_wie_83`):** Eine Rückzahlung ohne Beobachtung der Abs 1 bis 3 verpflichtet den Empfänger zum Rückersatz wie § 83 Abs 1 (ein Nachschuss ist kein Gewinnanteil, der Schutz des guten Glaubens greift nicht), die Geschäftsführer nach § 25 Abs 3 Z 1 (Rückgabe von Nachschüssen), die übrigen Gesellschafter nach § 83 Abs 2. Eine zulässige Rückzahlung löst keine Haftung aus.
 * **Rückzahlung (`rueckzahlung74_feiertag`, `rueckzahlung74_samstag`, `rueckzahlung74_beispiele`):** Eingezahlt 20 000 Euro, zur Deckung erforderlich 5 000 Euro: bis 15 000 Euro rückzahlbar. Veröffentlichung am 8. 9. 2026: Rückzahlung am 8. 12. zu früh, am 9. 12. `offen`, am 10. 12. zulässig. Veröffentlichung am 5. 9. 2026 (Ende am Samstag, 5. 12.): am 6. und 7. 12. `offen`, am 8. 12. zulässig.
@@ -95,7 +95,7 @@ Das Modul `Nachschuesse72` bildet §§ 72 bis 74 in Definitionen und Sätzen ab;
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 2` (voller Lauf): 101 Mutanten, 82 gültig, 64 getötet, 18 überlebt, 19 ungültig. Vier Überlebende ersetzten in `androhung73`, `ausschluss73`, `haftungDesVormanns73` und `verkauf73` den Paragraphen des Verweises: `verweisung73` unterscheidet zwischen §§ 66 bis 69 nicht, der Paragraph war ohne Wirkung. Die Bausteine rechnen jetzt unmittelbar mit `anwendbar73`; `verweisung73` bleibt nur für den Umfang (§§ 70 und 71 nicht verwiesen). Mit neuen Teilsätzen getötet: vertauschte Wertungen in `einforderungBeide72` (2, `einforderung72_wortlaut_und_rechtsprechung`), vertauschte Argumente von `anwenden73` in `verlust73` (`verweisung73_beispiele`), vertauschte Zinsen und Erlangtes in `haftungsbetrag73` (`vormann73_grenze`), `≤` statt `<` in `innerhalbDerGrenze74` und `1` statt `0` in `pflichtZumPassivposten74` (`grenze74_passivposten74_beispiele`). Nachlauf mit `-j 2` über die geänderten oder neu gebundenen Definitionen: 21 Mutanten, 17 gültig, 16 getötet, 1 überlebt, 4 ungültig.
+`tools/mutiere.py` mit `-j 2` (voller Lauf): 101 Mutanten, 82 gültig, 64 getötet, 18 überlebt, 19 ungültig. Vier Überlebende ersetzten in `androhung73`, `ausschluss73`, `haftungDesVormanns73` und `verkauf73` den Paragraphen des Verweises: `verweisung73` unterscheidet zwischen §§ 66 bis 69 nicht, der Paragraph war ohne Wirkung. Die Bausteine rechneten danach unmittelbar mit `anwendbar73`. Nach dem Review rechnen sie wieder über `verweisung73` mit ihrem Paragraphen, damit der Umfang des Verweises Teil der Rechnung ist (`verweisung73_umfang`); ein Tausch zwischen §§ 66 bis 69 ist dabei gleichwertig, ein Tausch auf § 70 oder § 71 nicht. Mit neuen Teilsätzen getötet: vertauschte Wertungen in `einforderungBeide72` (2, `einforderung72_wortlaut_und_rechtsprechung`), vertauschte Argumente von `anwenden73` in `verlust73` (`verweisung73_beispiele`), vertauschte Zinsen und Erlangtes in `haftungsbetrag73` (`vormann73_grenze`), `≤` statt `<` in `innerhalbDerGrenze74` und `1` statt `0` in `pflichtZumPassivposten74` (`grenze74_passivposten74_beispiele`). Nachlauf mit `-j 2` über die geänderten oder neu gebundenen Definitionen: 21 Mutanten, 17 gültig, 16 getötet, 1 überlebt, 4 ungültig.
 
 Gleichwertig und deshalb überlebend:
 * `verkauf73` mit vertauschten Argumenten von `anwenden73`: Ohne `ausgeschlossen` ist `anwenden73` symmetrisch, und `Kaduzierung66.verkaufMoeglich68` gibt nie `ausgeschlossen`.
@@ -106,6 +106,8 @@ Gleichwertig und deshalb überlebend:
 * `haftungDerUebrigen74` mit der Haftung der Geschäftsführer statt des Empfängers: beide sind für alle Eingaben gleich (`empfaenger74_wie_83`).
 
 Handmutanten für `ausschluss73`, das nach der Änderung keinen gültigen Werkzeug-Mutanten hat (Kopien unter `~/scratch/gmbhg/tmp-Nachschuesse72/`), beide getötet: `anwendbar73 .keine` statt `anwendbar73 b` (`verweisung73_beispiele`) und ein fester Verweis ‚nicht geregelt‘ (`ausschluss73_wie_66`, `verweisung73_beispiele`).
+
+Nachlauf nach dem Review mit `-j 2` über die Definitionen zu § 73 (`anwendbarNach73`, `anwendbar73`, `verweisung73` und die Bausteine): 14 Mutanten, 11 gültig, 6 getötet, 5 überlebt, 3 ungültig. Vier Überlebende tauschen in `androhung73`, `ausschluss73`, `haftungDesVormanns73` und `verkauf73` den Paragraphen innerhalb der §§ 66 bis 69 (gleichwertig, siehe oben); der fünfte vertauscht in `verkauf73` die Argumente von `anwenden73` (gleichwertig, siehe oben). Handmutanten dazu (Kopien unter `~/scratch/gmbhg/tmp-review4/`), alle getötet: `ausschluss73` mit Verweis auf § 70 (`ausschluss73_wie_66`) und `verkauf73` mit Verweis auf § 71 (`verweisung73_beispiele`), `anwendbarNach73 .wortlaut .spaeter` mit `offen` statt `besteht` (`verweisung73_beispiele`).
 
 ## Nicht modelliert
 
@@ -220,12 +222,27 @@ inductive AndereBestimmung73 where
   | spaeter
   deriving DecidableEq, Repr
 
-/-- **§ 73 Abs 1 (Vorbehalt):** Finden die Vorschriften der §§ 66 bis 69 Anwendung? Ohne andere Bestimmung `besteht`; mit gleichzeitig getroffener anderer Bestimmung sagt § 73 nichts (‚nicht geregelt‘: es gilt die Bestimmung des Vertrags); mit später getroffener `offen` (Wortlautfrage).
+/-- Lesart des Vorbehalts in § 73 Abs 1 für eine später getroffene andere Bestimmung. -/
+inductive Lesart73 where
+  /-- Wortlaut: nur die gleichzeitig getroffene andere Bestimmung schließt den Verweis aus. -/
+  | wortlaut
+  /-- Gegenlesart: auch eine später durch Vertragsänderung getroffene andere Bestimmung geht vor. -/
+  | vertragsaenderungGehtVor
+  deriving DecidableEq, Repr
+
+/-- **§ 73 Abs 1 (Vorbehalt, je Lesart):** Finden die Vorschriften der §§ 66 bis 69 Anwendung? Ohne andere Bestimmung `besteht`; mit gleichzeitig getroffener anderer Bestimmung sagt § 73 nichts (‚nicht geregelt‘: es gilt die Bestimmung des Vertrags). Mit später getroffener: nach dem Wortlaut `besteht` (der Vorbehalt nennt nur die gleichzeitige), nach der Gegenlesart ‚nicht geregelt‘ wie die gleichzeitige.
     * @key p73/abs1 -/
-def anwendbar73 : AndereBestimmung73 → Ausgang
+def anwendbarNach73 (l : Lesart73) : AndereBestimmung73 → Ausgang
   | .keine => .besteht
   | .gleichzeitig => .nichtGeregelt
-  | .spaeter => .offen
+  | .spaeter => match l with
+    | .wortlaut => .besteht
+    | .vertragsaenderungGehtVor => .nichtGeregelt
+
+/-- **§ 73 Abs 1 (Vorbehalt, Hauptlesart):** nach dem Wortlaut (`anwendbarNach73 .wortlaut`).
+    * @key p73/abs1 -/
+def anwendbar73 (b : AndereBestimmung73) : Ausgang :=
+  anwendbarNach73 .wortlaut b
 
 /-- **Verweis anwenden:** Ist der Verweis anwendbar (`besteht`), gilt der ganze Zielsatz mit seinem Ergebnis; sagt § 73 nichts, ‚nicht geregelt‘; ist er `offen`, bleibt ein Zielergebnis ‚nicht geregelt‘, sonst `offen`.
     * Keine Stelle des Gesetzes; Baustein für § 73 Abs 1. -/
@@ -245,7 +262,7 @@ inductive Ziel73 where
   | p71
   deriving DecidableEq, Repr
 
-/-- **§ 73 Abs 1 (Umfang des Verweises):** Verwiesen ist auf ‚§ 66 bis 69‘: für diese gleich, wie `anwendbar73` (die Bausteine `androhung73` bis `verkauf73` rechnen deshalb unmittelbar mit `anwendbar73`); § 70 (Ausfallhaftung) und § 71 (Erlassverbot) macht § 73 nicht anwendbar (‚nicht geregelt‘).
+/-- **§ 73 Abs 1 (Umfang des Verweises):** Verwiesen ist auf ‚§ 66 bis 69‘: für diese wie `anwendbar73` (die Bausteine `androhung73` bis `verkauf73` rechnen über `verweisung73` mit ihrem Paragraphen); § 70 (Ausfallhaftung) und § 71 (Erlassverbot) macht § 73 nicht anwendbar (‚nicht geregelt‘).
     * @key p73/abs1 -/
 def verweisung73 (b : AndereBestimmung73) : Ziel73 → Ausgang
   | .p70 | .p71 => .nichtGeregelt
@@ -254,17 +271,17 @@ def verweisung73 (b : AndereBestimmung73) : Ziel73 → Ausgang
 /-- **§ 73 Abs 1 mit § 66 Abs 1:** Androhung des Ausschlusses wegen eines säumigen Nachschusses: `Kaduzierung66.androhung66`, durch den Verweis (`anwenden73`).
     * @key p73/abs1 -/
 def androhung73 (b : AndereBestimmung73) (einzahlungRechtzeitig : Wertung) (saeumige angedroht : Nat) (rekommandiert : Bool) : Option Ausgang :=
-  (Kaduzierung66.androhung66 einzahlungRechtzeitig saeumige angedroht rekommandiert).map (anwenden73 (anwendbar73 b))
+  (Kaduzierung66.androhung66 einzahlungRechtzeitig saeumige angedroht rekommandiert).map (anwenden73 (verweisung73 b .p66))
 
 /-- **§ 73 Abs 1 mit § 66 Abs 2:** Ausschluss wegen eines säumigen Nachschusses: `Kaduzierung66.ausschluss66` (auch die Monatsfrist, OGH RS0059920), durch den Verweis.
     * @key p73/abs1 -/
 def ausschluss73 (b : AndereBestimmung73) (k : Fristkalender) (v : Kaduzierung66.Verfahren66) : Option Ausgang :=
-  (Kaduzierung66.ausschluss66 k v).map (anwenden73 (anwendbar73 b))
+  (Kaduzierung66.ausschluss66 k v).map (anwenden73 (verweisung73 b .p66))
 
 /-- **§ 73 Abs 1 mit § 66 Abs 2 Satz 2 und § 69:** Verlust der Position: `Kaduzierung66.verlust66`, durch den Verweis.
     * @key p73/abs1 -/
 def verlust73 (b : AndereBestimmung73) (ausschluss : Ausgang) (p : Kaduzierung66.Position66) : Ausgang :=
-  anwenden73 (anwendbar73 b) (Kaduzierung66.verlust66 ausschluss p)
+  anwenden73 (verweisung73 b .p69) (Kaduzierung66.verlust66 ausschluss p)
 
 /-- **§ 73 Abs 1 und 2 mit § 67:** Haftet der Rechtsvorgänger für den begehrten Betrag? Nach Abs 1 wie `Kaduzierung66.haftungDesVormanns67`, durch den Verweis. Abs 2: ‚nur bis zu dem Betrage, auf den die Nachschußpflicht zur Zeit der Anmeldung seines Austrittes … beschränkt war‘ (notwendige Bedingung): über dieser Grenze `ausgeschlossen`.
     * @key p73/abs1
@@ -272,7 +289,7 @@ def verlust73 (b : AndereBestimmung73) (ausschluss : Ausgang) (p : Kaduzierung66
 def haftungDesVormanns73 (b : AndereBestimmung73) (kaduzierung : Ausgang) (imZeitraum : Wertung) (stufe : Nat)
     (beimNachfolgerNichtZuErlangen : Wertung) (grenzeBeiAnmeldungDesAustritts begehrt : Nat) : Ausgang :=
   if grenzeBeiAnmeldungDesAustritts < begehrt then .ausgeschlossen
-  else anwenden73 (anwendbar73 b) (Kaduzierung66.haftungDesVormanns67 kaduzierung imZeitraum stufe beimNachfolgerNichtZuErlangen)
+  else anwenden73 (verweisung73 b .p67) (Kaduzierung66.haftungDesVormanns67 kaduzierung imZeitraum stufe beimNachfolgerNichtZuErlangen)
 
 /-- **§ 73 Abs 2 mit § 67 Abs 1 (Betrag):** Wofür der Rechtsvorgänger höchstens haftet: der Haftungsbetrag nach `Kaduzierung66.haftungsbetrag67`, höchstens die Grenze bei Anmeldung seines Austritts. `none` wie `Kaduzierung66.haftungsbetrag67`.
     * @key p73/abs2 -/
@@ -282,7 +299,7 @@ def haftungsbetrag73 (rueckstand spaeterFaellig verzugszinsen erlangt grenzeBeiA
 /-- **§ 73 Abs 1 mit § 68 Abs 1:** Verkauf des Geschäftsanteils: `Kaduzierung66.verkaufMoeglich68`, durch den Verweis.
     * @key p73/abs1 -/
 def verkauf73 (b : AndereBestimmung73) (kaduzierung : Ausgang) (rechtsvorgaengerVorhanden : Bool) (vonRechtsvorgaengernNichtZuErlangen : Wertung) : Ausgang :=
-  anwenden73 (anwendbar73 b) (Kaduzierung66.verkaufMoeglich68 kaduzierung rechtsvorgaengerVorhanden vonRechtsvorgaengernNichtZuErlangen)
+  anwenden73 (verweisung73 b .p68) (Kaduzierung66.verkaufMoeglich68 kaduzierung rechtsvorgaengerVorhanden vonRechtsvorgaengernNichtZuErlangen)
 
 /-! ## Rückzahlung (§ 74 Abs 1 bis 3) -/
 
@@ -464,17 +481,17 @@ theorem androhung73_wie_66 (w : Wertung) (s a : Nat) (r : Bool) :
   unfold androhung73
   cases Kaduzierung66.androhung66 w s a r <;> rfl
 
-/-- **§ 73 Abs 1, Nachfrist bis zum Feiertag:** Ausschluss am 10. 12. 2026 nach dem Muster-Verfahren: ohne andere Bestimmung wirksam, mit gleichzeitiger anderer Bestimmung ‚nicht geregelt‘, mit späterer `offen`; Erklärung am 9. 12. zu früh, mit späterer anderer Bestimmung ebenfalls `offen`. Verwiesen sind §§ 66 bis 69, nicht §§ 70 und 71. -/
+/-- **§ 73 Abs 1, Nachfrist bis zum Feiertag:** Ausschluss am 10. 12. 2026 nach dem Muster-Verfahren: ohne andere Bestimmung wirksam, mit gleichzeitiger anderer Bestimmung ‚nicht geregelt‘, mit späterer nach dem Wortlaut wirksam wie ohne; Erklärung am 9. 12. zu früh, auch mit späterer anderer Bestimmung ausgeschlossen. Verwiesen sind §§ 66 bis 69, nicht §§ 70 und 71. -/
 theorem verweisung73_beispiele :
     ausschluss73 .keine (argKalender .offen) (Kaduzierung66.musterVerfahren66 (kt 2026 12 10)) = some .besteht ∧
     ausschluss73 .gleichzeitig (argKalender .offen) (Kaduzierung66.musterVerfahren66 (kt 2026 12 10)) = some .nichtGeregelt ∧
-    ausschluss73 .spaeter (argKalender .offen) (Kaduzierung66.musterVerfahren66 (kt 2026 12 10)) = some .offen ∧
+    ausschluss73 .spaeter (argKalender .offen) (Kaduzierung66.musterVerfahren66 (kt 2026 12 10)) = some .besteht ∧
     ausschluss73 .keine (argKalender .offen) (Kaduzierung66.musterVerfahren66 (kt 2026 12 9)) = some .ausgeschlossen ∧
-    ausschluss73 .spaeter (argKalender .offen) (Kaduzierung66.musterVerfahren66 (kt 2026 12 9)) = some .offen ∧
+    ausschluss73 .spaeter (argKalender .offen) (Kaduzierung66.musterVerfahren66 (kt 2026 12 9)) = some .ausgeschlossen ∧
     verweisung73 .keine .p66 = .besteht ∧ verweisung73 .keine .p69 = .besteht ∧
     verweisung73 .keine .p70 = .nichtGeregelt ∧ verweisung73 .keine .p71 = .nichtGeregelt ∧
     verlust73 .keine .besteht .geleisteteEinzahlungen = .besteht ∧ verlust73 .keine .ausgeschlossen .geleisteteEinzahlungen = .ausgeschlossen ∧ verlust73 .gleichzeitig .besteht .geleisteteEinzahlungen = .nichtGeregelt ∧
-    verkauf73 .keine .besteht false .nein = .besteht ∧ verkauf73 .spaeter .besteht false .nein = .offen ∧
+    verkauf73 .keine .besteht false .nein = .besteht ∧ verkauf73 .spaeter .besteht false .nein = .besteht ∧
     verkauf73 .spaeter .besteht true .nein = .nichtGeregelt := by decide +kernel
 
 /-- **Grenze (§ 73 Abs 2):** Grenze bei Anmeldung des Austritts 5 000 Euro: Haftung für 5 000 Euro wie § 67, für 5 000,01 Euro ausgeschlossen; der Haftungsbetrag von 6 000 Euro wird auf 5 000 Euro begrenzt. -/
@@ -572,5 +589,18 @@ theorem passivposten74_wie_58 (a p : Nat) :
     passivpostenEntspricht74 a p = Kapitalherabsetzung54.passivpostEntspricht58 p [a] := by
   simp [passivpostenEntspricht74, Kapitalherabsetzung54.passivpostEntspricht58, Kapitalherabsetzung54.passivpost58,
     Gesellschaftsvertrag4.summe6, eq_comm]
+
+/-- **§ 73 Abs 1, Lesarten (für alle Eingaben):** Die Lesarten weichen genau bei der später getroffenen anderen Bestimmung ab; dort gilt nach dem Wortlaut der Verweis (`besteht`), nach der Gegenlesart nicht (‚nicht geregelt‘). -/
+theorem lesarten73_abweichung (b : AndereBestimmung73) :
+    (anwendbarNach73 .wortlaut b ≠ anwendbarNach73 .vertragsaenderungGehtVor b ↔ b = .spaeter) ∧
+    anwendbarNach73 .wortlaut .spaeter = .besteht ∧
+    anwendbarNach73 .vertragsaenderungGehtVor .spaeter = .nichtGeregelt := by
+  cases b <;> decide
+
+/-- **§ 73 Abs 1, Umfang des Verweises (für alle Eingaben):** Für §§ 66 bis 69 gilt der Vorbehalt (`anwendbar73`), §§ 70 und 71 macht § 73 nie anwendbar. -/
+theorem verweisung73_umfang (b : AndereBestimmung73) :
+    verweisung73 b .p66 = anwendbar73 b ∧ verweisung73 b .p69 = anwendbar73 b ∧
+    verweisung73 b .p70 = .nichtGeregelt ∧ verweisung73 b .p71 = .nichtGeregelt := by
+  cases b <;> decide
 
 end AustrianLawLean.GmbHG.Nachschuesse72

@@ -76,7 +76,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (7 Tre
 ### Heilung der formlosen Verpflichtung zur Abtretung durch tatsächliche Ausführung
 **Art:** Ergänzung
 
-**Wortlaut:** § 76 Abs 2 Satz 2 GmbHG: „Der gleichen Form bedürfen Vereinbarungen über die Verpflichtung eines Gesellschafters zur künftigen Abtretung eines Geschäftsanteiles.“
+**Wortlaut:** § 76 Abs 2 Satz 2 GmbHG: „Der gleichen Form bedürfen Vereinbarungen über die Verpflichtung eines Gesellschafters zur künftigen Abtretung eines Geschäftsanteiles.“ (`NOR40233217`)
 
 **Rechtsprechung:** OGH RS0060234, Entscheidung von 1990: »Die tatsächliche Ausführung des Verpflichtungsgeschäftes setzt vor allem voraus, dass der Käufer die Mitgliedschaftsrechte bereits tatsächlich längere Zeit ausgeübt hat.«
 
@@ -85,7 +85,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (7 Tre
 ### Die Übertragung der Treugeberstellung braucht den Notariatsakt
 **Art:** Ergänzung
 
-**Wortlaut:** § 76 Abs 2 Satz 1 GmbHG: „Zur Übertragung von Geschäftsanteilen mittels Rechtsgeschäftes unter Lebenden bedarf es eines Notariatsaktes.“
+**Wortlaut:** § 76 Abs 2 Satz 1 GmbHG: „Zur Übertragung von Geschäftsanteilen mittels Rechtsgeschäftes unter Lebenden bedarf es eines Notariatsaktes.“ (`NOR40233217`)
 
 **Rechtsprechung:** OGH RS0134718, Entscheidung von 2024: »Bei treuhändig gehaltenen GmbH-Geschäftsanteilen unterliegt die Übertragung der Treugeberstellung der Formpflicht des § 76 Abs 2 GmbHG.«
 
@@ -94,7 +94,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (7 Tre
 ### Zustimmung zur Abtretung durch Beschluss mit einfacher Mehrheit
 **Art:** Ergänzung
 
-**Wortlaut:** § 76 Abs 2 Satz 3 GmbHG: „Im Gesellschaftsvertrag kann die Übertragung von weiteren Voraussetzungen, insbesondere von der Zustimmung der Gesellschaft abhängig gemacht werden.“
+**Wortlaut:** § 76 Abs 2 Satz 3 GmbHG: „Im Gesellschaftsvertrag kann die Übertragung von weiteren Voraussetzungen, insbesondere von der Zustimmung der Gesellschaft abhängig gemacht werden.“ (`NOR40233217`)
 
 **Rechtsprechung:** OGH RS0123221, Entscheidung von 2008: »Für die Zustimmung der Generalversammlung zu den Abtretungsverträgen genügt einfache Mehrheit, wenn nichts anderes im Gesellschaftsvertrag der Beklagten bestimmt ist.«
 
@@ -103,7 +103,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (7 Tre
 ### Keine gerichtliche Ersetzung der Zustimmung zur Abtretung eines Teils
 **Art:** Einschränkung
 
-**Wortlaut:** § 77 Satz 1 GmbHG: „Wenn der Gesellschaftsvertrag bestimmt, daß die Zustimmung der Gesellschaft zur Übertragung des Geschäftsanteiles notwendig ist, so kann, falls diese Zustimmung versagt wird, dem betreffenden Gesellschafter, wenn er die Stammeinlage vollständig eingezahlt hat, von dem Handelsgerichte des Sitzes der Gesellschaft die Übertragung des Geschäftsanteiles gestattet werden, wenn ausreichende Gründe für die Verweigerung der Zustimmung nicht vorliegen und wenn die Übertragung ohne Schädigung der Gesellschaft, der übrigen Gesellschafter und der Gläubiger erfolgen kann.“
+**Wortlaut:** § 77 Satz 1 GmbHG: „Wenn der Gesellschaftsvertrag bestimmt, daß die Zustimmung der Gesellschaft zur Übertragung des Geschäftsanteiles notwendig ist, so kann, falls diese Zustimmung versagt wird, dem betreffenden Gesellschafter, wenn er die Stammeinlage vollständig eingezahlt hat, von dem Handelsgerichte des Sitzes der Gesellschaft die Übertragung des Geschäftsanteiles gestattet werden, wenn ausreichende Gründe für die Verweigerung der Zustimmung nicht vorliegen und wenn die Übertragung ohne Schädigung der Gesellschaft, der übrigen Gesellschafter und der Gläubiger erfolgen kann.“ (`NOR12023076`)
 
 **Rechtsprechung:** OGH RS0060288, Entscheidung von 1974: »§ 77 GmbHG gilt nur für Übertragung, nicht aber auch für Teilung von Gesellschaftsanteilen.« OGH RS0059929, Entscheidung von 1923: »Die von der GmbH verweigerte Zustimmung zur Übertragung von Teilen von Geschäftsanteilen kann durch richterlichen Ausspruch nach § 77 GmbHG nicht ersetzt werden.«
 
@@ -112,7 +112,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (7 Tre
 ### Legitimation gegenüber der Gesellschaft vor der Eintragung und bis zur Löschung
 **Art:** Einschränkung
 
-**Wortlaut:** § 78 Abs 1 GmbHG: „Im Verhältnis zur Gesellschaft gilt nur derjenige als Gesellschafter, der im Firmenbuch als solcher aufscheint.“
+**Wortlaut:** § 78 Abs 1 GmbHG: „Im Verhältnis zur Gesellschaft gilt nur derjenige als Gesellschafter, der im Firmenbuch als solcher aufscheint.“ (`NOR12023077`)
 
 **Rechtsprechung:** OGH RS0112377, Entscheidung von 1999: »Es steht mit dem Sinn des § 78 Abs 1 GmbHG durchaus im Einklang, wenn die Gesellschaft, noch bevor der neue Gesellschafter ins Firmenbuch eingetragen ist, nach der tatsächlichen Rechtslage handelt und dem neuen Gesellschafter sein Stimmrecht in der Generalversammlung gewährt.« OGH RS0117624, Entscheidung von 2003: »Ausgeschiedene Gesellschafter sind bis zu ihrer Löschung im Firmenbuch (§ 78 Abs 1 GmbHG) befugt, bei der Generalversammlung mitzustimmen und die dort gefassten Beschlüsse gemäß § 41 GmbHG anzufechten.«
 

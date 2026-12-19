@@ -61,7 +61,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (10 Tr
 ### Zustimmung sämtlicher Gesellschafter statt Gestattung im Vertrag
 **Art:** Einschränkung
 
-**Wortlaut:** § 79 Abs 1 Satz 1 GmbHG: „Die Teilung eines Geschäftsanteiles ist, den Fall der Vererbung ausgenommen, nur zulässig, wenn im Gesellschaftsvertrage den Gesellschaftern die Abtretung von Teilen eines Geschäftsanteiles gestattet ist.“
+**Wortlaut:** § 79 Abs 1 Satz 1 GmbHG: „Die Teilung eines Geschäftsanteiles ist, den Fall der Vererbung ausgenommen, nur zulässig, wenn im Gesellschaftsvertrage den Gesellschaftern die Abtretung von Teilen eines Geschäftsanteiles gestattet ist.“ (`NOR12023078`)
 
 **Rechtsprechung:** OGH RS0135239, Entscheidung von 2024: »Stimmen sämtliche Gesellschafter einer konkreten Teilabtretung eines Geschäftsanteils zu oder wirken daran mit, führt das Fehlen einer Teilabtretungen gestattenden Bestimmung im Gesellschaftsvertrag nicht zur Unwirksamkeit dieser Teilabtretung.«
 
@@ -70,7 +70,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (10 Tr
 ### Formfreie Zustimmung zur Teilung unter Erben
 **Art:** Einschränkung
 
-**Wortlaut:** § 79 Abs 3 GmbHG: „Die Zustimmung der Gesellschaft bedarf der schriftlichen Form; sie muß die Person des Erwerbers und den Betrag der Stammeinlage bezeichnen, der von dem Erwerber übernommen wird.“
+**Wortlaut:** § 79 Abs 3 GmbHG: „Die Zustimmung der Gesellschaft bedarf der schriftlichen Form; sie muß die Person des Erwerbers und den Betrag der Stammeinlage bezeichnen, der von dem Erwerber übernommen wird.“ (`NOR12023078`)
 
 **Rechtsprechung:** OGH RS0106970, Entscheidung von 1997: »Die dem Gesellschafter einer Gesellschaft mit beschränkter Haftung durch Gesellschaftsvertrag eingeräumte Zustimmung zur Teilung eines Geschäftsanteiles eines verstorbenen Gesellschafters unter seine Erben kann auch formfrei und schlüssig erfolgen.«
 
@@ -79,7 +79,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (10 Tr
 ### Wirkungslosigkeit des verbotswidrigen Erwerbs auch in den Fällen des Satzes 3
 **Art:** Ergänzung
 
-**Wortlaut:** § 81 Satz 3 GmbHG: „Auf den unentgeltlichen Erwerb eigener Anteile, auf den Erwerb eigener Anteile im Weg der Gesamtrechtsnachfolge und auf den Erwerb eigener Anteile zur Entschädigung von Minderheitsgesellschaftern sind die entsprechenden, für den Erwerb eigener Aktien geltenden Vorschriften sinngemäß anzuwenden.“
+**Wortlaut:** § 81 Satz 3 GmbHG: „Auf den unentgeltlichen Erwerb eigener Anteile, auf den Erwerb eigener Anteile im Weg der Gesamtrechtsnachfolge und auf den Erwerb eigener Anteile zur Entschädigung von Minderheitsgesellschaftern sind die entsprechenden, für den Erwerb eigener Aktien geltenden Vorschriften sinngemäß anzuwenden.“ (`NOR40091658`)
 
 **Rechtsprechung:** OGH RS0129661, Entscheidung von 2014: »Da der durch das GesRÄG 2007 eingefügte Satz 3 dieser Norm nur für Fälle zulässigen Erwerbs die Vorschriften über den Erwerb eigener Aktien für sinngemäß anwendbar erklärt, bleibt es bei der Rechtsfolge des unverändert gebliebenen Satzes 1 der Norm.«
 
@@ -265,11 +265,6 @@ def restschuld80 (mitberechtigte leistung : Nat) (geleistet : List Nat) : Option
 def rechtshandlungGegenueberJedem80 (mitberechtigte : Nat) (gemeinsamerVertreterBekanntgegeben : Bool) : Option Ausgang :=
   if mitberechtigte < 2 then none
   else some (if gemeinsamerVertreterBekanntgegeben then .nichtGeregelt else .besteht)
-
-/-- **§ 80 Abs 1 Satz 1 (Zahl der Personen):** Wie viele Personen hinter den Geschäftsanteilen stehen, wenn an den Anteilen je so viele Personen mitberechtigt sind (ein Eintrag je Anteil). Ein Anteil ohne Berechtigten ist unmöglich: `none`.
-    * @key 10001720/p80/abs1/satz1 -/
-def personen80 (berechtigteJeAnteil : List Nat) : Option Nat :=
-  if berechtigteJeAnteil.any (· = 0) then none else some (berechtigteJeAnteil.foldr (· + ·) 0)
 
 /-! ## Eigene Geschäftsanteile (§ 81) -/
 
@@ -460,14 +455,13 @@ theorem mitberechtigte80_beispiele :
     restschuld80 3 90000 [30000, 30000, 30001] = none ∧ restschuld80 1 90000 [0] = none ∧
     restschuld80 2 90000 [90000, 0] = some 0 ∧
     rechtshandlungGegenueberJedem80 2 false = some .besteht ∧ rechtshandlungGegenueberJedem80 2 true = some .nichtGeregelt ∧
-    rechtshandlungGegenueberJedem80 1 false = none ∧
-    personen80 [2, 1] = some 3 ∧ personen80 [2, 0] = none := by decide
+    rechtshandlungGegenueberJedem80 1 false = none := by decide
 
-/-- **Abgleich mit `GmbHG.GruendungAllaussagen` (§ 80):** `GruendungAllaussagen.tauglich_folgerungen` beschränkt die Zahl der Stammeinlagen (je 70 Euro höchstens `Stammkapital / 70`), nicht die der Personen. Der taugliche `Gruendung.beispielVertrag` (10 000 Euro, zwei Einlagen) hält die Schranke ein; sind an jedem Anteil 72 Personen mitberechtigt, stehen 144 Personen dahinter, und 144 mal 70 Euro übersteigen das Stammkapital. Kein Widerspruch: Der Satz nennt die Annahme ‚ohne Mitberechtigung mehrerer an einer Einlage‘ selbst. -/
+/-- **Abgleich mit `GmbHG.GruendungAllaussagen` (§ 80):** `GruendungAllaussagen.tauglich_folgerungen` beschränkt die Zahl der Stammeinlagen (je 70 Euro höchstens `Stammkapital / 70`), nicht die der Personen. Der taugliche `Gruendung.beispielVertrag` (10 000 Euro, zwei Einlagen) hält die Schranke ein; sind an jedem Anteil 72 Personen mitberechtigt, stehen 144 Personen dahinter (144 mal 70 Euro übersteigen das Stammkapital), und sie üben die Rechte je Anteil nur gemeinsam aus (`rechtsausuebung80`: mit allen 72 ‚nicht geregelt‘, mit 71 ausgeschlossen). Kein Widerspruch: Der Satz nennt die Annahme ‚ohne Mitberechtigung mehrerer an einer Einlage‘ selbst. -/
 theorem mitberechtigte80_und_gruendung :
     Gruendung.maengel Gruendung.mindestStammeinlage Gruendung.beispielVertrag = [] ∧
     Gruendung.mindestStammeinlage * Gruendung.beispielVertrag.einlagen.length ≤ Gruendung.stammkapital Gruendung.beispielVertrag.einlagen ∧
-    personen80 [72, 72] = some 144 ∧
+    rechtsausuebung80 72 72 = some .nichtGeregelt ∧ rechtsausuebung80 72 71 = some .ausgeschlossen ∧
     Gruendung.stammkapital Gruendung.beispielVertrag.einlagen < Gruendung.mindestStammeinlage * 144 := by decide
 
 /-! ## Sätze: § 81 -/
