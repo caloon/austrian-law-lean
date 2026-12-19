@@ -225,6 +225,110 @@
       "dateien": [
         "AustrianLawLean/GmbHG/Pflichten21.lean"
       ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40109302",
+      "hash": "sha256:3db75a36473e7319922047db9254e57b4b5c8d53207afe4c783b48d5bab35b12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Kapitalherabsetzung54.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40109304",
+      "hash": "sha256:1fe2208278869e60e06e04411dffb71aac52ed87634393f2a99ce201b82419ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/VereinfachteHerabsetzung59.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR12039587",
+      "hash": "sha256:ff1320a8630fd29087f4e0c6ab0374c85368ff615634c367b64bf9d4ab11e903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/VereinfachteHerabsetzung59.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40070156",
+      "hash": "sha256:e9e176f2f48db8941a3d999ef89d3d31d894ea686983e4f60adadaf46779a020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/VereinfachteHerabsetzung59.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40119926",
+      "hash": "sha256:d7e61f32eb592b2bf77d4bd0f7f05f28bae48f9ccb8c71f52a2e904e604fc918",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/VereinfachteHerabsetzung59.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40109309",
+      "hash": "sha256:48b210438e4fd5e6e2669bc0f0d50960c56a3d380089d9dca90f0cd86433774d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/VereinfachteHerabsetzung59.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR12039590",
+      "hash": "sha256:c539c785a9010ee0a61347e08f77aefd1b5000309e115864c8f674c76fd5c887",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/VereinfachteHerabsetzung59.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR40109312",
+      "hash": "sha256:db6eaf9083a59da26ba8fa6329e1efbbade699c221da006771e21f4b6efef715",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/VereinfachteHerabsetzung59.lean"
+      ]
     }
   ],
   "judikatur": [
