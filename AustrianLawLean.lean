@@ -2740,6 +2740,7 @@ import AustrianLawLean.ZPO.Kostentragung40
 import AustrianLawLean.ZPO.Kostenzinsen54a
 import AustrianLawLean.ZPO.Mahnverfahren245
 import AustrianLawLean.ZPO.Nebenintervention
+import AustrianLawLean.ZPO.NichtigkeitWiederaufnahme529
 import AustrianLawLean.ZPO.Parteieneid377
 import AustrianLawLean.ZPO.Parteienvortraege176
 import AustrianLawLean.ZPO.Parteivernehmung371
@@ -2751,6 +2752,12 @@ import AustrianLawLean.ZPO.Prozessleitung180
 import AustrianLawLean.ZPO.Prozessvertretung
 import AustrianLawLean.ZPO.Prozessvollmacht
 import AustrianLawLean.ZPO.PsychosozialeProzessbegleitung
+import AustrianLawLean.ZPO.Rekurs514
+import AustrianLawLean.ZPO.Rekursverfahren521
+import AustrianLawLean.ZPO.Revisionserhebung505
+import AustrianLawLean.ZPO.Revisionsrekurs526
+import AustrianLawLean.ZPO.Revisionsverfahren508
+import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.RuhenVerfahren168
 import AustrianLawLean.ZPO.Sachverstaendige351
 import AustrianLawLean.ZPO.SachverstaendigenAblehnung355
