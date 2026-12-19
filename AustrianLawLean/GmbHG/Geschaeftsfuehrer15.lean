@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GmbHG.Organe
 
 /-!
 # Geschäftsführer: Bestellung, Disqualifikation, Notgeschäftsführer, Widerruf, Rücktritt und Firmenbuch (§§ 15 bis 17 GmbHG)
@@ -154,11 +155,12 @@ Das Modul `Geschaeftsfuehrer15` bildet §§ 15 bis 17 in Definitionen und Sätze
 * **Widerruf und Abberufung (`widerruf16_beispiele`, `widerruf16_grund_unerheblich`, `abberufung16_beispiele`, `abs4_koerperschaft16`):** Ohne Beschränkung im Gesellschaftsvertrag ist der wichtige Grund für den Widerruf unerheblich; bei einem Gesellschafter-Geschäftsführer braucht die gerichtliche Abberufung die Klage aller übrigen Gesellschafter (§ 117 Abs 1 und § 127 UGB sinngemäß); für von Körperschaften bestellte Geschäftsführer gilt § 16 nicht.
 * **Rücktritt (`ruecktrittsfrist16a_werktag`, `ruecktrittsfrist16a_feiertag`, `ruecktritt16a_nach_frist_wirksam`, `disqualifikation16a_beispiele`):** Ohne wichtigen Grund wirkt der Rücktritt nach vierzehn Tagen ab Zugang; fällt das Ende auf den Christtag, ist die Wirkung bis zum nächsten Werktag offen. Nach dem spätesten Ende ist er immer wirksam. Der Rücktritt eines Disqualifizierten wirkt nie sofort.
 * **Firmenbuch (`anmeldung17_beispiele`, `nachweis17_wortlaut_und_rechtsprechung`):** Pflichten der Anmeldung, Anmeldung durch den Ausgeschiedenen, Schutz Dritter bei Eintragung (Kenntnis des Mangels als notwendige Bedingung des Entgegenhaltens).
+* **Abgleich mit `GmbHG.Organe` (`organe_abgleich15`):** Das ältere Modul `Organe` bildet § 15 Abs 1 und 1a vereinfacht ab (`Organe.disqualifiziert`, `Organe.kannGeschaeftsfuehrerSein`). Vor dem Jahrestag der Rechtskraft und nach ihm stimmen beide überein. Sie weichen an drei Stellen ab: Am Jahrestag selbst endet die Disqualifikation in `Organe` (nach 36 ganzen Monaten), hier ist das Ende `offen` (Zählung des Endtags). Abs 1b (Verurteilung durch ein ausländisches Gericht wegen einer vergleichbaren Handlung) kennt `Organe` nur über den Parameter `katalogtat`, hier ist die Vergleichbarkeit eine eigene Wertung. Und `Organe.kannGeschaeftsfuehrerSein` gibt `true`, wo Satz 2 und Abs 1a nur Hindernisse nennen; hier ist das Ergebnis dann ‚nicht geregelt‘. `Organe` ist nicht geändert; sein Kopf verweist auf dieses Modul.
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis gegeben = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss); ‚nur‘ ist notwendige Bedingung (`notwendigeBedingung`).
-* Die Freiheitsstrafe steht in Monaten und Tagen; ‚mehr als sechsmonatig‘ heißt mehr als sechs Monate.
+* Die Freiheitsstrafe steht in Monaten und Tagen; ‚mehr als sechsmonatig‘ heißt mehr als sechs Monate. Tage werden nicht in Monate umgerechnet: Mehr als 30 Tage neben sechs Monaten sind ebenso mehr als sechs Monate wie ein Tag, das Ergebnis ist dasselbe (`sechs_monate_grenze15`); eine Umrechnung wäre nur unterhalb von sechs Monaten erheblich und ist nicht modelliert (die Eingabe ist dann in ganzen Monaten und Resttagen unter einem Monat zu geben).
 * Die Disqualifikation endet am Tag drei Jahre nach der Rechtskraft (`Datum.plusJahre`); an diesem Tag ist offen, ob sie noch andauert. Keine Verschiebung auf einen Werktag (bloßer Zeitablauf).
 * Die vierzehn Tage des § 16a beginnen mit dem Zugang der Rücktrittserklärung (Annahme nach RS0059804); das Ende rechnet beide Rahmen (`Regel.keine`, `Regel.art5`) und gibt dazwischen `offen`.
 * Ob ein Merkmal vorliegt (Handlungsfähigkeit, vergleichbare Handlung, Dringlichkeit, Lahmlegung, Selbsthilfe der Organe, wichtiger Grund, Glaubhaftmachung, Kenntnis des Dritten), ist je Merkmal eine Wertung ohne Voreinstellung.
@@ -182,7 +184,7 @@ Alle Stellen der §§ 15 bis 17 sind in Definitionen oder Sätzen zugeordnet; es
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 15a, 16, 16a, 17 GmbHG, OGH RS0059717, RS0060010, RS0059953, RS0107656, RS0109374, RS0059804, RS0059467 | `sechs_monate_grenze15`, `drei_jahre_grenze15`, `disqualifikation_schliesst_aus15`, `zustimmung15_wortlaut_und_rechtsprechung`, `notgeschaeftsfuehrer15a_rechtsprechung`, `widerruf16_grund_unerheblich`, `abs4_koerperschaft16`, `ruecktrittsfrist16a_feiertag`, `ruecktritt16a_nach_frist_wirksam`, `nachweis17_wortlaut_und_rechtsprechung`
+-- Modultabelle: §§ 15, 15a, 16, 16a, 17 GmbHG, OGH RS0059717, RS0060010, RS0059953, RS0107656, RS0109374, RS0059804, RS0059467 | `sechs_monate_grenze15`, `drei_jahre_grenze15`, `disqualifikation_schliesst_aus15`, `zustimmung15_wortlaut_und_rechtsprechung`, `notgeschaeftsfuehrer15a_rechtsprechung`, `widerruf16_grund_unerheblich`, `abs4_koerperschaft16`, `organe_abgleich15`, `ruecktrittsfrist16a_feiertag`, `ruecktritt16a_nach_frist_wirksam`, `nachweis17_wortlaut_und_rechtsprechung`
 
 namespace AustrianLawLean.GmbHG.Geschaeftsfuehrer15
 
@@ -709,6 +711,28 @@ theorem notbestellung15a_beispiele :
     bestellungsbeschlussWirksam15a .ja true true = .nichtGeregelt ∧ bestellungsbeschlussWirksam15a .nein true false = .ausgeschlossen ∧
     bestellungsbeschlussWirksam15a .offen true false = .offen ∧ bestellungsbeschlussWirksam15a .offen false false = .nichtGeregelt ∧
     bestellungsbeschlussWirksam15a .nein false true = .ausgeschlossen := by decide
+
+/-- **Abgleich mit `GmbHG.Organe`:** Eine physische, handlungsfähige Person, wegen Betrugs (Katalogdelikt) rechtskräftig am 15. 3. 2026 zu sieben
+    Monaten verurteilt. Am 14. 3. 2029 (35 ganze Monate) sind beide Module einig: disqualifiziert. Am 15. 3. 2029 (Jahrestag, 36 Monate) ist sie
+    nach `Organe` nicht mehr disqualifiziert, hier ist das `offen`. Am 16. 3. 2029 sind beide wieder einig: nicht mehr disqualifiziert. Abs 1b:
+    Bei einer ausländischen Verurteilung mit offener Vergleichbarkeit ist das Ergebnis hier `offen`; `Organe` kennt nur `katalogtat`. Eignung ohne
+    Verurteilung: `Organe` `true`, hier ‚nicht geregelt‘. -/
+theorem organe_abgleich15 :
+    Organe.disqualifiziert { physisch := true, handlungsfaehig := true, verurteiltUeber6Monate := true, katalogtat := true, monateSeitRechtskraft := 35 } = true ∧
+    disqualifiziert15 (musterVerurteilung15 7 0) (tag15 2029 3 14) = .ja ∧
+    Organe.disqualifiziert { physisch := true, handlungsfaehig := true, verurteiltUeber6Monate := true, katalogtat := true, monateSeitRechtskraft := 36 } = false ∧
+    disqualifiziert15 (musterVerurteilung15 7 0) (tag15 2029 3 15) = .offen ∧
+    disqualifiziert15 (musterVerurteilung15 7 0) (tag15 2029 3 16) = .nein ∧
+    disqualifiziert15 { musterVerurteilung15 7 0 with gericht := .auslaendisch, vergleichbar := .offen } (tag15 2027 1 4) = .offen ∧
+    Organe.kannGeschaeftsfuehrerSein { physisch := true, handlungsfaehig := true } = true ∧
+    bestellungMoeglich15 true .ja [] (tag15 2027 1 4) = .nichtGeregelt := by decide
+
+/-- § 16 Abs 3 Satz 1, Beschränkung ohne Bestellung im Gesellschaftsvertrag: Abs 3 lässt die Beschränkung auf wichtige Gründe nur zu, wenn die
+    Bestellung im Gesellschaftsvertrag erfolgt ist. Eine Beschränkung ohne sie ist keine unmögliche Eingabe (der Vertrag kann sie enthalten), Abs 3
+    gibt ihr aber keine Wirkung und sagt auch nicht, dass sie unwirksam ist: für jeden wichtigen Grund ‚nicht geregelt‘. -/
+theorem widerruf16_beschraenkung_ohne_vertrag (w : Wertung) :
+    widerrufZulaessig16 false false true w = .nichtGeregelt := by
+  cases w <;> decide
 
 /-- § 16 Abs 1, 3 und 4: Widerruf jederzeit, Beschränkung auf wichtige Gründe nur bei Bestellung im Vertrag, nicht für von Körperschaften bestellte Geschäftsführer; Wirksamkeit bis zur rechtskräftigen Entscheidung. -/
 theorem widerruf16_beispiele :

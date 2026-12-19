@@ -159,10 +159,10 @@ Abgefragt am 19. Dezember 2026 (`tools/ris.py judikatur`, Justiz, mit Text): § 
 Das Modul `Gesellschaftsvertrag4` bildet §§ 4 bis 8 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
 * **Mindestinhalt und Errichtungserklärung (`mindestinhalt4_beispiele`, `mindestinhalt4_sinngemaess`):** Fehlt ein Bestandteil feststehend, ist der Mindestinhalt nicht erfüllt. Für alle Eingaben verlangt die Errichtungserklärung mit einer Stammeinlage dasselbe wie ein Vertrag zweier Gesellschafter (§ 3 Abs 2 Satz 2, sinngemäß).
-* **Widerspruch, Form, Vollmacht (`widerspruch4_beispiele`, `form4_beispiele`):** Eine dem GmbHG widersprechende Bestimmung ist ohne rechtliche Wirkung; der Notariatsakt (auch elektronisch) ist notwendige Bedingung; die Vollmacht muss besonders, beglaubigt und angeschlossen sein.
+* **Widerspruch, Form, Vollmacht (`widerspruch4_beispiele`, `form4_beispiele`):** Eine dem GmbHG widersprechende Bestimmung ist ohne rechtliche Wirkung; der Notariatsakt (auch elektronisch) ist notwendige Bedingung; die Vollmacht muss besonders und beglaubigt sein; dass sie dem Vertrag anzuschließen ist, ist eine Ordnungsvorschrift ohne genannte Rechtsfolge und kein Ausschlussgrund.
 * **Firma und Sitz (`firma5_beispiele`, `firma5_fortfuehrung_unerheblich`, `sitz5_beispiele`):** Ohne Rechtsformzusatz ist die Firma unzulässig, die Fortführung ändert daran nichts (für alle Firmen); der Sitz braucht eine der drei Anknüpfungen oder einen wichtigen Grund.
 * **Stammkapital (`kapital6_grenzen`, `verschiedeneBetraege6`, `mehrere6_beispiele`, `kapital6_wie_gruendung`):** Grenzen auf den Cent genau (10 000 und 70 Euro); verschiedene Beträge sind kein Mangel; mehrere Stammeinlagen nur bei der Errichtung verboten. Für alle Einlagenlisten meldet die Prüfung dieses Moduls dieselben Mängel wie `Gruendung.stammkapitalOk` und `Gruendung.stammeinlagenOk` (Konsistenz).
-* **Bareinlagen (`barAnteil6a_beispiele`, `barAnteil6a_wie_gruendung`, `barAnteil6a_abs4_immer`, `abs2_6a_enger_als_gruendung`, `fuenfJahre6a_grenze`, `abs2_6a_beispiele`, `aktg6a_grenzen`):** Ohne Ausnahme stimmt die Rechnung für alle Einlagenlisten mit `Gruendung.barAnteilOk` überein; mit Abs 4 ist Abs 1 für alle Beträge erfüllt, wie in `GmbHG.Gruendung`. **Abweichung:** Die Bool-Ausnahme `ausnahme6a` in `GmbHG.Gruendung` befreit ganz; nach Abs 2 gilt Abs 1 aber weiter für den nicht durch das Unternehmen aufgebrachten Teil (Beispiel mit 5 000 Euro Unternehmen und 5 000 Euro anderer Sacheinlage: dort tauglich, hier ausgeschlossen).
+* **Bareinlagen (`barAnteil6a_beispiele`, `barAnteil6a_wie_gruendung`, `barAnteil6a_abs4_immer`, `barAnteil6a_abs2_wie_gruendung`, `barAnteil6a_abs4_wie_gruendung`, `abs2_6a_gruendung_beispiel`, `fuenfJahre6a_grenze`, `abs2_6a_beispiele`, `aktg6a_grenzen`):** Ohne Ausnahme stimmt die Rechnung für alle Einlagenlisten mit `Gruendung.barAnteilOk` überein; mit Abs 4 ist Abs 1 für alle Beträge erfüllt, wie in `GmbHG.Gruendung`. Im Fall des Abs 2 rechnet `GmbHG.Gruendung` jetzt ebenfalls nur die Anrechnung des Unternehmens aus (`anrechnungUnternehmen6a`) und stimmt für alle Einlagenlisten und Beträge mit diesem Modul überein (`barAnteil6a_abs2_wie_gruendung`); vorher befreite die Ausnahme dort ganz (Befund aus dem ersten Stand dieses Pakets, im Review bestätigt und in `GmbHG.Gruendung` behoben).
 * **Gründungskosten, Nebenleistungen (`gruenderlohn7_beispiele`, `gruendungskosten7_grenze`, `nebenleistung8_beispiele`):** Gründerlohn aus dem Stammkapital ist ausgeschlossen; der Ersatz der Gründungskosten ist auf den Cent an den Höchstbetrag gebunden; Nebenleistungspflichten verlangen genaue Bestimmungen und die Vinkulierung.
 
 **Annahmen:**
@@ -182,17 +182,18 @@ Das Modul `Gesellschaftsvertrag4` bildet §§ 4 bis 8 in Definitionen und Sätze
 * **Sätze ohne brechenden Mutanten (5/27):** `mindestinhalt4_sinngemaess` (Gleichheit zweier Aufrufe derselben Definition, ein Mutant ändert beide Seiten gleich; die Werte prüft `mindestinhalt4_beispiele`), `firma5_fortfuehrung_unerheblich` (die Fortführung wird nicht gelesen; das ist die Aussage), `widerspruch4_beispiele` (bricht unter den Handmutanten), `einzeln6_ausGruendung` und `stammkapital_bar_sach6a` (Hilfssätze über `GmbHG.Gruendung`, das nicht mutiert wird).
 * **Überlebende (7), alle gleichwertig:** Sechsmal sind Argumente von `Wertung.und` oder `Wertung.oder` vertauscht oder umgeklammert (`alleW4`, `mindestinhaltErfuellt4`, `sitzbestimmungGenuegt5`, `festsetzung6`, `nebenleistungspflicht8`, `nebenleistungsbestimmungNach8`); beide Verknüpfungen sind kommutativ und assoziativ (in Lean für alle Wertungen durch Fallunterscheidung bewiesen, Hilfsdatei außerhalb des Repos). Einmal `0` gegen `1` in `barAnteilErfuellt6a` (Zweig Abs 2 und Abs 4 zugleich): Mit Abs 4 bleibt nach Abzug höchstens `bar` übrig, die Bedingung ist für jeden Abzugsbetrag erfüllt (Natürliche-Zahlen-Subtraktion; in Lean mit `omega` für alle Beträge bewiesen, Hilfsdatei außerhalb des Repos; vgl. `barAnteil6a_abs4_immer`).
 
+**Nachlauf nach dem Review** (`--def vollmacht4`, `-j 2`, `~/scratch/mut/gmbhg/fix1/gv4`): 4 Mutanten, 4 gültig, 3 getötet, 1 überlebt; der Überlebende vertauscht die Argumente der kommutativen `Wertung.und` und ist gleichwertig.
 
 ## Nicht modelliert
 
-Nicht abgebildet sind das allgemeine Firmenrecht (Täuschungsverbot, Unterscheidbarkeit, RS0059807, RS0059876, RS0059919), die Beweislast des Geschäftsführers bei abgekürzter Firma (RS0014561), die Zuständigkeit nach dem Sitz (RS0046570), die Folgen verdeckter Sacheinlagen (RS0114160, RS0114159), die Haftung und Prüfung bei Sacheinlagen (RS0135503, RS0135426, RS0113659, RG0000056), die qualifizierte Unterkapitalisierung (RS0121193), die Bewertung eingebrachter Unternehmen (RS0121194), die Kapitalerhaltung bei der Überwälzung der Gründungskosten (RS0118045), die Auslegung des Vertrags (RS0108891, RS0008816) und die Übertragung von Geschäftsanteilen (RS0059754, RS0059750). Der Inhalt der verwiesenen AktG-Bestimmungen (§ 6a Abs 4) ist nicht modelliert, nur welche Bestimmungen sinngemäß gelten.
+Nicht abgebildet sind das allgemeine Firmenrecht (Täuschungsverbot, Unterscheidbarkeit, RS0059807, RS0059876, RS0059919), die Beweislast des Geschäftsführers bei abgekürzter Firma (RS0014561), die Zuständigkeit nach dem Sitz (RS0046570), die Folgen verdeckter Sacheinlagen (RS0114160, RS0114159), die Haftung und Prüfung bei Sacheinlagen (RS0135503, RS0135426, RS0113659, RG0000056), die qualifizierte Unterkapitalisierung (RS0121193), die Bewertung eingebrachter Unternehmen (RS0121194), die Kapitalerhaltung bei der Überwälzung der Gründungskosten (RS0118045), die Auslegung des Vertrags (RS0108891, RS0008816) und die Übertragung von Geschäftsanteilen (RS0059754, RS0059750). **Verweis des § 6a Abs 4 auf das AktG 1965:** Gerechnet ist, welche Bestimmungen sinngemäß gelten (`aktgSinngemaess6a`: §§ 20, 24 bis 27, 29 Abs 2 und 4, §§ 39 bis 44, § 25 Abs 4 und 5). Was diese Bestimmungen verlangen (Festsetzung der Sacheinlagen, Gründungsbericht und Gründungsprüfung, Anmeldung, Verantwortlichkeit), ist nicht modelliert: Das Projekt hat sie nicht (`AktG.Grundzuege` enthält keine dieser Bestimmungen), und eine sinngemäße Anwendung auf die GmbH wäre ohne sie nur eine Behauptung. Ob ihnen entsprochen wird, geht deshalb als eine Wertung in die Rechnung des Abs 4 ein (`aktienrechtlichenVorschriftenEntsprochen` in `barAnteil6a`); das ist eine Sammelwertung für mehrere Merkmale und bleibt es, bis die AktG-Bestimmungen modelliert sind.
 * @nicht-modelliert p5/abs3: aufgehoben durch BGBl. I Nr. 120/2005; kein geltender Text.
 * @nicht-modelliert p5/abs4: aufgehoben durch BGBl. I Nr. 120/2005; kein geltender Text.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 bis 8 GmbHG, OGH RS0059777, RS0059756, RS0114160, RS0121193, RS0133093, RS0059339, RS0113658 | `mindestinhalt4_sinngemaess`, `form4_beispiele`, `firma5_fortfuehrung_unerheblich`, `kapital6_grenzen`, `kapital6_wie_gruendung`, `barAnteil6a_wie_gruendung`, `abs2_6a_enger_als_gruendung`, `barAnteil6a_beispiele`, `gruendungskosten7_grenze`, `nebenleistung8_beispiele`
+-- Modultabelle: §§ 4 bis 8 GmbHG, OGH RS0059777, RS0059756, RS0114160, RS0121193, RS0133093, RS0059339, RS0113658 | `mindestinhalt4_sinngemaess`, `form4_beispiele`, `firma5_fortfuehrung_unerheblich`, `kapital6_grenzen`, `kapital6_wie_gruendung`, `barAnteil6a_wie_gruendung`, `barAnteil6a_abs2_wie_gruendung`, `barAnteil6a_beispiele`, `gruendungskosten7_grenze`, `nebenleistung8_beispiele`
 
 namespace AustrianLawLean.GmbHG.Gesellschaftsvertrag4
 
@@ -294,15 +295,16 @@ def formErfordernis4 (l : LesartVorvertrag4) (geschaeft : Geschaeft4) (f : Form4
   | .vorvertrag, .wortlaut => .nichtGeregelt
 
 /-- **§ 4 Abs 3 Satz 2:** Die Unterzeichnung durch Bevollmächtigte setzt eine besondere, auf dieses einzelne Geschäft ausgestellte beglaubigte
-    Vollmacht voraus, die dem Vertrag anzuschließen ist. Notwendige Bedingung: Ohne Unterzeichnung durch Bevollmächtigte ‚nicht geregelt‘; fehlt
-    eine der Anforderungen feststehend, ist die Unterzeichnung durch den Bevollmächtigten `ausgeschlossen`; sind alle erfüllt, ‚nicht geregelt‘;
-    `offen`, wenn offen ist, ob die Vollmacht eine besondere, auf dieses Geschäft ausgestellte ist (Wertung; vgl. OGH RS0019351, RS0019385 zu
-    § 1008 ABGB).
+    Vollmacht voraus, die dem Vertrag anzuschließen ist. Notwendige Bedingung (‚setzt … voraus‘) sind nur die beiden Merkmale der Vollmacht: Ohne
+    Unterzeichnung durch Bevollmächtigte ‚nicht geregelt‘; fehlt eines feststehend, ist die Unterzeichnung durch den Bevollmächtigten
+    `ausgeschlossen`; sind beide erfüllt, ‚nicht geregelt‘; `offen`, wenn offen ist, ob die Vollmacht eine besondere, auf dieses Geschäft
+    ausgestellte ist (Wertung; vgl. OGH RS0019351, RS0019385 zu § 1008 ABGB). ‚Die dem Vertrage anzuschließen ist‘ ist eine Ordnungsvorschrift, für
+    die der Text keine Rechtsfolge nennt (kein Ausschlussgrund); ob die Vollmacht angeschlossen ist, ist deshalb keine Eingabe der Funktion.
     * @key p4/abs3/satz2 -/
 def vollmacht4 (unterzeichnungDurchBevollmaechtigte : Bool) (besondereVollmachtFuerDiesesGeschaeft : Wertung)
-    (vollmachtBeglaubigt vollmachtAngeschlossen : Bool) : Ausgang :=
+    (vollmachtBeglaubigt : Bool) : Ausgang :=
   if !unterzeichnungDurchBevollmaechtigte then .nichtGeregelt
-  else notwendigeBedingung (Wertung.und besondereVollmachtFuerDiesesGeschaeft (Wertung.ofBool (vollmachtBeglaubigt && vollmachtAngeschlossen)))
+  else notwendigeBedingung (Wertung.und besondereVollmachtFuerDiesesGeschaeft (Wertung.ofBool vollmachtBeglaubigt))
 
 /-! ## Firma und Sitz (§ 5) -/
 
@@ -674,7 +676,7 @@ theorem widerspruch4_beispiele :
     bestimmungWiderDasGesetz4 .offen = .offen := by decide
 
 /-- § 4 Abs 3: Notariatsakt (auch elektronisch) erfüllt das Formerfordernis, eine andere Form nicht. Der Vorvertrag: nach dem Wortlaut ‚nicht
-    geregelt‘, nach RS0059756 wie der Vertrag. Bevollmächtigte: besondere, beglaubigte, angeschlossene Vollmacht nötig; fehlt eines, ist die
+    geregelt‘, nach RS0059756 wie der Vertrag. Bevollmächtigte: besondere, beglaubigte Vollmacht nötig (der Anschluss ist Ordnungsvorschrift); fehlt eines, ist die
     Unterzeichnung durch sie ausgeschlossen; offen bleibt offen. -/
 theorem form4_beispiele :
     formErfordernis4 .wortlaut .gesellschaftsvertrag .notariatsakt = .nichtGeregelt ∧
@@ -684,9 +686,9 @@ theorem form4_beispiele :
     formErfordernis4 .wortlaut .vorvertrag .andereForm = .nichtGeregelt ∧
     formErfordernis4 .rechtssatzRS0059756 .vorvertrag .andereForm = .ausgeschlossen ∧
     formErfordernis4 .rechtssatzRS0059756 .vorvertrag .notariatsakt = .nichtGeregelt ∧
-    vollmacht4 true .ja true true = .nichtGeregelt ∧ vollmacht4 true .nein true true = .ausgeschlossen ∧
-    vollmacht4 true .ja false true = .ausgeschlossen ∧ vollmacht4 true .ja true false = .ausgeschlossen ∧
-    vollmacht4 true .offen true true = .offen ∧ vollmacht4 false .nein false false = .nichtGeregelt := by decide
+    vollmacht4 true .ja true = .nichtGeregelt ∧ vollmacht4 true .nein true = .ausgeschlossen ∧
+    vollmacht4 true .ja false = .ausgeschlossen ∧ vollmacht4 true .offen true = .offen ∧
+    vollmacht4 true .offen false = .ausgeschlossen ∧ vollmacht4 false .nein false = .nichtGeregelt := by decide
 
 /-! ## Sätze: § 5 -/
 
@@ -826,7 +828,7 @@ theorem barAnteil6a_beispiele :
     barAnteil6a .offen .offen 500000 0 500000 = .nichtGeregelt ∧ barAnteil6a .offen .nein 100 600000 399900 = .ausgeschlossen := by decide
 
 /-- § 6a Abs 4 für alle Beträge: Gelten Abs 2 und Abs 4 (alle nicht bar zu leistenden Stammeinlagen ausgenommen), ist die Rechnung des Abs 1 immer
-    erfüllt; ebenso mit Abs 4 allein. Das ist die Wirkung, die `GmbHG.Gruendung` mit der Ausnahme `ausnahme6a` für jeden Fall des § 6a Abs 2 bis 4 annimmt. -/
+    erfüllt; ebenso mit Abs 4 allein. Das ist die Wirkung, die `GmbHG.Gruendung` der Ausnahme `ausnahme6a` im Fall des Abs 4 (`anrechnungUnternehmen6a = none`) gibt. -/
 theorem barAnteil6a_abs4_immer (bar anr sach : Nat) :
     barAnteilErfuellt6a true true bar anr sach = true ∧ barAnteilErfuellt6a false true bar anr sach = true := by
   simp only [barAnteilErfuellt6a, ↓reduceIte, Bool.false_eq_true, decide_eq_true_eq]
@@ -845,14 +847,31 @@ theorem stammkapital_bar_sach6a (es : List Gruendung.Einlage) :
 theorem barAnteil6a_wie_gruendung (es : List Gruendung.Einlage) :
     Gruendung.barAnteilOk false es =
       barAnteilErfuellt6a false false (Gruendung.summe Gruendung.Einlage.bar es) 0 (Gruendung.summe Gruendung.Einlage.sach es) := by
-  simp only [Gruendung.barAnteilOk, barAnteilErfuellt6a, stammkapital_bar_sach6a, Bool.false_or, Bool.false_eq_true, ↓reduceIte,
+  simp only [Gruendung.barAnteilOk, barAnteilErfuellt6a, stammkapital_bar_sach6a, Bool.false_eq_true, ↓reduceIte,
     Nat.sub_zero, Nat.add_zero]
 
-/-- § 6a Abs 2 gegen `GmbHG.Gruendung` (Befund, Abweichung): Ein Unternehmen von 5 000 Euro nach Abs 2 und eine weitere Sacheinlage von 5 000 Euro
-    ohne Gründung nach Aktienrecht, nichts bar: `Gruendung.barAnteilOk` mit `ausnahme6a = true` meldet keinen Mangel, nach dem Text des Abs 2 gilt
-    Abs 1 aber für die übrigen 5 000 Euro (ausgeschlossen). Die Bool-Ausnahme dort ist weiter als Abs 2. -/
-theorem abs2_6a_enger_als_gruendung :
-    Gruendung.barAnteilOk true [{ bar := 0, sach := 1000000 }] = true ∧ barAnteil6a .ja .nein 0 500000 500000 = .ausgeschlossen := by decide
+/-- § 6a Abs 2 und `GmbHG.Gruendung`, für alle Einlagenlisten und jeden Betrag der Anrechnung des Unternehmens, der in den nicht bar zu leistenden
+    Stammeinlagen liegt: Die Rechnung dieses Moduls (Abs 2, ohne Abs 4) und `Gruendung.barAnteilOk` mit `some a` stimmen überein. -/
+theorem barAnteil6a_abs2_wie_gruendung (es : List Gruendung.Einlage) (a : Nat) (h : a ≤ Gruendung.summe Gruendung.Einlage.sach es) :
+    Gruendung.barAnteilOk true es (some a) =
+      barAnteilErfuellt6a true false (Gruendung.summe Gruendung.Einlage.bar es) a (Gruendung.summe Gruendung.Einlage.sach es - a) := by
+  simp only [Gruendung.barAnteilOk, barAnteilErfuellt6a, stammkapital_bar_sach6a, ↓reduceIte, Bool.false_eq_true]
+  rw [Bool.eq_iff_iff]
+  simp only [decide_eq_true_eq]
+  omega
+
+/-- § 6a Abs 4 und `GmbHG.Gruendung`, für alle Einlagenlisten: Im Fall des Abs 4 (`none`) ist Abs 1 in beiden Modulen erfüllt. -/
+theorem barAnteil6a_abs4_wie_gruendung (es : List Gruendung.Einlage) :
+    Gruendung.barAnteilOk true es none =
+      barAnteilErfuellt6a false true (Gruendung.summe Gruendung.Einlage.bar es) 0 (Gruendung.summe Gruendung.Einlage.sach es) := by
+  rw [(barAnteil6a_abs4_immer _ _ _).2]
+  rfl
+
+/-- § 6a Abs 2 am Beispiel, in beiden Modulen: Ein Unternehmen von 5 000 Euro nach Abs 2 und eine weitere Sacheinlage von 5 000 Euro ohne Gründung
+    nach Aktienrecht, nichts bar: Abs 1 gilt für die übrigen 5 000 Euro, die Hälfte davon fehlt bar (`Gruendung`: Mangel, hier `ausgeschlossen`). -/
+theorem abs2_6a_gruendung_beispiel :
+    Gruendung.barAnteilOk true [{ bar := 0, sach := 1000000 }] (some 500000) = false ∧
+    barAnteil6a .ja .nein 0 500000 500000 = .ausgeschlossen := by decide
 
 /-- § 6a Abs 4, Verweis auf das AktG an den Grenzen: § 20, §§ 24 bis 27, § 29 Abs 2 und 4, §§ 39 bis 44 sinngemäß; § 19, § 21, § 23, § 28, § 38, § 45
     und § 29 Abs 1, 3, 5 oder ohne Absatz nicht; außerhalb des Falls des Abs 4 nichts. -/

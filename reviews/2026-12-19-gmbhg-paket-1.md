@@ -6,7 +6,7 @@ Branch `gmbhg-paket-1`, frisch von `origin/main` (`ad41e16d`). Vier neue Module 
 
 ## Ergebnis
 
-20 Bestimmungen (§§ 1, 2, 3, 4, 5, 6, 6a, 7, 8, 9, 9a, 10, 10a, 11, 12, 15, 15a, 16, 16a, 17). Die §§ 13 und 14 stehen nicht in der geltenden Fassung des RIS, § 10b ist seit Ablauf des 31. 12. 2023 außer Kraft und steht nicht mehr in der Liste des RIS (siehe „Offen“). Alle Absätze und Sätze sind zugeordnet, `tools/stellen.py --streng` je Modul nach `integrieren.py --eintraege`:
+20 Bestimmungen (§§ 1, 2, 3, 4, 5, 6, 6a, 7, 8, 9, 9a, 10, 10a, 11, 12, 15, 15a, 16, 16a, 17). Die §§ 13 und 14 stehen nicht in der geltenden Fassung des RIS, § 10b ist seit Ablauf des 31. 12. 2023 außer Kraft und hat in der geltenden Fassung des RIS kein Dokument, deshalb auch keines in der Paketliste (siehe „Offen“). Alle Absätze und Sätze sind zugeordnet, `tools/stellen.py --streng` je Modul nach `integrieren.py --eintraege`:
 
 | Modul | Paragraphen | Absätze | Sätze | Lean-Sätze (`theorem`) | Spannungen | Rechtsprechungszeilen |
 |---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Jeweils 0 Fehler, 0 Warnungen. Die Modellierung folgt `AGENTS.md`: Ausgänge üb
 
 Was darüber hinaus nicht abgebildet ist (Haftung der Vorgesellschaft, GesBR-Haftung der Vorgründungsgesellschaft, Organhaftung allgemein, Anstellungsvertrag des Geschäftsführers und anderes), steht je Modul unter „Nicht modelliert“.
 
-**Bestehende Module:** `Gesellschafter`, `GesellschafterGeschaeftsfuehrer`, `Gruendung`, `GruendungAllaussagen` und `Organe` sind unverändert. Die neuen Module importieren `GmbHG.Gruendung` und vergleichen sich in Konsistenzsätzen mit ihm (siehe Befunde); kein Name ist weggefallen.
+**Bestehende Module:** Im ersten Stand waren `Gesellschafter`, `GesellschafterGeschaeftsfuehrer`, `Gruendung`, `GruendungAllaussagen` und `Organe` unverändert; nach dem Review sind `Gruendung`, `GruendungAllaussagen` und `Organe` angepasst (siehe „Review und Fix“). Die neuen Module importieren `GmbHG.Gruendung` und vergleichen sich in Konsistenzsätzen mit ihm (siehe Befunde); kein Name ist weggefallen.
 
 ## Rechtsprechung
 
@@ -51,13 +51,14 @@ Daneben stehen in jedem Modul Wortlautfragen ohne eigenen Rechtssatz, unter ande
 
 ## Befunde
 
-* **§ 6a Abs 2 gegen `GmbHG.Gruendung`:** In `Gruendung` befreit `ausnahme6a` ganz vom Bareinlageanteil. Nach § 6a Abs 2 gilt Abs 1 aber weiter für den Teil, der nicht durch das eingebrachte Unternehmen aufgebracht wird. Satz `abs2_6a_enger_als_gruendung`. Ohne Ausnahme stimmen beide Modelle für alle Einlagen überein (`barAnteil6a_wie_gruendung`, `kapital6_wie_gruendung`).
-* **§ 9a gegen `Gruendung.vereinfachtMoeglich`:** gleich bis 5 000 Euro Bareinzahlung; darüber gibt das neue Modell `offen`, `Gruendung` `false` (`vereinfacht9a_abweichung_gruendung`). Das ist eine stillschweigende Lesart in `Gruendung`.
+* **§ 6a Abs 2 gegen `GmbHG.Gruendung`:** Im ersten Stand befreite `ausnahme6a` in `Gruendung` ganz vom Bareinlageanteil; nach § 6a Abs 2 gilt Abs 1 aber weiter für den Teil, der nicht durch das eingebrachte Unternehmen aufgebracht wird. Nach dem Review rechnet `Gruendung` diesen Teil (`anrechnungUnternehmen6a`); beide Modelle stimmen jetzt für alle Einlagenlisten überein, ohne Ausnahme, mit Abs 2 und mit Abs 4 (`barAnteil6a_wie_gruendung`, `barAnteil6a_abs2_wie_gruendung`, `barAnteil6a_abs4_wie_gruendung`, `kapital6_wie_gruendung`).
+* **§ 9a gegen `Gruendung.vereinfachtMoeglich`:** Im ersten Stand entschied `Gruendung` die Frage ‚genau oder mindestens 5 000 Euro‘ stillschweigend für ‚genau‘. Nach dem Review ist sie dort die Lesart `bareinzahlung9a`; `offen` in `Anmeldung9` gilt genau dort, wo die beiden Lesarten in `Gruendung` auseinandergehen (`vereinfacht9a_wie_gruendung`, `vereinfacht9a_lesarten_gruendung`).
 * **§ 10 Abs 1:** rechnet für alle Einlagen gleich wie `Gruendung.einzahlungOk` (bewiesen).
 * **§ 15 Abs 1a:** Die Disqualifikation endet drei Jahre nach Rechtskraft; am Jahrestag selbst ist sie `offen` (Satz `drei_jahre_grenze15`, Schaltjahr in `disqualifikation15_schaltjahr`). Jedes Katalogdelikt disqualifiziert bei mehr als sechs Monaten Freiheitsstrafe (Allsatz).
+* **§ 15 gegen `GmbHG.Organe`:** `Organe.disqualifiziert` endet nach 36 ganzen Monaten (am Jahrestag nicht mehr disqualifiziert, hier `offen`), kennt § 15 Abs 1b nur über den Parameter `katalogtat` und gibt die Eignung als `true`, wo hier ‚nicht geregelt‘ steht. Vorher und nachher stimmen beide überein (`organe_abgleich15`); `Organe` verweist in seinen Annahmen auf das neue Modul und ist sonst unverändert.
 * **§ 16 Abs 2:** die gerichtliche Abberufung verlangt die Klage aller übrigen Gesellschafter; das Modell stützt sich auf den Verweis auf § 117 Abs 1 und § 127 UGB.
 
-`Gruendung` ist nicht geändert; ob die vereinfachte Fassung dort angepasst werden soll, entscheidet der Merge.
+`Gruendung` ist nach dem Review angeglichen (siehe „Review und Fix“).
 
 ## Mutationstest
 
@@ -97,5 +98,34 @@ Daneben stehen in jedem Modul Wortlautfragen ohne eigenen Rechtssatz, unter ande
 
 ## Vorschläge außerhalb des Pakets
 
-* **Baustein für `Ausgang`:** Wie die anderen Gesetze importieren die GmbHG-Module `Ausgang` und die Bausteine aus `ZPO.Revisionszulaessigkeit502`. Ein Modul `Grundlagen.Ausgang` mit denselben Bausteinen würde diese Abhängigkeit aus dem Gesellschaftsrecht nehmen; das betrifft `Grundlagen/` und ist hier nicht geändert.
+* **Baustein für `Ausgang`:** Die GmbHG-Module `Errichtung1`, `Gesellschaftsvertrag4`, `Anmeldung9` und `Geschaeftsfuehrer15` importieren `Ausgang` und die Bausteine aus `ZPO.Revisionszulaessigkeit502`. Außerhalb der ZPO tut das sonst kein Gesetz; andere Gesetze führen eigene `Ausgang`-Typen (zum Beispiel `AWG/Ausstufung`, `GebG/Wettgebuehr`). Ein Modul `Grundlagen.Ausgang` mit denselben Bausteinen würde die Abhängigkeit des Gesellschaftsrechts von der ZPO-Kette lösen; das betrifft `Grundlagen/`, gehört in einen eigenen PR und ist hier nicht geändert.
 * **`GmbHG.Gruendung`:** Die zwei Befunde zu § 6a Abs 2 und § 9a sprechen dafür, `Gruendung` an die neuen Module anzupassen oder auf sie umzustellen. Das ist hier nicht gemacht, weil `GruendungAllaussagen` und Seiten darauf verweisen.
+
+## Review und Fix
+
+Grundlage: Review im PR (#1177, Kommentar vom 19. 12. 2026), Befunde 1 bis 6. Umgesetzt als Fix-Commit auf `gmbhg-paket-1`; kein Gate, kein Vollbau. Den Umzug von `Ausgang` und den Bausteinen nach `Grundlagen/` enthält dieser PR nicht.
+
+| Befund | Umsetzung |
+|---|---|
+| 1. § 4 Abs 3 Satz 2, „anzuschließen“ | `vollmacht4` rechnet nur die besondere und die beglaubigte Vollmacht als notwendige Bedingung. Der Anschluss an den Vertrag ist eine Ordnungsvorschrift ohne genannte Rechtsfolge und deshalb keine Eingabe mehr. `form4_beispiele` ist angepasst. |
+| 2. § 15 doppelt mit `Organe` | Neuer Satz `organe_abgleich15`: Vor und nach dem Jahrestag stimmen beide Module überein. Am Jahrestag gibt `Organe` `false`, hier `offen`. Abs 1b ist hier eine eigene Wertung, in `Organe` nur der Parameter `katalogtat`. Bei der Eignung gibt `Organe` `true`, hier ‚nicht geregelt‘. Der Unterschied steht als Befund im Kopf von `Geschaeftsfuehrer15` und in den Annahmen von `Organe`; `Organe` rechnet sonst unverändert. |
+| 3. § 6a Abs 4, Verweis auf das AktG | Die Zielnormen (§§ 20, 24 bis 27, 29, 39 bis 44 AktG) sind im Projekt nicht modelliert. Unter „Nicht modelliert“ steht jetzt ausdrücklich: was sie verlangen, warum es fehlt, und dass `aktienrechtlichenVorschriftenEntsprochen` bis dahin eine Sammelwertung bleibt. |
+| 4. Unmögliche Eingaben | `zuruecknahmeDerAnmeldung9` (mehr Zurücknehmende als Geschäftsführer), `vereinfachtMoeglich9a` (Bareinzahlung über dem Stammkapital), `restschuld10` (mehr geleistet als der Schaden) und `mindestersatz10` (mehr eingezahlt als die Bareinlage) geben dafür `none`. Dazu gehören Beispiele und der Allsatz `haftung10_allgemein`. `widerrufZulaessig16`: Eine Beschränkung ohne Bestellung im Vertrag ist keine unmögliche Eingabe; dass Abs 3 sie nicht regelt, zeigt der Satz `widerruf16_beschraenkung_ohne_vertrag`. Bei `Verurteilung15` mit mehr als 30 Tagen neben sechs Monaten bleibt das Ergebnis richtig; das steht als Annahme im Kopf. `einlageInGeld10a` ist unverändert, weil ein Wert über der Stammeinlage möglich ist und nach Abs 1 keinen Anspruch gibt. |
+| 5. `GmbHG.Gruendung` angleichen | Für § 6a Abs 2 gibt es das neue Feld `anrechnungUnternehmen6a : Option Nat`. Bei `some a` gilt Abs 1 für den übrigen Teil weiter, `none` ist der Fall des Abs 4 und die Voreinstellung. Damit bleiben alte Ergebnisse erhalten. Konsistenzsätze für alle Einlagenlisten: `barAnteil6a_abs2_wie_gruendung` und `barAnteil6a_abs4_wie_gruendung`. Für § 9a Abs 2 gibt es die neue Lesart `bareinzahlung9a` (`genau` oder `mindestens`); `vereinfacht9a_wie_gruendung` zeigt, dass `offen` in `Anmeldung9` genau dort gilt, wo die beiden Lesarten auseinandergehen. Neue Sätze in `Gruendung`: `barAnteil_abs2_teilausnahme`, `vereinfacht_bareinzahlung_lesarten` und `maengel_jeder_an_seiner_stelle`. `GruendungAllaussagen` hat zwei Beweiszeilen angepasst. |
+| 6. Satz im Bericht | Korrigiert: Außerhalb der ZPO importiert nur das GmbHG `ZPO.Revisionszulaessigkeit502`. Dass § 10b kein Dokument hat, steht jetzt unter „Ergebnis“. |
+
+**Voreinstellungen in `Gruendung`:** Beide neuen Felder haben eine Voreinstellung (`anrechnungUnternehmen6a := none`, `bareinzahlung9a := .genau`). Ohne sie müssten `Pruefungen/Gesellschaftsvertrag`, `Faelle/FlexCo` und andere Aufrufer außerhalb des GmbHG geändert werden. Die Voreinstellung `.genau` ist eine feste Lesart, die die Hausregel für offene Lesarten sonst nicht vorsieht. Sie erhält die bisherigen Ergebnisse der Prüfungsseite; die Seite selbst ist nicht geändert. Soll die Lesart dort auswählbar oder ohne Voreinstellung sein, gehört das in einen eigenen PR.
+
+**Aufrufer von `Gruendung`:** `grep` über das Repository. Diese Module bauen mit `--wfail` und unverändertem Ergebnis: `FlexKapGG/Anteile`, `Faelle/FlexCo`, `Faelle/Kommanditgesellschaft`, `Faelle/Zinshaus`, `Fragen/GmbH`, `Fragen/GmbHGruendung`, `Pruefungen/Gesellschaftsvertrag`, `GmbHG/Gesellschafter`, `UGB/EigenkapitalGuV` und `KStG/Koerperschaftsteuer`. Keines nutzt `ausnahme6a = true` mit Abs 2 oder eine Bareinzahlung über 5 000 Euro bei der vereinfachten Gründung; ihre Ergebnisse ändern sich deshalb nicht.
+
+**Mutation nach dem Fix** (`--def` auf die geänderten Definitionen, `-j 2`, `~/scratch/mut/gmbhg/fix1/`):
+
+| Modul | Definitionen | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|---|
+| `Gesellschaftsvertrag4` | `vollmacht4` | 4 | 4 | 3 | 1 (gleichwertig, Vertauschung in `Wertung.und`) |
+| `Anmeldung9` | `zuruecknahmeDerAnmeldung9`, `vereinfachtMoeglich9a`, `restschuld10`, `mindestersatz10` | 36 | 23 | 23 | 0 |
+| `Gruendung` | `barAnteilOk`, `vereinfachtMoeglich`, `maengel` | 42 | 36 | 36 | 0 |
+
+Der erste Lauf auf `Gruendung` zeigte 13 Überlebende. Zwei davon lagen an der neuen Grenze „mindestens“. Drei lagen im Zweig ohne Ausnahme und acht waren vertauschte Mängel in `maengel`; diese elf Lücken bestanden schon vor dem Fix, weil `Gruendung` diese Stellen nur in anderen Modulen prüfte. Die neuen Sätze töten alle 13.
+
+**Nebenbei:** In `Gruendung` stand ein eigenes Wort in „…“ (‚Sacheinlage (Anrechnung der Vergütung für Vermögensgegenstände)‘). `tools/zitate.py` meldete es schon vorher als nicht gefunden; jetzt steht es in ‚…‘, und `zitate.py` ist OK.
