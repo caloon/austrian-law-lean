@@ -1469,6 +1469,11 @@ import AustrianLawLean.GlBG.Stellenausschreibung
 import AustrianLawLean.GlBG.Tatbestaende
 import AustrianLawLean.GlBG.Verfassung
 import AustrianLawLean.GmbHG.Anmeldung9
+import AustrianLawLean.GmbHG.Aufsichtsrat29
+import AustrianLawLean.GmbHG.Aufsichtsrat30a
+import AustrianLawLean.GmbHG.Aufsichtsrat30h
+import AustrianLawLean.GmbHG.Aufsichtsrat30k
+import AustrianLawLean.GmbHG.Ausschuesse30g
 import AustrianLawLean.GmbHG.Errichtung1
 import AustrianLawLean.GmbHG.Geschaeftsfuehrer15
 import AustrianLawLean.GmbHG.Gesellschafter
@@ -1476,7 +1481,10 @@ import AustrianLawLean.GmbHG.GesellschafterGeschaeftsfuehrer
 import AustrianLawLean.GmbHG.Gesellschaftsvertrag4
 import AustrianLawLean.GmbHG.Gruendung
 import AustrianLawLean.GmbHG.GruendungAllaussagen
+import AustrianLawLean.GmbHG.Haftung25
 import AustrianLawLean.GmbHG.Organe
+import AustrianLawLean.GmbHG.Pflichten21
+import AustrianLawLean.GmbHG.Vertretung18
 import AustrianLawLean.GOGNR.Anfragen
 import AustrianLawLean.GOGNR.AnfragenAllaussagen
 import AustrianLawLean.GOGNR.Beschluesse

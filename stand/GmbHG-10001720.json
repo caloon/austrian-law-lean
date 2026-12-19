@@ -121,7 +121,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GmbHG/Organe.lean"
+        "AustrianLawLean/GmbHG/Organe.lean",
+        "AustrianLawLean/GmbHG/Vertretung18.lean"
       ]
     },
     {
@@ -134,7 +135,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GmbHG/Organe.lean"
+        "AustrianLawLean/GmbHG/Organe.lean",
+        "AustrianLawLean/GmbHG/Vertretung18.lean"
       ]
     },
     {
@@ -148,6 +150,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/GmbHG/Haftung25.lean",
         "AustrianLawLean/GmbHG/Organe.lean",
         "AustrianLawLean/IO/InsolvenzGmbH.lean"
       ]
@@ -491,6 +494,357 @@
       "hash_stand": "2026-12-19",
       "dateien": [
         "AustrianLawLean/GmbHG/Geschaeftsfuehrer15.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12023006",
+      "hash": "sha256:fd3bd05fcdb00783de70ba0d0c1e04fea43d71390b8158be427aa8ca95f20a77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Vertretung18.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12023008",
+      "hash": "sha256:6dd2530af43d995e1c1700764b4d6bcb8dbf91d668f8413d5abe2a5b63ee8d2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Pflichten21.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12039464",
+      "hash": "sha256:4ab2553fe23577495f7cb8d24b62f9a88b09b48b99ed8d750a5533fd1f22540f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Pflichten21.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40152068",
+      "hash": "sha256:fb915ac5a4d78fc84a6173977ea83375cb517899940294078502e9def28e0527",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Pflichten21.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12023011",
+      "hash": "sha256:b4319bcbbb4d0dd1d7a70c23231136702c5e0050e54639cc57174844ced5bb91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Pflichten21.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR12160326",
+      "hash": "sha256:544accd8bc655b5a98ca8617939b1b77f6a3283a03591daaae23187463a9ea20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Pflichten21.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12023013",
+      "hash": "sha256:835de59b92c56368823f6d534af8654644b82897a4a8b8f66b208fe3b029e0bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Haftung25.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12023014",
+      "hash": "sha256:283341a1e84680a2280894a274e29af94e07224bafd3417693edc1d49cbb781a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Haftung25.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12023015",
+      "hash": "sha256:b942b1fd23f88e3a38d236f93f4a95a05084b36f5dcb93a3c859909a3441fee6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Haftung25.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR12160327",
+      "hash": "sha256:fc9558ac66704d487370300460c4dbd3c91bee7643b27737acb8b4dd2b511dcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Haftung25.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40181337",
+      "hash": "sha256:844be58fff39ed64c16953e90788fad37652a97208ee8743a34a9da2e80ff47c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat29.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40194115",
+      "hash": "sha256:06476ebadb87e9e3ac6d3ecbaea01c0400a8cb7c65e9440a66d9af2dd5a4517d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat29.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40167760",
+      "hash": "sha256:8b1e05f65912cbf084da0560baffdbbfe94b5090dc3a572ec06417ca93e2535d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30a.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40065364",
+      "hash": "sha256:faf4abe8c1b8a934e686f7d0bfbd0e266c6dc4776e7abb381da8551a46207ace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30a.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "NOR12039467",
+      "hash": "sha256:7077554b557f26be10081638a66292825c9f57498f8554f1b5d38edbeae8c1ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30a.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30d",
+      "dokumentnummer": "NOR12023021",
+      "hash": "sha256:1f57fe680041e711b6b523c5939bca13fdbca4aa0110ecd8cef2ce8c2c9fe04a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30a.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30e",
+      "dokumentnummer": "NOR40167761",
+      "hash": "sha256:5cd85d762900a29d8a11217672e5981206feb4b39725a9bc496c042c44c9b217",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30a.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30f",
+      "dokumentnummer": "NOR40078411",
+      "hash": "sha256:3391b7f31c899967ea02936ea9c49d45bec766f6c96c9cbb38cda0076d20e975",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30a.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30g",
+      "dokumentnummer": "NOR40275544",
+      "hash": "sha256:037ec92f620e458fb01e3cd2241301ffef21c49703f8f17d871a1eb71bf7460c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Ausschuesse30g.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30h",
+      "dokumentnummer": "NOR40275545",
+      "hash": "sha256:b02982fb85599d4b772bfd3d94793e62db72aa01b49a378c06955366e34aeed5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30h.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30i",
+      "dokumentnummer": "NOR12039470",
+      "hash": "sha256:e5e4a7e72e0a2bf5091b1922a07a45ed5efca4801e754c92de733a12ff621ecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30h.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30j",
+      "dokumentnummer": "NOR40167762",
+      "hash": "sha256:44829c0e653a9fc96be6c8d63d75f0cdd409ea8b2e4bbf5372b03fe63a599fe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30h.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30k",
+      "dokumentnummer": "NOR40275546",
+      "hash": "sha256:4a93d8c65a45eea0d6fe4beeda9176b72eb9bab6b67f43c1e21f7f64c42e6f3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30k.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "30l",
+      "dokumentnummer": "NOR12023029",
+      "hash": "sha256:3bacf4b6e723d7f317736c7980ea16861b0665a3d8346b84385275054251b8fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30k.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12023030",
+      "hash": "sha256:e1b36eb14a00905063b32ccca2cbd42414e4807b3cc1e0db4c79210f948a2e45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30k.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12023031",
+      "hash": "sha256:cb2bb9f6db8ed23b6c9774ad8e0c91da427e36e9d5370e786b10eded8499b0fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30k.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12023032",
+      "hash": "sha256:a05add334b88bf5ebbcbb57ce8fac545e69f0fac3e277d893456e9901506b59c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Aufsichtsrat30k.lean"
       ]
     }
   ],
