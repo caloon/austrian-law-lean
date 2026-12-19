@@ -25,10 +25,10 @@ Zitate:
   * § 64 Abs 2 Satz 1: „Bei Bewilligung der Verfahrenshilfe ist auszusprechen, welche der im Abs. 1 aufgezählten Begünstigungen und welche zur Gänze oder zum Teil gewährt werden.“
   * § 64 Abs 3 Satz 1: „Soweit die Verfahrenshilfe bewilligt wird, treten die Befreiungen und Rechte nach Abs. 1 mit dem Tag ein, an dem sie beantragt worden sind.“
   * § 64 Abs 3 Satz 2: „Die Befreiungen nach Abs. 1 Z 1 Buchstaben b bis e können wirksam noch bis zur Entrichtung dieser Kosten und Gebühren beantragt werden.“
-* **§ 31 ZPO** (Verweisziel von § 64 Abs 1 Z 3 Satz 2, nicht als eigene Stelle erfasst):
-  * § 31 Abs 2 Satz 1: „Der Rechtsanwalt kann die ihm erteilte Prozeßvollmacht für einzelne Akte oder Abschnitte des Verfahrens an einen anderen Rechtsanwalt übertragen.“
-  * § 31 Abs 2 Satz 2: „Inwiefern der Rechtsanwalt berechtigt ist, sich durch einen Rechtsanwaltsanwärter vertreten zu lassen, regelt die Rechtsanwaltsordnung.“
-  * § 31 Abs 3 Satz 1: „Der Rechtsanwalt kann sich ferner bei den im Zwangsvollstreckungsverfahren vorkommenden Vollzugshandlungen, Tagsatzungen und Einvernehmungen durch einen bei ihm angestellten vertretungsbefugten Kanzleibeamten vertreten lassen.“
+* **§ 31 ZPO** (Verweisziel von § 64 Abs 1 Z 3 Satz 2, nicht als eigene Stelle erfasst; Inhalt wiedergegeben, nicht wörtlich zitiert):
+  * § 31 Abs 2 Satz 1: Der Rechtsanwalt kann die ihm erteilte Prozessvollmacht für einzelne Akte oder Abschnitte des Verfahrens an einen anderen Rechtsanwalt übertragen.
+  * § 31 Abs 2 Satz 2: Wieweit er sich durch einen Rechtsanwaltsanwärter vertreten lassen darf, regelt die Rechtsanwaltsordnung.
+  * § 31 Abs 3 Satz 1: Bei den im Zwangsvollstreckungsverfahren vorkommenden Vollzugshandlungen, Tagsatzungen und Einvernehmungen kann er sich durch einen bei ihm angestellten vertretungsbefugten Kanzleibeamten vertreten lassen.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 

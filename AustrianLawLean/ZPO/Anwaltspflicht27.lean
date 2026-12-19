@@ -29,7 +29,7 @@ Abfrage `ris.py judikatur "ZPO §27"` (Justiz, 19. Dezember 2026: 46 Treffer, di
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Vorbehalt des § 29 Abs 1:** § 27 Abs 2 stellt die Nichtanwendung des Abs 1 „vorbehaltlich des § 29 Abs. 1“ (relative Anwaltspflicht). Ob die Klammer nur die erste oder beide Gruppen erfasst, sagt der Text nicht; das Modell bezieht den Vorbehalt auf beide (`vorbehalt29`) und schließt die Gerichtskanzlei (der Satzteil nach dem Strichpunkt) und Abs 3 aus. Was § 29 Abs 1 verlangt, ist nicht modelliert.
+* **Vorbehalt des § 29 Abs 1:** § 27 Abs 2 stellt die Nichtanwendung des Abs 1 „vorbehaltlich des § 29 Abs. 1“ (relative Anwaltspflicht). Ob die Klammer nur die erste oder beide Gruppen erfasst, sagt der Text nicht; das Modell bezieht den Vorbehalt auf beide (`vorbehalt29Feststehend`) und schließt die Gerichtskanzlei (der Satzteil nach dem Strichpunkt) und Abs 3 aus. Was § 29 Abs 1 verlangt, ist nicht modelliert.
 * **‚Soweit dieses Gesetz nicht etwas anderes bestimmt‘:** Welche andere Bestimmung der ZPO gemeint ist, nennt der Text nicht. Das Modell nimmt sie als Eingabe (`anderesBestimmt`, eine Wertung): ‚ja‘ lässt Abs 1 gelten, ‚nein‘ nimmt die Handlung aus, ‚offen‘ lässt die Frage offen.
 
 ## Befunde
@@ -93,7 +93,7 @@ def absolut27 (e : Ebene) (h : Handlung) (o : Organ) (anderesBestimmt : Wertung)
     Prozesshandlungen vor dem Richter, Vorsteher oder Senatsvorsitzenden), bleibt der Vorbehalt des § 29 Abs 1 (relative Anwaltspflicht).
     Für die Gerichtskanzlei und für Abs 3 nennt der Text keinen Vorbehalt.
     * @key p27/abs2 -/
-def vorbehalt29 (e : Ebene) (h : Handlung) (o : Organ) (anderesBestimmt : Wertung) : Bool :=
+def vorbehalt29Feststehend (e : Ebene) (h : Handlung) (o : Organ) (anderesBestimmt : Wertung) : Bool :=
   if h.inGerichtskanzlei then false
   else (decide (e = .bezirksgericht) && h.wertunabhaengigBezirksgericht)
     || (absoluteAnwaltspflicht e h && decide (o ≠ .gericht) && decide (anderesBestimmt = .nein))
@@ -132,12 +132,12 @@ theorem organ_beispiele :
   decide
 
 theorem vorbehalt29_beispiele :
-    vorbehalt29 .bezirksgericht { beispielHandlung with wertunabhaengigBezirksgericht := true } .gericht .nein = true ∧
-    vorbehalt29 .bezirksgericht beispielHandlung .ersuchterRichter .nein = true ∧
-    vorbehalt29 .bezirksgericht beispielHandlung .ersuchterRichter .ja = false ∧
-    vorbehalt29 .bezirksgericht { beispielHandlung with inGerichtskanzlei := true } .ersuchterRichter .nein = false ∧
-    vorbehalt29 .bezirksgericht { beispielHandlung with erweiterungOderVergleich := true } .gericht .nein = false ∧
-    vorbehalt29 .hoehereGerichte beispielHandlung .gericht .nein = false := by
+    vorbehalt29Feststehend .bezirksgericht { beispielHandlung with wertunabhaengigBezirksgericht := true } .gericht .nein = true ∧
+    vorbehalt29Feststehend .bezirksgericht beispielHandlung .ersuchterRichter .nein = true ∧
+    vorbehalt29Feststehend .bezirksgericht beispielHandlung .ersuchterRichter .ja = false ∧
+    vorbehalt29Feststehend .bezirksgericht { beispielHandlung with inGerichtskanzlei := true } .ersuchterRichter .nein = false ∧
+    vorbehalt29Feststehend .bezirksgericht { beispielHandlung with erweiterungOderVergleich := true } .gericht .nein = false ∧
+    vorbehalt29Feststehend .hoehereGerichte beispielHandlung .gericht .nein = false := by
   decide
 
 theorem abs1_wie_verfahrensgang (e : Ebene) (h : Handlung) (a : Wertung) :

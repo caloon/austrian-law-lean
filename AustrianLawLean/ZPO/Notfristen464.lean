@@ -6,7 +6,7 @@ import AustrianLawLean.ZPO.Berufungsbeantwortung468
 
 Das Modul rechnet die Einspruchsfrist gegen den Zahlungsbefehl (§ 248 Abs 2: vier Wochen, nicht verlängerbar, Beginn mit der Zustellung der schriftlichen Ausfertigung) und die Berufungsfrist (§ 464: vier Wochen, nicht verlängerbar, Beginn mit der Zustellung der schriftlichen Urteilsausfertigung, Verschiebung des Beginns durch den Antrag auf Beigebung eines Rechtsanwalts, neuerlicher Antrag nach § 73 Abs 3). Die Fristenbausteine kommen aus `Fristberechnung125` (§§ 125, 126, 222: Hemmung der Notfristen im Berufungsverfahren, Fristende) und der Verfahrenshilfe-Stand aus `Berufungsbeantwortung468` (`Antrag464`); die ältere Grundregel ohne Kalender in `Verfahrensgang` (`fristEnde`) bleibt als einfachster Fall bestehen.
 
-Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 248 (`NOR40030230`), § 464 (`NOR12039811`), dazu § 73 Abs 3 (`NOR40022186`) und § 416 Abs 3 (`NOR40124566`) als Verweisziele.
+Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 248 (`NOR40030230`), § 464 (`NOR12039811`). Verweisziele ohne eigene Stelle: § 73 Abs 3 und § 416 Abs 3.
 
 Zitate:
 * **§ 248 ZPO:**
@@ -18,8 +18,8 @@ Zitate:
   * § 464 Abs 3 Satz 1: „Hat eine die Verfahrenshilfe genießende oder beantragende Partei innerhalb dieser Frist die Beigebung eines Rechtsanwalts beantragt, so beginnt für sie die Berufungsfrist mit der Zustellung des Bescheides über die Bestellung des Rechtsanwalts und einer schriftlichen Urteilsausfertigung an ihn; der Bescheid ist durch das Gericht zuzustellen.“
   * § 464 Abs 3 Satz 2: „Wird der rechtzeitig gestellte Antrag auf Beigebung eines Rechtsanwalts abgewiesen, so beginnt die Berufungsfrist mit dem Eintritt der Rechtskraft des abweisenden Beschlusses.“
   * § 464 Abs 3 Satz 3: „Der § 73 Abs. 3 gilt sinngemäß.“
-* **§ 73 Abs 3 ZPO:** „Wird nach dem Eintritt der Rechtskraft des Beschlusses, mit dem die Beigebung eines Rechtsanwalts versagt wird, von derselben Partei neuerlich ein Antrag gestellt, ihr einen Rechtsanwalt kostenlos beizugeben, so bleibt hievon der weitere Ablauf der schon einmal nach dem Abs. 2 unterbrochenen Frist unberührt.“
-* **§ 416 Abs 3 ZPO:** „Ein in Anwesenheit beider Parteien verkündetes Urteil auf Grund von Verzicht oder Anerkenntnis wird mit der Verkündung den Parteien gegenüber wirksam und ist in schriftlicher Ausfertigung nur auf Verlangen der Parteien zuzustellen. Das dem Klagebegehren stattgebende Versäumungsurteil wird dem Kläger gegenüber mit der Verkündung (§ 414 Absatz 1) wirksam, eine Ausfertigung dieses Urteils wird dem Kläger nur auf sein Verlangen behändigt.“
+* **§ 73 Abs 3 ZPO** (Verweisziel, Inhalt wiedergegeben, nicht wörtlich zitiert): Stellt dieselbe Partei nach dem Eintritt der Rechtskraft des Beschlusses, der die Beigebung eines Rechtsanwalts versagt, neuerlich einen Antrag auf kostenlose Beigebung, bleibt der weitere Ablauf der schon einmal nach Abs 2 unterbrochenen Frist davon unberührt.
+* **§ 416 Abs 3 ZPO** (Verweisziel, Inhalt wiedergegeben, nicht wörtlich zitiert): Ein in Anwesenheit beider Parteien verkündetes Urteil auf Grund von Verzicht oder Anerkenntnis wird mit der Verkündung wirksam und ist schriftlich nur auf Verlangen der Parteien zuzustellen; das dem Klagebegehren stattgebende Versäumungsurteil wird dem Kläger mit der Verkündung wirksam, eine Ausfertigung wird ihm nur auf Verlangen behändigt.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -58,7 +58,7 @@ Abfragen `ris.py judikatur "ZPO §248"` (6 Rechtssätze, gelesen) und `"ZPO §46
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 248 Abs 2, 464 ZPO, OGH RS0036530 | `berufung464_beispiele`, `beginn464_beispiele`, `neuerlicherAntrag464_beispiele`
+-- Modultabelle: §§ 248, 464 ZPO, OGH RS0036530 | `berufung464_beispiele`, `beginn464_beispiele`, `neuerlicherAntrag464_beispiele`
 
 namespace AustrianLawLean.ZPO.Notfristen464
 

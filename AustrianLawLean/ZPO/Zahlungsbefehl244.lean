@@ -72,7 +72,7 @@ Abfragen `ris.py judikatur "ZPO §244"` (10 Rechtssätze, gelesen) und `"ZPO §2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 244, 248 Abs 1 ZPO, OGH RS0118320, RS0120149 | `mahnverfahren244_grenze`, `kein_zahlungsbefehl_bei_jedem_hindernis`, `zahlungsauftrag_vor_zahlungsbefehl`
+-- Modultabelle: §§ 244, 248 ZPO, OGH RS0118320, RS0120149 | `mahnverfahren244_grenze`, `kein_zahlungsbefehl_bei_jedem_hindernis`, `zahlungsauftrag_vor_zahlungsbefehl`
 
 namespace AustrianLawLean.ZPO.Zahlungsbefehl244
 
