@@ -102,7 +102,7 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
    „LAG §31“ und Volltext „40. Dienstjahr“).
 3. Das Mindestausmaß wird in Cent aufgerundet („Mindestausmaß“); das Jahresentgelt (Barlohn plus Naturalbezüge nach Abs 4) ist Parameter.
 4. Der erste Tag der Raten ist der Erste des drittfolgenden Monats nach dem Monat der Auflösung (Lesart: „drittfolgend“ = Monat der Auflösung plus drei).
-5. Das Ende der Verfügungsfrist folgt der Lesart des § 902 Abs 2 ABGB (Tag gleicher Benennung, `Datum.plusMonate`; Ereignistag ist die Beendigung). **Issue #177, teilweise:** Die allgemeine Regel stützen OGH RS0017517 und, für Erklärungsfristen im Arbeitsrecht, § 903 Satz 3 ABGB nach OGH 9 ObA 149/15z (siehe Rechtsprechung); eine Entscheidung gerade zu § 95 Abs 2 oder § 111 Abs 7 Z 4 LAG fand sich nicht (Analogie). Für „spätestens drei Monate nach der Geburt“ gälte dieselbe Rechnung (`frist_nach_geburt`: Geburt 31. 5. 2027, Ende 31. 8. 2027; Geburt 30. 11. 2026, Ende 28. 2. 2027); Abs 7 Z 4 selbst ist nicht modelliert (nur `abs7Fall`).
+5. Das Ende der Verfügungsfrist folgt der Lesart des § 902 Abs 2 ABGB (Tag gleicher Benennung, `Datum.plusMonate`; Ereignistag ist die Beendigung). **Issue #177, teilweise:** Die allgemeine Regel stützen OGH RS0017517 und, für Erklärungsfristen im Arbeitsrecht, § 903 Satz 3 ABGB nach OGH RS0017537 (u. a. 9 ObA 149/15z; siehe Rechtsprechung); eine Entscheidung gerade zu § 95 Abs 2 oder § 111 Abs 7 Z 4 LAG fand sich nicht (Analogie). Für „spätestens drei Monate nach der Geburt“ gälte dieselbe Rechnung (`frist_nach_geburt`: Geburt 31. 5. 2027, Ende 31. 8. 2027; Geburt 30. 11. 2026, Ende 28. 2. 2027); Abs 7 Z 4 selbst ist nicht modelliert (nur `abs7Fall`).
 
 ## Nicht modelliert
 
