@@ -221,3 +221,7 @@ Prüfungen nach dem Fix:
 
 * `Gesellschafter.ausschuettbar` und `Gesellschafter.anteil` angleichen (Voraussetzungen des § 82 Abs 5; Summe 0 als unmögliche Eingabe).
 * Bei `Gesellschafter.wirkung` die Form der Verpfändung (§ 76 Abs 3) prüfen.
+
+## Gate (20. Dezember 2026)
+
+Volles Gate nach dem Fix fe01a8d0 (main hineingemergt): alle Spalten grün, neg übersprungen (keine Änderung am Prüfcode). Das erste Gate vor dem Fix war bis auf eine `hinweise`-Meldung aus einem ZPO-Modul grün; deren Ursache (ECLI-Fehler im RIS) ist auf main mit 5dd27c2e behoben. Den Fix hat der Hauptagent an den Kernstellen gegen die Befunde gelesen; kein zweites Review.
