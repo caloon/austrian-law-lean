@@ -85,9 +85,9 @@ Sätze ohne brechenden Mutanten im Werkzeuglauf (2 von 28): `trennung_recht_verw
 
 ## Nicht modelliert
 
-* @nicht-modelliert p25/abs5/satz1: Verweis auf die Zuständigkeit des Gerichts nach § 36 (nicht Teil dieses Pakets) ohne eigene Voraussetzung oder Folge.
+Die Verweise von § 25 Abs 5 Satz 1 (auf § 36) und § 28 Abs 1 Satz 5 (auf § 39 Abs 2) sind seit Paket 2 gerechnet: `StPO.OertlicheZustaendigkeit.hauptverfahren_wie_ermittlungsverfahren` und `delegierungsantragFormgerecht`.
+
 * @nicht-modelliert p25/abs5/satz2: Der Eintrag besagt nur, dass Abs 6 aufgehoben ist; er enthält keine Norm.
-* @nicht-modelliert p28/abs1/satz5: Verweis auf die sinngemäße Geltung des § 39 Abs 2 (nicht Teil dieses Pakets) ohne eigene Voraussetzung oder Folge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -521,7 +521,7 @@ inductive Entscheider where
   | staatsanwaltlich (stelle : Stelle)
   /-- Der Oberste Gerichtshof, wenn die beteiligten Gerichte in verschiedenen Oberlandesgerichtssprengeln liegen. -/
   | gericht (stufe : Gerichtsstufe)
-  /-- Das gemeinsam übergeordnete Gericht innerhalb eines Oberlandesgerichtssprengels (§ 38 letzter Satz); der Rechtssatz nennt dessen Stufe nicht. -/
+  /-- Das gemeinsam übergeordnete Gericht innerhalb eines Oberlandesgerichtssprengels (§ 38 letzter Satz); der Rechtssatz nennt dessen Stufe nicht, sie folgt aus `StPO.Rechtsmittelgerichte.gemeinsamUebergeordnet` (Landesgericht, Oberlandesgericht; Brücke `bruecke_konfliktentscheider`). -/
   | gemeinsamUebergeordnetesGericht
   deriving DecidableEq, Repr
 

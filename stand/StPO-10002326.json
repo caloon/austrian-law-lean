@@ -361,8 +361,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
         "AustrianLawLean/StPO/Beendigung.lean",
-        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean"
       ]
     },
     {
@@ -653,7 +654,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GSchG/Listen.lean"
+        "AustrianLawLean/GSchG/Listen.lean",
+        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Besetzung), in Kraft seit 1. 8. 2026"
     },
@@ -1085,6 +1087,106 @@
       "hash_stand": "2026-12-19",
       "dateien": [
         "AustrianLawLean/StPO/ZustaendigkeitStaatsanwaltschaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40105970",
+      "dateien": [
+        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40256408",
+      "dateien": [
+        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40123706",
+      "dateien": [
+        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40263194",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechtsmittelgerichte.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40050493",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechtsmittelgerichte.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40189432",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechtsmittelgerichte.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40267155",
+      "dateien": [
+        "AustrianLawLean/StPO/OertlicheZustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40267156",
+      "dateien": [
+        "AustrianLawLean/StPO/OertlicheZustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40105974",
+      "dateien": [
+        "AustrianLawLean/StPO/OertlicheZustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40189433",
+      "dateien": [
+        "AustrianLawLean/StPO/OertlicheZustaendigkeit.lean"
       ]
     }
   ],
