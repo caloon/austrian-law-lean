@@ -30,7 +30,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. Dezember 2026 (RIS Justiz, mit Text, erste zehn Treffer): § 94a, § 95 und § 96 VfGG ohne Treffer (das heißt nur, dass unter der Norm „VfGG §n“ im RIS (Justiz) nichts verzeichnet ist). VwGH und VfGH: nicht abgefragt.
-Art. 15: nicht abgefragt (Übergangsbestimmung aus BGBl. Nr. 334/1993; das RIS führt Rechtsprechung dazu nicht unter „VfGG Art. 15“, eine solche Abfrage mit 0 Treffern hieße nicht „keine Rechtsprechung“; eine Suche unter dem Änderungsgesetz wurde nicht unternommen).
+Art. 15: nicht abgefragt (Übergangsbestimmung aus BGBl. Nr. 334/1993; das RIS führt Rechtsprechung dazu nicht unter „VfGG Art. 15“, eine solche Abfrage mit 0 Treffern hieße nicht ‚keine Rechtsprechung‘; eine Suche unter dem Änderungsgesetz wurde nicht unternommen).
 
 ## Spannungen
 

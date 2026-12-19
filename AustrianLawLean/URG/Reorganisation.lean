@@ -42,9 +42,9 @@ Wertpapierunternehmen und Finanzinstitute aus; eine im RIS kundgemachte Fassung 
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "URG §22"`, Gericht `Justiz`.
-* **OGH RS0120442** (ECLI:AT:OGH0002:2005:RS0120442), im Wortlaut: „Die Haftung des Organs hängt weder von
+* **OGH RS0120442** (ECLI:AT:OGH0002:2005:RS0120442), im Wortlaut: »Die Haftung des Organs hängt weder von
   der Rechtswidrigkeit seines Verhaltens noch von einem Verschulden ab, sie ist eine reine
-  Erfolgshaftung. Dem Organ steht aber der Beweis der fehlenden Kausalität offen.“ Das Modell hat
+  Erfolgshaftung. Dem Organ steht aber der Beweis der fehlenden Kausalität offen.« Das Modell hat
   deshalb kein Verschuldensfeld und den Parameter `kausalitaetGegenbeweis`.
 
 ## Befunde

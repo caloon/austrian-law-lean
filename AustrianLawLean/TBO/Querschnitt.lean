@@ -25,10 +25,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-VwGH, Rechtssatz Ra 2023/06/0154 (ECLI:AT:VWGH:2023:RA2023060154.L01, zu § 28 Abs 1 und Abs 2 lit b
-BauO Tir 2022): „Die Aufgabe einer Einfriedung ist, eine Liegenschaft schützend zu umgeben. […] Bei
+VwGH, Rechtssatz Ra 2023/06/0154 (ECLI:AT:VWGH:2023:RA2023060154.L01, zu § 28 Abs 1 und Abs 2 lit b BauO Tir 2022): »Die Aufgabe einer Einfriedung ist, eine Liegenschaft schützend zu umgeben. […] Bei
 einer Einfriedung muss die grundsätzliche Eignung gegeben sein, die Liegenschaft nach außen
-abzuschließen.“ Das Modell setzt voraus, dass das Vorhaben eine Einfriedung in diesem Sinn ist.
+abzuschließen.« Das Modell setzt voraus, dass das Vorhaben eine Einfriedung in diesem Sinn ist.
 
 ## Befunde
 

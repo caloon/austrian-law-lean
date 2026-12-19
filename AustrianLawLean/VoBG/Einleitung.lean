@@ -56,14 +56,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 VfGH (abgefragt: `ris.py judikatur "B-VG Art41" --gericht Vfgh`; `"Volksbegehrengesetz 2018 §7"`,
 `"VoBG §14"` und `"Volksbegehrengesetz §3"` ergaben 0 Treffer, weil das RIS das Gesetz als
 „VolksbegehrenG 2018“ führt):
-* **VfGH E714/2025** (ECLI:AT:VFGH:2026:E714.2025, 10. 3. 2026), Rechtssatz im Wortlaut: „Da der
+* **VfGH E714/2025** (ECLI:AT:VFGH:2026:E714.2025, 10. 3. 2026), Rechtssatz im Wortlaut: »Da der
   Einleitungsantrag nicht die gesetzlich in §3 Abs5 zweiter Satz sowie Abs7 Z3 VoBeG geforderten Nachweise
-  bzw Bestätigungen enthielt, war er unvollständig und damit unzulässig.“ Der Verfassungsgerichtshof
+  bzw Bestätigungen enthielt, war er unvollständig und damit unzulässig.« Der Verfassungsgerichtshof
   sieht keine Pflicht des Bundesministers für Inneres, einen mangelhaften Einleitungsantrag zur
   Verbesserung zurückzustellen (das AVG ist nach Art I Abs 3 Z 4 EGVG nicht anzuwenden). Das Modell setzt
   das als Fehlen einer Stattgabe um (`stellvertreter_ohne_nachweis_nicht_stattgegeben`).
-* **VfGH B191/12** (ECLI:AT:VFGH:2012:B191.2012, zum VolksbegehrenG 1973): Die Unterstützungserklärungen
-  müssen „denselben Wortlaut aufweisen wie der im Einleitungsantrag angeführte Text des Volksbegehrens“.
+* **VfGH B191/12** (ECLI:AT:VFGH:2012:B191.2012, zum VolksbegehrenG 1973): Die Unterstützungserklärungen müssen »denselben Wortlaut aufweisen wie der im Einleitungsantrag angeführte Text des Volksbegehrens«.
   Nicht modelliert (Textvergleich).
 * **VfGH WIII1/2019** (ECLI:AT:VFGH:2019:WIII1.2019): Unterstützungserklärungen gelten nach § 5 Abs 4 als
   gültige Eintragungen; „beide Formen“ sind als Unterstützung im Sinn des Art 41 Abs 2 B-VG zu werten

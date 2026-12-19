@@ -57,10 +57,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "UStG 1994 §6 Abs1 Z16" --gericht Vwgh` (35 Treffer, die ersten zehn
 gesehen).
-* **VwGH 16. 3. 2022, Ra 2019/13/0090** (ECLI:AT:VWGH:2022:RA2019130090.L02): „Soweit Österreich für
+* **VwGH 16. 3. 2022, Ra 2019/13/0090** (ECLI:AT:VWGH:2022:RA2019130090.L02): »Soweit Österreich für
   viele Bereiche der Vermietung das Mitgliedstaatenwahlrecht dahingehend ausgeübt hat, dass die
   Vermietung ein mehrwertsteuerpflichtiger Vorgang ist, stellt der mit der Vermietung verbundene
-  Vorsteuerabzug für sich keinen Steuervorteil dar, […]“. Das stützt, dass beim steuerpflichtig
+  Vorsteuerabzug für sich keinen Steuervorteil dar, […]«. Das stützt, dass beim steuerpflichtig
   behandelten Mietumsatz der Vorsteuerabzug zusteht (`wohnung_mit_vorsteuerabzug`).
 
 ## Befunde

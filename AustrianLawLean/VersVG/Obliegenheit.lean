@@ -48,26 +48,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "VersVG §6 Abs3 D" --gericht Justiz`:
-* **RS0079993** (OGH, Rechtssatz zu § 6 Abs 3): „Der Versicherungsnehmer hat den Beweis der fehlenden
+* **RS0079993** (OGH, Rechtssatz zu § 6 Abs 3): »Der Versicherungsnehmer hat den Beweis der fehlenden
   Kausalität seiner Obliegenheitsverletzung strikte zu führen; es ist nicht etwa nur die
-  Unwahrscheinlichkeit des ursächlichen Zusammenhanges darzutun.“ Das Modell setzt das um, indem
+  Unwahrscheinlichkeit des ursächlichen Zusammenhanges darzutun.« Das Modell setzt das um, indem
   „kein Einfluss“ als feststehender Parameter (`einfluss = false`) eingeht; die Beweislast selbst ist
   nicht modelliert.
-* **RS0086335** (OGH): Nach § 6 Abs 3 VersVG in der Fassung der VersVG-Nov 1994 steht dem
-  Versicherungsnehmer auch bei „schlicht vorsätzlichen Obliegenheitsverletzungen“ der
+* **RS0086335** (OGH): Nach § 6 Abs 3 VersVG in der Fassung der VersVG-Nov 1994 steht dem Versicherungsnehmer auch bei »schlicht vorsätzlichen Obliegenheitsverletzungen« der
   Kausalitätsgegenbeweis offen (Modell: Vorsatz ohne Beeinflussungsvorsatz, `einfluss = false`).
 
-**Ausnahme vom Kündigungszwang (Issue #23):** Nach **OGH RS0080523** besteht der Kündigungszwang des
-§ 6 Abs 1 VersVG „nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis davon erlangt hat“,
-dass ein nicht mit der gehörigen Fahrerlaubnis ausgestatteter berechtigter Fahrer den Unfallwagen
-gelenkt hat. Der OGH wendet das auch auf andere Obliegenheiten an: **OGH 3. 6. 2009, 7 Ob 33/09t**
-(Schneedruck, Obliegenheit vor dem Schadensfall, „versicherte Sachen, bei versicherten Gebäuden vor allem
-das Dachwerk, ordnungsgemäß in Stand zu halten“, vereinbarte Sicherheitsvorschrift): „Im Übrigen besteht
+**Ausnahme vom Kündigungszwang (Issue #23):** Nach **OGH RS0080523** besteht der Kündigungszwang des § 6 Abs 1 VersVG »nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis davon erlangt hat«, dass ein nicht mit der gehörigen Fahrerlaubnis ausgestatteter berechtigter Fahrer den Unfallwagen gelenkt hat. Der OGH wendet das auch auf andere Obliegenheiten an: **OGH 3. 6. 2009, 7 Ob 33/09t** (Schneedruck, Obliegenheit vor dem Schadensfall, (`ECLI:AT:OGH0002:2009:0070OB00033.09T.0603.000`) »Sachen, bei versicherten Gebäuden vor allem das Dachwerk, ordnungsgemäß in Stand zu halten«, vereinbarte Sicherheitsvorschrift) (`ECLI:AT:OGH0002:2009:0070OB00033.09T.0603.000`): »Im Übrigen besteht
 der Kündigungszwang dann nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis von der
 Obliegenheitsverletzung erlangt hat (RIS-Justiz RS0080523). Der Zweck der Kündigungsvorschrift wird
 nämlich darin erblickt, dass der Versicherer ihm bekannte Obliegenheiten nicht ‚auf Eis legen‘ und
 trotzdem Versicherungsprämien kassieren dürfe. Dieser Zweck ist bei erst nachträglicher Kenntnis der
-Obliegenheitsverletzung für den betreffenden Versicherungsfall nicht gefährdet (7 Ob 60/87).“ Ebenso
+Obliegenheitsverletzung für den betreffenden Versicherungsfall nicht gefährdet (7 Ob 60/87).« Ebenso
 **OGH 17. 3. 2010, 7 Ob 25/10t** (Meldeobliegenheit): Die Kenntnis von der Verletzung könne „denklogisch
 erst nach Schadenseintritt“ erlangt werden, „dies schließt aber nach ständiger Rechtsprechung jedenfalls
 (etwa bei Verletzung vorvertraglicher Anzeigepflichten) den Kündigungszwang des § 6 Abs 1 VersVG aus“.

@@ -117,15 +117,7 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen
   und `unklarOhnePraezisierung = Wertung.nein` (bei `oeffentlichesInteresseUeberwiegt = Wertung.nein`) auch
   unmittelbar `ablehnungAbs1` an. Wer `zuAllgemein = Wertung.ja` setzt, behauptet damit, der Auftrag sei
   bereits erteilt und das Begehren trotzdem zu allgemein geblieben (stille Annahme des Aufrufers, nicht geprüft).
-* **VwGH 2006/07/0083** (29. 5. 2008, ECLI:AT:VWGH:2008:2006070083.X03, ausschließlich zu **§ 6 Abs 1 Z 4 UIG 1993**,
-  nicht zu Z 1!), Rechtssatz: Der eng auszulegende Ausnahmegrund („Material, das gerade vervollständigt wird,
-  noch nicht abgeschlossene Schriftstücke oder nicht aufbereitete Daten“) findet nur Anwendung, wenn das
-  konkrete Material oder Schriftstück oder die konkreten Daten noch nicht abgeschlossen oder aufbereitet sind;
-  „maßgebend ist ausschließlich, ob das betreffende Dokument fertig ist“, unabhängig vom Verwaltungsverfahren,
-  in dem es erstellt wurde. Fertige Dokumente, die zur Vorbereitung einer Verwaltungsentscheidung erstellt
-  wurden, unterliegen dem Informationszugangsrecht ohne Einschränkung (`Abs1.unabgeschlossen`). Dass ein
-  fertiges Dokument noch nicht veröffentlicht ist, macht es daher nicht „unabgeschlossen“ (Folgerung aus
-  „maßgebend ist ausschließlich, ob … fertig“). Die Entscheidung betrifft § 6 Abs 1 Z 4 UIG 1993; die
+* **VwGH 2006/07/0083** (29. 5. 2008, ECLI:AT:VWGH:2008:2006070083.X03, ausschließlich zu **§ 6 Abs 1 Z 4 UIG 1993**, nicht zu Z 1!), Rechtssatz: Der eng auszulegende Ausnahmegrund (»Material, das gerade vervollständigt wird, noch nicht abgeschlossene Schriftstücke oder nicht aufbereitete Daten«) findet nur Anwendung, wenn das konkrete Material oder Schriftstück oder die konkreten Daten noch nicht abgeschlossen oder aufbereitet sind; »maßgebend ist ausschließlich, ob das betreffende Dokument fertig ist«, unabhängig vom Verwaltungsverfahren, in dem es erstellt wurde. Fertige Dokumente, die zur Vorbereitung einer Verwaltungsentscheidung erstellt wurden, unterliegen dem Informationszugangsrecht ohne Einschränkung (`Abs1.unabgeschlossen`). Dass ein fertiges Dokument noch nicht veröffentlicht ist, macht es daher nicht „unabgeschlossen“ (Folgerung aus »maßgebend ist ausschließlich, ob … fertig«). Die Entscheidung betrifft § 6 Abs 1 Z 4 UIG 1993; die
   Übertragung auf § 6 Abs 1 Z 4 UIG in der geltenden Fassung (gleicher Wortlaut) ist eine Annahme.
   (Ra 2023/05/0036 L10 betrifft dagegen den Begriff der Umweltinformation in § 2 UIG, nämlich Stellungnahmen,
   Gutachten und Bescheide, und ist hier nicht einschlägig.)
@@ -141,10 +133,8 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen
   `schwaerzung_allein_keine_teilmitteilungspflicht`).
 * **VwGH Ra 2022/10/0193** (15. 5. 2023, ECLI:AT:VWGH:2023:RA2022100193.L02), **VwGH Ra 2022/10/0104**
   (18. 9. 2023, ECLI:AT:VWGH:2023:RA2022100104.L01) und **VwGH Ra 2022/10/0063** (25. 4. 2023,
-  ECLI:AT:VWGH:2023:RA2022100063.L06 mit GRS Ra 2019/05/0078 RS 8) zum **inhaltsgleichen** § 6 Abs 2 Z 3
-  und Abs 4 Wr. UIG (**Analogie** zum Bundes-UIG): Nach `Ra 2022/10/0063 L06` sind in einer Baubewilligung
-  oder Plänen enthaltene Grundstücksdaten über die Einsichtnahme im Grundbuch „im Sinne des § 1 Abs. 1 DSG 2000
-  rückführbar“ (zur allgemeinen Verfügbarkeit sagt L06 nichts; sie folgt unmittelbar aus § 1 Abs 1 Satz 2 DSG;
+  ECLI:AT:VWGH:2023:RA2022100063.L06 mit GRS Ra 2019/05/0078 RS 8) zum **inhaltsgleichen** § 6 Abs 2 Z 3 und Abs 4 Wr. UIG (**Analogie** zum Bundes-UIG): Nach `Ra 2022/10/0063 L06` sind in einer Baubewilligung oder Plänen enthaltene Grundstücksdaten über die Einsichtnahme im Grundbuch »im Sinne des § 1 Abs. 1 DSG 2000
+  rückführbar« (zur allgemeinen Verfügbarkeit sagt L06 nichts; sie folgt unmittelbar aus § 1 Abs 1 Satz 2 DSG;
   der Schluss *nicht rückführbar → kein schutzwürdiges Interesse* ist der Umkehrschluss aus § 1 Abs 1 Satz 2
   DSG). Besteht ein schutzwürdiges Geheimhaltungsinteresse nach DSGVO und DSG, ist nach § 6 Abs 4 eine
   Einzelfallabwägung unter enger Auslegung von Z 3 vorzunehmen (`Ra 2022/10/0193 L02`). Zur Abgrenzung bei

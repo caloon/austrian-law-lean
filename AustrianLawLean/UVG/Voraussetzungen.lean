@@ -47,21 +47,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "UVG §3"`, `"UVG §4"` und `"UVG §7"`, Gericht `Justiz` (je die ersten zehn
 Treffer, §§ 3 und 7 mit Text). Was im Wortlaut der Rechtssätze steht:
-* **RS0126246** (ECLI:AT:OGH0002:2010:RS0126246): „§ 3 Z 2 UVG idF BGBl I 2009/75 ist teleologisch dahin
-  zu reduzieren, dass sich das Kind nicht die Voraussetzungen des § 3 Z 2 UVG dadurch erhalten kann, dass
-  es „irgendwann“, also ohne konkreten Zusammenhang mit einem Vorschussantrag, einen Exekutionsantrag
-  gestellt hat.“ Der Exekutionsantrag muss „grundsätzlich erfolgversprechend“ sein. Im Modell ist das ein
+* **RS0126246** (ECLI:AT:OGH0002:2010:RS0126246): »§ 3 Z 2 UVG idF BGBl I 2009/75 ist teleologisch dahin zu reduzieren, dass sich das Kind nicht die Voraussetzungen des § 3 Z 2 UVG dadurch erhalten kann, dass es „irgendwann“, also ohne konkreten Zusammenhang mit einem Vorschussantrag, einen Exekutionsantrag gestellt hat.« Der Exekutionsantrag muss »grundsätzlich erfolgversprechend« sein. Im Modell ist das ein
   Parameter (`exekutionBeantragt` gilt nur für einen tauglichen Antrag).
 * **RS0135229** (ECLI:AT:OGH0002:2024:RS0135229): Die taugliche Exekutionsführung muss sich auf alle
   Unterhaltsbeiträge beziehen, für die Vorschüsse gewährt werden sollen, auch auf den Monat der
   Antragstellung (nicht modelliert).
-* **RS0108900** (ECLI:AT:OGH0002:1997:RS0108900): Der Unterschied zwischen § 3 Z 2 und § 4 Z 1 UVG liege
-  „nur darin, dass bei letzterem das Erfordernis des erfolglosen Versuchs einer Exekution wegfällt“. Das
+* **RS0108900** (ECLI:AT:OGH0002:1997:RS0108900): Der Unterschied zwischen § 3 Z 2 und § 4 Z 1 UVG liege »nur darin, dass bei letzterem das Erfordernis des erfolglosen Versuchs einer Exekution wegfällt«. Das
   Modell trennt beide Gründe (`Grund.titel`, `Grund.aussichtslos`), beide setzen den Titel voraus
   (`titel_gruende_brauchen_titel`).
-* **RS0076036** (ECLI:AT:OGH0002:1991:RS0076036): Bei Zutreffen des § 7 Abs 2 UVG kann das Kind „für die
+* **RS0076036** (ECLI:AT:OGH0002:1991:RS0076036): Bei Zutreffen des § 7 Abs 2 UVG kann das Kind »für die
   ersten sechs Monate des Freiheitsentzuges zwischen Vorschüssen gemäß § 3 oder § 4 Z 1, 2 oder 4 UVG
-  einerseits und jenen nach § 4 Z 3 UVG wählen“. Das Modell liefert alle zutreffenden Gründe als Liste
+  einerseits und jenen nach § 4 Z 3 UVG wählen«. Das Modell liefert alle zutreffenden Gründe als Liste
   (`gruende`), die Wahl trifft das Kind.
 * **RS0135356** (ECLI:AT:OGH0002:2025:RS0135356): Wem der Status eines Asylberechtigten rechtskräftig
   zuerkannt wurde, ist den in § 2 Abs 1 UVG genannten Anspruchsberechtigten gleichgestellt;

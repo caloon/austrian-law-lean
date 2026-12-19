@@ -28,13 +28,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UGB §377" --gericht Justiz` (16 Treffer, 10 gelesen).
-* **RS0122080** (OGH, Abs 3): „Vorbild der Neuregelung des § 377 Abs 3 UGB war Art 39
+* **RS0122080** (OGH, Abs 3): »Vorbild der Neuregelung des § 377 Abs 3 UGB war Art 39
   UN-Kaufrechtsübk, der zugunsten des Käufers großzügiger auszulegen ist als § 377 HGB und in dessen
   Anwendungsbereich Rechtsprechung und Lehre im Zweifel eine Frist von 14 Tagen für angemessen
-  erachten.“ Das Modell lässt die angemessene Frist als Parameter und verwendet 14 Tage nur im
+  erachten.« Das Modell lässt die angemessene Frist als Parameter und verwendet 14 Tage nur im
   Beispiel (**Anwendung**; der Rechtssatz sagt „im Zweifel“ und spricht von Abs 3).
-* **RS0127766** (OGH, Abs 5): „Die Wortfolge ‚vorsätzlich oder grob fahrlässig‘ in § 377 Abs 5 UGB
-  bezieht sich sowohl auf ‚verschweigen‘ als auch auf ‚verursachen‘.“ Das Modell fasst beides in
+* **RS0127766** (OGH, Abs 5): »Die Wortfolge ‚vorsätzlich oder grob fahrlässig‘ in § 377 Abs 5 UGB
+  bezieht sich sowohl auf ‚verschweigen‘ als auch auf ‚verursachen‘.« Das Modell fasst beides in
   einer Wertung `verkaeuferVorsatzOderGrobFahrlaessig` zusammen (Voreinstellung offen).
 * **RS0014264** (OGH): Verbesserungszusage oder Verbesserungsversuch des Verkäufers sind „in der
   Regel“ ein schlüssiger Verzicht auf die Verspätungseinrede; nicht modelliert.

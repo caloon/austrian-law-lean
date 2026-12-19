@@ -39,42 +39,36 @@ Richtlinie 2008/122/EG des Europäischen Parlaments und des Rates vom 14. Januar
 ## Rechtsprechung
 
 Abfragen im RIS am 11. 12. 2026 (`ris.py judikatur`, Justiz): Normen „TNG 2011 §8“, „TNG 2011 §10“, „TNG 2011 §11“,
-„TNG §8“, im Review nachgefragt „TNG 2011 §9“ und „TNG 2011 §12“; Suchworte „Teilzeitnutzungsgesetz 2011“, „TNG 2011“, „Nutzungsvergünstigungsvertrag“, „Teilzeitnutzung
-Rücktrittsfrist“: **kein Treffer**; beim VwGH Norm „TNG 2011 §18“ und Suchwort „Teilzeitnutzungsvertrag“: kein Treffer.
+„TNG §8“, im Review nachgefragt „TNG 2011 §9“ und „TNG 2011 §12“; Suchworte ‚Teilzeitnutzungsgesetz 2011‘, ‚TNG 2011‘, ‚Nutzungsvergünstigungsvertrag‘, ‚Teilzeitnutzung
+Rücktrittsfrist‘: **kein Treffer**; beim VwGH Norm „TNG 2011 §18“ und Suchwort ‚Teilzeitnutzungsvertrag‘: kein Treffer.
 Auf der Webseite des RIS (Justiz, 11. 12. 2026) ergibt die Norm „TNG 2011“ keinen Treffer (die Rechtssätze führen die
 Norm als „TNG §2“ oder „TNG allg“); die Abfrage mit
 Norm „TNG“ (alle Paragraphen beider Gesetze) ergibt zwei Rechtssätze, beide zum TNG 1997: RS0115410 (unten) und
-RS0111258 (OGH 8 Ob 286/98m, 26. 11. 1998, SZ 71/202, JJR_19981126_OGH0002_0080OB00286_98M0000_001; Normen § 102 KO,
-§ 2 TNG: „Die Leistungen zum Erwerb eines mit der Vereinsmitgliedschaft verbundenen Teilzeitnutzungsrechts […] begründen
-im Konkurs des Vereins keine Konkursforderung.“; Insolvenz, nicht modelliert). Zu einem Vertrag nach dem TNG 2011 fand
+RS0111258 (OGH 8 Ob 286/98m, 26. 11. 1998, SZ 71/202, JJR_19981126_OGH0002_0080OB00286_98M0000_001; Normen § 102 KO, § 2 TNG: »Die Leistungen zum Erwerb eines mit der Vereinsmitgliedschaft verbundenen Teilzeitnutzungsrechts […] begründen
+im Konkurs des Vereins keine Konkursforderung.«; Insolvenz, nicht modelliert). Zu einem Vertrag nach dem TNG 2011 fand
 sich also keine höchstgerichtliche Entscheidung (nicht gefunden). Obiter sagt der OGH in 3 Ob 132/15f (siehe unten
 und Kopf von `TNG/Zahlung.lean`), das TNG 2011 enthalte wie das TNG 1997 keine Vorschriften über eine höchstzulässige
-Bindungsfrist (abgesehen von den Nutzungsvergünstigungsverträgen). Die Suchworte „Time-Sharing“ (19 Treffer),
-„Teilzeitnutzungsrecht“ und „Teilzeitnutzungsgesetz“ führen zu Rechtssätzen des OGH zum Time-Sharing aus der Zeit des
+Bindungsfrist (abgesehen von den Nutzungsvergünstigungsverträgen). Die Suchworte ‚Time-Sharing‘ (19 Treffer),
+‚Teilzeitnutzungsrecht‘ und ‚Teilzeitnutzungsgesetz‘ führen zu Rechtssätzen des OGH zum Time-Sharing aus der Zeit des
 Vorgängergesetzes (TNG 1997) und zum allgemeinen Zivilrecht:
 
-* **RS0107389** (OGH 1 Ob 2088/96g und weitere, zuletzt 6 Ob 77/08d; ECLI:AT:OGH0002:1997:RS0107389): „Bei den
+* **RS0107389** (OGH 1 Ob 2088/96g und weitere, zuletzt 6 Ob 77/08d; ECLI:AT:OGH0002:1997:RS0107389): »Bei den
   Time-Sharing-Verträgen erwirbt der Kunde regelmäßig gegen ein voraus zu leistendes Entgelt ein - sowohl in dessen
   Gesamtdauer wie auch auf zeitlich bestimmte Nutzungseinheiten je Kalenderjahr - beschränktes Nutzungsrecht an einer
-  Ferienimmobilie. Derartige Verträge kommen in den verschiedensten rechtlichen Varianten vor.“ Das deckt, dass § 2
+  Ferienimmobilie. Derartige Verträge kommen in den verschiedensten rechtlichen Varianten vor.« Das deckt, dass § 2
   Abs 1 Z 1 „unabhängig von der für die Rechtseinräumung gewählten Rechtsform“ gilt (Quelle, kein Rechtsprechungssatz).
-* **RS0115410** (OGH 6 Ob 104/01i, 6. 6. 2001; ECLI:AT:OGH0002:2001:RS0115410), zum TNG 1997: „Die Richtlinie und das
+* **RS0115410** (OGH 6 Ob 104/01i, 6. 6. 2001; ECLI:AT:OGH0002:2001:RS0115410), zum TNG 1997: »Die Richtlinie und das
   TNG enthalten zwingende Bestimmungen über die Informationspflicht des Unternehmers und das Rücktrittsrecht des
-  Verbrauchers, nicht aber ein gesetzliches Kündigungsrecht, wie es § 15 KSchG vorsieht.“ Das TNG 2011 hat mit § 16 ein
+  Verbrauchers, nicht aber ein gesetzliches Kündigungsrecht, wie es § 15 KSchG vorsieht.« Das TNG 2011 hat mit § 16 ein
   Kündigungsrecht eingeführt, nach der *Lesart* des Modells nur für Nutzungsvergünstigungsverträge (`TNG.Zahlung.kuendigungsrecht_novelle`,
   Begründung im Kopf von `TNG/Zahlung.lean`).
-* **RS0110645** (OGH 1 Ob 176/98h und weitere, zuletzt 3 Ob 132/15f; ECLI:AT:OGH0002:1998:RS0110645; Normen ABGB
-  § 918, § 1118): „Ein Teilzeitnutzungsverhältnis an einer Immobilie ("Time-Sharing") kann als Dauerschuldverhältnis aus
+* **RS0110645** (OGH 1 Ob 176/98h und weitere, zuletzt 3 Ob 132/15f; ECLI:AT:OGH0002:1998:RS0110645; Normen ABGB § 918, § 1118): »Ein Teilzeitnutzungsverhältnis an einer Immobilie ("Time-Sharing") kann als Dauerschuldverhältnis aus
   wichtigem Grund jederzeit aufgelöst werden. Ist das Teilzeitnutzungsrecht übertragbar, liegt ein wichtiger
   Auflösungsgrund solange nicht vor, als dem Nutzungsberechtigten eine zumutbare Möglichkeit zur Verfügung steht, das
-  Teilzeitnutzungsrecht zu marktgerechten Bedingungen zu veräußern.“ Rechtsprechungssatz: `veraeusserbar_kein_wichtiger_grund`.
+  Teilzeitnutzungsrecht zu marktgerechten Bedingungen zu veräußern.« Rechtsprechungssatz: `veraeusserbar_kein_wichtiger_grund`.
   Der Volltext der ersten Entscheidung (OGH 1 Ob 176/98h, 25. 8. 1998, SZ 71/141,
-  JJT_19980825_OGH0002_0010OB00176_98H0000_000; Vereinsmodell, Grund aus der Sphäre der Nutzungsberechtigten: ein
-  Herzinfarkt; Aufhebung und Zurückverweisung) führt hypothetisch aus, was gilt, wenn der Grund für sich vorläge: „Wären derartige Prämissen einer vorzeitigen Auflösung
-  des Dauerschuldverhältnisses verwirklicht, hätten die Kläger - wie bereits erwähnt - aber auch noch darzutun, daß es
-  ihnen an einer zumutbaren Möglichkeit fehlte, ihre Teilzeitnutzungsrechte zu derzeit marktgerechten Bedingungen zu
-  veräußern.“ Zugleich: „Einer Auflösung aus wichtigem Grund kann im konkreten Fall überdies der Umstand entgegenstehen,
-  daß die Teilzeitnutzungsrechte übertragbar sind.“ Für Gründe außerhalb der Sphäre der Nutzungsberechtigten sagt die
+  JJT_19980825_OGH0002_0010OB00176_98H0000_000; Vereinsmodell, Grund aus der Sphäre der Nutzungsberechtigten: ein Herzinfarkt; Aufhebung und Zurückverweisung) führt hypothetisch aus, was gilt, wenn der Grund für sich vorläge: »Wären derartige Prämissen einer vorzeitigen Auflösung des Dauerschuldverhältnisses verwirklicht, hätten die Kläger - wie bereits erwähnt - aber auch noch darzutun, daß es ihnen an einer zumutbaren Möglichkeit fehlte, ihre Teilzeitnutzungsrechte zu derzeit marktgerechten Bedingungen zu veräußern.« Zugleich: »Einer Auflösung aus wichtigem Grund kann im konkreten Fall überdies der Umstand entgegenstehen,
+  daß die Teilzeitnutzungsrechte übertragbar sind.« Für Gründe außerhalb der Sphäre der Nutzungsberechtigten sagt die
   Entscheidung das nicht; der Beisatz T1 (OGH 2 Ob 122/05p, 1. 12. 2005) lautet: „Die vertrags- und statutenwidrigen Löschung des
   Fruchtgenussrechts führt zum Verlust der grundbücherlichen Absicherung der Ferienwohnrechte, was zur Auflösung des
   Vertragsverhältnisses aus wichtigem Grund berechtigt.“ (Volltext von 2 Ob 122/05p nicht gelesen.) Das Modell wendet
@@ -82,19 +76,15 @@ Vorgängergesetzes (TNG 1997) und zum allgemeinen Zivilrecht:
   Rechtssatz selbst nennt keine Einschränkung) und gibt sonst bei zumutbarer Veräußerung `offen` aus
   (`fremde_sphaere_nie_nein`). Die Kette des Rechtssatzes endet mit 3 Ob 132/15f (20. 1. 2016); eine spätere
   Entscheidung ist dort nicht verzeichnet (RIS-Webseite, 11. 12. 2026).
-* **RS0110644** (OGH 1 Ob 176/98h, 8 Ob 147/08p, 3 Ob 132/15f; ECLI:AT:OGH0002:1998:RS0110644; Normen ABGB § 879, KSchG
-  § 6 Abs 1 Z 1): „Wenn ein Teilzeitnutzungsrecht an einer Immobilie ("Time-Sharing") untrennbar an die Mitgliedschaft
+* **RS0110644** (OGH 1 Ob 176/98h, 8 Ob 147/08p, 3 Ob 132/15f; ECLI:AT:OGH0002:1998:RS0110644; Normen ABGB § 879, KSchG § 6 Abs 1 Z 1): »Wenn ein Teilzeitnutzungsrecht an einer Immobilie ("Time-Sharing") untrennbar an die Mitgliedschaft
   des Nutzungsberechtigten in einem ideellen Verein gebunden ist, ist eine übermäßig lange Bindung an die
   Vereinsmitgliedschaft sittenwidrig und widerspricht im Verhältnis zu Verbrauchern im besonderen § 6 Abs 1 Z 1 KSchG.
   Die zulässige Bindungsfrist wird - je nach den konkreten Bestimmungen des jeweiligen Vertrags - zehn bis fünfzehn
-  Jahre betragen.“ 3 Ob 132/15f nennt diese Angabe aus 1 Ob 176/98h „letztlich obiter“. Beisatz T1 (OGH 8 Ob 147/08p,
-  23. 4. 2009, ECLI:AT:OGH0002:2009:0080OB00147.08P.0423.000, ein Hotelmodell ohne Verein; ebenso 3 Ob 132/15f): „Nicht die lange Vertragsdauer an sich, sondern die überlange Bindung
-  des Verbrauchers an den Vertrag ohne die Möglichkeit, diesen aus anderen als wichtigen Gründen vor Ablauf der
-  vereinbarten Vertragszeit auflösen oder die Teilnutzungsrechte effektiv veräußern zu können, ist teilnichtig.“
-  OGH 3 Ob 132/15f (20. 1. 2016, ECLI:AT:OGH0002:2016:0030OB00132.15F.0120.000; Urlaubspunkte in Hotels, kein Verein)
-  hielt dort „eine Bindungsdauer von 15 Jahren als jedenfalls zulässig“ und ließ offen: „Ob bzw unter welchen Umständen
+  Jahre betragen.« 3 Ob 132/15f nennt diese Angabe aus 1 Ob 176/98h „letztlich obiter“. Beisatz T1 (OGH 8 Ob 147/08p,
+  23. 4. 2009, ECLI:AT:OGH0002:2009:0080OB00147.08P.0423.000, ein Hotelmodell ohne Verein; ebenso 3 Ob 132/15f): »nicht die lange Vertragsdauer an sich, sondern die überlange Bindung des Verbrauchers an den Vertrag, ohne die Möglichkeit, diesen aus anderen als wichtigen Gründen vor Ablauf der vereinbarten Vertragszeit auflösen oder die Teilnutzungsrechte effektiv veräußern zu können, als teilnichtig«
+  OGH 3 Ob 132/15f (20. 1. 2016, ECLI:AT:OGH0002:2016:0030OB00132.15F.0120.000; Urlaubspunkte in Hotels, kein Verein) hielt dort »eine Bindungsdauer von 15 Jahren als jedenfalls zulässig« und ließ offen: »Ob bzw unter welchen Umständen
   (zB im Fall einer - hier nicht geprüften - realistischen Verwertungs-chance) auch eine längere Bindungsdauer als 15
-  Jahre zulässig wäre, muss daher nicht geprüft werden.“ Rechtsprechungssatz: `dauer_allein_nie_uebermaessig`;
+  Jahre zulässig wäre, muss daher nicht geprüft werden.« Rechtsprechungssatz: `dauer_allein_nie_uebermaessig`;
   Anwendung (Grenzen als Lesart): `bindung_grenzen`.
 
 Die beiden Rechtssätze RS0110645 und RS0110644 stammen aus Entscheidungen zu Verträgen vor 2011 und stützen sich auf

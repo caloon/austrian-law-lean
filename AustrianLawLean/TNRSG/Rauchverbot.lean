@@ -71,20 +71,17 @@ Abgefragt: `ris.py judikatur "TNRSG §12"` und `"TNRSG §12 Abs1 Z4"` beim Vwgh;
 (Verkehrsmittel mit Minderjährigem) und `"TNRSG §12 Abs6"` gibt es beim Vwgh keine Treffer (Review vom
 5. Dezember 2026). Im Wortlaut der
 Rechtssätze:
-* **VwGH Ra 2024/11/0021, 28. Jänner 2025** (ECLI:AT:VWGH:2025:RA2024110021.L01, Stammrechtssatz wie
-  Ra 2023/11/0122): Das Rauchverbot nach § 12 Abs 1 Z 4 TNRSG „herrscht in den betreffenden
+* **VwGH Ra 2024/11/0021, 28. Jänner 2025** (ECLI:AT:VWGH:2025:RA2024110021.L01, Stammrechtssatz wie Ra 2023/11/0122): Das Rauchverbot nach § 12 Abs 1 Z 4 TNRSG »herrscht in den betreffenden
   Räumlichkeiten […] ganz allgemein und uneingeschränkt. Es ist daher weder auf die Öffnungszeiten des
   Gastronomiebetriebes begrenzt, noch setzt es die tatsächliche (gleichzeitige) Anwesenheit von Gästen
-  voraus“. Das Modell setzt das um (`gastro_unabhaengig_von_gaesten`, `gastro_unabhaengig_von_oeffnung`).
+  voraus«. Das Modell setzt das um (`gastro_unabhaengig_von_gaesten`, `gastro_unabhaengig_von_oeffnung`).
   Die Rechtssätze beziehen sich auf die Fassung vor der Novelle BGBl. I Nr. 68/2026; der Wortlaut des
   § 12 Abs 1 Z 4 ist in den hier zitierten Teilen derselbe geblieben (Anwendung).
-* **VwGH Ra 2021/11/0083, 18. September 2023** (ECLI:AT:VWGH:2023:RA2021110083.L02, Stammrechtssatz wie
-  Ro 2022/11/0019, RS 6): „hat sich die Auslegung des Begriffs ‚Freifläche‘ an den auf einer ‚freien‘
-  Fläche gegebenen Luftverhältnissen zu orientieren“. Das Modell nimmt die Eigenschaft `freiflaeche`
+* **VwGH Ra 2021/11/0083, 18. September 2023** (ECLI:AT:VWGH:2023:RA2021110083.L02, Stammrechtssatz wie Ro 2022/11/0019, RS 6): »hat sich die Auslegung des Begriffs ‚Freifläche‘ an den auf einer ‚freien‘
+  Fläche gegebenen Luftverhältnissen zu orientieren«. Das Modell nimmt die Eigenschaft `freiflaeche`
   als Parameter; ob eine Fläche eine Freifläche ist, wird nicht berechnet.
-* **VwGH Ra 2022/11/0034, 29. Juni 2023** (ECLI:AT:VWGH:2023:RA2022110034.L01): Die Bestimmungen über
-  das Rauchverbot in Gastronomiebetrieben gelten „uneingeschränkt auch für Gastronomiebetriebe, die
-  sich in einem Hotel oder in einer Hotelanlage befinden“. Das Modell: ein Gastronomiebereich ist
+* **VwGH Ra 2022/11/0034, 29. Juni 2023** (ECLI:AT:VWGH:2023:RA2022110034.L01): Die Bestimmungen über das Rauchverbot in Gastronomiebetrieben gelten »uneingeschränkt auch für Gastronomiebetriebe, die
+  sich in einem Hotel oder in einer Hotelanlage befinden«. Das Modell: ein Gastronomiebereich ist
   immer `speisenOderGastronomie`, auch im Hotel (`hotel_gastro_bleibt_verboten`).
 
 ## Befunde

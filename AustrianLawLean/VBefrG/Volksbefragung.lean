@@ -31,9 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VfGH (abgefragt: `ris.py judikatur "B-VG Art49b" --gericht Vfgh`): Im Leitsatz von **VfGH WIII2/2013**
-(ECLI:AT:VFGH:2013:WIII2.2013, Anfechtung der Volksbefragung vom 20. 1. 2013) steht: „Zulässigkeit einer
-Volksbefragung auch in einer Angelegenheit der Bundesverfassungsgesetzgebung; Zulässigkeit der
-Fragestellung“. Der Gegenstand „Bundesverfassungsgesetzgebung“ gehört danach zu den Angelegenheiten, zu
+(ECLI:AT:VFGH:2013:WIII2.2013, Anfechtung der Volksbefragung vom 20. 1. 2013) steht: »Zulässigkeit einer Volksbefragung auch in einer Angelegenheit der Bundesverfassungsgesetzgebung; Zulässigkeit der Fragestellung«. Der Gegenstand »Bundesverfassungsgesetzgebung« gehört danach zu den Angelegenheiten, zu
 deren Regelung die Bundesgesetzgebung zuständig ist (Leitsatz, nicht eigener Rechtssatz); das Modell
 nimmt die Zuständigkeit als Parameter `bundeszustaendig`. V228/2025 und V50/2013 betreffen Volksbefragungen
 von Land und Gemeinde (Art 117 Abs 8 B-VG) und sind hier nicht einschlägig.

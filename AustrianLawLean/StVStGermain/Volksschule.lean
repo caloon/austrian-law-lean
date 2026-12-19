@@ -19,7 +19,7 @@ Die RIS-Fassung gliedert Art 68 nicht in Absätze; in den Rechtssätzen des VfGH
 
 * **VfGH B251/61** (22. 6. 1962, ECLI:AT:VFGH:1962:B251.1962, Rechtssatz `JFR_19620622_61B00251_01`), im Wortlaut: „Dem Art. 19 StGG ist durch die gemäß Art. 149 B-VG als verfassungsgesetzliche Bestimmungen geltenden Art. 66, 67 und 68 des Staatsvertrages von St. Germain im Zusammenhalt mit Art. 8 B-VG derogiert worden.“
   Das trägt hier nur: Der VfGH behandelt Art 68 als geltende Verfassungsbestimmung; zu Voraussetzungen oder Inhalt von Art 68 sagt der Rechtssatz nichts (siehe `StGG.Volksstaemme`).
-* **VfGH WI-9/79** (5. 10. 1981, ECLI:AT:VFGH:1981:WI9.1979, Rechtssatz `JFR_10188995_79WI0009_01`): Der Rechtssatz nennt „Art67 und 68 Abs2 des Staatsvertrages von St. Germain“ und „Wertentscheidung des Verfassungsgesetzgebers zugunsten des Minderheitenschutzes“ (Kärntner Landesverfassung und Landtagswahlordnung, Wahlkreiseinteilung; „keine Bedenken“).
+* **VfGH WI-9/79** (5. 10. 1981, ECLI:AT:VFGH:1981:WI9.1979, Rechtssatz `JFR_10188995_79WI0009_01`): Der Rechtssatz nennt »Art67 und 68 Abs2 des Staatsvertrages von St. Germain« und »Wertentscheidung des Verfassungsgesetzgebers zugunsten des Minderheitenschutzes« (Kärntner Landesverfassung und Landtagswahlordnung, Wahlkreiseinteilung; „keine Bedenken“).
   Das trägt hier nur: Art 68 wird als Prüfungsmaßstab herangezogen.
 * **VfGH B160/52** (17. 12. 1952, Rechtssatz `JFR_19521217_52B00160_01`): Art 66, 67 und 68 als verfassungsgesetzliche Bestimmungen (wie B251/61).
 

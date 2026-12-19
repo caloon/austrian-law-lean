@@ -22,9 +22,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UbG §30" --gericht Justiz --text` (4 Treffer, alle gelesen).
-* **OGH RS0129101** (ECLI:AT:OGH0002:2013:RS0129101): „Mit der „weiteren Unterbringung“ im Sinn des § 30 UbG ist jede Verlängerung einer gemäß § 26 UbG für zulässig erklärten Unterbringung gemeint. Bereits der zweite Beschluss betrifft daher eine
-  „weitere Unterbringung“, unabhängig davon, ob im ersten Beschluss tatsächlich die Höchstfrist von drei Monaten (§ 26 Abs 2 UbG) ausgeschöpft wurde. Daraus folgt, dass in Anwendung des § 30 Abs 1 UbG die Verlängerung nur maximal ein Jahr betragen darf.“
-  Das Modell folgt dem ersten Teil: Jede Fortsetzung nach der ersten Genehmigung ist eine weitere Unterbringung im Sinn des § 30, auch wenn die erste Frist unter drei Monaten blieb. Den letzten Satz („nur maximal ein Jahr“) liest das Modell im Rahmen des § 30 Abs 2
+* **OGH RS0129101** (ECLI:AT:OGH0002:2013:RS0129101): »Mit der „weiteren Unterbringung“ im Sinn des § 30 UbG ist jede Verlängerung einer gemäß § 26 UbG für zulässig erklärten Unterbringung gemeint. Bereits der zweite Beschluss betrifft daher eine „weitere Unterbringung“, unabhängig davon, ob im ersten Beschluss tatsächlich die Höchstfrist von drei Monaten (§ 26 Abs 2 UbG) ausgeschöpft wurde. Daraus folgt, dass in Anwendung des § 30 Abs 1 UbG die Verlängerung nur maximal ein Jahr betragen darf.« Das Modell folgt dem ersten Teil: Jede Fortsetzung nach der ersten Genehmigung ist eine weitere Unterbringung im Sinn des § 30, auch wenn die erste Frist unter drei Monaten blieb. Den letzten Satz (»nur maximal ein Jahr«) liest das Modell im Rahmen des § 30 Abs 2
   (längstens ein Jahr je Frist, wenn die Unterbringung über ein Jahr hinaus reicht); der Rechtssatz sagt nicht, wie er sich zur Sechs-Monats-Frist des Abs 1 verhält (Lesart).
 * **OGH RS0075954, RS0075986, RS0076104:** betreffen das Rekursrecht des Abteilungsleiters nach Aufhebung der Unterbringung und seine Stellung im Verfahren, nicht die Fristen des § 30; hier nicht verwendet.
 

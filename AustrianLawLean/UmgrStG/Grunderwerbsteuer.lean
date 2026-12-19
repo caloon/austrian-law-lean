@@ -27,8 +27,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "UmgrStG §22 Abs5"` und `"GrEStG 1987 §4 Abs4"` (Vwgh, Volltext): zu § 4 Abs 4 GrEStG kein Treffer, zu § 22 Abs 5 UmgrStG einer.
 
-* **VwGH Ro 2020/16/0049 (ECLI:AT:VWGH:2022:RO2020160049.J05):** „Mit dem SteuerreformG 2015/2016 wurden die speziellen Regelungen über die Bemessungsgrundlage im UmgrStG 1991 durch reine Verweise auf die
-  Bestimmungen des GrEStG 1987 ersetzt“. Der Rechtssatz sagt weiter, die Grunderwerbsteuer sei bei Vorgängen nach dem UmgrStG (ohne land- und forstwirtschaftliche Grundstücke) immer vom Grundstückswert mit 0,5 % zu berechnen:
+* **VwGH Ro 2020/16/0049 (ECLI:AT:VWGH:2022:RO2020160049.J05):** »Mit dem SteuerreformG 2015/2016 wurden die speziellen Regelungen über die Bemessungsgrundlage im UmgrStG 1991 durch reine Verweise auf die
+  Bestimmungen des GrEStG 1987 ersetzt«. Der Rechtssatz sagt weiter, die Grunderwerbsteuer sei bei Vorgängen nach dem UmgrStG (ohne land- und forstwirtschaftliche Grundstücke) immer vom Grundstückswert mit 0,5 % zu berechnen:
   das ist durch die später eingefügte Regel für Immobiliengesellschaften (§ 4 Abs 4, § 7 Abs 1 Z 2 lit c GrEStG in der Fassung vom 9. Dezember 2026) überholt und im Modell nicht mehr so; auf diesen Teil stützt sich das Modell nicht.
 
 ## Befunde

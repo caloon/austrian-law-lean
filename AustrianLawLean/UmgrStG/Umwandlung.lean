@@ -57,9 +57,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §9" --gericht Vwgh --text` (14 Treffer, die ersten zehn gelesen) und `"UmgrStG §7"` (Vwgh).
-* **VwGH Ro 2020/13/0011 (ECLI:AT:VWGH:2023:RO2020130011.J06):** „Mit der Einführung des § 9 Abs. 1 Z 3 dritter TS UmgrStG 1991 sollten offenbar die stillen Reserven in den
+* **VwGH Ro 2020/13/0011 (ECLI:AT:VWGH:2023:RO2020130011.J06):** »Mit der Einführung des § 9 Abs. 1 Z 3 dritter TS UmgrStG 1991 sollten offenbar die stillen Reserven in den
   Anteilen an der durch die errichtende Umwandlung untergehenden Kapitalgesellschaft entsteuert werden, wenn hinsichtlich dieser Anteile der Republik Österreich kein
-  Besteuerungsrecht zugekommen war.“ Der Rechtssatz betrifft die Fassung dieses Teilstrichs vor dem Abgabenänderungsgesetz 2012 (Aufwertung der Anteile); der heutige
+  Besteuerungsrecht zugekommen war.« Der Rechtssatz betrifft die Fassung dieses Teilstrichs vor dem Abgabenänderungsgesetz 2012 (Aufwertung der Anteile); der heutige
   Teilstrich nennt den Unterschiedsbetrag und den besonderen Steuersatz. Dass dieselbe Zielrichtung für die heutige Fassung gilt, ist eine **Analogie**.
 
 ## Befunde

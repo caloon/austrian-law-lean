@@ -14,13 +14,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "UrhG §78" --gericht Justiz` (152 Treffer, die ersten zehn gesichtet):
-* **RS0078128:** „Die Berufung auf den Schutz berechtigter Interessen ist demjenigen versagt, der einer
+* **RS0078128:** »Die Berufung auf den Schutz berechtigter Interessen ist demjenigen versagt, der einer
   Veröffentlichung ausdrücklich oder stillschweigend zugestimmt hat, wobei allerdings auch zu
   berücksichtigen ist, für welchen Zweck und innerhalb welchen Rahmens diese Zustimmung erteilt
-  wurde.“ Im Modell: Parameter `zustimmungDeckt`.
-* **RS0122148:** „Der höchstpersönliche Lebensbereich stellt den Kernbereich der geschützten
+  wurde.« Im Modell: Parameter `zustimmungDeckt`.
+* **RS0122148:** »Der höchstpersönliche Lebensbereich stellt den Kernbereich der geschützten
   Privatsphäre dar und ist daher einer den Eingriff rechtfertigenden Interessenabwägung regelmäßig
-  nicht zugänglich.“ (Rechtssatz zu § 78 UrhG, auch zu § 7 MedienG.) Das Modell trifft die
+  nicht zugänglich.« (Rechtssatz zu § 78 UrhG, auch zu § 7 MedienG.) Das Modell trifft die
   Interessenabwägung nicht, sondern übernimmt ihr Ergebnis als Parameter; der Rechtssatz wirkt
   also nur auf diesen Parameter.
 * **RS0128659:** Schon die Herstellung eines Bildnisses ohne Einwilligung kann ein unzulässiger Eingriff

@@ -24,18 +24,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UbG §3" --gericht Justiz --text` (34 Treffer, die ersten zehn gelesen); zu § 4 und § 7 wurde nicht gesondert abgefragt.
-* **OGH RS0075921** (ECLI:AT:OGH0002:1991:RS0075921): „Die Gefährdung muss eine "ernstliche" sein. Darunter ist eine hohe Wahrscheinlichkeit des
+* **OGH RS0075921** (ECLI:AT:OGH0002:1991:RS0075921): »Die Gefährdung muss eine "ernstliche" sein. Darunter ist eine hohe Wahrscheinlichkeit des
   Schadenseintrittes zu verstehen, darüber hinaus hat die Schädigung direkt aus der Krankheit zu drohen. Eine bloß vage Möglichkeit einer Selbstschädigung
-  oder Fremdschädigung ist nicht ausreichend.“ Im Modell ist die Gefährdung ein Parameter (`Sachverhalt.gefaehrdungImZusammenhang`); das Gericht beurteilt sie,
+  oder Fremdschädigung ist nicht ausreichend.« Im Modell ist die Gefährdung ein Parameter (`Sachverhalt.gefaehrdungImZusammenhang`); das Gericht beurteilt sie,
   das Modell nicht.
-* **OGH RS0075908** (ECLI:AT:OGH0002:1991:RS0075908): „Die bloße geistige Behinderung kann daher - selbst bei Vorliegen der übrigen Voraussetzungen des § 3 UbG -
-  die Aufnahme in eine solche Anstalt nicht rechtfertigen.“ Der Rechtssatz sagt vorher: Geistig Behinderte dürfen „nur dann in Abteilungen und Sonderanstalten für
-  Psychiatrie aufgenommen werden, wenn neben der geistigen Behinderung auch Symptome einer psychischen Erkrankung auftreten“. Das ist eine Schranke, die der
+* **OGH RS0075908** (ECLI:AT:OGH0002:1991:RS0075908): »Die bloße geistige Behinderung kann daher - selbst bei Vorliegen der übrigen Voraussetzungen des § 3 UbG - die Aufnahme in eine solche Anstalt nicht rechtfertigen.« Der Rechtssatz sagt vorher: Geistig Behinderte dürfen »nur dann in Abteilungen und Sonderanstalten für Psychiatrie aufgenommen werden dürfen, wenn neben der geistigen Behinderung auch Symptome einer psychischen Erkrankung auftreten«. Das ist eine Schranke, die der
   Wortlaut von § 3 nicht ausdrücklich enthält (siehe `HeimAufG.Freiheitsbeschraenkung.behinderung_genuegt_nur_im_heim`, wo die geistige Behinderung genügt).
-* **OGH RS0075933** (ECLI:AT:OGH0002:1991:RS0075933): „Der Begriff psychische Krankheit ist ein Rechtsbegriff. Das Vorliegen einer geistigen Behinderung schließt nicht
-  notwendig auch ein psychische Erkrankung ein.“
-* **OGH RS0130367** (ECLI:AT:OGH0002:2015:RS0130367): „Das Vorliegen einer „Depression mit psychotischen Symptomen und Suizidalität“ ist als „Störung mit
-  Symptomen einer psychischen Krankheit“ und damit als psychische Krankheit iSd § 3 Z 1 UbG zu qualifizieren.“
+* **OGH RS0075933** (ECLI:AT:OGH0002:1991:RS0075933): »Der Begriff psychische Krankheit ist ein Rechtsbegriff. Das Vorliegen einer geistigen Behinderung schließt nicht
+  notwendig auch ein psychische Erkrankung ein.«
+* **OGH RS0130367** (ECLI:AT:OGH0002:2015:RS0130367): »Das Vorliegen einer „Depression mit psychotischen Symptomen und Suizidalität“ ist als „Störung mit
+  Symptomen einer psychischen Krankheit“ und damit als psychische Krankheit iSd § 3 Z 1 UbG zu qualifizieren.«
 
 ## Befunde
 

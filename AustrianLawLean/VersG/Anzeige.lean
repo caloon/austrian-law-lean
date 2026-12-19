@@ -53,9 +53,8 @@ darauf das allgemeine Strafgesetz keine Anwendung findet“ (nicht modelliert).
 
 Alle Zitate sind aus dem RIS gelesen.
 
-* **Anzeige und Inhalt.** VfGH 12. 10. 1965, B30/65 (VfSlg 5087/1965, Rechtssatz `JFR_19651012_65B00030_01`):
-  „Eine Anzeige, die die in § 2 des VersammlungsG vorgeschriebenen Angaben nicht enthält, leidet nicht bloß
-  an einem behebbaren Formgebrechen; es liegt vielmehr eine Anzeige gemäß § 2 des VersammlungsG nicht vor.“
+* **Anzeige und Inhalt.** VfGH 12. 10. 1965, B30/65 (VfSlg 5087/1965, Rechtssatz `JFR_19651012_65B00030_01`): »Eine Anzeige, die die in § 2 des VersammlungsG vorgeschriebenen Angaben nicht enthält, leidet nicht bloß
+  an einem behebbaren Formgebrechen; es liegt vielmehr eine Anzeige gemäß § 2 des VersammlungsG nicht vor.«
 * **Einlangen.** VwGH 4. 11. 1992, 91/01/0206 (Rechtssatz `JWR_1991010206_19921104X01`): Die Bezirkshauptmannschaft
   hielt ihr Fernschreibgerät auch außerhalb der Amtsstunden betriebsbereit; „Die Frist nach § 2 Abs 1
   VersammlungsG wurde daher eingehalten, auch wenn das Fernschreiben außerhalb der Amtsstunden bei der Beh
@@ -71,8 +70,8 @@ Alle Zitate sind aus dem RIS gelesen.
   „letzter Tag der Frist“ im Sinn des Abs 2 ist dort nicht ohne Weiteres gegeben (eigene Lesart, keine
   Entscheidung). Eine Entscheidung des VwGH, VfGH oder eines Landesverwaltungsgerichts, die die 48 Stunden des
   § 2 Abs 1 VersG nach den §§ 32, 33 AVG berechnet oder eine Stundenfrist oder Rückwärtsfrist des AVG behandelt,
-  wurde nicht gefunden (RIS-Abfragen am 9. 12. 2026: Judikatur VwGH und VfGH mit den Suchworten „Stundenfrist“,
-  „Rückwärtsfrist“, „Fristenberechnung Stunden“; Normabfrage VwGH „AVG §33“ mit 523 Treffern, deren Rechtssätze
+  wurde nicht gefunden (RIS-Abfragen am 9. 12. 2026: Judikatur VwGH und VfGH mit den Suchworten ‚Stundenfrist‘,
+  ‚Rückwärtsfrist‘, „Fristenberechnung Stunden“; Normabfrage VwGH ‚AVG §33‘ mit 523 Treffern, deren Rechtssätze
   zu Abs 2 nur Tagesfristen und Fristen nach Wochen oder Monaten betreffen, etwa VwGH 23. 10. 2020, Ra 2020/02/0206,
   `JWR_2020020206_20201023L01`: Einspruchsfrist, die an einem Feiertag geendet hätte, endet „gemäß § 33 Abs. 2 AVG am
   nächsten Tag“; LVwG-Entscheidungen zur Anzeige nach § 2 VersG, etwa LVwG Wien 8. 1. 2026, VGW-103/100/17101/2025,
@@ -84,17 +83,11 @@ Alle Zitate sind aus dem RIS gelesen.
   eine Schlussfolgerung aus den Materialien, keine Aussage von ihnen. Ebenso der Ausschussbericht 1610 BlgNR XXV. GP.
   Das Modell rechnet deshalb durchlaufend in Minuten (`issue105_samstag_11_uhr_zu_spaet`).
 * **Veranstalter und Strafbarkeit.** VwGH 8. 4. 2024, Ro 2024/01/0001 (Rechtssätze 2, 3, 5 und 6;
-  `JWR_2024010001_20240408J02`, `J03`, `J05`, `J06`; Stammrechtssätze aus VwGH 22. 3. 2018, Ra 2017/01/0359):
-  „Veranstalter einer Versammlung im Sinne des VersG ist eine natürliche oder juristische Person, die die
-  Versammlung einberuft, also zu ihr einlädt oder sie organisiert“; „Den Veranstalter trifft die - durch
-  § 19 VersG verwaltungsstrafrechtlich sanktionierte - Pflicht, die Versammlung gemäß § 2 Abs. 1 VersG
-  anzuzeigen“; „Die bloße Teilnahme an einer nicht ordnungsgemäß angezeigten Versammlung ist nicht nach
-  § 19 VersG strafbar“; und die Annahme, bei fehlendem Veranstalter könnten sämtliche Teilnehmer „gleichsam
+  `JWR_2024010001_20240408J02`, `J03`, `J05`, `J06`; Stammrechtssätze aus VwGH 22. 3. 2018, Ra 2017/01/0359): »Veranstalter einer Versammlung im Sinne des VersG ist eine natürliche oder juristische Person, die die Versammlung einberuft, also zu ihr einlädt oder sie organisiert«; (`ECLI:AT:VWGH:2024:RO2024010001.J00`) »Den Veranstalter trifft die - durch § 19 VersG verwaltungsstrafrechtlich sanktionierte - Pflicht, die Versammlung gemäß § 2 Abs. 1 VersG anzuzeigen«; (`ECLI:AT:VWGH:2024:RO2024010001.J00`) »Die bloße Teilnahme an einer nicht ordnungsgemäß angezeigten Versammlung ist nicht nach § 19 VersG strafbar«; und die Annahme, bei fehlendem Veranstalter könnten sämtliche Teilnehmer „gleichsam
   als Veranstalter "im Kollektiv"“ belangt werden, „findet weder im Gesetz noch in der Rechtsprechung des
-  VwGH eine Grundlage“. Ebenso VfGH 26. 6. 2024, E3792/2023 (Rechtssatz `JFR_20240626_23E03792_01`): Aus der
-  Nichtfeststellbarkeit eines Veranstalters könne „keinesfalls zwingend und quasi automatisch die
+  VwGH eine Grundlage“. Ebenso VfGH 26. 6. 2024, E3792/2023 (Rechtssatz `JFR_20240626_23E03792_01`): Aus der Nichtfeststellbarkeit eines Veranstalters könne »keinesfalls zwingend und quasi automatisch die
   Schlussfolgerung gezogen werden, dass im Zweifel stets alle Versammlungsteilnehmer zu Veranstaltern
-  werden“ (dort vier Teilnehmer).
+  werden« (dort vier Teilnehmer).
 * **Spontanversammlung.** VfGH 30. 11. 1995, B2229/94 (VfSlg 14366/1995, Rechtssatz
   `JFR_10048870_94B02229_01`): „Auch sogenannte Spontanversammlungen (etwa solche, deren fristgerechte
   Anzeige - §2 Abs1 VersammlungsG - bei der Behörde unmöglich ist, ohne den Versammlungszweck zu
@@ -105,18 +98,10 @@ Alle Zitate sind aus dem RIS gelesen.
   Schuldausschließungs- oder Rechtfertigungsgrund vorliegt, wird im jeweiligen Einzelfall zu beurteilen
   sein.“ Das Modell lässt es deshalb offen (`offenSpontanversammlung`). VwGH 15. 10. 2009, 2007/09/0307 (Rechtssatz `JWR_2007090307_20091015X04`) hebt eine Strafe auf,
   weil sich die Behörde mit dem Vorbringen einer Spontanversammlung nicht auseinandergesetzt und
-  „keinerlei Abwägung zwischen der Schwere der Grundrechtsbeeinträchtigung einerseits und dem Gewicht der
-  öffentlichen Ordnung vorgenommen“ hatte (dort ging es um Lärm durch Ausrufe, nicht um die Anzeige).
-  **Materialien zur 48-Stunden-Frist** (Initiativantrag 2063/A XXV. GP, S. 3, „Zu Z 1 (§ 2 Abs. 1)“, zu
-  BGBl. I Nr. 63/2017, von parlament.gv.at gelesen): „Davon unberührt bleibt, dass es sogenannte
-  Spontanversammlungen, wie sie bereits in der Judikatur ihren Niederschlag gefunden haben, geben kann und
-  diese nicht an die 48-Stunden-Frist gebunden sein sollen.“ Das sagt, dass die Frist für Spontanversammlungen
-  nicht gelten soll; ob eine unterlassene Anzeige straflos ist und welche kürzere Anzeige verlangt wird, sagt
-  der Text nicht. **VwGH 22. 3. 2018, Ra 2017/01/0359** (Entscheidungstext, Rn 14 und 15): Spontanversammlungen
-  sind „solche Versammlungen […], die sich ohne vorherige Einladung oder sonstige Absprache bilden“; „Nach der
+  „keinerlei Abwägung zwischen der Schwere der Grundrechtsbeeinträchtigung einerseits und dem Gewicht der öffentlichen Ordnung vorgenommen“ hatte (dort ging es um Lärm durch Ausrufe, nicht um die Anzeige). **Materialien zur 48-Stunden-Frist** (Initiativantrag 2063/A XXV. GP, S. 3, „Zu Z 1 (§ 2 Abs. 1)“, zu BGBl. I Nr. 63/2017, von parlament.gv.at gelesen): „Davon unberührt bleibt, dass es sogenannte Spontanversammlungen, wie sie bereits in der Judikatur ihren Niederschlag gefunden haben, geben kann und diese nicht an die 48-Stunden-Frist gebunden sein sollen.“ Das sagt, dass die Frist für Spontanversammlungen nicht gelten soll; ob eine unterlassene Anzeige straflos ist und welche kürzere Anzeige verlangt wird, sagt der Text nicht. **VwGH 22. 3. 2018, Ra 2017/01/0359** (Entscheidungstext, Rn 14 und 15): Spontanversammlungen sind »solche Versammlungen […], die sich ohne vorherige Einladung oder sonstige Absprache bilden«; »Nach der
   Rechtsprechung des Verfassungsgerichtshofes liegt eine Spontanversammlung darüber hinaus auch dann vor, wenn
   die fristgerechte Anzeige nach § 2 Abs. 1 VersG bei der Behörde unmöglich ist, ohne den Versammlungszweck zu
-  gefährden“ (der VwGH gibt hier die Rechtsprechung des VfGH, VfSlg 14.366/1995, wieder). Ob eine vorlag, ließ
+  gefährden« (der VwGH gibt hier die Rechtsprechung des VfGH, VfSlg 14.366/1995, wieder). Ob eine vorlag, ließ
   sich dort nicht beurteilen (Rn 16), die Strafbarkeit wurde nicht entschieden (die Bestrafung scheiterte an der
   Veranstaltereigenschaft; auf die Rechtfertigung nach § 6 VStG ging der VwGH ausdrücklich nicht ein, Rn 26). Der
   Fall betraf noch die Frist von 24 Stunden. **Landesverwaltungsgerichte** (bindet Höchstgerichte
@@ -136,21 +121,17 @@ Alle Zitate sind aus dem RIS gelesen.
   eine „Gefährdung der öffentlichen Sicherheit“ annahm. Die Entscheidung stützt die Auflösung also auf die Gefährdung, nicht auf die
   fehlende Anzeige, und sagt zur Strafbarkeit nach § 19 nichts. Eine Verletzung der Versammlungsfreiheit durch Bestrafung der
   unterlassenen Anzeige einer Spontanversammlung hat der VfGH in den gefundenen Entscheidungen (VfGH-Volltextsuche
-  „Spontanversammlung“, VwGH ebenso, Stand 9. 12. 2026) nicht ausgesprochen. Issue #104, teilweise: Die Strafbarkeit bleibt offen.
+  ‚Spontanversammlung‘, VwGH ebenso, Stand 9. 12. 2026) nicht ausgesprochen. Issue #104, teilweise: Die Strafbarkeit bleibt offen.
 * **Ausnahme für Kultus (§ 5).** LVwG Wien 7. 1. 2026, VGW-103/100/17094/2025 (Entscheidungstext; Landesverwaltungsgericht,
   bindet den VfGH und VwGH nicht): Eine angezeigte Gebetswache vor einem Ambulatorium ist eine Versammlung, aber
   keine „in der hergebrachten Art“ stattfindende Kultusversammlung; „Allerdings sind Versammlungen oder Aufzüge
   zur Ausübung eines gesetzlich gestatteten Kultus, wenn sie in der hergebrachten Art stattfinden, gemäß § 5
   VersG von den Bestimmungen des VersG ausgenommen.“ Zu § 4 wurde keine Rechtsprechung gefunden.
-* **Auflösung und Anzeigepflicht.** VwGH 29. 3. 2004, 98/01/0213 (Rechtssatz `JWR_1998010213_20040329X04`): „Wie
-  sich aus § 13 Abs. 1 VersammlungsG 1953 ergibt, kann die Auflösung einer bereits im Gang befindlichen, gegen
-  die Vorschriften des VersammlungsG 1953 verstoßenden Versammlung nur "nach Umständen" verfügt werden.“ Und:
-  „Liegen solche Umstände nicht vor, ist die Verletzung der Anzeigepflicht (nur) durch die im § 19
-  VersammlungsG 1953 vorgesehene Strafe sanktioniert.“ Für die Untersagung siehe `## Spannungen`.
-* **Verlassen des Versammlungsortes.** VfGH 20. 9. 2012, B1359/11 (Rechtssatz `JFR_09879080_11B01359_01`):
-  „Somit gelten auch Personen, die nicht - im engen Sinn - Versammlungsteilnehmer sind, sondern bloß den
+* **Auflösung und Anzeigepflicht.** VwGH 29. 3. 2004, 98/01/0213 (Rechtssatz `JWR_1998010213_20040329X04`): »Wie sich aus § 13 Abs. 1 VersammlungsG 1953 ergibt, kann die Auflösung einer bereits im Gang befindlichen, gegen die Vorschriften des VersammlungsG 1953 verstoßenden Versammlung nur "nach Umständen" verfügt werden.« Und: »Liegen solche Umstände nicht vor, ist die Verletzung der Anzeigepflicht (nur) durch die im § 19
+  VersammlungsG 1953 vorgesehene Strafe sanktioniert.« Für die Untersagung siehe `## Spannungen`.
+* **Verlassen des Versammlungsortes.** VfGH 20. 9. 2012, B1359/11 (Rechtssatz `JFR_09879080_11B01359_01`): »Somit gelten auch Personen, die nicht - im engen Sinn - Versammlungsteilnehmer sind, sondern bloß den
   Ablauf beobachten und/oder dokumentieren oder kommentieren als "Anwesende" und zählen daher zum
-  Adressatenkreis des §14 VersammlungsG.“
+  Adressatenkreis des §14 VersammlungsG.«
 
 ## Spannungen
 

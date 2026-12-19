@@ -22,12 +22,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `python3 tools/ris.py judikatur "KSchG §9" --gericht Justiz --text` (17 Treffer, gezeigt 10).
-* **OGH RS0122042** (`ECLI:AT:OGH0002:2007:RS0122042`): „Das Verbot des Gewährleistungsausschlusses darf nicht durch
-  einschränkende Leistungsbeschreibungen umgangen werden.“ Im Modell zählt eine solche Umgehung als nachteilige
+* **OGH RS0122042** (`ECLI:AT:OGH0002:2007:RS0122042`): »Das Verbot des Gewährleistungsausschlusses darf nicht durch
+  einschränkende Leistungsbeschreibungen umgangen werden.« Im Modell zählt eine solche Umgehung als nachteilige
   Abweichung (Eingabe nachteilig).
-* **OGH RS0134610** (`ECLI:AT:OGH0002:2023:RS0134610`, 5Ob167/23d): „Die in einem Kaufvertrag zwischen einem Bauträger
+* **OGH RS0134610** (`ECLI:AT:OGH0002:2023:RS0134610`, 5Ob167/23d): »Die in einem Kaufvertrag zwischen einem Bauträger
   und einem Verbraucher vereinbarte Verpflichtung zur Durchführung eines Schiedsgutachterverfahrens zur Feststellung
-  von Mängeln schränkt die Gewährleistungsansprüche des Verbrauchers iSd § 9 Abs 1 KSchG unzulässig ein.“
+  von Mängeln schränkt die Gewährleistungsansprüche des Verbrauchers iSd § 9 Abs 1 KSchG unzulässig ein.«
 
 ## Befunde
 

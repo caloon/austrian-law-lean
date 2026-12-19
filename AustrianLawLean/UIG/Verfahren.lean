@@ -78,12 +78,8 @@ Abgefragt: `ris.py judikatur "UIG §8" --gericht Vwgh` (acht Treffer, alle geles
 * **VwGH 2013/07/0081** (ECLI:AT:VWGH:2013:2013070081.X01): Die Beantwortungsfrist nach § 5 Abs 6 UIG hat keinen
   Bezug zum Inhalt eines Bescheids über die Abweisung des Begehrens; sie und ihre Erstreckung betreffen die
   faktische Informationserteilung oder -verweigerung vor dem Verfahren nach § 8.
-* **VwGH Ra 2026/09/0019** (10. 9. 2026, ECLI:AT:VWGH:2026:RA2026090019.L05), Rechtssatz zu § 16 IFG: Das IFG
-  ist insoweit nicht anzuwenden, als in einem Landesgesetz eine besondere Informationszugangsregelung
-  besteht; eine Regelung, die den Zugang nur ausschließt (dort eine Verschwiegenheitspflicht), ist keine
-  „Informationszugangsregelung“ im Sinn des § 16 IFG. Wo eine solche besondere Zugangsregelung besteht,
-  heißt es im Rechtssatz wörtlich: „In diesem Fall geht die Informationsgewährung nach der spezielleren Norm
-  vor und sind dabei die ‚materieninhärenten Verschwiegenheitspflichten‘ zu beachten“ (RV 2238, BlgNR 27. GP).
+* **VwGH Ra 2026/09/0019** (10. 9. 2026, ECLI:AT:VWGH:2026:RA2026090019.L05), Rechtssatz zu § 16 IFG: Das IFG ist insoweit nicht anzuwenden, als in einem Landesgesetz eine besondere Informationszugangsregelung besteht; eine Regelung, die den Zugang nur ausschließt (dort eine Verschwiegenheitspflicht), ist keine „Informationszugangsregelung“ im Sinn des § 16 IFG. Wo eine solche besondere Zugangsregelung besteht, heißt es im Rechtssatz wörtlich: »In diesem Fall geht die Informationsgewährung nach der spezielleren Norm
+  vor und sind dabei die ‚materieninhärenten Verschwiegenheitspflichten‘ zu beachten« (RV 2238, BlgNR 27. GP).
   Die Folgerung, dass bei einer Ablehnung nach § 6 UIG kein Rückgriff auf das IFG offensteht, ist eine
   **Lesart** (`SperrwirkungLesart.abschliessendeSperrwirkung`). Nach **VwGH Ra 2026/09/0036** (10. 9. 2026,
   ECLI:AT:VWGH:2026:RA2026090036.L03) ist für § 16 IFG die Sach- und Rechtslage im Entscheidungszeitpunkt des

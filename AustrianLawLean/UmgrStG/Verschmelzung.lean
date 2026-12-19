@@ -62,13 +62,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §3" --gericht Vwgh --text` und `"UmgrStG §2"` (Vwgh).
-* **VwGH Ro 2016/15/0032 (ECLI:AT:VWGH:2018:RO2016150032.J01, zu § 13 UmgrStG, Einbringung):** „Bei der - dem Steuerrecht im
+* **VwGH Ro 2016/15/0032 (ECLI:AT:VWGH:2018:RO2016150032.J01, zu § 13 UmgrStG, Einbringung):** »Bei der - dem Steuerrecht im
   Allgemeinen fremden - Rückwirkung (auf den Einbringungsstichtag nach § 13 UmgrStG) handelt es sich erst um die Rechtsfolge
-  einer Umgründung nach UmgrStG.“ Der Rechtssatz zu § 13 gilt dem Wortlaut nach für die Einbringung; für die Verschmelzung
+  einer Umgründung nach UmgrStG.« Der Rechtssatz zu § 13 gilt dem Wortlaut nach für die Einbringung; für die Verschmelzung
   (§ 2 Abs 3, § 3 Abs 1 Z 4) ist die Übertragung auf den Verschmelzungsstichtag eine **Analogie**.
-* VwGH Ro 2021/13/0015 (ECLI:AT:VWGH:2022:RO2021130015.J03, zitiert in `AustrianLawLean.KStG.Koerperschaftsteuer`): „Der VwGH
+* VwGH Ro 2021/13/0015 (ECLI:AT:VWGH:2022:RO2021130015.J03, zitiert in `AustrianLawLean.KStG.Koerperschaftsteuer`): »Der VwGH
   teil die Rechtsansicht, wonach die bisher noch nicht verrechneten Mindeststeuern iSd § 24 Abs. 4 KStG 1988 im Zuge einer dem
-  UmgrStG 1991 unterliegenden Verschmelzung auf den Rechtsnachfolger übergehen.“ Mindeststeuern sind hier nicht modelliert.
+  UmgrStG 1991 unterliegenden Verschmelzung auf den Rechtsnachfolger übergehen.« Mindeststeuern sind hier nicht modelliert.
 
 ## Befunde
 

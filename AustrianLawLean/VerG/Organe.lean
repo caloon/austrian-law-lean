@@ -68,14 +68,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (4. Dezember 2026): `ris.py judikatur "VerG 2002 §23"` und `"VerG §24"`, `--gericht Justiz`. Die Treffer zu
 „VerG §24“ betreffen das VerG 1951 (dort war § 24 die Auflösung) und sind nicht übernommen.
 
-* **OGH RS0120155** (6Ob95/05x u. a., `ECLI:AT:OGH0002:2005:RS0120155`), zu § 23 VerG 2002: „Es kann zu einer
-  Durchgriffshaftung auf die Organe des Vereins und zu persönlichen Haftungen von Organwaltern kommen, wenn
-  diese in Ausübung ihrer Vereinsfunktion gegenüber Dritten ein deliktisches Verhalten setzten.“ Im Modell
-  ist das ein Haftungsgrund `andereGesetzlicheVorschrift` (der Rechtssatz nennt „rechtswidrige Verletzungen
-  absolut geschützter Rechte Dritter“; welche Delikte im Einzelnen, ist nicht modelliert).
-* **OGH RS0120941** (11Os52/05i, 9ObA117/06f, `ECLI:AT:OGH0002:2006:RS0120941`): „Eine Haftungsbeschränkung im
+* **OGH RS0120155** (6Ob95/05x u. a., `ECLI:AT:OGH0002:2005:RS0120155`), zu § 23 VerG 2002: »Es kann zu einer Durchgriffshaftung auf die Organe des Vereins und zu persönlichen Haftungen von Organwaltern kommen, wenn diese in Ausübung ihrer Vereinsfunktion gegenüber Dritten ein deliktisches Verhalten setzten.« Im Modell ist das ein Haftungsgrund `andereGesetzlicheVorschrift` (der Rechtssatz nennt »rechtswidrige Verletzungen
+  absolut geschützter Rechte Dritter«; welche Delikte im Einzelnen, ist nicht modelliert).
+* **OGH RS0120941** (11Os52/05i, 9ObA117/06f, `ECLI:AT:OGH0002:2006:RS0120941`): »Eine Haftungsbeschränkung im
   Außenverhältnis auf Grund der Unentgeltlichkeit der Tätigkeit der Organwalter war nie anerkannt und ist
-  auch im VerG 2002 (vgl § 23) nicht vorgesehen.“ Der Rechtssatz betrifft Vorstandsmitglieder von Vereinen
+  auch im VerG 2002 (vgl § 23) nicht vorgesehen.« Der Rechtssatz betrifft Vorstandsmitglieder von Vereinen
   mit umfangreicher unternehmerischer Tätigkeit (Krida); er stützt, dass die Unentgeltlichkeit nur im
   Innenverhältnis (§ 24 Abs 1, 5) wirkt. Die Übertragung auf andere Vereine ist eine **Analogie**.
 

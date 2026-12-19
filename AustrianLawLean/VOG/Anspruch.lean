@@ -60,14 +60,12 @@ Abfrage `ris.py judikatur "VOG §1" --gericht Vwgh` (5. 12. 2026): 46 Treffer, d
 gesichtet. Der Wortlaut der Rechtssätze zu § 1 Abs 1 (AVG §§ 37, 52, Sachverständigenbeweis, etwa
 Ra 2023/11/0095, ECLI:AT:VWGH:2025:RA2023110095.L01) wurde hier nicht ausgewertet; sie betreffen das
 Beweisverfahren, das nicht modelliert ist.
-* **VwGH 2012/11/0209 (ECLI:AT:VWGH:2015:2012110209.X04):** „[…] im Falle einer tätlichen Teilnahme des
-  Beschwerdeführers am Raufhandel [blieben] nicht nur die Tatbestandsvoraussetzungen des § 1 Abs. 1 Z 2
-  VOG 1972 unerfüllt, sondern auch der Ausschlussgrund des § 8 Abs. 1 Z 3 VOG 1972 verwirklicht“ (zur
+* **VwGH 2012/11/0209 (ECLI:AT:VWGH:2015:2012110209.X04):** »[…] im Falle einer tätlichen Teilnahme des Beschwerdeführers am Raufhandel […] nicht nur die Tatbestandsvoraussetzungen des § 1 Abs. 1 Z 2 VOG 1972 unerfüllt blieben, sondern auch der Ausschlussgrund des § 8 Abs. 1 Z 3 VOG 1972 verwirklicht« (zur
   Fassung vor BGBl. I Nr. 58/2013; die Ziffer „Z 2“ heißt dort der Unbeteiligte, heute Z 3). Siehe
   `Ausschluss`.
-* **VwGH 2011/11/0102 (ECLI:AT:VWGH:2012:2011110102.X01):** „Bei dem Anspruch auf Hilfeleistung nach
+* **VwGH 2011/11/0102 (ECLI:AT:VWGH:2012:2011110102.X01):** »Bei dem Anspruch auf Hilfeleistung nach
   dem VOG 1972 geht es somit um einen verschuldensunabhängigen Schadenersatzanspruch aus der Übernahme
-  eines fremden Risikos“. Das erklärt, warum § 1 Abs 2 den Anspruch von Schuld und Verfolgbarkeit des
+  eines fremden Risikos«. Das erklärt, warum § 1 Abs 2 den Anspruch von Schuld und Verfolgbarkeit des
   Täters löst.
 
 ## Befunde

@@ -27,9 +27,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "UmgrStG §44"` und `"UmgrStG §39"` (Vwgh, Volltext). Zu § 39 gibt es einen Treffer (VwGH 99/16/0119), der Kapitalverkehrsteuern betrifft und hier nicht verwendet wird.
 
-* **VwGH Ro 2024/13/0020 (ECLI:AT:VWGH:2026:RO2024130020.J05):** „Missbräuchlichen Gestaltungen kann daher auf Grundlage des § 22 BAO auch dann entgegengetreten werden, wenn die Einbringung nicht dem UmgrStG unterliegt.“
-* **VwGH 2002/14/0074 (ECLI:AT:VWGH:2004:2002140074.X01):** „Nach ständiger Rechtsprechung des VwGH wird als Missbrauch im Sinn des § 22 BAO eine rechtliche Gestaltung angesehen, die im Hinblick auf die wirtschaftliche Zielsetzung
-  ungewöhnlich und unangemessen ist und nur aufgrund der damit verbundenen Steuerersparnis verständlich wird.“ Ob eine Gestaltung so zu beurteilen ist, ist im Modell die Eingabe `umgehungBao22`.
+* **VwGH Ro 2024/13/0020 (ECLI:AT:VWGH:2026:RO2024130020.J05):** »Missbräuchlichen Gestaltungen kann daher auf Grundlage des § 22 BAO auch dann entgegengetreten werden, wenn die Einbringung nicht dem UmgrStG unterliegt.«
+* **VwGH 2002/14/0074 (ECLI:AT:VWGH:2004:2002140074.X01):** »Nach ständiger Rechtsprechung des VwGH wird als Missbrauch im Sinn des § 22 BAO eine rechtliche Gestaltung angesehen, die im Hinblick auf die wirtschaftliche Zielsetzung
+  ungewöhnlich und unangemessen ist und nur aufgrund der damit verbundenen Steuerersparnis verständlich wird.« Ob eine Gestaltung so zu beurteilen ist, ist im Modell die Eingabe `umgehungBao22`.
 
 ## Befunde
 

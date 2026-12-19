@@ -20,7 +20,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **VwGH Ra 2025/05/0207, 17. 7. 2026, Rechtssatz `L01`** (UVPG 2000 § 3 Abs 4): „Gegenstand einer Feststellung gemäß § 3 Abs. 4 erster Satz UVP-G 2000 ist die Beurteilung des - fallbezogen - dem Feststellungsantrag konkret zugrundeliegenden Vorhabens; maßgeblich ist nach der genannten Gesetzesbestimmung, ob zu erwarten ist, dass der Schutzzweck, für den das schutzwürdige Gebiet festgelegt wurde, durch das Vorhaben wesentlich beeinträchtigt wird.“ Das Modell stellt den Anhang-Tatbestand (Schwelle im Gebiet) fest; ob die Beeinträchtigung zu erwarten ist, ist Einzelfallprüfung und bleibt offen.
+* **VwGH Ra 2025/05/0207, 17. 7. 2026, Rechtssatz `L01`** (UVPG 2000 § 3 Abs 4): »Gegenstand einer Feststellung gemäß § 3 Abs. 4 erster Satz UVP-G 2000 ist die Beurteilung des - fallbezogen - dem Feststellungsantrag konkret zugrundeliegenden Vorhabens; maßgeblich ist nach der genannten Gesetzesbestimmung, ob zu erwarten ist, dass der Schutzzweck, für den das schutzwürdige Gebiet festgelegt wurde, durch das Vorhaben wesentlich beeinträchtigt wird.« Das Modell stellt den Anhang-Tatbestand (Schwelle im Gebiet) fest; ob die Beeinträchtigung zu erwarten ist, ist Einzelfallprüfung und bleibt offen.
 * **VwGH Ra 2024/07/0212, 30. 9. 2025, Rechtssatz `L02`** (UVPG 2000 § 3 Abs 2, § 3a Abs 6): „Die Einzelfallprüfung gemäß § 3 Abs. 2 UVPG 2000 idF BGBl. I Nr. 58/2017 ist nicht auf betreffend das zu prüfende Vorhaben und nach dem maßgeblichen Tatbestand des Anhangs 1 zum UVPG 2000 gleichartige Projekte einzuschränken.“ Welche anderen Vorhaben in die Summe der Kumulierung gehören, ist deshalb Eingabe (`andere`) und nicht aus dem Anhang ableitbar.
 
 ## Befunde

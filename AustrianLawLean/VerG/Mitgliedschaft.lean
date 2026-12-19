@@ -41,33 +41,33 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Alle Zitate sind aus dem RIS gelesen (OGH, Rechtssätze).
 
-* **Nichtig und anfechtbar.** OGH RS0121262 (Rechtssatz `JJR_20060912_OGH0002_0010OB00137_06P0000_001`): „§ 7 VerG 2002
+* **Nichtig und anfechtbar.** OGH RS0121262 (Rechtssatz `JJR_20060912_OGH0002_0010OB00137_06P0000_001`): »§ 7 VerG 2002
   normiert, dass gesetz- oder auch statutenwidrige Beschlüsse eines Vereins bis zu ihrer erfolgreichen Anfechtung
   wirksam sind, es sei denn, Inhalt und Zweck des verletzten Gesetzes oder die guten Sitten erforderten die
   absolute Nichtigkeit des Beschlusses. § 7 VerG 2002 differenziert demgemäß zwischen anfechtbaren Beschlüssen, die
   vorerst gültig sind und erst mit Rechtskraft des über die Anfechtungsklage befindenden Gerichtsurteils vernichtet
-  werden, und von Anfang nicht gültig zustandegekommenen und daher rechtsunwirksamen („nichtigen“) Beschlüssen.“
-  Ebenso RS0123632: Ein Beschluss kann „auch wegen der Art seines Zustandekommens gegen die guten Sitten
-  verstoßen und deshalb nichtig sein“. RS0134422: Die Wahl des Vorstands ist ein Beschluss nach § 7.
-* **Rechtsschutzinteresse.** RS0039040 (Rechtssatz `JJR_19660222_OGH0002_0040OB00008_6600000_001`): „Die allfällige
+  werden, und von Anfang nicht gültig zustandegekommenen und daher rechtsunwirksamen („nichtigen“) Beschlüssen.«
+  Ebenso RS0123632: Ein Beschluss kann »auch wegen der Art seines Zustandekommens gegen die guten Sitten
+  verstoßen und deshalb nichtig sein«. RS0134422: Die Wahl des Vorstands ist ein Beschluss nach § 7.
+* **Rechtsschutzinteresse.** RS0039040 (Rechtssatz `JJR_19660222_OGH0002_0040OB00008_6600000_001`): »Die allfällige
   Verletzung von Satzungsbestimmungen kann für sich allein kein Rechtsschutzinteresse begründen und berechtigt das
   Vereinsmitglied nicht zur Klage, wenn durch diese Statutenverletzung nicht ein bestimmtes, aus dem
-  Vereinsverhältnis entspringendes Recht beeinträchtigt wird.“
-* **Ausschluss.** RS0080399 (Rechtssatz `JJR_19951017_OGH0002_0010OB00045_9400000_001`): „Ein Vereinsausschluss stellt
+  Vereinsverhältnis entspringendes Recht beeinträchtigt wird.«
+* **Ausschluss.** RS0080399 (Rechtssatz `JJR_19951017_OGH0002_0010OB00045_9400000_001`): »Ein Vereinsausschluss stellt
   die weitestgehende Vertragsstrafe dar und darf nur aus wichtigen Gründen erfolgen. Es ist auch eine restriktive
   Auslegung der wichtigen Gründe geboten, wenn es sich um einen Verein handelt, der rechtlich oder faktisch
-  Monopolcharakter hat.“ RS0022285 (Rechtssatz `JJR_19590415_OGH0002_0060OB00106_5900000_001`): „Ist in den
+  Monopolcharakter hat.« RS0022285 (Rechtssatz `JJR_19590415_OGH0002_0060OB00106_5900000_001`): »Ist in den
   Vereinsstatuten der Ausschluss eines Mitgliedes zwar vorgesehen, sind aber die Ausschließungsgründe nicht
   angeführt, steht der Ausschluss nicht etwa im Belieben von Vereinsorganen, sondern ist nach § 1210 ABGB zu
   beurteilen. Er darf weder mit weit zurückliegenden noch mit erst nachher eingetretenen Tatsachen gerechtfertigt
-  werden.“ RS0080402 (Rechtssatz `JJR_19951017_OGH0002_0010OB00045_9400000_004`): „Bei jedem Vereinsausschluss ist
+  werden.« RS0080402 (Rechtssatz `JJR_19951017_OGH0002_0010OB00045_9400000_004`): »Bei jedem Vereinsausschluss ist
   vor allem auch zu beachten, welchen Zweck der Verein verfolgt und aus welchen Mitgliedern er sich
-  zusammensetzt.“
-* **Rechtsweg.** RS0038953 (Rechtssatz `JJR_19500720_OGH0002_0020OB00472_5000000_002`): „Die subjektiven, aus dem
+  zusammensetzt.«
+* **Rechtsweg.** RS0038953 (Rechtssatz `JJR_19500720_OGH0002_0020OB00472_5000000_002`): »Die subjektiven, aus dem
   Vereinsverhältnis entspringenden Rechte des einzelnen Vereinsmitgliedes können im ordentlichen Rechtsweg geltend
   gemacht werden, so zum Beispiel die Feststellung der Mitgliedschaft bei einem Verein, die Bestreitung der
   Zugehörigkeit, die Unwirksamkeit der Ausschließung aus dem Verein und die Nichtigerklärung eines von der
-  Generalversammlung gefassten Beschlusses auf Satzungsänderung.“ Zum Schlichtungsvorrang siehe
+  Generalversammlung gefassten Beschlusses auf Satzungsänderung.« Zum Schlichtungsvorrang siehe
   `Statuten.rechtswegOffen` (§ 8 VerG, RS0122426).
 * **Anfechtungsfrist.** Zur Berechnung der Jahresfrist des § 7 Satz 2 wurde keine Entscheidung gefunden (RIS-
   Abfragen am 11. 12. 2026: Normabfrage „VerG 2002 §7“ mit den Suchworten „Jahresfrist“, „Anfechtung“, „Verfall“:

@@ -60,16 +60,15 @@ bis zu 7 260 Euro zu bestrafen.“
 ## Rechtsprechung
 
 Zu §§ 12, 15, 16 und 18 TNG 2011 nicht gefunden: Die Normabfrage zu § 12 TNG 2011 (OGH) und zu § 18 (VwGH) ergab keine
-Entscheidung, das Suchwort „Nutzungsvergünstigungsvertrag“ ebenfalls nicht, und die Normabfrage „TNG“ (alle Paragraphen)
+Entscheidung, das Suchwort „Nutzungsvergünstigungsvertrag“ ebenfalls nicht, und die Normabfrage ‚TNG‘ (alle Paragraphen)
 nur zwei Rechtssätze zum TNG 1997 (Abfragen siehe Kopf von `TNG/Begriffe.lean`). Zum Vorgängergesetz RS0115410: Das
 TNG 1997 enthielt „nicht aber ein gesetzliches Kündigungsrecht, wie es § 15 KSchG vorsieht“ (`kuendigungsrecht_novelle`).
-Zum TNG 2011 sagt der OGH in 3 Ob 132/15f (20. 1. 2016, ECLI:AT:OGH0002:2016:0030OB00132.15F.0120.000; der Fall selbst
-fiel unter das TNG 1997) obiter, das TNG 1997 enthalte „ebenso wie das in Umsetzung der neuen
+Zum TNG 2011 sagt der OGH in 3 Ob 132/15f (20. 1. 2016, ECLI:AT:OGH0002:2016:0030OB00132.15F.0120.000; der Fall selbst fiel unter das TNG 1997) obiter, das TNG 1997 enthalte »ebenso wie das in Umsetzung der neuen
 Time-Sharing-Richtlinie 2008/122/EG ergangene TNG 2011 - von hier nicht interessierenden Ausnahmen im TNG 2011 für
 „Nutzungsvergünstigungsverträge“ abgesehen - keine Vorschriften über eine höchstzulässige Bindungsfrist des Erwerbers
 von Teilzeitnutzungsrechten bzw über eine ihm einzuräumende Möglichkeit, ein auf bestimmte Zeit eingegangenes
 Teilzeitnutzungsverhältnis nach Ablauf einer bestimmten Frist ohne Angabe von Gründen ordentlich aufkündigen zu
-können“. Das stützt die Lesart, dass § 16 nur Nutzungsvergünstigungsverträge betrifft (Quelle, kein
+können«. Das stützt die Lesart, dass § 16 nur Nutzungsvergünstigungsverträge betrifft (Quelle, kein
 Rechtsprechungssatz: obiter, keine Entscheidung zum TNG 2011).
 
 ## Befunde

@@ -50,10 +50,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `python3 tools/ris.py judikatur "VGG §11" --gericht Justiz --text` (und `"VGG §10"`, `"VGG §28"`).
-* **OGH RS0124354** (`ECLI:AT:OGH0002:2008:RS0124354`, Normen ABGB § 924; VGG § 11 Abs 1): „§ 924 Satz 2 ABGB berührt in
+* **OGH RS0124354** (`ECLI:AT:OGH0002:2008:RS0124354`, Normen ABGB § 924; VGG § 11 Abs 1): »§ 924 Satz 2 ABGB berührt in
   keiner Weise die Beweislast für das Vorliegen eines Mangels an sich. Die Beweislast dafür, dass die übergebene Sache
   (beziehungsweise Leistung aus Werkvertrag) überhaupt mangelhaft ist, trägt somit (weiterhin) der Übernehmer der Sache
-  (Leistung).“ Das Modell folgt dem: Die Vermutung betrifft nur den Zeitpunkt (bei Übergabe vorhanden), nicht den Mangel
+  (Leistung).« Das Modell folgt dem: Die Vermutung betrifft nur den Zeitpunkt (bei Übergabe vorhanden), nicht den Mangel
   an sich (der Verbraucher muss das Hervorkommen eines Mangels immer zeigen; das Modell kennt keine Beweislage, die ihm
   das erlässt).
 Zu § 10 und § 28 VGG kein Rechtssatz.
