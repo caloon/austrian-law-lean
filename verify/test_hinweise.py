@@ -89,6 +89,28 @@ f_, h_ = hinweise.rechtssatz_angaben("* **RS0093532** (`ECLI:AT:OGH0002:1993:RS0
 pruefe(len(f_) == 2 and any("ECLI" in x for _, x in f_) and any("13 Os 1/92" in x for _, x in f_), f"falsche ECLI/GZ: {f_}")
 pruefe(len(h_) == 1 and "2019" in h_[0][1], f"Datum passt zu keiner GZ: {h_}")
 
+# Schreibweise der Registerbuchstaben, Listen von RS-Nummern, Satzende, vom Rechtssatz genannte Entscheidung (Zwischenspeicher 19. 12. 2026)
+rechtsprechung._INDEX["RS0133955"] = {"rs": ["RS0133955"], "dokumenttyp": "Rechtssatz", "ecli": "ECLI:AT:OGH0002:2022:RS0133955",
+                                      "geschaeftszahl": ["10ObS161/21f; 10Obs51/26m"], "datum": "2026-08-25",
+                                      "text": {"Rechtssatz": "x"}}
+rechtsprechung._INDEX["RS0127198"] = {"rs": ["RS0127198"], "dokumenttyp": "Rechtssatz", "ecli": "ECLI:AT:OGH0002:2011:RS0127198",
+                                      "geschaeftszahl": ["10Ob59/11s"], "datum": "2011-08-30",
+                                      "text": {"Rechtssatz": "Die gegenteilige Entscheidung 8 ObA 250/95 ist vereinzelt geblieben."}}
+f_, h_ = hinweise.rechtssatz_angaben("* RS0133955 Beisatz T4 (OGH 10 ObS 51/26m, 25. 8. 2026)")
+pruefe(not f_, f"Obs/ObS gleich geschrieben: {f_}")
+f_, h_ = hinweise.rechtssatz_angaben("* RS0133955 (OGH 10 ObS 99/26m, 25. 8. 2026)")
+pruefe(len(f_) == 1 and "10 ObS 99/26m" in f_[0][1], f"fremde GZ bleibt Fehler: {f_}")
+f_, h_ = hinweise.rechtssatz_angaben("* RS0127198 nennt die gegenteilige Entscheidung 8 ObA 250/95 „vereinzelt geblieben“")
+pruefe(not f_, f"vom Rechtssatz selbst genannte GZ: {f_}")
+f_, h_ = hinweise.rechtssatz_angaben("* RS0127198 nennt 8 ObA 251/95 (falsch)")
+pruefe(len(f_) == 1, f"nicht genannte GZ: {f_}")
+f_, h_ = hinweise.rechtssatz_angaben("OGH RS0127198, RS0133955, 10 ObS 77/25h, 1 Ob 5/20x")
+pruefe(not f_, f"GZ nach einer RS-Liste gehört nicht zur letzten RS: {f_}")
+f_, h_ = hinweise.rechtssatz_angaben("OGH RS0133955, 10 ObS 77/25h")
+pruefe(len(f_) == 1, f"einzelne RS vor Komma und GZ wird geprüft: {f_}")
+f_, h_ = hinweise.rechtssatz_angaben("(RS0127198, siehe oben). OGH 10 ObS 77/25h (RS0133955)")
+pruefe(not [x for x in f_ if "RS0127198" in x[1]], f"GZ nach dem Satzende gehört nicht zur RS davor: {f_}")
+
 # Weitere RIS-Rechtssatz- und Entscheidungsnummern (RFE…, RG…, RGZ…, JJR…, 7-stellig ohne „RS“)
 rechtsprechung._INDEX["RFE0000065"] = {
     "rs": ["RFE0000065"], "dokumenttyp": "Rechtssatz",
