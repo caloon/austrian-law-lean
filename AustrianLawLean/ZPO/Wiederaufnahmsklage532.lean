@@ -4,7 +4,7 @@ import AustrianLawLean.ZPO.Bevollmaechtigte34
 /-!
 # Wiederaufnahme: Beweise, Zuständigkeit, Klagefrist und Klageinhalt (§§ 531 bis 536 ZPO)
 
-Das Modul erfasst die Wiederaufnahme zur Ausführung ausgeschlossener Beweise (§ 531), die Zuständigkeit für die Nichtigkeits- und die Wiederaufnahmsklage (§ 532), die entsprechende Anwendung der Vorschriften des ersten bis vierten Teils samt Anwaltspflicht und Streitwert (§ 533), die Notfrist von vier Wochen mit ihren fünf Fristbeginnen und die Zehnjahresgrenze (§ 534), die Klage bei einem höheren Gericht (§ 535) und den Inhalt der Klage (§ 536). Die Gründe stehen im Modul `NichtigkeitWiederaufnahme529`, die Vorprüfung und die Verhandlung im Modul `Wiederaufnahmsverfahren537`. Bausteine: `folgeWenn` (hier), `ausschlussWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `tagesfristEnde` (`Bevollmaechtigte34`) und die Fristregeln der Grundlagen.
+Das Modul erfasst die Wiederaufnahme zur Ausführung ausgeschlossener Beweise (§ 531), die Zuständigkeit für die Nichtigkeits- und die Wiederaufnahmsklage (§ 532), die entsprechende Anwendung der Vorschriften des ersten bis vierten Teils samt Anwaltspflicht und Streitwert (§ 533), die Notfrist von vier Wochen mit ihren fünf Fristbeginnen und die Zehnjahresgrenze (§ 534), die Klage bei einem höheren Gericht (§ 535) und den Inhalt der Klage (§ 536). Die Gründe stehen im Modul `NichtigkeitWiederaufnahme529`, die Vorprüfung und die Verhandlung im Modul `Wiederaufnahmsverfahren537`. Bausteine: `folgeWenn`, `ausschlussWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `tagesfristEnde` (`Bevollmaechtigte34`) und die Fristregeln der Grundlagen.
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 531 (`NOR12020677`), § 532 (`NOR12020678`), § 533 (`NOR12020679`), § 534 (`NOR12020680`), § 535 (`NOR12020681`), § 536 (`NOR12020682`).
 
@@ -165,14 +165,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung)
-
-/-- Eine Rechtsfolge, die eintritt, wenn die Voraussetzung (`ja`) erfüllt ist: `besteht` bei `ja`, ‚nicht geregelt‘ bei `nein` (kein Umkehrschluss), `offen` bei `offen`.
-    * Keine Stelle des Gesetzes; Baustein für ‚wenn‘. -/
-def folgeWenn : Wertung → Ausgang
-  | .ja => .besteht
-  | .nein => .nichtGeregelt
-  | .offen => .offen
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung folgeWenn)
 
 /-! ## Wiederaufnahme zur Ausführung ausgeschlossener Beweise (§ 531) -/
 

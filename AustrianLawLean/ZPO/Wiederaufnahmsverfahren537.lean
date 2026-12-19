@@ -3,7 +3,7 @@ import AustrianLawLean.ZPO.Wiederaufnahmsklage532
 /-!
 # Wiederaufnahmsverfahren: Richterausschluss, Vorprüfung, Strafverfahren und Verhandlung (§§ 537 bis 542 ZPO)
 
-Das Modul erfasst den Ausschluss des Richters von der Entscheidung über die Klage (§ 537), die Vorprüfung vor der Anberaumung einer Tagsatzung (§ 538), die Veranlassung des Strafverfahrens bei strafbaren Handlungen als Wiederaufnahmsgrund (§ 539), die Verbindung oder Trennung der Verhandlung über Grund, Zulässigkeit und Hauptsache samt Rückverweisung (§§ 540 und 541) und die Anordnung der Verhandlung der Hauptsache vor Ausfertigung der Entscheidung (§ 542). Die Zuständigkeit, die Frist und der Inhalt der Klage stehen im Modul `Wiederaufnahmsklage532`, die Gründe im Modul `NichtigkeitWiederaufnahme529`. Bausteine: `folgeWenn` (`Wiederaufnahmsklage532`), `ausschlussWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `tagesfristEnde` (`Bevollmaechtigte34`).
+Das Modul erfasst den Ausschluss des Richters von der Entscheidung über die Klage (§ 537), die Vorprüfung vor der Anberaumung einer Tagsatzung (§ 538), die Veranlassung des Strafverfahrens bei strafbaren Handlungen als Wiederaufnahmsgrund (§ 539), die Verbindung oder Trennung der Verhandlung über Grund, Zulässigkeit und Hauptsache samt Rückverweisung (§§ 540 und 541) und die Anordnung der Verhandlung der Hauptsache vor Ausfertigung der Entscheidung (§ 542). Die Zuständigkeit, die Frist und der Inhalt der Klage stehen im Modul `Wiederaufnahmsklage532`, die Gründe im Modul `NichtigkeitWiederaufnahme529`. Bausteine: `folgeWenn`, `ausschlussWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `tagesfristEnde` (`Bevollmaechtigte34`).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 537 (`NOR12020683`), § 538 (`NOR12020684`), § 539 (`NOR12020685`), § 540 (`NOR40243678`), § 541 (`NOR12020687`), § 542 (`NOR12020688`).
 
@@ -167,8 +167,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung kombiniere)
-open AustrianLawLean.ZPO.Wiederaufnahmsklage532 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung kombiniere folgeWenn)
 
 /-! ## Ausschluss des Richters (§ 537) -/
 

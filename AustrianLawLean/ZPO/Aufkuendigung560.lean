@@ -1,10 +1,11 @@
-import AustrianLawLean.ZPO.Wiederaufnahmsklage532
+import AustrianLawLean.ZPO.Revisionszulaessigkeit502
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Rekursverfahren521
 
 /-!
 # Gerichtliche Aufkündigung und Übergabsauftrag: Termine, Fristen, Zustellung (§§ 560 bis 564 und 567 ZPO)
 
-Das Modul erfasst die gerichtliche Aufkündigung von Bestandverträgen: Kündigungstermine und Kündigungsfristen nach Vertragsart und die Rückrechnung der Frist (§ 560), die Befugnis zur gerichtlichen Aufkündigung und ihre Inbetriebnahme (§ 561), Form, Inhalt und Zurückweisung (§ 562), die rechtzeitige Anbringung und die Folgen verspäteter Zustellung (§ 563), die Zustellung des Auftrags (§ 564) und den Antrag auf einen Auftrag zur Übergabe oder Übernahme bei befristeten Bestandverträgen (§ 567). Das weitere Verfahren (§§ 568 bis 572) steht im Modul `Bestandverfahren568`. Bausteine: `folgeWenn` (`Wiederaufnahmsklage532`), `notwendigeBedingung` (`Revisionszulaessigkeit502`), `tagesfristEnde` (`Bevollmaechtigte34`) und `Ende` (`Grundlagen.Fristende`).
+Das Modul erfasst die gerichtliche Aufkündigung von Bestandverträgen: Kündigungstermine und Kündigungsfristen nach Vertragsart und die Rückrechnung der Frist (§ 560), die Befugnis zur gerichtlichen Aufkündigung und ihre Inbetriebnahme (§ 561), Form, Inhalt und Zurückweisung (§ 562), die rechtzeitige Anbringung und die Folgen verspäteter Zustellung (§ 563), die Zustellung des Auftrags (§ 564) und den Antrag auf einen Auftrag zur Übergabe oder Übernahme bei befristeten Bestandverträgen (§ 567). Das weitere Verfahren (§§ 568 bis 572) steht im Modul `Bestandverfahren568`. Bausteine: `folgeWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `tagesfristEnde` (`Bevollmaechtigte34`) und `Ende` (`Grundlagen.Fristende`).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 560 (`NOR12020706`), § 561 (`NOR12020707`), § 562 (`NOR12039902`), § 563 (`NOR40105063`), § 564 (`NOR40105064`), § 567 (`NOR40105065`).
 
@@ -116,7 +117,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 560 (105 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Von Amts wegen zurückzuweisen‘ (§ 563 Abs 1 Satz 2):** Nach OGH RS0110246 (1998, Geltung nicht geprüft) kann die Aufkündigung nach Erlassung eines Übernahmsauftrags nicht mehr wegen Verspätung zurückgewiesen werden; nach OGH RS0044794 (2005) ist die Verspätung auch ohne Zurückweisung wahrnehmbar, wenn über rechtzeitige Einwendungen das Verfahren nach §§ 571 f eingeleitet wurde. Das Modell rechnet die Zurückweisung nach dem Wortlaut (`zurueckweisungNachFristbeginn563`); die beiden Einschränkungen stehen nur im Doc-Kommentar.
-* **‚Für den ersten späteren Kündigungstermin, für den die Frist zum Zeitpunkt ihrer Zustellung noch offen war‘ (§ 563 Abs 2 Satz 2):** OGH RS0131166 (2016) wendet die Bestimmung auch an, wenn der Aufkündigende zunächst einen falschen Termin wählte und im Verfahren den richtigen nennt, solange die Frist noch offen ist; das Modell rechnet ab der Zustellung (`ersterSpaeterTermin563`), den Fall des Rechtssatzes nur im Doc-Kommentar.
+* **‚Für den ersten späteren Kündigungstermin, für den die Frist zum Zeitpunkt ihrer Zustellung noch offen war‘ (§ 563 Abs 2 Satz 2):** OGH RS0131166 (2016) wendet die Bestimmung auch an, wenn der Aufkündigende zunächst einen falschen Termin wählte und im Verfahren den richtigen nennt, solange die Frist noch offen ist; das Modell rechnet ab der Zustellung (`ersterSpaeterTermin563`) und bildet die späteren Termine aus den Terminregeln der Vertragsart (`spaetereKuendigungstermine563`); der genannte Termin muss dafür kein Kündigungstermin sein, so dass auch der Fall des Rechtssatzes (falscher Termin zunächst gewählt) gerechnet wird (Satz `spaeterer_termin563_beispiele`).
 * **‚Ohne Rücksicht auf Sonn- und Feiertage‘ und die Rückrechnung (§ 560 Abs 1 Z 2):** Der Text sagt nicht, wie die Monate zurückzurechnen sind; das Modell führt zwei benannte Lesarten (`Rueckrechnung560.zahlgleich`, `Rueckrechnung560.monatsende`) und liefert bei Abweichung ein offenes Fristende (`rueckwaertsfrist560_beispiele`).
 
 
@@ -126,7 +127,7 @@ Das Modul `Aufkuendigung560` bildet §§ 560 bis 564 und 567 in Definitionen und
 
 * **Fristen und Termine (`kuendigungsfristen560_beispiele`, `kuendigungstermine560_beispiele`, `termin560_folgen`, `rueckwaertsfrist560_beispiele`, `abs2_560_beispiele`):** Die Kündigungsfristen in Monaten und die Kündigungstermine folgen der Vertragsart; ein Termin außerhalb der Termine der Vertragsart ist `ausgeschlossen`, weil ‚einzuhalten‘ eine notwendige Bedingung ist; die Rückrechnung der Frist hat zwei Lesarten; bei gemischten Gegenständen entscheidet die Hauptsache, bei forstwirtschaftlicher Nutzung lit a.
 * **Befugnis, Form, Inhalt und Zurückweisung (`aufkuendigung561_562_beispiele`, `zurueckweisung562_beispiele`):** Beide Vertragsteile können gerichtlich aufkündigen; die Sanierung eines Legitimationsmangels ist `ausgeschlossen`; fehlt eines der drei Merkmale des Inhalts, ist der Inhalt unvollständig; die Zurückweisung setzt einen nicht behebbaren Mangel voraus.
-* **Rechtzeitigkeit und Wirkung (`fristbeginn563_beispiele`, `zustellung563_unerheblich`, `zustellung563_folgen`, `spaeterer_termin563_beispiele`):** Die Anbringung vor Fristbeginn ist notwendig; vor Fristbeginn angebrachte Aufkündigungen werden auch bei verspäteter Zustellung zugestellt; bei Rüge der Verspätung wirkt die Aufkündigung für den ersten späteren Termin.
+* **Rechtzeitigkeit und Wirkung (`fristbeginn563_beispiele`, `zustellung563_unerheblich`, `zustellung563_folgen`, `spaeterer_termin563_beispiele`, `spaetere_termine563_sind_termine`):** Die Anbringung vor Fristbeginn ist notwendig; vor Fristbeginn angebrachte Aufkündigungen werden auch bei verspäteter Zustellung zugestellt; bei Rüge der Verspätung wirkt die Aufkündigung für den ersten späteren Termin.
 * **Übergabsauftrag (`uebergabeauftrag567_beispiele`):** Der Antrag ist nur bei befristetem, durch Zeitablauf erlöschendem Vertrag und nur in den letzten sechs Monaten zulässig; die Einwendungsfrist beträgt 28 Tage.
 
 
@@ -144,6 +145,8 @@ Das Modul `Aufkuendigung560` bildet §§ 560 bis 564 und 567 in Definitionen und
 
 `tools/mutiere.py` (ohne Musterlagen und Beispiele, `-j 2`, mit `timeout`, Verzeichnis `~/scratch/mut/z15/`) und Handmutanten (je Definition ohne gültigen Werkzeug-Mutanten; `.ausgeschlossen`, `.nichtGeregelt`, `.besteht` zyklisch vertauscht, `folgeWenn`, `ausschlussWenn` und `notwendigeBedingung` gegeneinander getauscht, Zahlen und Vergleiche verschoben, Wahrheitswerte vertauscht): 227 Mutanten, 206 gültig, 197 getötet, 9 überlebt, 21 ungültig. Im ersten Lauf überlebten 18; neun davon zeigten eine echte Lücke in `istKuendigungstermin560` (Monat und Tag je Vertragsart, `&&` statt `||`); `kuendigungstermine560_beispiele` prüft jetzt je Vertragsart auch Tage und Monate, die nur zur Hälfte passen, und die Grenzmonate der Wohnungsmiete. Die 9 verbleibenden Überlebenden sind gleichwertig: Operandentausch in `Wertung.und` und `Wertung.oder` (`aufkuendigungsvorschriften560`, `massgebendeVertragsart560`, `inhaltDerAufkuendigung562`, `zurueckweisungDerAufkuendigung562`) und in den Summanden von `tagesfristEnde` (`einwendungsfristEnde562`); die Monatsgrenzen `0 ≤` und `≤ 13` in der Wohnungsmiete betreffen nur Monate außerhalb von 1 bis 12 (ungültige Daten); `zustellungRechtzeitig560` statt `vorFristbeginnAngebracht563` in `zurueckweisungNachFristbeginn563` und `ersterSpaeterTermin563` ist gleichwertig, weil der Fristbeginn definitionsgemäß der Tag nach dem letzten Zustelltag ist (deshalb auch ‚Definition ohne Killer‘: `zurueckweisungNachFristbeginn563`).
 
+**Nachlauf nach dem Review (19. Dezember 2026, Befund 5, `tools/mutiere.py` mit `--def spaetereKuendigungstermine563 --def ersterRechtzeitigerTermin563 --def ersterSpaeterTermin563`, Verzeichnis `~/scratch/mut/z15-fix/`):** 30 Mutanten, 22 gültig, 21 getötet, 1 überlebt, 8 ungültig. Der Überlebende ersetzt in `ersterRechtzeitigerTermin563` die Prüfung `zustellungRechtzeitig560` durch `vorFristbeginnAngebracht563` und ist gleichwertig (Fristbeginn ist der Tag nach dem letzten Zustelltag, beide Lesarten rechnen dieselben Grenzen). `ersterSpaeterTermin563` hat keinen gültigen Werkzeug-Mutanten (reine Zusammensetzung): 3 Handmutanten (genannten Termin ignoriert, Reihenfolge umgekehrt, nur der erste spätere Termin ohne Prüfung), alle getötet.
+
 Satz ohne brechenden Mutanten: `zustellung563_unerheblich` (`rfl`-Satz zur Unerheblichkeit einer Eingabe). Definitionen ohne gültigen Werkzeug-Mutanten (`zustellungRechtzeitig560`, `formDerAufkuendigung562`, `zustellungVorFristbeginnAngebrachter563`, `einwendungsfristEnde567`): 9 Handmutanten, alle gültig und getötet.
 
 ## Nicht modelliert
@@ -154,7 +157,7 @@ Nicht abgebildet sind die Parteistellung bei mehreren Mietern, Miteigentümern u
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 560 bis 564 und 567 ZPO, OGH RS0044897, RS0044863, RS0044775, RS0013437, RS0021030, RS0044870, RS0000083, RS0044846, RS0131166, RS0044794, RS0110246, RS0044885 | `kuendigungsfristen560_beispiele`, `kuendigungstermine560_beispiele`, `termin560_folgen`, `rueckwaertsfrist560_beispiele`, `abs2_560_beispiele`, `aufkuendigung561_562_beispiele`, `zurueckweisung562_beispiele`, `fristbeginn563_beispiele`, `zustellung563_unerheblich`, `zustellung563_folgen`, `spaeterer_termin563_beispiele`, `uebergabeauftrag567_beispiele`
+-- Modultabelle: §§ 560 bis 564 und 567 ZPO, OGH RS0044897, RS0044863, RS0044775, RS0013437, RS0021030, RS0044870, RS0000083, RS0044846, RS0131166, RS0044794, RS0110246, RS0044885 | `kuendigungsfristen560_beispiele`, `kuendigungstermine560_beispiele`, `termin560_folgen`, `rueckwaertsfrist560_beispiele`, `abs2_560_beispiele`, `aufkuendigung561_562_beispiele`, `zurueckweisung562_beispiele`, `fristbeginn563_beispiele`, `zustellung563_unerheblich`, `zustellung563_folgen`, `spaeterer_termin563_beispiele`, `spaetere_termine563_sind_termine`, `uebergabeauftrag567_beispiele`
 
 namespace AustrianLawLean.ZPO.Aufkuendigung560
 
@@ -165,8 +168,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung)
-open AustrianLawLean.ZPO.Wiederaufnahmsklage532 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung folgeWenn)
 
 /-! ## Kündigungstermine und Kündigungsfristen (§ 560) -/
 
@@ -385,15 +387,30 @@ def wirksamFuerGenanntenTermin563 (zustellungVorFristbeginn : Wertung) (gegnerEr
   | .nein => if !gegnerErhebtEinwendungen || !gegnerRuegtVerspaetung then .besteht else .nichtGeregelt
   | .offen => if !gegnerErhebtEinwendungen || !gegnerRuegtVerspaetung then .besteht else .offen
 
-/-- **§ 563 Abs 2 Satz 2:** Rügt der Gegner die Verspätung, ist die Aufkündigung für den ersten späteren Kündigungstermin wirksam, für den die Frist zum Zeitpunkt ihrer Zustellung noch offen war: Aus den späteren Kündigungsterminen der Vertragsart (aufsteigend, vom Aufrufer geliefert) der erste, für den die Zustellung rechtzeitig (`ja`) ist; `none`, wenn für einen früheren Termin die Rechtzeitigkeit offen ist oder kein Termin der Liste passt. Auch wenn der Aufkündigende zunächst einen falschen Termin wählte und im Verfahren über die Einwendungen den richtigen nennt, solange die Frist noch offen ist, gilt dies (OGH RS0131166).
-    * @key p563/abs2/satz2 -/
-def ersterSpaeterTermin563 (v : Vertrag560) (zustellung : Tag) : List Datum → Option Datum
+/-- Die Kündigungstermine der Vertragsart, die nach dem Tag `d` liegen (aufsteigend), innerhalb der folgenden 24 Monatsenden (ab dem Ende des Monats von `d`): alle Kündigungstermine des § 560 Abs 1 Z 2 sind Monatsenden (30. November, 31. März, 30. Juni, 31. Dezember, 30. September, der letzte Tag eines Monats), und innerhalb von zwei Jahren kommt jeder Termin jeder Vertragsart vor. `d` muss kein Kündigungstermin sein (Aufkündigung zu einem falschen Termin, OGH RS0131166).
+    * Keine Stelle des Gesetzes; Baustein für § 563 Abs 2 Satz 2. -/
+def spaetereKuendigungstermine563 (v : Vertrag560) (d : Datum) : List Datum :=
+  ((List.range 24).map fun i =>
+      let gm := d.jahr * 12 + (d.monat - 1) + i
+      let j := gm / 12
+      let m := gm % 12 + 1
+      (⟨j, m, tageImMonat j m⟩ : Datum)).filter
+    fun t => d.toTag < t.toTag && istKuendigungstermin560 v t
+
+/-- Aus den Terminen der Liste der erste, für den die Zustellung rechtzeitig (`ja`) ist; `none`, wenn für einen früheren Termin der Liste die Rechtzeitigkeit offen ist oder kein Termin passt.
+    * Keine eigene Stelle: Teil von § 563 Abs 2 Satz 2. -/
+def ersterRechtzeitigerTermin563 (v : Vertrag560) (zustellung : Tag) : List Datum → Option Datum
   | [] => none
   | t :: rest =>
       match zustellungRechtzeitig560 v t zustellung with
       | .ja => some t
-      | .nein => ersterSpaeterTermin563 v zustellung rest
+      | .nein => ersterRechtzeitigerTermin563 v zustellung rest
       | .offen => none
+
+/-- **§ 563 Abs 2 Satz 2:** Rügt der Gegner die Verspätung, ist die Aufkündigung für den ersten späteren Kündigungstermin wirksam, für den die Frist zum Zeitpunkt ihrer Zustellung noch offen war: Aus den Kündigungsterminen der Vertragsart nach dem genannten Termin (`spaetereKuendigungstermine563`, aufsteigend, keine Eingabeliste) der erste, für den die Zustellung rechtzeitig (`ja`) ist; `none`, wenn für einen früheren Termin die Rechtzeitigkeit offen ist oder kein Termin der folgenden zwei Jahre passt. Auch wenn der Aufkündigende zunächst einen falschen Termin wählte (der genannte Termin ist dann kein Kündigungstermin der Vertragsart) und im Verfahren über die Einwendungen den richtigen nennt, solange die Frist noch offen ist, gilt dies (OGH RS0131166).
+    * @key p563/abs2/satz2 -/
+def ersterSpaeterTermin563 (v : Vertrag560) (genannterTermin : Datum) (zustellung : Tag) : Option Datum :=
+  ersterRechtzeitigerTermin563 v zustellung (spaetereKuendigungstermine563 v genannterTermin)
 
 /-! ## Auftrag zur Übergabe oder Übernahme des Bestandgegenstandes (§ 567) -/
 
@@ -550,12 +567,29 @@ theorem zustellung563_folgen :
     wirksamFuerGenanntenTermin563 .offen true true = .offen ∧
     wirksamFuerGenanntenTermin563 .offen false true = .besteht := by decide
 
-/-- § 563 Abs 2 Satz 2: Bei Zustellung am 15. 3. 2026 einer Aufkündigung (andere Miete, drei Monate) ist der Termin 30. 6. 2026 noch offen (letzter Zustelltag 30. 3. 2026), der 31. 3. 2026 nicht mehr. -/
+/-- § 563 Abs 2 Satz 2: Die späteren Kündigungstermine folgen aus der Vertragsart (andere Miete: 30. 6., 30. 9., 31. 12., 31. 3.; Forstpacht: nur der 30. 11. des nächsten Jahres innerhalb der zwei Jahre; Wohnungsmiete: jedes Monatsende; nur Termine nach dem genannten Tag, auch wenn der genannte Tag kein Termin ist). Bei Zustellung am 15. 3. 2026 einer Aufkündigung zum 31. 3. 2026 (andere Miete, drei Monate) ist die Frist für diesen Termin versäumt (letzter Zustelltag wäre der 30. 12. 2025 oder 31. 12. 2025); der erste spätere Termin, für den sie noch offen war, ist der 30. 6. 2026 (letzter Zustelltag 30. 3. 2026). Bei Zustellung am 31. 3. 2026 ist die Rechtzeitigkeit für den 30. 6. 2026 offen (die Zahlen der beiden Lesarten des Fristbeginns unterscheiden sich), das Ergebnis `none`. Bei Zustellung am 30. 12. 2026 für den 30. 9. 2026 ist der 31. 12. 2026 zu spät und der 31. 3. 2027 rechtzeitig. Der genannte Termin selbst gehört nicht zu den späteren. -/
 theorem spaeterer_termin563_beispiele :
-    ersterSpaeterTermin563 .andereMiete (tagNr 2026 3 15) [⟨2026, 3, 31⟩, ⟨2026, 6, 30⟩, ⟨2026, 9, 30⟩] = some ⟨2026, 6, 30⟩ ∧
-    ersterSpaeterTermin563 .andereMiete (tagNr 2026 3 15) [⟨2026, 9, 30⟩] = some ⟨2026, 9, 30⟩ ∧
-    ersterSpaeterTermin563 .andereMiete (tagNr 2026 3 15) [] = none ∧
-    ersterSpaeterTermin563 .andereMiete (tagNr 2026 12 30) [⟨2026, 12, 31⟩] = none := by decide
+    spaetereKuendigungstermine563 .andereMiete ⟨2026, 3, 31⟩ =
+      [⟨2026, 6, 30⟩, ⟨2026, 9, 30⟩, ⟨2026, 12, 31⟩, ⟨2027, 3, 31⟩, ⟨2027, 6, 30⟩, ⟨2027, 9, 30⟩, ⟨2027, 12, 31⟩] ∧
+    spaetereKuendigungstermine563 .andereMiete ⟨2026, 3, 15⟩ ≠ [] ∧
+    (spaetereKuendigungstermine563 .andereMiete ⟨2026, 3, 15⟩).head? = some ⟨2026, 3, 31⟩ ∧
+    spaetereKuendigungstermine563 .forstwirtschaftlichePacht ⟨2026, 11, 30⟩ = [⟨2027, 11, 30⟩] ∧
+    (spaetereKuendigungstermine563 (.wohnungsmiete true) ⟨2026, 1, 31⟩).take 3 = [⟨2026, 2, 28⟩, ⟨2026, 3, 31⟩, ⟨2026, 4, 30⟩] ∧
+    (spaetereKuendigungstermine563 (.wohnungsmiete true) ⟨2026, 3, 31⟩).length = 23 ∧
+    (spaetereKuendigungstermine563 (.wohnungsmiete true) ⟨2026, 3, 31⟩).getLast? = some ⟨2028, 2, 29⟩ ∧
+    ersterSpaeterTermin563 .andereMiete ⟨2026, 3, 31⟩ (tagNr 2026 3 15) = some ⟨2026, 6, 30⟩ ∧
+    ersterSpaeterTermin563 .andereMiete ⟨2026, 3, 15⟩ (tagNr 2026 3 15) = some ⟨2026, 6, 30⟩ ∧
+    zustellungRechtzeitig560 .andereMiete ⟨2026, 6, 30⟩ (tagNr 2026 3 31) = .offen ∧
+    ersterSpaeterTermin563 .andereMiete ⟨2026, 3, 31⟩ (tagNr 2026 3 31) = none ∧
+    ersterSpaeterTermin563 .andereMiete ⟨2026, 9, 30⟩ (tagNr 2026 12 30) = some ⟨2027, 3, 31⟩ ∧
+    ersterRechtzeitigerTermin563 .andereMiete (tagNr 2026 3 15) [] = none := by decide
+
+/-- § 563 Abs 2 Satz 2: Jeder spätere Kündigungstermin ist ein Kündigungstermin der Vertragsart (`istKuendigungstermin560`) und liegt nach dem genannten Tag; die Liste kommt nicht vom Aufrufer, sondern aus den Terminregeln des § 560. -/
+theorem spaetere_termine563_sind_termine (v : Vertrag560) (d t : Datum) (h : t ∈ spaetereKuendigungstermine563 v d) :
+    istKuendigungstermin560 v t = true ∧ d.toTag < t.toTag := by
+  unfold spaetereKuendigungstermine563 at h
+  simp only [List.mem_filter, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact ⟨h.2.2, h.2.1⟩
 
 /-- § 567: Der Antrag am letzten Tag der Bestandzeit ist noch vor Ablauf, danach ist nichts geregelt; ‚nur in den letzten sechs Monaten‘: Bei Bestandzeitende am 31. 12. 2026 beginnen die letzten sechs Monate am 1. 7. 2026 (beide Lesarten); der 30. 6. ist ausgeschlossen, der 1. 7. nicht. Bei Ende am 30. 6. 2026 ist der Beginn `offen` zwischen 31. 12. 2025 (zahlgleich 30. 12. + 1) und 1. 1. 2026 (Monatsende 31. 12. + 1). -/
 theorem uebergabeauftrag567_beispiele :

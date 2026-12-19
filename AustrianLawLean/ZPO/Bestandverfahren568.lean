@@ -4,7 +4,7 @@ import AustrianLawLean.ZPO.Wechselmandat555
 /-!
 # Bestandverfahren: Afterbestandnehmer, stillschweigende Erneuerung, Einwendungen und Urteil (§§ 568 bis 572 ZPO)
 
-Das Modul erfasst die Wirkung von Aufkündigungen, Aufträgen und Entscheidungen gegen den Afterbestandnehmer (§ 568), die stillschweigende Erneuerung eines durch Zeitablauf erlöschenden Bestandvertrags (§ 569), die Unverlängerbarkeit der Fristen der §§ 560 bis 569 (§ 570), das Verfahren über Einwendungen (§ 571) und den Inhalt des erledigenden Urteils (§ 572). Die Aufkündigung und der Übergabsauftrag stehen im Modul `Aufkuendigung560`. Bausteine: `folgeWenn` (`Wiederaufnahmsklage532`), `ausschlussWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`) und `tagesfristEnde` (`Bevollmaechtigte34`).
+Das Modul erfasst die Wirkung von Aufkündigungen, Aufträgen und Entscheidungen gegen den Afterbestandnehmer (§ 568), die stillschweigende Erneuerung eines durch Zeitablauf erlöschenden Bestandvertrags (§ 569), die Unverlängerbarkeit der Fristen der §§ 560 bis 569 (§ 570), das Verfahren über Einwendungen (§ 571) und den Inhalt des erledigenden Urteils (§ 572). Die Aufkündigung und der Übergabsauftrag stehen im Modul `Aufkuendigung560`. Bausteine: `folgeWenn`, `ausschlussWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`) und `Regel` (`Grundlagen.Fristende`).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 568 (`NOR12020714`), § 569 (`NOR12020715`), § 570 (`NOR12020716`), § 571 (`NOR40030274`), § 572 (`NOR40105066`).
 
@@ -50,7 +50,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 568 (22 T
 * § 569, OGH **RS0030289** (`ECLI:AT:OGH0002:1991:RS0030289`, 3Ob570/91; 8Ob1583/92; 5Ob1564/92; 1Ob569/94; 5Ob2085/96w; 5Ob208/10i; 2Ob196/11d; 3Ob219/13x; 1Ob237/13d; 10Ob88/18s; 6Ob124/20h; 5Ob150/21a; 2Ob15/22b; 2022-06-27): »Der Zweck der für Zeitmietverträge im Sinne des MRG vorgeschriebenen Schriftform liegt zum einen in einer Warnfunktion und Aufklärungsfunktion für den Mieter, aber zum andern auch in der Erleichterung und Sicherung des Beweises für die Befristung (Böhm, JBl 1987,660). Beide Zwecke werden bei einer Zulassung nicht schriftlicher Verlängerungen weitgehend verfehlt.« Einordnung: Zweck der Schriftform bei Zeitmietverträgen nach dem MRG; nicht schriftliche Verlängerungen verfehlen ihn (Entscheidungen von 1991 bis 2022); Schriftform nach MRG, nicht modelliert.
 * § 569, OGH **RS0032952** (`ECLI:AT:OGH0002:1992:RS0032952`, 3Ob523/92; 1Ob42/92; 3Ob116/92; 6Ob643/94; 4Ob601/95; 6Ob189/04v; 6Ob198/08y; 2Ob196/11d; 5Ob3/14y; 7Ob104/18x; 2018-11-21): »Einer in einem unmittelbaren zeitlichen Zusammenhang mit dem Ablauf der Bestandzeit eines befristeten Mietverhältnisses dem Mieter zugegangenen Willensäußerung des Vermieters, jede Erneuerung des Vertrages oder Verlängerung in ein unbefristetes Mietverhältnis abzulehnen, kommt ein der Annahme einer stillschweigenden Erneuerung des Vertrages entgegenstehender Erklärungswert zu, auch wenn die eindeutige ausdrückliche Ablehnung dem Mieter nicht gerade in der an die Bestanddauer anschließenden Zeit von vierzehn Tagen zugegangen ist, sondern wenige Tage zuvor.« Einordnung: Auch eine wenige Tage vor dem Ende der Bestandzeit zugegangene ausdrückliche Ablehnung der Erneuerung steht einer stillschweigenden Erneuerung entgegen (Entscheidungen von 1992 bis 2018); Frage des § 1114 ABGB, nicht modelliert.
 * § 569, OGH **RS0116946** (`ECLI:AT:OGH0002:2002:RS0116946`, 3Ob308/01t; 6Ob198/08y; 2Ob108/10m; 2Ob196/11d; 2011-12-22): »In § 1114 ABGB und § 569 ZPO wird ein Verhalten als Willenserklärung (des Vermieters) mit einem bestimmten Inhalt (Fortsetzung des Mietverhältnisses) gedeutet. Bei derartigen normierten Willenserklärungen müssen die Voraussetzungen für den Abschluss eines Rechtsgeschäfts, u.a. die Geschäftsfähigkeit des (nicht) Erklärenden gegeben sein.« Einordnung: Das Verhalten nach § 1114 ABGB und § 569 wird als Willenserklärung gedeutet; es setzt die Geschäftsfähigkeit des (nicht) Erklärenden voraus (Entscheidungen von 2002 bis 2011); Geschäftsfähigkeit, nicht modelliert.
-* § 569, OGH **RS0020836** (`ECLI:AT:OGH0002:1993:RS0020836`, 5Ob1512/93; 3Ob179/07f; 2Ob108/10m; 2Ob196/11d; 2011-12-22): »Die in § 1114 ABGB und § 569 ZPO umschriebene Verhaltensweisen haben nur die Wirkung einer schlüssigen Willensübereinstimmung über die Vertragsverlängerung. Die Fristbestimmung des § 569 ZPO ist daher eindeutig dem materiellen Recht zuzuordnen.« Einordnung: Die Verhaltensweisen haben nur die Wirkung einer schlüssigen Willensübereinstimmung; die Fristbestimmung des § 569 ist dem materiellen Recht zuzuordnen (Entscheidungen von 1993 bis 2011); Einordnung der Frist als materiellrechtlich; `erneuerungsfristEnde569` rechnet nach `tagesfristEnde` (mit Verschiebung auf den nächsten Werktag), ob diese Verschiebung für eine materiellrechtliche Frist gilt, ist nicht geprüft (siehe Annahmen).
+* § 569, OGH **RS0020836** (`ECLI:AT:OGH0002:1993:RS0020836`, 5Ob1512/93; 3Ob179/07f; 2Ob108/10m; 2Ob196/11d; 2011-12-22): »Die in § 1114 ABGB und § 569 ZPO umschriebene Verhaltensweisen haben nur die Wirkung einer schlüssigen Willensübereinstimmung über die Vertragsverlängerung. Die Fristbestimmung des § 569 ZPO ist daher eindeutig dem materiellen Recht zuzuordnen.« Einordnung: Die Verhaltensweisen haben nur die Wirkung einer schlüssigen Willensübereinstimmung; die Fristbestimmung des § 569 ist dem materiellen Recht zuzuordnen (Entscheidungen von 1993 bis 2011); Einordnung der Frist als materiellrechtlich; der Rechtssatz nennt weder § 903 ABGB noch den Samstag; `erneuerungsfristEnde569` lässt den Rahmen der Verschiebung offen (§ 903 ABGB oder § 126 Abs 2 ZPO, siehe Annahmen und Satz `erneuerung569_samstagsende`).
 * § 569, OGH **RS0014381** (`ECLI:AT:OGH0002:1987:RS0014381`, 5Ob599/87; 1Ob628/88; 3Ob570/91; 3Ob523/92; 5Ob1564/91; 6Ob327/97z; 1Ob412/97p; 3Ob308/01t; 3Ob2/06z; 2Ob196/11d; 2011-12-22): »Eine stillschweigende (konkludente) Erneuerung des (befristeten) Mietvertrages genügt dem in den Fällen des § 29 Abs 1 Z 3 MRG festgelegten Schriftformerfordernis nicht (so schon 3 Ob 532/87; gegenteilig 6 Ob541/85).« Einordnung: Eine stillschweigende Erneuerung des befristeten Mietvertrags genügt dem Schriftformerfordernis des § 29 Abs 1 Z 3 MRG nicht (Entscheidungen von 1987 bis 2011); Schriftform nach MRG, nicht modelliert.
 * § 570, OGH **RS0081661** (`ECLI:AT:OGH0002:1995:RS0081661`, 5Ob549/95; 6Ob206/97f; 3Ob24/98w; 1Ob217/98p; 1Ob284/99t; 3Ob156/01i; 9ObA102/04x; 2Ob9/10b; 1Ob133/14m; 2014-10-22): »Zufolge der Bindung der kündigenden Partei an die Fristen und Termine des § 560 ZPO, die auch prozessuale Notfristen sind (§ 570 ZPO), kommt eine Verbesserung von Inhaltsmerkmalen der Rechtsgestaltungserklärung regelmäßig nicht in Betracht, soferne es sich nicht um bloß unwesentliche Fehler handelt, die auch einer klareren und deutlicheren Fassung des Urteilsspruches durch das Gericht zugänglich wären (Hier: Keine Verbesserung, wenn in der Aufkündigung lediglich vorgebracht wird, die Beklagte sei Mieterin eines KFZ-Abstellplatzes in der der klagenden Partei gehörigen "Großgarage").« Einordnung: Die Fristen und Termine des § 560 sind Notfristen (§ 570); eine Verbesserung von Inhaltsmerkmalen kommt regelmäßig nicht in Betracht, außer bei unwesentlichen Fehlern (Entscheidungen von 1995 bis 2014); im Doc-Kommentar von `verlaengerungDerFrist570` genannt.
 * § 570, OGH **RS0044899** (`ECLI:AT:OGH0002:1962:RS0044899`, 8Ob193/62; 1962-06-15): »Eine entgegen den Vorschriften der §§ 562, 570 ZPO erfolgte Festsetzung der Frist für die Erhebung von Einwendungen gegen eine Aufkündigung in einem drei bzw acht Tagen übersteigenden Ausmaß ist unwirksam. Einwendungen, die später als nach drei bzw acht Tagen eingebracht wurden, sind als verspätet zu behandeln, auch wenn sie innerhalb der im Gerichtsbeschluß unrichtig länger angegebenen Einwendungsfrist erstattet wurden.« Einordnung: Eine Festsetzung der Einwendungsfrist über drei beziehungsweise acht Tage hinaus ist unwirksam (einzige Entscheidung 1962); die geltende Frist beträgt vier Wochen, siehe Spannungen.
@@ -87,13 +87,13 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 568 (22 T
 **Modell:** Der Text nennt nur den Afterbestandnehmer; die Rechtsprechung erfasst alle Personen, die ihre Rechte lediglich vom Verpflichteten ableiten, und nimmt selbständig Berechtigte aus. `wirkungGegenAfterbestandnehmer568` rechnet beide Lesarten (`Lesart568.wortlaut`, `Lesart568.rechtsprechung`); der Satz `afterbestandnehmer568_beispiele` zeigt den Unterschied.
 
 ### Dauer der Einwendungsfrist: drei beziehungsweise acht Tage oder vier Wochen?
-**Art:** Novelle
+**Art:** Höchstgericht
 
 **Wortlaut:** § 562 Abs 1 Satz 3 ZPO: „Zur Anbringung der Einwendungen ist eine Frist von vier Wochen zu bestimmen.“ (`NOR12039902`); § 570 Satz 2 ZPO: „560 bis 569 festgesetzten Fristen können nicht verlängert werden.“ (`NOR12020716`).
 
 **Rechtsprechung:** OGH RS0044899, eine Entscheidung von 1962: »Eine entgegen den Vorschriften der §§ 562, 570 ZPO erfolgte Festsetzung der Frist für die Erhebung von Einwendungen gegen eine Aufkündigung in einem drei bzw acht Tagen übersteigenden Ausmaß ist unwirksam. Einwendungen, die später als nach drei bzw acht Tagen eingebracht wurden, sind als verspätet zu behandeln, auch wenn sie innerhalb der im Gerichtsbeschluß unrichtig länger angegebenen Einwendungsfrist erstattet wurden.«
 
-**Modell:** Der Rechtssatz nennt Einwendungsfristen von drei beziehungsweise acht Tagen; der geltende Text nennt vier Wochen. Das Modell folgt dem Text (`einwendungsfristEnde562` im Modul `Aufkuendigung560`, Satz `uebergabeauftrag567_beispiele` im Modul `Aufkuendigung560`); die Fassungsgeschichte wurde nicht geprüft, der Rechtssatz hat keine Wirkung im Modell. Die Unverlängerbarkeit rechnet `verlaengerungDerFrist570` (Satz `verfahren570_571_beispiele`).
+**Modell:** Der Rechtssatz nennt Einwendungsfristen von drei beziehungsweise acht Tagen; der geltende Text nennt vier Wochen. Belegt ist nur das Auseinandergehen von Rechtssatz und geltendem Wortlaut; dass es auf einer früheren Fassung des § 562 beruht, ist eine Vermutung (die Fassungsgeschichte wurde nicht geprüft), deshalb steht hier nicht ‚Novelle‘. Das Modell folgt dem Text (`einwendungsfristEnde562` im Modul `Aufkuendigung560`, Satz `uebergabeauftrag567_beispiele` im Modul `Aufkuendigung560`); der Rechtssatz hat keine Wirkung im Modell. Die Unverlängerbarkeit rechnet `verlaengerungDerFrist570` (Satz `verfahren570_571_beispiele`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -106,7 +106,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 568 (22 T
 Das Modul `Bestandverfahren568` bildet §§ 568 bis 572 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
 * **Afterbestandnehmer (`afterbestandnehmer568_beispiele`):** Die Wirkung gegen den Afterbestandnehmer besteht, wenn kein entgegenstehendes Rechtsverhältnis vorliegt; selbständig Berechtigte sind nach beiden Lesarten ausgeschlossen, andere abgeleitet Berechtigte nur nach der Rechtsprechung erfasst.
-* **Erneuerung und Fristen (`erneuerung569_beispiele`, `verfahren570_571_beispiele`):** ‚Nur dann‘ (§ 569) ist eine notwendige Bedingung: Eine Klage in der Frist schließt die Erneuerung aus, fehlt sie, folgt daraus allein nichts; die Fristen der §§ 560 bis 569 sind unverlängerbar.
+* **Erneuerung und Fristen (`erneuerung569_beispiele`, `erneuerung569_samstagsende`, `verfahren570_571_beispiele`):** ‚Nur dann‘ (§ 569) ist eine notwendige Bedingung: Eine Klage in der Frist schließt die Erneuerung aus, fehlt sie, folgt daraus allein nichts; die Fristen der §§ 560 bis 569 sind unverlängerbar.
 * **Verfahren über Einwendungen (`verfahren570_571_beispiele`):** Die vorbereitende Tagsatzung folgt aus rechtzeitigen Einwendungen; verspätete Einwendungen werden zurückgewiesen; das Versäumungsurteil setzt vier Voraussetzungen voraus.
 * **Urteil (`urteil572_beispiele`):** Der Ausspruch ist nur vollständig, wenn alle Teile vorhanden sind; die Kündigung wirkt auf den Kündigungstermin; eine Entscheidung für einen anderen Termin hat keine Rechtskraftwirkung.
 
@@ -114,8 +114,8 @@ Das Modul `Bestandverfahren568` bildet §§ 568 bis 572 in Definitionen und Sät
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). „Nur dann“ (§ 569) ist eine notwendige Bedingung; „sofern nicht“ (§ 568) schließt bei entgegenstehendem Rechtsverhältnis aus.
-* Die Voraussetzungen sind Wertungen ohne Voreinstellung; die Frist des § 569 (14 Tage nach Ablauf der Bestandzeit) rechnet nach `Ende` und `tagesfristEnde`; der Fristbeginn ist der Tag nach Ablauf der Bestandzeit, eine Annahme, die der Text nicht sagt.
-* Die Verschiebung des Fristendes auf den nächsten Werktag (`tagesfristEnde`) ist für die Frist des § 569 angenommen; RS0020836 ordnet sie dem materiellen Recht zu, ob die Verschiebung dort gilt, ist nicht geprüft.
+* Die Voraussetzungen sind Wertungen ohne Voreinstellung; die Frist des § 569 (14 Tage nach Ablauf der Bestandzeit) rechnet nach `Ende` und dem Rahmen der Verschiebung (`Regel`); der Fristbeginn ist der Tag nach Ablauf der Bestandzeit, eine Annahme, die der Text nicht sagt.
+* Der Rahmen der Verschiebung des Fristendes bei der Frist des § 569 ist offen: RS0020836 ordnet die Frist dem materiellen Recht zu, was auf § 903 ABGB hindeutet (nur Sonntag und Feiertag, nicht der Samstag); dass der Rechtssatz diese Folgerung selbst zieht, steht nicht darin. Das Modell rechnet beide Rahmen (`erneuerungsfristEndeNach569` mit `Regel.abgb903` und `Regel.zpo126`) und gibt dazwischen `offen`; endet die Frist rechnerisch an einem Samstag, ist das Ende offen (Satz `erneuerung569_samstagsende`). Welche Fassung des § 903 ABGB oder des § 126 ZPO die Frist trifft, ist nicht geprüft.
 * Die Rechtssätze RS0044946 (letzte Entscheidung 1996) und RS0110246 (eine Entscheidung 1998) sind als Eingabe `rechtssatzGiltHeute` ohne Voreinstellung geführt.
 * Die Dauer der Einwendungsfrist (§ 562 Abs 1 Satz 3, § 567 Abs 1) steht im Modul `Aufkuendigung560`.
 
@@ -123,6 +123,8 @@ Das Modul `Bestandverfahren568` bildet §§ 568 bis 572 in Definitionen und Sät
 ## Mutationstest
 
 `tools/mutiere.py` (ohne Musterlagen und Beispiele, `-j 2`, mit `timeout`, Verzeichnis `~/scratch/mut/z15/`) und Handmutanten (je Definition ohne gültigen Werkzeug-Mutanten; `.ausgeschlossen`, `.nichtGeregelt`, `.besteht` zyklisch vertauscht, `folgeWenn`, `ausschlussWenn` und `notwendigeBedingung` gegeneinander getauscht, Zahlen und Vergleiche verschoben, Wahrheitswerte vertauscht): 64 Mutanten, 57 gültig, 54 getötet, 3 überlebt, 7 ungültig. Alle 3 Überlebenden sind gleichwertig: Operandentausch in den Summanden von `tagesfristEnde` (`erneuerungsfristEnde569`, zweimal) und in der kommutativen `Wertung.und` (`urteilsinhaltVollstaendig572`).
+
+**Nachlauf nach dem Review (19. Dezember 2026, Befund 1, `tools/mutiere.py` mit `--def erneuerungsfristEndeNach569 --def erneuerungsfristEnde569`, Verzeichnis `~/scratch/mut/z15-fix/`):** 27 Mutanten, 23 gültig, 23 getötet, 0 überlebt, 4 ungültig; der Satz `erneuerung569_samstagsende` bricht die Mutanten, die den Rahmen vertauschen oder den Samstag fest verschieben.
 
 Definitionen ohne gültigen Werkzeug-Mutanten (`vorbereitendeTagsatzung571`, `zurueckweisungVerspaeteterEinwendungen571`): 7 Handmutanten, alle gültig und getötet. Alle 4 Sätze brechen Mutanten.
 
@@ -141,11 +143,9 @@ namespace AustrianLawLean.ZPO.Bestandverfahren568
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung)
-open AustrianLawLean.ZPO.Wiederaufnahmsklage532 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung folgeWenn)
 
 /-! ## Verhältnis zum Afterbestandnehmer (§ 568) -/
 
@@ -186,12 +186,21 @@ def wirkungGegenAfterbestandnehmer568 (l : Lesart568) (p : Person568) (gegenBest
 
 /-! ## Stillschweigende Erneuerung (§ 569) -/
 
-/-- **§ 569 (Frist):** Das Ende der Frist, binnen der eine Klage auf Zurückstellung oder Zurücknahme des Bestandgegenstandes zu erheben ist: vierzehn Tage nach Ablauf der Bestandzeit, bei Verträgen, die ursprünglich auf kürzere Zeit als einen Monat geschlossen wurden, die Hälfte der ursprünglich bedungenen Zeit (in Tagen). Bei ungerader Zahl von Tagen sagt der Text nicht, ob auf- oder abgerundet wird: `Ende.aus` der beiden Enden, `offen` dazwischen, wenn sie sich unterscheiden.
+/-- **§ 569 (Frist, ein Rahmen):** Das Ende der Frist, binnen der eine Klage auf Zurückstellung oder Zurücknahme des Bestandgegenstandes zu erheben ist, nach dem Rahmen `r` der Verschiebung: vierzehn Tage nach Ablauf der Bestandzeit, bei Verträgen, die ursprünglich auf kürzere Zeit als einen Monat geschlossen wurden, die Hälfte der ursprünglich bedungenen Zeit (in Tagen). Bei ungerader Zahl von Tagen sagt der Text nicht, ob auf- oder abgerundet wird: `Ende.aus` der beiden Enden, `offen` dazwischen, wenn sie sich unterscheiden. Der Rahmen ist ein Parameter (`Regel`): Der Text nennt keinen, und RS0020836 ordnet die Frist nur ‚dem materiellen Recht‘ zu; ob dafür § 903 ABGB (`Regel.abgb903`: nur Sonntag und Feiertag verschieben) oder § 126 Abs 2 ZPO (`Regel.zpo126`: auch Samstag und Karfreitag) gilt, rechnet erst `erneuerungsfristEnde569`.
+    * @key p569/t1 -/
+def erneuerungsfristEndeNach569 (r : Regel) (k : Fristkalender) (ablaufDerBestandzeit : Tag) (kuerzerAlsEinMonat : Bool) (dauerInTagen : Nat) : Ende :=
+  if kuerzerAlsEinMonat then
+    let e1 := r.ende k (ablaufDerBestandzeit + dauerInTagen / 2)
+    let e2 := r.ende k (ablaufDerBestandzeit + (dauerInTagen + 1) / 2)
+    Ende.aus (min e1.frueh e2.frueh) (max e1.spaet e2.spaet)
+  else r.ende k (ablaufDerBestandzeit + 14)
+
+/-- **§ 569 (Frist, offene Lesart des Rahmens):** Das Ende der Frist, wenn offen ist, ob § 903 ABGB oder § 126 Abs 2 ZPO den Samstag verschiebt: `Ende.aus` des frühesten und des spätesten Endes der beiden Rahmen (`erneuerungsfristEndeNach569` mit `Regel.abgb903` und `Regel.zpo126`), `offen` dazwischen, wenn sie sich unterscheiden (nur wenn das rechnerische Ende auf einen Samstag oder Karfreitag fällt), sonst ein bestimmter Tag. RS0020836 (OGH 1993 bis 2011: ‚Die Fristbestimmung des § 569 ZPO ist daher eindeutig dem materiellen Recht zuzuordnen‘) nennt weder § 903 ABGB noch den Samstag; das Modell entscheidet den Rahmen nicht (Lesart, Satz `erneuerung569_samstagsende`).
     * @key p569/t1 -/
 def erneuerungsfristEnde569 (k : Fristkalender) (ablaufDerBestandzeit : Tag) (kuerzerAlsEinMonat : Bool) (dauerInTagen : Nat) : Ende :=
-  if kuerzerAlsEinMonat then
-    Ende.aus (tagesfristEnde k ablaufDerBestandzeit (dauerInTagen / 2)) (tagesfristEnde k ablaufDerBestandzeit ((dauerInTagen + 1) / 2))
-  else .am (tagesfristEnde k ablaufDerBestandzeit 14)
+  let a := erneuerungsfristEndeNach569 .abgb903 k ablaufDerBestandzeit kuerzerAlsEinMonat dauerInTagen
+  let z := erneuerungsfristEndeNach569 .zpo126 k ablaufDerBestandzeit kuerzerAlsEinMonat dauerInTagen
+  Ende.aus (min a.frueh z.frueh) (max a.spaet z.spaet)
 
 /-- **§ 569:** Bestandverträge, die durch Zeitablauf erlöschen, ohne dass es einer Aufkündigung bedarf, sind dadurch, dass der Bestandnehmer fortfährt, den Gegenstand zu gebrauchen, und der Bestandgeber es dabei bewenden lässt, nur dann als stillschweigend erneuert anzusehen, wenn binnen der Frist weder vom Bestandgeber eine Klage auf Zurückstellung noch vom Bestandnehmer auf Zurücknahme erhoben wird: ‚nur dann‘ nennt eine notwendige Bedingung: Wird in der Frist eine Klage erhoben (`keineKlageInDerFrist = nein`), ist die Erneuerung `ausgeschlossen`; fehlt eine Klage, ist daraus allein nichts geregelt (‚nicht geregelt‘); `offen` bei offener Wertung. Ohne Fortsetzung des Gebrauchs und Bewendenlassen gilt der Paragraph nicht (‚nicht geregelt‘). Die Vermutung ist widerlegt, wenn der Bestandgeber seinen Willen, eine Erneuerung zu verhindern, deutlich und unverzüglich ausdrückt (OGH RS0020790; nicht modelliert).
     * @key p569/t1 -/
@@ -331,6 +340,19 @@ theorem verfahren570_571_beispiele :
     versaeumungsurteil571 true true true false = .nichtGeregelt ∧
     einseitigeZuruecknahme571 true .ja = .ausgeschlossen ∧ einseitigeZuruecknahme571 true .nein = .nichtGeregelt ∧
     einseitigeZuruecknahme571 true .offen = .offen ∧ einseitigeZuruecknahme571 false .ja = .nichtGeregelt := by decide
+
+/-- § 569, Samstagsende: Läuft die Bestandzeit am Samstag, 14. 11. 2026, ab, ist das rechnerische Ende der vierzehntägigen Frist der Samstag, 28. 11. 2026. Nach § 903 ABGB (nur Sonntag und Feiertag) bleibt es der Samstag, nach § 126 Abs 2 ZPO ist es Montag, 30. 11. 2026; `erneuerungsfristEnde569` gibt dazwischen `offen`, eine Klage am Montag ist `offen` rechtzeitig, am Samstag `ja`, am Dienstag `nein`. Bei einem Ende am Sonntag, 29. 11. 2026 (Ablauf am 15. 11.), verschieben beide Rahmen auf Montag, 30. 11.: das Ende steht fest. Bei Ablauf am 4. 12. 2026 (Freitag) ist das rechnerische Ende Freitag, 18. 12., für beide Rahmen gleich. Am Karfreitag, 3. 4. 2026, als rechnerischem Ende (Ablauf am 20. 3.) verschiebt nur § 126 Abs 2 ZPO. -/
+theorem erneuerung569_samstagsende :
+    erneuerungsfristEndeNach569 .abgb903 kalender2026 (tagNr 2026 11 14) false 0 = .am (tagNr 2026 11 28) ∧
+    erneuerungsfristEndeNach569 .zpo126 kalender2026 (tagNr 2026 11 14) false 0 = .am (tagNr 2026 11 30) ∧
+    erneuerungsfristEnde569 kalender2026 (tagNr 2026 11 14) false 0 = .offen (tagNr 2026 11 28) (tagNr 2026 11 30) ∧
+    (erneuerungsfristEnde569 kalender2026 (tagNr 2026 11 14) false 0).rechtzeitig (tagNr 2026 11 28) = .ja ∧
+    (erneuerungsfristEnde569 kalender2026 (tagNr 2026 11 14) false 0).rechtzeitig (tagNr 2026 11 30) = .offen ∧
+    (erneuerungsfristEnde569 kalender2026 (tagNr 2026 11 14) false 0).rechtzeitig (tagNr 2026 12 1) = .nein ∧
+    erneuerungsfristEnde569 kalender2026 (tagNr 2026 11 15) false 0 = .am (tagNr 2026 11 30) ∧
+    erneuerungsfristEnde569 kalender2026 (tagNr 2026 12 4) false 0 = .am (tagNr 2026 12 18) ∧
+    erneuerungsfristEndeNach569 .abgb903 kalender2026 (tagNr 2026 3 20) false 0 = .am (tagNr 2026 4 3) ∧
+    erneuerungsfristEndeNach569 .zpo126 kalender2026 (tagNr 2026 3 20) false 0 = .am (tagNr 2026 4 7) := by decide
 
 theorem urteil572_beispiele :
     urteilsinhaltVollstaendig572 true urteilsinhaltMuster = .nichtGeregelt ∧

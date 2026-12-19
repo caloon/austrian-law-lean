@@ -1,10 +1,11 @@
-import AustrianLawLean.ZPO.Wiederaufnahmsklage532
+import AustrianLawLean.ZPO.Revisionszulaessigkeit502
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Rekursverfahren521
 
 /-!
 # Wechselmandatsverfahren: Zahlungsauftrag, Einwendungen und Urteil (§§ 555 bis 559 ZPO)
 
-Das Modul erfasst das Verfahren in Wechselstreitigkeiten mit Zahlungsauftrag: die Voraussetzungen des Begehrens (§ 555), die Erlassung ohne mündliche Verhandlung, die Zahlungsfrist und die Zustellung (§ 556), das Rechtsmittel, die Einwendungen und das Verfahren nach Einwendungen (§ 557), den Ausspruch im erledigenden Urteil (§ 558) und den Ausschluss von Wiedereinsetzung und Wiederaufnahme zum Nachteil des gutgläubigen Rückgriffsberechtigten (§ 559). Der Unterlassungsauftrag nach § 549 verweist sinngemäß auf Teile dieser Bestimmungen (Modul `Unterlassungsauftrag549`). Bausteine: `folgeWenn` (`Wiederaufnahmsklage532`), `ausschlussWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `tagesfristEnde` (`Bevollmaechtigte34`) und `rechtzeitigNachFrist` (`Rekursverfahren521`).
+Das Modul erfasst das Verfahren in Wechselstreitigkeiten mit Zahlungsauftrag: die Voraussetzungen des Begehrens (§ 555), die Erlassung ohne mündliche Verhandlung, die Zahlungsfrist und die Zustellung (§ 556), das Rechtsmittel, die Einwendungen und das Verfahren nach Einwendungen (§ 557), den Ausspruch im erledigenden Urteil (§ 558) und den Ausschluss von Wiedereinsetzung und Wiederaufnahme zum Nachteil des gutgläubigen Rückgriffsberechtigten (§ 559). Der Unterlassungsauftrag nach § 549 verweist sinngemäß auf Teile dieser Bestimmungen (Modul `Unterlassungsauftrag549`). Bausteine: `folgeWenn`, `ausschlussWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `tagesfristEnde` (`Bevollmaechtigte34`) und `rechtzeitigNachFrist` (`Rekursverfahren521`).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 555 (`NOR40229295`), § 556 (`NOR40105059`), § 557 (`NOR40105060`), § 558 (`NOR40105061`), § 559 (`NOR40105062`).
 
@@ -72,13 +73,13 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 555 (12 T
 ## Spannungen
 
 ### Leistungsfrist nach dem Zahlungsauftrag: drei Tage oder vierzehn Tage?
-**Art:** Novelle
+**Art:** Höchstgericht
 
 **Wortlaut:** § 556 Abs 3 Satz 1 ZPO: „In dem Zahlungsauftrag ist auszusprechen, dass die beklagte Partei binnen vierzehn Tagen nach Zustellung des Zahlungsauftrags bei sonstiger Exekution die gegen sie geltend gemachten Ansprüche samt den vom Gericht bestimmten Kosten zu befriedigen oder Einwendungen gegen den Zahlungsauftrag zu erheben habe.“ (`NOR40105059`).
 
 **Rechtsprechung:** OGH RS0044719, Entscheidungen von 1962 bis 1979: »Die Leistungsfrist von drei Tagen gilt auch für den Kostenersatz des Klägers (wie GlUNF 6397).« OGH RS0041313, eine Entscheidung von 1972: »Dreitägige Leistungsfrist gemäß § 555 ZPO auch dann, wenn das Verfahren über einen Wechselzahlungsauftrag als Prüfungsprozeß nach §§ 110, 113 KO fortgesetzt wird.«
 
-**Modell:** Die Rechtssätze stützen sich auf Entscheidungen aus den Jahren 1962 bis 1979 und nennen eine dreitägige Leistungsfrist; der geltende Text nennt vierzehn Tage. Das Modell folgt dem geltenden Wortlaut (`zahlungsfristEnde556`, Satz `frist556_beispiele`); die Fassungsgeschichte wurde nicht geprüft, die Rechtssätze haben keine Wirkung im Modell. OGH RS0102880 verweist ebenfalls auf die Aufhebung des früheren § 555 durch § 36 Z 16 KSchG; der geltende § 555 trägt die Nummer `NOR40229295`.
+**Modell:** Die Rechtssätze stützen sich auf Entscheidungen aus den Jahren 1962 bis 1979 und nennen eine dreitägige Leistungsfrist; der geltende Text nennt vierzehn Tage. Belegt ist nur das Auseinandergehen von Rechtssatz und geltendem Wortlaut; dass es auf einer früheren Fassung des Paragraphen beruht, ist eine Vermutung (die Fassungsgeschichte wurde nicht geprüft), deshalb steht hier nicht ‚Novelle‘. Das Modell folgt dem geltenden Wortlaut (`zahlungsfristEnde556`, Satz `frist556_beispiele`), die Rechtssätze haben keine Wirkung im Modell. OGH RS0102880 verweist ebenfalls auf die Aufhebung des früheren § 555 durch § 36 Z 16 KSchG; der geltende § 555 trägt die Nummer `NOR40229295`.
 
 ### Wiederaufnahmsklage gegen den Wechselzahlungsauftrag
 **Art:** Einschränkung
@@ -126,6 +127,8 @@ Das Modul `Wechselmandat555` bildet §§ 555 bis 559 in Definitionen und Sätzen
 
 `tools/mutiere.py` (ohne Musterlagen und Beispiele, `-j 2`, mit `timeout`, Verzeichnis `~/scratch/mut/z15/`) und Handmutanten (je Definition ohne gültigen Werkzeug-Mutanten; `.ausgeschlossen`, `.nichtGeregelt`, `.besteht` zyklisch vertauscht, `folgeWenn`, `ausschlussWenn` und `notwendigeBedingung` gegeneinander getauscht, Zahlen und Vergleiche verschoben, Wahrheitswerte vertauscht): 61 Mutanten, 53 gültig, 51 getötet, 2 überlebt, 8 ungültig. Beide Überlebenden sind gleichwertig: Operandentausch in der kommutativen `Wertung.und` (`begehrenZahlungsauftrag555`) und in den Summanden von `tagesfristEnde` (`zahlungsfristEnde556`).
 
+**Nachlauf nach dem Review (19. Dezember 2026, Befund 2, `tools/mutiere.py` mit `--def zahlungsauftragZuErlassen556 --def erlassungBeiAuslandssitz556`, Verzeichnis `~/scratch/mut/z15-fix/`):** 7 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 2 ungültig; dazu 2 Handmutanten (Auslandssitz `false` statt `true`, Bedingung negiert), beide getötet (Sätze `erlassung556_beispiele`, `erlassung556_auslandssitz`).
+
 Satz ohne brechenden Mutanten: `verlaengerung556_unerheblich` (`rfl`-Satz zur Unerheblichkeit der gewährten Verlängerung). Definitionen ohne gültigen Werkzeug-Mutanten (`rechtsmittelGegenZahlungsauftrag557`, `zurueckweisungVerspaeteterEinwendungen557`, `vorbereitendeTagsatzung557`, `ausspruchUeberZahlungsauftrag558`): 14 Handmutanten, alle gültig und getötet.
 
 ## Nicht modelliert
@@ -135,7 +138,7 @@ Nicht abgebildet sind die Ferialsachen (RS0037359), der Wechselprozess ohne Zahl
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 555 bis 559 ZPO, OGH RS0044420, RS0004611, RS0044698, RS0120275, RS0044685, RS0115453, RS0040837, RS0044706 | `begehren555_beispiele`, `erlassung556_beispiele`, `frist556_beispiele`, `verlaengerung556_unerheblich`, `rechtsmittel557_beispiele`, `verfahren557_beispiele`, `urteil558_559_beispiele`
+-- Modultabelle: §§ 555 bis 559 ZPO, OGH RS0044420, RS0004611, RS0044698, RS0120275, RS0044685, RS0115453, RS0040837, RS0044706 | `begehren555_beispiele`, `erlassung556_beispiele`, `erlassung556_auslandssitz`, `frist556_beispiele`, `verlaengerung556_unerheblich`, `rechtsmittel557_beispiele`, `verfahren557_beispiele`, `urteil558_559_beispiele`
 
 namespace AustrianLawLean.ZPO.Wechselmandat555
 
@@ -145,9 +148,8 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 open AustrianLawLean.ZPO.Berufungsbeantwortung468 (Antrag464)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn notwendigeBedingung folgeWenn)
 open AustrianLawLean.ZPO.Rekursverfahren521 (rechtzeitigNachFrist)
-open AustrianLawLean.ZPO.Wiederaufnahmsklage532 (folgeWenn)
 
 /-! ## Voraussetzungen des Zahlungsauftrags (§ 555) -/
 
@@ -186,10 +188,16 @@ def nachweisDerInsolvenz555 (bekanntmachungNachArt44Abs6Vorgelegt : Bool) : Ausg
 
 /-! ## Erlassung des Zahlungsauftrags (§ 556) -/
 
-/-- **§ 556 Abs 1:** Infolge eines in der Klage gestellten Antrags ist der Zahlungsauftrag ohne vorhergehende mündliche Verhandlung und ohne Einvernehmung der beklagten Partei zu erlassen: `besteht` (der Auftrag ist zu erlassen), wenn der Antrag in der Klage gestellt ist und die Voraussetzungen nach § 555 vorliegen (`voraussetzungenNach555 = besteht`); sonst ‚nicht geregelt‘, wenn der Antrag fehlt oder die Voraussetzungen nicht vorliegen; `offen`, wenn die Voraussetzungen offen sind. Die Prüfung von Amts wegen erstreckt sich auch auf die Gültigkeit des Wechsels (OGH RS0044698), schon erlassene Aufträge kann das Gericht nicht mehr von Amts wegen beheben (siehe `behebungVonAmtswegen557`).
+/-- **§ 556 Abs 2:** Ein Zahlungsauftrag ist nicht zu erlassen, wenn die beklagte Partei ihren Wohnsitz, gewöhnlichen Aufenthalt oder Sitz im Ausland hat: `ausgeschlossen` bei Wohnsitz, Aufenthalt oder Sitz im Ausland; sonst ‚nicht geregelt‘.
+    * @key p556/abs2 -/
+def erlassungBeiAuslandssitz556 (wohnsitzAufenthaltOderSitzImAusland : Bool) : Ausgang :=
+  if wohnsitzAufenthaltOderSitzImAusland then .ausgeschlossen else .nichtGeregelt
+
+/-- **§ 556 Abs 1:** Infolge eines in der Klage gestellten Antrags ist der Zahlungsauftrag ohne vorhergehende mündliche Verhandlung und ohne Einvernehmung der beklagten Partei zu erlassen: `besteht` (der Auftrag ist zu erlassen), wenn der Antrag in der Klage gestellt ist, die Voraussetzungen nach § 555 vorliegen (`voraussetzungenNach555 = besteht`) und die beklagte Partei nicht im Ausland sitzt; sonst ‚nicht geregelt‘, wenn der Antrag fehlt oder die Voraussetzungen nicht vorliegen; `offen`, wenn die Voraussetzungen offen sind. Hat die beklagte Partei Wohnsitz, gewöhnlichen Aufenthalt oder Sitz im Ausland (Eingabe `wohnsitzAufenthaltOderSitzImAusland`), ist der Zahlungsauftrag nicht zu erlassen (§ 556 Abs 2): `ausgeschlossen`, auch wenn die Voraussetzungen vorliegen oder offen sind (feststehend schlägt offen; `erlassungBeiAuslandssitz556`). Die Prüfung von Amts wegen erstreckt sich auch auf die Gültigkeit des Wechsels (OGH RS0044698), schon erlassene Aufträge kann das Gericht nicht mehr von Amts wegen beheben (siehe `behebungVonAmtswegen557`).
     * @key p556/abs1 -/
-def zahlungsauftragZuErlassen556 (antragInDerKlage : Bool) (voraussetzungenNach555 : Ausgang) : Ausgang :=
-  if antragInDerKlage then
+def zahlungsauftragZuErlassen556 (antragInDerKlage : Bool) (voraussetzungenNach555 : Ausgang) (wohnsitzAufenthaltOderSitzImAusland : Bool) : Ausgang :=
+  if wohnsitzAufenthaltOderSitzImAusland then erlassungBeiAuslandssitz556 true
+  else if antragInDerKlage then
     (match voraussetzungenNach555 with
       | .besteht => .besteht
       | .offen => .offen
@@ -200,11 +208,6 @@ def zahlungsauftragZuErlassen556 (antragInDerKlage : Bool) (voraussetzungenNach5
     * Keine eigene Stelle: Teil von § 556 Abs 1. -/
 def verhandlungVorZahlungsauftrag556 (vorDerErlassung : Bool) : Ausgang :=
   if vorDerErlassung then .ausgeschlossen else .nichtGeregelt
-
-/-- **§ 556 Abs 2:** Ein Zahlungsauftrag ist nicht zu erlassen, wenn die beklagte Partei ihren Wohnsitz, gewöhnlichen Aufenthalt oder Sitz im Ausland hat: `ausgeschlossen` bei Wohnsitz, Aufenthalt oder Sitz im Ausland; sonst ‚nicht geregelt‘.
-    * @key p556/abs2 -/
-def erlassungBeiAuslandssitz556 (wohnsitzAufenthaltOderSitzImAusland : Bool) : Ausgang :=
-  if wohnsitzAufenthaltOderSitzImAusland then .ausgeschlossen else .nichtGeregelt
 
 /-- **§ 556 Abs 3 Satz 1 (und § 555 Abs 1):** Das Ende der Frist von vierzehn Tagen nach Zustellung des Zahlungsauftrags, binnen der die beklagte Partei zu zahlen oder Einwendungen zu erheben hat (`Bevollmaechtigte34.tagesfristEnde`).
     * @key p556/abs3/satz1 -/
@@ -347,15 +350,23 @@ theorem begehren555_beispiele :
     nachweisDerInsolvenz555 true = .besteht ∧ nachweisDerInsolvenz555 false = .nichtGeregelt := by decide
 
 theorem erlassung556_beispiele :
-    zahlungsauftragZuErlassen556 true .besteht = .besteht ∧ zahlungsauftragZuErlassen556 false .besteht = .nichtGeregelt ∧
-    zahlungsauftragZuErlassen556 true .nichtGeregelt = .nichtGeregelt ∧ zahlungsauftragZuErlassen556 true .offen = .offen ∧
-    zahlungsauftragZuErlassen556 true .ausgeschlossen = .nichtGeregelt ∧
+    zahlungsauftragZuErlassen556 true .besteht false = .besteht ∧ zahlungsauftragZuErlassen556 false .besteht false = .nichtGeregelt ∧
+    zahlungsauftragZuErlassen556 true .nichtGeregelt false = .nichtGeregelt ∧ zahlungsauftragZuErlassen556 true .offen false = .offen ∧
+    zahlungsauftragZuErlassen556 true .ausgeschlossen false = .nichtGeregelt ∧
+    zahlungsauftragZuErlassen556 true .besteht true = .ausgeschlossen ∧ zahlungsauftragZuErlassen556 true .offen true = .ausgeschlossen ∧
+    zahlungsauftragZuErlassen556 false .besteht true = .ausgeschlossen ∧ zahlungsauftragZuErlassen556 true .nichtGeregelt true = .ausgeschlossen ∧
     verhandlungVorZahlungsauftrag556 true = .ausgeschlossen ∧ verhandlungVorZahlungsauftrag556 false = .nichtGeregelt ∧
     erlassungBeiAuslandssitz556 true = .ausgeschlossen ∧ erlassungBeiAuslandssitz556 false = .nichtGeregelt ∧
     zustellungDesZahlungsauftrags556 true = .besteht ∧ zustellungDesZahlungsauftrags556 false = .nichtGeregelt ∧
     sicherstellungsexekutionVorZustellung556 false = .ausgeschlossen ∧ sicherstellungsexekutionVorZustellung556 true = .nichtGeregelt ∧
     folgeBeiNichtErlassung556 true .ja = some .tagsatzungBestimmen ∧ folgeBeiNichtErlassung556 true .nein = some .klageZurueckweisen ∧
     folgeBeiNichtErlassung556 true .offen = none ∧ folgeBeiNichtErlassung556 false .ja = none := by decide
+
+/-- § 556 Abs 1 und 2: Bei Wohnsitz, Aufenthalt oder Sitz der beklagten Partei im Ausland ist der Zahlungsauftrag nicht zu erlassen, was immer Antrag und Voraussetzungen des § 555 ergeben (feststehend schlägt offen); ohne Auslandssitz entscheiden Antrag und Voraussetzungen. -/
+theorem erlassung556_auslandssitz (antrag : Bool) (v : Ausgang) :
+    zahlungsauftragZuErlassen556 antrag v true = .ausgeschlossen ∧
+    zahlungsauftragZuErlassen556 true .besteht false = .besteht := by
+  cases antrag <;> cases v <;> simp [zahlungsauftragZuErlassen556, erlassungBeiAuslandssitz556]
 
 /-- Frist von 14 Tagen: Zustellung am 27. 11. 2026, Ende am Freitag, 11. 12. 2026; Zustellung am 11. 12. 2026: Ende am Freitag, 25. 12. 2026 (ein Feiertag), also Montag, 28. 12. 2026; Einwendungen am Fristende rechtzeitig, am Tag danach nicht, vor der Zustellung nicht geregelt; ein unentschiedener Verfahrenshilfeantrag lässt die Rechtzeitigkeit nach dem Fristende offen. -/
 theorem frist556_beispiele :

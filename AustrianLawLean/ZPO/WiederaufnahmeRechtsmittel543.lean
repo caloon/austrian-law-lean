@@ -3,7 +3,7 @@ import AustrianLawLean.ZPO.Wiederaufnahmsklage532
 /-!
 # Wiederaufnahmsklage und Rechtsmittelverfahren: Zurückweisung bei der Verhandlung, Unterbrechung, Hemmung (§§ 543 bis 547 ZPO)
 
-Das Modul erfasst die Zurückweisung der Wiederaufnahms- oder Nichtigkeitsklage erst bei der mündlichen Verhandlung (§ 543), die Unterbrechung eines Rechtsmittelverfahrens wegen einer Wiederaufnahmsklage (§§ 544 und 545), die Unanfechtbarkeit der Entscheidung darüber und die Wiederaufnahme des unterbrochenen Verfahrens (§ 546) sowie die fehlende Hemmung von Rechtskraft und Vollstreckbarkeit (§ 547). Die Klage selbst steht in den Modulen `Wiederaufnahmsklage532` und `Wiederaufnahmsverfahren537`, die Gründe im Modul `NichtigkeitWiederaufnahme529`. Bausteine: `folgeWenn` (`Wiederaufnahmsklage532`) und `ausschlussWenn` (`Revisionszulaessigkeit502`).
+Das Modul erfasst die Zurückweisung der Wiederaufnahms- oder Nichtigkeitsklage erst bei der mündlichen Verhandlung (§ 543), die Unterbrechung eines Rechtsmittelverfahrens wegen einer Wiederaufnahmsklage (§§ 544 und 545), die Unanfechtbarkeit der Entscheidung darüber und die Wiederaufnahme des unterbrochenen Verfahrens (§ 546) sowie die fehlende Hemmung von Rechtskraft und Vollstreckbarkeit (§ 547). Die Klage selbst steht in den Modulen `Wiederaufnahmsklage532` und `Wiederaufnahmsverfahren537`, die Gründe im Modul `NichtigkeitWiederaufnahme529`. Bausteine: `folgeWenn` und `ausschlussWenn` (`Revisionszulaessigkeit502`).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 543 (`NOR12020689`), § 544 (`NOR40243679`), § 545 (`NOR12020691`), § 546 (`NOR12020692`), § 547 (`NOR12020693`).
 
@@ -107,8 +107,7 @@ namespace AustrianLawLean.ZPO.WiederaufnahmeRechtsmittel543
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn)
-open AustrianLawLean.ZPO.Wiederaufnahmsklage532 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn folgeWenn)
 
 /-! ## Zurückweisung bei der Verhandlung (§ 543) -/
 

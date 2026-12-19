@@ -1,9 +1,10 @@
-import AustrianLawLean.ZPO.Wiederaufnahmsklage532
+import AustrianLawLean.ZPO.Revisionszulaessigkeit502
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 
 /-!
 # Europäisches Bagatellverfahren (§ 548 ZPO)
 
-Das Modul erfasst die ergänzenden innerstaatlichen Regeln zum Europäischen Verfahren für geringfügige Forderungen nach der Verordnung (EG) Nr. 861/2007: den Vorrang der Verordnung (Abs 1), den Ausschluss der Fristenhemmung nach § 222 (Abs 2), die Widerklage (Abs 3), das Versäumungsurteil von Amts wegen samt Widerspruch (Abs 4) und die Überprüfung nach Art. 18 der Verordnung (Abs 5). Die Verordnung selbst ist nicht modelliert; ihre Voraussetzungen kommen als Eingaben. Bausteine: `folgeWenn` (`Wiederaufnahmsklage532`) und `Ausgang` (`Prozessfaehigkeit`).
+Das Modul erfasst die ergänzenden innerstaatlichen Regeln zum Europäischen Verfahren für geringfügige Forderungen nach der Verordnung (EG) Nr. 861/2007: den Vorrang der Verordnung (Abs 1), den Ausschluss der Fristenhemmung nach § 222 (Abs 2), die Widerklage (Abs 3), das Versäumungsurteil von Amts wegen samt Widerspruch (Abs 4) und die Überprüfung nach Art. 18 der Verordnung (Abs 5). Die Verordnung selbst ist nicht modelliert; ihre Voraussetzungen kommen als Eingaben. Bausteine: `folgeWenn` (`Revisionszulaessigkeit502`) und `Ausgang` (`Prozessfaehigkeit`).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 548 (`NOR40124576`).
 
@@ -61,8 +62,7 @@ namespace AustrianLawLean.ZPO.EuBagatellverfahren548
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn)
-open AustrianLawLean.ZPO.Wiederaufnahmsklage532 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn folgeWenn)
 
 /-! ## Das Europäische Bagatellverfahren (§ 548) -/
 
