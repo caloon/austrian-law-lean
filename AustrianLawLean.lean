@@ -1477,6 +1477,7 @@ import AustrianLawLean.GmbHG.Ausschuesse30g
 import AustrianLawLean.GmbHG.Beschlussanfechtung41
 import AustrianLawLean.GmbHG.Errichtung1
 import AustrianLawLean.GmbHG.Generalversammlung34
+import AustrianLawLean.GmbHG.Geschaeftsanteile75
 import AustrianLawLean.GmbHG.Geschaeftsfuehrer15
 import AustrianLawLean.GmbHG.Gesellschafter
 import AustrianLawLean.GmbHG.GesellschafterGeschaeftsfuehrer
@@ -1484,11 +1485,16 @@ import AustrianLawLean.GmbHG.Gesellschaftsvertrag4
 import AustrianLawLean.GmbHG.Gruendung
 import AustrianLawLean.GmbHG.GruendungAllaussagen
 import AustrianLawLean.GmbHG.Haftung25
+import AustrianLawLean.GmbHG.Kaduzierung66
+import AustrianLawLean.GmbHG.Kapitalerhaltung82
 import AustrianLawLean.GmbHG.Kapitalerhoehung52
 import AustrianLawLean.GmbHG.Kapitalherabsetzung54
 import AustrianLawLean.GmbHG.Minderheitsrechte45
+import AustrianLawLean.GmbHG.Nachschuesse72
 import AustrianLawLean.GmbHG.Organe
 import AustrianLawLean.GmbHG.Pflichten21
+import AustrianLawLean.GmbHG.Stammeinlagen61
+import AustrianLawLean.GmbHG.Teilung79
 import AustrianLawLean.GmbHG.VereinfachteHerabsetzung59
 import AustrianLawLean.GmbHG.Vertragsaenderung49
 import AustrianLawLean.GmbHG.Vertretung18
