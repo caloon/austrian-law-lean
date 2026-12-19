@@ -44,12 +44,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Der W
 ## Rechtsprechung
 
 VwGH, Ra 2025/08/0025 (3. September 2026), Rechtssätze (Justiz-Dokumente
-`ECLI:AT:VWGH:2026:RA2025080025.L02` und `.L10`), wörtlich: „Ein Beschäftigungsverhältnis nach dem
+`ECLI:AT:VWGH:2026:RA2025080025.L02` und `.L10`), wörtlich: »Ein Beschäftigungsverhältnis nach dem
 ASVG kommt von vornherein dann nicht in Betracht, wenn dem Geschäftsführer kraft Gesellschafterstellung
 ein maßgebender Einfluss auf die Gestion des Unternehmens zukommt; das trifft etwa zu, wenn er kraft
 Gesetzes - insbesondere als Mehrheitsgesellschafter - oder kraft Gesellschaftsvertrages (kraft
 Minderheitsrechtes in diesen Belangen) bestimmte Weisungen an die Geschäftsführung herbeiführen oder
-zumindest persönliche Weisungen der Generalversammlung an ihn verhindern kann“. Und: „Wird ein
+zumindest persönliche Weisungen der Generalversammlung an ihn verhindern kann«. Und: „Wird ein
 Geschäftsführer und Gesellschafter einer GmbH nicht als Dienstnehmer nach dem ASVG, sondern
 selbständig tätig und tritt (mangels Mitgliedschaft der GmbH in den Kammern der gewerblichen
 Wirtschaft) auch keine Pflichtversicherung nach § 2 Abs. 1 Z 3 GSVG ein, unterliegt diese Tätigkeit

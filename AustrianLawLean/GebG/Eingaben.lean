@@ -61,16 +61,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "GebG 1957 §14 TP6" --gericht Vwgh --anzahl 20 --text` (285 Treffer, die ersten zwanzig gesichtet):
-* **VwGH Ra 2017/16/0122, 12. 9. 2017** (`ECLI:AT:VWGH:2017:RA2017160122.L04`), Rechtssatz: „Bei den Eingabengebühren nach § 14
-  TP 6 GebG handelt es sich nicht um Bundesverwaltungsabgaben im Sinne des § 78 AVG.“ Eingabengebühr und Verwaltungsabgabe
+* **VwGH Ra 2017/16/0122, 12. 9. 2017** (`ECLI:AT:VWGH:2017:RA2017160122.L04`), Rechtssatz: »Bei den Eingabengebühren nach § 14
+  TP 6 GebG handelt es sich nicht um Bundesverwaltungsabgaben im Sinne des § 78 AVG.« Eingabengebühr und Verwaltungsabgabe
   (`AustrianLawLean.BVwAbgV.Tarif`) fallen daher nebeneinander an, wenn beide Tatbestände erfüllt sind.
-* **VwGH 2003/16/0060, 13. 5. 2004** (`ECLI:AT:VWGH:2004:2003160060.X01`): „Eine Eingabe im Sinn des § 14 TP 6 Abs. 1 GebG 1957 ist
+* **VwGH 2003/16/0060, 13. 5. 2004** (`ECLI:AT:VWGH:2004:2003160060.X01`): »Eine Eingabe im Sinn des § 14 TP 6 Abs. 1 GebG 1957 ist
   ein schriftliches Anbringen, wodurch ein bestimmtes Verhalten einer Privatperson zur amtlichen Kenntnis gebracht oder im
   Interesse einer Privatperson eine Anordnung oder Verfügung innerhalb des gesetzlichen Wirkungskreises von der Behörde getroffen
-  werden soll.“ Und (`…X02`): „Ein bloß teilweises Privatinteresse genügt zur Erfüllung des Tatbestandes nach § 14 TP 6 Abs. 1
+  werden soll.« Und (`…X02`): „Ein bloß teilweises Privatinteresse genügt zur Erfüllung des Tatbestandes nach § 14 TP 6 Abs. 1
   GebG 1957.“
-* **VwGH 99/06/0016, 21. 10. 2004** (`ECLI:AT:VWGH:2004:1999060016.X05`): „Die Pauschalgebühr nach § 24 Abs. 3 VwGG deckt auch
-  die Beilagengebühr ab“. Die Entscheidung ist zur damaligen Fassung des VwGG ergangen; die heutige Eingabengebühr
+* **VwGH 99/06/0016, 21. 10. 2004** (`ECLI:AT:VWGH:2004:1999060016.X05`): »Die Pauschalgebühr nach § 24 Abs. 3 VwGG deckt auch
+  die Beilagengebühr ab«. Die Entscheidung ist zur damaligen Fassung des VwGG ergangen; die heutige Eingabengebühr
   (`AustrianLawLean.VwGG.Eingabengebuehr`) schließt die Beilagen im Eingangssatz („einschließlich der Beilagen“) ein.
 * **VwGH Ra 2017/16/0122** (`…L02`): Die Gebührenbefreiung des § 70 AsylG 2005 sei nicht auf das Verfahren vor dem
   Bundesverwaltungsgericht ausgedehnt worden; für Eingaben an die Verwaltungsgerichte gilt die Befreiung nach Abs 5 Z 1 nicht

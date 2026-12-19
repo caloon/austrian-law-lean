@@ -60,23 +60,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "GehG §13a" --gericht Vwgh --text` (481 Treffer, die ersten zehn gelesen) und `ris.py judikatur "GehG 1956 §3"
 --gericht Vwgh --text` (94 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2026/12/0034 (ECLI:AT:VWGH:2026:RA2026120034.L02, Stammrechtssatz):** „Nach der in Auslegung des § 13a Abs. 1 GehG 1956 ergangenen Rsp des
+* **VwGH Ra 2026/12/0034 (ECLI:AT:VWGH:2026:RA2026120034.L02, Stammrechtssatz):** »Nach der in Auslegung des § 13a Abs. 1 GehG 1956 ergangenen Rsp des
   VwGH ist ein gutgläubiger Empfang der Leistung schon dann ausgeschlossen, wenn der Leistungsempfänger - nicht nach seinem subjektiven Wissen,
   sondern objektiv beurteilt - bei Anwendung eines durchschnittlichen Maßes an Sorgfalt an der Rechtmäßigkeit der ihm ausgezahlten Leistung auch nur
-  Zweifel hätte haben müssen“. Das Modell hat dafür den Parameter `Uebergenuss.objektivZweifel`.
-* **VwGH Ra 2026/12/0034 (ECLI:AT:VWGH:2026:RA2026120034.L01):** „Der maßgebliche Zeitpunkt für die Beurteilung der Gutgläubigkeit liegt in der Gutschrift
-  des Gehaltes am Konto des Beamten. Es kommt daher auf einen allfälligen guten Glauben beim Verbrauch der zu Unrecht empfangenen Bezüge nicht an“.
+  Zweifel hätte haben müssen«. Das Modell hat dafür den Parameter `Uebergenuss.objektivZweifel`.
+* **VwGH Ra 2026/12/0034 (ECLI:AT:VWGH:2026:RA2026120034.L01):** »Der maßgebliche Zeitpunkt für die Beurteilung der Gutgläubigkeit liegt in der Gutschrift
+  des Gehaltes am Konto des Beamten. Es kommt daher auf einen allfälligen guten Glauben beim Verbrauch der zu Unrecht empfangenen Bezüge nicht an«.
   Das Modell fragt deshalb nur nach den Umständen bei der Gutschrift, nicht danach, ob der Betrag verbraucht ist.
-* **VwGH Ra 2025/12/0003 (ECLI:AT:VWGH:2026:RA2025120003.L02):** „Für die Frage der Rückforderbarkeit nach § 13a Abs. 1 GehG kommt es nicht darauf an,
-  ob der betroffene Beamte in Besoldungsfragen gebildet ist oder nicht.“ Das Modell kennt kein Merkmal „Fachkenntnis“.
+* **VwGH Ra 2025/12/0003 (ECLI:AT:VWGH:2026:RA2025120003.L02):** »Für die Frage der Rückforderbarkeit nach § 13a Abs. 1 GehG kommt es nicht darauf an,
+  ob der betroffene Beamte in Besoldungsfragen gebildet ist oder nicht.« Das Modell kennt kein Merkmal „Fachkenntnis“.
 * **VwGH Ra 2026/12/0014 (ECLI:AT:VWGH:2026:RA2026120014.L01):** Im Spruch eines Bescheids ist festzustellen, in welcher Höhe in welchen Zeiträumen die
   Geldleistungen gebührt haben bzw. welche Übergenüsse entstanden sind; in einem zweiten Spruchteil ist festzustellen, ob und inwieweit eine
   Rückersatzpflicht besteht. Das Modell trennt entsprechend Betrag (`Uebergenuss.betrag`) und Rückforderbarkeit (`rueckforderung`).
 * Zu den Rechenregeln (Sonderzahlung, Kinderzuschuss, Rundung) wurde keine Entscheidung gefunden; der Rechtssatz VwGH Ra 2021/09/0235 (L11) nennt
   nur die Bezugsbestandteile nach § 3 Abs 1 und die Fälle des Entfalls nach § 12c.
-* **VwGH Ra 2023/12/0095** (22. Oktober 2026, ECLI:AT:VWGH:2026:RA2023120095.L08 und .L04, §§ 3, 13a, 22 GehG), L08:
-  „Das Nichteinbehalten des Pensionsbeitrages hat auf den Rechtsgrund der empfangenen Bezüge keinerlei Einfluss.“
-  L04: „Beim Pensionsbeitrag handelt es sich nicht um einen Bestandteil der Bezüge (§ 3 GehG)“. Das passt zum
+* **VwGH Ra 2023/12/0095** (22. Oktober 2026, ECLI:AT:VWGH:2026:RA2023120095.L08 und .L04, §§ 3, 13a, 22 GehG), L08: »Das Nichteinbehalten des Pensionsbeitrages hat auf den Rechtsgrund der empfangenen Bezüge keinerlei Einfluss.« L04 (`ECLI:AT:VWGH:2026:RA2023120095.L00`): »Beim Pensionsbeitrag handelt es sich nicht um einen Bestandteil der Bezüge (vgl § 3 GehG)«. Das passt zum
   Modell, das nur die Bezugsbestandteile nach § 3 Abs 1 kennt; der Pensionsbeitrag nach § 22 und seine
   Bemessungsgrundlage (PG 1965 § 4) sind nicht modelliert, und ein unterbliebener Abzug erzeugt im Modell
   keinen Übergenuss.

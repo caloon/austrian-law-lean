@@ -14,31 +14,22 @@ Zitat: **§ 879 Abs 1 ABGB:** „Ein Vertrag, der gegen ein gesetzliches Verbot 
 
 ## Rechtsprechung (nur Wortlaut der Rechtssätze; Zahl der Entscheidungen nach `Grundlagen.Rechtssatz`)
 
-* **Bewegliches System, ausdrücklich:** OGH RS0016914 (180 Entscheidungen): „Durch die Bestimmung des § 879 Abs 3 ABGB wurde eine
-  objektive Äquivalenzstörung und „verdünnte Willensfreiheit“ berücksichtigendes bewegliches System geschaffen.“ RS0122794 (17): „Auch im Fall von seelischen Schmerzen“ seien
-  die einzelnen Bemessungskriterien „als „bewegliches System“ zu verstehen, innerhalb dessen Grenzen ein weiter Spielraum für
-  die den Erfordernissen des Einzelfalls jeweils gerecht werdende Ermessensausübung besteht“; die Bemessung des Schmerzengeldes sei „global vorzunehmen“
+* **Bewegliches System, ausdrücklich:** OGH RS0016914 (180 Entscheidungen): »Durch die Bestimmung des § 879 Abs 3 ABGB wurde eine
+  objektive Äquivalenzstörung und „verdünnte Willensfreiheit“ berücksichtigendes bewegliches System geschaffen.« RS0122794 (17): »Auch im Fall von seelischen Schmerzen« seien die einzelnen Bemessungskriterien »als „bewegliches System“ zu verstehen, innerhalb dessen Grenzen ein weiter Spielraum für
+  die den Erfordernissen des Einzelfalls jeweils gerecht werdende Ermessensausübung besteht«; die Bemessung des Schmerzengeldes sei „global vorzunehmen“
   (der Rechtssatz betrifft seelische Schmerzen).
-  Wie das System arbeitet, sagen zwei weitere der neun gelesenen Rechtssätze: RS0023237 (42, Pistensicherungspflicht): Die drei Kriterien verhielten
-  sich „dergestalt“ zueinander, „dass das größere Gewicht des einen Moments das des anderen ausgleicht“. RS0107723 (12, Unterhalt der Zweitausbildung):
-  Die Bestimmungsfaktoren stellten „ein bewegliches System dar“; „Je weniger“ die Berufsaussichten verbessert werden könnten, „umso geringer“ wäre
+  Wie das System arbeitet, sagen zwei weitere der neun gelesenen Rechtssätze: RS0023237 (42, Pistensicherungspflicht): Die drei Kriterien verhielten sich „dergestalt“ zueinander, »dass das größere Gewicht des einen Moments das des anderen ausgleicht«. RS0107723 (12, Unterhalt der Zweitausbildung): Die Bestimmungsfaktoren stellten »ein bewegliches System dar«; „Je weniger“ die Berufsaussichten verbessert werden könnten, „umso geringer“ wäre
   die Verbindlichkeit des Unterhaltspflichtigen.
-  RS0113490 (12): Die weiteren Sittenwidrigkeitsindikatoren werden „nach einem beweglichen System zu beurteilen“ (so das Zitat; im Rechtssatz „nach einem beweglichen System zu beurteilenden weiteren Sittenwidrigkeitsindikatoren“).
-* **Abwägung der Umstände, die für und gegen Sittenwidrigkeit sprechen:** OGH RS0048309 (34): Bei der Sittenwidrigkeit von Haftungserklärungen
-  volljähriger Familienangehöriger ohne zulängliches Einkommen und Vermögen sei „eine auf den Zeitpunkt des Vertragsabschlusses bezogene
-  Gesamtwürdigung aller objektiven und subjektiven Umstände vorzunehmen“; zu berücksichtigen seien „bei der Abwägung der für und gegen die
-  Sittenwidrigkeit sprechenden Umstände“ „etwa“ „das Abdingen bürgschaftsrechtlicher Schutzvorschriften, das Fehlen einer
-  betragsmäßigen Haftungsbegrenzung“, „eine hoffnungslose Überschuldung des Hauptschuldners“, „die Verharmlosung der Tragweite oder des
-  Risikos der Verpflichtung“, „die Überrumpelung des Angehörigen oder die Ausnutzung einer seelischen Zwangslage“ und „die geschäftliche
-  Unerfahrenheit“. RS0048300 (62): Das grobe Missverhältnis werde erst bedeutsam, wenn der Angehörige „aus Geschäftsunerfahrenheit ohne
-  wesentliches Eigeninteresse am Zustandekommen des Vertrags“ gehandelt habe. RS0113490 (12): Das krasse Missverhältnis ist
-  „auslösendes Moment der Inhaltskontrolle“ und „wird daher von der Intensität der“ weiteren Indikatoren „nicht berührt“.
+  RS0113490 (12): Die weiteren Sittenwidrigkeitsindikatoren werden »nach einem beweglichen System zu beurteilen« (so das Zitat; im Rechtssatz »nach einem beweglichen System zu beurteilenden weiteren Sittenwidrigkeitsindikatoren«).
+* **Abwägung der Umstände, die für und gegen Sittenwidrigkeit sprechen:** OGH RS0048309 (34): Bei der Sittenwidrigkeit von Haftungserklärungen volljähriger Familienangehöriger ohne zulängliches Einkommen und Vermögen sei »eine auf den Zeitpunkt des Vertragsabschlusses bezogene Gesamtwürdigung aller objektiven und subjektiven Umstände vorzunehmen«; zu berücksichtigen seien »bei der Abwägung der für und gegen die Sittenwidrigkeit sprechenden Umstände« „etwa“ »das Abdingen bürgschaftsrechtlicher Schutzvorschriften, das Fehlen einer betragsmäßigen Haftungsbegrenzung«, »eine hoffnungslose Überschuldung des Hauptschuldners«, »die Verharmlosung der Tragweite oder des Risikos der Verpflichtung«, »die Überrumpelung des Angehörigen oder die Ausnutzung einer seelischen Zwangslage« und »die geschäftliche
+  Unerfahrenheit«. RS0048300 (62): Das grobe Missverhältnis werde erst bedeutsam, wenn der Angehörige »aus Geschäftsunerfahrenheit ohne
+  wesentliches Eigeninteresse am Zustandekommen des Vertrags« gehandelt habe. RS0113490 (12): Das krasse Missverhältnis ist »auslösendes Moment der Inhaltskontrolle« und »wird daher von der Intensität der« weiteren Indikatoren „nicht berührt“.
 * **Kein Rechenschema, aber Ausgleich:** RS0122794 (17) nennt die Bemessung „global“; RS0048309 spricht von „Gesamtwürdigung“. Zahlen oder Gewichte
   der Kriterien nennt keiner der gelesenen Rechtssätze. Das Wesen eines beweglichen Systems ist nach RS0023237 und RS0107723 aber der **Ausgleich**
   (ein stärkeres Moment gleicht ein schwächeres aus; je weniger des einen, umso weniger des anderen). **Das Modell bildet das nicht ab:** Es kennt
   nur den Vergleich, bei dem ein Fall in keinem Punkt schwächer ist (`staerkerFuer`, Dominanz). Ein Fall, der in einem Punkt stärker und in einem
   anderen schwächer ist, bleibt `offen`; das heißt nicht „das Recht entscheidet nicht“, sondern „das Modell rechnet nicht aus“.
-* **Grobe Fahrlässigkeit (gelesen, nicht instanziiert):** OGH RS0030331 nennt als „brauchbare Anhaltspunkte“ die Gefährlichkeit der Situation,
+* **Grobe Fahrlässigkeit (gelesen, nicht instanziiert):** OGH RS0030331 nennt als »brauchbare Anhaltspunkte« die Gefährlichkeit der Situation,
   den Wert der gefährdeten Interessen, das Interesse des Handelnden an seiner Vorgangsweise und die persönlichen Fähigkeiten des Handelnden,
   sagt aber nicht, in welche Richtung jedes Kriterium wirkt. Das Modell instanziiert sie nicht (siehe „Nicht modelliert“).
 

@@ -36,23 +36,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GmbHG §25 Abs3"` und `"GmbHG §36"`, Gericht `Justiz`.
-* **OGH RS0131905** (ECLI:AT:OGH0002:2017:RS0131905), im Wortlaut: „Sowohl bei der AG als auch bei der GmbH
-  beginnt das Zahlungsverbot grundsätzlich mit dem Eintritt der materiellen Insolvenz und nicht unter
-  Umständen erst 60 Tage nach Eintritt der Zahlungsunfähigkeit oder Überschuldung.“
-* **OGH RS0131906** (ECLI:AT:OGH0002:2017:RS0131906): Der Ausnahmezustand des § 84 Abs 3 Z 6 AktG (Zahlungen,
-  die auch nach Eintritt der materiellen Insolvenz mit der Sorgfalt eines ordentlichen und gewissenhaften
-  Geschäftsleiters vereinbar sind) ist im GmbH-Recht analog anzuwenden. Im Wortlaut: „Darunter fallen
-  zum Beispiel Zahlungen an ohnehin voll zu befriedigende Aus- oder Absonderungs- oder
-  Aufrechnungsberechtigte“ […] „oder Zahlungen innerhalb der Antragsfrist (§ 69 IO), die zur
-  Unternehmensfortführung notwendig sind“. Das Modell fasst das als Parameter `ausnahme`.
-* **OGH RS0059751** (ECLI:AT:OGH0002:1972:RS0059751), im Wortlaut: „Die Ersatzpflicht des Geschäftsführers
-  nach § 25 Abs 3 Z 2 GmbHG bezieht sich nicht nur auf Zahlungen an die Gesellschafter, sondern auf alle
-  Zahlungen, also insbesondere auch auf solche an Gesellschaftsgläubiger.“ Und: „Der Schaden der
+* **OGH RS0131905** (ECLI:AT:OGH0002:2017:RS0131905), im Wortlaut: »Sowohl bei der AG als auch beider GmbH beginnt das Zahlungsverbot grundsätzlich mit dem Eintritt der materiellen Insolvenz und nicht unter Umständen erst 60 Tage nach Eintritt der Zahlungsunfähigkeit oder Überschuldung.«
+* **OGH RS0131906** (ECLI:AT:OGH0002:2017:RS0131906): Der Ausnahmezustand des § 84 Abs 3 Z 6 AktG (Zahlungen, die auch nach Eintritt der materiellen Insolvenz mit der Sorgfalt eines ordentlichen und gewissenhaften Geschäftsleiters vereinbar sind) ist im GmbH-Recht analog anzuwenden. Im Wortlaut: »Darunter fallen zum Beispiel Zahlungen an ohnehin voll zu befriedigende Aus- oder Absonderungs- oder Aufrechnungsberechtigte« […] »oder Zahlungen innerhalb der Antragsfrist (§ 69 IO), die zur
+  Unternehmensfortführung notwendig sind«. Das Modell fasst das als Parameter `ausnahme`.
+* **OGH RS0059751** (ECLI:AT:OGH0002:1972:RS0059751), im Wortlaut: »Die Ersatzpflicht des Geschäftsführers nach § 25 Abs 3 Z 2 GmbHG bezieht sich nicht nur auf Zahlungen an die Gesellschafter, sondern auf alle Zahlungen, also insbesondere auch auf solche an Gesellschaftsgläubiger.« Und: »Der Schaden der
   Gesellschaft verringert sich allerdings um diejenige Quote, die der vom Geschäftsführer
-  unstatthafterweise befriedigte Gläubiger im Konkurs erhalten hätte.“
-* **OGH RS0059697** (ECLI:AT:OGH0002:1986:RS0059697), im Wortlaut: „Wenn die Hälfte des Stammkapitals
+  unstatthafterweise befriedigte Gläubiger im Konkurs erhalten hätte.«
+* **OGH RS0059697** (ECLI:AT:OGH0002:1986:RS0059697), im Wortlaut: »Wenn die Hälfte des Stammkapitals
   verloren gegangen ist, hat die Generalversammlung über die wegen drohender Insolvenz zu treffenden
-  Maßnahmen zu beschließen.“
+  Maßnahmen zu beschließen.«
 
 ## Befunde
 

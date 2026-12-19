@@ -28,9 +28,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **OGH RS0103987** (11Os85/96; 11Os86/96; 12Ns33/22g, `ECLI:AT:OGH0002:1996:RS0103987`):
-  „Die Strafmündigkeit beginnt mit dem Ende jenes Tages, an dem das 14. Lebensjahr vollendet wird,
-  also mit Ablauf des 14. Geburtstages.“
+* **OGH RS0103987** (11Os85/96; 11Os86/96; 12Ns33/22g, `ECLI:AT:OGH0002:1996:RS0103987`): »Die Strafmündigkeit beginnt mit dem Ende jenes Tages, an dem das 14. Lebensjahr vollendet wird,
+  also mit Ablauf des 14. Geburtstages.«
 * **OGH RS0120816** (14Os25/06t; 15Os117/11m, `ECLI:AT:OGH0002:2006:RS0120816`): § 4 Abs 1 JGG ist
   eine unwiderlegliche gesetzliche Vermutung, die auch dann greift, wenn eine unmündige Person das
   Unrecht der Tat zu begreifen und danach zu handeln vermag.

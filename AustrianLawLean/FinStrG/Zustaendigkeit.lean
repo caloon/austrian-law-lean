@@ -44,14 +44,14 @@ Abfrage: `ris.py judikatur "FinStrG §53" --gericht Justiz` (70 Treffer, die ers
 Vwgh keine eigene Abfrage zu § 53 (Zuständigkeit des Gerichts ist Sache des OGH), § 53 Abs 1 kommt in
 VwGH Ro 2022/16/0020 (ECLI:AT:VWGH:2024:RO2022160020.J04) nur als Vergleich vor (Zusammenrechnung strafbestimmender
 Wertbeträge).
-* **OGH RS0086282:** „Der Verkürzungs-Vorsatz des Täters muss sich auf die Höhe des (außerhalb des Tatbestands
+* **OGH RS0086282:** »Der Verkürzungs-Vorsatz des Täters muss sich auf die Höhe des (außerhalb des Tatbestands
   gelegenen) strafbestimmenden Wertbetrages nicht erstrecken; genug daran, dass die tatbestandsmäßige
-  Verkürzung als solche (dem Grunde nach) vorsätzlich bewirkt wurde.“ Darum ist der Wertbetrag hier eine
+  Verkürzung als solche (dem Grunde nach) vorsätzlich bewirkt wurde.« Darum ist der Wertbetrag hier eine
   objektive Eingabe (`Vergehen.wertCent`), ohne Vorsatzbezug.
-* **OGH RS0086992:** „Bei der Abgrenzung der gerichtlichen von der finanzstrafbehördlichen ‚Zuständigkeit‘ zur
+* **OGH RS0086992:** »Bei der Abgrenzung der gerichtlichen von der finanzstrafbehördlichen ‚Zuständigkeit‘ zur
   Ahndung von Finanzvergehen in § 53 FinStrG geht es nicht um eine Frage der prozessualen Kompetenz, sondern um
   die gerichtliche Strafbarkeit der betreffenden Delikte überhaupt, also um eine Frage des materiellen
-  Rechts.“
+  Rechts.«
 
 * **OGH 13 Os 2/18w vom 9. 5. 2018, RS0132042** (Entscheidungstext `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20180509_OGH0002_0130OS00002_18W0000_000`):
   „Treffen (wie hier) Finanzvergehen nach § 35 Abs 1 bis 3 FinStrG mit solchen nach § 44 Abs 1 FinStrG zusammen,
@@ -60,25 +60,22 @@ Wertbeträge).
   bis 3 FinStrG entfallende strafbestimmende Wertbetrag jene des § 53 Abs 2 FinStrG übersteigt“ (mit Verweis auf
   Lässig in WK² FinStrG § 53 Rz 14). Das Modell rechnet das als `summeUeberGrenze`.
 * **OGH 13 Os 58/13y vom 19. 11. 2013, RS0129114** (Entscheidungstext `JJT_20131119_OGH0002_0130OS00058_13Y0000_000`,
-  ECLI:AT:OGH0002:2013:0130OS00058.13Y.1119.000). Der Fall betraf
-  acht Hinterziehungen nach § 33 (Umsatzsteuer und Einkommensteuer, je vier Veranlagungsjahre), „deren
-  strafbestimmende Wertbeträge zwar insgesamt, nicht jedoch je für sich die [...] Grenze für die gerichtliche
-  Zuständigkeit [...] übersteigen“ (damals 100 000 Euro). Der Rechtssatz: „Zusammenrechnung der Abgabenbeträge bei
+  ECLI:AT:OGH0002:2013:0130OS00058.13Y.1119.000). Der Fall betraf acht Hinterziehungen nach § 33 (Umsatzsteuer und Einkommensteuer, je vier Veranlagungsjahre), »deren strafbestimmende Wertbeträge zwar insgesamt, nicht jedoch je für sich die [...] Grenze für die gerichtliche Zuständigkeit [...] übersteigen« (damals 100 000 Euro). Der Rechtssatz (`ECLI:AT:OGH0002:2013:RS0129114`): »Zusammenrechnung der Abgabenbeträge bei
   mehreren Finanzvergehen setzt nach § 53 Abs 1 FinStrG voraus, dass alle diese von einem Täter vorsätzlich
   begangenen Finanzvergehen in die örtliche und sachliche Zuständigkeit derselben Finanzstrafbehörde fielen, womit
   ausschließlich die gleiche gesetzliche sachliche und örtliche Zuständigkeit der Finanzstrafbehörde erster Instanz
-  gemeint ist.“ Das stützt die Eingabe `dieselbe`. Die Zusammenrechnung von Umsatzsteuer und Einkommensteuer (verschiedene
+  gemeint ist.« Das stützt die Eingabe `dieselbe`. Die Zusammenrechnung von Umsatzsteuer und Einkommensteuer (verschiedene
   Abgabenarten, beide § 33) setzt der OGH dabei voraus, entscheidet sie aber nicht: Er weist die Nichtigkeitsbeschwerde
   der Staatsanwaltschaft zurück, weil Feststellungen zur Zuständigkeit derselben Finanzstrafbehörde fehlten
   (`gemischte_abgabenarten_summe` rechnet nach dem Wortlaut von § 53 Abs 1 und diesem Verständnis).
-  Dazu OGH 13 Os 86/15v vom 23. 9. 2015 und 13 Os 80/18s (RS0130300): „Da die abgabenbehördliche Kompetenz
+  Dazu OGH 13 Os 86/15v vom 23. 9. 2015 und 13 Os 80/18s (RS0130300): »Da die abgabenbehördliche Kompetenz
   grundsätzlich die finanzstrafbehördliche nach sich zieht (§ 58 Abs 1 FinStrG), hindert im Regelungsbereich des § 58
   Abs 1 lit f FinStrG ein Wohnsitzwechsel des Abgabepflichtigen nur dann die Zusammenrechung der strafbestimmenden
   Wertbeträge (§ 53 Abs 1 erster Satz FinStrG), wenn vor diesem Wechsel von der damals zuständig gewesenen
-  Abgabenbehörde ein Finanzstrafverfahren eingeleitet worden ist“ (Schreibweise „Zusammenrechung“ wie im RIS).
+  Abgabenbehörde ein Finanzstrafverfahren eingeleitet worden ist« (Schreibweise „Zusammenrechung“ wie im RIS).
 * **Abgefragt (Issue #42, Stand 9. 12. 2026):** `ris.py judikatur "FinStrG §53"` Justiz (alle 70 Rechtssätze
-  durchgesehen), Volltextsuche Justiz mit „Abgabenhehlerei“, „Zusammenrechnung“, „strafbestimmende Wertbeträge“,
-  „Zoll“, „Umsatzsteuer“ (auch mit dem Feld Norm § 53 Abs 1 und Abs 2) und Vwgh mit „Zusammenrechnung strafbestimmende
+  durchgesehen), Volltextsuche Justiz mit ‚Abgabenhehlerei‘, ‚Zusammenrechnung‘, ‚strafbestimmende Wertbeträge‘,
+  ‚Zoll‘, ‚Umsatzsteuer‘ (auch mit dem Feld Norm § 53 Abs 1 und Abs 2) und Vwgh mit „Zusammenrechnung strafbestimmende
   Wertbeträge“: keine Entscheidung, die eine Gruppe mit Abgabenhehlerei (§ 37 Abs 1 lit b) oder mit
   Abgabenhinterziehung nach § 33 zusammen mit Eingangsabgabenvergehen zusammenrechnet. Die älteren Rechtssätze
   zu § 53 Abs 1 lit b (etwa RS0086538, RS0086835) betreffen die frühere Fassung des Absatzes.

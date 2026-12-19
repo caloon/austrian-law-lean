@@ -71,13 +71,13 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
 `"GewO 1994 §1 Abs2"`.
 * **VwGH Ra 2024/04/0338** (Rechtssatz, 4. Februar 2026, zu § 1 Abs 2 GewO; Verein): Es kommt auf die
   Ertragsabsicht der in Rede stehenden Tätigkeit an, nicht auf die Gesamtgebarung; entscheidend ist,
-  „ob jene Vereinstätigkeit, in deren Rahmen Einkünfte erzielt werden, in der Absicht betrieben wird,
+  »ob jene Vereinstätigkeit, in deren Rahmen Einkünfte erzielt werden, in der Absicht betrieben wird,
   einen Ertrag zu erzielen, der den mit dieser Tätigkeit im Zusammenhang stehenden Aufwand
-  übersteigt“. **Anwendung** auf natürliche Personen: Die Ertragsabsicht wird je Tätigkeit
+  übersteigt«. **Anwendung** auf natürliche Personen: Die Ertragsabsicht wird je Tätigkeit
   beurteilt, nicht nach dem Hauptberuf (Analogie; der Rechtssatz betrifft einen Verein).
 * **VwGH Ra 2025/11/0065** (28. April 2026, zu § 1 Abs 2 und 4): im Stammrechtssatz heißt es, jede im
-  Rahmen eines Gewerbebetriebes ausgeübte Tätigkeit trage „schon hiedurch allein den Charakter der
-  Gewerbsmäßigkeit“; nicht modelliert.
+  Rahmen eines Gewerbebetriebes ausgeübte Tätigkeit trage »schon hiedurch allein den Charakter der
+  Gewerbsmäßigkeit«; nicht modelliert.
 * Rechtssätze zu § 1 Abs 4 und § 52 (Anbieten, z. B. Ra 2026/04/0102): nicht gelesen, das Anbieten an
   einen größeren Kreis (Abs 4 Satz 2) ist nicht modelliert.
 

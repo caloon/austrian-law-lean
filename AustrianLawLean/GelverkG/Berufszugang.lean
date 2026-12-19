@@ -66,19 +66,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GelverkG §5" --gericht Vwgh --text` (1112 Treffer, die ersten zehn Rechtssätze gelesen).
-* **VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L03, Stammrechtssatz Ra 2016/03/0086 vom 21. Juni 2017, RS 2):** „§ 5 Abs 3 GelVerkG 1996 regelt im Besonderen die für
-  die Ausübung des Gelegenheitsverkehrsgewerbes erforderliche Zuverlässigkeit, wobei es sich bei den Z 1 bis 3 nur um eine demonstrative Aufzählung handelt.“ Das Modell
+* **VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L03, Stammrechtssatz Ra 2016/03/0086 vom 21. Juni 2017, RS 2):** »§ 5 Abs 3 GelVerkG 1996 regelt im Besonderen die für
+  die Ausübung des Gelegenheitsverkehrsgewerbes erforderliche Zuverlässigkeit, wobei es sich bei den Z 1 bis 3 nur um eine demonstrative Aufzählung handelt.« Das Modell
   zieht deshalb aus dem Fehlen aller drei Beispiele nicht den Schluss, die Zuverlässigkeit sei gegeben (`Zuverlaessigkeit.ausDenBeispielenNichtAbleitbar`).
-* **VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L04, Stammrechtssatz RS 3):** „§ 5 Abs 1 GelVerkG 1996 fasst im Zusammenhang mit Abs 3 unter dem Begriff der
+* **VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L04, Stammrechtssatz RS 3):** »§ 5 Abs 1 GelVerkG 1996 fasst im Zusammenhang mit Abs 3 unter dem Begriff der
   Zuverlässigkeit nicht nur Zuverlässigkeitsregelungen im Sinne der GewO 1994, sondern auch Tatbestände über die allgemeinen Voraussetzungen für die Ausübung von Gewerben
-  zusammen und geht in diesem Sinn von einem weiten Begriff der Zuverlässigkeit aus.“
-* **VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L05, Stammrechtssatz RS 4):** „Die Zuverlässigkeit im Sinne des § 5 Abs 1 Z 1 GelVerkG 1996 kann auch dann als
+  zusammen und geht in diesem Sinn von einem weiten Begriff der Zuverlässigkeit aus.«
+* **VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L05, Stammrechtssatz RS 4):** »Die Zuverlässigkeit im Sinne des § 5 Abs 1 Z 1 GelVerkG 1996 kann auch dann als
   nicht mehr gegeben angesehen werden, wenn mehrere durch rechtskräftige Bestrafungen geahndete Verstöße zwar jeweils für sich genommen noch nicht, aber in ihrer Gesamtheit
-  als schwerer Verstoß im Sinne des § 5 Abs 3 Z 3 GelVerkG 1996 zu werten sind (VwGH vom 27. Jänner 2010, 2007/03/0131).“ Ob Verstöße „in ihrer Gesamtheit“ schwerwiegend sind,
+  als schwerer Verstoß im Sinne des § 5 Abs 3 Z 3 GelVerkG 1996 zu werten sind (VwGH vom 27. Jänner 2010, 2007/03/0131).« Ob Verstöße „in ihrer Gesamtheit“ schwerwiegend sind,
   ist im Modell die Wertung, die der Aufrufer in `Befund.schwerwiegendBestraft` einträgt.
-* **VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L02, Stammrechtssatz Ra 2015/03/0001 vom 29. Jänner 2015, RS 3):** „Die Verhältnismäßigkeit der Gewerbeentziehung kann sich
+* **VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L02, Stammrechtssatz Ra 2015/03/0001 vom 29. Jänner 2015, RS 3):** »Die Verhältnismäßigkeit der Gewerbeentziehung kann sich
   daraus ergeben, dass die Zuverlässigkeit des Gewerbeinhabers schon durch Verurteilungen oder Sanktionen aufgrund von schwerwiegenden Verstößen gegen einschlägige Vorschriften
-  zwingend nicht mehr gegeben ist (VwGH 29.1.2015, Ra 2015/03/0001).“ Das Modell gibt für das Entfallen einer Voraussetzung die Rechtsfolge „zu entziehen“ wie das Gesetz;
+  zwingend nicht mehr gegeben ist (VwGH 29.1.2015, Ra 2015/03/0001).« Das Modell gibt für das Entfallen einer Voraussetzung die Rechtsfolge „zu entziehen“ wie das Gesetz;
   eine Verhältnismäßigkeitsprüfung bei Fällen außerhalb der Beispiele des Abs 3 ist nicht modelliert.
 
 ## Annahmen (Lesart)

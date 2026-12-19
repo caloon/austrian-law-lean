@@ -75,11 +75,10 @@ RS0122934, RS0059283), „GSchG §2“ und „GSchG §3“ (keine Treffer); VwGH
 2000/19/0154, 92/01/0049); VfGH mit der Norm „GSchG“ (keine Treffer). Die Volltexte der hier zitierten Entscheidungen sind
 gelesen.
 
-* **VwGH 31. 5. 1999, 99/10/0048** (ECLI:AT:VWGH:1999:1999100048.X01 bis X03; Befreiungsantrag eines Mannes mit Hauptwohnsitz in
-  Österreich, der sich oft im Ausland aufhält): X01, nach den Materialien: „Auf § 4 Z 2 GSchG können sich etwa Bedienstete
+* **VwGH 31. 5. 1999, 99/10/0048** (ECLI:AT:VWGH:1999:1999100048.X01 bis X03; Befreiungsantrag eines Mannes mit Hauptwohnsitz in Österreich, der sich oft im Ausland aufhält): X01, nach den Materialien: »Auf § 4 Z 2 GSchG können sich etwa Bedienstete
   des privaten und öffentlichen Bereiches, auf deren Mitarbeit auch für den Fall bloß kurzfristiger Abwesenheit auf Grund besonders
   gelagerter Umstände nicht verzichtet werden kann, aber auch allein erziehende Elternteile berufen, die unmündige Kinder zu
-  betreuen haben, ohne auf ausreichende Unterstützung von dritter Seite zurückgreifen zu können.“ X03: Das Vorbringen, „einen
+  betreuen haben, ohne auf ausreichende Unterstützung von dritter Seite zurückgreifen zu können.« X03: Das Vorbringen, „einen
   wesentlichen, nicht bestimmbaren Teil des Jahres aus privaten Gründen im Ausland zu verbringen, wobei eine Rückreise nach
   Österreich jedenfalls mit einer unverhältnismäßigen wirtschaftlichen Belastung verbunden sei“, ist „keine geeignete Grundlage für
   eine generelle Befreiung iSd § 4 Z 2 GSchG“. X02: „§ 3 Z 7 GSchG stellt nach dem Willen des Gesetzgebers auf Auslandsösterreicher
@@ -88,38 +87,16 @@ gelesen.
   liest das Modell als Bejahung der Belastung; Unmündigkeit nach § 21 Abs 2 ABGB) und **Rechtsprechungssatz**
   `vwgh_99_10_0048_ausland`. Im Volltext verweist der VwGH für den Einzelfall auf § 16 Abs 1: „Einer sofortigen Rückreise aus dem
   Ausland mag im Einzelfall ein unabwendbares Hindernis im Sinne des § 16 Abs. 1 GSchG entgegenstehen“; die Befreiung verneint er.
-* **VwGH 19. 12. 2000, 2000/19/0154** (ECLI:AT:VWGH:2000:2000190154.X01 bis X07; Befreiungsantrag der Ordinationsmanagerin in der
-  Zahnarztordination ihres Ehegatten, Mutter zweier minderjähriger Kinder, nicht allein erziehend): X01: Das Amt soll
-  „grundsätzlich von den Angehörigen aller Berufsgruppen ausgeübt werden“; die Befreiungsvoraussetzungen des § 4 stellen „nicht auf
-  die Zugehörigkeit zu einer bestimmten Berufsgruppe“ ab. X03: „Das GSchG unterscheidet hinsichtlich der Befreiung vom Amt des
-  Geschworenen oder Schöffen nicht zwischen Personen, die unselbstständige, und solchen, die selbstständige Tätigkeit ausüben.“
-  X04: „grundsätzlich auch einem Arzt selbst“ ist die Ausübung des Amtes „zuzumuten“. X05: „Angesichts des relativ geringen
-  Umfanges der Inanspruchnahme von Schöffen und Geschworenen in zeitlicher Hinsicht handelt es sich bei allenfalls anfallenden
-  Betreuungskosten (für Kinder) nicht um eine unverhältnismäßige wirtschaftliche Belastung.“ X06: Eine Befreiung ist „nicht etwa
-  schon deswegen vorzunehmen, weil es andere Staatsbürger gibt, bei denen eine Belastung in persönlicher und wirtschaftlicher
-  Hinsicht nur in geringerem Ausmaß zu befürchten wäre.“ X07: Es gibt keinen Grund anzunehmen, dass sich ein Staatsbürger der Bürgerpflicht
-  „allein dadurch entziehen könnte, dass er im vorangehenden Verwaltungsverfahren seine mangelnde Motivation für den Fall der
-  Heranziehung als Geschworener oder Schöffe herausstreicht.“ Im Volltext: „Da sie nicht allein erziehend ist, kann sie sich auf die wiedergegebenen Gesetzesmaterialien
-  jedenfalls nicht berufen“. **Rechtsprechungssatz** `vwgh_2000_19_0154`; dazu `verworfen_keine_belastung` (die
+* **VwGH 19. 12. 2000, 2000/19/0154** (ECLI:AT:VWGH:2000:2000190154.X01 bis X07; Befreiungsantrag der Ordinationsmanagerin in der Zahnarztordination ihres Ehegatten, Mutter zweier minderjähriger Kinder, nicht allein erziehend): X01: Das Amt soll »grundsätzlich von den Angehörigen aller Berufsgruppen ausgeübt werden«; die Befreiungsvoraussetzungen des § 4 stellen »nicht auf die Zugehörigkeit zu einer bestimmten Berufsgruppe« ab. X03 (`ECLI:AT:VWGH:2000:2000190154.X00`): »Das GSchG unterscheidet hinsichtlich der Befreiung vom Amt des Geschworenen oder Schöffen nicht zwischen Personen, die unselbstständige, und solchen, die selbstständige Tätigkeit ausüben.« X04 (`ECLI:AT:VWGH:2000:2000190154.X00`): »grundsätzlich auch einem Arzt selbst« ist die Ausübung des Amtes „zuzumuten“. X05: „Angesichts des relativ geringen Umfanges der Inanspruchnahme von Schöffen und Geschworenen in zeitlicher Hinsicht handelt es sich bei allenfalls anfallenden Betreuungskosten (für Kinder) nicht um eine unverhältnismäßige wirtschaftliche Belastung.“ X06: Eine Befreiung ist (`ECLI:AT:VWGH:2000:2000190154.X00`) »nicht etwa schon deswegen vorzunehmen, weil es andere Staatsbürger gibt, bei denen eine Belastung in persönlicher und wirtschaftlicher Hinsicht nur in geringerem Ausmaß zu befürchten wäre.« X07: Es gibt keinen Grund anzunehmen, dass sich ein Staatsbürger der Bürgerpflicht (`ECLI:AT:VWGH:2000:2000190154.X00`) »allein dadurch entziehen könnte, dass er im vorangehenden Verwaltungsverfahren seine mangelnde Motivation für den Fall der Heranziehung als Geschworener oder Schöffe herausstreicht.« Im Volltext (`ECLI:AT:VWGH:2000:2000190154.X00`): »Da sie nicht allein erziehend ist, kann sie sich auf die wiedergegebenen Gesetzesmaterialien
+  jedenfalls nicht berufen«. **Rechtsprechungssatz** `vwgh_2000_19_0154`; dazu `verworfen_keine_belastung` (die
   fünf Vorbringen je für sich nach der Rechtsprechung, mehrere zusammen als Lesart).
-* **OGH RS0119077** (15 Os 45/04, 27. 5. 2004; 13 Os 61/09h; 11 Os 151/16i; ECLI:AT:OGH0002:2004:RS0119077): „Zwar räumt § 15
-  Abs 2 GSchG dem Angeklagten und dem Staatsanwalt das Recht ein, bis zum Beginn der Vernehmung über den Inhalt der Anklage bei
-  substantiierten Zweifeln an der Befähigung eines Laienrichters erfolgreich dessen Enthebung durch den Vorsitzenden zu beantragen.
-  Nichtigkeitsrelevanz aus Z 1 ergibt sich allerdings daraus nicht, weil für diesen Nichtigkeitsgrund bloße Zweifel nicht genügen.“
-  (Z 1 ist § 345 Abs 1 Z 1 StPO; im Fall rügte der Angeklagte „Voreingenommenheit und des mangelnden Niveaus“ der Geschworenen.)
-  Beisatz T1 (13 Os 61/09h): „Der konkreten Bestellung (§ 14 Abs 1 erster Satz GSchG) ist die Dienstliste - gegebenenfalls in der
-  nach den hiefür vorgesehenen Verfahrensbestimmungen von den dazu berufenen Entscheidungsträgern geänderter Form - zu Grunde zu
-  legen, womit eine Rüge nach § 345 Abs 1 Z 1 StPO nicht auf die Behauptung gegründet werden kann, ein in Entsprechung der
-  Dienstliste herangezogener Geschworener sei, zu Unrecht in diese aufgenommen worden.“ Im Volltext von 13 Os 61/09h: „Insoweit sieht das
-  Gesetz ein besonderes Verfahren vor, in dem mangelnde persönliche Voraussetzungen (§§ 1 bis 3 GSchG) und Befreiungsgründe (§ 4
-  GSchG) geltend zu machen sind (§§ 5 bis 9, 12 f, 15 GSchG), wobei diesbezügliche Anträge nur bis zum Beginn der Vernehmung des Angeklagten über den Inhalt der Anklage zulässig sind“; weicht das
-  Gericht von der Dienstliste „willkürlich, also in sachlich unvertretbarer Weise ab, bewirkt dies - soweit der Rügeobliegenheit
-  (§ 345 Abs 2 StPO) entsprochen worden ist - Nichtigkeit aus Z 1“. **Rechtsprechungssatz** `rs0119077_ruege` (ausgewiesen, mit
+* **OGH RS0119077** (15 Os 45/04, 27. 5. 2004; 13 Os 61/09h; 11 Os 151/16i; ECLI:AT:OGH0002:2004:RS0119077): »Zwar räumt § 15 Abs 2 GSchG dem Angeklagten und dem Staatsanwalt das Recht ein, bis zum Beginn der Vernehmung über den Inhalt der Anklage bei substantiierten Zweifeln an der Befähigung eines Laienrichters erfolgreich dessen Enthebung durch den Vorsitzenden zu beantragen. Nichtigkeitsrelevanz aus Z 1 ergibt sich allerdings daraus nicht, weil für diesen Nichtigkeitsgrund bloße Zweifel nicht genügen.« (Z 1 ist § 345 Abs 1 Z 1 StPO; im Fall rügte der Angeklagte „Voreingenommenheit und des mangelnden Niveaus“ der Geschworenen.) Beisatz T1 (13 Os 61/09h) (`ECLI:AT:OGH0002:2009:0130OS00061.09H.0723.000`): »Der konkreten Bestellung (§ 14 Abs 1 erster Satz GSchG) ist die Dienstliste - gegebenenfalls in der nach den hiefür vorgesehenen Verfahrensbestimmungen von den dazu berufenen Entscheidungsträgern geänderter Form - zu Grunde zu legen, womit eine Rüge nach § 345 Abs 1 Z 1 StPO nicht auf die Behauptung gegründet werden kann, ein in Entsprechung der Dienstliste herangezogener Geschworener sei, zu Unrecht in diese aufgenommen worden.« Im Volltext von 13 Os 61/09h (`ECLI:AT:OGH0002:2009:0130OS00061.09H.0723.000`): »Insoweit sieht das Gesetz ein besonderes Verfahren vor, in dem mangelnde persönliche Voraussetzungen (§§ 1 bis 3 GSchG) und Befreiungsgründe (§ 4 GSchG) geltend zu machen sind (§§ 5 bis 9, 12 f, 15 GSchG), wobei diesbezügliche Anträge nur bis zum Beginn der Vernehmung des Angeklagten über den Inhalt der Anklage zulässig sind«; weicht das Gericht von der Dienstliste (`ECLI:AT:OGH0002:2009:0130OS00061.09H.0723.000`) »willkürlich, also in sachlich unvertretbarer Weise ab, bewirkt dies - soweit der Rügeobliegenheit
+  (§ 345 Abs 2 StPO) entsprochen worden ist - Nichtigkeit aus Z 1«. **Rechtsprechungssatz** `rs0119077_ruege` (ausgewiesen, mit
   `enthebungsantrag_frist`).
-* **OGH 23. 7. 2009, 13 Os 61/09h**, zu § 3 Z 6: „Der Vollständigkeit halber sei festgehalten, dass es sich bei der
+* **OGH 23. 7. 2009, 13 Os 61/09h**, zu § 3 Z 6: »Der Vollständigkeit halber sei festgehalten, dass es sich bei der
   angesprochenen Bezirkshauptmannschaft keineswegs um eine nachgeordnete Bundesdienststelle der Bundesministerien für Inneres oder
   für Justiz iSd § 3 Z 6 GSchG, sondern um eine erstinstanzliche Landesbehörde, die auch Angelegenheiten der Bundesverwaltung
-  besorgt“ handelt (Nachweis im Docstring von `Stellung.innenOderJustiz`; der Rechtssatz ist im RIS nur zu § 15 Abs 2
+  besorgt« handelt (Nachweis im Docstring von `Stellung.innenOderJustiz`; der Rechtssatz ist im RIS nur zu § 15 Abs 2
   verschlagwortet, daher ergab die Abfrage „GSchG §3“ keinen Treffer).
 
 * **Landesverwaltungsgerichte** (Abfrage am 11. Dezember 2026 im RIS mit der Norm „GSchG“, 26 Entscheidungstexte von 2015 bis

@@ -53,29 +53,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen: `ris.py judikatur "FinStrG §29" --gericht Vwgh` (121 Treffer, die ersten zehn gelesen) und `--gericht
 Justiz` (44 Treffer, die ersten zehn gelesen).
-* **OGH RS0106202:** „Die Bestimmung des § 29 FinStrG ist als Ausnahmeregelung eng zu interpretieren. Es müssen
+* **OGH RS0106202:** »Die Bestimmung des § 29 FinStrG ist als Ausnahmeregelung eng zu interpretieren. Es müssen
   daher alle Voraussetzungen für den Eintritt dieses Strafaufhebungsgrundes strikte gegeben sein. Allfällige
-  Mängel der Selbstanzeige gehen zu Lasten des Täters.“ Das Modell verlangt darum jede Voraussetzung einzeln
+  Mängel der Selbstanzeige gehen zu Lasten des Täters.« Das Modell verlangt darum jede Voraussetzung einzeln
   (`straffrei_setzt_alles_voraus`).
-* **OGH RS0086251:** „Die Darlegung der Verfehlung verlangt eine präzise Beschreibung, womit der Finanzbehörde
-  eine rasche und richtige Entscheidung in der Sache selbst ermöglicht wird.“ (`Selbstanzeige.praezise`)
-* **OGH RS0086250:** „Für den Zeitpunkt der Selbstanzeige ist nicht die Postaufgabe derselben, sondern das
-  Einlagen der Anzeige bei der Behörde entscheidend“ (so im Wortlaut; gemeint: Einlangen). Das Modell vergleicht
+* **OGH RS0086251:** »Die Darlegung der Verfehlung verlangt eine präzise Beschreibung, womit der Finanzbehörde
+  eine rasche und richtige Entscheidung in der Sache selbst ermöglicht wird.« (`Selbstanzeige.praezise`)
+* **OGH RS0086250:** »Für den Zeitpunkt der Selbstanzeige ist nicht die Postaufgabe derselben, sondern das
+  Einlagen der Anzeige bei der Behörde entscheidend« (so im Wortlaut; gemeint: Einlangen). Das Modell vergleicht
   darum das Einlangen mit der Verfolgungshandlung (`einlangen_massgeblich`).
 * **OGH RS0110925:** Wer an einem vorsätzlich begangenen Finanzvergehen beteiligt war, haftet (primär) für die
   hinterzogenen Beträge als Gesamtschuldner und hat, um Straffreiheit zu erlangen, auch diese zu entrichten
   (Eingabe `geschuldetCent` umfasst solche Beträge).
-* **VwGH Ro 2022/16/0020** (ECLI:AT:VWGH:2024:RO2022160020.J04, Stammrechtssatz): „Dass die Höhe der
+* **VwGH Ro 2022/16/0020** (ECLI:AT:VWGH:2024:RO2022160020.J04, Stammrechtssatz): »Dass die Höhe der
   Abgabenerhöhung, nämlich der Prozentsatz der Mehrbeträge, von der Summe der sich aus einer Selbstanzeige
   ergebenden Mehrbeträge abhängt und nicht von der Höhe des Mehrbetrages an einer Abgabe, lässt die Beurteilung der
-  einzelnen Abgabenerhöhung als Nebenanspruch zu einer konkreten Abgabe unberührt“ (`abgabenerhoehungSumme`).
+  einzelnen Abgabenerhöhung als Nebenanspruch zu einer konkreten Abgabe unberührt« (`abgabenerhoehungSumme`).
 * **VwGH Ro 2022/16/0020** (ECLI:AT:VWGH:2024:RO2022160020.J03): Der Sachverhalt, der zur Festsetzung einer
   Abgabenerhöhung nach § 29 Abs 6 führt, besteht in der Erstattung einer Selbstanzeige, einem Verhalten nach der
   Tat; die Verjährung der Abgabenerhöhung ist an die der Abgabe gebunden (Ro 2022/16/0020 J05, siehe
   `BAO/Verjaehrung.lean`, nicht modelliert).
-* **VwGH Ro 2025/13/0044** (ECLI:AT:VWGH:2026:RO2025130044.J04): Eine bereits entstandene Abgabenschuld kann „auch
+* **VwGH Ro 2025/13/0044** (ECLI:AT:VWGH:2026:RO2025130044.J04): Eine bereits entstandene Abgabenschuld kann »auch
   schon vor ihrer bescheidmäßigen Festsetzung durch Zahlungsvorgänge - wie etwa eine Zahlung aufgrund einer
-  Selbstanzeige - getilgt werden; ein Guthaben auf dem Abgabenkonto entsteht dadurch nicht.“
+  Selbstanzeige - getilgt werden; ein Guthaben auf dem Abgabenkonto entsteht dadurch nicht.«
 
 ## Befunde
 

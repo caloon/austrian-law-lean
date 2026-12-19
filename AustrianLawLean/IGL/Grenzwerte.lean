@@ -19,7 +19,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt (9. 12. 2026): `ris.py judikatur "IG-L §3" --gericht Vwgh --text`, `... "IG-L §14"`. Zu den Grenzwerten der Anlage 1 und zur Rundungsregel der Anlage 6 wurde in den gelesenen Rechtssätzen keine Entscheidung gefunden; das Modell folgt dem Wortlaut. (Zur Zielsetzung des IG-L: VwGH Ra 2025/11/0105, 31. 3. 2026, Rechtssatz `L01`: „… werden mit dem Straftatbestand nach dem IG-L im Wesentlichen Ziele des Umweltschutzes verfolgt“; das Modell macht daraus keine Rechenregel.)
+Abgefragt (9. 12. 2026): `ris.py judikatur "IG-L §3" --gericht Vwgh --text`, `... "IG-L §14"`. Zu den Grenzwerten der Anlage 1 und zur Rundungsregel der Anlage 6 wurde in den gelesenen Rechtssätzen keine Entscheidung gefunden; das Modell folgt dem Wortlaut. (Zur Zielsetzung des IG-L: VwGH Ra 2025/11/0105, 31. 3. 2026, Rechtssatz `L01`: »… werden mit dem Straftatbestand nach dem IG-L im Wesentlichen Ziele des Umweltschutzes verfolgt«; das Modell macht daraus keine Rechenregel.)
 
 ## Befunde
 

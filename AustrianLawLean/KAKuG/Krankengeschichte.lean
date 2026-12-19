@@ -41,8 +41,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KAKuG §10" --gericht Justiz --text` (1 Treffer).
-* **OGH RS0119345** (`ECLI:AT:OGH0002:2004:RS0119345`, zu § 51 ÄrzteG und § 10 Abs 1 Z 2 KAKuG): „Die
-  Dokumentationspflicht trifft jeden Arzt und nicht nur die in Spitälern tätigen Ärzte.“ Die Spitalsregeln stehen
+* **OGH RS0119345** (`ECLI:AT:OGH0002:2004:RS0119345`, zu § 51 ÄrzteG und § 10 Abs 1 Z 2 KAKuG): »Die
+  Dokumentationspflicht trifft jeden Arzt und nicht nur die in Spitälern tätigen Ärzte.« Die Spitalsregeln stehen
   neben der Dokumentationspflicht der Ärztin oder des Arztes nach § 51 ÄrzteG (siehe `AerzteG.Dokumentation`).
 
 ## Befunde

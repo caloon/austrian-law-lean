@@ -65,30 +65,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "IFG §11"` beim VwGH (8 Rechtssätze), `"IFG §6"` beim VfGH (kein Treffer).
-* **VwGH Ro 2026/09/0012** (ECLI:AT:VWGH:2026:RO2026090012.J01), Rechtssatz: „Der VwGH schließt sich
+* **VwGH Ro 2026/09/0012** (ECLI:AT:VWGH:2026:RO2026090012.J01), Rechtssatz: »Der VwGH schließt sich
   der Auslegung des VfGH im Erkenntnis VfGH 24.6.2026, G 43/2026 an: § 11 IFG stellt eine abschließende
   Regelung über den Rechtsschutz bei Nichtgewährung des Zugangs zu Informationen dar. Ein
   innergemeindlicher Instanzenzug gegen einen den Zugang zur Information im eigenen Wirkungsbereich einer
-  Gemeinde nicht gewährenden Bescheid ist damit ausgeschlossen.“ Folge im Modell: Der Bescheid nach
+  Gemeinde nicht gewährenden Bescheid ist damit ausgeschlossen.« Folge im Modell: Der Bescheid nach
   § 11 Abs 1 ist stets ein Bescheid des Organs; die Beschwerde geht an das Verwaltungsgericht, nie an
   ein Gemeindeorgan.
-* **VwGH Ra 2026/09/0032** (ECLI:AT:VWGH:2026:RA2026090032.L04), Rechtssatz: „Nach § 11 Abs. 3 IFG hat
+* **VwGH Ra 2026/09/0032** (ECLI:AT:VWGH:2026:RA2026090032.L04), Rechtssatz: »Nach § 11 Abs. 3 IFG hat
   das VwG im Fall der rechtswidrigen Nichtgewährung des Zugangs zu Informationen auszusprechen, dass und
   in welchem Umfang Zugang zu gewähren ist. § 14 Abs. 8 IFG normiert betreffend private
   Informationspflichtige, dass diese unverzüglich den entsprechenden Rechtszustand herzustellen haben.
   Gemäß dem vom Verwaltungsgericht nach § 17 VwGVG anzuwendenden § 59 Abs. 2 AVG ist im Fall des
   Ausspruchs der Verbindlichkeit zu einer Leistung oder zur Herstellung eines bestimmten Zustands eine
-  angemessene Frist zur Leistung zu bestimmen.“ Das Modell enthält diese Leistungsfrist nicht (die
+  angemessene Frist zur Leistung zu bestimmen.« Das Modell enthält diese Leistungsfrist nicht (die
   Länge bestimmt das Verwaltungsgericht).
 * **VwGH Ra 2025/03/0009** (ECLI:AT:VWGH:2026:RA2025030009.L10): Das Verwaltungsgericht hat die
   betroffenen Unterlagen anzufordern, wenn sie nicht im Verwaltungsakt enthalten sind (nicht
   modelliert).
-* **VwGH Fr 2026/09/0007** (9. November 2026, ECLI:AT:VWGH:2026:FR2026090007.F01 bis .F03 und .F06, § 11 Abs 2 IFG),
-  F02: „Gemäß § 11 Abs. 2 IFG hat das VwG binnen zwei Monaten zu entscheiden; die Behörde hat dem VwG die
-  Beschwerde unter Anschluss der Akten des Verwaltungsverfahrens unverzüglich vorzulegen.“ F03: „Ein auf einem
-  rechtlich nicht zugelassenen Weg eingebrachtes Anbringen gilt als nicht eingebracht“ (E-Mail ist beim BVwG kein
-  zulässiger Weg). F06: Legt die Behörde nicht unverzüglich auf zulässigem Weg vor, hat die Partei die Möglichkeit
-  zur Vorlage der Beschwerde „mit der Rechtsfolge zu, dass die Entscheidungsfrist zu laufen beginnt“. Das Modell hat
+* **VwGH Fr 2026/09/0007** (9. November 2026, ECLI:AT:VWGH:2026:FR2026090007.F01 bis .F03 und .F06, § 11 Abs 2 IFG), F02 (`ECLI:AT:VWGH:2026:FR2026090007.F00`): »Gemäß § 11 Abs. 2 IFG hat das Verwaltungsgericht binnen zwei Monaten zu entscheiden; die Behörde hat dem Verwaltungsgericht die Beschwerde unter Anschluss der Akten des Verwaltungsverfahrens unverzüglich vorzulegen.« F03: „Ein auf einem rechtlich nicht zugelassenen Weg eingebrachtes Anbringen gilt als nicht eingebracht“ (E-Mail ist beim BVwG kein zulässiger Weg). F06: Legt die Behörde nicht unverzüglich auf zulässigem Weg vor, hat die Partei die Möglichkeit zur Vorlage der Beschwerde (`ECLI:AT:VWGH:2026:FR2026090007.F00`) »mit der Rechtsfolge zukommt, dass die Entscheidungsfrist zu laufen beginnt«. Das Modell hat
   die Zwei-Monats-Frist des Verwaltungsgerichts nur gegenüber Privaten (§ 14 Abs 8); Vorlage und Beginn der Frist
   nach § 11 Abs 2 sind nicht modelliert (siehe „Nicht modelliert“).
 

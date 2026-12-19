@@ -86,21 +86,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VwGH, Abfrage `ris.py judikatur "GSVG §25" --gericht Vwgh --text` (221 Treffer, die ersten zehn gesehen):
-VwGH 3. 9. 2026, Ra 2025/08/0025 (ECLI:AT:VWGH:2026:RA2025080025.L01), wörtlich: „Mit dem rechtskräftigen
-Einkommensteuerbescheid steht für die Behörde, die über die Beitragsgrundlage nach § 25 bzw. § 25a GSVG zu
-entscheiden hat, (nur) bindend fest, dass der Versicherte die in diesem Bescheid ausgewiesenen Einkünfte
-erzielt hat“. Dasselbe Erkenntnis (Rechtssatz `…L01`): „Einkünfte, die aus einer selbständigen
+VwGH 3. 9. 2026, Ra 2025/08/0025 (ECLI:AT:VWGH:2026:RA2025080025.L01), wörtlich: »Mit dem rechtskräftigen Einkommensteuerbescheid steht für die Behörde, die über die Beitragsgrundlage nach § 25 bzw. § 25a GSVG zu entscheiden hat, (nur) bindend fest, dass der Versicherte die in diesem Bescheid ausgewiesenen Einkünfte erzielt hat«. Dasselbe Erkenntnis (Rechtssatz `…L01`): »Einkünfte, die aus einer selbständigen
 Erwerbstätigkeit herrühren, welche keine Versicherungspflicht nach dem GSVG begründet, sind somit zur
-Bemessung der Beitragsgrundlage nicht heranzuziehen“. Das Modell nimmt die Einkünfte aus der
+Bemessung der Beitragsgrundlage nicht heranzuziehen«. Das Modell nimmt die Einkünfte aus der
 versicherungspflichtigen Tätigkeit als Eingabewert (`Jahr.einkuenfte`); welche Einkünfte dazugehören, ist
-nicht modelliert. Aus VwGH 23. 4. 2026, Ra 2025/08/0015 (ECLI:AT:VWGH:2026:RA2025080015.L01), Stammrechtssatz:
-„Für die Feststellung der Beitragsgrundlagen nach § 25 GSVG ist eine Bindung an das Einkommensteuerrecht in
+nicht modelliert. Aus VwGH 23. 4. 2026, Ra 2025/08/0015 (ECLI:AT:VWGH:2026:RA2025080015.L01), Stammrechtssatz: »Für die Feststellung der Beitragsgrundlagen nach § 25 GSVG ist eine Bindung an das Einkommensteuerrecht in
 der Weise normiert, dass die für die Bemessung der Einkommensteuer maßgeblichen Einkünfte des
-Pflichtversicherten heranzuziehen sind.“ Aus VwGH 30. 6. 2025, Ra 2022/08/0133
-(ECLI:AT:VWGH:2025:RA2022080133.L06), Stammrechtssatz (Abfrage `ris.py judikatur "GSVG §27"`): Dass eine Person nicht während des
-ganzen Beitragsjahres pflichtversichert ist, sei „zwar nach Maßgabe des § 27 GSVG für ihre Beitragspflicht, nicht aber für die
+Pflichtversicherten heranzuziehen sind.« Aus VwGH 30. 6. 2025, Ra 2022/08/0133
+(ECLI:AT:VWGH:2025:RA2022080133.L06), Stammrechtssatz (Abfrage `ris.py judikatur "GSVG §27"`): Dass eine Person nicht während des ganzen Beitragsjahres pflichtversichert ist, sei »zwar nach Maßgabe des § 27 GSVG für ihre Beitragspflicht, nicht aber für die
 Ermittlung der bei dieser Beitragsbemessung zu berücksichtigenden Beitragsgrundlage nach § 25 Abs. 1 GSVG von Bedeutung, sofern nur
-eine Beitragsgrundlage nach dieser Bestimmung festgestellt werden kann“ (Wortlaut „§ 25 Abs 1 GSVG“ im Original ohne Punkt). Das Modell
+eine Beitragsgrundlage nach dieser Bestimmung festgestellt werden kann« (Wortlaut „§ 25 Abs 1 GSVG“ im Original ohne Punkt). Das Modell
 rechnet die Beitragsgrundlage je Monat der Erwerbstätigkeit (`Jahr.monate`), nicht je Kalendermonat.
 
 ## Spannungen

@@ -58,9 +58,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GuKG §6" --gericht Justiz --text` (1 Treffer).
-* **OGH RS0131709** (2Ob162/16m, `ECLI:AT:OGH0002:2017:RS0131709`, zu GuKG § 6 und § 54 ÄrzteG): „Die Aussage‑(verweigerungs‑)pflicht des
+* **OGH RS0131709** (2Ob162/16m, `ECLI:AT:OGH0002:2017:RS0131709`, zu GuKG § 6 und § 54 ÄrzteG): »Die Aussage‑(verweigerungs‑)pflicht des
   Arztes in einem Verfahren, in welchem die Testierfähigkeit des Erblassers geklärt werden muss, richtet sich nach dem feststellbaren oder
-  mutmaßlichen Willen des Erblassers, den Arzt von seiner Verschwiegenheitspflicht zu entbinden.“ Der Rechtssatz betrifft die Entbindung nach dem
+  mutmaßlichen Willen des Erblassers, den Arzt von seiner Verschwiegenheitspflicht zu entbinden.« Der Rechtssatz betrifft die Entbindung nach dem
   Willen einer verstorbenen Person im Verfahren über die Testierfähigkeit; das Modell hat die Entbindung nur als Wahrheitswert
   (`entbunden`), diese Wertung und der mutmaßliche Wille sind nicht modelliert. Zu § 7 ergab die Abfrage `ris.py judikatur "GuKG §7"
   --gericht Justiz` keinen Treffer; zu §§ 5, 63 und 92 wurde nicht abgefragt. Für die hier gesetzten Lesarten (siehe Annahmen) gibt es keine

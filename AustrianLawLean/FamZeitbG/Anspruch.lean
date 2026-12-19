@@ -100,52 +100,50 @@ Das Modell gibt jeden Tag als Abstand zum Tag der Geburt an: Tag 0 ist der Tag d
 Abgefragt: `ris.py judikatur "FamZeitbG §2"` und `"FamZeitbG §3"` bei der Justiz (21 und 1 Treffer, alle
 Rechtssätze gelesen). Verwendet:
 
-* **RS0132835** (OGH 10 ObS 125/19h, ECLI:AT:OGH0002:2019:RS0132835): „Bei der Frist des § 3 Abs 3 Satz 2
+* **RS0132835** (OGH 10 ObS 125/19h, ECLI:AT:OGH0002:2019:RS0132835): »Bei der Frist des § 3 Abs 3 Satz 2
   FamZeitbG handelt es sich um eine materiell-rechtliche Frist, sodass es zu ihrer Wahrung auf das Einlangen
-  des Antrags beim Krankenversicherungsträger ankommt.“ → `Antrag`, `postlauf_zaehlt_nicht`.
-* **RS0132552** (OGH 10 ObS 10/19x, ECLI:AT:OGH0002:2019:RS0132552): „Der Anspruch eines unselbständig
+  des Antrags beim Krankenversicherungsträger ankommt.« → `Antrag`, `postlauf_zaehlt_nicht`.
+* **RS0132552** (OGH 10 ObS 10/19x, ECLI:AT:OGH0002:2019:RS0132552): »Der Anspruch eines unselbständig
   erwerbstätigen Vaters auf Familienzeitbonus geht nicht dadurch verloren, dass der mit dem Dienstgeber
   vereinbarte Zeitraum der Unterbrechung der Erwerbstätigkeit wenige Tage über den Bezugszeitraum des
-  Familienzeitbonus hinausgeht.“ → `Familienzeit.ueberhangGering`, `geringer_ueberhang_schadet_nicht`.
-* **RS0133930** (OGH 10 ObS 157/21t, ECLI:AT:OGH0002:2022:RS0133930): Der Anspruch geht nicht verloren, wenn der
-  Vater „im unmittelbaren Anschluss an den Zeitraum des Bezugs des Familienzeitbonus […] eine Karenz nach dem
-  VKG in Anspruch nimmt“; **RS0134454** (OGH 10 ObS 88/23y, ECLI:AT:OGH0002:2023:RS0134454): „Eine Fortsetzung
+  Familienzeitbonus hinausgeht.« → `Familienzeit.ueberhangGering`, `geringer_ueberhang_schadet_nicht`.
+* **RS0133930** (OGH 10 ObS 157/21t, ECLI:AT:OGH0002:2022:RS0133930): Der Anspruch geht nicht verloren, wenn der Vater »im unmittelbaren Anschluss an den Zeitraum des Bezugs des Familienzeitbonus […] eine Karenz nach dem
+  VKG in Anspruch nimmt«; **RS0134454** (OGH 10 ObS 88/23y, ECLI:AT:OGH0002:2023:RS0134454): »Eine Fortsetzung
   der unselbständigen Erwerbstätigkeit mit einem neuen Dienstgeber im Anschluss an die beabsichtigte
-  Anspruchsdauer steht dem Anspruch auf Familienzeitbonus nicht entgegen.“ → `Anschluss`,
+  Anspruchsdauer steht dem Anspruch auf Familienzeitbonus nicht entgegen.« → `Anschluss`,
   `anschluss_unerheblich` (ausgewiesen: das Modell nimmt den Anschluss gar nicht als Eingabe).
-* **RS0129363** (OGH 10 ObS 5/14d, ECLI:AT:OGH0002:2014:RS0129363; im RIS auch unter FamZeitbG § 2 Abs 1 Z 5
-  verschlagwortet, der Text spricht vom KBGG): „Das Nichtbestehen einer sozialversicherungspflichtigen
+* **RS0129363** (OGH 10 ObS 5/14d, ECLI:AT:OGH0002:2014:RS0129363; im RIS auch unter FamZeitbG § 2 Abs 1 Z 5 verschlagwortet, der Text spricht vom KBGG): »Das Nichtbestehen einer sozialversicherungspflichtigen
   Erwerbstätigkeit zu Beginn des sechsmonatigen Zeitraums stellt daher keine ‚Unterbrechung‘ im Sinne des
-  Gesetzes dar“. **Anwendung** auf die 182 Tage des § 2 Abs 1 Z 5 → `Vorbeschaeftigung.beginntOhneErwerb`,
+  Gesetzes dar«. **Anwendung** auf die 182 Tage des § 2 Abs 1 Z 5 → `Vorbeschaeftigung.beginntOhneErwerb`,
   `luecke_am_anfang_schadet`.
-* **RS0133594** (OGH 10 ObS 16/21g, ECLI:AT:OGH0002:2021:RS0133594): „Der Bezug von Bildungsteilzeitgeld gemäß
+* **RS0133594** (OGH 10 ObS 16/21g, ECLI:AT:OGH0002:2021:RS0133594): »Der Bezug von Bildungsteilzeitgeld gemäß
   § 26a AlVG ist keine (anspruchsschädliche) Leistung aus der Arbeitslosenversicherung im Sinn des § 2 Abs 1
-  Z 5 FamZeitbG.“ → `AlvLeistung.bildungsteilzeitgeld`.
-* **RS0132533** (OGH 10 ObS 121/18v, ECLI:AT:OGH0002:2019:RS0132533): „Den Eltern steht daher ab dem der
+  Z 5 FamZeitbG.« → `AlvLeistung.bildungsteilzeitgeld`.
+* **RS0132533** (OGH 10 ObS 121/18v, ECLI:AT:OGH0002:2019:RS0132533): »Den Eltern steht daher ab dem der
   Unterkunftnahme folgenden Tag insgesamt eine Frist von 13 Tagen für die noch ausständige Anmeldung des Kindes
-  am gemeinsamen Hauptwohnsitz zur Verfügung.“ → `meldungUnschaedlich`, `meldung_drei_plus_zehn`.
-* **RS0132377** (OGH 10 ObS 109/18d, ECLI:AT:OGH0002:2018:RS0132377): „Während des Krankenhausaufenthalts von
+  am gemeinsamen Hauptwohnsitz zur Verfügung.« → `meldungUnschaedlich`, `meldung_drei_plus_zehn`.
+* **RS0132377** (OGH 10 ObS 109/18d, ECLI:AT:OGH0002:2018:RS0132377): »Während des Krankenhausaufenthalts von
   Mutter und Kind nach der Geburt hat der Vater wegen Fehlens eines gemeinsamen Haushalts mit dem Kind keinen
-  Anspruch auf Familienzeitbonus.“ Der Rechtssatz stammt von vor Abs 3b (in Kraft für Geburten nach dem
+  Anspruch auf Familienzeitbonus.« Der Rechtssatz stammt von vor Abs 3b (in Kraft für Geburten nach dem
   31. 10. 2023); das Modell wendet ihn nur an, wo die medizinische Indikation des Aufenthalts verneint ist, Abs 3b
   also nicht greifen kann (`Tageslage.mutterUndKindImKrankenhaus`; **Lesart**). Dass dann an diesen Tagen der
   Haushalt fehlt, legt auch 10 ObS 60/25h (Rz 17) zugrunde; dass deshalb der ganze Bonus entfällt, ist überholt
   (10 ObS 44/26g Rz 8: „anders noch RS0133088, RS0132377“).
-* **RS0133896** (OGH 10 ObS 82/21p, ECLI:AT:OGH0002:2022:RS0133896): „§ 2 Abs 3a FamZeitbG ist nur auf medizinisch
+* **RS0133896** (OGH 10 ObS 82/21p, ECLI:AT:OGH0002:2022:RS0133896): »§ 2 Abs 3a FamZeitbG ist nur auf medizinisch
   indizierte Krankenhausaufenthalte des Kindes anzuwenden. Wurde das gesunde Kind gemeinsam mit dem erkrankten
   Elternteil aufgenommen, ist das Vorliegen eines gemeinsamen Haushalts nach der generellen Regel des § 2 Abs 3
-  FamZeitbG zu prüfen.“ → Abs 3a nur bei `Tageslage.kindImKrankenhaus`.
-* **RS0133015** (OGH 10 ObS 147/19v, 10 ObS 82/21p, ECLI:AT:OGH0002:2020:RS0133015): „Im Fall eines
+  FamZeitbG zu prüfen.« → Abs 3a nur bei `Tageslage.kindImKrankenhaus`.
+* **RS0133015** (OGH 10 ObS 147/19v, 10 ObS 82/21p, ECLI:AT:OGH0002:2020:RS0133015): »Im Fall eines
   unvorhersehbaren, medizinisch erforderlichen stationären Krankenhausaufenthalts des ‚anderen Elternteils‘
   während der Familienzeit des Vaters liegt weiterhin ein gemeinsamer Haushalt iSd § 2 Abs 1 Z 3, Abs 3
-  FamZeitbG vor.“ Zur Rechtslage vor Abs 3b; ob er neben Abs 3b fortgilt, entscheidet das Modell nicht: Greift
+  FamZeitbG vor.« Zur Rechtslage vor Abs 3b; ob er neben Abs 3b fortgilt, entscheidet das Modell nicht: Greift
   Abs 3b nicht und ist die Indikation nicht verneint, liefert `Tageslage.haushalt` `offen`.
-* **RS0133955** (OGH 10 ObS 161/21f, ECLI:AT:OGH0002:2022:RS0133955): „Unterbricht der Vater für den gesamten
+* **RS0133955** (OGH 10 ObS 161/21f, ECLI:AT:OGH0002:2022:RS0133955): »Unterbricht der Vater für den gesamten
   beantragten Anspruchszeitraum, der zwischen 28 und 31 Tagen umfassen muss, seine Erwerbstätigkeit, um sich
   aus Anlass der Geburt eines Kindes seiner Familie zu widmen (Familienzeit), und fehlt es während des
   Antragszeitraums nur an einzelnen Tagen an der Erfüllung einer der sonstigen Anspruchsvoraussetzungen des § 2
   FamZeitbG, so besteht (nur) für die Tage, an denen alle Anspruchsvoraussetzungen erfüllt sind, ein
-  anteiliger Anspruch auf Familienzeitbonus.“ Beisatz T3 (10 ObS 118/25p, wie T3 auch 10 ObS 44/26g): „Die
+  anteiliger Anspruch auf Familienzeitbonus.« Beisatz T3 (10 ObS 118/25p, wie T3 auch 10 ObS 44/26g): „Die
   Aliquotierung setzt voraus, dass sich die Familienzeit aufgrund eines nachträglichen Ereignisses ungeplant
   verkürzte.“ OGH 10 ObS 60/25h (18. 11. 2025, ECLI:AT:OGH0002:2025:010OBS00060.25H.1118.000, Rz 13) nennt den
   anteiligen Anspruch „nach mittlerweile gefestigter Rechtsprechung“ und fügt hinzu (Rz 15): „Wesentlich ist
@@ -158,10 +156,10 @@ Rechtssätze gelesen). Verwendet:
   unmittelbar nach der Geburt [10 ObS 60/22d; 10 ObS 109/22k; 10 ObS 60/25h] bzw ein späterer
   Krankenhausaufenthalt des Kindes, der die Familienzeit unterbricht [10 ObS 130/24a]“. → `Fall.ungeplant`,
   `Ergebnis.anteilig`, `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`.
-* **RS0133088** (OGH 10 ObS 113/19v, ECLI:AT:OGH0002:2020:RS0133088): „Wenn während des
+* **RS0133088** (OGH 10 ObS 113/19v, ECLI:AT:OGH0002:2020:RS0133088): »Wenn während des
   Krankenhausaufenthalts von Mutter und Kind kein Anspruch auf Familienzeitbonus besteht und die verbleibenden
   Tage, in der Familienzeit beansprucht wird, die vom Kläger gewählte Mindestbezugsdauer nicht erreichen,
-  besteht kein Anspruch auf Familienzeitbonus.“ Überholt: Im RIS ist 10 ObS 161/21f bei diesem Rechtssatz als
+  besteht kein Anspruch auf Familienzeitbonus.« Überholt: Im RIS ist 10 ObS 161/21f bei diesem Rechtssatz als
   „Gegenteilig“ eingetragen (Beisatz T4, mit dem Wortlaut von RS0133955), und OGH 10 ObS 44/26g (30. 6. 2026,
   ECLI:AT:OGH0002:2026:010OBS00044.26G.0630.000, Rz 8) sagt: „Richtig ist, dass nach der nunmehrigen
   Rechtsprechung auch ein anteiliger Anspruch auf Familienzeitbonus bestehen kann (RS0133955; anders noch
@@ -174,10 +172,8 @@ Rechtssätze gelesen). Verwendet:
   Familienzeit an Tagen eines schon vor der Geburt beantragten Sonderurlaubs mit Bezügen; auch dort kein
   anteiliger Bonus (Rz 8). Dass ein von vornherein geplantes Fehlen des Haushalts an einzelnen Tagen ebenso den
   ganzen Bonus kostet, ist eine **Anwendung** dieser Entscheidungen (`Grund.haushaltGeplantLueckenhaft`).
-* **RWE0000083** (LG Wels 18 Cgs 259/23h, ECLI:AT:LG00519:2024:RWE0000083, Rechtssatz eines Landesgerichts, nicht
-  höchstgerichtlich): Die „unverschuldete Nichteinhaltung der in § 2 Abs 3a FamZeitbG genannten
-  Mindestbetreuungszeit“ führt „zu keinem gänzlichen Entfall des Familienzeitbonus sondern zu dessen
-  Aliquotierung“. Das Modell übernimmt das nicht eigens: Ein Tag mit verfehltem Schnitt ist ein Tag ohne Haushalt,
+* **RWE0000083** (LG Wels 18 Cgs 259/23h, ECLI:AT:LG00519:2024:RWE0000083, Rechtssatz eines Landesgerichts, nicht höchstgerichtlich): Die »unverschuldete Nichteinhaltung der in § 2 Abs 3a FamZeitbG genannten Mindestbetreuungszeit« führt »zu keinem gänzlichen Entfall des Familienzeitbonus sondern zu dessen
+  Aliquotierung«. Das Modell übernimmt das nicht eigens: Ein Tag mit verfehltem Schnitt ist ein Tag ohne Haushalt,
   und `pruefen` behandelt ihn wie jeden anderen (anteilig, wenn das Fehlen auf einem ungeplanten Ereignis
   beruht).
 

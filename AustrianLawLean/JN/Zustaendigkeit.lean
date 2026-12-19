@@ -63,10 +63,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage `ris.py judikatur "JN §49" --gericht Justiz` und `"JN §54"`. Zu § 49 betreffen die gezeigten
 Rechtssätze fast nur Einzelfragen (Ehe- und Bestandsachen, Revisionszulässigkeit), keiner die Wertgrenze
 selbst. Zu § 54 Abs 2 JN:
-* **OGH RS0046466:** „§ 54 Abs 2 JN kommt dann zur Anwendung, wenn die Zinsenforderung als
+* **OGH RS0046466:** »§ 54 Abs 2 JN kommt dann zur Anwendung, wenn die Zinsenforderung als
   Nebenforderung, wie im vorliegenden Fall, gleichzeitig mit der Hauptforderung geltend gemacht wird. Nur
   dann, wenn lediglich Nebenforderungen geltend gemacht werden, ist ihr Betrag für die
-  Streitwertberechnung maßgebend.“ Das Modell überträgt das als **Analogie** auf alle in § 54 Abs 2
+  Streitwertberechnung maßgebend.« Das Modell überträgt das als **Analogie** auf alle in § 54 Abs 2
   genannten Nebenforderungen (`streitwert`).
 
 ## Befunde

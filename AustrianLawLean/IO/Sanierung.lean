@@ -77,10 +77,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "IO §141"`, Gericht `Justiz` (drei Treffer).
-* **OGH RS0134010** (ECLI:AT:OGH0002:2022:RS0134010), im Wortlaut: „Nach § 141 Abs 2 Z 2 IO ist ein
+* **OGH RS0134010** (ECLI:AT:OGH0002:2022:RS0134010), im Wortlaut: »Nach § 141 Abs 2 Z 2 IO ist ein
   (wirtschaftlicher) Zusammenhang zwischen den der strafgerichtlichen Verurteilung des Schuldners wegen
   betrügerischer Krida zugrundeliegenden Handlungen und dem zur Insolvenzeröffnung führenden Vermögensfall
-  zu verlangen.“ Das Modell setzt diesen Zusammenhang beim Parameter `betruegerischeKridaVerurteilt`
+  zu verlangen.« Das Modell setzt diesen Zusammenhang beim Parameter `betruegerischeKridaVerurteilt`
   voraus.
 * **OGH RS0127774**: Gegen die Aufhebung der Zurückweisung eines Sanierungsplanantrags durch das
   Rekursgericht steht dem Verwalter und einzelnen Gläubigern kein Revisionsrekurs zu (nicht modelliert).

@@ -43,14 +43,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "IO §66"`, `"IO §67"` (keine Treffer unter diesem Kürzel, daher die Altnorm
 `"KO §67"`), `"IO §69"`, jeweils Gericht `Justiz`.
-* **OGH RS0064528** (ECLI:AT:OGH0002:1983:RS0064528), im Wortlaut: „Zahlungsunfähigkeit liegt vor, wenn
+* **OGH RS0064528** (ECLI:AT:OGH0002:1983:RS0064528), im Wortlaut: »Zahlungsunfähigkeit liegt vor, wenn
   der Schuldner objektiv generell mangels bereiter Mittel nicht nur vorübergehend außerstande ist,
-  fällige Geldforderungen regelmäßig zu erfüllen.“ Das Modell macht daraus den Parameter
+  fällige Geldforderungen regelmäßig zu erfüllen.« Das Modell macht daraus den Parameter
   `mittelFehlenDauerhaft` (ob das so ist, ist Tatsachenfrage; ein Rechenschema dafür gibt es nicht).
-* **OGH RS0064962** (ECLI:AT:OGH0002:1986:RS0064962), im Wortlaut: „Eine insolvenzrechtlich bedeutsame
+* **OGH RS0064962** (ECLI:AT:OGH0002:1986:RS0064962), im Wortlaut: »Eine insolvenzrechtlich bedeutsame
   Überschuldung (einer Kapitalgesellschaft) ist nicht schon beim Überwiegen der Passiven über die
   Aktiven anzunehmen. Die rein rechnerische Überschuldungsprüfung ist durch eine Fortbestehensprognose
-  zu ergänzen“. Das Modell macht daraus den Parameter `fortbestehensprognosePositiv`; der Rechtssatz
+  zu ergänzen«. Das Modell macht daraus den Parameter `fortbestehensprognosePositiv`; der Rechtssatz
   verlangt für eine positive Prognose eine „überwiegende Wahrscheinlichkeit“ (RS0064989), die das Modell
   nicht berechnet. Die Rechtssätze sind zu § 67 KO ergangen; § 67 IO entspricht ihm, die Übertragung ist
   eine **Anwendung**.

@@ -76,7 +76,7 @@ ihn aus `ASVG.Pflichtversicherung.grenze2026` (dort die Fundstellen und die Lesa
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "FreiwG"` bei Justiz und VwGH (je 0 Treffer), Volltextsuche „Freiwilliges Sozialjahr“
+Abgefragt: `ris.py judikatur "FreiwG"` bei Justiz und VwGH (je 0 Treffer), Volltextsuche ‚Freiwilliges Sozialjahr‘
 bei Justiz (1 Treffer, ein Rechtssatz zu § 140 ABGB alt, nicht einschlägig), VwGH (0) und BVwG (23 Treffer);
 `ris.py judikatur "FreiwG §6"`, `"FreiwG §7"` und `"FreiwG §12"` beim BVwG (2, 1 und 1 Treffer, Volltexte gelesen).
 Höchstgerichtliche Rechtsprechung zum FreiwG wurde nicht gefunden. Gelesen und verwendet:

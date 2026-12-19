@@ -59,17 +59,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ersten zehn gelesen) und
 `--gericht Justiz` (150 Treffer, die ersten zehn gelesen).
-* **OGH RS0126994:** „Werden bescheidmäßig festzusetzende Abgaben durch Nichtabgabe von
+* **OGH RS0126994:** »Werden bescheidmäßig festzusetzende Abgaben durch Nichtabgabe von
   Jahressteuererklärungen verkürzt, ist die Tat grundsätzlich mit dem Ablauf der gesetzlichen Erklärungsfrist
   vollendet (§ 33 Abs 3 lit a zweiter Fall FinStrG). Kommt es jedoch danach zur bescheidmäßigen
   Abgabenfestsetzung in der richtigen Höhe, prävaliert der erste Fall des § 33 Abs 3 lit a FinStrG, womit die
-  Tat ins Versuchsstadium zurücktritt.“ (`stand_bei_nichtabgabe`)
+  Tat ins Versuchsstadium zurücktritt.« (`stand_bei_nichtabgabe`)
 * **OGH RS0086719:** Die Abgabenhinterziehung nach § 33 Abs 2 lit a FinStrG wird, wenn in der Folge mit
   Beziehung auf den gleichen Umsatzsteuerverkürzungsbetrag und denselben Steuerzeitraum auch die
   Abgabenhinterziehung nach § 33 Abs 1 FinStrG zumindest versucht wird, von dieser konsumiert
   (nicht modelliert).
-* **VwGH Ra 2025/16/0044** (ECLI:AT:VWGH:2026:RA2025160044.L02): „Die Feststellung des verkürzten
-  Abgabenbetrages ist keine Vorfrage, sondern vielmehr Hauptfrage des Finanzstrafverfahrens.“ Der Betrag wird
+* **VwGH Ra 2025/16/0044** (ECLI:AT:VWGH:2026:RA2025160044.L02): »Die Feststellung des verkürzten
+  Abgabenbetrages ist keine Vorfrage, sondern vielmehr Hauptfrage des Finanzstrafverfahrens.« Der Betrag wird
   hier nur als Eingabe genommen (siehe `FinStrG/Strafrahmen.lean`).
 * **VwGH Ra 2025/13/0112** (ECLI:AT:VWGH:2026:RA2025130112.L02): Aus der Annahme einer hinterzogenen Abgabe
   nach abgabenrechtlichen Maßstäben (§ 207 Abs 2 BAO) folgt nicht, dass nach finanzstrafrechtlichen Maßstäben

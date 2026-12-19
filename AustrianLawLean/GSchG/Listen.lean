@@ -60,21 +60,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen wie in `GSchG/Berufung.lean` (Justiz, VwGH und VfGH nach der Norm „GSchG“, 11. Dezember 2026, RIS-Webseite).
 
-* **OGH 22. 11. 2007, 15 Os 95/07w, RS0122934** (ECLI:AT:OGH0002:2007:RS0122934): „Aus § 13 Abs 5 erster Satz wie auch aus § 14
-  Abs 3 zweiter Satz GSchG ergibt sich, dass die Geltungsdauer der Dienstliste stets mit der Tätigkeit des Laienrichters
-  korreliert. Bei der Berufung der Laienrichter gem § 14 Abs 1 GSchG ist stets jene Dienstliste heranzuziehen, die für den
-  Zeitpunkt des Beginns der Hauptverhandlung gilt.“ Im Fall war das Verfahren im Dezember 2006 beim Vorsitzenden angefallen, die
-  Hauptverhandlung begann im April 2007; die Geschworenen kamen aus der Dienstliste des zweiten Viertels 2007. Der Beschwerdeführer
-  hatte selbst geltend gemacht, dass „dem GSchG gar keine ausdrückliche Regelung zu entnehmen sei, welche von mehreren Dienstlisten
-  heranzuziehen sei“. **Rechtsprechungssatz** `rs0122934_beginn_entscheidet`; dazu `jahreswechsel`.
-* **OGH 23. 7. 2009, 13 Os 61/09h** (Volltext; zu dieser Entscheidung gehört auch der Beisatz T1 zu RS0119077, siehe
-  `GSchG/Berufung.lean`): „Bezugspunkt für die Beurteilung behaupteter Fehlbesetzung der
-  Geschworenenbank iSd § 345 Abs 1 Z 1 StPO ist die nach § 13 Abs 1 GSchG zu bildende Dienstliste der Geschworenen.“ Quelle; das
+* **OGH 22. 11. 2007, 15 Os 95/07w, RS0122934** (ECLI:AT:OGH0002:2007:RS0122934): »Aus § 13 Abs 5 erster Satz wie auch aus § 14
+  Abs 3 zweiter Satz GSchG ergibt sich, dass die Geltungsdauer der Dienstliste stets mit der Tätigkeit des Laienrichters korreliert. Bei der Berufung der Laienrichter gem § 14 Abs 1 GSchG ist stets jene Dienstliste heranzuziehen, die für den Zeitpunkt des Beginns der Hauptverhandlung gilt.« Im Fall war das Verfahren im Dezember 2006 beim Vorsitzenden angefallen, die Hauptverhandlung begann im April 2007; die Geschworenen kamen aus der Dienstliste des zweiten Viertels 2007. Der Beschwerdeführer hatte selbst geltend gemacht, dass »dem GSchG gar keine ausdrückliche Regelung zu entnehmen sei, welche von mehreren Dienstlisten
+  heranzuziehen sei«. **Rechtsprechungssatz** `rs0122934_beginn_entscheidet`; dazu `jahreswechsel`.
+* **OGH 23. 7. 2009, 13 Os 61/09h** (Volltext; zu dieser Entscheidung gehört auch der Beisatz T1 zu RS0119077, siehe `GSchG/Berufung.lean`) (`ECLI:AT:OGH0002:2009:0130OS00061.09H.0723.000`): »Bezugspunkt für die Beurteilung behaupteter Fehlbesetzung der
+  Geschworenenbank iSd § 345 Abs 1 Z 1 StPO ist die nach § 13 Abs 1 GSchG zu bildende Dienstliste der Geschworenen.« Quelle; das
   Modell rechnet die Reihenfolge der Dienstliste nicht.
-* **OGH RS0114836** (15 Os 139/00 u. a.): Die „Haupt(dienst)listen und Ergänzungs(dienst)listen“ des GSchG sind nicht dasselbe wie
+* **OGH RS0114836** (15 Os 139/00 u. a.): Die »Haupt(dienst)listen und Ergänzungs(dienst)listen« des GSchG sind nicht dasselbe wie
   „Geschworene“ und „Ersatzgeschworene“ nach § 300 StPO. Quelle; das Modell spricht nur von Dienstlisten.
-* **VwGH 19. 12. 2000, 2000/19/0154** (siehe `GSchG/Berufung.lean`): Der Gesetzgeber nahm Nachteile in Kauf, „grundsätzlich in einem
-  fünf Verhandlungstage pro Jahr nicht übersteigenden zeitlichen Ausmaß“; die Beschwerdeführerin verwies „zu Recht“ auf die Pflicht,
+* **VwGH 19. 12. 2000, 2000/19/0154** (siehe `GSchG/Berufung.lean`): Der Gesetzgeber nahm Nachteile in Kauf, »grundsätzlich in einem
+  fünf Verhandlungstage pro Jahr nicht übersteigenden zeitlichen Ausmaß«; die Beschwerdeführerin verwies „zu Recht“ auf die Pflicht,
   eine begonnene Verhandlung bis zur Urteilsfällung fortzusetzen. Quelle für die Lesart des § 14 Abs 3.
 * **VwGH 14. 10. 1992, 92/01/0049** (X03): „Die zeitlich begrenzte öffentliche Auflegung eines Verzeichnisses nach § 5 Abs 3 GSchG
   und die Öffentlichkeit der Sitzung nach § 13 Abs 1 GSchG führt jedoch nicht zur Offenkundigkeit der während dieser Zeit
