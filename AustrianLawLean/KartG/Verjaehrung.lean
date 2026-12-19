@@ -24,8 +24,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KartG 2005 §33" --gericht Justiz --text` (ein Rechtssatz):
-* **OGH RS0130390** (zu § 33 KartG 2005): „Bei fortgesetzten Delikten, also solchen Verstößen, die aus mehreren Teilhandlungen bestehen, die in ihrer Begehungsweise gleichartig
-  sind, in einem nahen zeitlichen Zusammenhang stehen und von einem Gesamtvorsatz getragen sind, beginnt die Verjährungsfrist erst mit Beendigung des letzten Teilakts zu laufen.“
+* **OGH RS0130390** (zu § 33 KartG 2005): »Bei fortgesetzten Delikten, also solchen Verstößen, die aus mehreren Teilhandlungen bestehen, die in ihrer Begehungsweise gleichartig
+  sind, in einem nahen zeitlichen Zusammenhang stehen und von einem Gesamtvorsatz getragen sind, beginnt die Verjährungsfrist erst mit Beendigung des letzten Teilakts zu laufen.«
   Das Modell nimmt als Beginn die „Beendigung der Rechtsverletzung“ als Eingabe (bei einem fortgesetzten Delikt: den Tag des letzten Teilakts).
 
 ## Modellannahmen

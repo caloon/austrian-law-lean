@@ -78,14 +78,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VwGH, Abfragen `ris.py judikatur "ASVG §4" --gericht Vwgh` und `"ASVG §5 Abs2"` (2742 und 132 Treffer,
 je die ersten zehn gesehen). Im Wortlaut des Rechtssatzes VwGH 17. 12. 2024, Ra 2024/08/0124
-(ECLI:AT:VWGH:2024:RA2024080124.L01) steht: Nach der Aufhebung der Wortfolge „Abs. 2“ in § 1 Abs. 4 AlVG
-sind „alle Dienstnehmerinnen und Dienstnehmer, die aus einer oder mehreren Beschäftigungen ein Entgelt
+(ECLI:AT:VWGH:2024:RA2024080124.L01) steht: Nach der Aufhebung der Wortfolge „Abs. 2“ in § 1 Abs. 4 AlVG sind »alle Dienstnehmerinnen und Dienstnehmer, die aus einer oder mehreren Beschäftigungen ein Entgelt
 erzielen, das die Geringfügigkeitsgrenze des § 5 Abs. 2 ASVG übersteigt, gemäß § 1 Abs. 1 lit. a AlVG
-arbeitslosenversichert“; das Entgelt aus mehreren Beschäftigungen zählt also zusammen (das Modell
+arbeitslosenversichert«; das Entgelt aus mehreren Beschäftigungen zählt also zusammen (das Modell
 wendet dieselbe Summenregel auf § 5 Abs 1 Z 2 ASVG an, dessen Wortlaut „aus einem oder mehreren
 Beschäftigungsverhältnissen“ sie trägt). VwGH 3. 7. 2026, Ra 2025/08/0048
-(ECLI:AT:VWGH:2026:RA2025080048.L17): „Der Begriff des Entgelts nach § 4 ASVG entspricht dem des
-beitragspflichtigen Entgelts nach § 49 ASVG.“ (Modell: das Entgelt ist ein Eingabewert in Cent.)
+(ECLI:AT:VWGH:2026:RA2025080048.L17): »Der Begriff des Entgelts nach § 4 ASVG entspricht dem des
+beitragspflichtigen Entgelts nach § 49 ASVG.« (Modell: das Entgelt ist ein Eingabewert in Cent.)
 
 ## Befunde
 

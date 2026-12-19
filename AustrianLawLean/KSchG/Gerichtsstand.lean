@@ -24,16 +24,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KSchG §14" --gericht Justiz` (22 Treffer, 10 gesichtet, Rechtssätze mit Text
 gelesen).
-* **OGH RS0039759** (`ECLI:AT:OGH0002:1983:RS0039759`): „§ 14 KSchG schafft keine positive
+* **OGH RS0039759** (`ECLI:AT:OGH0002:1983:RS0039759`): »§ 14 KSchG schafft keine positive
   Zuständigkeitsordnung für Verbrauchergeschäfte, er enthält nur Prorogationsverbote. Der Verbraucher kann
   daher mit den im Gesetz genannten Ausnahmen bei jedem Gericht geklagt werden, das nach den Vorschriften
-  der JN zuständig ist.“ Das Modell entspricht dem: es nimmt nur die vereinbarten Gerichtsstände weg
+  der JN zuständig ist.« Das Modell entspricht dem: es nimmt nur die vereinbarten Gerichtsstände weg
   (`erfuellungsort`, `vereinbart`) und lässt die übrigen der JN unberührt.
 * **OGH RS0046739** (`ECLI:AT:OGH0002:1990:RS0046739`): Der Gerichtsstand des § 93 Abs 1 JN wird, obwohl in
   § 14 Abs 1 KSchG nicht genannt, mittelbar durch dessen Beschränkungen getroffen, weil er nicht gegeben
   ist, soweit Prorogationsverbote bestehen. Das Modell hat § 93 JN nicht.
-* **OGH RS0121953** (`ECLI:AT:OGH0002:2007:RS0121953`): Die Vereinbarung eines Gerichtsstandes in den AGB
-  „sofern nicht gesetzliche Regelungen entgegenstehen“ verstößt gegen das Transparenzgebot (§ 6 Abs 3
+* **OGH RS0121953** (`ECLI:AT:OGH0002:2007:RS0121953`): Die Vereinbarung eines Gerichtsstandes in den AGB »sofern nicht gesetzliche Regelungen entgegenstehen« verstößt gegen das Transparenzgebot (§ 6 Abs 3
   KSchG, siehe `Klauseln.lean`).
 
 ## Befunde

@@ -117,36 +117,29 @@ Wohnkostenbeihilfe (31 Treffer), Norm HGG 2001 § 23 (3 Treffer), § 30 (0 Treff
 die Rechtssätze unten. Keine Entscheidung unter den Treffern legt die Rechnung des § 30 (Hundertsätze, Kürzung auf 80 vH)
 oder die Frist des § 23 Abs 2 aus.
 
-* **VwGH 24. 1. 2023, Ra 2020/11/0191** (ECLI:AT:VWGH:2023:RA2020110191.L00; Rechtssätze .L01 und .L03), zu § 31 Abs 1 Z 2
-  in der Fassung BGBl. I Nr. 102/2019 (heute gleichlautend § 31 Abs 2 Z 3): „Im Revisionsfall ist vielmehr allein
+* **VwGH 24. 1. 2023, Ra 2020/11/0191** (ECLI:AT:VWGH:2023:RA2020110191.L00; Rechtssätze .L01 und .L03), zu § 31 Abs 1 Z 2 in der Fassung BGBl. I Nr. 102/2019 (heute gleichlautend § 31 Abs 2 Z 3): »Im Revisionsfall ist vielmehr allein
   entscheidend, ob und wann der Revisionswerber erstmals den späteren Vermietern gegenüber nachweislich verbindlich erklärt
   hat, die verfahrensgegenständliche Wohnung mieten zu wollen. Erst wenn feststeht, wann der Revisionswerber eine
   entsprechende, seinen Bindungswillen zum Ausdruck bringende Offerte abgegeben hat, kann beurteilt werden, ob der Erwerb
-  dieser Mietwohnung vor der Erlassung des Einberufungsbefehls eingeleitet wurde.“ Dass die Vermieter die Wohnung erst nach
+  dieser Mietwohnung vor der Erlassung des Einberufungsbefehls eingeleitet wurde.« Dass die Vermieter die Wohnung erst nach
   der Zustellung des Einberufungsbefehls kauften und der schriftliche Mietvertrag noch später geschlossen wurde, war danach
   ohne Bedeutung (Rn 12). **Rechtsprechungssatz** im Modell: `vwgh_offerte_entscheidet` (liegt die Offerte vor der Einberufung,
   ändert kein Vertragstag das Ergebnis). Ein Vertrag vor der Einberufung leitet den Erwerb ebenfalls ein (Lesart (7)). Der
   VwGH hob die Entscheidung auf, weil der Tag der Offerte nicht festgestellt war; das Beispiel `vwgh_offerte_beide_varianten`
   rechnet mögliche Tage (**Anwendung**, keine Entscheidung des VwGH). Die Entscheidung betrifft eine Mietwohnung; für den Kauf
   ist die Regel eine **Analogie**.
-* **VwGH 9. 2. 2015, 2013/11/0096** (Entscheidung ECLI:AT:VWGH:2015:2013110096.X00, Rechtssatz .X01): Rechtssatz: „Der Zweck der Wohnkostenbeihilfe liegt darin, dem
-  Präsenzdienst(Zivildienst-)leistenden die Beibehaltung seiner Wohnung während der Dauer des Dienstes zu sichern“; ein
-  mündlicher Mietvertrag kann den Anspruch tragen, „dies gilt sowohl für Haupt- als auch für Untermietverträge“ (Entscheidung
+* **VwGH 9. 2. 2015, 2013/11/0096** (Entscheidung ECLI:AT:VWGH:2015:2013110096.X00, Rechtssatz .X01): Rechtssatz: »Der Zweck der Wohnkostenbeihilfe liegt darin, dem Präsenzdienst(Zivildienst-)leistenden die Beibehaltung seiner Wohnung während der Dauer des Dienstes zu sichern«; ein mündlicher Mietvertrag kann den Anspruch tragen, »dies gilt sowohl für Haupt- als auch für Untermietverträge« (Entscheidung
   .X00, Punkt 2.1). Die heutige Fassung nennt den Untermieter ausdrücklich (§ 31 Abs 1 Z 1); im Modell `Titel.untermiete`.
-* **VwGH 23. 9. 2014, 2012/11/0150** (ECLI:AT:VWGH:2014:2012110150.X01), zur Fassung bis 2019: „Die für die Erlangung der
-  Wohnkostenbeihilfe erforderliche "eigene Wohnung" im Sinne des § 31 Abs. 1 erster Satz und Abs. 2 HGG 2001 setzt eine
-  abgeschlossene Einheit von Räumlichkeiten, in denen ein selbständiger Haushalt geführt wird, voraus“ […] „Diese
+* **VwGH 23. 9. 2014, 2012/11/0150** (ECLI:AT:VWGH:2014:2012110150.X01), zur Fassung bis 2019: »Die für die Erlangung der Wohnkostenbeihilfe erforderliche "eigene Wohnung" im Sinne des § 31 Abs. 1 erster Satz und Abs. 2 HGG 2001 setzt eine abgeschlossene Einheit von Räumlichkeiten, in denen ein selbständiger Haushalt geführt wird, voraus« […] »Diese
   Voraussetzungen fehlen jedenfalls dann, wenn Küche, Bad und WC von verschiedenen Personen (Mitbewohnern bzw. Haupt- und
-  Untermieter) gemeinsam benützt werden“. Siehe die Spannung unten.
-* **VwGH 26. 4. 2013, 2011/11/0188** (ECLI:AT:VWGH:2013:2011110188.X02): „§ 32 Abs. 1 und Abs. 3 HGG 2001 regelt das Ausmaß der
+  Untermieter) gemeinsam benützt werden«. Siehe die Spannung unten.
+* **VwGH 26. 4. 2013, 2011/11/0188** (ECLI:AT:VWGH:2013:2011110188.X02): »§ 32 Abs. 1 und Abs. 3 HGG 2001 regelt das Ausmaß der
   Wohnkostenbeihilfe und stellt nur insofern auf einen gemeinsamen Haushalt eines Präsenz- oder Zivildieners und seiner
   Lebensgefährtin ab. Ein gemeinsamer Haushalt setzt nach der Rechtsprechung jedenfalls eine auf längere Zeit berechnete
-  Wohn- und Wirtschaftsgemeinschaft“ […] „voraus“. Ob ein gemeinsamer Haushalt besteht, ist im Modell keine Rechnung, sondern
+  Wohn- und Wirtschaftsgemeinschaft« […] „voraus“. Ob ein gemeinsamer Haushalt besteht, ist im Modell keine Rechnung, sondern
   die Wahl des Falls in `Ausmass`.
-* **VwGH 29. 9. 2005, 2003/11/0164** (ECLI:AT:VWGH:2005:2003110164.X01): Familienunterhalt und Wohnkostenbeihilfe gebühren nur
-  Personen, die Präsenz- oder Ausbildungsdienst leisten; der Rechtssatz stützt das auf § 1 Abs 1 und § 2 Abs 2 Z 3 und
-  ergänzend auf § 23 Abs 1, „der die Gewährung von
-  Familienunterhalt und Wohnkostenbeihilfe nur für die Dauer des dort näher bezeichneten Wehrdienstes vorsieht“ (der Wortlaut
+* **VwGH 29. 9. 2005, 2003/11/0164** (ECLI:AT:VWGH:2005:2003110164.X01): Familienunterhalt und Wohnkostenbeihilfe gebühren nur Personen, die Präsenz- oder Ausbildungsdienst leisten; der Rechtssatz stützt das auf § 1 Abs 1 und § 2 Abs 2 Z 3 und ergänzend auf § 23 Abs 1, »der die Gewährung von
+  Familienunterhalt und Wohnkostenbeihilfe nur für die Dauer des dort näher bezeichneten Wehrdienstes vorsieht« (der Wortlaut
   des § 23 Abs 1: „für die Dauer eines solchen Wehrdienstes“). Bestätigt den Wortlaut; Quelle, kein eigener Satz.
 
 ## Spannungen

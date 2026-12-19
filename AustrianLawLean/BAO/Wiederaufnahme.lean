@@ -31,34 +31,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage: `ris.py judikatur "BAO §303" --gericht Vwgh` (1 352 Treffer, die ersten zehn gelesen),
 `ris.py judikatur "BAO §303 Abs1 litb" --gericht Vwgh --text` (395 Treffer) und
 `ris.py judikatur "BAO §303 Abs1 lita" --gericht Vwgh --text` (35 Treffer).
-* **VwGH Ra 2024/13/0035** (ECLI:AT:VWGH:2026:RA2024130035.L01, Stammrechtssatz): „Nach ständiger
+* **VwGH Ra 2024/13/0035** (ECLI:AT:VWGH:2026:RA2024130035.L01, Stammrechtssatz): »Nach ständiger
   Rechtsprechung des Verwaltungsgerichtshofes ist es für die amtswegige Wiederaufnahme unmaßgeblich, ob
-  die neuen Tatsachen im Erstverfahren verschuldet oder unverschuldet nicht berücksichtigt worden sind.“
+  die neuen Tatsachen im Erstverfahren verschuldet oder unverschuldet nicht berücksichtigt worden sind.«
   Das Modell kennt daher bei der amtswegigen Wiederaufnahme kein Verschulden.
-* **VwGH 2007/15/0070** (ECLI:AT:VWGH:2009:2007150070.X01) zu lit a: Die gerichtlich strafbaren
-  Handlungen „müssen nicht durch ein strafgerichtliches Urteil festgestellt sein, aber die objektive und
-  subjektive Tatseite einer gerichtlich strafbaren Tat erfüllen“; ob ein Grund vorliegt, ist
+* **VwGH 2007/15/0070** (ECLI:AT:VWGH:2009:2007150070.X01) zu lit a: Die gerichtlich strafbaren Handlungen »müssen nicht durch ein strafgerichtliches Urteil festgestellt sein, aber die objektive und
+  subjektive Tatseite einer gerichtlich strafbaren Tat erfüllen«; ob ein Grund vorliegt, ist
   Aufrufer-Wahrheitswert (`Grund`).
-* **VwGH Ra 2024/13/0123** (ECLI:AT:VWGH:2026:RA2024130123.L05): Im Rechtsmittelverfahren über eine
-  amtswegige Wiederaufnahme sei das BFG „berechtigt (und verpflichtet), selbständig zu prüfen, ob die vom
+* **VwGH Ra 2024/13/0123** (ECLI:AT:VWGH:2026:RA2024130123.L05): Im Rechtsmittelverfahren über eine amtswegige Wiederaufnahme sei das BFG »berechtigt (und verpflichtet), selbständig zu prüfen, ob die vom
   Finanzamt behaupteten Tatsachen oder Beweismittel vorliegen und ob diese Tatsachen oder Beweismittel zu
-  einem anders lautenden Bescheid geführt hätten“ (Kausalität, `anderslautend`). Das Verfahren dort ist
+  einem anders lautenden Bescheid geführt hätten« (Kausalität, `anderslautend`). Das Verfahren dort ist
   nicht modelliert.
 * **VwGH 96/14/0176** (26. 4. 2000, JWR_1996140176_20000426X01) und **VwGH 2002/15/0017** (2. 3. 2006,
-  JWR_2002150017_20060302X02), Issue #40, teilweise: Beide Rechtssätze sprechen allgemein von den
-  Wiederaufnahmsgründen, nicht von einer Litera. 96/14/0176: „Die Wiederaufnahmsgründe müssen geeignet sein,
-  einen im Spruch anders lautenden Bescheid herbeizuführen.“ 2002/15/0017: „Nach § 303 Abs. 1 letzter
+  JWR_2002150017_20060302X02), Issue #40, teilweise: Beide Rechtssätze sprechen allgemein von den Wiederaufnahmsgründen, nicht von einer Litera. 96/14/0176 (`ECLI:AT:VWGH:2000:1996140176.X01`): »Die Wiederaufnahmsgründe müssen geeignet sein, einen im Spruch anders lautenden Bescheid herbeizuführen.« 2002/15/0017 (`ECLI:AT:VWGH:2006:2002150017.X02`): »Nach § 303 Abs. 1 letzter
   Halbsatz BAO führt ein - wenn auch tauglicher - Wiederaufnahmegrund nur dann zur Wiederaufnahme, wenn die
-  Kenntnis dieses Umstandes seinerzeit einen im Spruch anders lautenden Bescheid herbeigeführt hätte.“
+  Kenntnis dieses Umstandes seinerzeit einen im Spruch anders lautenden Bescheid herbeigeführt hätte.«
   Ein weiterer Rechtssatz zu 2002/15/0017 (X03) nennt lit b; ob 96/14/0176 lit a betraf, sagt der Rechtssatz
   nicht. Dass der letzte Halbsatz auch für lit a gilt, folgt daraus nur durch den
   allgemeinen Wortlaut, ausdrücklich ausgesprochen wird es nicht. Zum Verhältnis von Spruch und neuem
-  Sachbescheid: VwGH Ra 2024/13/0123 (JWR_2024130123_20261029L08): Die Voraussetzung ist „jedenfalls dann
+  Sachbescheid: VwGH Ra 2024/13/0123 (JWR_2024130123_20261029L08): Die Voraussetzung ist »jedenfalls dann
   nicht erfüllt, wenn der Spruch des neuen Sachbescheides … nicht anders lautet als der Spruch des im
-  abgeschlossenen Verfahren ergangenen Bescheides“ (Rechtssatz zu „§ 303 Abs. 1 BAO“, ohne Litera).
-* **VwGH 85/13/0050** (4. 6. 1986, JWR_1985130050_19860604X01) zu lit a, kein Kausalitätssatz: Das
-  „sonstwie erschlichen“ „setzt nicht die Strafbarkeit des Verhaltens voraus“ und kann „nur von der Partei
-  oder einem Dritten, nicht aber von dem Behördenorgan verwirklicht werden“.
+  abgeschlossenen Verfahren ergangenen Bescheides« (Rechtssatz zu „§ 303 Abs. 1 BAO“, ohne Litera).
+* **VwGH 85/13/0050** (4. 6. 1986, JWR_1985130050_19860604X01) zu lit a, kein Kausalitätssatz: Das „sonstwie erschlichen“ »setzt nicht die Strafbarkeit des Verhaltens voraus« und kann »nur von der Partei
+  oder einem Dritten, nicht aber von dem Behördenorgan verwirklicht werden«.
 * Ältere Rechtssätze (etwa VwGH 90/13/0071 von 1994) nennen einen „Abs. 4“ des § 303; die geltende Fassung
   hat nur die Abs 1 bis 3. Die Rechtsprechung zum Ermessen ist daher nicht übernommen.
 

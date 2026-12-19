@@ -42,7 +42,7 @@ Die Rechtssätze betreffen § 7; der Treffer zu § 24c ist derselbe Rechtssatz w
 * § 7 Abs 3 Z 2, OGH **RS0134872** (`ECLI:AT:OGH0002:2024:RS0134872`, 10ObS31/24t, 2024-07-09): »Die Regelung des § 7 Abs 3 Z 2 KBGG bezieht sich ausschließlich auf Nachweise von Untersuchungen, die rechtzeitig, dh innerhalb der in § 7 Abs 2 KBGG vorgesehenen Fristen, vorgenommen wurden.« Gelesen: siehe Spannungen (`nachbringenGenuegt`).
 * § 7 Abs 3 Z 1, OGH **RS0133739** (`ECLI:AT:OGH0002:2021:RS0133739`, 10ObS58/21h, 2022-04-20): »Die außerhalb der Zurechnungssphäre der Eltern liegenden Hinderungsgründe gemäß § 7 Abs 3 Z 1 KBGG müssen innerhalb der in § 7 Abs 2 KBGG angeführten Nachweisfrist zum Tragen kommen.« Gelesen: siehe Spannungen (`unverschuldet`).
 * § 7 Abs 2, OGH **RS0133136** (`ECLI:AT:OGH0002:2020:RS0133136`, 10ObS136/19a, 2021-05-19): »Besteht in einem anderen Mitgliedstaat ein vergleichbares System von Untersuchungen während der Schwangerschaft und der Geburt wie nach der österreichischen Mutter-Kind-Pass Verordnung 2002, schadet die Befolgung der nach dem vergleichbaren System erforderlichen Untersuchungen entsprechen der von Art« Gelesen: Unionsrecht (Tatbestandsgleichstellung, Verordnung (EG) 883/2004): vergleichbare Untersuchungen in einem anderen Mitgliedstaat; im Modell nicht abgebildet, die Vornahme der Untersuchungen ist Eingabe.
-Nicht übernommen: RS0130843 betrifft „beziehender Elternteil“ im früheren § 7 Abs 4 Z 1 und damit eine Bestimmung, die in der
+Nicht übernommen: RS0130843 betrifft »beziehender Elternteil« im früheren § 7 Abs 4 Z 1 und damit eine Bestimmung, die in der
 geltenden Fassung (Abs 4 über den elektronischen Nachweis) so nicht mehr steht.
 
 ## Spannungen

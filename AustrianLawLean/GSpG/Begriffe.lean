@@ -61,9 +61,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GSpG §1"`, `"GSpG §2"` (Vwgh, Vfgh, Justiz), 5. Dezember 2026.
-* **VwGH Ro 2025/12/0027 (ECLI:AT:VWGH:2026:RO2025120027.J01 und .J02):** „Die Frage, ob bei Spielen
+* **VwGH Ro 2025/12/0027 (ECLI:AT:VWGH:2026:RO2025120027.J01 und .J02):** »Die Frage, ob bei Spielen
   das Spielergebnis vorwiegend vom Zufall oder der Geschicklichkeit abhängt, unterliegt der
-  Beurteilung im Einzelfall“; haben Fähigkeiten und Zufall Einfluss, ist entscheidend, ob die
+  Beurteilung im Einzelfall«; haben Fähigkeiten und Zufall Einfluss, ist entscheidend, ob die
   abstrakte Steuerbarkeit kausaler Gegebenheiten rationale Gewinnerwartungen begründen kann. Das Modell
   nimmt deshalb „vorwiegend Zufall“ als Parameter (`Spiel.zufallVorwiegend`).
 * **VwGH Ra 2025/12/0008 (ECLI:AT:VWGH:2026:RA2025120008.L01):** Das vierte Tatbild des § 52 Abs 1 Z 1

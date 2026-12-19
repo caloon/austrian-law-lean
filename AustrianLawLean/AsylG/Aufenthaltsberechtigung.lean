@@ -116,10 +116,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AsylG 2005 §55" --gericht Vwgh` (423 Treffer, die ersten zehn gesichtet).
-* **VwGH Ra 2026/17/0023** (ECLI:AT:VWGH:2026:RA2026170023.L01, 8. Juli 2026), im Wortlaut: „Art. 8 MRK
+* **VwGH Ra 2026/17/0023** (ECLI:AT:VWGH:2026:RA2026170023.L01, 8. Juli 2026), im Wortlaut: »Art. 8 MRK
   gebietet es wegen der Möglichkeit, einen Aufenthaltstitel nach § 55 AsylG 2005 zu beantragen, nicht,
   Aufenthaltstitel in besonders berücksichtigungswürdigen Fällen gemäß § 56 AsylG 2005 trotz des
-  Vorliegens des Versagungsgrundes gemäß § 60 Abs. 1 Z 1 AsylG 2005 zu erteilen“. Der Versagungsgrund
+  Vorliegens des Versagungsgrundes gemäß § 60 Abs. 1 Z 1 AsylG 2005 zu erteilen«. Der Versagungsgrund
   des § 60 ist hier nicht modelliert.
 * **VwGH Ra 2026/17/0049** (ECLI:AT:VWGH:2026:RA2026170049.L01, 14. Juli 2026): Bei einer Beschwerde
   gegen die Zurückweisung nach § 58 Abs 10 ist die „Sache“ des Beschwerdeverfahrens auf die

@@ -70,9 +70,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "LAG" --gericht Justiz --text` (20 Treffer, alle zum LAG 1984 oder zu den früheren Landarbeitsordnungen; zum
 LAG 2021 selbst gibt es im RIS am 9. 12. 2026 unter `LAG 2021 §…` keinen Treffer).
-* **OGH RS0133121** (`ECLI:AT:OGH0002:2020:RS0133121`, 9ObA115/19f): „Die Arbeitszeit- und Überstundenregelungen des LAG 1984 bzw der
+* **OGH RS0133121** (`ECLI:AT:OGH0002:2020:RS0133121`, 9ObA115/19f): »Die Arbeitszeit- und Überstundenregelungen des LAG 1984 bzw der
   LAO 2000 für das Land Tirol sind unter den Kompetenztatbestand des „Angestelltenschutzes“ nach Art 12 Abs 1 Z 6 B-VG
-  subsumierbar.“ Das betrifft die Fassung vor der B-VG-Novelle BGBl I 2019/14 (1. 1. 2020); es erklärt, warum diese Regeln früher
+  subsumierbar.« Das betrifft die Fassung vor der B-VG-Novelle BGBl I 2019/14 (1. 1. 2020); es erklärt, warum diese Regeln früher
   Ausführungsgesetzen überlassen waren, und sagt nichts über die Auslegung der §§ 153 ff LAG 2021.
 Abgefragt beim VwGH: `ris.py judikatur "LAG 2021" --gericht Vwgh` (7 Treffer am 9. 12. 2026): alle betreffen den Geltungsbereich (§ 4 Abs 1, einmal auch
 § 276 LAG 2021) im Zusammenhang mit der Sozialversicherung nach dem BSVG, keiner die Arbeitszeit; nicht modelliert.

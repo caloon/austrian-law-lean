@@ -50,9 +50,9 @@ Satz 1 und 2 ist nicht Teil des Modells.)
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KHVG §9" --gericht Justiz` und `"KHVG §7"` (OGH).
-* **OGH RS0114799** (Auszug): „Die Betragsgrenzen [...] (§7 Abs 1 KHVG 1994) sind absolute Obergrenzen
+* **OGH RS0114799** (Auszug): »Die Betragsgrenzen [...] (§7 Abs 1 KHVG 1994) sind absolute Obergrenzen
   der Leistungsfreiheit. Eine Reduktion der vereinbarten
-  Höchstversicherungssumme bzw der Mindestversicherungssumme ist nicht möglich.“ (Gehört zu § 7, siehe
+  Höchstversicherungssumme bzw der Mindestversicherungssumme ist nicht möglich.« (Gehört zu § 7, siehe
   `KHVG/Obliegenheit.lean`.)
 
 ## Befunde

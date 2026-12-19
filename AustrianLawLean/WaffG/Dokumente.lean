@@ -100,14 +100,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "WaffG §21" --gericht Vwgh --text` (die ersten zehn Treffer gesichtet).
-* **VwGH Ra 2025/03/0051** (ECLI:AT:VWGH:2026:RA2025030051.L01): „§ 22 Abs. 2 Z 2 bis 4 WaffG normiert
-  einen ex lege Bedarf zum Führen von Schusswaffen der Kategorie B für die dort genannten
-  Berufsgruppen.“ Ehemalige Organe des öffentlichen Sicherheitsdienstes könnten sich „nicht mehr auf
-  den ex lege Bedarf gemäß § 22 Abs. 2 Z 2 WaffG berufen“. Im Modell zählt die Berufsgruppe nur, wenn
+* **VwGH Ra 2025/03/0051** (ECLI:AT:VWGH:2026:RA2025030051.L01): »§ 22 Abs. 2 Z 2 bis 4 WaffG normiert einen ex lege Bedarf zum Führen von Schusswaffen der Kategorie B für die dort genannten Berufsgruppen.« Ehemalige Organe des öffentlichen Sicherheitsdienstes könnten sich »nicht mehr auf
+  den ex lege Bedarf gemäß § 22 Abs. 2 Z 2 WaffG berufen«. Im Modell zählt die Berufsgruppe nur, wenn
   sie noch ausgeübt wird (`berufsgruppe`).
-* **VwGH Ra 2025/03/0051** (ECLI:AT:VWGH:2026:RA2025030051.L02): „Das Erlöschen der Berechtigung zum
+* **VwGH Ra 2025/03/0051** (ECLI:AT:VWGH:2026:RA2025030051.L02): »Das Erlöschen der Berechtigung zum
   Führen erfolgt bei Eintritt der im Beschränkungsvermerk festgelegten Voraussetzungen von Gesetzes
-  wegen.“ Das Modell lässt die Führensbefugnis bei Wegfall der Tätigkeit ohne weiteren Bescheid
+  wegen.« Das Modell lässt die Führensbefugnis bei Wegfall der Tätigkeit ohne weiteren Bescheid
   entfallen (`umfang`).
 
 ## Befunde

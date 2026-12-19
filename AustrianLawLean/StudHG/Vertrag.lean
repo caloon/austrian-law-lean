@@ -52,8 +52,8 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein Treffer; beim VwGH und VfGH je 0 Treffer.
-**OGH RS0133964** (4 Ob 191/21y, 23. 2. 2022, ECLI:AT:OGH0002:2022:RS0133964, Norm StudHG § 12): „Auch im Bereich des StudHG findet
-§ 1117 ABGB Anwendung.“ Der Rechtssatz sagt nur das; der Entscheidungstext wurde nicht gelesen. Das Modell bildet § 1117 ABGB
+**OGH RS0133964** (4 Ob 191/21y, 23. 2. 2022, ECLI:AT:OGH0002:2022:RS0133964, Norm StudHG § 12): »Auch im Bereich des StudHG findet
+§ 1117 ABGB Anwendung.« Der Rechtssatz sagt nur das; der Entscheidungstext wurde nicht gelesen. Das Modell bildet § 1117 ABGB
 (Auflösung aus wichtigem Grund) nicht ab; die Definitionen unten betreffen allein § 12 StudHG und lassen eine Auflösung nach
 § 1117 ABGB daneben offen (siehe „Nicht modelliert“). Ein Rechtsprechungssatz in Lean entsteht daraus nicht, weil der Rechtssatz
 über sein eigenes Wort hinaus nichts festlegt.

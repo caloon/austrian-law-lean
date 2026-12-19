@@ -29,8 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BewHG"`, `"BewHG §2"`, `"BewHG §12"`, `"BewHG §17"` und `"BewHG §22"` (Justiz; zu §§ 17 und 22 keine Treffer). Für das Modell kommt nichts darauf an; erwähnt:
-* **RS0052912 (OGH 16Os41/89, 24.11.1989, zu §§ 2, 12 BewHG):** „Sowohl die hauptamtlich tätigen (§ 2 BewHG) als auch die ehrenamtlich tätigen (§ 12 BewHG) Bewährungshelfer sind in Ausübung ihres Amtes
-  Beamte im Sinne des § 74 Z 4 zweite Alternative StGB.“
+* **RS0052912 (OGH 16Os41/89, 24.11.1989, zu §§ 2, 12 BewHG):** »Sowohl die hauptamtlich tätigen (§ 2 BewHG) als auch die ehrenamtlich tätigen (§ 12 BewHG) Bewährungshelfer sind in Ausübung ihres Amtes
+  Beamte im Sinne des § 74 Z 4 zweite Alternative StGB.«
 
 ## Befunde
 

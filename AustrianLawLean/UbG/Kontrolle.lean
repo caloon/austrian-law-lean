@@ -29,12 +29,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UbG §19" --gericht Justiz --text` (10 Treffer, alle gelesen) und `"UbG §30"` (4 Treffer).
-* **OGH RS0131695** (ECLI:AT:OGH0002:2017:RS0131695): „§ 19 UbG ist dahin zu verstehen, dass eine Kenntnisnahme des Gerichts von einem nach Ende der Amtsstunden eingelangten und nicht sogleich
-  geschäftsordnungsgemäß behandelten Schriftstück erst am nächstfolgenden Werktag eintritt, an dem die geschäftsordnungsgemäße Behandlung stattzufinden hat.“ Das Modell folgt dem
+* **OGH RS0131695** (ECLI:AT:OGH0002:2017:RS0131695): »§ 19 UbG ist dahin zu verstehen, dass eine Kenntnisnahme des Gerichts von einem nach Ende der Amtsstunden eingelangten und nicht sogleich
+  geschäftsordnungsgemäß behandelten Schriftstück erst am nächstfolgenden Werktag eintritt, an dem die geschäftsordnungsgemäße Behandlung stattzufinden hat.« Das Modell folgt dem
   (`kenntnisTag`); es ist ein Rechtsprechungssatz, der über den Wortlaut „ab Kenntnis“ hinausgeht.
-* **OGH RS0075790** (ECLI:AT:OGH0002:1992:RS0075790): „Das Verfahren zur Überprüfung der Zulässigkeit der Unterbringung ist von Amts wegen einzuleiten, unabhängig davon, von wem das Gericht von einer
-  Unterbringung erfahren hat (EvBl 1992/101).“
-* **OGH RS0075954** (ECLI:AT:OGH0002:1995:RS0075954): „Keine Beschwer des Abteilungsleiters nach Aufhebung der Unterbringung auch im Falle einer Rekurserhebung gemäß § 20 Abs 2 UbG.“ Im Modell
+* **OGH RS0075790** (ECLI:AT:OGH0002:1992:RS0075790): »Das Verfahren zur Überprüfung der Zulässigkeit der Unterbringung ist von Amts wegen einzuleiten, unabhängig davon, von wem das Gericht von einer
+  Unterbringung erfahren hat (EvBl 1992/101).«
+* **OGH RS0075954** (ECLI:AT:OGH0002:1995:RS0075954): »Keine Beschwer des Abteilungsleiters nach Aufhebung der Unterbringung auch im Falle einer Rekurserhebung gemäß § 20 Abs 2 UbG.« Im Modell
   ist der Rekurs des Abteilungsleiters nur gegen einen Beschluss möglich, der die Unterbringung für unzulässig erklärt; ob die Unterbringung schon aufgehoben ist, kennt es nicht.
 
 ## Befunde

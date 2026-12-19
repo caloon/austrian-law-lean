@@ -55,16 +55,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EisbKrV 2012 §99" --gericht Vwgh --text` (3 Treffer, alle gelesen) und `"EisbKrV 2012 §97"` (null Treffer).
-* **VwGH Ra 2022/03/0229** (ECLI:AT:VWGH:2023:RA2022030229.L01), im Wortlaut: „Ein Straßenbenützer ist grundsätzlich verpflichtet, sein
+* **VwGH Ra 2022/03/0229** (ECLI:AT:VWGH:2023:RA2022030229.L01), im Wortlaut: »Ein Straßenbenützer ist grundsätzlich verpflichtet, sein
   Fahrzeug bereits beim erstmaligen Ertönen eines akustischen oder Aufleuchten eines optischen Zeichens vor den Schranken anzuhalten. Dies
   setzt jedoch voraus, dass es dem Fahrzeuglenker auch möglich ist, vom Zeitpunkt des Beginns des Signals aus gerechnet, sein Fahrzeug noch vor
-  den Schranken zum Stillstand zu bringen.“ Der Satz reicht weiter als § 99 Abs 1 Satz 2 (bei Gelb weiterfahren, wenn Anhalten nicht mehr
+  den Schranken zum Stillstand zu bringen.« Der Satz reicht weiter als § 99 Abs 1 Satz 2 (bei Gelb weiterfahren, wenn Anhalten nicht mehr
   möglich): Er spricht vom ersten Zeichen vor den Schranken. `gebot` folgt dem Wortlaut (nur das gelbe Licht); `gebotNachRechtsprechung` wendet den Rechtssatz auf das erste Signal
   an (Lesart, welche Zeichen er erfasst: Annahme 6). Wer bei Rot oder rot blinkendem Licht nicht mehr anhalten kann, hat nach diesem Rechtssatz die Kreuzung zu übersetzen; die
   Aussage „bei Rot immer anhalten“ gilt also nur nach dem Wortlaut.
-* **VwGH Ra 2018/03/0098** (ECLI:AT:VWGH:2018:RA2018030098.L02), im Wortlaut: „Hat der Lenker eines Kraftfahrzeuges an einer durch Lichtzeichen
+* **VwGH Ra 2018/03/0098** (ECLI:AT:VWGH:2018:RA2018030098.L02), im Wortlaut: »Hat der Lenker eines Kraftfahrzeuges an einer durch Lichtzeichen
   mit Schranken gesicherten Eisenbahnkreuzung trotz rot blinkenden Lichts nicht angehalten, liegt schon die erste Voraussetzung für die
-  Anwendung des § 45 Abs. 1 Z 4 VStG, nämlich eine geringe Bedeutung des strafrechtlich geschützten Rechtsgutes nicht vor.“ (zur Strafnorm in
+  Anwendung des § 45 Abs. 1 Z 4 VStG, nämlich eine geringe Bedeutung des strafrechtlich geschützten Rechtsgutes nicht vor.« (zur Strafnorm in
   der damaligen Fassung, § 162 Abs 3 EisenbahnG 1957; heute § 225 Abs 3, siehe `EisbG.Strafen`).
 
 ## Befunde

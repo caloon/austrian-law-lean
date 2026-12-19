@@ -120,7 +120,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "KFG 1967 §48a" --gericht Vwgh --text` (10 Treffer, alle gelesen),
 `"KFG 1967 §49"` (44 Treffer, die zehn neuesten gelesen; sie betreffen Strafzumessung und Lesbarkeit
 der Tafel, nichts zu den hier modellierten Regeln). Wortlaut:
-* VwGH Ro 2023/11/0016 (17. Dezember 2024, `ECLI:AT:VWGH:2024:RO2023110016.J02`): „Der nicht
+* VwGH Ro 2023/11/0016 (17. Dezember 2024, `ECLI:AT:VWGH:2024:RO2023110016.J02`): »Der nicht
   behördenbezogene Teil eines Kennzeichens (Vormerkzeichen), der gemäß § 48a Abs. 1 KFG 1967 das
   Wunschkennzeichen ausmacht, hat gemäß § 48 Abs. 4 erster Satz KFG 1967 aus lateinischen Buchstaben
   und arabischen Ziffern zu bestehen, wobei § 26 Abs. 6 Z 3 lit. d der
@@ -128,7 +128,7 @@ der Tafel, nichts zu den hier modellierten Regeln). Wortlaut:
   mindestens einen Buchstaben und mindestens eine Ziffer enthalten muss. Wunschkennzeichen, die
   ausschließlich aus lateinischen Buchstaben (oder einer Buchstabenkombination) oder ausschließlich
   aus arabischen Ziffern (oder einer Ziffernkombination) bestehen, sind damit gesetzlich
-  ausgeschlossen.“ Das bestätigt die Verordnung (`formRichtig`).
+  ausgeschlossen.« Das bestätigt die Verordnung (`formRichtig`).
 * Ebenda `.J01`: Eine im damaligen Erlass des Verkehrsministers „genannte Buchstaben- oder
   Buchstaben-Ziffernkombination (in Kombination mit der Behördenbezeichnung) ist jedenfalls als
   anstößig iSd. § 48a Abs. 2 lit. d KFG 1967 zu qualifizieren, und zwar unabhängig von der Motivation

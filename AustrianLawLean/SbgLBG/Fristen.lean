@@ -38,7 +38,7 @@ anzuwenden.“ Die Regel gilt also auch für die Einäscherung (nicht eigens mod
 
 ## Rechtsprechung
 
-Abgefragt am 14. Dezember 2026 (Lvwg und Vwgh, Suchworte „Leichen- und Bestattungsgesetz“ und „Erdbestattung“): Kein
+Abgefragt am 14. Dezember 2026 (Lvwg und Vwgh, Suchworte ‚Leichen- und Bestattungsgesetz‘ und ‚Erdbestattung‘): Kein
 Treffer des Lvwg betrifft Salzburg. Der VwGH 2003/11/0191 vom 21. November 2006 (ECLI:AT:VWGH:2006:2003110191.X00)
 betrifft eine Enteignung nach § 27, nicht § 19 oder § 20. Die Regel des § 19 Abs 3 (48 bis 96 Stunden) ist deshalb nach dem Wortlaut gelesen.
 

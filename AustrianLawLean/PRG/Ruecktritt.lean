@@ -42,13 +42,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "PRG §10" --gericht Justiz` (6 Treffer):
-* **RS0135290** (OGH 4 Ob 189/24h, zu § 10 Abs 2): „Ob und ab welchem Zeitpunkt die Umstände am
+* **RS0135290** (OGH 4 Ob 189/24h, zu § 10 Abs 2): »Ob und ab welchem Zeitpunkt die Umstände am
   Reiseort ein Rücktrittsrecht der Reisenden nach § 10 Abs 2 PRG rechtfertigen, ist eine klassische
   Einzelfallbeurteilung. […] Je längerfristig mit Folgen der besonderen Ereignisse offenkundig zu
-  rechnen ist, desto früher ist auch ein Rücktritt möglich.“ Darum sind die Umstände und die erhebliche
+  rechnen ist, desto früher ist auch ein Rücktritt möglich.« Darum sind die Umstände und die erhebliche
   Beeinträchtigung als Parameter eingebaut (`umstaende`, `erheblichBeeintraechtigt`).
-* **RS0135289** (OGH 4 Ob 189/24h): Der Verbraucher kann nach § 10 Abs 2 PRG zurücktreten, wenn ein
-  „normal informierter, angemessen aufmerksamer und verständiger Durchschnittsreisender“ im Zeitpunkt
+* **RS0135289** (OGH 4 Ob 189/24h): Der Verbraucher kann nach § 10 Abs 2 PRG zurücktreten, wenn ein »normal informierter, angemessen aufmerksamer und verständiger Durchschnittsreisender« im Zeitpunkt
   der Rücktrittserklärung vernünftigerweise annehmen könne, dass diese Umstände die Durchführung seiner
   Pauschalreise oder die Beförderung von Personen an den Bestimmungsort wahrscheinlich erheblich
   beeinträchtigen würden. Dieser Maßstab ist Teil des Parameters `erheblichBeeintraechtigt`; das Modell

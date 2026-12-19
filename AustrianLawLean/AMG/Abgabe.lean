@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AMG §59" --gericht Vwgh` (5 Treffer, 9. Dezember 2026). Die Rechtssätze betreffen die Abgrenzungsverordnung 1995 (Abgabe durch Drogisten) und das Verwaltungsstrafrecht, nicht die hier
-modellierte Regel (Beispiel: VwGH 99/10/0127, ECLI:AT:VWGH:1999:1999100127.X01: „Andere Arzneimittel unterliegen nicht der AbgrenzungsV 1995.“, zur früheren Verordnung auf Grund des § 59 Abs 3). Das Modell führt die
+modellierte Regel (Beispiel: VwGH 99/10/0127, ECLI:AT:VWGH:1999:1999100127.X01: »Andere Arzneimittel unterliegen nicht der AbgrenzungsV 1995.«, zur früheren Verordnung auf Grund des § 59 Abs 3). Das Modell führt die
 Freigabe für Drogisten als Parameter (`drogistenfreigabe`).
 
 ## Annahmen (Lesart)

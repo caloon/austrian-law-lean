@@ -54,42 +54,22 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Alle Zitate sind aus dem RIS gelesen.
 
 * **Bannmeile: unmittelbar kraft Gesetzes verboten, Messung.** VfGH 30. 11. 1995, B1495/94 (VfSlg 14365/1995,
-  Rechtssatz `JFR_10048870_94B01495_01`): „Aus dem Wortlaut und dem Sinn des §7 VersammlungsG geht hervor, daß die
-  darin erwähnten Versammlungen unmittelbar kraft Gesetzes verboten sind. Dieser Gesetzesinhalt steht in
-  Einklang mit Art11 Abs2 EMRK.“ Die 300-m-Zone sei nicht vom Mittelpunkt des Sitzungssaales zu messen:
-  „unter dem "Sitz" der gesetzgebenden Körperschaft das Gebäude, in dem diese tagt, zu verstehen. Die
+  Rechtssatz `JFR_10048870_94B01495_01`): »Aus dem Wortlaut und dem Sinn des §7 VersammlungsG geht hervor, daß die darin erwähnten Versammlungen unmittelbar kraft Gesetzes verboten sind. Dieser Gesetzesinhalt steht in Einklang mit Art11 Abs2 EMRK.« Die 300-m-Zone sei nicht vom Mittelpunkt des Sitzungssaales zu messen: »unter dem "Sitz" der gesetzgebenden Körperschaft das Gebäude, in dem diese tagt, zu verstehen. Die
   300-Meter-Zone ist von der Außengrenze des Gebäudes zu messen. Die Behörde hat jede Versammlung, die entgegen
   dem §7 VersammlungsG innerhalb der 300-Meter-Zone veranstaltet wird, aufzulösen, ohne daß weitere Gründe für
-  diese Verfügung hinzutreten müssen.“
+  diese Verfügung hinzutreten müssen.«
 * **Bannmeile: „versammelt ist“ und die Mittagspause.** VfGH 4. 3. 2026, E102/2025 (ECLI:AT:VFGH:2026:E102.2025,
-  Rechtssatz `JFR_20260304_25E00102_01`): „Der Wortlaut des §7 VersG ("während […] versammelt ist") bezieht sich
-  nicht auf das tatsächliche Beisammensein der Abgeordneten, sondern umfasst – indem er auf die gesetzgebende
-  Körperschaft […] abstellt – den gesamten Tätigkeitszeitraum, innerhalb dessen die Abgeordneten zur Wahrnehmung
-  ihrer Aufgaben zusammengetreten sind. Die Zeitspanne der Unterbrechung einer Sitzung der gesetzgebenden
-  Körperschaft zur Abhaltung einer Mittagspause ist daher von §7 VersG erfasst.“ Und: „Nach §7 VersG verbotene
-  Versammlungen sind "absolut unstatthaft" und von der Behörde ohne Hinzutreten weiterer Gründe aufzulösen.“
-  Die Regelung „dient […] dem Schutz der Funktionsfähigkeit der gesetzgebenden Organe und steht im Einklang mit
-  Art11 Abs2 EMRK“. Zum Praxisfall siehe `Praxisfaelle/Bannmeile.lean`.
-* **Schutzbereich.** VfGH 17. 6. 2019, G271/2018 (Rechtssatz `JFR_20190617_18G00271_01`): § 7a statuiere „im
-  Gegensatz zum absoluten Höchstumfang von 150 Metern gemäß §7a Abs2 zweiter Satz VersG […] keinen absolut
-  geltenden Mindestumfang, sondern trifft eine Regelung für die Fälle, in denen die Versammlungsbehörde von der
-  ausdrücklichen Festlegung eines anderen Schutzbereichs abgesehen oder einen Schutzbereich noch nicht festgelegt
-  hat bzw nicht festlegen konnte“; die Behörde sei nicht entbunden zu überprüfen, welcher Schutzbereich
-  „angemessen und auch erforderlich ist“. Das Verbot im Schutzbereich „einer rechtmäßigen - also dem
-  Versammlungsgesetz entsprechend angezeigten - Versammlung“ sei im Einzelfall zu ermitteln; bei ausdrücklicher
-  Festlegung „kann dieser null bis 150 Meter um die Versammlung betragen“. Und: „Dass nicht angezeigte
-  (Spontan-)Versammlungen vorerst von Gesetzes wegen einen Schutzbereich von 50 Metern im Umkreis um die
-  Versammelten hinzunehmen haben“, sei nicht unverhältnismäßig; die Behörde habe sich „innerhalb angemessener
+  Rechtssatz `JFR_20260304_25E00102_01`): »Der Wortlaut des §7 VersG ("während […] versammelt ist") bezieht sich nicht auf das tatsächliche Beisammensein der Abgeordneten, sondern umfasst – indem er auf die gesetzgebende Körperschaft […] abstellt – den gesamten Tätigkeitszeitraum, innerhalb dessen die Abgeordneten zur Wahrnehmung ihrer Aufgaben zusammengetreten sind. Die Zeitspanne der Unterbrechung einer Sitzung der gesetzgebenden Körperschaft zur Abhaltung einer Mittagspause ist daher von §7 VersG erfasst.« Und: »Nach §7 VersG verbotene Versammlungen sind "absolut unstatthaft" und von der Behörde ohne Hinzutreten weiterer Gründe aufzulösen.« Die Regelung »dient […] dem Schutz der Funktionsfähigkeit der gesetzgebenden Organe und steht im Einklang mit
+  Art11 Abs2 EMRK«. Zum Praxisfall siehe `Praxisfaelle/Bannmeile.lean`.
+* **Schutzbereich.** VfGH 17. 6. 2019, G271/2018 (Rechtssatz `JFR_20190617_18G00271_01`): § 7a statuiere »im Gegensatz zum absoluten Höchstumfang von 150 Metern gemäß §7a Abs2 zweiter Satz VersG […] keinen absolut geltenden Mindestumfang, sondern trifft eine Regelung für die Fälle, in denen die Versammlungsbehörde von der ausdrücklichen Festlegung eines anderen Schutzbereichs abgesehen oder einen Schutzbereich noch nicht festgelegt hat bzw nicht festlegen konnte«; die Behörde sei nicht entbunden zu überprüfen, welcher Schutzbereich »angemessen und auch erforderlich ist«. Das Verbot im Schutzbereich »einer rechtmäßigen - also dem Versammlungsgesetz entsprechend angezeigten - Versammlung« sei im Einzelfall zu ermitteln; bei ausdrücklicher Festlegung »kann dieser null bis 150 Meter um die Versammlung betragen«. Und: »Dass nicht angezeigte (Spontan-)Versammlungen vorerst von Gesetzes wegen einen Schutzbereich von 50 Metern im Umkreis um die Versammelten hinzunehmen haben«, sei nicht unverhältnismäßig; die Behörde habe sich »innerhalb angemessener
   Zeit einen Überblick über die konkreten Umstände zu verschaffen und gegebenenfalls einen anderen Schutzbereich
-  ausdrücklich festzulegen“. Ebenso VfGH 14. 6. 2018, G19/2018 (Rechtssatz `JFR_20180614_18G00019_01`): „eine
+  ausdrücklich festzulegen«. Ebenso VfGH 14. 6. 2018, G19/2018 (Rechtssatz `JFR_20180614_18G00019_01`): »eine
   rechtmäßige Versammlung gemäß Abs1 leg cit kann mit Blick auf Abs3 leg cit innerhalb dieser 50 Meter niemals
-  stattfinden.“ Ob eine nicht angezeigte Spontanversammlung selbst „rechtmäßig“ im Sinn des Abs 1 ist und
+  stattfinden.« Ob eine nicht angezeigte Spontanversammlung selbst „rechtmäßig“ im Sinn des Abs 1 ist und
   deshalb einen Schutzbereich hat, sagt G271/2018 nicht ausdrücklich; das Modell lässt es offen
   (`rechtmaessigeVersammlung`).
-* **Ausländischer Veranstalter.** VfGH 9. 3. 2001, B333/99 (Rechtssatz `JFR_09989691_99B00333_01`): Der
-  Schweizer Staatsangehörige „vermag sich auf die Verfassungsbestimmung des Art12 StGG nicht zu berufen. Für
-  ihn kommt Art11 EMRK zum Tragen.“ Die Behörde hätte „im Wissen um die Staatsangehörigkeit des Veranstalters
-  (Leiters) über die Versammlungsanzeige im vorliegenden Fall bescheidmäßig entscheiden müssen“. Zum Verhältnis
+* **Ausländischer Veranstalter.** VfGH 9. 3. 2001, B333/99 (Rechtssatz `JFR_09989691_99B00333_01`): Der Schweizer Staatsangehörige »vermag sich auf die Verfassungsbestimmung des Art12 StGG nicht zu berufen. Für ihn kommt Art11 EMRK zum Tragen.« Die Behörde hätte »im Wissen um die Staatsangehörigkeit des Veranstalters
+  (Leiters) über die Versammlungsanzeige im vorliegenden Fall bescheidmäßig entscheiden müssen«. Zum Verhältnis
   von § 8 zu Art 11 EMRK und zu Art 16 EMRK siehe `StGG/Art12.lean`.
 
 ## Spannungen

@@ -30,14 +30,14 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Alle Zitate sind aus dem RIS gelesen (Abfrage `ris.py judikatur "StGG Art17" --gericht Vfgh`).
 
-* **Häuslicher Unterricht und Schulpflicht.** VfGH G377/2018 (6. 3. 2019, ECLI:AT:VFGH:2019:G377.2018): „Die Freiheit des häuslichen Unterrichts beschränkt nicht
+* **Häuslicher Unterricht und Schulpflicht.** VfGH G377/2018 (6. 3. 2019, ECLI:AT:VFGH:2019:G377.2018): »Die Freiheit des häuslichen Unterrichts beschränkt nicht
   die in Art14 Abs7a B-VG verankerte Schulpflicht und kann daher entsprechenden Regelungen, die der Sicherung des Ausbildungserfolges von
   schulpflichtigen Schülerinnen und Schülern dienen, nicht entgegengehalten werden. Art17 Abs3 StGG garantiert also nicht die Möglichkeit, die
-  Schulpflicht durch häuslichen Unterricht zu erfüllen.“ Ebenso VfGH E2766/2022 (29. 11. 2022, ECLI:AT:VFGH:2022:E2766.2022): „Art17 Abs3 StGG garantiert nicht
-  die Möglichkeit, die Schulpflicht durch häuslichen Unterricht zu erfüllen.“
-* **Schulen und häuslicher Unterricht sind nicht gleich.** VfGH E1993/2014 (10. 3. 2015, ECLI:AT:VFGH:2015:E1993.2014): „Eine grundlegende
+  Schulpflicht durch häuslichen Unterricht zu erfüllen.« Ebenso VfGH E2766/2022 (29. 11. 2022, ECLI:AT:VFGH:2022:E2766.2022): »Art17 Abs3 StGG garantiert nicht
+  die Möglichkeit, die Schulpflicht durch häuslichen Unterricht zu erfüllen.«
+* **Schulen und häuslicher Unterricht sind nicht gleich.** VfGH E1993/2014 (10. 3. 2015, ECLI:AT:VFGH:2015:E1993.2014): »Eine grundlegende
   Unterscheidung zwischen diesen Arten der Ausbildung ist schon durch Art17 StGG gegeben, der in den Abs2, Abs3 und Abs5 Schulen und
-  häuslichen Unterricht gerade nicht gleich regelt.“
+  häuslichen Unterricht gerade nicht gleich regelt.«
 * **Öffentlichkeitsrecht.** VfGH B178/64 (27. 9. 1965, ECLI:AT:VFGH:1965:B178.1965): „Das Öffentlichkeitsrecht einer Privatschule läßt sich nicht aus Art. 17 StGG ableiten.“
 
 ## Befunde

@@ -71,22 +71,18 @@ sowie `"TilgG 1972 §4"` bei `Vwgh` (11 Treffer, Staatsbürgerschaft und Fremden
 5. Dezember 2026 nachgetragen). Beim OGH gibt es zu §§ 3 und 4 TilgG 1972 keine Rechtssätze; die
 gefundenen (RS0075942, RS0075944, RS0075946 u. a.) betreffen das Tilgungsgesetz 1951 und werden hier
 nicht verwendet. Beim VwGH steht im Wortlaut des Rechtssatzes (VwGH 19. 2. 2004, 2000/20/0396,
-ECLI:AT:VWGH:2004:2000200396.X03, Waffenpass, mehrere Verurteilungen): „die gemeinsame Tilgung all
-dieser Verurteilungen zufolge § 4 Abs. 2 Tilgungsgesetz jedenfalls nicht vor dem Ablauf jener
-Einzelfrist eintritt, die am spätesten enden würde“; maßgeblich sei der Ablauf der Tilgungsfrist der
-jüngsten Verurteilung, die „mit dem Vollzug dieser Verurteilung […] begann“. Das stützt
+ECLI:AT:VWGH:2004:2000200396.X03, Waffenpass, mehrere Verurteilungen): »die gemeinsame Tilgung all dieser Verurteilungen zufolge § 4 Abs. 2 Tilgungsgesetz jedenfalls nicht vor dem Ablauf jener Einzelfrist eintritt, die am spätesten enden würde«; maßgeblich sei der Ablauf der Tilgungsfrist der jüngsten Verurteilung, die »mit dem Vollzug dieser Verurteilung […] begann«. Das stützt
 `fristLange_ueber_einzel` und die Annahme 4 (Anwendung auf einen Einzelfall; keine Aussage zum
 Beginn, wenn eine frühere Verurteilung später vollzogen ist). Zum Beginn bei mehreren Verurteilungen
-steht im Rechtssatz RS0126445 (OGH 10. 11. 2010, 15 Os 105/10w, Verurteilungen im Verhältnis des
-§ 31 StGB, § 4 Abs 5 TilgG): Das Gesetz „setzt […] den Beginn der Tilgungsfrist einheitlich mit dem
+steht im Rechtssatz RS0126445 (OGH 10. 11. 2010, 15 Os 105/10w, Verurteilungen im Verhältnis des § 31 StGB, § 4 Abs 5 TilgG): Das Gesetz »setzt […] den Beginn der Tilgungsfrist einheitlich mit dem
 Zeitpunkt fest, zu dem alle Freiheits- oder Geldstrafen und die mit Freiheitsentzug verbundenen
 vorbeugenden Maßnahmen vollzogen sind, als vollzogen gelten, nachgesehen worden sind oder nicht mehr
-vollzogen werden dürfen (§ 2 Abs 1 TilgG)“. Das ist eine **Analogie** für Annahme 4: Die Entscheidung
+vollzogen werden dürfen (§ 2 Abs 1 TilgG)«. Das ist eine **Analogie** für Annahme 4: Die Entscheidung
 betrifft eine Zusatzstrafe nach § 31 StGB (spätere Verurteilung auch später vollzogen), nicht den Fall
 des § 4 Abs 1, dass die frühere Verurteilung später vollzogen wird (Issue 74, offen).
 Abgefragt (Issue #74, Stand 10. 12. 2026): RIS-OGD Judikatur bei Vwgh zu „TilgG 1972 §2“ (9 Treffer) und
-„TilgG 1972 §4“ (11 Treffer, Rechtssätze mit Text gelesen) sowie Volltextsuche „Tilgungsgesetz“ (Vwgh 13,
-Justiz 1 Treffer) und „Tilgungsfrist“ (Vwgh 34, Justiz 18 Rechtssätze); kein Rechtssatz betrifft den Fall,
+„TilgG 1972 §4“ (11 Treffer, Rechtssätze mit Text gelesen) sowie Volltextsuche ‚Tilgungsgesetz‘ (Vwgh 13,
+Justiz 1 Treffer) und ‚Tilgungsfrist‘ (Vwgh 34, Justiz 18 Rechtssätze); kein Rechtssatz betrifft den Fall,
 dass die frühere Verurteilung später vollzogen wird. In VwGH 2000/20/0396 (RS X03) beginnt die
 Frist mit dem Vollzug der jüngsten Verurteilung (7. 3. 1997), die älteste stammt von 1988; die Entscheidung
 sagt aber nicht, dass der Beginn der späteste ist, wenn die ältere später endet. Das Beispiel

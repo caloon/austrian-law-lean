@@ -29,8 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ApG §10" --gericht Vwgh` (im RIS heißt das Gesetz „ApG 1907“), 9. Dezember 2026.
-* **VwGH, Ra 2024/10/0145** (22. April 2026), ECLI:AT:VWGH:2026:RA2024100145.L01 (Stammrechtssatz, GRS wie 2005/10/0049), zu § 10 Abs 2 Z 3, Abs 4 und 5: „Die Behörde hat somit festzustellen, wie viele der ständigen Einwohner im Umkreis von 4 km um die Betriebsstätte der bestehenden öffentlichen Apotheke(n) nach Errichtung der geplanten Apotheke ihren
-  Arzneimittelbedarf auf Grund der örtlichen Verhältnisse voraussichtlich weiterhin aus der (den) bestehenden öffentlichen Apotheke(n) decken werden.“ Das Modul nimmt die so ermittelten Zahlen als Eingabe (`Umliegende`); die prognostische Zuordnung selbst ist nicht modelliert.
+* **VwGH, Ra 2024/10/0145** (22. April 2026), ECLI:AT:VWGH:2026:RA2024100145.L01 (Stammrechtssatz, GRS wie 2005/10/0049), zu § 10 Abs 2 Z 3, Abs 4 und 5: »Die Behörde hat somit festzustellen, wie viele der ständigen Einwohner im Umkreis von 4 km um die Betriebsstätte der bestehenden öffentlichen Apotheke(n) nach Errichtung der geplanten Apotheke ihren
+  Arzneimittelbedarf auf Grund der örtlichen Verhältnisse voraussichtlich weiterhin aus der (den) bestehenden öffentlichen Apotheke(n) decken werden.« Das Modul nimmt die so ermittelten Zahlen als Eingabe (`Umliegende`); die prognostische Zuordnung selbst ist nicht modelliert.
 
 ## Annahmen (Lesart)
 

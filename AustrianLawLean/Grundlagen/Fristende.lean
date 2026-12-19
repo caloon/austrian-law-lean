@@ -96,31 +96,25 @@ Zugang einer Erklärung, Zahlung) vorzunehmen ist, gibt es ständige Rechtsprech
   § 5a Abs 2 KBGG sei »eine andere Interessenslage gegeben«. Ob § 903 Satz 3 spiegelbildlich anzuwenden ist (der vorangehende Werktag, so die Vorinstanzen und die überwiegende Lehre), ließ der OGH offen (Rn 25); Kolmasch
   (Zak 2014/452, nach den Zitaten der Entscheidung, nicht gelesen) lässt den freien Tag weder verlängernd noch verkürzend wirken. Das Modell hat dafür beide Lesarten: das rechnerische Ende und den vorangehenden Werktag,
   nie den **nächsten** Werktag (`Fristfunktion.rueckwaerts`; das ist die Konstruktion des Modells, belegt durch 10 ObS 90/20p und Art 1 Abs 1 letzter Satz, nicht durch einen Satz). Beim **Samstag** sind beide Lesarten gleich (§ 903 Satz 3 nennt den Samstag nicht; ohne Wirkung des freien Tages bleibt er auch): Das Ende bleibt dann der Samstag (`Ende.am`, `samstag_rueckwaerts`).
-* **OGH RS0060996** (`ECLI:AT:OGH0002:1991:RS0060996`, 5 Ob 100/90 bis 5 Ob 135/18s; Normen GBG § 81 Abs 2, § 123 Abs 1, Eur Fristenübk
-  Art 1 und Art 5): „Samstage, Sonntage und gesetzliche Feiertage werden zwar grundsätzlich bei der Berechnung der Frist mitgezählt. Fällt
+* **OGH RS0060996** (`ECLI:AT:OGH0002:1991:RS0060996`, 5 Ob 100/90 bis 5 Ob 135/18s; Normen GBG § 81 Abs 2, § 123 Abs 1, Eur Fristenübk Art 1 und Art 5): »Samstage, Sonntage und gesetzliche Feiertage werden zwar grundsätzlich bei der Berechnung der Frist mitgezählt. Fällt
   aber der letzte Tag einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen solchen Tag, so wird die Frist dahin verlängert,
-  dass sie den nächstfolgenden Werktag einschließt.“ Der Rechtssatz steht bei Normen des GBG (Rechtsmittelfrist im Grundbuchsverfahren).
-* **OGH 6 Ob 138/18i** (31. 8. 2018, Rekursfrist nach dem AußStrG; Dokumentnummer `JJT_20180831_OGH0002_0060OB00138_18I0000_000`): Der OGH
-  rechnet das Fristende zuerst nach § 126 Abs 2 ZPO (Christi Himmelfahrt, Donnerstag, 10. 5. 2018; Frist endet am Freitag) und fährt fort:
-  „Nichts anderes ergibt eine Berechnung gemäß Art 5 des – unmittelbar anwendbaren ([…]), auch zivilverfahrensrechtliche Fristen
+  dass sie den nächstfolgenden Werktag einschließt.« Der Rechtssatz steht bei Normen des GBG (Rechtsmittelfrist im Grundbuchsverfahren).
+* **OGH 6 Ob 138/18i** (31. 8. 2018, Rekursfrist nach dem AußStrG; Dokumentnummer `JJT_20180831_OGH0002_0060OB00138_18I0000_000`): Der OGH rechnet das Fristende zuerst nach § 126 Abs 2 ZPO (Christi Himmelfahrt, Donnerstag, 10. 5. 2018; Frist endet am Freitag) und fährt fort: »Nichts anderes ergibt eine Berechnung gemäß Art 5 des – unmittelbar anwendbaren ([…]), auch zivilverfahrensrechtliche Fristen
   erfassenden ([…]) – Europäischen Übereinkommens über die Berechnung von Fristen (BGBl 1983/254) iVm dessen Anlage 1, die Christi
   Himmelfahrt als einen von der Republik Österreich notifizierten Feiertag ausweist. Daher muss auf die allfällige Verdrängung
-  regelungsgleicher nationaler Vorschriften durch das Übereinkommen (dies offen lassend 3 Ob 40/99z mwN) nicht eingegangen werden.“ Die
+  regelungsgleicher nationaler Vorschriften durch das Übereinkommen (dies offen lassend 3 Ob 40/99z mwN) nicht eingegangen werden.« Die
   Klammern geben Literatur wieder (Aichberger-Beig, Bollenberger; nicht gelesen). Eine eigene Aussage des Gerichts zu Samstag, Sonntag oder
   Verjährung steht nicht darin.
-* **OGH 3 Ob 40/99z** (24. 2. 1999, Berufungsfrist nach der ZPO bei Zustellung in den Sommergerichtsferien; `JJT_19990224_OGH0002_0030OB00040_99Z0000_000`):
-  prüft Art 2 bis 4 des Übereinkommens (Fristbeginn, Fristende bei Wochenfristen) und sagt: „Es kann daher diesbezüglich offen bleiben, ob das
-  Übereinkommen auch regelungsgleiche Vorschriften verdrängt“. Zu Art 5 steht dort nichts.
-* **OGH 5 Ob 147/98y** (9. 6. 1998, Präklusivfrist des § 16 Abs 8 MRG; `JJT_19980609_OGH0002_0050OB00147_98Y0000_000`): Das Übereinkommen sei
-  „insbesondere auf dem Gebiet des Zivilrechtes für die Berechnung von Fristen anzuwenden (Art 1 Abs 1), und zwar unmittelbar, unter Verdrängung
-  entgegenstehender oder regelungsgleicher Vorschriften des innerstaatlichen Rechts“; die dreijährige Frist (der Anspruch „verjährt“ nach der
+* **OGH 3 Ob 40/99z** (24. 2. 1999, Berufungsfrist nach der ZPO bei Zustellung in den Sommergerichtsferien; `JJT_19990224_OGH0002_0030OB00040_99Z0000_000`): prüft Art 2 bis 4 des Übereinkommens (Fristbeginn, Fristende bei Wochenfristen) und sagt: »Es kann daher diesbezüglich offen bleiben, ob das
+  Übereinkommen auch regelungsgleiche Vorschriften verdrängt«. Zu Art 5 steht dort nichts.
+* **OGH 5 Ob 147/98y** (9. 6. 1998, Präklusivfrist des § 16 Abs 8 MRG; `JJT_19980609_OGH0002_0050OB00147_98Y0000_000`): Das Übereinkommen sei »insbesondere auf dem Gebiet des Zivilrechtes für die Berechnung von Fristen anzuwenden ist (Art 1 Abs 1), und zwar unmittelbar, unter Verdrängung entgegenstehender oder regelungsgleicher Vorschriften des innerstaatlichen Rechts«; die dreijährige Frist (der Anspruch „verjährt“ nach der
   Formulierung des Gerichts) ende nach Art 3 Abs 1 und Art 4 Abs 2 erst am Tag der gleichen Zahl im letzten Jahr. Das ist eine Entscheidung zu einer
   materiellrechtlichen Frist des Zivilrechts, aber zu Art 3 und 4, nicht zu Art 5: Das Ende (1. 3. 1997) war ein Samstag, das Gericht
   verschiebt es nicht, weil es nur darauf ankam, dass die Frist am 1. 3. 1997 noch nicht abgelaufen war; es sagt, § 902 Abs 2 und § 903 ABGB
   hätten zum selben Ergebnis geführt. Das spricht weder für noch gegen eine Verschiebung nach Art 5.
-* **VwGH 14. 12. 1995, 95/18/0786** (`JWT_1995180786_19951214X00`): Bei einer materiell rechtlichen Frist komme „nicht die nur für
+* **VwGH 14. 12. 1995, 95/18/0786** (`JWT_1995180786_19951214X00`): Bei einer materiell rechtlichen Frist komme »nicht die nur für
   verfahrensrechtliche Fristen geltende Bestimmung des § 33 Abs. 2 AVG, wohl aber Art. 5 des Europäischen Übereinkommens über die Berechnung
-  von Fristen samt Erklärung der Republik Österreich“ zur Anwendung. **OGH 1 Ob 9/03k** (25. 3. 2003, `JJT_20030325_OGH0002_0010OB00009_03K0000_000`,
+  von Fristen samt Erklärung der Republik Österreich« zur Anwendung. **OGH 1 Ob 9/03k** (25. 3. 2003, `JJT_20030325_OGH0002_0010OB00009_03K0000_000`,
   Punkt 4. 4.) folgt dem für die Verwaltungsrechtsfrist des § 6 Abs 3 AufG und nennt die Frage im bürgerlichen Recht bei der Fristrückrechnung
   „strittig“.
 * **OGH RS0124840** (`ECLI:AT:OGH0002:2009:RS0124840`, 6 Ob 70/09a, 2 Ob 121/11z, 10 Ob 43/17x; Normen Art 1 Abs 1 lit c, Art 3 Abs 1, Art 4 Abs 2):

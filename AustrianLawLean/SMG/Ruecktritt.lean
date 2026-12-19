@@ -76,20 +76,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "SMG §35"` und `"SMG §35 Abs1"` beim Justiz (OGH). Im Wortlaut der
 Rechtssätze:
-* **RS0117053** (ECLI:AT:OGH0002:2002:RS0117053): „Die vorläufige Zurücklegung der Anzeige durch die
+* **RS0117053** (ECLI:AT:OGH0002:2002:RS0117053): »Die vorläufige Zurücklegung der Anzeige durch die
   Staatsanwaltschaft gemäß § 35 Abs 1 SMG ist obligatorisch, während die Entscheidung gemäß § 35 Abs 2
-  SMG fakultativ und damit in das (gebundene) Ermessen der Staatsanwaltschaft gelegt ist.“
+  SMG fakultativ und damit in das (gebundene) Ermessen der Staatsanwaltschaft gelegt ist.«
   (`abs1_zwingend_ohne_schuld_und_praevention`, `abs2_kann_nie_ueber_abs1`.)
-* **RS0132559** (ECLI:AT:OGH0002:2019:RS0132559): „Im Fall einer § 27 Abs 1 und 2 SMG subsumierbaren
+* **RS0132559** (ECLI:AT:OGH0002:2019:RS0132559): »Im Fall einer § 27 Abs 1 und 2 SMG subsumierbaren
   Tat ist die vorläufige Einstellung des Verfahrens durch das Gericht nach § 37 iVm § 35 Abs 1 SMG an
-  keine Überlegungen zur Schwere der Schuld oder zur Prävention geknüpft.“ Das ist die Rechtsprechung
+  keine Überlegungen zur Schwere der Schuld oder zur Prävention geknüpft.« Das ist die Rechtsprechung
   hinter `abs1_zwingend_ohne_schuld_und_praevention`.
-* **RS0131952** (ECLI:AT:OGH0002:2018:RS0131952): Das Diversionskriterium des § 35 Abs 1 SMG und die
-  Voraussetzung „ausschließlich zum persönlichen Gebrauch“ des § 27 Abs 2 SMG „werden insofern gleich
-  verstanden“. Das Modell setzt beides über dasselbe Merkmal der `Suchtgift.Tat` um
+* **RS0131952** (ECLI:AT:OGH0002:2018:RS0131952): Das Diversionskriterium des § 35 Abs 1 SMG und die Voraussetzung »ausschließlich zum persönlichen Gebrauch« des § 27 Abs 2 SMG »werden insofern gleich
+  verstanden«. Das Modell setzt beides über dasselbe Merkmal der `Suchtgift.Tat` um
   (`eigengebrauch_ist_abs1_fall`).
-* **RS0121807** (ECLI:AT:OGH0002:2007:RS0121807): § 35 Abs 2 SMG ist „fakultativ und damit in das
-  pflichtgemäße Ermessen der Staatsanwaltschaft beziehungsweise des Gerichts gelegt“. Das Modell gibt
+* **RS0121807** (ECLI:AT:OGH0002:2007:RS0121807): § 35 Abs 2 SMG ist »fakultativ und damit in das
+  pflichtgemäße Ermessen der Staatsanwaltschaft beziehungsweise des Gerichts gelegt«. Das Modell gibt
   deshalb bei Abs 2 nur `ruecktrittImErmessen` zurück, nie „geboten“.
 * **RS0131597** (ECLI:AT:OGH0002:2017:RS0131597) zu Abs 1 und Abs 2 nebeneinander (einheitliche
   Erledigung nach Abs 2) ist nicht modelliert.

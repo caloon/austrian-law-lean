@@ -26,14 +26,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **VwGH Ra 2023/02/0023, Rechtssatz** (1. 12. 2025, `ECLI:AT:VWGH:2025:RA2023020023.L07`; Normen: E-GovG 2004 § 2 Z 10, § 24 Abs 6, § 4): „Neben anderen Bestimmungen des E-GovG traten die § 2 Z 10 und
+* **VwGH Ra 2023/02/0023, Rechtssatz** (1. 12. 2025, `ECLI:AT:VWGH:2025:RA2023020023.L07`; Normen: E-GovG 2004 § 2 Z 10, § 24 Abs 6, § 4): »Neben anderen Bestimmungen des E-GovG traten die § 2 Z 10 und
   § 4 E-GovG mit der Kundmachung des BGBl. I Nr. 121/2017 in Kraft und finden erst Anwendung, wenn die technischen und organisatorischen Voraussetzungen für den Echtbetrieb des Elektronischen
   Identitätsausweis (E-ID) vorliegen. Dieser Zeitpunkt ist vom Bundesminister für Inneres im Bundesgesetzblatt kundzumachen (§ 24 Abs. 6 E-GovG). Die entsprechende Kundmachung erfolgte am
   28. November 2023 durch das BGBl. II Nr. 340/2023 mit Wirksamkeit ab 5. Dezember 2023. Die Funktion der E-ID ist daher für eine vor diesem Zeitpunkt erfolgte digitale Signatur nicht maßgeblich.
-  Bis 4. Dezember 2023 ist die für Bürgerkarten geltende Rechtslage unverändert anzuwenden.“
-* **VwGH Ra 2023/02/0023, Rechtssatz** (`ECLI:AT:VWGH:2025:RA2023020023.L06`): „Die Verwendung einer sicheren elektronischen Signatur ermöglichte zunächst zwar den Nachweis der Echtheit eines
+  Bis 4. Dezember 2023 ist die für Bürgerkarten geltende Rechtslage unverändert anzuwenden.«
+* **VwGH Ra 2023/02/0023, Rechtssatz** (`ECLI:AT:VWGH:2025:RA2023020023.L06`): »Die Verwendung einer sicheren elektronischen Signatur ermöglichte zunächst zwar den Nachweis der Echtheit eines
   Anbringens, nicht aber eine zweifelsfreie Feststellung der Identität des Einschreiters. Aus diesem Grund wurde das Problem der Identifikation von Personen bei der elektronischen Kommunikation
-  mit Behörden durch das E-GovG umfassend geregelt.“
+  mit Behörden durch das E-GovG umfassend geregelt.«
 
 ## Befunde
 

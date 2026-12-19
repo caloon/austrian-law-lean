@@ -69,11 +69,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage `ris.py judikatur "AÜG §11" --gericht Justiz` am 4. Dezember 2026 (13 Treffer, die ersten
 zehn gesehen).
-* **RS0051721** (OGH, `ECLI:AT:OGH0002:1991:RS0051721`): Zweck von Abs 2 Z 4 sei es „insbesondere, zum
+* **RS0051721** (OGH, `ECLI:AT:OGH0002:1991:RS0051721`): Zweck von Abs 2 Z 4 sei es »insbesondere, zum
   Schutz der Arbeitskraft zu verhindern, daß das wirtschaftliche Risiko des Überlassers auf die
-  Arbeitskraft abgewälzt wird.“ Ob eine sachliche Rechtfertigung vorliegt, ist hier ein Parameter.
-* **RS0029094** (OGH, `ECLI:AT:OGH0002:1991:RS0029094`): Die Vereinbarung einer kurzfristigen Probezeit
-  sei „nach den allgemeinen arbeitsrechtlichen Regeln“ auch bei der Arbeitskräfteüberlassung zulässig
+  Arbeitskraft abgewälzt wird.« Ob eine sachliche Rechtfertigung vorliegt, ist hier ein Parameter.
+* **RS0029094** (OGH, `ECLI:AT:OGH0002:1991:RS0029094`): Die Vereinbarung einer kurzfristigen Probezeit sei »nach den allgemeinen arbeitsrechtlichen Regeln« auch bei der Arbeitskräfteüberlassung zulässig
   (Probezeit ist nicht Befristung im Sinn der Z 4). Das Modell behandelt die Probezeit nur als
   Pflichtangabe nach Z 14.
 * **RS0050704** (OGH, `ECLI:AT:OGH0002:1993:RS0050704`): Z 5 bedeute, dass die gesetzlichen Verfalls- und

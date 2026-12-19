@@ -33,55 +33,55 @@ genießen. Diese Bescheinigungen dürfen im Zeitpunkt der Antragstellung nicht �
 Abfragen im RIS (Justiz) am 13. 12. 2026: „BauRG“ (39 Treffer), „BauRG §4“ (9), „BauRG §3“ (7), „BauRG §9“ (1). Gelesen sind die
 Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „BauRG“ nach ihrer Normenliste durchgesehen, Review):
 
-* **RS0052489** (OGH, 5 Ob 50/93; ECLI:AT:OGH0002:1993:RS0052489): „Das Erlöschen des Baurechts kann kraft ausdrücklicher
+* **RS0052489** (OGH, 5 Ob 50/93; ECLI:AT:OGH0002:1993:RS0052489): »Das Erlöschen des Baurechts kann kraft ausdrücklicher
   gesetzlicher Anordnung in § 4 Abs 2 BauRG überhaupt nur für den Fall vereinbart werden, daß der Bauzins für wenigstens zwei
   aufeinanderfolgende Jahre rückständig bleibt. Daher ist dies auch der einzige Grund, der für die Vereinbarung einer
-  (außerordentlichen) Kündigungsmöglichkeit im Baurechtsvertrag in Frage kommt.“ Das geht über den Wortlaut hinaus
+  (außerordentlichen) Kündigungsmöglichkeit im Baurechtsvertrag in Frage kommt.« Das geht über den Wortlaut hinaus
   (Kündigungsmöglichkeit): Es trägt `Bestellung.weitererBeendigungsgrund`.
-* **RS0118459** (OGH, 5 Ob 152/03v; ECLI:AT:OGH0002:2003:RS0118459): „Eine im Baurechtsvertrag vereinbarte auflösende
+* **RS0118459** (OGH, 5 Ob 152/03v; ECLI:AT:OGH0002:2003:RS0118459): »Eine im Baurechtsvertrag vereinbarte auflösende
   Bedingung, eine dieser gleichzuhaltende Vereinbarung eines unbestimmten Endtermins, vereinbarte Kündigungsmöglichkeiten
   oder vertragliche Veräußerungsbeschränkungen, die ein Zuwiderhandeln gegen das Veräußerungsverbot mit dem Erlöschen des
-  Baurechts sanktionieren, laufen der zwingenden Bestimmung des § 4 BauRG zuwider.“
-* **RS0118460** (OGH, 5 Ob 152/03v; ECLI:AT:OGH0002:2003:RS0118460): „Jede in einem Baurechtsvertrag vereinbarte, über den
+  Baurechts sanktionieren, laufen der zwingenden Bestimmung des § 4 BauRG zuwider.«
+* **RS0118460** (OGH, 5 Ob 152/03v; ECLI:AT:OGH0002:2003:RS0118460): »Jede in einem Baurechtsvertrag vereinbarte, über den
   Tatbestand des § 4 Abs 2 BauRG hinausgehende Kündigungsmöglichkeit ist zunächst einmal als unzulässig zu betrachten und
   verhindert damit die Verbücherung des Baurechts. Damit ist aber nicht gesagt, dass nicht wichtige Auflösungsgründe die
   Bestandsgarantie des § 4 BauRG beseitigen können. Ob vereinbarte Kündigungsgründe das Gewicht des in § 4 Abs 2 BauRG
-  normierten Erlöschungsgrundes erreichen, kann jedoch nur vom Streitrichter beurteilt werden.“ Deshalb ist das Gewicht
+  normierten Erlöschungsgrundes erreichen, kann jedoch nur vom Streitrichter beurteilt werden.« Deshalb ist das Gewicht
   eines weiteren Grundes eine `Wertung`, nie ein `Bool`.
-* **RS0052476** (OGH, 3 Ob 167/37; ECLI:AT:OGH0002:1937:RS0052476): „Die Vertragsbestimmung, kraft welcher sich der
+* **RS0052476** (OGH, 3 Ob 167/37; ECLI:AT:OGH0002:1937:RS0052476): »Die Vertragsbestimmung, kraft welcher sich der
   Bauberechtigte bei Eintritt bestimmter Umstände (Nichtvollendung des Bauwerkes) die Rückübertragung an sich vorbehält,
-  ist keine nach § 4 unzulässige auflösende Bedingung.“ Eine Grenze der Wertung `aufloesendeBedingung`: Nicht jede
+  ist keine nach § 4 unzulässige auflösende Bedingung.« Eine Grenze der Wertung `aufloesendeBedingung`: Nicht jede
   Klausel mit Bedingungscharakter ist eine auflösende Bedingung im Sinn des § 4 Abs 1.
-* **RS0052450** (OGH, 5 Ob 6/94; ECLI:AT:OGH0002:1994:RS0052450): „Mit dem in § 14 Abs 1 Z 4 WGG erwähnten Entgeltbestandteil
+* **RS0052450** (OGH, 5 Ob 6/94; ECLI:AT:OGH0002:1994:RS0052450): »Mit dem in § 14 Abs 1 Z 4 WGG erwähnten Entgeltbestandteil
   "Bauzins" ist der gesetzlich zulässige Bauzins gemeint; eine Vereinbarung, die sich zum Nachteil der Nutzungsberechtigten
-  über § 3 Abs 2 BauRG hinwegsetzt, ist gemäß § 21 Abs 1 Z 1 WGG rechtsunwirksam […]“ (nur als Quelle: das Modell
+  über § 3 Abs 2 BauRG hinwegsetzt, ist gemäß § 21 Abs 1 Z 1 WGG rechtsunwirksam […]« (nur als Quelle: das Modell
   prüft das WGG nicht).
 * **RS0103290** (OGH, 5 Ob 135/95; ECLI:AT:OGH0002:1996:RS0103290) lässt eine Verlängerung während des Bestehens zu,
   solange die gesetzliche Höchstdauer nicht überschritten wird; das Modell rechnet sie nicht (Nicht modelliert).
 
-* **RS0118461** (OGH, 5 Ob 152/03v; ECLI:AT:OGH0002:2003:RS0118461): „Auch die Zulässigkeit vorzeitiger Kündigungsvereinbarungen
+* **RS0118461** (OGH, 5 Ob 152/03v; ECLI:AT:OGH0002:2003:RS0118461): »Auch die Zulässigkeit vorzeitiger Kündigungsvereinbarungen
   oder Auflösungsvereinbarungen zugunsten des Baurechtsnehmers sind mit dem Baurecht nur so weit vereinbar, als die
-  vereinbarten Gründe an Gewicht den in § 4 Abs 2 BauRG normierten Erlöschungsgrund erreichen.“ Dieselbe Gewichtsschranke
+  vereinbarten Gründe an Gewicht den in § 4 Abs 2 BauRG normierten Erlöschungsgrund erreichen.« Dieselbe Gewichtsschranke
   gilt danach auch für Vereinbarungen zugunsten des Baurechtsnehmers; `weitererBeendigungsgrund` meint beide.
-* **RS0134681** (OGH, 3 Ob 220/23h, 31. 1. 2024; ECLI:AT:OGH0002:2024:RS0134681), zu § 1 Abs 3: „Gemäß § 1 Abs 3 BauRG muss
+* **RS0134681** (OGH, 3 Ob 220/23h, 31. 1. 2024; ECLI:AT:OGH0002:2024:RS0134681), zu § 1 Abs 3: »Gemäß § 1 Abs 3 BauRG muss
   Gegenstand eines zulässigen Baurechts ein selbständiges Gebäude sein. Die Abgrenzung zwischen selbständigem Gebäude und
-  bloßem Gebäudeteil ist von bautechnischen und nicht von wirtschaftlichen Umständen abhängig.“ (Rechtssatz gelesen, der
+  bloßem Gebäudeteil ist von bautechnischen und nicht von wirtschaftlichen Umständen abhängig.« (Rechtssatz gelesen, der
   Entscheidungstext nicht). `nurTeilEinesGebaeudes` ist das Ergebnis dieser
   Abgrenzung als Eingabe.
-* **RS0052502** (OGH, 5 Ob 50/93, 15. 6. 1993; ECLI:AT:OGH0002:1993:RS0052502): „Die Dauer des Baurechts darf auch nicht durch den
-  Vorbehalt einer Kündigungsmöglichkeit im Ungewissen bleiben.“ Das Modell nimmt das nur über die Wertung
+* **RS0052502** (OGH, 5 Ob 50/93, 15. 6. 1993; ECLI:AT:OGH0002:1993:RS0052502): »Die Dauer des Baurechts darf auch nicht durch den
+  Vorbehalt einer Kündigungsmöglichkeit im Ungewissen bleiben.« Das Modell nimmt das nur über die Wertung
   `weitererBeendigungsgrund` auf, nicht als eigene Dauerregel.
-* **RS0052496** (OGH, 5 Ob 50/93, 15. 6. 1993; ECLI:AT:OGH0002:1993:RS0052496): „Veräußerungsbeschränkungen bilden kein
+* **RS0052496** (OGH, 5 Ob 50/93, 15. 6. 1993; ECLI:AT:OGH0002:1993:RS0052496): »Veräußerungsbeschränkungen bilden kein
   Eintragungshindernis für das Baurecht, sofern ein Zuwiderhandeln des Baurechtsinhabers nicht die Rechtsfolge einer Auflösung des
-  Vertragsverhältnisses - sei es automatisch oder im Wege der Kündigung - auslöst.“ Ebenso **RS0110788** (OGH, 5 Ob 205/98b,
-  29. 9. 1998; ECLI:AT:OGH0002:1998:RS0110788): „Zulässig sind im Verhältnis zwischen Baurechtsgeber und Baurechtsnehmer vertragliche
+  Vertragsverhältnisses - sei es automatisch oder im Wege der Kündigung - auslöst.« Ebenso **RS0110788** (OGH, 5 Ob 205/98b,
+  29. 9. 1998; ECLI:AT:OGH0002:1998:RS0110788): »Zulässig sind im Verhältnis zwischen Baurechtsgeber und Baurechtsnehmer vertragliche
   Veräußerungsbeschränkungen, die die Veräußerlichkeit des Baurechts nicht schlechthin, sondern nur für eine bestimmte Zeit oder in
-  bestimmten Fällen aufheben.“ Das schränkt RS0118459 ein: Nur eine Veräußerungsbeschränkung, deren Verletzung das Erlöschen
+  bestimmten Fällen aufheben.« Das schränkt RS0118459 ein: Nur eine Veräußerungsbeschränkung, deren Verletzung das Erlöschen
   nach sich zieht, läuft § 4 zuwider.
-* **RS0115311** (OGH, 5 Ob 31/01x, 29. 5. 2001; ECLI:AT:OGH0002:2001:RS0115311), zu § 5 Abs 2 Satz 1: „Es entspricht einhelliger
+* **RS0115311** (OGH, 5 Ob 31/01x, 29. 5. 2001; ECLI:AT:OGH0002:2001:RS0115311), zu § 5 Abs 2 Satz 1: »Es entspricht einhelliger
   Auffassung, dass sich das Baurecht als Belastung des Grundstücks nur auf den ganzen Grundbuchskörper beziehen kann. Von dem auf der
   ganzen Liegenschaft haftenden Baurecht ist die zwischen den Parteien vereinbarte Nutzungsbefugnis des Bauberechtigten, die räumlich
-  begrenzt auf Teile des Baurechtsgrundstückes eingeschränkt sein kann, zu unterscheiden.“ Folge für das Modell:
+  begrenzt auf Teile des Baurechtsgrundstückes eingeschränkt sein kann, zu unterscheiden.« Folge für das Modell:
   `nurTeilEinesGrundbuchskoerpers` ist nur wahr, wenn das Baurecht selbst an einem Teil begründet werden soll; eine räumlich begrenzte
   Nutzungsbefugnis bei einem Baurecht an der ganzen Liegenschaft ist es nicht (Rechtssatz gelesen, der Entscheidungstext nicht).
 

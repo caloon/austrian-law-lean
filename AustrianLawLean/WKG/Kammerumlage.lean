@@ -51,9 +51,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * **VfGH G126/2016 (6. März 2017, Sammlungsnummer 20138):** Abweisung des Antrags des Bundesfinanzgerichts auf Aufhebung von § 122 Abs 1 bis 3 WKG
-  (Fassung BGBl. I Nr. 153/2001). Leitsatz: „Keine Gleichheitswidrigkeit der Regelungen über die umsatzabhängige Kammerumlage 1; keine unsachliche
+  (Fassung BGBl. I Nr. 153/2001). Leitsatz: »Keine Gleichheitswidrigkeit der Regelungen über die umsatzabhängige Kammerumlage 1; keine unsachliche
   Ungleichbehandlung eines nicht unter die Ausnahmebestimmungen fallenden Unternehmens; allenfalls unverhältnismäßige Inanspruchnahme einzelner
-  Kammermitglieder auf Grund ihrer Umsätze als Härtefälle hinnehmbar“. Die Vorsteuern sind „ein tauglicher Indikator für die Betriebsgröße“.
+  Kammermitglieder auf Grund ihrer Umsätze als Härtefälle hinnehmbar«. Die Vorsteuern sind »ein tauglicher Indikator für die Betriebsgröße«.
 * **VwGH Ra 2024/15/0044 (15. Dezember 2025), Rechtssatz L02:** Die Bemessungsgrundlage der Umlage 2 ist mit der Beitragsgrundlage nach § 41 FLAG „ident“
   (§ 122 Abs 8 WKG); was zur Beitragsgrundlage des Dienstgeberbeitrags gehört, bestimmt auch die Umlage 2 (dort: Arbeitslöhne, die Dritte leisten).
 * **VwGH Ro 2022/15/0008 (20. Februar 2024), Rechtssätze J03 und J04:** Bei einer Organschaft kann Schuldner der Kammerumlage nur der Organträger sein;

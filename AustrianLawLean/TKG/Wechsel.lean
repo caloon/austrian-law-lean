@@ -47,11 +47,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zur Kernbestimmung § 119 TKG 2021 liefert das RIS keine Rechtsprechung: Abfragen
 `ris.py judikatur "TKG 2021 §119"` beim OGH (Justiz) und beim VwGH, jeweils 0 Treffer. Zur
-Vorgängerbestimmung § 23 TKG 2003 gibt es OGH RS0132940 (`ECLI:AT:OGH0002:2019:RS0132940`): „Einem
+Vorgängerbestimmung § 23 TKG 2003 gibt es OGH RS0132940 (`ECLI:AT:OGH0002:2019:RS0132940`): »Einem
 Teilnehmer wird das Nutzungsrecht an seiner Telefonnummer im Regelfall nicht direkt zugeteilt,
 allerdings hat er ein vom Nutzungsrecht des Betreibers des Kommunikationsdienstes abgeleitetes Recht,
 das insbesondere darin besteht, die Telefonnummer für abgehende und ankommende Verbindungen zu
-verwenden und diese gemäß § 23 TKG 2003 portieren zu lassen.“ Das ist Hintergrund (Analogie), im
+verwenden und diese gemäß § 23 TKG 2003 portieren zu lassen.« Das ist Hintergrund (Analogie), im
 Modell nicht verwendet.
 
 ## Befunde

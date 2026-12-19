@@ -73,22 +73,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "StabilitätsabgabeG §3" --gericht Vfgh --text` (4 Treffer) und beim VwGH die Suchworte „Stabilitätsabgabe“
+Abgefragt: `ris.py judikatur "StabilitätsabgabeG §3" --gericht Vfgh --text` (4 Treffer) und beim VwGH die Suchworte ‚Stabilitätsabgabe‘
 (11 Treffer) und `"StabAbgG 2011 §2" --gericht Vwgh --text`; die Rechtssätze der Entscheidungen zu § 2, § 4 und § 5 sind gelesen.
-* VwGH Ro 2025/13/0009 vom 17. 12. 2025, `ECLI:AT:VWGH:2025:RO2025130009.J03`: „Der „Fonds für allgemeine Bankrisiken“ ist in die
-  Bemessungsgrundlage der Stabilitätsabgabe einzubeziehen.“ Er ist also kein Abzugsposten nach § 2 Abs 2 Z 2 (`.J01`: nur Positionen,
-  die als Rücklagen bezeichnet sind). Das Modell kennt den Fonds nur als Information (`Stichtag.fondsAllgemeineBankrisiken`); er mindert
-  die Bemessungsgrundlage nie (`fonds_nicht_abziehbar`). `.J02` (derselbe Beschluss): „Eine Rückwirkung dieser Begrenzung auf die zuvor
-  erfolgende Ermittlung der Abgabe nach den allgemeinen Regelungen ist daraus aber nicht ableitbar.“ und „Die Neutralisierung der
+* VwGH Ro 2025/13/0009 vom 17. 12. 2025, `ECLI:AT:VWGH:2025:RO2025130009.J03`: »Der „Fonds für allgemeine Bankrisiken“ ist in die Bemessungsgrundlage der Stabilitätsabgabe einzubeziehen.« Er ist also kein Abzugsposten nach § 2 Abs 2 Z 2 (`.J01`: nur Positionen, die als Rücklagen bezeichnet sind). Das Modell kennt den Fonds nur als Information (`Stichtag.fondsAllgemeineBankrisiken`); er mindert die Bemessungsgrundlage nie (`fonds_nicht_abziehbar`). `.J02` (derselbe Beschluss) (`ECLI:AT:VWGH:2025:RO2025130009.J00`): »Eine Rückwirkung dieser Begrenzung auf die zuvor erfolgende Ermittlung der Abgabe nach den allgemeinen Regelungen ist daraus aber nicht ableitbar.« und (`ECLI:AT:VWGH:2025:RO2025130009.J00`) »Die Neutralisierung der
   Dotierungen und Auflösungen zum Fonds für allgemeine Bankrisiken bewirkt lediglich eine Modifizierung des als Basis für die Begrenzung
-  der Abgabe herangezogenen Jahresüberschusses“; die Neutralisierung ist die Rechnung des Jahresergebnisses nach Z 1 (Eingabe).
-* VwGH Ro 2023/13/0016 vom 22. 11. 2023, `ECLI:AT:VWGH:2023:RO2023130016.J01`: „Für die Stabilitätsabgabe 2016 (und die Sonderzahlung 2016) ist
-  sohin maßgebend die (durchschnittliche) Bilanzsumme jenes Geschäftsjahres, das im Jahr 2015 endete“; das Modell übernimmt das für alle Jahre
+  der Abgabe herangezogenen Jahresüberschusses«; die Neutralisierung ist die Rechnung des Jahresergebnisses nach Z 1 (Eingabe).
+* VwGH Ro 2023/13/0016 vom 22. 11. 2023, `ECLI:AT:VWGH:2023:RO2023130016.J01`: »Für die Stabilitätsabgabe 2016 (und die Sonderzahlung 2016) ist
+  sohin maßgebend die (durchschnittliche) Bilanzsumme jenes Geschäftsjahres, das im Jahr 2015 endete«; das Modell übernimmt das für alle Jahre
   ab 2014 als `bemessungsjahr` (Vorjahr).
 * VwGH Ro 2024/13/0019 vom 20. 11. 2024, `ECLI:AT:VWGH:2024:RO2024130019.J03`: Die Verminderung nach § 2 Abs 2 Z 3a kann nur bei einem
   mehrstufigen Bankenverbund eintreten (Abzüge sind im Modell eine Eingabe).
-* VfGH G64/2025 vom 5. 12. 2025, `ECLI:AT:VFGH:2025:G64.2025`: „steht es im rechtspolitischen Gestaltungsspielraum des Gesetzgebers, ob und in
-  welchem Umfang die Bilanzsumme um bestimmte Beträge vermindert wird“. Kein Verstoß gegen den Gleichheitsgrundsatz durch die Bemessungsgrundlage
+* VfGH G64/2025 vom 5. 12. 2025, `ECLI:AT:VFGH:2025:G64.2025`: »steht es im rechtspolitischen Gestaltungsspielraum des Gesetzgebers, ob und in
+  welchem Umfang die Bilanzsumme um bestimmte Beträge vermindert wird«. Kein Verstoß gegen den Gleichheitsgrundsatz durch die Bemessungsgrundlage
   (Abweisung eines Eventualantrags auf Aufhebung des § 2 StabAbgG idF BGBl. I Nr. 117/2016). Der Sachverhalt bleibt außerhalb des Modells.
 * Frühere Entscheidungen zu den Fassungen 2011 bis 2016 (VfGH B886/11, E1218/2014) betreffen die Sätze und die Bilanzsumme als Bezugsgröße
   und bestätigen die progressive Staffel; das Modell nimmt nur den Wortlaut der Fassungen ab 2025.

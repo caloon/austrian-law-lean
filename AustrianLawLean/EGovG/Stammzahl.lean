@@ -37,9 +37,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **VwGH Ro 2025/13/0001, Rechtssatz** (28. 5. 2025, `ECLI:AT:VWGH:2025:RO2025130001.J03`; Normen: BundesstatistikG 2000 § 3 Z 20, E-GovG 2004 § 6 Abs 3, KontRegG 2015 § 2 Abs 1 Z 2): „"Betroffene" iSd KontRegG sind nicht nur
+* **VwGH Ro 2025/13/0001, Rechtssatz** (28. 5. 2025, `ECLI:AT:VWGH:2025:RO2025130001.J03`; Normen: BundesstatistikG 2000 § 3 Z 20, E-GovG 2004 § 6 Abs 3, KontRegG 2015 § 2 Abs 1 Z 2): »"Betroffene" iSd KontRegG sind nicht nur
   natürliche Personen, sondern auch "Unternehmer" (vgl. § 2 Abs. 1 Z 2 KontRegG iVm § 6 Abs. 3 E-GovG iVm § 3 Z 20 Bundesstatistikgesetz 2000: neben natürlichen Personen also auch juristische Personen,
-  Personengesellschaften, Personengemeinschaften und Personenvereinigungen).“ Die Entscheidung betrifft das Kontenregister; sie dient hier nur zur Auslegung der „Betroffenen“ in § 6 Abs 3.
+  Personengesellschaften, Personengemeinschaften und Personenvereinigungen).« Die Entscheidung betrifft das Kontenregister; sie dient hier nur zur Auslegung der „Betroffenen“ in § 6 Abs 3.
 
 ## Befunde
 

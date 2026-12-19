@@ -62,15 +62,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "APSG §12"` beim OGH (Justiz, 2 Treffer); `"APSG §13"` ohne Treffer.
-* **OGH RS0108163** (8ObA173/97t, `ECLI:AT:OGH0002:1997:RS0108163`): „Die Anfechtung wegen der
+* **OGH RS0108163** (8ObA173/97t, `ECLI:AT:OGH0002:1997:RS0108163`): »Die Anfechtung wegen der
   bevorstehenden Einberufung erfaßt nur die Kündigung durch den Arbeitgeber und ist daher für eine vor
   Erhalt des Einberufungsbefehles durch den Arbeitnehmer wirksam vereinbarte einvernehmliche Auflösung
-  nicht analogiefähig.“ (Norm im Rechtssatz: ArbVG § 105 Abs 3 Z 1 lit h, auch APSG § 12.) Das Modell
+  nicht analogiefähig.« (Norm im Rechtssatz: ArbVG § 105 Abs 3 Z 1 lit h, auch APSG § 12.) Das Modell
   behandelt nur Kündigung und Entlassung durch den Arbeitgeber, nicht die einvernehmliche Auflösung.
-* **OGH RS0030364** (8ObA259/94, `ECLI:AT:OGH0002:1995:RS0030364`): „Ist der Arbeitnehmer seines
+* **OGH RS0030364** (8ObA259/94, `ECLI:AT:OGH0002:1995:RS0030364`): »Ist der Arbeitnehmer seines
   ordentlichen Präsenzdienstes arbeitsbereit, wird aber vom Arbeitgeber nicht zur Arbeit zugelassen, da
   dieser die gerichtliche Zustimmung zur Entlassung begehrt hatte, besteht der Entgeltanspruch des
-  Arbeitnehmers bis zur infolge ausgesprochenen Entlassung zu Recht.“ (Entgelt nicht modelliert.)
+  Arbeitnehmers bis zur infolge ausgesprochenen Entlassung zu Recht.« (Entgelt nicht modelliert.)
 
 ## Befunde
 

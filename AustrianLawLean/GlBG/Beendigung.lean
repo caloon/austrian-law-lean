@@ -65,15 +65,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (Review 6. 12. 2026): OGH zu § 15 GlBG (Rechtssätze).
 
-* **OGH RS0120846** (ECLI:AT:OGH0002:2006:RS0120846, 2006-05-04): Weil die Anfechtung „in ihrer
-  Konzeption der Anfechtung einer verpönten Motivkündigung nach § 105 Abs 3 Z 1 ArbVG folgt“, sei
-  die 14-tägige Anfechtungsfrist „als prozessuale Frist zu betrachten, gegen deren Versäumung die
-  Wiedereinsetzung in den vorigen Stand möglich ist“. Der Rechtssatz zitiert die frühere
+* **OGH RS0120846** (ECLI:AT:OGH0002:2006:RS0120846, 2006-05-04): Weil die Anfechtung »in ihrer Konzeption der Anfechtung einer verpönten Motivkündigung nach § 105 Abs 3 Z 1 ArbVG folgt«, sei die 14-tägige Anfechtungsfrist »als prozessuale Frist zu betrachten, gegen deren Versäumung die
+  Wiedereinsetzung in den vorigen Stand möglich ist«. Der Rechtssatz zitiert die frühere
   Nummerierung (§ 10b Abs 1 GlBG aF); heute steht die Frist in § 15 Abs 1a.
-* **OGH RS0128508** (ECLI:AT:OGH0002:2013:RS0128508, 2014-12-23): „Den allgemeinen
+* **OGH RS0128508** (ECLI:AT:OGH0002:2013:RS0128508, 2014-12-23): »Den allgemeinen
   schadenersatzrechtlichen Vorschriften des bürgerlichen Rechts wird durch die Bestimmungen des
   Gleichbehandlungsgesetzes derogiert. Dies gilt auch für die Klagefristen nach §§ 15 und 29 GlBG,
-  die die allgemeinen Verjährungsvorschriften des ABGB verdrängen.“ Das erklärt `schadenersatzFrist`.
+  die die allgemeinen Verjährungsvorschriften des ABGB verdrängen.« Das erklärt `schadenersatzFrist`.
 
 ## Spannungen
 

@@ -78,21 +78,19 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmung § 24.
-* **RS0108769** (ECLI:AT:OGH0002:1997:RS0108769, zu WEG 1975 § 13b Abs 3 und WEG 2002 § 24): „Beim
+* **RS0108769** (ECLI:AT:OGH0002:1997:RS0108769, zu WEG 1975 § 13b Abs 3 und WEG 2002 § 24): »Beim
   schriftlichen Umlaufbeschluss kommt die Entscheidung erst dann zustande, wenn auch dem letzten
-  Miteigentümer die Gelegenheit zur Äußerung geboten wurde, […]“ Eine getrennte schriftliche Verständigung
+  Miteigentümer die Gelegenheit zur Äußerung geboten wurde, […]« Eine getrennte schriftliche Verständigung
   vorab sei nicht jedenfalls nötig. Das Modell macht nur die Gelegenheit zur Äußerung für alle zur
   Voraussetzung (siehe `Pruefungen.Umlaufbeschluss`).
-* **RS0112201** (ECLI:AT:OGH0002:1999:RS0112201): „Ob ein Formfehler die Mitwirkungsbefugnisse einzelner
+* **RS0112201** (ECLI:AT:OGH0002:1999:RS0112201): »Ob ein Formfehler die Mitwirkungsbefugnisse einzelner
   Miteigentümer beeinträchtigen konnte und damit den Mehrheitsbeschluss unwirksam macht, hängt von den
-  Umständen des Einzelfalls ab.“ Ein Formfehler führt also nicht stets zur Unwirksamkeit; das Modell sagt
+  Umständen des Einzelfalls ab.« Ein Formfehler führt also nicht stets zur Unwirksamkeit; das Modell sagt
   deshalb nur, dass formelle Mängel ein Grund sind, die Rechtsunwirksamkeit feststellen zu lassen.
-* **RS0130029** (ECLI:AT:OGH0002:2015:RS0130029): Maßgeblich für den Gegenstand des Beschlusses ist „nur der
-  schriftlich zur Kenntnis gebrachte Text des Beschlusses“; ein vom Wortlaut abweichender subjektiver
+* **RS0130029** (ECLI:AT:OGH0002:2015:RS0130029): Maßgeblich für den Gegenstand des Beschlusses ist »nur der
+  schriftlich zur Kenntnis gebrachte Text des Beschlusses«; ein vom Wortlaut abweichender subjektiver
   Parteiwille ist irrelevant.
-* **RS0121904** (ECLI:AT:OGH0002:2007:RS0121904, zu § 30): Besteht die Willensbildung in einem Willensakt
-  des Mehrheitseigentümers und kommt es zu einer fristauslösenden Bekanntmachung, richtet sich die
-  Bekämpfung „formell nach Beschlussrecht (und zunächst nicht nach § 30 Abs 2 WEG)“. Das Modell prüft
+* **RS0121904** (ECLI:AT:OGH0002:2007:RS0121904, zu § 30): Besteht die Willensbildung in einem Willensakt des Mehrheitseigentümers und kommt es zu einer fristauslösenden Bekanntmachung, richtet sich die Bekämpfung »formell nach Beschlussrecht (und zunächst nicht nach § 30 Abs 2 WEG)«. Das Modell prüft
   deshalb die Frist von § 30 Abs 2 getrennt und nicht gegen die des § 24 Abs 6.
 
 ## Befunde

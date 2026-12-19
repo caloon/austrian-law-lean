@@ -45,11 +45,11 @@ Abfrage: `ris.py judikatur "WaffG §17" --gericht Vwgh` (die ersten zehn Treffer
 Kategorienbildung selbst enthält der Wortlaut alles, was das Modell braucht; die Treffer betreffen
 Einzelfragen der Ausnahmebewilligung und werden nicht übernommen.
 Zu § 18 Abs 2 Satz 3 (AP 209c, Gruppe 6; `ris.py judikatur "WaffG §18 Abs2" --gericht Vwgh --text`, die ersten zehn Treffer gesichtet):
-**VwGH Ra 2018/11/0209** (ECLI:AT:VWGH:2018:RA2018110209.L01, Stammrechtssatz aus Ra 2015/11/0059): „Die Behörde hat bei der
+**VwGH Ra 2018/11/0209** (ECLI:AT:VWGH:2018:RA2018110209.L01, Stammrechtssatz aus Ra 2015/11/0059): »Die Behörde hat bei der
 Entscheidung nach § 18 Abs. 2 WaffG 1996 zu begründen, worin die gegen die Erteilung der Ausnahmebewilligung sprechenden gewichtigen
 Interessen iSd. § 18 Abs. 2 WaffG 1996, welche zur Versagung der beantragten Bewilligung führen, gelegen sind, wobei das Ausmaß der
 Begründungspflicht von den Umständen des Einzelfalles, wie etwa von der Art und der Beschaffenheit des betreffenden Kriegsmaterials
-abhängt“. Das Modell liest daraus (Lesart, kein Wortlaut des Rechtssatzes), dass die gewichtigen Gegeninteressen eine Beurteilung im
+abhängt«. Das Modell liest daraus (Lesart, kein Wortlaut des Rechtssatzes), dass die gewichtigen Gegeninteressen eine Beurteilung im
 Einzelfall sind und keine aus den Eingaben berechenbare Tatsache; darum eine `Wertung` (`gewichtigeGegeninteressen`).
 
 ## Befunde

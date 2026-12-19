@@ -31,11 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ZDG 1986 §7"` und `"… §7 Abs1"` beim VwGH (16 und 7 Treffer).
-* **VwGH Ra 2024/11/0124** (Rechtssatz, `ECLI:AT:VWGH:2024:RA2024110124.L03`): Aus dem ZDG könne nicht
-  abgeleitet werden, „eine Zuweisung zur Ableistung des ordentlichen Zivildienstes sei ausschließlich
-  innerhalb von fünf Jahren ab Einbringung einer mängelfreien Zivildiensterklärung und danach nicht
-  mehr zulässig“; vielmehr erlösche die Verpflichtung zum ordentlichen Zivildienst „mangels dafür
-  erfolgter Zuweisung – erst mit Vollendung des 35. Lebensjahres“ (umgesetzt in
+* **VwGH Ra 2024/11/0124** (Rechtssatz, `ECLI:AT:VWGH:2024:RA2024110124.L03`): Aus dem ZDG könne nicht abgeleitet werden, »eine Zuweisung zur Ableistung des ordentlichen Zivildienstes sei ausschließlich innerhalb von fünf Jahren ab Einbringung einer mängelfreien Zivildiensterklärung und danach nicht mehr zulässig«; vielmehr erlösche die Verpflichtung zum ordentlichen Zivildienst »mangels dafür
+  erfolgter Zuweisung – erst mit Vollendung des 35. Lebensjahres« (umgesetzt in
   `ordentlicherZivildienstPflicht`).
 
 ## Befunde

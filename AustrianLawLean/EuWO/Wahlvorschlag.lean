@@ -89,7 +89,7 @@ Tage des Postlaufes werden in die Frist eingerechnet.“
 
 ## Rechtsprechung
 
-Abgefragt (11. 12. 2026): RIS-Website, VfGH, Suchworte „Europawahlordnung“ (13 Treffer), Volltexte der
+Abgefragt (11. 12. 2026): RIS-Website, VfGH, Suchworte ‚Europawahlordnung‘ (13 Treffer), Volltexte der
 Wahlanfechtungen gelesen; `ris.py judikatur "EuropawahlO §80" --gericht Vfgh` (5 Rechtssätze: WI4/2024, WI2/2024,
 WI2/2014, WI-8/04, WI-4/96), ebenso zu § 31 (1 Treffer, G144/96, ein Individualantrag).
 

@@ -82,25 +82,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BEinstG §7f"` und `"BEinstG §7b"` bei `Justiz`.
-* **OGH RS0126582** (ECLI:AT:OGH0002:2011:RS0126582): „§ 7k Abs 1 BEinstG ist dahin auszulegen, dass
+* **OGH RS0126582** (ECLI:AT:OGH0002:2011:RS0126582): »§ 7k Abs 1 BEinstG ist dahin auszulegen, dass
   der Arbeitnehmer, der die Kündigung als diskriminierend wegen einer Behinderung gemäß § 7f BEinstG
   anfechten will, binnen der 14-tägigen Frist des § 7k Abs 2 Z 2 BEinstG die Durchführung des
-  Schlichtungsverfahrens beantragen muss.“ Das Modell setzt das um: Wird das Schlichtungsverfahren
+  Schlichtungsverfahrens beantragen muss.« Das Modell setzt das um: Wird das Schlichtungsverfahren
   nicht binnen 14 Tagen ab Zugang eingeleitet, ist die Anfechtung verfristet (`klageStatus`).
-* **OGH RS0130640** (ECLI:AT:OGH0002:2015:RS0130640): „Der Schutz vor Diskriminierungen greift auch dann
-  ein, wenn der Dienstgeber hinsichtlich des Vorliegens eines geschützten Merkmals einer
-  Fehleinschätzung unterliegt. […] Der Schutz vor Diskriminierungen gilt vielmehr unabhängig davon, ob
-  das Merkmal, aufgrund dessen die Diskriminierung erfolgt, tatsächlich vorliegt oder bloß vermutet
-  wird.“ Im Modell: `geschuetzt` ist wahr, wenn die Behinderung tatsächlich vorliegt oder vermutet
+* **OGH RS0130640** (ECLI:AT:OGH0002:2015:RS0130640): »Der Schutz vor Diskriminierungen greift auch dann ein, wenn der Dienstgeber hinsichtlich des Vorliegens eines geschützten Merkmals einer Fehleinschätzung unterliegt. […] Der Schutz vor Diskriminierungen gilt vielmehr unabhängig davon, ob das Merkmal, aufgrund dessen die Diskrimierung [sic] erfolgt, tatsächlich vorliegt oder bloß vermutet wird.« Im Modell: `geschuetzt` ist wahr, wenn die Behinderung tatsächlich vorliegt oder vermutet
   wird.
-* **OGH RS0123606:** „Einen möglichen Diskriminierungstatbestand hat die Klägerin zu behaupten und
-  glaubhaft zu machen.“ Entspricht § 7p Satz 1 (`diskriminierungFestgestellt`).
-* **OGH 8 ObA 42/25x** (24. 3. 2026, `ECLI:AT:OGH0002:2026:008OBA00042.25X.0324.000`; zu § 4a Abs 1a der
-  Wiener Vertragsbedienstetenordnung 1995, die „der sinngleichen bundesrechtlichen Norm des § 3 BEinstG“
-  entspricht; die zu § 3 BEinstG ergangene Judikatur „kann daher auf § 4a Abs 1a VBO übertragen werden“):
-  „Nicht jede Funktionsbeeinträchtigung ist allerdings auch eine Behinderung, da zusätzlich erforderlich
+* **OGH RS0123606:** »Einen möglichen Diskriminierungstatbestand hat die Klägerin zu behaupten und
+  glaubhaft zu machen.« Entspricht § 7p Satz 1 (`diskriminierungFestgestellt`).
+* **OGH 8 ObA 42/25x** (24. 3. 2026, `ECLI:AT:OGH0002:2026:008OBA00042.25X.0324.000`; zu § 4a Abs 1a der Wiener Vertragsbedienstetenordnung 1995, die „der sinngleichen bundesrechtlichen Norm des § 3 BEinstG“ entspricht; die zu § 3 BEinstG ergangene Judikatur „kann daher auf § 4a Abs 1a VBO übertragen werden“): »Nicht jede Funktionsbeeinträchtigung ist allerdings auch eine Behinderung, da zusätzlich erforderlich
   ist, dass die Auswirkung der Beeinträchtigung die Teilhabe des Betroffenen am Arbeitsleben erschweren
-  kann und sie nicht nur vorübergehend ist“ (RS0134423); „Die ‚Langfristigkeit‘ der Beeinträchtigung ist
+  kann und sie nicht nur vorübergehend ist« (RS0134423); „Die ‚Langfristigkeit‘ der Beeinträchtigung ist
   nicht nach deren Eintritt, sondern erst ausgehend vom (potenziellen) Diskriminierungszeitpunkt zu
   beurteilen, wobei (im Zweifel) eine Prognoseentscheidung zu treffen ist“. Zur Behauptungslast verweist
   das Urteil auf RS0123606. Im Modell ist `voraussichtlicheDauerMonate` diese Prognose, gerechnet ab dem

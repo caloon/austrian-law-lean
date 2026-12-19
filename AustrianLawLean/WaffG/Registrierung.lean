@@ -61,10 +61,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen: `ris.py judikatur "WaffG §33" --gericht Vwgh --text` (zwei Treffer) und
 `ris.py judikatur "WaffG §41f" --gericht Vwgh` (keine Treffer).
-* **VwGH Ra 2016/03/0099** (ECLI:AT:VWGH:2017:RA2016030099.L01), zu § 58 Abs 2 WaffG
-  (Nachregistrierung): Die Nachregistrierungspflicht treffe „ausdrücklich nur ‚Menschen‘, nicht aber
-  juristische Personen“; das Gesetz unterscheide in § 33 Abs 1 „ausdrücklich zwei Fälle […], nämlich
-  der Erwerb durch Menschen einerseits und der Erwerb durch eine juristische Person andererseits“. Das
+* **VwGH Ra 2016/03/0099** (ECLI:AT:VWGH:2017:RA2016030099.L01), zu § 58 Abs 2 WaffG (Nachregistrierung): Die Nachregistrierungspflicht treffe »ausdrücklich nur ‚Menschen‘, nicht aber juristische Personen«; das Gesetz unterscheide in § 33 Abs 1 »ausdrücklich zwei Fälle […], nämlich
+  der Erwerb durch Menschen einerseits und der Erwerb durch eine juristische Person andererseits«. Das
   Modell betrifft nur den Erwerb durch einen Menschen; die juristische Person (Registrierung auf einen
   waffenrechtlichen Verantwortlichen, § 33 Abs 1 Satz 2) ist nicht modelliert.
 * Zu § 31 (AP 209c, Gruppe 6): `ris.py judikatur "WaffG §31" --gericht Vwgh --text` (drei Treffer, alle zu § 31 WaffG 1967 und 1986,

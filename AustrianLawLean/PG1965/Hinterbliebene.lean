@@ -35,9 +35,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "PG 1965 §15" --gericht Vwgh` (7 Treffer, mit Text gelesen); zu §§ 14, 17, 18 und 21 siehe `paket/AP133.json` (Feld `judikatur`).
-* **VwGH 92/12/0024 (ECLI:AT:VWGH:1993:1992120024.X02), zu § 21 Abs 3:** „§ 21 Abs 3 PG stellt auf den Anspruch auf Witwerversorgung im Zeitpunkt der Schließung der neuen Ehe und nicht auf die zu diesem Zeitpunkt bezahlten Leistungen.“ Die Abfindung ist deshalb am Anspruch zu bemessen; `abfindung` rechnet mit dem
+* **VwGH 92/12/0024 (ECLI:AT:VWGH:1993:1992120024.X02), zu § 21 Abs 3:** »§ 21 Abs 3 PG stellt auf den Anspruch auf Witwerversorgung im Zeitpunkt der Schließung der neuen Ehe und nicht auf die zu diesem Zeitpunkt bezahlten Leistungen.« Die Abfindung ist deshalb am Anspruch zu bemessen; `abfindung` rechnet mit dem
   gebührenden Versorgungsbezug des Monats der neuen Ehe.
-* **VwGH 2011/12/0156 (ECLI:AT:VWGH:2012:2011120156.X01), zu § 15 Abs 3 und 4:** Bei der „Zuordnung seines Erwerbseinkommens zu den letzten zwei Kalenderjahren vor dem Ableben des Beamten“ sei „nicht der Zeitpunkt des Zuflusses der Nebengebühren, sondern vielmehr jener ihrer Gebührlichkeit maßgeblich“.
+* **VwGH 2011/12/0156 (ECLI:AT:VWGH:2012:2011120156.X01), zu § 15 Abs 3 und 4:** Bei der »Zuordnung seines Erwerbseinkommens zu den letzten zwei Kalenderjahren vor dem Ableben des Beamten« sei »nicht der Zeitpunkt des Zuflusses der Nebengebühren, sondern vielmehr jener ihrer Gebührlichkeit maßgeblich«.
   Das Einkommen nach § 15 Abs 3 und 4 ist nicht modelliert (die Berechnungsgrundlagen sind Parameter).
 Zur Rundung des Prozentsatzes in § 15 Abs 2 wurde keine Entscheidung gefunden (Lesart 1).
 

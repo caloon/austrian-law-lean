@@ -46,98 +46,81 @@ Zitate (§ 4 StVO, Absatzstruktur wie im Gesetz):
 ## Rechtsprechung
 
 Abgefragt mit `ris.py judikatur`: VwGH „StVO 1960 §4“ (1 491 Treffer, die 20 neuesten Rechtssätze im Volltext gelesen), „StVO 1960
-§4 Abs5“ mit den Suchworten „unnötigen Aufschub“ (85 Treffer, 10 gelesen) und „Sachschaden“ (179 Treffer, 10 gelesen), „StVO
-1960 §4 Abs2“ (247 Treffer, 10 gelesen); OGH (Justiz) „StVO §4“ (40 Treffer, 10 gelesen); VfGH „StVO 1960 §4“ (9 Treffer, alle gelesen; unten B47/71 und B286/65). Die Wortlaute stehen im RIS; hier nur,
+§4 Abs5“ mit den Suchworten ‚unnötigen Aufschub‘ (85 Treffer, 10 gelesen) und ‚Sachschaden‘ (179 Treffer, 10 gelesen), ‚StVO
+1960 §4 Abs2‘ (247 Treffer, 10 gelesen); OGH (Justiz) „StVO §4“ (40 Treffer, 10 gelesen); VfGH „StVO 1960 §4“ (9 Treffer, alle gelesen; unten B47/71 und B286/65). Die Wortlaute stehen im RIS; hier nur,
 was in dem Rechtssatz steht (RS-Nummer, ECLI und Dokumentnummer wie im RIS angegeben).
 
 * **Mitwirkung: nach dem Wortlaut nicht auf Personenschaden beschränkt, aber verfassungskonform auszulegen (VfGH B47/71, 28. 9. 1971, `ECLI:AT:VFGH:1971:B47.1971`;
-  B286/65, 15. 3. 1966, `ECLI:AT:VFGH:1966:B286.1966`):** „Weiters ist dem Wortlaut der Gesetzesstelle insbesondere nicht zu entnehmen, daß eine Mitwirkungspflicht an
-  der Feststellung des Sachverhaltes nur dann bestünde, wenn ein Personenschaden eingetreten ist.“ Und: „Die Mitwirkung kann passiv oder aktiv gestaltet werden.“
+  B286/65, 15. 3. 1966, `ECLI:AT:VFGH:1966:B286.1966`):** »Weiters ist dem Wortlaut der Gesetzesstelle insbesondere nicht zu entnehmen, daß eine Mitwirkungspflicht an
+  der Feststellung des Sachverhaltes nur dann bestünde, wenn ein Personenschaden eingetreten ist.« Und: „Die Mitwirkung kann passiv oder aktiv gestaltet werden.“
   (Beide älter als VwGH Ra 2026/02/0124 und nur Prüfung auf Denkmöglichkeit beziehungsweise verfassungskonforme Auslegung; das Modell folgt der VwGH-Linie unten, der Wortlaut
   bleibt als `mitwirkenWortlaut` neben ihr. Ein Geständniszwang ist nach B286/65 ausgeschlossen, im Modell nicht abgebildet.)
 * **Anhalten bei jedem Unfall mit Sachschaden, auch am eigenen Fahrzeug (VwGH Ra 2026/01/0011, 17. 2. 2026,
-  `ECLI:AT:VWGH:2026:RA2026010011.L03`, Stammrechtssatz 91/03/0286):** „Die Verpflichtung des Lenkers zum sofortigen Anhalten
+  `ECLI:AT:VWGH:2026:RA2026010011.L03`, Stammrechtssatz 91/03/0286):** »Die Verpflichtung des Lenkers zum sofortigen Anhalten
   des Fahrzeuges gem § 4 Abs 1 lit a StVO besteht bei jedem Verkehrsunfall mit Personen - oder Sachschaden, und zwar auch, wenn
-  bei dem Verkehrsunfall nur sein Fahrzeug beschädigt wurde.“ Der Wortlaut des Abs 1 lit a verlangt keinen Schaden; der
+  bei dem Verkehrsunfall nur sein Fahrzeug beschädigt wurde.« Der Wortlaut des Abs 1 lit a verlangt keinen Schaden; der
   Rechtssatz knüpft die Pflicht an mindestens einen Sachschaden (`pflichten`, Feld `anhalten`).
 * **Sachschaden als Tatbildmerkmal, Wissen oder Wissenmüssen (VwGH Ra 2025/02/0149, 18. 9. 2025,
-  `ECLI:AT:VWGH:2025:RA2025020149.L01`, Stammrechtssatz 2001/03/0417):** „Voraussetzung für die Anhalte- und Meldepflicht des
+  `ECLI:AT:VWGH:2025:RA2025020149.L01`, Stammrechtssatz 2001/03/0417):** »Voraussetzung für die Anhalte- und Meldepflicht des
   § 4 Abs. 1 lit. a StVO 1960 und des § 4 Abs. 5 leg. cit. ist als objektives Tatbildmerkmal der Eintritt wenigstens eines
   Sachschadens und in subjektiver Hinsicht das Wissen von dem Eintritt eines derartigen Schadens, wobei der Tatbestand schon dann
   gegeben ist, wenn dem Täter objektive Umstände zu Bewusstsein gekommen sind oder bei gehöriger Aufmerksamkeit zu Bewusstsein
-  hätten kommen müssen, aus denen er die Möglichkeit eines Verkehrsunfalles mit einer Sachbeschädigung zu erkennen vermochte“.
+  hätten kommen müssen, aus denen er die Möglichkeit eines Verkehrsunfalles mit einer Sachbeschädigung zu erkennen vermochte«.
   Der Rechtssatz nennt keinen Mindestbetrag: Schwellen für „Sachschaden“ gibt es im Modell nicht. Zum selben Maßstab
-  Ra 2026/02/0091 (20. 7. 2026, `ECLI:AT:VWGH:2026:RA2026020091.L01`): Es genüge, wenn die Personen „bei gehöriger Aufmerksamkeit den
-  Verkehrsunfall und den ursächlichen Zusammenhang hätten erkennen können“; der „Maßstab der an das Verhalten des Täters zu
-  legenden Sorgfaltspflicht ist hierbei umso höher, je riskanter das Fahrmanöver war“ (`uebertretungsTatbestand`).
+  Ra 2026/02/0091 (20. 7. 2026, `ECLI:AT:VWGH:2026:RA2026020091.L01`): Es genüge, wenn die Personen »bei gehöriger Aufmerksamkeit den Verkehrsunfall und den ursächlichen Zusammenhang hätten erkennen können«; der »Maßstab der an das Verhalten des Täters zu
+  legenden Sorgfaltspflicht ist hierbei umso höher, je riskanter das Fahrmanöver war« (`uebertretungsTatbestand`).
 * **Fahrlässigkeit liegt im Nichtbemerken (VwGH Ra 2025/02/0149 `.L02`, Stammrechtssatz Ra 2022/02/0195):** „Für die Annahme der
   fahrlässigen Begehung eines Deliktes gemäß § 4 Abs. 1 lit. a und Abs. 5 StVO 1960 ist nicht die fahrlässige Herbeiführung des
   Verkehrsunfalles, sondern ein fahrlässiges Verhalten, das verhindert, dass dem Täter der Eintritt des Verkehrsunfalles zum
   Bewusstsein gekommen ist, entscheidend.“ Ausparken im Rückwärtsgang: Ra 2026/02/0127 (9. 9. 2026,
-  `ECLI:AT:VWGH:2026:RA2026020127.L03`): Der Lenker hat „den Geschehnissen um sein Fahrzeug seine besondere Aufmerksamkeit, und zwar
-  sogar durch einen Blick in den Rückspiegel oder nach hinten über die Schulter, zuzuwenden“.
+  `ECLI:AT:VWGH:2026:RA2026020127.L03`): Der Lenker hat »den Geschehnissen um sein Fahrzeug seine besondere Aufmerksamkeit, und zwar
+  sogar durch einen Blick in den Rückspiegel oder nach hinten über die Schulter, zuzuwenden«.
 * **Mitwirkung nur bei amtlicher Aufnahme (VwGH Ra 2026/02/0124, 20. 7. 2026, `ECLI:AT:VWGH:2026:RA2026020124.L04`
-  [Dokumentnummer `JWR_2026020124_20260720L03`], Stammrechtssatz 99/02/0176):** „Die in § 4 Abs 1 lit c StVO normierte Verpflichtung
+  [Dokumentnummer `JWR_2026020124_20260720L03`], Stammrechtssatz 99/02/0176):** »Die in § 4 Abs 1 lit c StVO normierte Verpflichtung
   kann sinnvoll nur dann bestehen, wenn es überhaupt zu einer amtlichen Aufnahme des Tatbestandes kommt oder zu kommen hat. Dies
   trifft immer dann zu, wenn es sich um einen Unfall handelt, bezüglich dessen eine Verständigungspflicht im Sinne des § 4 Abs. 2
-  StVO besteht; darüber hinaus aber auch, wenn ein am Unfall Beteiligter das Einschreiten eines Organs des öffentlichen
-  Sicherheitsdienstes verlangt oder wenn ein am Unfallsort etwa zufällig anwesendes Sicherheitsorgan aus eigenem Antrieb eine
-  Tatbestandsaufnahme vornimmt oder deren Vornahme veranlasst. Liegt aber unbestritten ein Verkehrsunfall vor, bei dem niemand
-  verletzt wurde und Sachschaden nur am Kraftfahrzeug des Besch selbst eingetreten ist, besteht keine Mitwirkungspflicht im Sinne
-  des § 4 Abs. 1 lit. c legcit“. Dazu `.L05` (Dokumentnummer `…L04`, Stammrechtssatz Ra 2024/02/0212): „Die nach einem
-  Verkehrsunfall mit Sachschaden, bei dem kein Identitätsnachweis erfolgte, bestehende Verständigungspflicht nach § 4 Abs. 5 StVO
-  1960 zieht die Mitwirkungspflicht nach § 4 Abs. 1 lit. c StVO 1960 nach sich“ (`mitwirken`). Zur Dauer: Ra 2015/02/0177
+  StVO besteht; darüber hinaus aber auch, wenn ein am Unfall Beteiligter das Einschreiten eines Organs des öffentlichen Sicherheitsdienstes verlangt oder wenn ein am Unfallsort etwa zufällig anwesendes Sicherheitsorgan aus eigenem Antrieb eine Tatbestandsaufnahme vornimmt oder deren Vornahme veranlasst. Liegt aber unbestritten ein Verkehrsunfall vor, bei dem niemand verletzt wurde und Sachschaden nur am Kraftfahrzeug des Besch selbst eingetreten ist, besteht keine Mitwirkungspflicht im Sinne des § 4 Abs. 1 lit. c legcit«. Dazu `.L05` (Dokumentnummer `…L04`, Stammrechtssatz Ra 2024/02/0212): »Die nach einem Verkehrsunfall mit Sachschaden, bei dem kein Identitätsnachweis erfolgte, bestehende Verständigungspflicht nach § 4 Abs. 5 StVO zieht die Mitwirkungspflicht nach § 4 Abs. 1 lit. c StVO nach sich« (`mitwirken`). Zur Dauer: Ra 2015/02/0177
   (23. 9. 2015): Die Pflicht beinhalte auch die Verpflichtung, „das Eintreffen der Organe des öffentlichen Sicherheitsdienstes
   abzuwarten“, dürfe aber nicht „im Sinne eines ununterbrochenen ‚Verharrens‘ an dieser Stelle“ genommen werden.
-* **Namens- und Anschriftsnachweis (VwGH Ra 2026/02/0124 `.L01`, Dokumentnummer `JWR_2026020124_20260720L01`):** „Das Erfordernis
+* **Namens- und Anschriftsnachweis (VwGH Ra 2026/02/0124 `.L01`, Dokumentnummer `JWR_2026020124_20260720L01`):** »Das Erfordernis
   eines Identitätsnachweises besteht dann nicht, wenn den im § 4 Abs. 1 StVO 1960 genannten Personen oder jenen, in deren Vermögen
   der Schaden eingetreten ist, Vor- und Zuname sowie Anschrift des jeweiligen anderen ohnehin schon bekannt sind. Das setzt aber
   voraus, dass die betreffenden Personen am Unfallort anwesend sind (VwGH 25.3.1994, 93/02/0252). Voraussetzung für die Erbringung
-  des Identitätsnachweises ist zudem die persönliche Kontaktaufnahme der beteiligten Personen (VwGH 21.9.1984, 83/02/0411). Der im
-  § 4 Abs. 5 StVO 1960 vorgesehene gegenseitige Nachweis des Namens und der Anschrift zwischen dem Schädiger und dem Geschädigten
-  wird dadurch, dass dem Geschädigten diese Daten durch andere Personen mitgeteilt werden, nicht ersetzt (VwGH 25.2.1987,
-  85/03/0025).“ Das trägt `Nachweis`. Ob ein am Fahrzeug hinterlassener Zettel genügt, sagt kein gelesener Rechtssatz ausdrücklich; die
-  „persönliche Kontaktaufnahme“ spricht dagegen, das Modell wertet ihn deshalb als `keiner` (**Anwendung**, nicht Rechtssatz).
-* **Ohne unnötigen Aufschub, streng ausgelegt (VwGH 93/02/0269, 24. 11. 1993, `ECLI:AT:VWGH:1993:1993020269.X01`, Stammrechtssatz
-  92/02/0292):** „Die Auslegung der Gesetzesstelle ‚ohne unnötigen Aufschub‘ hat nach strengen Gesichtspunkten zu erfolgen. Die
+  des Identitätsnachweises ist zudem die persönliche Kontaktaufnahme der beteiligten Personen (VwGH 21.9.1984, 83/02/0411). Der im § 4 Abs. 5 StVO 1960 vorgesehene gegenseitige Nachweis des Namens und der Anschrift zwischen dem Schädiger und dem Geschädigten wird dadurch, dass dem Geschädigten diese Daten durch andere Personen mitgeteilt werden, nicht ersetzt (VwGH 25.2.1987, 85/03/0025).« Das trägt `Nachweis`. Ob ein am Fahrzeug hinterlassener Zettel genügt, sagt kein gelesener Rechtssatz ausdrücklich; die »persönliche Kontaktaufnahme« spricht dagegen, das Modell wertet ihn deshalb als `keiner` (**Anwendung**, nicht Rechtssatz).
+* **Ohne unnötigen Aufschub, streng ausgelegt (VwGH 93/02/0269, 24. 11. 1993, `ECLI:AT:VWGH:1993:1993020269.X01`, Stammrechtssatz 92/02/0292):** »Die Auslegung der Gesetzesstelle ‚ohne unnötigen Aufschub‘ hat nach strengen Gesichtspunkten zu erfolgen. Die
   Meldung hat nach Durchführung der am Unfallsort notwendigen, durch das Gebot der Verkehrssicherheit erforderlich erscheinenden
-  Maßnahmen oder nach vergeblichem Versuch der Beteiligten, einander ihren Namen und ihre Anschrift nachzuweisen, zu erfolgen“.
+  Maßnahmen oder nach vergeblichem Versuch der Beteiligten, einander ihren Namen und ihre Anschrift nachzuweisen, zu erfolgen«.
   Eine Frist in Minuten nennt kein Rechtssatz; `zeitgerecht` ist deshalb eine Wertung (`verstaendigungErfuellt`).
-* **Meldung durch Dritte (VwGH 2003/02/0279, 26. 3. 2004, `ECLI:AT:VWGH:2004:2003020279.X02`, Stammrechtssatz 92/02/0343):** „Die
+* **Meldung durch Dritte (VwGH 2003/02/0279, 26. 3. 2004, `ECLI:AT:VWGH:2004:2003020279.X02`, Stammrechtssatz 92/02/0343):** »Die
   Meldepflicht nach § 4 Abs 5 StVO kann unter anderem auch durch einen Dritten erfüllt werden […]; das bedeutet aber nicht, daß die
   Verpflichtung an sich übertragbar wäre […], weshalb der Verpflichtete strafbar bleibt, wenn er sich nicht davon überzeugt, ob der
-  Bote auch den Auftrag iSd Gesetzes befolgt hat“ (nicht modelliert).
-* **Abs 5 gilt nur bei ausschließlichem Sachschaden (VwGH 2004/02/0003, 11. 5. 2004, `ECLI:AT:VWGH:2004:2004020003.X01`):** „Liegt
-  aber ein Verkehrsunfall vor, bei dem auch eine Person verletzt wurde, so kommt § 4 Abs. 5 StVO 1960 nicht zur Anwendung.“ Das
+  Bote auch den Auftrag iSd Gesetzes befolgt hat« (nicht modelliert).
+* **Abs 5 gilt nur bei ausschließlichem Sachschaden (VwGH 2004/02/0003, 11. 5. 2004, `ECLI:AT:VWGH:2004:2004020003.X01`):** »Liegt
+  aber ein Verkehrsunfall vor, bei dem auch eine Person verletzt wurde, so kommt § 4 Abs. 5 StVO 1960 nicht zur Anwendung.« Das
   bestätigt den Wortlaut („nur Sachschaden“) und steht nur als Quelle hier (`personenschaden_polizei_sofort`).
 * **Verständigung nach Abs 2 unabhängig von Schwere und Wunsch (OGH RS0074169 `ECLI:AT:OGH0002:1975:RS0074169`, RS0074194
-  `ECLI:AT:OGH0002:1975:RS0074194`):** „Die Verständigungspflicht nach § 4 Abs 2 StVO ist unabhängig davon, daß der Verletzte die
-  Verständigung der Polizei wünscht.“ und „Die Verständigungspflicht besteht auch bei Vorliegen ‚nicht nennenswerter‘
-  Verletzungen.“ Das ist eine **Präzisierung** des Wortlauts („verletzt“): Es gibt keine Verletzungsschwelle.
-* **Keine Rücksicht auf die Geringfügigkeit des Sachschadens (OGH RS0074495 `ECLI:AT:OGH0002:1992:RS0074495`):** Der Rechtssatz betrifft die
-  Obliegenheit des Versicherungsnehmers (Art 6 Abs 2 Z 2 AKIB in Verbindung mit § 4 Abs 5 StVO): „[…] in jedem Fall einer
+  `ECLI:AT:OGH0002:1975:RS0074194`):** (`ECLI:AT:OGH0002:1975:RS0074169`) »Die Verständigungspflicht nach § 4 Abs 2 StVO ist unabhängig davon, daß der Verletzte die Verständigung der Polizei wünscht.« und (`ECLI:AT:OGH0002:1975:RS0074194`) »Die Verständigungspflicht besteht auch bei Vorliegen ‚nicht nennenswerter‘
+  Verletzungen.« Das ist eine **Präzisierung** des Wortlauts („verletzt“): Es gibt keine Verletzungsschwelle.
+* **Keine Rücksicht auf die Geringfügigkeit des Sachschadens (OGH RS0074495 `ECLI:AT:OGH0002:1992:RS0074495`):** Der Rechtssatz betrifft die Obliegenheit des Versicherungsnehmers (Art 6 Abs 2 Z 2 AKIB in Verbindung mit § 4 Abs 5 StVO): »[…] in jedem Fall einer
   wahrgenommenen Verletzung einer Person oder der Beschädigung von fremden Sachgütern ohne jede Rücksicht auf die anscheinende
-  Geringfügigkeit dieses Schadens eine Gendarmerieanzeige oder Polizeianzeige zu erstatten.“ Für die StVO selbst ist das nur eine
-  **Analogie**; es stimmt mit dem VwGH (kein Mindestbetrag) überein. Dazu OGH RS0043520 (`ECLI:AT:OGH0002:1978:RS0043520`): „Die
-  Übertretung des § 4 Abs 5 StVO ist für sich allein nicht schon einer Verletzung der Aufklärungspflicht gleichzuhalten“; der
+  Geringfügigkeit dieses Schadens eine Gendarmerieanzeige oder Polizeianzeige zu erstatten.« Für die StVO selbst ist das nur eine
+  **Analogie**; es stimmt mit dem VwGH (kein Mindestbetrag) überein. Dazu OGH RS0043520 (`ECLI:AT:OGH0002:1978:RS0043520`): »Die
+  Übertretung des § 4 Abs 5 StVO ist für sich allein nicht schon einer Verletzung der Aufklärungspflicht gleichzuhalten«; der
   Versicherer muss einen konkreten Verdacht und die Unbenützbarkeit eines Beweismittels beweisen (Versicherungsrecht, nicht
   modelliert).
-* **Hilfeleistung des Zeugen (OGH RS0074172 `ECLI:AT:OGH0002:1976:RS0074172`; Strafrecht):** „Es unterläßt derjenige vorsätzlich die
+* **Hilfeleistung des Zeugen (OGH RS0074172 `ECLI:AT:OGH0002:1976:RS0074172`; Strafrecht):** »Es unterläßt derjenige vorsätzlich die
   erforderliche Hilfe zu leisten, der, obgleich er zumindest mit der objektiv gegebenen Hilfebedürftigkeit des Verletzten ernstlich
   rechnet, annimmt, daß dritte Personen, mögen diese auch nach dem § 95 StGB oder nach dem § 4 Abs 2 StVO gleichfalls zu einer
   Hilfeleistung bzw zur Herbeiholung von Hilfe verpflichtet sein, sich um den Verletzten kümmern werden und dies daher selbst nicht
-  tut.“ Das betrifft § 94 und § 95 StGB (siehe `StGB.Imstichlassen`); für Abs 3 ist es eine **Analogie**: Der Wortlaut „sofern die nach
+  tut.« Das betrifft § 94 und § 95 StGB (siehe `StGB.Imstichlassen`); für Abs 3 ist es eine **Analogie**: Der Wortlaut „sofern die nach
   Abs. 2 verpflichteten Personen nicht für erforderliche Hilfe sorgen“ nennt als Voraussetzung, dass andere tatsächlich sorgen, nicht
   dass der Zeuge es nur annimmt (`zeuge`, Parameter `andereSorgen`).
-* **Unkenntnis des Gebots entschuldigt nicht (OGH RS0074186 `ECLI:AT:OGH0002:1980:RS0074186`):** „Für die Unkenntnis der Bestimmung des
-  § 4 Abs 2 StVO hat grundsätzlich jedermann, sobald er die Lenkung eines Fahrzeuges übernimmt, einzustehen“ (im Fall ein noch nicht sechzehnjähriger Lenker eines Motorfahrrades).
-* **Verfolgungsschäden (OGH RS0104188 `ECLI:AT:OGH0002:1996:RS0104188`):** „Die Vermeidung von bei der Verfolgung eines
-  fahrerflüchtigen unbekannten Lenkers eintretenden Schäden („Verfolgungsschäden“) ist vom Schutzzweck des § 4 StVO noch umfasst.“
+* **Unkenntnis des Gebots entschuldigt nicht (OGH RS0074186 `ECLI:AT:OGH0002:1980:RS0074186`):** »Für die Unkenntnis der Bestimmung des
+  § 4 Abs 2 StVO hat grundsätzlich jedermann, sobald er die Lenkung eines Fahrzeuges übernimmt, einzustehen« (im Fall ein noch nicht sechzehnjähriger Lenker eines Motorfahrrades).
+* **Verfolgungsschäden (OGH RS0104188 `ECLI:AT:OGH0002:1996:RS0104188`):** »Die Vermeidung von bei der Verfolgung eines
+  fahrerflüchtigen unbekannten Lenkers eintretenden Schäden („Verfolgungsschäden“) ist vom Schutzzweck des § 4 StVO noch umfasst.«
   Das ist Schadenersatzrecht (ABGB) und nicht modelliert; zu Abs 6 siehe `ersatzAusHilfeverletzung`.
-* **Unfallbericht und Gebühr (VwGH Ra 2024/02/0082, 23. 4. 2026, `ECLI:AT:VWGH:2026:RA2024020082.L01` und `.L06`):** Die Verständigungen
-  nach Abs 5 und Meldungen nach Abs 5a „sind an die nächste Polizeidienststelle zu richten“; aus Abs 5b dritter Satz folge „lediglich
-  ein Anspruch der in § 4 Abs. 5b dritter Satz StVO 1960 genannten Unfallbeteiligten auf Ausfolgung einer Ausfertigung des
-  Unfallberichts“, kein Anspruch auf Berichtigung (nicht modelliert).
+* **Unfallbericht und Gebühr (VwGH Ra 2024/02/0082, 23. 4. 2026, `ECLI:AT:VWGH:2026:RA2024020082.L01` und `.L06`):** Die Verständigungen nach Abs 5 und Meldungen nach Abs 5a »sind an die nächste Polizeidienststelle zu richten«; aus Abs 5b dritter Satz folge (`ECLI:AT:VWGH:2026:RA2024020082.L00`) »lediglich ein Anspruch der in § 4 Abs. 5b dritter Satz StVO genannten Unfallbeteiligten auf Ausfolgung einer Ausfertigung des Unfallberichts«, kein Anspruch auf Berichtigung (nicht modelliert).
 
 ## Spannungen
 

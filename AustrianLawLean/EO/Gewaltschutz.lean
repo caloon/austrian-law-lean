@@ -52,29 +52,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EO §382b"` und `"EO §382c"` (Justiz; je 10 Treffer gesichtet).
-* **OGH RS0110446** (`ECLI:AT:OGH0002:1998:RS0110446`, Satz 1): „Maßgeblich für die Beurteilung der
+* **OGH RS0110446** (`ECLI:AT:OGH0002:1998:RS0110446`, Satz 1): »Maßgeblich für die Beurteilung der
   Unzumutbarkeit eines weiteren Zusammenlebens nach § 382b EO sind Ausmaß, Häufigkeit und Intensität
   der bereits - auch schon länger zurückliegenden - angedrohten oder gar verwirklichten Angriffe sowie
   bei - ernst gemeinten und als solche verstandenen - Drohungen die Wahrscheinlichkeit deren
-  Ausführung.“ Die Unzumutbarkeit bleibt deshalb ein Wertungsparameter des Modells.
-* **OGH RS0110444** (`ECLI:AT:OGH0002:1998:RS0110444`, Satz 2–4): „[…] Die Gründe für die Unzumutbarkeit
+  Ausführung.« Die Unzumutbarkeit bleibt deshalb ein Wertungsparameter des Modells.
+* **OGH RS0110444** (`ECLI:AT:OGH0002:1998:RS0110444`, Satz 2–4): »[…] Die Gründe für die Unzumutbarkeit
   eines weiteren Zusammenlebens nach § 382b EO sind verschuldensunabhängig. Die gerichtliche
   Provisorialentscheidung hat auf die künftig zu gewärtigende Situation abzustellen. Objektiver
-  Beurteilungsmaßstab sind die Umstände des Einzelfalls.“
-* **OGH RS0121302** (`ECLI:AT:OGH0002:2006:RS0121302`, Satz 1): „Die mit einem Scheidungsverfahren
+  Beurteilungsmaßstab sind die Umstände des Einzelfalls.«
+* **OGH RS0121302** (`ECLI:AT:OGH0002:2006:RS0121302`, Satz 1): »Die mit einem Scheidungsverfahren
   üblicherweise verbundene nervliche Belastung ist noch keine erhebliche Beeinträchtigung der
-  psychischen Gesundheit.“
-* **OGH RS0124434** (`ECLI:AT:OGH0002:2008:RS0124434`): Die Erlassung setzt „die Bescheinigung eines
-  konkreten Verhaltens des Antragsgegners“ voraus, das Gewaltanwendung im weiteren Sinn beinhaltet;
-  „die Bescheinigung des bloßen Verdachts“ genügt nicht.
-* **OGH RS0112179** (`ECLI:AT:OGH0002:1999:RS0112179`, zu § 382b Abs 2 EO aF; Einordnung des Modells:
-  heute § 382c EO, vom OGH fortgeführt z. B. 7Ob38/21w; Auszug): „Bei Verfügungen nach § 382b Abs 2 EO
+  psychischen Gesundheit.«
+* **OGH RS0124434** (`ECLI:AT:OGH0002:2008:RS0124434`): Die Erlassung setzt »die Bescheinigung eines konkreten Verhaltens des Antragsgegners« voraus, das Gewaltanwendung im weiteren Sinn beinhaltet; »die Bescheinigung des bloßen Verdachts« genügt nicht.
+* **OGH RS0112179** (`ECLI:AT:OGH0002:1999:RS0112179`, zu § 382b Abs 2 EO aF; Einordnung des Modells: heute § 382c EO, vom OGH fortgeführt z. B. 7Ob38/21w; Auszug): »Bei Verfügungen nach § 382b Abs 2 EO
   ist eine Interessenabwägung zwingend vorzunehmen […] Der Sicherungsantrag nach § 382b Abs 2 EO ist
   abzuweisen, wenn die Interessenabwägung zu Gunsten des Antragsgegners ausgeht, das heißt, wenn
-  schwerwiegende Interessen des Antragsgegners entgegenstehen.“
-* **OGH RS0118055** (`ECLI:AT:OGH0002:2003:RS0118055`, im Text zu § 49 EheG; laut RIS-Normzuordnung auch
-  § 382b EO; Satz 2): Zu körperlicher Gewalt: „[…] Bei ihr kommt es (anders als beim ebenfalls genannten
-  "schweren" seelischen Leid) auf die Schwere der Beeinträchtigung grundsätzlich nicht an.“
+  schwerwiegende Interessen des Antragsgegners entgegenstehen.«
+* **OGH RS0118055** (`ECLI:AT:OGH0002:2003:RS0118055`, im Text zu § 49 EheG; laut RIS-Normzuordnung auch § 382b EO; Satz 2): Zu körperlicher Gewalt: »[…] Bei ihr kommt es (anders als beim ebenfalls genannten
+  "schweren" seelischen Leid) auf die Schwere der Beeinträchtigung grundsätzlich nicht an.«
 
 ## Befunde
 

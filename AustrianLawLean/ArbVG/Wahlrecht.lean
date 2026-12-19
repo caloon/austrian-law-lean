@@ -52,11 +52,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (10. 12. 2026): OGH-Rechtssätze zu §§ 50, 62 und 120 ArbVG (Justiz).
 
-* **OGH RS0120847** (ECLI:AT:OGH0002:2006:RS0120847, zuletzt 2024-03-18): „§ 62 ArbVG zählt die Endigungsgründe der Tätigkeitsdauer des
+* **OGH RS0120847** (ECLI:AT:OGH0002:2006:RS0120847, zuletzt 2024-03-18): »§ 62 ArbVG zählt die Endigungsgründe der Tätigkeitsdauer des
   Betriebsrates taxativ auf. Das im Gesetz nicht genannte Herabsinken der Anzahl der Arbeitnehmer unter fünf Personen bewirkt daher nicht
-  die Beendigung der Tätigkeitsdauer des Betriebsrates.“ Im Modell: `taetigkeitEndet` hängt nicht von der Zahl der Arbeitnehmer ab.
-* **OGH RS0050976** (ECLI:AT:OGH0002:1994:RS0050976; im RIS zu § 50 Abs 1 und § 68 Abs 1 ArbVG, nicht zu § 62): „Scheidet bei einem Betriebsrat mit nur zwei Mitgliedern ein Mitglied aus, wird der
-  Betriebsrat funktionsunfähig.“ Im Modell: `funktionsunfaehigkeitsIndiz` (die Anwendung auf § 62 Z 2 ist eine **Lesart**, siehe Spannungen).
+  die Beendigung der Tätigkeitsdauer des Betriebsrates.« Im Modell: `taetigkeitEndet` hängt nicht von der Zahl der Arbeitnehmer ab.
+* **OGH RS0050976** (ECLI:AT:OGH0002:1994:RS0050976; im RIS zu § 50 Abs 1 und § 68 Abs 1 ArbVG, nicht zu § 62): »Scheidet bei einem Betriebsrat mit nur zwei Mitgliedern ein Mitglied aus, wird der
+  Betriebsrat funktionsunfähig.« Im Modell: `funktionsunfaehigkeitsIndiz` (die Anwendung auf § 62 Z 2 ist eine **Lesart**, siehe Spannungen).
 
 ## Spannungen
 

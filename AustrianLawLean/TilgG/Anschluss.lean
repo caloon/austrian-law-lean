@@ -24,25 +24,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "TilgG §1"` bei `Vwgh` (17 Treffer, 10 gezeigt). Im Wortlaut der Rechtssätze:
-* VwGH 27.6.2023, Ra 2020/04/0083 (ECLI:AT:VWGH:2023:RA2020040083.L03): „Der Begriff der "nachteiligen
+* VwGH 27.6.2023, Ra 2020/04/0083 (ECLI:AT:VWGH:2023:RA2020040083.L03): »Der Begriff der "nachteiligen
   Folgen" in § 1 Abs. 2 TilgG 1972 ist dahingehend zu interpretieren, dass die Bestimmung das
   Erlöschen jener Rechtsfolgen anordnet, die ex lege mit Rechtskraft eines strafgerichtlichen Urteils
-  eintreten.“
-* VwGH 30.4.2021, Ra 2021/21/0071 (ECLI:AT:VWGH:2021:RA2021210071.L02): „Es geht bei der
+  eintreten.«
+* VwGH 30.4.2021, Ra 2021/21/0071 (ECLI:AT:VWGH:2021:RA2021210071.L02): »Es geht bei der
   Gefährdungsprognose nicht um die Frage der formellen Unbescholtenheit, sondern um das Gesamtverhalten
   des Fremden. Zur Begründung einer Gefährdung öffentlicher Interessen darf auch das einer getilgten
-  Verurteilung zugrunde liegende Verhalten berücksichtigt werden […]“ (ebenso Ra 2020/21/0363,
+  Verurteilung zugrunde liegende Verhalten berücksichtigt werden […]« (ebenso Ra 2020/21/0363,
   ECLI:AT:VWGH:2021:RA2020210363.L03).
-* VwGH 13.10.2000, 2000/18/0092 (ECLI:AT:VWGH:2000:2000180092.X03): Bei der Prognose zum
-  Staatsbürgerschaftsverleihungshindernis und zum Aufenthaltsverbot dürfe das getilgten Verurteilungen
-  zugrunde liegende Fehlverhalten berücksichtigt werden, weil diese Bestimmungen „nicht auf eine
+* VwGH 13.10.2000, 2000/18/0092 (ECLI:AT:VWGH:2000:2000180092.X03): Bei der Prognose zum Staatsbürgerschaftsverleihungshindernis und zum Aufenthaltsverbot dürfe das getilgten Verurteilungen zugrunde liegende Fehlverhalten berücksichtigt werden, weil diese Bestimmungen »nicht auf eine
   formelle Prüfung des Vorliegens bestimmter Verurteilungen abstellen, sondern eine materielle Prüfung
-  des Gesamtverhaltens der Partei verlangen“; für den Passversagungsgrund nach § 14 Abs 1 Z 3 lit f
+  des Gesamtverhaltens der Partei verlangen«; für den Passversagungsgrund nach § 14 Abs 1 Z 3 lit f
   PassG 1992 gelte ebenfalls eine solche materielle Prüfung.
-* VwGH 18.11.2008, 2006/11/0100 (ECLI:AT:VWGH:2008:2006110100.X03): Da das OÖ JWG 1991 auf getilgte
-  Verurteilungen nicht Bezug nehme, sei davon auszugehen, dass an § 1 TilgG 1972 angeknüpft werde und
-  „eine getilgte Verurteilung nicht für die Versagung einer Tagespflegebewilligung […] herangezogen
-  werden darf“ (mit Hinweisen auf Staatsbürgerschaftsgesetz und Waffengesetz 1996).
+* VwGH 18.11.2008, 2006/11/0100 (ECLI:AT:VWGH:2008:2006110100.X03): Da das OÖ JWG 1991 auf getilgte Verurteilungen nicht Bezug nehme, sei davon auszugehen, dass an § 1 TilgG 1972 angeknüpft werde und »eine getilgte Verurteilung nicht für die Versagung einer Tagespflegebewilligung […] herangezogen
+  werden darf« (mit Hinweisen auf Staatsbürgerschaftsgesetz und Waffengesetz 1996).
 Die Unterscheidung `Pruefung.formell` und `Pruefung.materiell` unten ist die Zusammenfassung dieser
 Rechtssätze (Anwendung), nicht ihr Wortlaut; welche Bestimmung formell oder materiell prüft, ist im
 Einzelfall Auslegung und steht nicht im Modell.

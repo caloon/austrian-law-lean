@@ -62,18 +62,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (4. Dezember 2026), jeweils `--gericht Justiz`: `ris.py judikatur "GenG §1"`, `"GenG §33"`, `"GenG §76"`,
 `"GenRevG §1"`, `"GenG §2"` (keine Treffer).
 
-* **OGH RS0134481** (6Ob246/22b, `ECLI:AT:OGH0002:2023:RS0134481`), zu § 76 GenG: „Eine Reduktion der Haftung unter
+* **OGH RS0134481** (6Ob246/22b, `ECLI:AT:OGH0002:2023:RS0134481`), zu § 76 GenG: »Eine Reduktion der Haftung unter
   die Grenzen des § 76 GenG durch die Satzung kommt auch für (bloß) investierende Mitglieder iSd § 5a Abs 2
-  Z 1 GenG nicht in Betracht.“ Dieser Rechtssatz ist 2023 ergangen und betrifft § 76 GenG in der Fassung bis
-  31. Dezember 2024 (RIS-Fassungsvergleich: Der Paragraph lautete bis dahin „haftet … nicht nur mit seinen
-  Geschäftsantheilen, sondern auch noch mit einem weiteren Betrage in der Höhe derselben“, ohne Ausschluss
+  Z 1 GenG nicht in Betracht.« Dieser Rechtssatz ist 2023 ergangen und betrifft § 76 GenG in der Fassung bis
+  31. Dezember 2024 (RIS-Fassungsvergleich: Der Paragraph lautete bis dahin »haftet … nicht nur mit seinen Geschäftsanteilen, sondern auch noch mit einem weiteren Betrag in der Höhe derselben«, ohne Ausschluss
   der Nachschusspflicht). Die geltende Fassung (ab 1. Jänner 2025) erlaubt in Satz 2 und Satz 4, die
   Nachschusspflicht einzuschränken oder auszuschließen. Das Modell übernimmt den Rechtssatz daher nicht
   (kein Sonderrecht für investierende Mitglieder); ob und wie der OGH ihn zur neuen Fassung fortführt,
   ist im RIS nicht abgefragt.
-* **OGH RS0119828** (9Ob77/04w, `ECLI:AT:OGH0002:2005:RS0119828`), zu § 1, § 3 Abs 2 GenG: „Ermöglicht die Satzung
+* **OGH RS0119828** (9Ob77/04w, `ECLI:AT:OGH0002:2005:RS0119828`), zu § 1, § 3 Abs 2 GenG: »Ermöglicht die Satzung
   den Erwerb mehrerer Geschäftsanteile, ist zwischen der Mitgliedschaft als qualitativer Kategorie und der
-  quantitativ abstufbaren Beteiligung zu unterscheiden.“ Das stützt, dass die Stimme an der Mitgliedschaft
+  quantitativ abstufbaren Beteiligung zu unterscheiden.« Das stützt, dass die Stimme an der Mitgliedschaft
   hängt (Kopfstimme), nicht an der Zahl der Geschäftsanteile (**Lehre**, nicht im Rechtssatz).
 * **OGH RS0111884** (4Ob334/98s, `ECLI:AT:OGH0002:1999:RS0111884`): Für Fehler von Generalversammlungsbeschlüssen
   sind die aktienrechtlichen Bestimmungen über Anfechtbarkeit und Nichtigkeit analog anzuwenden. Nicht

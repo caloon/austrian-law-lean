@@ -45,7 +45,7 @@ entscheidet aber nichts: Es sagt nicht, wie die Hemmung bei einem nicht gehörig
 
 Zu § 18 AStG und zum Vorbild § 22 ZivMediatG nicht gefunden. Abfragen am 16. 12. 2026 mit `ris.py judikatur`: Normen „AStG §18“, „ZivMediatG §22“,
 „ZivMediatG“, „PFAG“ (Justiz) je 0 Treffer; Volltext „Alternative-Streitbeilegung-Gesetz“ Justiz, VwGH und VfGH je 0 Treffer, BVwG 11 Treffer (die
-zehn gelesenen betreffen Gerichtsgebühren, keiner nennt § 18); Volltext „Mediation Verjährung“ (Justiz) 0 Treffer. Aus dem allgemeinen
+zehn gelesenen betreffen Gerichtsgebühren, keiner nennt § 18); Volltext ‚Mediation Verjährung‘ (Justiz) 0 Treffer. Aus dem allgemeinen
 Verjährungsrecht:
 
 * **RS0117534** (zu § 1495 ABGB): »§ 1495 ABGB normiert eine Fortlaufshemmung. Sie hindert also Beginn und Lauf der Verjährung.« Eine

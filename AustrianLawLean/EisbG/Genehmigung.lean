@@ -49,12 +49,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "EisenbahnG 1957 §14" --gericht Vwgh --text` (20 Treffer, die ersten zehn gelesen) und `"EisenbahnG 1957 §31"`
 (30 Treffer, die ersten zehn gelesen). Die Abkürzung im Normfeld der Rechtsprechung heißt „EisenbahnG 1957“, nicht „EisbG“ (mit „EisbG“
 liefert die Abfrage beim VwGH null Treffer).
-* **VwGH Ra 2024/03/0012** (ECLI:AT:VWGH:2025:RA2024030012.L01), im Wortlaut: „Schon diese Gliederung und die unterschiedliche
-  Bezeichnung zeigen, dass es sich dabei um mehrere, voneinander trennbare Genehmigungsgegenstände handelt.“ Das Modell führt deshalb die
+* **VwGH Ra 2024/03/0012** (ECLI:AT:VWGH:2025:RA2024030012.L01), im Wortlaut: »Schon diese Gliederung und die unterschiedliche
+  Bezeichnung zeigen, dass es sich dabei um mehrere, voneinander trennbare Genehmigungsgegenstände handelt.« Das Modell führt deshalb die
   Konzession (§ 14) und die Verkehrsgenehmigung (§ 15) als zwei verschiedene Erfordernisse (`Erlaubnis.konzession`,
   `Erlaubnis.verkehrsgenehmigung`).
-* **VwGH Ro 2024/03/0005** (ECLI:AT:VWGH:2026:RO2024030005.J04), im Wortlaut: „für die Errichtung von Eisenbahnanlagen nach § 31 EisbG
-  (vorbehaltlich des § 36 EisbG) eine umfassende eisenbahnrechtliche Baugenehmigung erforderlich ist“. Das Modell wendet § 36 als Ausnahme
+* **VwGH Ro 2024/03/0005** (ECLI:AT:VWGH:2026:RO2024030005.J04), im Wortlaut: »für die Errichtung von Eisenbahnanlagen nach § 31 EisbG
+  (vorbehaltlich des § 36 EisbG) eine umfassende eisenbahnrechtliche Baugenehmigung erforderlich ist«. Das Modell wendet § 36 als Ausnahme
   von § 31 an (`baugenehmigung`).
 
 ## Befunde

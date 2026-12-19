@@ -74,28 +74,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 11. 12. 2026: `ris.py judikatur "Behindertenpässe Ausstellung 2014 §1" --gericht Vwgh` (8 Treffer, alle gelesen).
 Die älteren Entscheidungen nennen die Unzumutbarkeit unter „§ 1 Abs. 2 Z 3“ und die ganzheitliche Beurteilung unter „§ 1 Abs. 3“
 der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, heute § 1 Abs 4 Z 3 und Abs 5.
-* **VwGH Ra 2016/11/0018, 21. 4. 2016 (`ECLI:AT:VWGH:2016:RA2016110018.L02`)**, wiederholt in Ra 2016/11/0137: Zur Inkontinenz
-  bedürfe es eines Gutachtens, „sofern nicht die Unzumutbarkeit der Benützung öffentlicher Verkehrsmittel auf Grund der Art und der
-  Schwere der Gesundheitsschädigung auf der Hand liegt“; dem stehe die Verordnung „und die dort - demonstrative („insbesondere“) -
-  Aufzählung solcher Fälle, in denen die Feststellung der genannten Unzumutbarkeit gerechtfertigt erscheint, nicht entgegen“.
-  Das bestätigt das Wort „insbesondere“ im Wortlaut (`aufzaehlung_demonstrativ`, ausgewiesen: folgt aus der Definition
-  `unzumutbarW`): Wer keinen der aufgezählten Fälle erfüllt, ist nicht schon deshalb „zumutbar“; das Ergebnis hängt dann an der
-  Wertung `andererGrund`. Über den Wortlaut hinaus geht der Gutachtenbedarf („sofern nicht […] auf der Hand liegt“), den das Modell
+* **VwGH Ra 2016/11/0018, 21. 4. 2016 (`ECLI:AT:VWGH:2016:RA2016110018.L02`)**, wiederholt in Ra 2016/11/0137: Zur Inkontinenz bedürfe es eines Gutachtens, »sofern nicht die Unzumutbarkeit der Benützung öffentlicher Verkehrsmittel auf Grund der Art und der Schwere der Gesundheitsschädigung auf der Hand liegt«; dem stehe die Verordnung »und die dort - demonstrative („insbesondere“) - Aufzählung solcher Fälle, in denen die Feststellung der genannten Unzumutbarkeit gerechtfertigt erscheint, nicht entgegen«. Das bestätigt das Wort „insbesondere“ im Wortlaut (`aufzaehlung_demonstrativ`, ausgewiesen: folgt aus der Definition `unzumutbarW`): Wer keinen der aufgezählten Fälle erfüllt, ist nicht schon deshalb „zumutbar“; das Ergebnis hängt dann an der Wertung `andererGrund`. Über den Wortlaut hinaus geht der Gutachtenbedarf (»sofern nicht […] auf der Hand liegt«), den das Modell
   nicht abbildet.
-* **VwGH Ra 2016/11/0018, 21. 4. 2016 (`ECLI:AT:VWGH:2016:RA2016110018.L03`):** Bei einer Durchfallerkrankung „mit häufigem und
-  imperativem Stuhlgang“ sei es „geradezu offenkundig und bedarf keiner weiteren Erörterung, dass die Benützung öffentlicher
-  Verkehrsmittel bei diesem Krankheitsbild unzumutbar ist“. Der Rechtssatz ist zur Fassung vor der Novelle BGBl. II Nr. 263/2016 ergangen (alter § 1 Abs 2 Z 3 der
+* **VwGH Ra 2016/11/0018, 21. 4. 2016 (`ECLI:AT:VWGH:2016:RA2016110018.L03`):** Bei einer Durchfallerkrankung »mit häufigem und imperativem Stuhlgang« sei es »geradezu offenkundig und bedarf keiner weiteren Erörterung, dass die Benützung öffentlicher
+  Verkehrsmittel bei diesem Krankheitsbild unzumutbar ist«. Der Rechtssatz ist zur Fassung vor der Novelle BGBl. II Nr. 263/2016 ergangen (alter § 1 Abs 2 Z 3 der
   Verordnung); `inkontinenz_ausserhalb_der_liste` ist deshalb eine **Anwendung**. Ob die Behörde einen solchen Fall der Aufzählung
   (etwa den erheblichen Einschränkungen der körperlichen Belastbarkeit) oder einem anderen Grund zuordnet, ist Eingabe des Aufrufers.
-* **VwGH Ra 2017/11/0008, 17. 2. 2017 (`ECLI:AT:VWGH:2017:RA2017110008.L01`):** Aus Rollator und hinkendem Gangbild kurz nach einer
-  Operation sei „nicht zwingend abzuleiten“, dass der Zusatzvermerk zu erteilen gewesen wäre, „weil es, wie sich schon aus der
-  Bezeichnung ergibt, auf die Dauerhaftigkeit der Mobilitätseinschränkung ankommt“. Das bestätigt den
+* **VwGH Ra 2017/11/0008, 17. 2. 2017 (`ECLI:AT:VWGH:2017:RA2017110008.L01`):** Aus Rollator und hinkendem Gangbild kurz nach einer Operation sei »nicht zwingend abzuleiten«, dass der Zusatzvermerk zu erteilen gewesen wäre, »weil es, wie sich schon aus der
+  Bezeichnung ergibt, auf die Dauerhaftigkeit der Mobilitätseinschränkung ankommt«. Das bestätigt den
   Wortlaut („dauerhafter Mobilitätseinschränkung“): `nicht_dauerhaft_nie` (ausgewiesen: folgt aus der Definition `unzumutbarW`, in
   der die Wertung `dauerhaft` Glied der Konjunktion ist) sagt, dass die Eintragung ausgeschlossen ist, wenn feststeht, dass die
   Einschränkung nicht dauerhaft ist; dass das auch gilt, wenn ein Fall der Aufzählung vorliegt, folgt aus dem Aufbau von Z 3, nicht aus dem
   Rechtssatz.
-* **VwGH Ra 2016/11/0158, 30. 11. 2016 (`ECLI:AT:VWGH:2016:RA2016110158.L01`):** Bei der Beurteilung sei „von üblicherweise und
-  typischerweise zu erwartenden Beeinträchtigungen aufgrund des Gesundheitszustands des Betreffenden auszugehen“. Im Modell Teil
+* **VwGH Ra 2016/11/0158, 30. 11. 2016 (`ECLI:AT:VWGH:2016:RA2016110158.L01`):** Bei der Beurteilung sei »von üblicherweise und
+  typischerweise zu erwartenden Beeinträchtigungen aufgrund des Gesundheitszustands des Betreffenden auszugehen«. Im Modell Teil
   der Wertungen.
 * Zu § 48 BBG und zu § 1 Abs 4 Z 1 lit c und Z 2 lit a und b der Verordnung wurde in diesen Treffern keine Entscheidung gefunden.
 

@@ -104,32 +104,32 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 6. Dezember 2026: OGH (Justiz) zu ASVG § 162 (39 Treffer, Rechtssätze im Wortlaut gelesen;
 der Entscheidungstext 10ObS98/18m im RIS). VwGH-Abfrage nicht nötig: Leistungssachen entscheidet der OGH
 (10 ObS) als Revisionsgericht in Sozialrechtssachen.
-* **OGH RS0117195** (10ObS287/02g u. a., zuletzt 10ObS105/25a): „Das Wochengeld soll einen Ersatz für den im
+* **OGH RS0117195** (10ObS287/02g u. a., zuletzt 10ObS105/25a): »Das Wochengeld soll einen Ersatz für den im
   Zusammenhang mit der Entbindung stehenden Verlust des Arbeitsverdienstes darstellen. Der Gesetzgeber
   entschied sich dabei aber für das Durchschnittsprinzip, das vergangene Werte berücksichtigt, und nicht für
   das Ausfallsprinzip, das die in Zukunft voraussichtlich zu erwartende Entwicklung in Rechnung stellt. Er
   nimmt daher in Kauf, dass die Versicherte trotz des Wochengeldes einen Verdienstausfall erleiden kann
-  (SSV-NF 4/19, 4/131).“ (Das Modell rechnet mit dem Durchschnitt der Vergangenheit.)
-* **OGH RS0084099** (10ObS85/87 u. a., zuletzt 10ObS98/18m): „Unter "Kalendertag" im Sinne des Abs 3 ist
+  (SSV-NF 4/19, 4/131).« (Das Modell rechnet mit dem Durchschnitt der Vergangenheit.)
+* **OGH RS0084099** (10ObS85/87 u. a., zuletzt 10ObS98/18m): »Unter "Kalendertag" im Sinne des Abs 3 ist
   jeder Tag zu verstehen, der in den für die Ermittlung des durchschnittlichen Arbeitsverdienstes
   maßgebenden Zeitraum fällt. Bei der Berechnung des Wochengeldes ist daher - von den im Gesetz
   ausdrücklich vorgesehenen Ausnahmsfällen abgesehen - der für diesen Zeitraum gebührende, um die
   gesetzlichen Abzüge verminderte Arbeitsverdienst durch die Gesamtanzahl dieser Tage ohne Rücksicht darauf
   zu teilen, inwieweit die Versicherte tatsächlich Arbeitsleistungen erbracht hat und damit Anspruch auf
-  Entgelt hatte.“ (Das Modell teilt durch alle Kalendertage ohne die neutralen Zeiten.)
-* **OGH RS0084105** (10ObS216/90 u. a.): „Der Zeitraum von dreizehn Wochen oder drei Kalendermonaten ist
+  Entgelt hatte.« (Das Modell teilt durch alle Kalendertage ohne die neutralen Zeiten.)
+* **OGH RS0084105** (10ObS216/90 u. a.): »Der Zeitraum von dreizehn Wochen oder drei Kalendermonaten ist
   immer - entsprechend der Rechtslage vor der 11.ASVGNov - vom Beginn der Schutzfrist von nunmehr acht
-  Wochen vor der (voraussichtlichen oder tatsächlichen) Entbindung an zu berechnen.“
-* **OGH RS0135280** (10ObS98/24w): „Tritt der Versicherungsfall der Mutterschaft noch während des Bezugs
+  Wochen vor der (voraussichtlichen oder tatsächlichen) Entbindung an zu berechnen.«
+* **OGH RS0135280** (10ObS98/24w): »Tritt der Versicherungsfall der Mutterschaft noch während des Bezugs
   von Kinderbetreuungsgeld ein, sind bei der Berechnung des Wochengeldanspruchs parallel zum
   Kinderbetreuungsgeld bezogene geringfügige Einkünfte (ohne Selbstversicherung nach § 19a ASVG) nicht zu
   berücksichtigen. § 162 Abs 3b Z 2 ASVG stellt insoweit eine abschließende Regelung der Höhe des
-  Wochengeldes dar.“
+  Wochengeldes dar.«
 * **OGH RS0070615** (10ObS181/89 u. a.) und **RS0106549** zur Länge der Schutzfrist nach der Entbindung,
   die über § 162 Abs 2 Satz 3 auch die Dauer des Wochengeldes bestimmt: siehe `MSchG/Schutzfristen`.
-* **OGH RS0143801** (10ObS83/26t, 25. 8. 2026): „Der Günstigkeitsvergleich des § 162 Abs 3a Z1 ASVG ist
+* **OGH RS0143801** (10ObS83/26t, 25. 8. 2026): »Der Günstigkeitsvergleich des § 162 Abs 3a Z1 ASVG ist
   nicht dadurch ausgeschlossen, dass der Versicherungsfall der Elternschaft während des Bezugs von
-  Kinderbetreuungsgeld eintrat.“
+  Kinderbetreuungsgeld eintrat.«
 * **OGH RS0131923** und **RS0132476**: siehe Spannungen.
 
 ## Spannungen

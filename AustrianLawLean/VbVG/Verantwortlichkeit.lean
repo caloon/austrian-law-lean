@@ -51,16 +51,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "VbVG §3" --gericht Justiz` (RIS, 4. Dezember 2026), ebenso zu §§ 2, 4,
 6, 19 (zu §§ 2 und 19 keine Rechtssätze).
-* **OGH RS0132041** (`ECLI:AT:OGH0002:2018:RS0132041`): „§ 3 Abs 1 VbVG normiert einen alternativen
+* **OGH RS0132041** (`ECLI:AT:OGH0002:2018:RS0132041`): »§ 3 Abs 1 VbVG normiert einen alternativen
   Mischtatbestand, womit es unter dem Aspekt rechtsrichtiger Subsumtion insoweit gleichgültig ist,
   welche der Tatbestandsvarianten des § 3 Abs 1 VbVG verwirklicht worden ist, das heißt, ob die Tat
   zugunsten des belangten Verbandes begangen worden ist (§ 3 Abs 1 Z 1 VbVG) oder durch sie Pflichten
-  verletzt worden sind, die den Verband treffen (§ 3 Abs 1 Z 2 VbVG).“ Umgesetzt in
+  verletzt worden sind, die den Verband treffen (§ 3 Abs 1 Z 2 VbVG).« Umgesetzt in
   `abs1_alternativ`.
-* **OGH RS0131245** (`ECLI:AT:OGH0002:2017:RS0131245`): „Eine Straftat wird jedenfalls dann zu Gunsten
+* **OGH RS0131245** (`ECLI:AT:OGH0002:2017:RS0131245`): »Eine Straftat wird jedenfalls dann zu Gunsten
   des Verbands begangen (§ 3 Abs 1 Z 1 VbVG), wenn dieser durch die Tat bereichert wurde, sich einen
   Aufwand erspart hat, sonst einen (selbst bloß mittelbaren) wirtschaftlichen Vorteil erlangt hat oder
-  einer dieser Erfolge hätte eintreten sollen.“ Das Modell fasst dies im Parameter `zuGunsten` zusammen
+  einer dieser Erfolge hätte eintreten sollen.« Das Modell fasst dies im Parameter `zuGunsten` zusammen
   (die Wertung bleibt beim Aufrufer).
 
 ## Befunde

@@ -46,9 +46,8 @@ Abgefragt am 9. 12. 2026: VwGH zu `SchOG §3` (neun Treffer, die ersten zwei gel
 Abs 2 lit a SchOG verweist; sie betreffen die Zahl der Schulstufen nicht) und zu `SchOG §11` (ein Treffer, VwGH
 89/10/0028, kein Recht der Gemeinde auf Bestand einer Volksschule; keine Aussage zu den Schulstufen). Zu den Zahlen
 der Schulstufen wurde keine Auslegungsfrage gefunden. Die Rechtsprechung zur Kernbestimmung des Pakets (Aufnahme)
-steht bei `SchOG.Zugang`. Zu § 35 Abs 2 (VwGH Ro 2023/10/0014 vom 13. 6. 2024, Rechtssatz `ECLI:AT:VWGH:2024:RO2023100014.J01`): Der
-Gesetzgeber habe mit der einjährigen Übergangsstufe „eine (fakultative) einjährige Stufe an Oberstufenrealgymnasien vor der vierjährigen
-Oberstufe - nicht aber eine eigene Schulart“ vorgesehen; das Modell führt die Übergangsstufe deshalb nicht als Schulart (Nicht modelliert).
+steht bei `SchOG.Zugang`. Zu § 35 Abs 2 (VwGH Ro 2023/10/0014 vom 13. 6. 2024, Rechtssatz `ECLI:AT:VWGH:2024:RO2023100014.J01`): Der Gesetzgeber habe mit der einjährigen Übergangsstufe »eine (fakultative) einjährige Stufe an Oberstufenrealgymnasien vor der vierjährigen
+Oberstufe - nicht aber eine eigene Schulart« vorgesehen; das Modell führt die Übergangsstufe deshalb nicht als Schulart (Nicht modelliert).
 
 ## Grundsatz und Ausführung
 

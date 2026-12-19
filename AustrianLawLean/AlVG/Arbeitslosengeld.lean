@@ -66,16 +66,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VwGH, Abfragen `ris.py judikatur "AlVG 1977 §14" --gericht Vwgh` (90 Treffer, die ersten zehn gesehen)
 und `"ASVG §5 Abs2"` (siehe `ASVG.Pflichtversicherung`). VwGH 17. 12. 2024, Ra 2024/08/0124
-(ECLI:AT:VWGH:2024:RA2024080124.L01), wörtlich: Nach der Aufhebung der Wortfolge „Abs. 2“ in § 1 Abs. 4
-AlVG (VfGH 6. 3. 2023, G 296/2022) seien „alle Dienstnehmerinnen und Dienstnehmer, die aus einer oder
-mehreren Beschäftigungen ein Entgelt erzielen, das die Geringfügigkeitsgrenze des § 5 Abs. 2 ASVG
-übersteigt, gemäß § 1 Abs. 1 lit. a AlVG arbeitslosenversichert“; die Pflichtversicherung bestehe „auch
+(ECLI:AT:VWGH:2024:RA2024080124.L01), wörtlich: Nach der Aufhebung der Wortfolge „Abs. 2“ in § 1 Abs. 4 AlVG (VfGH 6. 3. 2023, G 296/2022) seien »alle Dienstnehmerinnen und Dienstnehmer, die aus einer oder mehreren Beschäftigungen ein Entgelt erzielen, das die Geringfügigkeitsgrenze des § 5 Abs. 2 ASVG übersteigt, gemäß § 1 Abs. 1 lit. a AlVG arbeitslosenversichert«; die Pflichtversicherung bestehe »auch
 für geringfügige Beschäftigungsverhältnisse, wenn das daraus zustehende Entgelt zusammen mit dem Entgelt
 aus weiteren (geringfügigen oder vollversicherten) Beschäftigungsverhältnissen über der
-Geringfügigkeitsgrenze liegt“. VwGH 17. 12. 2024, Ra 2022/08/0057
-(ECLI:AT:VWGH:2024:RA2022080057.L01) zur Anwartschaft nach § 14 Abs 4 lit b: Die Zeit, in der sich ein
-Rahmenfristerstreckungstatbestand „mit einer nach § 14 Abs. 4 lit. b AIVG potentiell zur Anwartschaft
-zählenden Zeit […] deckt, ist im ersten Schritt nicht als rahmenfristverlängernd heranzuziehen“.
+Geringfügigkeitsgrenze liegt«. VwGH 17. 12. 2024, Ra 2022/08/0057
+(ECLI:AT:VWGH:2024:RA2022080057.L01) zur Anwartschaft nach § 14 Abs 4 lit b: Die Zeit, in der sich ein Rahmenfristerstreckungstatbestand »mit einer nach § 14 Abs. 4 lit. b AIVG potentiell zur Anwartschaft
+zählenden Zeit […] deckt, ist im ersten Schritt nicht als rahmenfristverlängernd heranzuziehen«.
 (Rahmenfristerstreckung nach § 15 ist nicht modelliert.)
 
 ## Befunde

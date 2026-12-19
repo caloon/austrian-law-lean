@@ -40,9 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "WaffG §13" --gericht Vwgh` (23 Treffer, die ersten zehn gesichtet).
-* **VwGH Ra 2023/01/0038** (ECLI:AT:VWGH:2023:RA2023010038.L05): Das mit dem Betretungs- und
-  Annäherungsverbot als ausgesprochen geltende vorläufige Waffenverbot ist „nur eine gesetzliche Folge
-  der Anordnung“ und „keine eigens verfügte und bekämpfbare Maßnahme“; es „teilt zwangsläufig das
+* **VwGH Ra 2023/01/0038** (ECLI:AT:VWGH:2023:RA2023010038.L05): Das mit dem Betretungs- und Annäherungsverbot als ausgesprochen geltende vorläufige Waffenverbot ist »nur eine gesetzliche Folge der Anordnung« und »keine eigens verfügte und bekämpfbare Maßnahme«; es „teilt zwangsläufig das
   rechtliche Schicksal des Betretungsverbotes“. Der Rechtssatz betrifft die **Bekämpfbarkeit** (kein
   eigener Bescheid und keine eigene Maßnahme, gegen die man sich wehren könnte), nicht die Dauer. Er
   sagt nicht, dass das Waffenverbot mit dem Betretungsverbot endet oder aufgehoben wird; das Modell

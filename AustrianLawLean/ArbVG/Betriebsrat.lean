@@ -50,15 +50,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (10. 12. 2026): OGH-Rechtssätze zu §§ 40, 50 und 120 ArbVG (Justiz).
 
-* **OGH RS0051100** (ECLI:AT:OGH0002:1986:RS0051100): „Die Pflicht, Belegschaftsorgane zu bilden, trifft nicht den Betriebsinhaber,
+* **OGH RS0051100** (ECLI:AT:OGH0002:1986:RS0051100): »Die Pflicht, Belegschaftsorgane zu bilden, trifft nicht den Betriebsinhaber,
   sondern die Arbeiterschaft des Unternehmens. Die Rechte der Arbeitnehmer sind, wenn ein Betriebsrat nicht besteht, durch § 107 ArbVG
-  geschützt.“ Daher gibt das Modell nur an, ob Organe zu bilden sind (`organeZuBilden`), nicht, dass der Betriebsinhaber etwas
+  geschützt.« Daher gibt das Modell nur an, ob Organe zu bilden sind (`organeZuBilden`), nicht, dass der Betriebsinhaber etwas
   schuldet.
-* **OGH RS0133402** (ECLI:AT:OGH0002:2020:RS0133402): überlassene Arbeitnehmer seien „ohne Erfordernis einer
-  Mindestbeschäftigungsdauer auch Arbeitnehmer des Beschäftigungsbetriebs iSd § 36 ArbVG“ und bei der Berechnung nach § 50 ArbVG
+* **OGH RS0133402** (ECLI:AT:OGH0002:2020:RS0133402): überlassene Arbeitnehmer seien »ohne Erfordernis einer
+  Mindestbeschäftigungsdauer auch Arbeitnehmer des Beschäftigungsbetriebs iSd § 36 ArbVG« und bei der Berechnung nach § 50 ArbVG
   einzubeziehen. Im Modell: `ueberlassenerArbeitnehmer`.
-* **OGH RS0120847** (ECLI:AT:OGH0002:2006:RS0120847): § 62 ArbVG zähle die Endigungsgründe der Tätigkeitsdauer taxativ auf; das
-  „Herabsinken der Anzahl der Arbeitnehmer unter fünf Personen“ beende die Tätigkeitsdauer nicht (siehe `ArbVG.Wahlrecht`).
+* **OGH RS0120847** (ECLI:AT:OGH0002:2006:RS0120847): § 62 ArbVG zähle die Endigungsgründe der Tätigkeitsdauer taxativ auf; das »Herabsinken der Anzahl der Arbeitnehmer unter fünf Personen« beende die Tätigkeitsdauer nicht (siehe `ArbVG.Wahlrecht`).
 
 ## Spannungen
 

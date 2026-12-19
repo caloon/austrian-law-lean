@@ -69,11 +69,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VfGH (abgefragt: `ris.py judikatur "B-VG Art41"`, `"VolksbegehrenG 2018 §7"`, `"§14"` und `"§6"` mit
 `--gericht Vfgh`):
-* **VfGH WIII1/2019** (ECLI:AT:VFGH:2019:WIII1.2019), Rechtssatz im Wortlaut: „Es kommt daher nicht darauf
-  an, ob es sich um die Abgabe einer - ausdrücklich so bezeichneten - Unterstützungserklärung iSd §5
-  VoBeG oder eine Eintragung iSd §11 VoBeG handelt.“ Die Bundeswahlbehörde stellt nach demselben
-  Rechtssatz die ermittelten Zahlen „lediglich“ fest, zählt die Summen der gültigen Eintragungen zusammen
-  und stellt fest, „ob die für ein Volksbegehren erforderliche Zahl gültiger Eintragungen erreicht wurde“;
+* **VfGH WIII1/2019** (ECLI:AT:VFGH:2019:WIII1.2019), Rechtssatz im Wortlaut: »Es kommt daher nicht darauf an, ob es sich um die Abgabe einer - ausdrücklich so bezeichneten - Unterstützungserklärung iSd §5 VoBeG oder eine Eintragung iSd §11 VoBeG handelt.« Die Bundeswahlbehörde stellt nach demselben Rechtssatz die ermittelten Zahlen „lediglich“ fest, zählt die Summen der gültigen Eintragungen zusammen und stellt fest, »ob die für ein Volksbegehren erforderliche Zahl gültiger Eintragungen erreicht wurde«;
   die Überprüfung der Eintragungen obliegt der Gemeinde bzw. der Datenverarbeitung. Das Modell zählt
   Unterstützungserklärungen und Eintragungen deshalb in einer Liste (`gueltige`).
 * **VfGH WIII1/2026** (ECLI:AT:VFGH:2026:WIII1.2026): Gegenstand der Anfechtung nach Art 141 Abs 1 lit h

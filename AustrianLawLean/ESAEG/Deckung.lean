@@ -72,10 +72,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ESAEG §13" --gericht Justiz --text` (0 Treffer) und `"ESAEG §7"` (1 Treffer).
-* **OGH 11 Os 74/22z, RS0134239 (ECLI:AT:OGH0002:2022:RS0134239):** „Anspruch auf Erstattung der gedeckten
+* **OGH 11 Os 74/22z, RS0134239 (ECLI:AT:OGH0002:2022:RS0134239):** »Anspruch auf Erstattung der gedeckten
   Spareinlage (§§ 7 Abs 1 Z 5, 10, 13 ESAEG) durch die Sicherungseinrichtung (§ 1 ESAEG) hat derjenige, der im
   Zeitpunkt des Eintritts des Sicherungsfalls ein vom betroffenen Kreditinstitut ausgegebenes Kleinbetragssparbuch
-  iSd § 32 Abs 4 Z 1 BWG nach Eigentumsübertragung innehat und das Losungswort kennt.“ Wer wirklich Inhaber ist,
+  iSd § 32 Abs 4 Z 1 BWG nach Eigentumsübertragung innehat und das Losungswort kennt.« Wer wirklich Inhaber ist,
   sagt das Modell nicht: Das Guthaben je Einleger ist die Angabe des Aufrufers (Parameter).
 * Zur Berechnung der Deckungsgrenze selbst (100 000 Euro je Einleger und Institut) fand sich keine Entscheidung; die
   Rechnung folgt dem Wortlaut.

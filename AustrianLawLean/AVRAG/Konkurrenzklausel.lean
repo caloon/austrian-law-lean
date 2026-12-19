@@ -73,20 +73,20 @@ OGH, Abfrage `ris.py judikatur "AngG §36" --gericht Justiz` (91 Treffer, die er
 `ris.py judikatur "AngG §36 Abs2"` (16 Treffer). Zu § 2c AVRAG selbst fand das RIS nur zwei
 Rechtssätze des OLG Wien (RW0000407, RW0000409), nicht gelesen; die Rechtssätze zu § 36 AngG gelten
 wegen des gleichen Wortlauts als **Analogie** auch für § 2c.
-* **RS0029953** (OGH, 4Ob138/82 u. a.), wörtlich: „Die Konkurrenzklausel ist hinsichtlich des den
+* **RS0029953** (OGH, 4Ob138/82 u. a.), wörtlich: »Die Konkurrenzklausel ist hinsichtlich des den
   Zeitraum von einem Jahr übersteigenden Zeitraumes teilnichtig; daher muss die für die Dauer einer
   Beschränkung von zwei Jahren vereinbarte Konventionalstrafe mit der Dauer des gesetzlich zulässigen
-  Höchstausmaßes von einem Jahr in Einklang gebracht werden.“ Daher kennt das Modell bei einer
+  Höchstausmaßes von einem Jahr in Einklang gebracht werden.« Daher kennt das Modell bei einer
   Dauer über einem Jahr das Ergebnis `nurBisZumHoechstmass` und nicht „unwirksam“.
-* **RS0111387** (OGH, 9ObA209/98w u. a.): „[…] bei Fehlen einer bezahlten Karenz als Gegenleistung
+* **RS0111387** (OGH, 9ObA209/98w u. a.): »[…] bei Fehlen einer bezahlten Karenz als Gegenleistung
   grundsätzlich ein unentgeltliches Rechtsgeschäft vorliegt, so dass dann die für den Arbeitnehmer
-  günstigere Interpretation […] zu wählen ist“ (Auslegung, nicht modelliert).
-* **RS0118907** (OGH, 8ObA21/04b u. a.): „Mandantenschutzklauseln, welche einem Arbeitnehmer nach
+  günstigere Interpretation […] zu wählen ist« (Auslegung, nicht modelliert).
+* **RS0118907** (OGH, 8ObA21/04b u. a.): »Mandantenschutzklauseln, welche einem Arbeitnehmer nach
   dessen Ausscheiden die Betreuung von Mandanten seines früheren Arbeitgebers […] verbieten, sind als
-  dem § 36 AngG unterliegende Konkurrenzklauseln zu qualifizieren.“
-* **RS0044166** (OGH, 8ObA225/95 u. a.): „Eine Geheimhaltungsvereinbarung über echte
+  dem § 36 AngG unterliegende Konkurrenzklauseln zu qualifizieren.«
+* **RS0044166** (OGH, 8ObA225/95 u. a.): »Eine Geheimhaltungsvereinbarung über echte
   Geschäftsgeheimnisse und Betriebsgeheimnisse ist keine Konkurrenzklausel im Sinne des § 36 AngG
-  und unterliegt nicht deren insbesondere zeitlichen Beschränkungen.“
+  und unterliegt nicht deren insbesondere zeitlichen Beschränkungen.«
 Ob eine Klausel überhaupt eine Konkurrenzklausel ist, entscheidet der Inhalt, nicht die Bezeichnung
 (RS0143734, 9ObA6/26m); das Modell nimmt das als gegeben (`istKonkurrenzklausel` im Fall).
 

@@ -39,9 +39,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-VwGH, Rechtssatz Ra 2026/05/0083 (ECLI:AT:VWGH:2026:RA2026050083.L01, zu §§ 14 bis 17 BauO NÖ 2014):
-„Die Frage, ob ein Bauvorhaben bewilligungspflichtig, anzeigepflichtig oder auch bewilligungsfrei ist,
-unterliegt grundsätzlich der einzelfallbezogenen Beurteilung des VwG; […]“. Das Modell liefert daher
+VwGH, Rechtssatz Ra 2026/05/0083 (ECLI:AT:VWGH:2026:RA2026050083.L01, zu §§ 14 bis 17 BauO NÖ 2014): »Die Frage, ob ein Bauvorhaben bewilligungspflichtig, anzeigepflichtig oder auch bewilligungsfrei ist,
+unterliegt grundsätzlich der einzelfallbezogenen Beurteilung des VwG; […]«. Das Modell liefert daher
 für die Grenzwerte nur die Tatbestandsprüfung und lässt unbestimmte Begriffe (Schutzzone,
 Einsehbarkeit) als Parameter offen. Weitere Treffer zu § 17 (etwa Ra 2024/05/0161 zu „Spiel- und
 Sportgeräten“, Z 9) betreffen nicht die modellierten Vorhaben.

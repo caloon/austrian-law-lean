@@ -47,14 +47,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "StVG §148"` (ein Treffer), `"StVG §3a"` (keine Treffer), `"StVG §3"`, `"StGB §38"` und `"StGB §46"` (Justiz). Zur Berechnung von Fristen im Strafvollzug enthält das StVG keine eigene Regel;
 § 17 Abs 1 Z 3 StVG ordnet nur für das Verfahren des Vollzugsgerichts die sinngemäße Geltung der Strafprozessordnung an, und § 84 StPO betrifft die in der StPO selbst „normierten Fristen“. Gefunden und für
 das Modell von Belang:
-* **RS0087340 (OGH 9Os110/76, 22.9.1976, zu § 1 Z 5 StVG, noch zur früheren Fassung des § 46 StGB):** „Die gemäß § 1 Z 5 StVG kürzeste zu messende Strafzeit ist eine Stunde; daher sind Minuten jeweils zu
-  Gunsten des Verurteilten abzurunden oder aufzurunden (bei der Berechnung des Strafdrittels oder der Strafhälfte auf die volle Stunde aufzurunden, bei der Berechnung der Probezeit darauf abzurunden).“ Das Modell
+* **RS0087340 (OGH 9Os110/76, 22.9.1976, zu § 1 Z 5 StVG, noch zur früheren Fassung des § 46 StGB):** »Die gemäß § 1 Z 5 StVG kürzeste zu messende Strafzeit ist eine Stunde; daher sind Minuten jeweils zu
+  Gunsten des Verurteilten abzurunden oder aufzurunden (bei der Berechnung des Strafdrittels oder der Strafhälfte auf die volle Stunde aufzurunden, bei der Berechnung der Probezeit darauf abzurunden).« Das Modell
   rechnet in ganzen Tagen. Die Hälfte und zwei Drittel einer in ganzen Tagen gemessenen Strafe sind immer ganze Stunden (24 ist durch 2 und 3 teilbar), eine Rundung nach diesem Rechtssatz ist daher bei
   tagesgenauer Rechnung nie nötig; ob die Strafzeit nach Stunden zu messen ist (etwa bei Strafantritt zu einer bestimmten Uhrzeit), bildet das Modell nicht ab.
-* **RS0058930 (OGH 10Os199/82, 31.1.1983, zu § 148 ff StVG):** „Mit Beendigung der Strafzeit ist der Strafgefangene zu entlassen; hiezu sind die in §§ 149 f StVG vorgesehenen Maßnahmen unverzüglich zu veranlassen.“
+* **RS0058930 (OGH 10Os199/82, 31.1.1983, zu § 148 ff StVG):** »Mit Beendigung der Strafzeit ist der Strafgefangene zu entlassen; hiezu sind die in §§ 149 f StVG vorgesehenen Maßnahmen unverzüglich zu veranlassen.«
   Das entspricht `Vollzug.endeTag` als dem Tag, an dem nicht mehr in Strafhaft anzuhalten ist.
-* **RS0087254 (OGH 10Os99/70 u. a., 17.9.2020, zu § 1 Z 4 StVG):** „Aus dem § 1 Z 4 StVG ergibt sich nicht, dass auf Grund mehrerer Urteile nacheinander zu vollziehende gleichartige Freiheitsstrafen eine
-  einheitliche Strafzeit darstellen.“ Das Modell rechnet eine einzige Freiheitsstrafe; das Zusammentreffen mehrerer Strafen ist nicht modelliert (siehe `StVG.BedingteEntlassung`, Nicht modelliert).
+* **RS0087254 (OGH 10Os99/70 u. a., 17.9.2020, zu § 1 Z 4 StVG):** »Aus dem § 1 Z 4 StVG ergibt sich nicht, dass auf Grund mehrerer Urteile nacheinander zu vollziehende gleichartige Freiheitsstrafen eine
+  einheitliche Strafzeit darstellen.« Das Modell rechnet eine einzige Freiheitsstrafe; das Zusammentreffen mehrerer Strafen ist nicht modelliert (siehe `StVG.BedingteEntlassung`, Nicht modelliert).
 
 ## Befunde
 

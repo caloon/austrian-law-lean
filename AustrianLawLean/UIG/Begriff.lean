@@ -74,11 +74,7 @@ Abgefragt: `ris.py judikatur "UIG §2" --gericht Vwgh --anzahl 50` (65 Treffer, 
   dass sie nur nach dem Krnt. ISG 2005 und nicht „(auch)“ nach dem UIG 1993 zu beurteilen sind. Was bei
   fehlender Bundeskompetenz gilt, sagen beide Rechtssätze nicht; nach dem Wortlaut des § 3 Abs 1 gilt das
   Bundes-UIG dann nicht, welches Landesrecht stattdessen anzuwenden ist, ist nicht modelliert.
-* **VwGH Ra 2019/07/0021** (ECLI:AT:VWGH:2019:RA2019070021.L01), Rechtssatz: Unter „Politiken“ (§ 2 Z 3
-  UIG) werden Absichtserklärungen mit langfristigen Zielvorgaben verstanden, aber auch legistische
-  Vorhaben. Dass auch Stellungnahmen von Ministerien dazu unter die RL 2003/4/EG fallen, leitet der
-  Rechtssatz aus der Rechtsprechung des EuGH ab (14. 2. 2012, Flachglas Torgau, C-204/09): Die Entscheidung
-  setze voraus, dass Stellungnahmen im Gesetzgebungsverfahren „(zumindest abstrakt)“ Umweltinformationen sein
+* **VwGH Ra 2019/07/0021** (ECLI:AT:VWGH:2019:RA2019070021.L01), Rechtssatz: Unter „Politiken“ (§ 2 Z 3 UIG) werden Absichtserklärungen mit langfristigen Zielvorgaben verstanden, aber auch legistische Vorhaben. Dass auch Stellungnahmen von Ministerien dazu unter die RL 2003/4/EG fallen, leitet der Rechtssatz aus der Rechtsprechung des EuGH ab (14. 2. 2012, Flachglas Torgau, C-204/09): Die Entscheidung setze voraus, dass Stellungnahmen im Gesetzgebungsverfahren »(zumindest abstrakt)« Umweltinformationen sein
   können. Das Modell kennt dafür die Kategorie `z3Massnahmen` (`politiken_z3_erfasst`) sowie
   `VerwaltungsaktAnfrage.stellungnahmeOderPolitik`.
 * **VwGH Ro 2017/07/0026** (ECLI:AT:VWGH:2018:RO2017070026.J15), Rechtssatz: § 3 Abs 1 Z 1 UIG geht bei
@@ -97,8 +93,8 @@ Abgefragt: `ris.py judikatur "UIG §2" --gericht Vwgh --anzahl 50` (65 Treffer, 
   Modell `UmweltinfoEinordnung.offen`). Ebenfalls keine Umweltinformation ist die bloße Existenz eines
   behördlichen Auftrags (Ra 2022/04/0089 L11), die Anzahl von Verwaltungsstrafverfahren (Ra 2019/04/0120 L08),
   ein UVP-Anerkennungsbescheid nach § 19 Abs 7 UVP-G 2000 (VwGH Ro 2017/07/0004,
-  ECLI:AT:VWGH:2017:RO2017070004.J02) sowie — im Rahmen einer bloßen Vertretbarkeitsprüfung des VwGH („steht im
-  Einklang mit den in der Jud. des VwGH entwickelten Leitlinien und ist nicht als Fehlbeurteilung zu erkennen“) —
+  ECLI:AT:VWGH:2017:RO2017070004.J02) sowie — im Rahmen einer bloßen Vertretbarkeitsprüfung des VwGH ((`ECLI:AT:VWGH:2025:RO2024020003.J04`) »steht im
+  Einklang mit den in der Jud. des VwGH entwickelten Leitlinien und ist nicht als Fehlbeurteilung zu erkennen«) —
   eine pauschale Liste verhängter Tierhalteverbote ohne Bezug zu konkretem Tier oder konkreter Tierart
   (VwGH Ro 2024/02/0003, ECLI:AT:VWGH:2025:RO2024020003.J04). Dagegen enthalten
   Betriebsanlagengenehmigungsbescheide nach §§ 77 oder 81 GewO 1994 regelmäßig Emissionsfeststellungen und damit

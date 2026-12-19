@@ -78,13 +78,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VwGH, Abfragen `ris.py judikatur "KFG 1967 §57a Abs3" --gericht Vwgh` (12 Treffer, alle gelesen) und
 `"KFG 1967 §57a"` (101 Treffer, die ersten 20 gesehen, fast alle zu Abs 2, der Ermächtigung der
-Prüfstellen); Volltextsuche „Begutachtungsmonat“ beim VwGH: 0 Treffer. Zum Takt (Abs 3 Z 3) wurde keine
+Prüfstellen); Volltextsuche ‚Begutachtungsmonat‘ beim VwGH: 0 Treffer. Zum Takt (Abs 3 Z 3) wurde keine
 Entscheidung gefunden; alle Treffer betreffen ältere Fassungen. Zu § 132 Abs 37 kann es vor dem 19. Mai
 2027 keine geben.
 
-* **VwGH Ra 2016/02/0045, 22. 11. 2016** (`ECLI:AT:VWGH:2016:RA2016020045.L01`): „Wesentlich ist nach
+* **VwGH Ra 2016/02/0045, 22. 11. 2016** (`ECLI:AT:VWGH:2016:RA2016020045.L01`): »Wesentlich ist nach
   § 36 lit. e legcit, dass die gültige Begutachtungsplakette am Fahrzeug angebracht ist, sodass aus ihr
-  jederzeit zu entnehmen ist, dass die Begutachtungsfrist (samt Nachfrist) noch nicht abgelaufen ist“.
+  jederzeit zu entnehmen ist, dass die Begutachtungsfrist (samt Nachfrist) noch nicht abgelaufen ist«.
   VwGH Ra 2025/02/0050, 6. 5. 2025 (`ECLI:AT:VWGH:2025:RA2025020050.L02`), wiederholt diesen Rechtssatz
   wörtlich (ohne die Fassung des § 36 und ohne dessen letzten Satz); er gilt also weiter.
   Rechtsprechungssatz `verwenden_grenzen` mit `plaketteGueltig`: Gefahren werden darf bis zum Ende des

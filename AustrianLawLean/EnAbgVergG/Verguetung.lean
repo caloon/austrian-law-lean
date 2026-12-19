@@ -53,7 +53,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EnAbgVergG §2"` und `"EnAbgVergG"` (Vwgh): je 0 Treffer, die Bezeichnung im RIS lautet „EAVG“; daher eine
-Volltextsuche (OGD-Schnittstelle, Volltext der Erkenntnisse des VwGH) nach „Energieabgabenvergütung“. Gelesen im Volltext:
+Volltextsuche (OGD-Schnittstelle, Volltext der Erkenntnisse des VwGH) nach ‚Energieabgabenvergütung‘. Gelesen im Volltext:
 
 * **VwGH Ro 2016/15/0041, 18. Dezember 2019** (Hotel; Vorabentscheidung des EuGH C-585/17 Dilly's Wellnesshotel): Die Novelle 2011 ist mit
   1. Februar 2011 in Kraft getreten. Ein Dienstleistungsbetrieb kann sich nicht auf das unionsrechtliche Durchführungsverbot berufen

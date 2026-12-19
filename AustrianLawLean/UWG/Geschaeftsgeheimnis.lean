@@ -15,11 +15,11 @@ Zitate:
 
 Gelesen am 11. 12. 2026 im RIS (Rechtssätze zu § 26b UWG; zu §§ 26c und 26d gab die Norm-Suche bei den Gerichten der Justiz keinen Treffer):
 
-* **OGH RS0133480** (4 Ob 188/20f, 26. 1. 2021): „Allgemein bekannt ist eine Information, wenn sie zum gängigen Kenntnis- und Wissensstand der breiten Öffentlichkeit oder einer dem maßgeblichen Fachkreis angehörenden durchschnittlichen Person gehört.“
-* **OGH RS0133481:** „Ohne weiteres zugänglich ist eine Information, die zwar nicht allgemein bekannt ist, die sich eine Person des maßgeblichen Verkehrskreises aber ohne erheblichen Aufwand und Einsatz an Zeit, Mühe, Kosten und/oder Geschick mit ansonsten lauteren Mitteln verschaffen kann.“
-* **OGH RS0133483:** „Eine Information weist aufgrund der Geheimhaltung einen kommerziellen Wert auf, wenn sie über einen tatsächlichen oder künftigen Handelswert verfügt oder wenn ihr Bekanntwerden für den Inhaber des Geschäftsgeheimnisses wirtschaftliche Nachteile mit sich bringt.“
-* **OGH RS0135255** (4 Ob 195/24s, 19. 11. 2024): „Zu den angemessenen Geheimhaltungsmaßnahmen, die ein Inhaber eines Geschäftsgeheimnisses zu treffen hat, gehört auch die Sperre des Zugangs zum IT-System für ehemalige Mitarbeiter.“
-* **OGH RS0133484:** „Der Schutz von Geschäftsgeheimnissen setzt weder ein Wettbewerbsverhältnis noch besondere Auswirkungen auf den Wettbewerb … voraus.“
+* **OGH RS0133480** (4 Ob 188/20f, 26. 1. 2021): »Allgemein bekannt ist eine Information, wenn sie zum gängigen Kenntnis- und Wissensstand der breiten Öffentlichkeit oder einer dem maßgeblichen Fachkreis angehörenden durchschnittlichen Person gehört.«
+* **OGH RS0133481:** »Ohne weiteres zugänglich ist eine Information, die zwar nicht allgemein bekannt ist, die sich eine Person des maßgeblichen Verkehrskreises aber ohne erheblichen Aufwand und Einsatz an Zeit, Mühe, Kosten und/oder Geschick mit ansonsten lauteren Mitteln verschaffen kann.«
+* **OGH RS0133483:** »Eine Information weist aufgrund der Geheimhaltung einen kommerziellen Wert auf, wenn sie über einen tatsächlichen oder künftigen Handelswert verfügt oder wenn ihr Bekanntwerden für den Inhaber des Geschäftsgeheimnisses wirtschaftliche Nachteile mit sich bringt.«
+* **OGH RS0135255** (4 Ob 195/24s, 19. 11. 2024): »Zu den angemessenen Geheimhaltungsmaßnahmen, die ein Inhaber eines Geschäftsgeheimnisses zu treffen hat, gehört auch die Sperre des Zugangs zum IT-System für ehemalige Mitarbeiter.«
+* **OGH RS0133484:** »Der Schutz von Geschäftsgeheimnissen setzt weder ein Wettbewerbsverhältnis noch besondere Auswirkungen auf den Wettbewerb … voraus.«
 * Rechtsprechung zu den Ausnahmen des § 26d Abs 3 (Meinungsfreiheit, Aufdeckung rechtswidriger Handlungen) wurde im RIS nicht gefunden.
 
 ## Modell

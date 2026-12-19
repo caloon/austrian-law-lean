@@ -76,11 +76,11 @@ Abgefragt: `ris.py judikatur "IO §199"`, Gericht `Justiz`: keine Treffer unter 
 Abschöpfungsverfahren siehe **OGH RS0125930** (`IO/Schuldenregulierung.lean`) und **RS0128751**
 (`EO/Unterhaltsexekution.lean`). Zur Frage, ob § 210 Abs 1 Z 8 unter § 211 Abs 1 Z 1 fällt, gibt es keinen
 Rechtssatz; das steht im Gesetzeswortlaut.
-* **OGH RS0135278** (ECLI:AT:OGH0002:2024:RS0135278, IO § 211, § 213 Abs 1), im Wortlaut: „Nur wenn bei
+* **OGH RS0135278** (ECLI:AT:OGH0002:2024:RS0135278, IO § 211, § 213 Abs 1), im Wortlaut: »Nur wenn bei
   Ende der Laufzeit der Abtretungserklärung bereits ein (offener) Antrag eines Insolvenzgläubigers auf
   vorzeitige Einstellung des Abschöpfungsverfahrens nach § 211 IO vorliegt, ist über diesen gemäß § 213
   Abs 1 Satz 2 IO vorrangig zu entscheiden. Anderenfalls ist ohne weiteres nach § 213 Abs 1 Satz 1 IO
-  Beschluss zu fassen.“ (Nicht modelliert: Das Modell kennt den offenen Antrag am Laufzeitende nur als
+  Beschluss zu fassen.« (Nicht modelliert: Das Modell kennt den offenen Antrag am Laufzeitende nur als
   Parameter `eingestellt` der `restschuldbefreiung`.)
 
 ## Befunde

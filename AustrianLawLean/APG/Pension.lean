@@ -83,17 +83,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 OGH, Abfrage `ris.py judikatur "APG §4" --gericht Justiz` (7 Treffer); VwGH: keine Treffer zu APG § 4
-(Abfragen `"APG §4"` und `"APG 2005 §4"`). Der Rechtssatz **RS0135506** (OGH, 10 ObS 68/25k) sagt
-wörtlich: „Der Erhöhungsbetrag nach § 34 Abs 1 Z 3 APG steht auch einem Versicherten zu, dessen
+(Abfragen `"APG §4"` und `"APG 2005 §4"`). Der Rechtssatz **RS0135506** (OGH, 10 ObS 68/25k) sagt wörtlich: »Der Erhöhungsbetrag nach § 34 Abs 1 Z 3 APG steht auch einem Versicherten zu, dessen
 Dienstverhältnis vor Eintritt der Anspruchsberechtigung für eine Korridorpension nach § 4 Abs 2 APG
-einvernehmlich beendet wurde und der zwei Monate vor Pensionsantritt Arbeitslosengeld bezog.“ Er betrifft
-den Erhöhungsbetrag (§ 34 APG, nicht modelliert), nicht die Anspruchsvoraussetzungen. **RS0132842**
-(OGH, 10 ObS 36/19w u. a., zu § 4 Abs 4 APG): „Der Gesetzgeber verfolgt die Absicht, nicht jede Art von
+einvernehmlich beendet wurde und der zwei Monate vor Pensionsantritt Arbeitslosengeld bezog.« Er betrifft
+den Erhöhungsbetrag (§ 34 APG, nicht modelliert), nicht die Anspruchsvoraussetzungen. **RS0132842** (OGH, 10 ObS 36/19w u. a., zu § 4 Abs 4 APG): »Der Gesetzgeber verfolgt die Absicht, nicht jede Art von
 schwerer Arbeit schlechthin, mag sie auch psychisch belastend sein, sondern nur bestimmte Formen von
-besonders belastender Schwerarbeit zu berücksichtigen.“ (Schwerarbeitsmonate sind im Modell eine Eingabe.) **RS0129869** (OGH, 10 ObS 44/14i u. a.; Normen
-unter anderem APG § 16 Abs 6, § 4 Abs 2, § 5 Abs 2): „§ 130 Abs 1 GSVG verstößt nicht gegen die in Art 20,
+besonders belastender Schwerarbeit zu berücksichtigen.« (Schwerarbeitsmonate sind im Modell eine Eingabe.) **RS0129869** (OGH, 10 ObS 44/14i u. a.; Normen unter anderem APG § 16 Abs 6, § 4 Abs 2, § 5 Abs 2): »§ 130 Abs 1 GSVG verstößt nicht gegen die in Art 20,
 Art 21 Abs 1 und Art 23 Abs 1 GRC verankerten Grundsätze der Gleichbehandlung und der
-Nichtdiskriminierung“. Der Rechtssatz sagt das ausdrücklich zu § 130 Abs 1 GSVG; dass dasselbe für das
+Nichtdiskriminierung«. Der Rechtssatz sagt das ausdrücklich zu § 130 Abs 1 GSVG; dass dasselbe für das
 unterschiedliche Anfallsalter nach § 16 Abs 6 APG gilt, ist **Analogie** (die Norm steht als Quelle im
 Rechtssatz, die Aussage selbst ist zu § 130 GSVG getroffen).
 

@@ -27,23 +27,22 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 VfGH (abgefragt: `ris.py judikatur "B-VG Art7" --gericht Vfgh`, 3432 Treffer; `ris.py judikatur "BVG-Rassendiskriminierung ArtI Abs1"`, 1096 Treffer;
 gelesen sind die unten zitierten Rechtssätze und Entscheidungstexte):
 
-* **VfGH G230/2021** (ECLI:AT:VFGH:2022:G230.2021, 30. 6. 2022), im Wortlaut: „Nur besonders schwerwiegende Gründe vermögen eine gesetzliche
+* **VfGH G230/2021** (ECLI:AT:VFGH:2022:G230.2021, 30. 6. 2022), im Wortlaut: »Nur besonders schwerwiegende Gründe vermögen eine gesetzliche
   Ungleichbehandlung zu rechtfertigen, die an diskriminierungsverdächtigen Merkmalen anknüpft, wie sie in Art7 Abs1 Satz 2 B-VG oder auch in
-  Art14 EMRK enthalten sind.“ Das trägt den Maßstab bei den Merkmalen des Satzes 2 (`Grundlage.besondersSchwerwiegend`).
-* **VfGH E1909/2025** (7. 10. 2025, ECLI:AT:VFGH:2025:E1909.2025): „Art7 Abs1 Satz 3 B‑VG enthält ein Diskriminierungsverbot nicht nur
-  gegenüber Staatsbürgern, sondern gegenüber Jedermann“; „staatliche Regelungen, die zu einer Benachteiligung behinderter Menschen führen, [bedürfen]
-  einer besonderen sachlichen Rechtfertigung“ (sinngemäß aus den Randzahlen 27 bis 31 des Entscheidungstexts; Klammer vom Modell). Das trägt den
+  Art14 EMRK enthalten sind.« Das trägt den Maßstab bei den Merkmalen des Satzes 2 (`Grundlage.besondersSchwerwiegend`).
+* **VfGH E1909/2025** (7. 10. 2025, ECLI:AT:VFGH:2025:E1909.2025): »Art7 Abs1 Satz 3 B‑VG enthält ein Diskriminierungsverbot nicht nur gegenüber Staatsbürgern, sondern gegenüber Jedermann«; »staatliche Regelungen, die zu einer Benachteiligung behinderter Menschen führen, [bedürfen]
+  einer besonderen sachlichen Rechtfertigung« (sinngemäß aus den Randzahlen 27 bis 31 des Entscheidungstexts; Klammer vom Modell). Das trägt den
   Personenkreis „Jedermann“ und den Maßstab beim Merkmal Behinderung (`Grundlage.besondereSachlicheRechtfertigung`). **VfGH E151/2026**
   (ECLI:AT:VFGH:2026:E151.2026, 2. 10. 2026): Verletzung im Recht auf Gleichbehandlung von behinderten Menschen bei Abweisung der Verleihung wegen
   fehlender Deutsch- und Grundkenntnisnachweise (§ 10a Abs 2 Z 3 StbG): `Faelle/ZugangZumAmt.lean`, `Praxisfaelle/StaatsbuergerschaftBehinderung.lean`.
-* **VfGH E4248/2017 ua** (ECLI:AT:VFGH:2018:E4248.2017): „Keine Bedenken im Hinblick auf Art14 iVm Art8 EMRK sowie das Recht auf Gleichbehandlung
-  von Fremden untereinander“; das RIS führt diesen Rechtssatz unter der Norm „BVG-Rassendiskriminierung ArtI Abs1“ (Normenkette der Redaktion, keine Aussage des VfGH
+* **VfGH E4248/2017 ua** (ECLI:AT:VFGH:2018:E4248.2017): »Keine Bedenken im Hinblick auf Art14 iVm Art8 EMRK sowie das Recht auf Gleichbehandlung
+  von Fremden untereinander«; das RIS führt diesen Rechtssatz unter der Norm „BVG-Rassendiskriminierung ArtI Abs1“ (Normenkette der Redaktion, keine Aussage des VfGH
   über den Inhalt des Art I; ein Rechtssatz zu Art I Abs 2 BVG ist **nicht gefunden**, `ris.py judikatur "BVG-Rassendiskriminierung ArtI Abs2"`: 0 Treffer).
-* **VfGH G244/09 ua** (ECLI:AT:VFGH:2009:G244.2009, 16. 12. 2009, zu § 57 NAG), im Wortlaut: „Keine Unsachlichkeit der Regelung iSd ArtI Abs1 BVG-Rassendiskriminierung.“ und „… ein die
-  aufenthaltsrechtliche Ungleichbehandlung rechtfertigender Unterschied im Tatsächlichen vorliegt.“ Der VfGH prüft hier die Differenzierung zwischen Fremden (Familienangehörige von
+* **VfGH G244/09 ua** (ECLI:AT:VFGH:2009:G244.2009, 16. 12. 2009, zu § 57 NAG), im Wortlaut: »Keine Unsachlichkeit der Regelung iSd ArtI Abs1 BVG-Rassendiskriminierung.« und »… ein die
+  aufenthaltsrechtliche Ungleichbehandlung rechtfertigender Unterschied im Tatsächlichen vorliegt.« Der VfGH prüft hier die Differenzierung zwischen Fremden (Familienangehörige von
   Österreichern) auf Sachlichkeit am Art I Abs 1 BVG; siehe Spannung.
 * **VfGH G129/2026 ua** (ECLI:AT:VFGH:2026:G129.2026, 7. 10. 2026, § 10 Z 1a RATG): Sachlichkeitsgebot bei pauschalierenden Regelungen; das Modell
-  verwendet für Satz 1 nur die Prüffrage „sachlich gerechtfertigt?“ (wie `StGG.Grundrechte.gleichheit_pruefe`).
+  verwendet für Satz 1 nur die Prüffrage ‚sachlich gerechtfertigt?‘ (wie `StGG.Grundrechte.gleichheit_pruefe`).
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 

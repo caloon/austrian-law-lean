@@ -27,10 +27,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "HeizKG §4" --gericht Justiz --text`.
-* **RS0108142** (OGH 5 Ob 150/97p; 5 Ob 83/18v; 5 Ob 5/22d): „Durch § 4 HeizKG werden nur spezifische
+* **RS0108142** (OGH 5 Ob 150/97p; 5 Ob 83/18v; 5 Ob 5/22d): »Durch § 4 HeizKG werden nur spezifische
   Bestimmungen betreffend die Aufteilung und Abrechnung der Heizkosten und Warmwasserkosten verdrängt,
   nicht jedoch sonstige Vorschriften, etwa des allgemeinen Zivilrechts, die auch für den Bereich der
-  Heizkosten und Warmwasserkosten von Bedeutung sein können.“ Das Modell verdrängt deshalb nur die
+  Heizkosten und Warmwasserkosten von Bedeutung sein können.« Das Modell verdrängt deshalb nur die
   Regeln über den Aufteilungsschlüssel (Wortlaut MRG § 24 Abs 1: „soweit nicht das
   Heizkostenabrechnungsgesetz anzuwenden ist“), nicht mehr.
 

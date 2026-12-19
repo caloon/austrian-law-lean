@@ -49,15 +49,14 @@ Abgefragt: `ris.py judikatur "VKrG §25"`, `"VKrG §29"`, `"VKrG §12"` und `"VK
 Kündigungsfrist nach § 33 Abs 8 BWG, nicht modelliert). Die Treffer betreffen das
 VKrG in der Fassung vor 2026 (andere Paragraphennummern, etwa „§ 12“ für den Rücktritt); sie sind nur
 **Analogie** für das neue Gesetz, soweit der Wortlaut gleich geblieben ist (nicht geprüft):
-* **OGH RS0129532** (ECLI:AT:OGH0002:2014:RS0129532, VKrG alt § 12), im Wortlaut: „Die Klausel "Ich kann
+* **OGH RS0129532** (ECLI:AT:OGH0002:2014:RS0129532, VKrG alt § 12), im Wortlaut: »Die Klausel "Ich kann
   binnen einer Woche ab Erhalt der Bestätigung von dieser Ratenvereinbarung zurücktreten, ein Absenden der
   Rücktrittserklärung innerhalb dieser Frist genügt." in einem Vertragsformblatt, mit dem ein
-  Inkassounternehmen Verbrauchern einen Zahlungsaufschub anbietet, verstößt gegen § 12 VKrG.“ (Analogie:
+  Inkassounternehmen Verbrauchern einen Zahlungsaufschub anbietet, verstößt gegen § 12 VKrG.« (Analogie:
   eine kürzere Frist als die gesetzliche, hier eine Woche, wird nicht anerkannt; das Modell kennt nur die
   gesetzliche Frist.)
-* **OGH RS0130494** (ECLI:AT:OGH0002:2015:RS0130494, VKrG alt § 12 Abs 1, § 25 Abs 1): Rückabwicklung nach
-  Rücktritt von einem unter entgeltlichem Zahlungsaufschub geschlossenen Rechtsgeschäft „in Anlehnung an
-  die Bestimmungen des § 4 KSchG“, wenn der Verbraucher vor seinem Rücktritt eine Dienstleistung bereits
+* **OGH RS0130494** (ECLI:AT:OGH0002:2015:RS0130494, VKrG alt § 12 Abs 1, § 25 Abs 1): Rückabwicklung nach Rücktritt von einem unter entgeltlichem Zahlungsaufschub geschlossenen Rechtsgeschäft »in Anlehnung an
+  die Bestimmungen des § 4 KSchG«, wenn der Verbraucher vor seinem Rücktritt eine Dienstleistung bereits
   in Anspruch genommen hat (nicht modelliert).
 
 ## Befunde

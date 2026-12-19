@@ -59,9 +59,8 @@ Grundversorgung und subsidiär Schutzberechtigte (§ 8 Abs 2 Z 5 in alter Fassun
 Bemessung; sie ändern an den hier modellierten Beträgen und Prozentsätzen nichts und sind nicht ausgewertet.
 
 Außerdem gefunden mit `ris.py judikatur "Sozialhilfe-GrundsatzG §5" --gericht Vfgh`: **VfGH G 270/2022 u. a.**
-(`ECLI:AT:VFGH:2023:G270.2022`) hob „§8 Abs2 Z2 Wr MindestsicherungsG“ (damals 75 % für Personen in Ehe oder
-Lebensgemeinschaft) auf; Leitsatz: „kein Spielraum für Landesgesetzgeber, die im Grundsatzgesetz
-festgelegten Höchstsätze zu überschreiten“. Die heutigen Z 2a und Z 5 enthalten wieder 75 %; siehe
+(`ECLI:AT:VFGH:2023:G270.2022`) hob »§8 Abs2 Z2 Wr MindestsicherungsG« (damals 75 % für Personen in Ehe oder Lebensgemeinschaft) auf; Leitsatz: »kein Spielraum für Landesgesetzgeber, die im Grundsatzgesetz
+festgelegten Höchstsätze zu überschreiten«. Die heutigen Z 2a und Z 5 enthalten wieder 75 %; siehe
 `Sozialhilfe.lean` (`wien_75_ueber_grundsatzhoechstsatz`).
 
 ## Befunde

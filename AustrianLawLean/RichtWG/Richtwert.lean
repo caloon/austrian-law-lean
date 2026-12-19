@@ -49,9 +49,9 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "RichtWG §2"` (Justiz).
-* **OGH RS0111204** (`ECLI:AT:OGH0002:1998:RS0111204`): „Die durchschnittliche Lage ist nach der
+* **OGH RS0111204** (`ECLI:AT:OGH0002:1998:RS0111204`): »Die durchschnittliche Lage ist nach der
   allgemeinen Verkehrsauffassung und der Erfahrung des täglichen Lebens zu beurteilen, wobei eine Lage in
-  einem sogenannten Gründerzeitviertel höchstens als durchschnittlich einzustufen ist.“ Das Modell
+  einem sogenannten Gründerzeitviertel höchstens als durchschnittlich einzustufen ist.« Das Modell
   behandelt die Lage deshalb als Parameter (`lageDurchschnittlich`).
 * **OGH RS0113014** (`ECLI:AT:OGH0002:2000:RS0113014`): Keine verfassungsrechtlichen Bedenken gegen
   § 16 Abs 4 MRG in Verbindung mit § 2 Abs 3 RichtWG wegen der unbestimmten Begriffe; es ist Sache der

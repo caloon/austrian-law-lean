@@ -46,17 +46,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BWG §32" --gericht Justiz --text` (20 Treffer, die ersten zehn gelesen) und `"BWG §31"` (20 Treffer, die ersten drei gelesen).
-* **OGH RS0122157 (10 Ob 61/07d, ECLI:AT:OGH0002:2007:RS0122157):** „Beim Verbot der Auszahlung an einen anderen als den erstidentifizierten
-  Sparbuchinhaber gemäß § 32 Abs 4 Z 2 BWG handelt es sich jedenfalls um eine gesetzliche Bestimmung, welche die Berechtigung der Bank zur
-  (schuldbefreienden) Zahlung regelt.“ Und: „Auszahlungen an den (wirklichen) Vertreter des identifizierten Kunden sind daher in Übereinstimmung mit
-  den allgemeinen Grundsätzen des Privatrechtes und § 1424 ABGB wirksam.“ (siehe Spannungen).
-* **OGH RS0122474 (9 Ob 108/06g, ECLI:AT:OGH0002:2007:RS0122474):** „Der Schutzzweck des § 32 Abs 4 Z 2 BWG bzw § 40 Abs 1 BWG ist in der Verhinderung von
+* **OGH RS0122157 (10 Ob 61/07d, ECLI:AT:OGH0002:2007:RS0122157):** »Beim Verbot der Auszahlung an einen anderen als den erstidentifizierten Sparbuchinhaber gemäß § 32 Abs 4 Z 2 BWG handelt es sich jedenfalls um eine gesetzliche Bestimmung, welche die Berechtigung der Bank zur (schuldbefreienden) Zahlung regelt.« Und: »Auszahlungen an den (wirklichen) Vertreter des identifizierten Kunden sind daher in Übereinstimmung mit
+  den allgemeinen Grundsätzen des Privatrechtes und § 1424 ABGB wirksam.« (siehe Spannungen).
+* **OGH RS0122474 (9 Ob 108/06g, ECLI:AT:OGH0002:2007:RS0122474):** »Der Schutzzweck des § 32 Abs 4 Z 2 BWG bzw § 40 Abs 1 BWG ist in der Verhinderung von
   Geldwäsche und Terrorismusfinanzierung zu sehen, nicht aber darin, zivilrechtliche Schranken zu Gunsten des einen oder anderen Anspruchswerbers auf
-  ein Sparkonto aufzustellen. Die Regelung versteht sich daher nicht als Übertragungsverbot.“ (Das Modell rechnet keine Übertragung und behandelt
+  ein Sparkonto aufzustellen. Die Regelung versteht sich daher nicht als Übertragungsverbot.« (Das Modell rechnet keine Übertragung und behandelt
   § 31 Abs 5 nicht als Zahlungsverbot.)
-* **OGH RS0127419 (2 Ob 204/10d, ECLI:AT:OGH0002:2011:RS0127419):** „Haben die Vertragspartner keine Bindung der Spareinlage für eine bestimmt Frist
+* **OGH RS0127419 (2 Ob 204/10d, ECLI:AT:OGH0002:2011:RS0127419):** »Haben die Vertragspartner keine Bindung der Spareinlage für eine bestimmt Frist
   vereinbart, so kann der Kunde seinen Rückzahlungsanspruch jederzeit geltend machen. Der Anspruch wird mit der Vorlage der Sparurkunde zur
-  sofortigen Auszahlung fällig gestellt.“ Das Modell fragt deshalb nicht nach einer Kündigung, sondern nach der Vorlage.
+  sofortigen Auszahlung fällig gestellt.« Das Modell fragt deshalb nicht nach einer Kündigung, sondern nach der Vorlage.
 * **OGH RS0134239 (11 Os 74/22z):** siehe `ESAEG.Deckung` (Anspruch auf Erstattung der gedeckten Spareinlage).
 
 ## Spannungen

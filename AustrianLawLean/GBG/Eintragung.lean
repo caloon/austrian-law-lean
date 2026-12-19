@@ -53,14 +53,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **RS0010950** (ECLI:AT:OGH0002:1977:RS0010950, zuletzt 5 Ob 22/26k): „Eine Grundbuchsurkunde ist in
-  ihrer Gesamtheit zu beurteilen. Auch die Aufsandungserklärung ist ein Teil des Konsensualvertrages.“
+* **RS0010950** (ECLI:AT:OGH0002:1977:RS0010950, zuletzt 5 Ob 22/26k): »Eine Grundbuchsurkunde ist in
+  ihrer Gesamtheit zu beurteilen. Auch die Aufsandungserklärung ist ein Teil des Konsensualvertrages.«
   Im Modell: Eine einzige `Urkunde` trägt Rechtsgrund und Aufsandungserklärung (Abs 2 des § 32 lässt
   die Erklärung auch in einer besonderen Urkunde zu; das ist nicht modelliert).
-* **RS0060642** (ECLI:AT:OGH0002:1989:RS0060642, zuletzt 5 Ob 88/24p): „Bleiben Zweifel daran offen,
+* **RS0060642** (ECLI:AT:OGH0002:1989:RS0060642, zuletzt 5 Ob 88/24p): »Bleiben Zweifel daran offen,
   ob eine ausdrückliche Aufsandungserklärung desjenigen, dessen Recht beschränkt, belastet oder
   aufgehoben werden soll, vorhanden ist, kann in der Abweisung des Antrages auf lastenfreie
-  Abschreibung von Liegenschaftsteilstücken kein Rechtsirrtum erblickt werden.“ Als Satz (Anwendung auf
+  Abschreibung von Liegenschaftsteilstücken kein Rechtsirrtum erblickt werden.« Als Satz (Anwendung auf
   die Einverleibung des Eigentums, Analogie): `ohne_aufsandung_nicht_einverleibbar`.
 
 ## Befunde

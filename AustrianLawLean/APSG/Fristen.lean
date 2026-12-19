@@ -36,9 +36,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "APSG §6"` beim OGH (Justiz, 1 Treffer).
-* **OGH RS0126744** (8ObS7/10b, `ECLI:AT:OGH0002:2011:RS0126744`): „Die durch § 6 Abs 1 Z 1 APSG
+* **OGH RS0126744** (8ObS7/10b, `ECLI:AT:OGH0002:2011:RS0126744`): »Die durch § 6 Abs 1 Z 1 APSG
   bewirkte Fortlaufhemmung der Frist zur Geltendmachung von Ansprüchen aus dem Arbeitsverhältnis hat auch
-  im Anwendungsbereich des § 3a Abs 1 Satz 2 IESG zu gelten.“ (IESG nicht modelliert.) Zu § 7 APSG: keine
+  im Anwendungsbereich des § 3a Abs 1 Satz 2 IESG zu gelten.« (IESG nicht modelliert.) Zu § 7 APSG: keine
   Rechtsprechung abgefragt (nur § 6 und §§ 12, 13 abgefragt, siehe `Kuendigungsschutz`).
 
 ## Befunde

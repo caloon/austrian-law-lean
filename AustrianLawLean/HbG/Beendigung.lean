@@ -61,37 +61,36 @@ Abgefragt am 13. Dezember 2026 im RIS: Justiz mit den Normen „HbG §18“ (38 
 zehn gezeigt), „HbG §13“ (acht Treffer), „HbG §19“ und „HbG §23“ und „HbG §24“ (je keine Treffer). Gelesen im Wortlaut der Rechtssätze:
 
 * **OGH RS0061453** (9 ObA 279/89, 9 ObA 104/06v; ECLI:AT:OGH0002:1989:RS0061453) und **RS0063068** (4 Ob 20/82 und weitere;
-  ECLI:AT:OGH0002:1983:RS0063068): „Darauf, ob die Wohnungsbedürfnisse des Hausbesorgers bereits anderweitig gedeckt sind, kommt es
-  bei den zwingenden Kündigungsbeschränkungen der §§ 18 Abs 6 und § 22 Abs 1 HbG nicht an.“ (RS0061453); „Wenn die Hausbesorger eine
+  ECLI:AT:OGH0002:1983:RS0063068) (`ECLI:AT:OGH0002:1989:RS0061453`): »Darauf, ob die Wohnungsbedürfnisse des Hausbesorgers bereits anderweitig gedeckt sind, kommt es
+  bei den zwingenden Kündigungsbeschränkungen der §§ 18 Abs 6 und § 22 Abs 1 HbG nicht an.« (RS0061453); (`ECLI:AT:OGH0002:1983:RS0063068`) »Wenn die Hausbesorger eine
   schriftliche Verzichtserklärung im Sinne des § 13 Abs 5 HbG nicht abgegeben haben, kommen ihnen die - zwingenden (§ 28 HbG) -
   Kündigungsschutzbestimmungen der §§ 18 Abs 6, 22 Abs 1 HbG ohne Rücksicht darauf zugute, ob ihre Wohnbedürfnisse möglicherweise
-  bereits anderweitig gedeckt sind.“ (RS0063068). **Rechtsprechungssatz** `schutz_unabhaengig_von_anderer_wohnung` (ausgewiesen:
+  bereits anderweitig gedeckt sind.« (RS0063068). **Rechtsprechungssatz** `schutz_unabhaengig_von_anderer_wohnung` (ausgewiesen:
   der Satz gilt, weil das Feld `Kuendigungslage.wohnbeduerfnisAnderweitigGedeckt` nirgends gelesen wird; die Rechtsprechung ist
   der Grund dafür, dass es nicht gelesen werden darf).
-* **OGH RS0112894** (8 ObA 298/99b und weitere; ECLI:AT:OGH0002:1999:RS0112894): „Der durch § 18 Abs 6 HbG gewährte Kündigungsschutz ist
+* **OGH RS0112894** (8 ObA 298/99b und weitere; ECLI:AT:OGH0002:1999:RS0112894): »Der durch § 18 Abs 6 HbG gewährte Kündigungsschutz ist
   davon abhängig, dass dem Hausbesorger eine Dienstwohnung zusteht. Ist das nicht der Fall, besteht auch kein Kündigungsschutz.
   Demgemäß kann gemäß § 18 Abs 7 HbG dem Hausbesorger ohne Vorliegen eines der in § 18 Abs 6 HbG genannten Gründe gekündigt werden,
   wenn ihm gleichzeitig vom Hauseigentümer eine andere entsprechende Wohnung zur Verfügung gestellt wird. Durch ein solches Angebot
   des Hauseigentümers wird daher der besondere Kündigungsschutz nach § 18 Abs 6 HbG beseitigt, wobei ein solches Angebot aber nur
-  dem Schutz vor Obdachlosigkeit Rechnung trägt, aber keinerlei arbeitsvertragliche Komponente aufweist.“ Nur Quelle (bestätigt den
+  dem Schutz vor Obdachlosigkeit Rechnung trägt, aber keinerlei arbeitsvertragliche Komponente aufweist.« Nur Quelle (bestätigt den
   Wortlaut von Abs 6 und 7), **kein Rechtsprechungssatz**.
-* **OGH RS0112895** (8 ObA 298/99b, 9 ObA 102/14m, 8 ObA 44/16b; ECLI:AT:OGH0002:1999:RS0112895): „Ein Hausbesorger, der unter den
+* **OGH RS0112895** (8 ObA 298/99b, 9 ObA 102/14m, 8 ObA 44/16b; ECLI:AT:OGH0002:1999:RS0112895): »Ein Hausbesorger, der unter den
   Voraussetzungen des § 134b ArbVG Arbeitnehmer im Sinne des § 36 ArbVG ist und dem im Sinne des § 18 Abs 7 HbG unter Beistellung
-  einer Ersatzwohnung gekündigt wird, kann sich auf den Schutz des § 105 ArbVG berufen.“ Das Ergebnis `Kuendigung.zulaessigMitErsatzwohnung`
+  einer Ersatzwohnung gekündigt wird, kann sich auf den Schutz des § 105 ArbVG berufen.« Das Ergebnis `Kuendigung.zulaessigMitErsatzwohnung`
   sagt daher nur, dass das **HbG** der Kündigung nicht entgegensteht; der allgemeine Kündigungsschutz des ArbVG ist nicht modelliert.
-* **OGH RS0063046** (4 Ob 140/60 und weitere; ECLI:AT:OGH0002:1960:RS0063046): „Die entsprechende Ersatzwohnung muss auch einen
-  erschwinglichen Mietzins aufweisen.“ Das gehört zur Wertung „entsprechend“ (Parameter `Kuendigungslage.ersatzwohnung`); der
+* **OGH RS0063046** (4 Ob 140/60 und weitere; ECLI:AT:OGH0002:1960:RS0063046): »Die entsprechende Ersatzwohnung muss auch einen
+  erschwinglichen Mietzins aufweisen.« Das gehört zur Wertung „entsprechend“ (Parameter `Kuendigungslage.ersatzwohnung`); der
   Wortlaut des Abs 7 nennt den Mietzins nicht. Quelle der Wertung, kein Satz.
-* **OGH RS0063161, RS0063170 und RS0063177** (4 Ob 67/76 und weitere; ECLI:AT:OGH0002:1976:RS0063161, …RS0063170, …RS0063177) zu
-  Abs 6 lit d: „Der Kündigungsgrund ist nur gegeben, wenn der Hauseigentümer wichtige Gründe für die Auflassung des
-  Hausbesorgerpostens nachweist und wenn die erste Absicht der Auflassung erwiesen wird.“ (RS0063161); „Die Auflassung des
-  Hausbesorgerpostens darf nicht zum Schein erfolgen […]; die Auflassung liegt auch nicht im Belieben des Hauseigentümers.“
-  (RS0063170); „Eine Auflassung des Postens ist anzunehmen, wenn Miteigentümer, Mieter usw die gesamten Hausbesorgerarbeiten
-  unentgeltlich übernehmen oder wenn diese von deren Bediensteten im Rahmen ihrer sonstigen Beschäftigung verrichtet werden.“
+* **OGH RS0063161, RS0063170 und RS0063177** (4 Ob 67/76 und weitere; ECLI:AT:OGH0002:1976:RS0063161, …RS0063170, …RS0063177) zu Abs 6 lit d (`ECLI:AT:OGH0002:1976:RS0063161`): »Der Kündigungsgrund ist nur gegeben, wenn der Hauseigentümer wichtige Gründe für die Auflassung des
+  Hausbesorgerpostens nachweist und wenn die erste Absicht der Auflassung erwiesen wird.« (RS0063161); (`ECLI:AT:OGH0002:1976:RS0063170`) »Die Auflassung des
+  Hausbesorgerpostens darf nicht zum Schein erfolgen […]; die Auflassung liegt auch nicht im Belieben des Hauseigentümers.«
+  (RS0063170); (`ECLI:AT:OGH0002:1976:RS0063177`) »Eine Auflassung des Postens ist anzunehmen, wenn Miteigentümer, Mieter usw die gesamten Hausbesorgerarbeiten
+  unentgeltlich übernehmen oder wenn diese von deren Bediensteten im Rahmen ihrer sonstigen Beschäftigung verrichtet werden.«
   (RS0063177). Das Modell nimmt die **festgestellten** Gründe als Eingabe (`Kuendigungslage.gruende`); ob eine Auflassung im Sinn
   dieser Rechtssätze vorliegt, ist nicht modelliert.
-* **OGH RS0063239** (4 Ob 67/76 und weitere; ECLI:AT:OGH0002:1976:RS0063239): „Das Vorliegen anderer, als der in der Kündigung
-  geltend gemachten Kündigungsgründe ist gemäß § 22 HbG nicht zu untersuchen.“ Bestätigt § 22 Abs 1 Satz 3; deshalb sind in
+* **OGH RS0063239** (4 Ob 67/76 und weitere; ECLI:AT:OGH0002:1976:RS0063239): »Das Vorliegen anderer, als der in der Kündigung
+  geltend gemachten Kündigungsgründe ist gemäß § 22 HbG nicht zu untersuchen.« Bestätigt § 22 Abs 1 Satz 3; deshalb sind in
   `Kuendigungslage.gruende` nur die in der Kündigung angeführten Gründe zu erfassen. Quelle, kein Rechtsprechungssatz.
 
 ## Befunde

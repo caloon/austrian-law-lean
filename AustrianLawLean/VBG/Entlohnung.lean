@@ -30,7 +30,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "VBG §19" --gericht Justiz`, ebenso `VBG §21`, `VBG §71` und `VBG §77` (OGH als Gericht der Vertragsbediensteten); für §§ 21, 71 und 77 gibt es keinen Rechtssatz. Zu § 19 gibt es einen Rechtssatz, der die Anrechnung von Vordienstzeiten betrifft (nicht modelliert):
-* **OGH RS0115874 (9 ObA 175/01b u. a.):** „Auch die in der Dienstrechts-Novelle 1999 geschaffene Übergangsregelung, die die weitere Anwendung der bisherigen (gemeinschaftsrechtswidrigen), die Anrechenbarkeit von Vordienstzeiten beschränkenden Bestimmungen des VBG auf vor dem 17. 6. 1998 eingetretene Vertragsbedienstete bewirken soll, ist selbst gemeinschaftsrechtswidrig und unanwendbar.“
+* **OGH RS0115874 (9 ObA 175/01b u. a.):** »Auch die in der Dienstrechts-Novelle 1999 geschaffene Übergangsregelung, die die weitere Anwendung der bisherigen (gemeinschaftsrechtswidrigen), die Anrechenbarkeit von Vordienstzeiten beschränkenden Bestimmungen des VBG auf vor dem 17. 6. 1998 eingetretene Vertragsbedienstete bewirken soll, ist selbst gemeinschaftsrechtswidrig und unanwendbar.«
 Zur Rechnung mit zwei Jahren und dem Monatsersten (§ 19 Abs 2) und zu den Beträgen der Tabelle wurde keine Entscheidung gefunden; die Tabelle ist Gesetzeswortlaut (siehe auch `GehG.Gehaltsschema` für das Beamtenrecht).
 
 ## Befunde

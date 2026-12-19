@@ -46,25 +46,23 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "MRG §27"`, `"MRG §27 Abs1"` und `"MRG §27 Abs1 Z3"` (Justiz).
-* **OGH RS0069842** (`ECLI:AT:OGH0002:1995:RS0069842`): „Alles, was dem neuen Mieter neben dem Mietzins
+* **OGH RS0069842** (`ECLI:AT:OGH0002:1995:RS0069842`): »Alles, was dem neuen Mieter neben dem Mietzins
   (der einer eigenen Überprüfung nach Maßgabe der in § 37 Abs 1 Z 8 MRG angeführten Kriterien unterliegt)
   abverlangt wird, um die Rechtsstellung eines Mieters zu erlangen, hat den Anforderungen eines
-  äquivalenten Leistungsaustausches zu entsprechen.“
-* **OGH RS0069942** (`ECLI:AT:OGH0002:1995:RS0069942`): „Rückforderbar nach § 27 Abs 1 Z 3 MRG ist daher
+  äquivalenten Leistungsaustausches zu entsprechen.«
+* **OGH RS0069942** (`ECLI:AT:OGH0002:1995:RS0069942`): »Rückforderbar nach § 27 Abs 1 Z 3 MRG ist daher
   nur ein Entgelt, das gesetzlich festgelegte Höchstgrenzen übersteigt, und zwar so eindeutig, daß es dazu
   keiner aufwendigen Entscheidungsfindung, insbesondere keiner diffizilen rechtlichen Beurteilung bedarf.
   Das reduziert den Anwendungsbereich des § 27 Abs 1 Z 3 MRG auf Fälle, in denen der Mieter als
   Vermittlungsprovision mehr als das Dreifache des vereinbarten Bruttobestandszinses (§ 19 Abs 1 ImmMV)
-  zuzüglich Umsatzsteuer gezahlt hat.“
-* **OGH RS0079716** (`ECLI:AT:OGH0002:1995:RS0079716`): „Die Verbotsnorm des § 27 Abs 1 Z 5 MRG ist als
-  Generalklausel zu den in Z 1 bis 4 desselben Absatzes erfassten Sonderfällen gesetzlich verpönter
-  Vereinbarungen konzipiert.“ Ob eine solche Vereinbarung sittenwidrig ist, „kann daher immer nur unter
+  zuzüglich Umsatzsteuer gezahlt hat.«
+* **OGH RS0079716** (`ECLI:AT:OGH0002:1995:RS0079716`): »Die Verbotsnorm des § 27 Abs 1 Z 5 MRG ist als Generalklausel zu den in Z 1 bis 4 desselben Absatzes erfassten Sonderfällen gesetzlich verpönter Vereinbarungen konzipiert.« Ob eine solche Vereinbarung sittenwidrig ist, »kann daher immer nur unter
   Bedachtnahme auf den mit dem Verbot bestimmter Vereinbarungen insgesamt verfolgten Zweck des § 27 MRG
-  beurteilt werden.“
-* **OGH RS0079715** (`ECLI:AT:OGH0002:1995:RS0079715`, Satz 1): „Eine schematische Gleichsetzung jedes vom
+  beurteilt werden.«
+* **OGH RS0079715** (`ECLI:AT:OGH0002:1995:RS0079715`, Satz 1): »Eine schematische Gleichsetzung jedes vom
   weichenden Mieter dem Vermieter für die Zustimmung zum Mieterwechsel bezahlten Entgelts mit den durch
   § 27 Abs 1 Z 5 MRG unter dem Gesichtspunkt der Sittenwidrigkeit verbotenen Ablösen wird dem
-  Regelungszweck der genannten Norm nicht gerecht.“
+  Regelungszweck der genannten Norm nicht gerecht.«
 * **OGH RS0067488** (`ECLI:AT:OGH0002:1985:RS0067488`): Der Anspruch nach § 27 Abs 3 MRG ist kein
   Schadenersatzanspruch, sondern ein besonderer im Gesetz geregelter Kondiktionenanspruch; der Beklagte
   haftet nur für den Betrag, der ihm zugekommen ist.
@@ -72,9 +70,9 @@ Abgefragt: `ris.py judikatur "MRG §27"`, `"MRG §27 Abs1"` und `"MRG §27 Abs1 
   schließt in seinem Anwendungsbereich eine Leistungskondiktion nach § 1431 ABGB aus.
 * **OGH RS0034044** (`ECLI:AT:OGH0002:1978:RS0034044`): Ein Verzicht auf die Rückforderung einer Ablöse
   ist nur bis zum Wegfall der Zwangslage des Mieters ausgeschlossen.
-* **OGH RS0032360** (`ECLI:AT:OGH0002:1964:RS0032360`): „Auf die Rückforderung der Ablöse kann nachträglich
+* **OGH RS0032360** (`ECLI:AT:OGH0002:1964:RS0032360`): »Auf die Rückforderung der Ablöse kann nachträglich
   gültig verzichtet werden zB durch nachträgliches Anerkenntnis der Verpflichtung zur Zahlung der
-  vereinbarten Ablöse.“
+  vereinbarten Ablöse.«
 
 ## Befunde
 

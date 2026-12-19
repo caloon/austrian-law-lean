@@ -72,14 +72,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "LFG §148" --gericht Justiz --text` (6 Rechtssätze), `"LFG §151"` (1), `"LFG §13"` (2); zu
 §§ 149, 150, 152, 153, 155 und 161 sowie zu Drohnen gibt es keine Treffer der Form „LFG §…“ (Justiz). Zu § 169 gibt es beim
 Bundesverwaltungsgericht Entscheidungstexte, aber keine Rechtssätze.
-* **OGH RS0126658** (2 Ob 166/10s, `ECLI:AT:OGH0002:2011:RS0126658`, Norm § 148 Abs 1 LFG): „Im Hinblick auf die wortgleiche
+* **OGH RS0126658** (2 Ob 166/10s, `ECLI:AT:OGH0002:2011:RS0126658`, Norm § 148 Abs 1 LFG): »Im Hinblick auf die wortgleiche
   Umschreibung der Haftungsvoraussetzungen („beim Betrieb“) gemäß § 148 Abs 1 LFG und § 1 (iVm § 5) EKHG, ist die Frage, wann ein
-  stehendes Luftfahrzeug in Betrieb ist, nach den Kriterien, die in der Rechtsprechung zum EKHG entwickelt wurden, zu lösen.“
+  stehendes Luftfahrzeug in Betrieb ist, nach den Kriterien, die in der Rechtsprechung zum EKHG entwickelt wurden, zu lösen.«
   Das Modell fragt deshalb nicht nach „Betrieb“, sondern nimmt beimBetrieb als Tatsache (Parameter).
-* **OGH RS0125651** (2 Ob 119/09b, `ECLI:AT:OGH0002:2009:RS0125651`, Norm LFG idF BGBl I 1997/102 § 148): „Der Pilot eines
+* **OGH RS0125651** (2 Ob 119/09b, `ECLI:AT:OGH0002:2009:RS0125651`, Norm LFG idF BGBl I 1997/102 § 148): »Der Pilot eines
   Luftfahrzeugs haftet für Drittschäden nach den allgemeinen Schadenersatzregeln der §§ 1293 ff ABGB. Haftet er neben dem Halter,
   kommt es zur solidarischen Haftung, wobei Pilot und Halter aber nur nach den für sie geltenden Vorschriften und bis zu den
-  allenfalls maßgeblichen Haftungshöchstgrenzen haften.“ Der Rechtssatz betrifft ein Luftfahrzeug und eine ältere Fassung. Dass
+  allenfalls maßgeblichen Haftungshöchstgrenzen haften.« Der Rechtssatz betrifft ein Luftfahrzeug und eine ältere Fassung. Dass
   er auch für den Piloten einer Drohne gilt, ist **Analogie**; das Modell rechnet die Haftung des Piloten nicht.
 
 ## Annahmen (Lesart)

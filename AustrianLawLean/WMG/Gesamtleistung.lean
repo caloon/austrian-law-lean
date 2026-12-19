@@ -52,11 +52,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt beim VwGH: Norm „WMG §9“ (0 Treffer), „MSG Wr 2010 §9“ (2 Rechtssätze, beide gelesen: Ra 2021/10/0039 zur
 Anrechnung von Ersparnissen aus Renten nach dem HOG 2017 als Vermögen, Ra 2018/10/0059 zur Teilung des Ausgangswerts nach
 § 9 Abs 2 Z 2 der früheren Fassung), „MSG Wr 2010 §4 Abs2“ (1 Rechtssatz: Ro 2017/10/0033, Minderjährige in der
-Bedarfsgemeinschaft), Suchwort „Mietbeihilfe“ (28 Treffer; die ersten zehn nennen das Wiener Sozialhilfegesetz 1973, die
+Bedarfsgemeinschaft), Suchwort ‚Mietbeihilfe‘ (28 Treffer; die ersten zehn nennen das Wiener Sozialhilfegesetz 1973, die
 Wohnbauförderung oder das VwGG). Eine Entscheidung des VwGH zu § 9 Abs 2 in der heutigen Fassung oder zur Fünf-Euro-Schwelle
 mit Mietbeihilfe ist nicht gefunden. Abgefragt beim Landesverwaltungsgericht: Norm „WMG §9“ (82 Treffer, 50 Titel gesichtet),
 „WMG §9 Abs2“ (8 Treffer aus 2015 bis 2018, alle zu früheren Fassungen, Volltexte nach Stichworten durchsucht), Suchworte
-mit dem Satz des § 9 Abs 2 (9 Treffer, Volltexte nach Stichworten durchsucht) und „Mindestbetrag von fünf Euro“ (122 Treffer, zehn Titel gesichtet, ohne Bezug); zum Fenster unter fünf
+mit dem Satz des § 9 Abs 2 (9 Treffer, Volltexte nach Stichworten durchsucht) und ‚Mindestbetrag von fünf Euro‘ (122 Treffer, zehn Titel gesichtet, ohne Bezug); zum Fenster unter fünf
 Euro mit Mietbeihilfe (`offen_gdw`) ist keine Entscheidung gefunden. Die Entscheidung von 2026 ist im RIS unter „MSG Wr 2010
 §21“ verschlagwortet und nur über die Suchworte gefunden. Das Landesverwaltungsgericht Wien ist kein Höchstgericht:
 

@@ -86,10 +86,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EKEG §14"`, Gericht `Justiz`.
-* **OGH RS0133188** (ECLI:AT:OGH0002:2020:RS0133188), im Wortlaut: „Die Rückzahlungssperre des § 14 EKEG
+* **OGH RS0133188** (ECLI:AT:OGH0002:2020:RS0133188), im Wortlaut: »Die Rückzahlungssperre des § 14 EKEG
   setzt grundsätzlich voraus, dass der Kreditgeber im Zeitpunkt der Kreditgewährung Gesellschafter iSd
   §§ 5 ff EKEG und damit nach der Wertung des Gesetzes für die Finanzierung der Gesellschaft
-  verantwortlich war.“ Das Modell prüft die Gesellschafterstellung deshalb zum Zeitpunkt der Gewährung;
+  verantwortlich war.« Das Modell prüft die Gesellschafterstellung deshalb zum Zeitpunkt der Gewährung;
   die Ausnahme für eine unmittelbar vereinbarte Beteiligung ist nicht modelliert.
 * **OLG Wien RW0000733** (ECLI:AT:OLG0009:2012:RW0000733, zweitinstanzlich): Beantragt ein Gläubiger
   aufgrund einer Eigenkapital ersetzenden Forderung die Eröffnung, ist diese bei der Beurteilung der

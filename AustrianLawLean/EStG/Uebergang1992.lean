@@ -24,7 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Übergangsbestimmungen eines Änderungsgesetzes nicht unter der Normbezeichnung dieses Artikels (eine solche Abfrage ergibt 0 Treffer, das hieße nicht „keine Rechtsprechung“); eine Suche über das Änderungsgesetz (BGBl. Nr. 312/1992) wurde nicht gemacht.
+Nicht abgefragt (VwGH, VfGH und Justiz): Das RIS führt Rechtsprechung zu den Übergangsbestimmungen eines Änderungsgesetzes nicht unter der Normbezeichnung dieses Artikels (eine solche Abfrage ergibt 0 Treffer, das hieße nicht ‚keine Rechtsprechung‘); eine Suche über das Änderungsgesetz (BGBl. Nr. 312/1992) wurde nicht gemacht.
 
 ## Spannungen
 

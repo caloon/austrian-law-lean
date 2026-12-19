@@ -34,15 +34,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KartG 2005 §2" --gericht Justiz --text` (sechs Rechtssätze). Wörtlich:
-* **OGH RS0120914** (zu § 2 Abs 2 Z 1 KartG 2005): „Die in § 2 Abs 2 Z 1 KartG 2005 normierten Marktanteilsschwellen dürfen
-  während der gesamten Dauer des Bestands des Kartells nicht überschritten werden.“ Das Modell bildet das mit `bagatellDauer` ab:
+* **OGH RS0120914** (zu § 2 Abs 2 Z 1 KartG 2005): »Die in § 2 Abs 2 Z 1 KartG 2005 normierten Marktanteilsschwellen dürfen
+  während der gesamten Dauer des Bestands des Kartells nicht überschritten werden.« Das Modell bildet das mit `bagatellDauer` ab:
   alle Messpunkte des Verlaufs müssen unter der Schwelle liegen.
-* **OGH RS0120921:** „Die in § 2 Abs 1 KartG 2005 normierte Ausnahme vom Kartellverbot erfasst grundsätzlich alle
+* **OGH RS0120921:** »Die in § 2 Abs 1 KartG 2005 normierte Ausnahme vom Kartellverbot erfasst grundsätzlich alle
   wettbewerbsbeschränkenden Vereinbarungen, Beschlüsse oder abgestimmte Verhaltensweisen, wenn die vier Ausnahmevoraussetzungen
-  (kumulativ) erfüllt sind, unterscheidet doch die Bestimmung nicht zwischen bezweckter oder bloß bewirkter Wettbewerbsbeschränkung.“
+  (kumulativ) erfüllt sind, unterscheidet doch die Bestimmung nicht zwischen bezweckter oder bloß bewirkter Wettbewerbsbeschränkung.«
   Das Modell verlangt deshalb alle vier Voraussetzungen zugleich (`Freistellung.alle`).
-* **OGH RS0106875:** „Die Wettbewerbsbeschränkung und die Handelsbeeinträchtigung müssen, um vom Kartellverbot erfasst zu sein, aber
-  auch spürbar sein.“ Die Spürbarkeit ist im Modell Teil des Eingangsparameters `beschraenkung` (Entscheidung des Aufrufers).
+* **OGH RS0106875:** »Die Wettbewerbsbeschränkung und die Handelsbeeinträchtigung müssen, um vom Kartellverbot erfasst zu sein, aber
+  auch spürbar sein.« Die Spürbarkeit ist im Modell Teil des Eingangsparameters `beschraenkung` (Entscheidung des Aufrufers).
 
 ## Modellannahmen
 

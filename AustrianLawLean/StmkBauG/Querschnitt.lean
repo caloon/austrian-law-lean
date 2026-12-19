@@ -39,10 +39,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-VwGH, Rechtssatz Ra 2016/06/0149 (ECLI:AT:VWGH:2017:RA2016060149.L01, zu § 21 Abs 1 Z 2 lit g und h
-in der damaligen Fassung): „Eine bauliche Anlage, die ihrer Zweckbestimmung nach auch dem Aufenthalt von
+VwGH, Rechtssatz Ra 2016/06/0149 (ECLI:AT:VWGH:2017:RA2016060149.L01, zu § 21 Abs 1 Z 2 lit g und h in der damaligen Fassung): »Eine bauliche Anlage, die ihrer Zweckbestimmung nach auch dem Aufenthalt von
 Personen dient und die über eine Abortanlage verfügt, ist nicht als Gerätehütte oder Gewächshaus im Sinn
-des § 21 Abs. 1 Z 2 lit. g und h Stmk BauG 1995 zu betrachten […]“. Im selben Verfahren (Rechtssatz L02,
+des § 21 Abs. 1 Z 2 lit. g und h Stmk BauG 1995 zu betrachten […]«. Im selben Verfahren (Rechtssatz L02,
 ECLI:AT:VWGH:2017:RA2016060149.L02): Eine Anlage mit rund 54 m² übersteigt die Größe, von der der
 Landesgesetzgeber bei bewilligungsfreien (Neben-)Gebäuden (Flächenbegrenzung von 40 m²) ausgeht. Das
 Modell nimmt wie das Gesetz die 40-m²-Grenze; die Annahme, ein Gartenhaus sei ein Nebengebäude, gilt nur

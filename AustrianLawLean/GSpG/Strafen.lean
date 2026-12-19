@@ -70,10 +70,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "GSpG §52"` (Vwgh: 692 Treffer, Justiz: 2, Vfgh: 0), `"GSpG §1"`, `"GSpG §2"`,
 5. Dezember 2026; gelesen wurden die ersten Rechtssätze.
-* **VwGH Ra 2024/12/0057 (ECLI:AT:VWGH:2026:RA2024120057.L02 und .L03; Stammrechtssatz Ra 2016/17/0173):**
-  „Mit dem vierten Tatbild des § 52 Abs 1 Z 1 GSpG ist eine Person gemeint, die nicht Veranstalter ist,
+* **VwGH Ra 2024/12/0057 (ECLI:AT:VWGH:2026:RA2024120057.L02 und .L03; Stammrechtssatz Ra 2016/17/0173):** »Mit dem vierten Tatbild des § 52 Abs 1 Z 1 GSpG ist eine Person gemeint, die nicht Veranstalter ist,
   sondern sich nur in irgendeiner Weise an der Veranstaltung unternehmerisch im Sinn des § 2 Abs 2
-  GSpG beteiligt.“ Auch das entgeltliche Überlassen von Räumlichkeiten kann es erfüllen, setzt aber
+  GSpG beteiligt.« Auch das entgeltliche Überlassen von Räumlichkeiten kann es erfüllen, setzt aber
   Feststellungen zur subjektiven Tatseite voraus (Kenntnisstand des Überlassers). Das Modell hat das
   als Parameter `unternehmerischeBeteiligung` und `subjektivVorwerfbar`; die Frage der Vorwerfbarkeit
   selbst beantwortet es nicht.
@@ -88,9 +87,9 @@ Abgefragt: `ris.py judikatur "GSpG §52"` (Vwgh: 692 Treffer, Justiz: 2, Vfgh: 0
   16 Treffer, gelesen):** Für Taten vor dem 1. März 2014 war bei möglichen Höchsteinsätzen über 10 Euro nur
   § 168 StGB gegeben, keine Verwaltungsübertretung; § 52 Abs 1 und 3 idF BGBl I Nr 13/2014 ist auch nicht
   über das Günstigkeitsprinzip (§ 1 Abs 2 VStG) anwendbar. Das Modell gilt nur für Taten ab dieser Fassung.
-* **OGH RS0135233 (ECLI:AT:OGH0002:2024:RS0135233, 1 Ob 77/24s):** „Strafbestimmungen des
+* **OGH RS0135233 (ECLI:AT:OGH0002:2024:RS0135233, 1 Ob 77/24s):** »Strafbestimmungen des
   Glücksspielgesetzes, die die Einhaltung der Regelungen dieses Gesetzes absichern sollen, bezwecken
-  nicht den Schutz der (Vermögens-)Interessen einzelner Spieler.“ (Amtshaftung; hier nur Quelle, das
+  nicht den Schutz der (Vermögens-)Interessen einzelner Spieler.« (Amtshaftung; hier nur Quelle, das
   Zivilrecht ist nicht modelliert.)
 
 ## Befunde

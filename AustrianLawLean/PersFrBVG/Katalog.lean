@@ -33,19 +33,13 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "PersFrSchG 1988 Art1" --gericht Vfgh --text` und `"PersFrSchG 1988 Art2"` (jeweils die ersten Treffer gelesen, darunter G53/2022, G164/2020, G187/2023). Die Zitate sind im Volltext gelesen; `tools/zitate.py` meldet sie als nicht gefunden, weil es nur Normtexte durchsucht (bekannter Fehlalarm, AGENTS.md).
-* **VfGH G53/2022** (ECLI:AT:VFGH:2022:G53.2022, 1. 12. 2022): „Damit verlangt das PersFrSchG für die Verhängung der Untersuchungshaft nach unbestrittener Auffassung im Einzelfall
-  die Feststellung, dass einer der genannten Haftgründe vorliegt.“ Und: „Das PersFrSchG bindet den Entzug der persönlichen Freiheit als einen der gravierendsten Eingriffe in
-  Grundrechte des Einzelnen an detaillierte Haftgründe und die Notwendigkeit eines auf einen spezifischen Haftgrund gestützten Freiheitsentzuges im Einzelfall.“ Das ist die
-  Rechtsprechung dazu, dass die Zuordnung zu einem Grund des Katalogs und seine Voraussetzungen im Einzelfall festzustellen sind (Aufhebung der „bedingt obligatorischen“
+* **VfGH G53/2022** (ECLI:AT:VFGH:2022:G53.2022, 1. 12. 2022): »Damit verlangt das PersFrSchG für die Verhängung der Untersuchungshaft nach unbestrittener Auffassung im Einzelfall die Feststellung, dass einer der genannten Haftgründe vorliegt.« Und: »Das PersFrSchG bindet den Entzug der persönlichen Freiheit als einen der gravierendsten Eingriffe in Grundrechte des Einzelnen an detaillierte Haftgründe und die Notwendigkeit eines auf einen spezifischen Haftgrund gestützten Freiheitsentzuges im Einzelfall.« Das ist die Rechtsprechung dazu, dass die Zuordnung zu einem Grund des Katalogs und seine Voraussetzungen im Einzelfall festzustellen sind (Aufhebung der »bedingt obligatorischen«
   Untersuchungshaft, § 173 Abs 6 StPO, wegen Verstoßes gegen Art 1 Abs 3 und Art 2 Abs 1 Z 2). Im Modell die Stufen `EntzugsStufe.grund` und `EntzugsStufe.voraussetzungen`.
-* **VfGH G187/2023** (ECLI:AT:VFGH:2023:G187.2023, 28. 9. 2023): Die „bedingt obligatorische Festnahme“ nach § 170 Abs 2 StPO verstößt nicht gegen das PersFrBVG; die
-  Festnahme sei „gleichsam der erste Akt“, und die Voraussetzungen der Festnahme seien „aus verfassungsrechtlicher Sicht anders als die Voraussetzungen für die nachfolgende
-  (möglicherweise länger dauernde) Anhaltung zu sehen“. Wichtig für die Schablone: Sie prüft Festnahme und Anhaltung mit denselben Stufen, die Rechtsprechung stellt an die
+* **VfGH G187/2023** (ECLI:AT:VFGH:2023:G187.2023, 28. 9. 2023): Die »bedingt obligatorische Festnahme« nach § 170 Abs 2 StPO verstößt nicht gegen das PersFrBVG; die Festnahme sei »gleichsam der erste Akt«, und die Voraussetzungen der Festnahme seien »aus verfassungsrechtlicher Sicht anders als die Voraussetzungen für die nachfolgende
+  (möglicherweise länger dauernde) Anhaltung zu sehen«. Wichtig für die Schablone: Sie prüft Festnahme und Anhaltung mit denselben Stufen, die Rechtsprechung stellt an die
   Festnahme geringere Anforderungen an die Einzelfallprüfung; das rechnet das Modell nicht (siehe „Nicht modelliert“).
-* **VfGH G164/2020 ua** (ECLI:AT:VFGH:2020:G164.2020, 7. 10. 2020): Art 1 Abs 3 „schließt auch das Gebot der Angemessenheit des Eingriffes im Sinne einer Verhältnismäßigkeit zwischen dem
-  Zweck der freiheitsentziehenden Maßnahme und dem dadurch bewirkten Eingriff in das Schutzgut der persönlichen Freiheit mit ein“; auch ein „an sich erforderlicher, geeigneter und
-  zunächst angemessener Freiheitsentzug“ könne „unverhältnismäßig werden, wenn er eine bestimmte – entweder gesetzlich fixierte oder nach den Umständen zu konkretisierende -
-  Höchstdauer überschreitet“. Im Modell ist die Verhältnismäßigkeit eine Wertung, die der Aufrufer für den Zeitpunkt der Prüfung trifft; die Dauer rechnet das Modell nicht.
+* **VfGH G164/2020 ua** (ECLI:AT:VFGH:2020:G164.2020, 7. 10. 2020): Art 1 Abs 3 »schließt auch das Gebot der Angemessenheit des Eingriffes im Sinne einer Verhältnismäßigkeit zwischen dem Zweck der freiheitsentziehenden Maßnahme und dem dadurch bewirkten Eingriff in das Schutzgut der persönlichen Freiheit mit ein«; auch ein »an sich erforderlicher, geeigneter und zunächst angemessener Freiheitsentzug« könne »unverhältnismäßig werden, wenn er eine bestimmte – entweder gesetzlich fixierte oder nach den Umständen zu konkretisierende -
+  Höchstdauer überschreitet«. Im Modell ist die Verhältnismäßigkeit eine Wertung, die der Aufrufer für den Zeitpunkt der Prüfung trifft; die Dauer rechnet das Modell nicht.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 

@@ -38,10 +38,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "StVG §126"` (zwei Treffer), `"StVG §144"`, `"StVG §145"`, `"StVG §153"` und `"StVG §154"` (Justiz; zu § 154 keine Treffer). Für das Modell von Belang:
-* **RS0104353 (OGH 1Ob27/95 u. a., 4.6.1996, zu § 126 StVG):** „Der Freigang dient nicht nur den Interessen des Strafgefangenen, der in geeigneter Weise auf seine Entlassung vorbereitet werden soll, sondern auch dem Ziel
-  eines geordneten und möglichst effizienten Strafvollzugs und demnach der Erfüllung der den Strafvollzugsbehörden übertragenen Aufgaben.“ Das Modell nennt dafür keine Rechenregel; die Aussage bestätigt, dass die
+* **RS0104353 (OGH 1Ob27/95 u. a., 4.6.1996, zu § 126 StVG):** »Der Freigang dient nicht nur den Interessen des Strafgefangenen, der in geeigneter Weise auf seine Entlassung vorbereitet werden soll, sondern auch dem Ziel
+  eines geordneten und möglichst effizienten Strafvollzugs und demnach der Erfüllung der den Strafvollzugsbehörden übertragenen Aufgaben.« Das Modell nennt dafür keine Rechenregel; die Aussage bestätigt, dass die
   Voraussetzung „am besten genützt“ (`pruefeGelockert`) auf die Einrichtungen der Anstalt zielt.
-* **RS0088376 (OGH 9Os183/79, 18.3.1980, zu §§ 37, 144 StVG):** „Der Besitz von Geld und nicht ordnungsgemäß überlassenen Gegenständen ist dem Strafgefangenen grundsätzlich, also auch im Entlassungsvollzug untersagt.“
+* **RS0088376 (OGH 9Os183/79, 18.3.1980, zu §§ 37, 144 StVG):** »Der Besitz von Geld und nicht ordnungsgemäß überlassenen Gegenständen ist dem Strafgefangenen grundsätzlich, also auch im Entlassungsvollzug untersagt.«
   Nicht modelliert.
 Die übrigen Rechtssätze zu §§ 126, 145 und 153 betreffen Amtshaftung, die lebenslange Strafe, den Instanzenzug und § 152a StVG und sind nicht modelliert; die unbestimmten Begriffe („am besten genützt“, „nicht mißbrauchen werden“) sind Parameter.
 

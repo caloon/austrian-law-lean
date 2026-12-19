@@ -58,9 +58,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GehG 1956 §12" --gericht Vwgh --text` (636 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2025/12/0064 (ECLI:AT:VWGH:2026:RA2025120064.L01):** „Die Frage des prozentuellen Ausmaßes der Übereinstimmung der Vortätigkeit mit dem Arbeitsplatz,
+* **VwGH Ra 2025/12/0064 (ECLI:AT:VWGH:2026:RA2025120064.L01):** »Die Frage des prozentuellen Ausmaßes der Übereinstimmung der Vortätigkeit mit dem Arbeitsplatz,
   mit dem der Bedienstete in den ersten sechs Monaten seines öffentlich-rechtlichen Dienstverhältnisses betraut war, ist für eine Anrechnung gemäß § 12 Abs. 2 Z 1a
-  lit c GehG maßgeblich.“ Das Modell hat deshalb den Parameter `prozentUebereinstimmung` in `gleichwertigNachLitC`.
+  lit c GehG maßgeblich.« Das Modell hat deshalb den Parameter `prozentUebereinstimmung` in `gleichwertigNachLitC`.
 * **VwGH Ro 2025/12/0010 (ECLI:AT:VWGH:2025:RO2025120010.J06) und Ra 2024/12/0085 (ECLI:AT:VWGH:2026:RA2024120085.L01, Stammrechtssatz):** § 169g Abs 4 GehG
   unterscheidet danach, ob der Beamte vor oder ab dem 1. Mai 1995 eingetreten ist; das Unionsrecht steht dem nach EuGH 20. 4. 2023, C-650/21, nicht entgegen. Das Modell
   gilt für die heutige Fassung des § 12; die Anrechnung für vor 1995 Eingetretene und die Überleitung nach § 169c sind nicht modelliert.

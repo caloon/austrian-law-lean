@@ -42,9 +42,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §81" --gericht Justiz`, `"LMSVG §82"`, `"LMSVG §85"`, `"LMSVG §86"` (jeweils Justiz: 0 Treffer) und `"LMSVG §86" --gericht Vwgh` (zwei Treffer,
 beide aus Ra 2017/10/0121). Es gibt damit **keinen Rechtssatz**, auf den sich das Modul stützt; die Sätze unten folgen allein dem Wortlaut.
-* **VwGH Ra 2017/10/0121 (27. 2. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2017100121.L02`) zu §§ 36, 86 und 92: „Zwar wird in mehreren Bestimmungen auf den Verfall von Waren bzw.
+* **VwGH Ra 2017/10/0121 (27. 2. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2017100121.L02`) zu §§ 36, 86 und 92: »Zwar wird in mehreren Bestimmungen auf den Verfall von Waren bzw.
   Geldbeträgen Bezug genommen (vgl. §§ 36 und 86 LMSVG 2006) […], somit die Möglichkeit der Verfallserklärung vorausgesetzt, doch ist dem LMSVG 2006 aktuell entgegen diesen Hinweisen
-  keine ausdrückliche Grundlage für eine Verfallserklärung zu entnehmen.“ Der Rechtssatz betrifft das Verwaltungsstrafverfahren (Revision gegen eine Entscheidung eines Verwaltungsgerichts); § 86 Abs 1 spricht dagegen vom Verfall „gemäß § 20 Abs. 3 StGB“, also von dem im gerichtlichen
+  keine ausdrückliche Grundlage für eine Verfallserklärung zu entnehmen.« Der Rechtssatz betrifft das Verwaltungsstrafverfahren (Revision gegen eine Entscheidung eines Verwaltungsgerichts); § 86 Abs 1 spricht dagegen vom Verfall „gemäß § 20 Abs. 3 StGB“, also von dem im gerichtlichen
   Strafverfahren, und dazu sagt der Rechtssatz nichts. Das Modell lässt den Verfall von Geldbeträgen als Parameter offen (siehe `LMSVG/Verfolgung.lean`, Spannung 1).
 
 ## Befunde

@@ -47,7 +47,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt wurde `ris.py judikatur` beim VwGH zu „Bodenwertabgabegesetz“, „BWAbgG“ und „BWAG“ (auch
-mit § 4): jeweils 0 Treffer; eine Volltextsuche nach „Bodenwertabgabe“ im RIS (VwGH) findet 31 Rechtssätze aus
+mit § 4): jeweils 0 Treffer; eine Volltextsuche nach ‚Bodenwertabgabe‘ im RIS (VwGH) findet 31 Rechtssätze aus
 den Jahren 1962 bis 1994, keiner zur Berechnung nach § 4 Abs 2 (zwei zur Fassung für 1962 mit dem
 zweieinhalbfachen Einheitswert, VwGH 808/63 und 178/63).
 * **UFS Klagenfurt, 26. 3. 2010, GZ RV/0049-K/09** (Berufungsentscheidung zur Bodenwertabgabe 2009, Findok;
@@ -77,7 +77,7 @@ zweieinhalbfachen Einheitswert, VwGH 808/63 und 178/63).
   (kein Höchstgericht, keine Regierungsvorlage); die Beschlussfassung (Ausschussbericht) wurde nicht
   gelesen. Zum Thema „soweit dieser … übersteigt“ als Freibetrag gibt es keine Entscheidung des
   VwGH oder VfGH (VwGH 2029/63 zu 1962 betrifft nur § 3 Abs 2 Z 1 in der damaligen Fassung).
-  Abgefragt (Issue #89, Stand 10. 12. 2026): RIS Judikatur VfGH, Suchwort „Bodenwertabgabe“ (9 Treffer,
+  Abgefragt (Issue #89, Stand 10. 12. 2026): RIS Judikatur VfGH, Suchwort ‚Bodenwertabgabe‘ (9 Treffer,
   1932 bis 2026, VfGH B310/61 und B502/62 zu Befreiung lit b und c bzw. Kompetenz, nicht zur Berechnung);
   Justiz 0 Treffer; VwGH „Bodenwertabgabe Einheitswert übersteigt“ nur VwGH 2029/63. Eine Suche beim BFG war
   über die OGD-API nicht möglich (die Abfrage der Anwendung Bfg scheiterte am Schema); das BFG ist also ungeprüft.

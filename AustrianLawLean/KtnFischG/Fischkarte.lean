@@ -29,7 +29,7 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 ## Rechtsprechung
 
-Kein Rechtssatz des VwGH zu §§ 25, 27 K-FG gefunden (RIS-Abfragen am 17. 12. 2026: Volltext „Fischerkarte“, „Fischereiberechtigter“, „Schonzeit“). Die Rechtssätze VwGH 87/03/0014 und 85/03/0055 betreffen die Durchführungsverordnung zum Kärntner Fischereigesetz von 1931 (Vorgängerrecht), nicht das K-FG 2000.
+Kein Rechtssatz des VwGH zu §§ 25, 27 K-FG gefunden (RIS-Abfragen am 17. 12. 2026: Volltext „Fischerkarte“, ‚Fischereiberechtigter‘, ‚Schonzeit‘). Die Rechtssätze VwGH 87/03/0014 und 85/03/0055 betreffen die Durchführungsverordnung zum Kärntner Fischereigesetz von 1931 (Vorgängerrecht), nicht das K-FG 2000.
 
 ## Befunde
 

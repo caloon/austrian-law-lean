@@ -71,11 +71,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "WEG §16"` (Justiz). Zu den Ladestationen und zur Zustimmungsfiktion nach
 der Fassung von 2024 fand sich kein Rechtssatz; zitiert wird nur, was zur Grundregel des Abs 2 im
 Wortlaut steht.
-* **RS0083236** (ECLI:AT:OGH0002:1984:RS0083236, zuletzt 2026, zu WEG 1975 § 13 Abs 2 Z 1 und WEG 2002 §
-  16 Abs 2): „Nicht jede Beeinträchtigung von Interessen der Miteigentümer steht der Änderung entgegen,
+* **RS0083236** (ECLI:AT:OGH0002:1984:RS0083236, zuletzt 2026, zu WEG 1975 § 13 Abs 2 Z 1 und WEG 2002 § 16 Abs 2): »Nicht jede Beeinträchtigung von Interessen der Miteigentümer steht der Änderung entgegen,
   sondern nur eine wesentliche Beeinträchtigung, die die Interessen der anderen Miteigentümer am
   Unterbleiben der Änderung so schutzwürdig erscheinen lässt, dass das Verfügungsrecht des
-  Wohnungseigentümers über Änderung der im Wohnungseigentum stehenden Räumlichkeit hat zurückzustehen.“
+  Wohnungseigentümers über Änderung der im Wohnungseigentum stehenden Räumlichkeit hat zurückzustehen.«
   Das Modell macht daraus den Parameter `keineSchaedigung` (keine Schädigung und keine schutzwürdige
   Beeinträchtigung); wann sie vorliegt, bleibt Wertung.
 

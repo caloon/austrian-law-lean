@@ -63,22 +63,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "UStG 1994 §12" --gericht Vwgh` (599 Treffer, die ersten zehn gesehen) und
 `"UStG 1994 §11"`.
-* VwGH 11.6.2026, Ra 2026/13/0071, ECLI:AT:VWGH:2026:RA2026130071.L02 (Normen: § 11, § 12 Abs 1 Z 1):
-  „Der Liefer- oder Leistungszeitraum stellt ein Rechnungsmerkmal dar, dessen Fehlen eine formal
-  mangelhafte Rechnung begründet (vgl. EuGH 15.9.2016, C-516/14, Barlis 06, Rn 30 ff).“ **Anwendung**
+* VwGH 11.6.2026, Ra 2026/13/0071, ECLI:AT:VWGH:2026:RA2026130071.L02 (Normen: § 11, § 12 Abs 1 Z 1): »Der Liefer- oder Leistungszeitraum stellt ein Rechnungsmerkmal dar, dessen Fehlen eine formal
+  mangelhafte Rechnung begründet (vgl. EuGH 15.9.2016, C-516/14, Barlis 06, Rn 30 ff).« **Anwendung**
   (nicht im Rechtssatz): Das Modell verlangt für den Abzug nach Abs 1 Z 1 lit a eine Rechnung ohne
   Mangel; fehlt das Leistungsdatum, gibt es im Modell keinen Abzug.
-* VwGH 22.4.2026, Ra 2023/15/0099, ECLI:AT:VWGH:2026:RA2023150099.L02: „Eine solche, nur aufgrund der
-  Rechnung geschuldete Umsatzsteuer, berechtigt nicht zum Vorsteuerabzug“ (zu § 11 Abs 12 und § 12).
+* VwGH 22.4.2026, Ra 2023/15/0099, ECLI:AT:VWGH:2026:RA2023150099.L02: »Eine solche, nur aufgrund der
+  Rechnung geschuldete Umsatzsteuer, berechtigt nicht zum Vorsteuerabzug« (zu § 11 Abs 12 und § 12).
   Im Modell: `steuerTatsaechlichGeschuldet = false`.
-* VwGH 2. 9. 2026, Ra 2023/15/0056, Rechtssätze L01 bis L05, L07, L09 und L10 (ECLI:AT:VWGH:2026:RA2023150056.L01 usw.;
-  Normen: KStG § 8 Abs 2, § 12 Abs 2 Z 2 lit a), Stammrechtssatz L01: Erreicht die tatsächliche Miete bei
-  der Überlassung von nicht dem Betriebsvermögen zuzuordnenden Wohngebäuden „nicht eine (nahezu) fremdübliche Höhe“,
-  „wird eine mit der Vermietung in
-  Zusammenhang stehende Vorleistung vom Vermieter zur Gänze für verdeckte Ausschüttungen iSd § 8 Abs. 2
-  KStG 1988 bezogen und tritt damit der Vorsteuerausschluss des § 12 Abs. 2 Z 2 lit. a UStG 1994 ein“;
-  L03: „Kommt es zum Vorsteuerausschluss gemäß § 12 Abs. 2 Z 2 lit. a UStG 1994, unterliegt die
-  Vermietungstätigkeit nicht der Umsatzsteuer“; L02: im Allgemeinen sei „ein Renditesatz in der
+* VwGH 2. 9. 2026, Ra 2023/15/0056, Rechtssätze L01 bis L05, L07, L09 und L10 (ECLI:AT:VWGH:2026:RA2023150056.L01 usw.; Normen: KStG § 8 Abs 2, § 12 Abs 2 Z 2 lit a), Stammrechtssatz L01: Erreicht die tatsächliche Miete bei der Überlassung von nicht dem Betriebsvermögen zuzuordnenden Wohngebäuden »nicht eine (nahezu) fremdübliche Höhe«, »wird eine mit der Vermietung in Zusammenhang stehende Vorleistung vom Vermieter zur Gänze für verdeckte Ausschüttungen iSd § 8 Abs. 2 KStG 1988 bezogen und tritt damit der Vorsteuerausschluss des § 12 Abs. 2 Z 2 lit. a UStG 1994 ein«; L03: „Kommt es zum Vorsteuerausschluss gemäß § 12 Abs. 2 Z 2 lit. a UStG 1994, unterliegt die Vermietungstätigkeit nicht der Umsatzsteuer“; L02: im Allgemeinen sei „ein Renditesatz in der
   Bandbreite von 3 bis 5 %“ zu erzielen (Renditemiete). **Anwendung** (nicht im Rechtssatz): Das Modell
   übernimmt den Ausschluss der Z 2 lit a als Eingabe (`Bezug.ausgabenNichtAbzugsfaehig`); ob bei der
   Überlassung von Wohnimmobilien an Gesellschafter eine verdeckte Ausschüttung vorliegt (Fremdüblichkeit

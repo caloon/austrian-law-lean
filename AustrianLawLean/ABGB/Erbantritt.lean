@@ -38,9 +38,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "ABGB §800" --gericht Justiz` am 4. Dezember 2026.
-* **OGH RS0025116** (`ECLI:AT:OGH0002:1994:RS0025116`): „Die Erbsentschlagung bewirkt, dass die
+* **OGH RS0025116** (`ECLI:AT:OGH0002:1994:RS0025116`): »Die Erbsentschlagung bewirkt, dass die
   Erbschaft dem Ausschlagenden als nicht angefallen gilt, sodass anzunehmen ist, das Recht sei schon
-  mit dem Tod des Erblassers den Nachberufenen angefallen.“ Im Modell: `Entscheidung.ausschlagen`
+  mit dem Tod des Erblassers den Nachberufenen angefallen.« Im Modell: `Entscheidung.ausschlagen`
   lässt den Anteil an die Nachberufenen fallen (`ausschlagung_laesst_anteil_nachberufenen`).
 
 ## Befunde

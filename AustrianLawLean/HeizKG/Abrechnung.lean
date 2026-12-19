@@ -56,17 +56,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zehn gesichtet) und
 `ris.py judikatur "HeizKG §17 Abs1" --gericht Justiz --text`. Zu § 24 HeizKG gab die Abfrage keinen Treffer.
-* **RS0111294** (OGH 5 Ob 307/98b; 5 Ob 74/06b; 5 Ob 88/12w; 5 Ob 99/17w; 5 Ob 13/22f; 8 Ob 37/23h): „Die
+* **RS0111294** (OGH 5 Ob 307/98b; 5 Ob 74/06b; 5 Ob 88/12w; 5 Ob 99/17w; 5 Ob 13/22f; 8 Ob 37/23h): »Die
   in § 17 Abs 1 HeizKG normierte Verpflichtung zur periodischen schriftlichen Abrechnung der Heizkosten
   trifft nur den Wärmeabgeber. Der nach § 14 Abs 1 Z 5, § 17 Abs 2 WEG bestellte
   Wohnungseigentumsverwalter scheidet als Adressat des im Verfahren nach § 25 Abs 1 Z 8 HeizKG
-  durchzusetzenden gesetzlichen Rechnungslegungsanspruchs nach § 17 Abs 1, § 20 HeizKG aus.“
-* **RS0111295** (OGH 5 Ob 307/98b): „Übernimmt die Wohnungseigentümergemeinschaft in Wahrnehmung ihrer
+  durchzusetzenden gesetzlichen Rechnungslegungsanspruchs nach § 17 Abs 1, § 20 HeizKG aus.«
+* **RS0111295** (OGH 5 Ob 307/98b): »Übernimmt die Wohnungseigentümergemeinschaft in Wahrnehmung ihrer
   Geschäftsfähigkeit in Angelegenheiten der Verwaltung der Liegenschaft (§ 13c WEG) Wärme vom Erzeuger
   und gibt sie im eigenen Namen an die einzelnen Miteigentümer und Wohnungseigentümer weiter, dann ist
   der Anspruch auf Abrechnung der Heizkosten und Warmwasserkosten nach § 17 Abs 1 HeizKG gegen sie zu
   richten, weil sie dadurch zum Wärmeabgeber geworden und dessen Verbindlichkeiten, darunter die
-  Rechnungslegungsverpflichtung, eingegangen ist.“ Im Modell: `Rolle`, `istAdressat`.
+  Rechnungslegungsverpflichtung, eingegangen ist.« Im Modell: `Rolle`, `istAdressat`.
 
 ## Befunde
 

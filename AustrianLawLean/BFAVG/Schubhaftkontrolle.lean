@@ -16,8 +16,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "FPG 2005 §76" --gericht Vwgh --text` und `ris.py judikatur "FPG 2005 §80" --gericht Vwgh --text` (je die ersten zehn Rechtssätze). Zur Berechnung der Fristen des § 22a gibt es dort keinen Rechtssatz. Zum Prüfungsumfang: **VwGH Ra 2025/21/0094 (ECLI:AT:VWGH:2026:RA2025210094.L01, Stammrechtssatz)** sagt, das Verwaltungsgericht prüfe „(Erst) beim Ausspruch nach § 22a Abs. 3 BFA-VG 2014 […] die Zulässigkeit der Fortsetzung der Schubhaft nach allen
-Richtungen“; das ist eine Aussage über den Umfang der Prüfung, nicht über Fristen, und bleibt hier außerhalb des Modells.
+Abgefragt: `ris.py judikatur "FPG 2005 §76" --gericht Vwgh --text` und `ris.py judikatur "FPG 2005 §80" --gericht Vwgh --text` (je die ersten zehn Rechtssätze). Zur Berechnung der Fristen des § 22a gibt es dort keinen Rechtssatz. Zum Prüfungsumfang: **VwGH Ra 2025/21/0094 (ECLI:AT:VWGH:2026:RA2025210094.L01, Stammrechtssatz)** sagt, das Verwaltungsgericht prüfe »(Erst) beim Ausspruch nach § 22a Abs. 3 BFA-VG 2014 […] die Zulässigkeit der Fortsetzung der Schubhaft nach allen
+Richtungen«; das ist eine Aussage über den Umfang der Prüfung, nicht über Fristen, und bleibt hier außerhalb des Modells.
 
 ## Modellannahmen (Lesart)
 

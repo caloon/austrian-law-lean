@@ -38,9 +38,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Zusam
 
 Abgefragt: `ris.py judikatur "KMG 2019 §3"` (0 Treffer), `"KMG §3"` und `"KMG §2"` beim OGH (`Justiz`, je ein Rechtssatz, gelesen). Die Rechtssätze stehen zum KMG in der damaligen Fassung (KMG 1991) und
 gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der §§ 3, 5 und 12 KMG 2019 gibt es keinen Rechtssatz.
-* **OGH RS0125643 (2 Ob 32/09h, ECLI:AT:OGH0002:2009:RS0125643), zu KMG § 1 Abs 1 Z 1 und § 3:** „Von einem öffentlichen Angebot im Sinne des KMG ist grundsätzlich dann auszugehen, wenn es - direkt oder indirekt - an die
-  Allgemeinheit erfolgte“ und „Liegt dagegen ein Ausnahmefall nach § 3 KMG vor […], ist von einem öffentlichen Angebot nicht auszugehen.“ (Das Modell prüft das öffentliche Angebot nicht, siehe Nicht modelliert.)
-* **OGH RS0125644, zu KMG § 2:** „Adressat der Regelungen über die Zulässigkeit des öffentlichen Angebots ist grundsätzlich der Emittent.“
+* **OGH RS0125643 (2 Ob 32/09h, ECLI:AT:OGH0002:2009:RS0125643), zu KMG § 1 Abs 1 Z 1 und § 3:** »Von einem öffentlichen Angebot im Sinne des KMG ist grundsätzlich dann auszugehen, wenn es - direkt oder indirekt - an die Allgemeinheit erfolgte« und »Liegt dagegen ein Ausnahmefall nach § 3 KMG vor […], ist von einem öffentlichen Angebot nicht auszugehen.« (Das Modell prüft das öffentliche Angebot nicht, siehe Nicht modelliert.)
+* **OGH RS0125644, zu KMG § 2:** »Adressat der Regelungen über die Zulässigkeit des öffentlichen Angebots ist grundsätzlich der Emittent.«
 
 ## Befunde
 

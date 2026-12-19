@@ -22,11 +22,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GSpG §28" --gericht Vwgh --text` (7. Dezember 2026, alle Treffer gelesen).
-* **VwGH 2001/17/0071 (17. 9. 2001), `ECLI:AT:VWGH:2001:2001170071.X02`:** „Unter "Spielbanken" sind, wie auch der Verweis auf die Jahresbruttospieleinnahmen im Sinne des § 28 Abs 2 GSpG zeigt, jene
+* **VwGH 2001/17/0071 (17. 9. 2001), `ECLI:AT:VWGH:2001:2001170071.X02`:** »Unter "Spielbanken" sind, wie auch der Verweis auf die Jahresbruttospieleinnahmen im Sinne des § 28 Abs 2 GSpG zeigt, jene
   Unternehmen zu verstehen, denen der Bundesminister für Finanzen gemäß § 21 Abs 1 GSpG das Recht zum Betrieb einer Spielbank durch Erteilung einer Konzession übertragen hat. Nur solche Unternehmungen sind
-  nach § 28 Abs 1 GSpG auch zur Entrichtung der Spielbankabgabe verpflichtet.“ Dazu `ohne_konzession_keine_spielbankabgabe`.
-* **VwGH Ro 2018/17/0003 (24. 6. 2020), `ECLI:AT:VWGH:2020:RO2018170003.J04`:** Der Begriff der Jahresbruttospieleinnahmen bei den elektronischen Lotterien ist derselbe wie bei der Spielbankabgabe; die Bruttospieleinnahme ist
-  „eine Rechengröße“, nämlich eine, „die sich aus dem Ertragsrest der Spiele eines bestimmten Zeitraumes ergibt“, die Saldierung ist nicht je Ausspielung vorzunehmen. Im Modell gilt die Rechengröße für den Abrechnungszeitraum (`GSpG.Gluecksspielabgabe.jbse`).
+  nach § 28 Abs 1 GSpG auch zur Entrichtung der Spielbankabgabe verpflichtet.« Dazu `ohne_konzession_keine_spielbankabgabe`.
+* **VwGH Ro 2018/17/0003 (24. 6. 2020), `ECLI:AT:VWGH:2020:RO2018170003.J04`:** Der Begriff der Jahresbruttospieleinnahmen bei den elektronischen Lotterien ist derselbe wie bei der Spielbankabgabe; die Bruttospieleinnahme ist „eine Rechengröße“, nämlich eine, »die sich aus dem Ertragsrest der Spiele eines bestimmten Zeitraumes ergibt«, die Saldierung ist nicht je Ausspielung vorzunehmen. Im Modell gilt die Rechengröße für den Abrechnungszeitraum (`GSpG.Gluecksspielabgabe.jbse`).
 
 ## Befunde
 

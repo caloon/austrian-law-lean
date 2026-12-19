@@ -61,11 +61,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
-* **OGH RS0134868** (`ECLI:AT:OGH0002:2024:RS0134868`, 4Ob95/24k): „Die Bestimmung des § 12 Abs 5 VGG über die
-  Geringfügigkeit eines Mangels entspricht - mit Ausnahme der Zweifelsregel - dem § 932 Abs 4 3. HS ABGB.“
-* **OGH RS0134574** (`ECLI:AT:OGH0002:2023:RS0134574`, 9Ob41/23d): „Ein Mangel, der ein schweres Sicherheitsrisiko darstellt
+* **OGH RS0134868** (`ECLI:AT:OGH0002:2024:RS0134868`, 4Ob95/24k): »Die Bestimmung des § 12 Abs 5 VGG über die
+  Geringfügigkeit eines Mangels entspricht - mit Ausnahme der Zweifelsregel - dem § 932 Abs 4 3. HS ABGB.«
+* **OGH RS0134574** (`ECLI:AT:OGH0002:2023:RS0134574`, 9Ob41/23d): »Ein Mangel, der ein schweres Sicherheitsrisiko darstellt
   und die Möglichkeit des Verbrauchers zur bestimmungsgemäßen Verwendung der Sache ernsthaft beeinträchtigt, berechtigt
-  zum Umstieg auf die sekundären Gewährleistungsbehelfe.“ Im Modell ist das der Fall von § 12 Abs 4 Z 1 (Feld
+  zum Umstieg auf die sekundären Gewährleistungsbehelfe.« Im Modell ist das der Fall von § 12 Abs 4 Z 1 (Feld
   sofortWegenSchwere in `Sekundaergruende`; dass der Mangel „derart schwerwiegend“ ist, bleibt eine Wertung des Gerichts).
 
 ## Befunde

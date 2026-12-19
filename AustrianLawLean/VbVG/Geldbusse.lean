@@ -58,15 +58,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "VbVG §4"` und `"VbVG §6"` (Justiz, 4. Dezember 2026).
-* **OGH RS0129907** (`ECLI:AT:OGH0002:2014:RS0129907`): „In Verbandsverantwortlichkeitssachen, denen
+* **OGH RS0129907** (`ECLI:AT:OGH0002:2014:RS0129907`): »In Verbandsverantwortlichkeitssachen, denen
   gerichtlich strafbare Finanzvergehen zu Grunde liegen, ist eine gänzlich bedingte Nachsicht der
   Geldbuße nicht möglich, weil § 6 VbVG eine solche nur für nach Tagessätzen bemessene Geldbußen
   vorsieht. Die Grenzen der Zulässigkeit teilweiser bedingter Nachsicht sind nach § 7 VbVG zu
-  beurteilen.“ (Finanzvergehen sind hier nicht modelliert; `Verantwortlichkeit.Ergebnis.finanzvergehenNachFinStrG`.)
-* **OGH RS0130896** (`13Os10/16v`, `ECLI:AT:OGH0002:2016:RS0130896`): „Gemäß § 28a Abs 1 FinStrG ist
+  beurteilen.« (Finanzvergehen sind hier nicht modelliert; `Verantwortlichkeit.Ergebnis.finanzvergehenNachFinStrG`.)
+* **OGH RS0130896** (`13Os10/16v`, `ECLI:AT:OGH0002:2016:RS0130896`): »Gemäß § 28a Abs 1 FinStrG ist
   die Verbandsgeldbuße in Finanzstrafsachen […] nach der für das Finanzvergehen, für das der Verband
   verantwortlich ist, angedrohten Geldstrafe zu bemessen. Damit wird ausgedrückt, dass die Buße nicht
-  – wie in § 4 VbVG vorgesehen – nach dem Tagessatzsystem […] zu bestimmen ist.“ Ebenfalls nicht
+  – wie in § 4 VbVG vorgesehen – nach dem Tagessatzsystem […] zu bestimmen ist.« Ebenfalls nicht
   modelliert; das Modul gilt nur für Straftaten außerhalb des FinStrG.
 
 ## Befunde

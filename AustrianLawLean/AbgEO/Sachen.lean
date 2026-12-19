@@ -42,20 +42,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "AbgEO §29" --gericht Vwgh --text` (neun Rechtssätze, alle gelesen); Verwaltungsrecht, daher VwGH.
 Einige Rechtssätze nennen noch die frühere Ziffernzählung (etwa „§ 29 Z 6“); sie sind hier nicht verwendet.
-* **VwGH 94/15/0002** (ECLI:AT:VWGH:1995:1994150002.X02), im Wortlaut: „Ob ein Gegenstand der Exekution entzogen ist, ist
+* **VwGH 94/15/0002** (ECLI:AT:VWGH:1995:1994150002.X02), im Wortlaut: »Ob ein Gegenstand der Exekution entzogen ist, ist
   grundsätzlich nach dem Zeitpunkt der Pfändung zu beurteilen, auch wenn nachträglich die Voraussetzungen der Unpfändbarkeit
-  weggefallen sind.“
-* **VwGH 2009/16/0105** (ECLI:AT:VWGH:2010:2009160105.X01), im Wortlaut: „Die Vorschriften des § 29 AbgEO sind von Amts wegen
+  weggefallen sind.«
+* **VwGH 2009/16/0105** (ECLI:AT:VWGH:2010:2009160105.X01), im Wortlaut: »Die Vorschriften des § 29 AbgEO sind von Amts wegen
   wahrzunehmen. Werden sie verletzt, hat der Abgabepflichtige die Möglichkeit, einen auf § 16 Z 2 AbgEO gestützten
-  Einstellungsantrag zu stellen, über den die Abgabenbehörde mit Bescheid abzusprechen hat“.
-* **VwGH 2009/16/0105** (ECLI:AT:VWGH:2010:2009160105.X03), im Wortlaut: „Die Pfändungsschutzbestimmung des § 29 Abs. 1 Z 8 AbgEO
-  kann sich grundsätzlich auf alle Sachen beziehen, die notwendig sind, um ein körperliches Gebrechen möglichst wettzumachen.“
-* **VwGH 94/15/0002** (ECLI:AT:VWGH:1995:1994150002.X04), im Wortlaut: „Eine Verwertung von gepfändeten Gegenständen gemäß § 50
+  Einstellungsantrag zu stellen, über den die Abgabenbehörde mit Bescheid abzusprechen hat«.
+* **VwGH 2009/16/0105** (ECLI:AT:VWGH:2010:2009160105.X03), im Wortlaut: »Die Pfändungsschutzbestimmung des § 29 Abs. 1 Z 8 AbgEO
+  kann sich grundsätzlich auf alle Sachen beziehen, die notwendig sind, um ein körperliches Gebrechen möglichst wettzumachen.«
+* **VwGH 94/15/0002** (ECLI:AT:VWGH:1995:1994150002.X04), im Wortlaut: »Eine Verwertung von gepfändeten Gegenständen gemäß § 50
   AbgEO ist ebenso wie eine Verwertung solcher Gegenstände durch öffentliche Versteigerung hinsichtlich von Gegenständen, die
-  gemäß § 29 AbgEO der Vollstreckung entzogen sind, unzulässig.“
-* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X04), im Wortlaut: „"Kosten dieser Exekution" iSd § 16 Z 6 AbgEO sind die
+  gemäß § 29 AbgEO der Vollstreckung entzogen sind, unzulässig.«
+* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X04), im Wortlaut: »"Kosten dieser Exekution" iSd § 16 Z 6 AbgEO sind die
   gesamten im fraglichen Exekutionsverfahren auflaufenden Kosten; ua gehören zu ihnen die Pfändungsgebühren und der
-  Barauslagenersatz.“ (Zum entsprechenden Begriff in § 29 Abs 2 ist das eine Anwendung, nicht Wortlaut.)
+  Barauslagenersatz.« (Zum entsprechenden Begriff in § 29 Abs 2 ist das eine Anwendung, nicht Wortlaut.)
 
 **Anwendung (nicht im Wortlaut der Rechtssätze):** Das Modell ordnet die Verletzung des § 29 dem Einstellungsgrund der Z 3 des geltenden
 § 16 Abs 1 zu („die Vollstreckung auf Sachen oder Forderungen geführt wird, die nach den geltenden Vorschriften der Vollstreckung überhaupt oder
@@ -81,9 +81,9 @@ ist eine Lesart (der Wortlaut des Grundes ist gleich geblieben).
   den Erfordernissen des abgabenbehördlichen Vollstreckungsverfahrens Rechnung getragen werden.“ Zur Z 3 im Einzelnen sagen sie nichts.
 * **Parallelnorm der EO** (Analogie, nicht Rechtsprechung zur AbgEO): § 39 Abs 1 Z 2 EO (`NOR40237069`): „wenn die Exekution auf Sachen,
   Rechte oder Forderungen geführt wird, die nach den geltenden Vorschriften der Exekution überhaupt oder einer abgesonderten
-  Exekutionsführung entzogen sind“. OGH RS0001228 (ECLI:AT:OGH0002:1969:RS0001228, zuletzt 3Ob33/08m): „dem Verpflichteten bleibt es
+  Exekutionsführung entzogen sind“. OGH RS0001228 (ECLI:AT:OGH0002:1969:RS0001228, zuletzt 3Ob33/08m): »dem Verpflichteten bleibt es
   dann unbenommen, eine allenfalls nur bedingte Pfändbarkeit der in Exekution gezogenen Forderung nach § 39 Abs 1 Z 2 EO geltend zu
-  machen.“
+  machen.«
 * **Abfragen am 10. Dezember 2026:** `ris.py judikatur "AbgEO §16" --gericht Vwgh --anzahl 50` (25 Rechtssätze; seit 2022 nur
   Ra 2020/16/0114 zur Tilgung) und der Volltext „AbgEO Z 3 entzogen“ beim VwGH: keine Entscheidung zur heutigen Z 3.
   Ergebnis: Wortlaut und Folge des Grundes sind gleich geblieben, die Übertragung des Rechtssatzes 2009/16/0105 auf die Z 3 bleibt aber

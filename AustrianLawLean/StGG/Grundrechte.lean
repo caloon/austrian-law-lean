@@ -26,14 +26,11 @@ VfGH (abgefragt: `ris.py judikatur "StGG Art2" --gericht Vfgh` und die Rechtssä
 aus der Abfrage zu `EMRK Art11`):
 
 * **Gleichheit (Art 2 StGG):** Der VfGH prüft am „Sachlichkeitsgebot“: Eine Regelung ist nicht
-  gleichheitswidrig, wenn „keine Bedenken im Hinblick auf das Sachlichkeitsgebot bestehen“ (Rechtssatz
-  zu § 10 Z 1a RATG, Abfrage vom 4. 12. 2026). Dass Art 2 StGG und Art 7 B-VG nach Lehre und
+  gleichheitswidrig, wenn »keine Bedenken im Hinblick auf das Sachlichkeitsgebot bestehen« (Rechtssatz
+  `JFR_20261007_26G00129_01` zu § 10 Z 1a RATG, Abfrage vom 4. 12. 2026). Dass Art 2 StGG und Art 7 B-VG nach Lehre und
   Rechtsprechung dasselbe Sachlichkeitsgebot tragen, ist hier **Lehre**; das Modell verwendet nur die
-  Prüffrage „sachlich gerechtfertigt?“ als Wertung (`Wertung.offen`, wenn nicht entschieden).
-* **Eigentum (Art 5 StGG):** VfGH G127/2024 ua (ECLI:AT:VFGH:2025:G127.2024) im Leitsatz: „keine
-  Verletzung im Recht auf Unverletzlichkeit des Eigentums auf Grund der im öffentlichen Interesse
-  liegenden Eigentumsbeschränkung und der Verhältnismäßigkeit des Eingriffs“. Das Erfordernis
-  „öffentliches Interesse“ steht nicht im Wortlaut von Art 5 und folgt hier aus dieser Rechtsprechung.
+  Prüffrage ‚sachlich gerechtfertigt?‘ als Wertung (`Wertung.offen`, wenn nicht entschieden).
+* **Eigentum (Art 5 StGG):** VfGH G127/2024 ua (ECLI:AT:VFGH:2025:G127.2024) im Leitsatz: »keine Verletzung im Recht auf Unverletzlichkeit des Eigentums auf Grund der im öffentlichen Interesse liegenden Eigentumsbeschränkung und der Verhältnismäßigkeit des Eingriffs«. Das Erfordernis »öffentliches Interesse« steht nicht im Wortlaut von Art 5 und folgt hier aus dieser Rechtsprechung.
 * **Versammlung (Art 12 StGG):** VfGH E3792/2023 (ECLI:AT:VFGH:2024:E3792.2023) nennt Art 12 StGG
   gemeinsam mit Art 11 EMRK unter den geprüften Normen; die Prüfung folgt in der Sache Art 11 EMRK
   (siehe `Faelle/Versammlung.lean`; ob eine Zusammenkunft eine „Versammlung“ ist: `VersG/Begriff.lean`, die

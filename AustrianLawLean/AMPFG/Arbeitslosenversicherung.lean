@@ -47,19 +47,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VwGH, Abfrage `ris.py judikatur "AMPFG §2a" --gericht Vwgh --text` (2 Treffer): VwGH 3. 7. 2026, Ra 2023/08/0148
-(ECLI:AT:VWGH:2026:RA2023080148.L02), wörtlich: „Dem Zweck des § 21 Abs. 3 AlVG (der Orientierung am tatsächlichen
+(ECLI:AT:VWGH:2026:RA2023080148.L02), wörtlich: »Dem Zweck des § 21 Abs. 3 AlVG (der Orientierung am tatsächlichen
 Nettoeinkommen des Arbeitslosen) trägt es Rechnung, beim Abzug der ‚sozialen Abgaben‘, soweit es sich um den
 Arbeitslosenversicherungsbeitrag handelt, den für die jeweilige Höhe dieser Beitragsgrundlagen anwendbaren
 Arbeitslosenversicherungsbeitragssatz heranzuziehen und damit - im Fall entsprechend geringer Höhe - den relevanten in § 2a
-AMPFG normierten Satz zu veranschlagen.“ (Die Anführungszeichen um „soziale Abgaben“ sind im Original gerade.) Die
+AMPFG normierten Satz zu veranschlagen.« (Die Anführungszeichen um „soziale Abgaben“ sind im Original gerade.) Die
 Entscheidung betrifft die Bemessung des Arbeitslosengeldes; das Modell berechnet nur den Beitrag.
 Abfrage `"AMPFG §2"` (10 Treffer, die ersten zehn gesehen, drei gelesen): VwGH 14. 5. 2024, Ro 2022/08/0014
-(ECLI:AT:VWGH:2024:RO2022080014.J01): Für Personen, die der Pensionsversicherung nach dem GSVG unterliegen oder nach § 5 GSVG
-ausgenommen sind, tritt die Arbeitslosenversicherung nicht von Gesetzes wegen ein, sondern setzt eine Eintrittserklärung („Opting-in“)
-voraus; wörtlich: „Rechtsfolge des Opting-in ist die Verpflichtung zur Leistung von Beiträgen zur Arbeitslosenversicherung nach § 2 AMPFG.“
+(ECLI:AT:VWGH:2024:RO2022080014.J01): Für Personen, die der Pensionsversicherung nach dem GSVG unterliegen oder nach § 5 GSVG ausgenommen sind, tritt die Arbeitslosenversicherung nicht von Gesetzes wegen ein, sondern setzt eine Eintrittserklärung („Opting-in“) voraus; wörtlich: »Rechtsfolge des Opting-in ist die Verpflichtung zur Leistung von Beiträgen zur Arbeitslosenversicherung nach § 2 AMPFG.«
 Das Modell nimmt die Wahl nach § 3 AlVG als
-Eingabe (`Wahl`). VwGH 13. 9. 2022, Ra 2018/08/0197 (ECLI:AT:VWGH:2022:RA2018080197.L02): Die Beitragsgrundlage umfasse „neben dem
-laufenden Entgelt […] auch die Sonderzahlungen (§ 49 Abs. 2 ASVG)“; die Sonderbeiträge sind nicht modelliert. Zum Übergang nach § 11
+Eingabe (`Wahl`). VwGH 13. 9. 2022, Ra 2018/08/0197 (ECLI:AT:VWGH:2022:RA2018080197.L02): Die Beitragsgrundlage umfasse »neben dem
+laufenden Entgelt […] auch die Sonderzahlungen (§ 49 Abs. 2 ASVG)«; die Sonderbeiträge sind nicht modelliert. Zum Übergang nach § 11
 Abs 6: Abfrage `ris.py judikatur "AMPFG §11" --gericht Vwgh` am 10. 12. 2026, 0 Treffer. Zu den Sprungstellen der Staffel (Abschnitt
 „Sprungstellen“ unten) wurde keine Entscheidung gefunden; die Sätze dort rechnen nur den Wortlaut von § 2a Abs 1 und § 11 Abs 6 nach.
 § 2a (`NOR40227682`) und § 11 Abs 6 (`NOR40280212`) wurden am 10. 12. 2026 erneut abgefragt, der zitierte Wortlaut ist unverändert.

@@ -39,7 +39,7 @@ Zitate (Wortlaut RIS):
 
 ## Rechtsprechung
 
-* Abfrage im RIS (VwGH, Norm „NÖ AWG 1992 §24“): 3 Treffer, darunter VwGH 15. 9. 2005, 2004/07/0110 (Rechtssatz zu §§ 11 Abs 6, 23, 24, 28 Abs 1 NÖ AWG 1992 und Art 7 B-VG): die Gebühr muss „in einer sachgerechten Beziehung zum Ausmaß der Benützung“ stehen, der Verordnungsgeber „kann aber von einer Durchschnittsbetrachtung ausgehen“. Daneben VwGH 24. 11. 1995, 95/17/0425: Anzahl und Art der Behälter und der Abfuhren sind der Berechnung zugrunde zu legen. Beide ohne Zahlen. Gefestigte Rechtsprechung mit Zahlen zu den Sätzen liegt nicht vor. **Kein Praxisfall** (Paketdatei, `offen`).
+* Abfrage im RIS (VwGH, Norm „NÖ AWG 1992 §24“): 3 Treffer, darunter VwGH 15. 9. 2005, 2004/07/0110 (Rechtssatz zu §§ 11 Abs 6, 23, 24, 28 Abs 1 NÖ AWG 1992 und Art 7 B-VG): die Gebühr muss »in einer sachgerechten Beziehung zum Ausmaß der Benützung« stehen, der Verordnungsgeber »kann aber von einer Durchschnittsbetrachtung ausgehen«. Daneben VwGH 24. 11. 1995, 95/17/0425: Anzahl und Art der Behälter und der Abfuhren sind der Berechnung zugrunde zu legen. Beide ohne Zahlen. Gefestigte Rechtsprechung mit Zahlen zu den Sätzen liegt nicht vor. **Kein Praxisfall** (Paketdatei, `offen`).
 
 ## Befunde
 

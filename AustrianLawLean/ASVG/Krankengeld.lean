@@ -48,15 +48,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: OGH (Justiz) zu ASVG § 138 (17 Treffer), § 139 (12 Treffer) und § 143 (18 Treffer) am
 5. Dezember 2026. Nur Rechtssätze, deren Wortlaut zum Modell passt:
-* **OGH RS0083975** (10ObS126/04h u. a.): „Für das Ruhen des Krankengeldanspruchs nach § 143 Abs 1 Z 3
+* **OGH RS0083975** (10ObS126/04h u. a.): »Für das Ruhen des Krankengeldanspruchs nach § 143 Abs 1 Z 3
   ASVG kommt es nur auf das Bestehen eines gesetzlichen oder vertraglichen (Rechtsanspruchs)
   Anspruchs auf Weiterleistung der Geldbezüge und Sachbezüge in entsprechender Höhe, nicht aber
-  darauf an, in welcher Höhe dieser Anspruch verglichen oder gar liquidiert wurde.“ Das Modell
+  darauf an, in welcher Höhe dieser Anspruch verglichen oder gar liquidiert wurde.« Das Modell
   knüpft daher an den *Anspruch* auf Fortzahlung (Prozentsatz) an, nicht an die tatsächliche
   Zahlung.
-* **OGH RS0106773** (10ObS47/26y u. a.): Das Krankengeld „soll den durch die Arbeitsunfähigkeit
+* **OGH RS0106773** (10ObS47/26y u. a.): Das Krankengeld »soll den durch die Arbeitsunfähigkeit
   erlittenen Entgeltverlust (zumindest teilweise) ersetzen […] - Lohnersatzfunktion. Das
-  Krankengeld steht daher nur für die Dauer der Arbeitsunfähigkeit infolge Krankheit zu.“
+  Krankengeld steht daher nur für die Dauer der Arbeitsunfähigkeit infolge Krankheit zu.«
 * **OGH RS0135345** (10ObS123/24x): Aus § 139 Abs 5 folgt im Umkehrschluss, dass ein Pensionsbezug
   einen über 26 Wochen hinausgehenden Krankengeldbezug nach § 139 Abs 1 Satz 2 ausschließt (nicht
   modelliert).

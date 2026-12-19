@@ -58,25 +58,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "AVG §78" --gericht Vwgh --anzahl 20 --text` (80 Treffer, die ersten zwanzig gesichtet):
-* **VwGH Ro 2022/07/0015, 19. 9. 2023** (Rechtssätze `ECLI:AT:VWGH:2023:RO2022070015.J01`, `…J05`, `…J09`), Stammrechtssatz `J01`: „Nach der Rechtsprechung des
+* **VwGH Ro 2022/07/0015, 19. 9. 2023** (Rechtssätze `ECLI:AT:VWGH:2023:RO2022070015.J01`, `…J05`, `…J09`), Stammrechtssatz `J01`: »Nach der Rechtsprechung des
   Verwaltungsgerichtshofes liegen mehrere gebührenpflichtige Ansuchen vor, wenn in einem Schriftsatz mehrere selbständige
-  Amtshandlungen begehrt werden; das heißt, dass dann jedes Ansuchen zu vergebühren ist.“ Ferner: „Für die Frage, ob mehrere
-  Bewilligungen gegeben sind, kommt es darauf an, ob das rechtliche Schicksal der beantragten Bewilligungen verschieden sein kann.
-  Ferner ist maßgeblich, ob die Bewilligungen unabhängig voneinander in Anspruch genommen werden können (VwGH 14.6.2019, Ra
-  2019/02/0041). Die Anzahl der hiebei erlassenen Bescheide ist ohne rechtliche Bedeutung (VwGH 19.12.2013, 2013/03/0125).“ Und:
-  „Hinsichtlich der Höhe der zu entrichtenden Verwaltungsabgaben nach § 78 AVG iVm der BVwAbgV ist bei einem Antrag auf rückwirkende
-  Anerkennung früherer Zeiträume als Teil des Umstellungszeitraumes gemäß Art. 10 Abs. 3 VO (EU) 2018/848 auf die Anzahl der zu
-  beurteilenden Feldstücke als einheitliche Bewirtschaftungsfläche abzustellen.“ Dazu `AustrianLawLean.Praxisfaelle.VerwaltungsabgabeFeldstuecke`.
-* **VwGH 2013/03/0125, 19. 12. 2013** (`ECLI:AT:VWGH:2013:2013030125.X03`): Der Tatbestand der Tarifpost 382 lit a „wird so oft erfüllt,
+  Amtshandlungen begehrt werden; das heißt, dass dann jedes Ansuchen zu vergebühren ist.« Ferner: „Für die Frage, ob mehrere Bewilligungen gegeben sind, kommt es darauf an, ob das rechtliche Schicksal der beantragten Bewilligungen verschieden sein kann. Ferner ist maßgeblich, ob die Bewilligungen unabhängig voneinander in Anspruch genommen werden können (VwGH 14.6.2019, Ra 2019/02/0041). Die Anzahl der hiebei erlassenen Bescheide ist ohne rechtliche Bedeutung (VwGH 19.12.2013, 2013/03/0125).“ Und: »hinsichtlich der Höhe der zu entrichtenden Verwaltungsabgaben nach § 78 AVG iVm der BVwAbgV bei einem Antrag auf rückwirkende Anerkennung früherer Zeiträume als Teil des Umstellungszeitraumes gemäß Art. 10 Abs. 3 VO (EU) 2018/848 auf die Anzahl der zu beurteilenden Feldstücke als einheitliche Bewirtschaftungsfläche abzustellen« Dazu `AustrianLawLean.Praxisfaelle.VerwaltungsabgabeFeldstuecke`.
+* **VwGH 2013/03/0125, 19. 12. 2013** (`ECLI:AT:VWGH:2013:2013030125.X03`): Der Tatbestand der Tarifpost 382 lit a »wird so oft erfüllt,
   als eine Bewilligung für Außenlandungen und Außenabflüge nach § 9 Abs 2 LuftfahrtG erteilt wird; die Anzahl der hiebei erlassenen
-  Bescheide ist ohne rechtliche Bedeutung“. Das Modell zählt deshalb die Bewilligungen, nicht die Bescheide (`Amtshandlung.anzahl`).
-* **VwGH Ra 2016/03/0055, 1. 9. 2017** (`ECLI:AT:VWGH:2017:RA2016030055.L03`), Stammrechtssatz: „Bei der Beurteilung der Frage, ob und
+  Bescheide ist ohne rechtliche Bedeutung«. Das Modell zählt deshalb die Bewilligungen, nicht die Bescheide (`Amtshandlung.anzahl`).
+* **VwGH Ra 2016/03/0055, 1. 9. 2017** (`ECLI:AT:VWGH:2017:RA2016030055.L03`), Stammrechtssatz: »Bei der Beurteilung der Frage, ob und
   allenfalls in wessen Privatinteresse eine Amtshandlung lag, ist die einzelne Amtshandlung nicht isoliert, sondern im
-  Gesamtzusammenhang jenes Verfahrens zu sehen, dessen Teil sie bildet. Dabei ist auf das jeweilige Verfahrensziel abzustellen“.
-* **VwGH Ra 2017/16/0122, 12. 9. 2017** (`ECLI:AT:VWGH:2017:RA2017160122.L04`): „Bei den Eingabengebühren nach § 14 TP 6 GebG handelt es sich
-  nicht um Bundesverwaltungsabgaben im Sinne des § 78 AVG.“ (`AustrianLawLean.GebG.Eingaben`).
-* **VwGH Ra 2017/04/0079, 29. 11. 2017** (`ECLI:AT:VWGH:2017:RA2017040079.L03`): „§ 78 Abs. 4 AVG regelt nur die Einhebung der
-  Bundesverwaltungsabgaben (somit die Entgegennahme bzw. zwangsweise Hereinbringung), nicht jedoch deren Vorschreibung“; zur
+  Gesamtzusammenhang jenes Verfahrens zu sehen, dessen Teil sie bildet. Dabei ist auf das jeweilige Verfahrensziel abzustellen«.
+* **VwGH Ra 2017/16/0122, 12. 9. 2017** (`ECLI:AT:VWGH:2017:RA2017160122.L04`): »Bei den Eingabengebühren nach § 14 TP 6 GebG handelt es sich
+  nicht um Bundesverwaltungsabgaben im Sinne des § 78 AVG.« (`AustrianLawLean.GebG.Eingaben`).
+* **VwGH Ra 2017/04/0079, 29. 11. 2017** (`ECLI:AT:VWGH:2017:RA2017040079.L03`): »§ 78 Abs. 4 AVG regelt nur die Einhebung der
+  Bundesverwaltungsabgaben (somit die Entgegennahme bzw. zwangsweise Hereinbringung), nicht jedoch deren Vorschreibung«; zur
   Vorschreibung durch das Verwaltungsgericht Ra 2020/06/0098 (31. 5. 2022, `ECLI:AT:VWGH:2022:RA2020060098.L02`): das Verwaltungsgericht hat die Verwaltungsabgabe im Erkenntnis
   vorzuschreiben, wenn es die abgabenpflichtige Amtshandlung vornimmt. Das Modell rechnet nur den Betrag, nicht die Vorschreibung.
 

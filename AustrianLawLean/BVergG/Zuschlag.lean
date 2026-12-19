@@ -18,11 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage `ris.py judikatur "BVergG 2018 §144" --gericht Vwgh` (3 Treffer, alle Ro 2023/04/0039, 3.7.2025).
 Nur was im Wortlaut steht:
-* **Ro 2023/04/0039 (VwGH, Rechtssatz J01):** „§ 144 Abs. 1 BVergG 2018 knüpft wörtlich die Sanktion der
-  absoluten Nichtigkeit an die Nichteinhaltung der Stillhaltefrist, nicht jedoch an die Unterlassung der
-  Mitteilung der Zuschlagsentscheidung. Wurde hingegen die Mitteilung der Zuschlagsentscheidung
-  rechtswidrig unterlassen - und damit eine Stillhaltefrist gar nicht ausgelöst -, steht dies nach dem
-  Gesetzeswortlaut der Gültigkeit eines dennoch abgeschlossenen Vertrages per se nicht entgegen.“
+* **Ro 2023/04/0039 (VwGH, Rechtssatz J01):** »§ 144 Abs. 1 BVergG 2018 knüpft damit wörtlich die Sanktion der absoluten Nichtigkeit an die Nichteinhaltung der Stillhaltefrist, nicht jedoch an die Unterlassung der Mitteilung der Zuschlagsentscheidung. Wurde hingegen die Mitteilung der Zuschlagsentscheidung rechtswidrig unterlassen - und damit eine Stillhaltefrist gar nicht ausgelöst -, steht dies nach dem Gesetzeswortlaut der Gültigkeit eines dennoch abgeschlossenen Vertrages per se nicht entgegen.«
   Das Modell unterscheidet deshalb beide Fälle (`Ergebnis.nichtPerSeNichtig`).
 
 ## Befunde

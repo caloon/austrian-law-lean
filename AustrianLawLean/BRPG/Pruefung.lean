@@ -61,9 +61,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Gesucht am 13. Dezember 2026 wie in `BRPG/Zugang.lean` (OGH, VwGH: 0 Treffer; VfGH und Bundesverwaltungsgericht
 siehe unten).
 
-* **VfGH V 11/2018** (14. 6. 2018, `ECLI:AT:VFGH:2018:V11.2018`, Rechtssatz zu § 3 Abs 1 Z 4 und Abs 2 BRPG): „Jene
+* **VfGH V 11/2018** (14. 6. 2018, `ECLI:AT:VFGH:2018:V11.2018`, Rechtssatz zu § 3 Abs 1 Z 4 und Abs 2 BRPG): »Jene
   Meister-, Befähigungs- und sonstigen Prüfungen, die diesen Anforderungen entsprechen, sind vom zuständigen
-  Bundesminister durch Verordnung abschließend festzulegen. Nach diesem System scheidet eine Einzelfallprüfung aus.“ Der
+  Bundesminister durch Verordnung abschließend festzulegen. Nach diesem System scheidet eine Einzelfallprüfung aus.« Der
   VfGH hob § 2 Z 5 der Verordnung über den Ersatz von Prüfungsgebieten der Berufsreifeprüfung (BGBl. II Nr. 268/2000)
   auf, weil sie den Entfall der Fachbereichsprüfung auf Abschlussprüfungen von im Schulorganisationsgesetz geregelten
   Schulen beschränkte (Gleichheitssatz). **Rechtsprechungssatz** (geht über den Wortlaut hinaus: ob eine Prüfung zum
@@ -72,11 +72,10 @@ siehe unten).
   `ECLI:AT:BVWG:2018:W224.2143357.1.01`): Mangels Verordnung, die die Abschlussprüfung einer landwirtschaftlichen
   Fachschule nennt, „existiert keine Rechtsgrundlage dafür, mit welcher der Entfall der Teilprüfung „Fachbereich“ […]
   begründet werden könnte.“ (Anwendung durch ein Verwaltungsgericht, kein Höchstgericht.)
-* **VfGH V 68/2017** (1. 12. 2017, `ECLI:AT:VFGH:2017:V68.2017`): Antrag des Bundesverwaltungsgerichts wegen
-  unrichtiger Abgrenzung des Anfechtungsumfangs zurückgewiesen; zur Begründung, was eine Aufhebung bewirkt hätte: „Weder wäre die geforderte Gleichwertigkeit der
+* **VfGH V 68/2017** (1. 12. 2017, `ECLI:AT:VFGH:2017:V68.2017`): Antrag des Bundesverwaltungsgerichts wegen unrichtiger Abgrenzung des Anfechtungsumfangs zurückgewiesen; zur Begründung, was eine Aufhebung bewirkt hätte: »Weder wäre die geforderte Gleichwertigkeit der
   abgelegten Abschlussprüfungen Voraussetzung für den Entfall gemäß §3 Abs2 BRPG, noch wäre der Voraussetzung Genüge
   getan, dass jene Abschlussprüfungen, die zum Entfall führen, „festzulegen“ sind, dh „abschließend genannt“ werden
-  sollen.“ Quelle für die Verordnungslösung, keine zusätzliche Aussage.
+  sollen.« Quelle für die Verordnungslösung, keine zusätzliche Aussage.
 * **BVwG W111 2294156-2** (17. 7. 2024, `ECLI:AT:BVWG:2024:W111.2294156.2.00`, Verwaltungsgericht, keine
   Höchstgerichtsentscheidung): Die Abschlussprüfung an einem anerkannten Lehrgang (§ 8a) „bereits begrifflich nicht
   um eine vor der Prüfungskommission abzulegende Teilprüfung der Berufsreifeprüfung“; der Widerspruch nach § 10 BRPG ist

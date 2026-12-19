@@ -74,21 +74,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GrStG §2" --gericht Vwgh` (46 Treffer; gelesen die ersten zehn).
-* **VwGH 2008/16/0128** (16. Dezember 2010, `ECLI:AT:VWGH:2010:2008160128.X01`): „Nach § 8 GrStG ist
+* **VwGH 2008/16/0128** (16. Dezember 2010, `ECLI:AT:VWGH:2010:2008160128.X01`): »Nach § 8 GrStG ist
   land- und forstwirtschaftlich genutzter Grundbesitz - abgesehen von den in Abs. 2 genannten Fällen -
   auch dann als steuerpflichtig zu behandeln, wenn er einem der in § 2 bezeichneten Zwecke unmittelbar
-  dient.“ Das Modell setzt das als Versagungsgrund `landForstNutzung` um.
-* **VwGH 2008/16/0128** (`ECLI:AT:VWGH:2010:2008160128.X02`): bei gemischt genutztem Grundbesitz ohne
-  räumliche Abgrenzung sei „zunächst zu prüfen, ob der begünstigte Zweck überwiegt“ (§ 4 Abs 3); dann
+  dient.« Das Modell setzt das als Versagungsgrund `landForstNutzung` um.
+* **VwGH 2008/16/0128** (`ECLI:AT:VWGH:2010:2008160128.X02`): bei gemischt genutztem Grundbesitz ohne räumliche Abgrenzung sei »zunächst zu prüfen ist, ob der begünstigte Zweck überwiegt« (§ 4 Abs 3); dann
   komme bei land- und forstwirtschaftlicher Nutzung eine Befreiung nicht in Betracht (§ 8). Das Modell
   prüft die beiden Fragen getrennt (`mischnutzung`, `befreiung`).
-* **VwGH Ro 2020/16/0043** (27. November 2020, `ECLI:AT:VWGH:2020:RO2020160043.J03`): § 2 Z 9 lit a zähle
-  Arten von Flächen explizit auf; eine Befreiung „ökologischer Ausgleichsflächen“ käme nur im Wege einer
+* **VwGH Ro 2020/16/0043** (27. November 2020, `ECLI:AT:VWGH:2020:RO2020160043.J03`): § 2 Z 9 lit a zähle Arten von Flächen explizit auf; eine Befreiung »ökologischer Ausgleichsflächen« käme nur im Wege einer
   analogen Anwendung in Betracht. Das Modell kennt deshalb nur die Verkehrsflächen als Grund
   `verkehrsflaeche`.
-* **VwGH 99/16/0091** (19. September 2001, `ECLI:AT:VWGH:2001:1999160091.X02`): bei § 2 Z 3 lit b müsse
-  „in jedem Fall ein (nicht notwendigerweise ausschliesslich und unmittelbar) mildtätiger Zweck
-  verfolgt werden“. Das Modell hat hierfür nur den Parameter `koerperschaftMildtaetig`.
+* **VwGH 99/16/0091** (19. September 2001, `ECLI:AT:VWGH:2001:1999160091.X02`): bei § 2 Z 3 lit b müsse »in jedem Fall ein (nicht notwendigerweise ausschliesslich und unmittelbar) mildtätiger Zweck
+  verfolgt werden«. Das Modell hat hierfür nur den Parameter `koerperschaftMildtaetig`.
 
 ## Befunde
 

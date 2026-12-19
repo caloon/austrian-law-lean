@@ -67,20 +67,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **VwGH 18. 1. 1999, 98/10/0380** (ECLI:AT:VWGH:1999:1998100380.X01), zur Fassung BGBl. Nr. 640/1994: „Das
-  Erfordernis der Aufgabe der Berufstätigkeit als Voraussetzung für die Nichtheranziehung von Einkünften eines
-  Schülers sowie seines Ehegatten gemäß § 3 Abs 6 Schülerbeihilfengesetz idF der Nov BGBl 1994/640 ist nicht auf
-  eine Aufgabe der Berufstätigkeit des Schülers allein beschränkt. Vielmehr sind die Einkünfte aus der
-  Erwerbstätigkeit des Ehegatten nur dann nicht zur Beurteilung der Bedürftigkeit heranzuziehen, wenn (auch) der
-  Ehegatte die Berufstätigkeit aufgegeben hat“. Dazu X02: Ein Schüler, „der selbst nie über eigenes Einkommen
-  verfügt hat, dessen Ehegatte aber Einkünfte bezieht“, muss sich „diese Einkünfte des Ehegatten bei der Berechnung
-  des Anspruches auf Schülerbeihilfe anrechnen lassen“. Das geht über den Wortlaut hinaus, der offen lässt, wessen
+* **VwGH 18. 1. 1999, 98/10/0380** (ECLI:AT:VWGH:1999:1998100380.X01), zur Fassung BGBl. Nr. 640/1994: »Das Erfordernis der Aufgabe der Berufstätigkeit als Voraussetzung für die Nichtheranziehung von Einkünften eines Schülers sowie seines Ehegatten gemäß § 3 Abs 6 Schülerbeihilfengesetz idF der Nov BGBl 1994/640 ist nicht auf eine Aufgabe der Berufstätigkeit des Schülers allein beschränkt. Vielmehr sind die Einkünfte aus der Erwerbstätigkeit des Ehegatten nur dann nicht zur Beurteilung der Bedürftigkeit heranzuziehen, wenn (auch) der Ehegatte die Berufstätigkeit aufgegeben hat«. Dazu X02: Ein Schüler, (`ECLI:AT:VWGH:1999:1998100380.X00`) »der selbst nie über eigenes Einkommen verfügt hat, dessen Ehegatte aber Einkünfte bezieht«, muss sich (`ECLI:AT:VWGH:1999:1998100380.X00`) »diese Einkünfte des Ehegatten bei der Berechnung
+  des Anspruches auf Schülerbeihilfe anrechnen lassen«. Das geht über den Wortlaut hinaus, der offen lässt, wessen
   Berufstätigkeit aufgegeben sein muss: **Rechtsprechungssatz** `vwgh_ehegatte_muss_selbst_aufgeben`. Der erste Satz
   von § 3 Abs 6 ist seither nur um den eingetragenen Partner und die Heimbeihilfe ergänzt; dass der Rechtssatz für
   die geltende Fassung weiter gilt, ist eine **Anwendung**.
-* **VwGH 18. 4. 1994, 92/10/0434** (ECLI:AT:VWGH:1994:1992100434.X02): „Es entspricht dem Konzept des SchBeihG -
+* **VwGH 18. 4. 1994, 92/10/0434** (ECLI:AT:VWGH:1994:1992100434.X02): »Es entspricht dem Konzept des SchBeihG -
   insbesondere § 12 Abs 5 Z 1 SchBeihG -, als eines der Kriterien der Bedürftigkeit des Schülers - im Wege der
-  Berücksichtigung des zumutbaren Unterhaltes - das Einkommen der Eltern heranzuziehen.“ Quelle für die Lesart,
+  Berücksichtigung des zumutbaren Unterhaltes - das Einkommen der Eltern heranzuziehen.« Quelle für die Lesart,
   dass die Bedürftigkeit nach § 2 Z 1 an der Rechnung des § 12 hängt (siehe `SchBG/Hoehe.lean`).
 * **BVwG 29. 6. 2026, W128 2344811-2** (ECLI:AT:BVWG:2026:W128.2344811.2.00, Verwaltungsgericht, keine Revision zugelassen) zu
   § 3 Abs 6 Satz 1: Wer seit Oktober 2024 durchgehend einer geringfügigen Tätigkeit nachgeht, hat die Berufstätigkeit nicht
@@ -117,9 +111,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   0 Treffer, beim BVwG einer (W203 2309164-2, oben): Er gibt § 1a nur im Wortlaut wieder und entscheidet nichts zu Z 3. Zu
   „den Mittelpunkt seiner Lebensbeziehungen hatte“ liefert die Abfrage keine Rechtsprechung. Zu § 3 (13. 12. 2026): `"SchBeihG 1983 §3"` beim BVwG
   sechs Entscheidungen; fünf davon im Volltext auf „mindestens ein Jahr“ und „Intensivierung“ durchsucht (W128 2344811-2 und
-  W277 2316443-1 behandeln § 3 Abs 6, die übrigen drei nicht). Zur Bedeutung von „Mittelpunkt der Lebensbeziehungen“ in
-  anderen Gesetzen: § 1 Abs 7 und 8 MeldeG (Hauptwohnsitz: „bei einer Gesamtbetrachtung der beruflichen, wirtschaftlichen und
-  gesellschaftlichen Lebensbeziehungen“, Kriterien Aufenthaltsdauer, Arbeitsplatz, Wohnsitz der Familie) mit dem
+  W277 2316443-1 behandeln § 3 Abs 6, die übrigen drei nicht). Zur Bedeutung von »Mittelpunkt der Lebensbeziehungen« in
+  anderen Gesetzen: § 1 Abs 7 und 8 MeldeG (Hauptwohnsitz: »bei einer Gesamtbetrachtung der beruflichen, wirtschaftlichen und
+  gesellschaftlichen Lebensbeziehungen«, Kriterien Aufenthaltsdauer, Arbeitsplatz, Wohnsitz der Familie) mit dem
   Rechtssatz VwGH Ro 2016/01/0011 (ECLI:AT:VWGH:2017:RO2016010011.J05), der Aufenthalt und Absicht verlangt; § 2 Abs 8 FLAG
   sagt „Mittelpunkt der Lebensinteressen“ („zu dem sie die engeren persönlichen und wirtschaftlichen Beziehungen hat“). Beides
   steht nicht in § 1a SchBG und bindet dort nicht (Analogie); es stützt nur, dass der Mittelpunkt eine Gesamtbeurteilung ist,

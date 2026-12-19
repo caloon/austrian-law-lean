@@ -40,16 +40,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage: `ris.py judikatur "FinStrG §31" --gericht Vwgh` (39 Treffer, die ersten zehn gelesen). Für den OGH keine
 eigene Abfrage zu § 31 (die Verjährungsfragen des Gerichts betreffen vor allem § 31 Abs 4 lit b und die
 Hemmung, nicht modelliert).
-* **VwGH 2000/14/0001** (ECLI:AT:VWGH:2005:2000140001.X02): „Für den durch das Ausbleiben des tatbildlichen
+* **VwGH 2000/14/0001** (ECLI:AT:VWGH:2005:2000140001.X02): »Für den durch das Ausbleiben des tatbildlichen
   Erfolges gekennzeichneten Versuch gilt - da es ja in seinem Wesen liegt, dass die Tat nicht mit einem Erfolg
   abschließt - uneingeschränkt die Regel, wonach die Verjährungsfrist beginnt, sobald die Straftat abgeschlossen
-  ist oder das strafbare Verhalten aufhört“ (`Tat.erfolgEintritt = none` beim Versuch).
-* **VwGH 2007/15/0165** (ECLI:AT:VWGH:2007:2007150165.X01): „Nach ständiger Rechtsprechung des
+  ist oder das strafbare Verhalten aufhört« (`Tat.erfolgEintritt = none` beim Versuch).
+* **VwGH 2007/15/0165** (ECLI:AT:VWGH:2007:2007150165.X01): »Nach ständiger Rechtsprechung des
   Verwaltungsgerichtshofes wird ein Finanzstrafverfahren bereits mit der ersten Verfolgungshandlung anhängig im
-  Sinne des § 31 Abs. 4 lit. b FinStrG“ (die Hemmung beginnt also mit der ersten Verfolgungshandlung; im Modell
+  Sinne des § 31 Abs. 4 lit. b FinStrG« (die Hemmung beginnt also mit der ersten Verfolgungshandlung; im Modell
   trägt der Aufrufer die Tage ein).
-* **VwGH 2002/16/0149** (ECLI:AT:VWGH:2002:2002160149.X01): „Die Verjährung zählt zu den
-  Strafaufhebungsgründen.“
+* **VwGH 2002/16/0149** (ECLI:AT:VWGH:2002:2002160149.X01): »Die Verjährung zählt zu den
+  Strafaufhebungsgründen.«
 * **VwGH Ra 2025/13/0112** (ECLI:AT:VWGH:2026:RA2025130112.L02): Die Annahme der verlängerten Verjährungsfrist
   des § 207 Abs 2 BAO nach abgabenrechtlichen Maßstäben besagt nicht, dass nach finanzstrafrechtlichen
   Maßstäben eine hinterzogene Abgabe vorliegt. Die Verjährung der Abgabe und die der Strafe laufen darum

@@ -17,9 +17,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Ansch
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BörseG 2018 §141"`, `"§154"`, `"§155"` und `"§156"` beim OGH (`Justiz`, jeweils 0 Treffer) und beim VwGH (5, 6, 1 und 1 Treffer; gelesen wurden alle Rechtssätze zu § 141, § 154, § 155 und § 156).
-* **VwGH Ro 2022/02/0013 (29. 8. 2023), Rechtssatz J12 (ECLI:AT:VWGH:2023:RO2022020013.J12), zu § 141 Z 2:** „Für die Strafbarkeit nach § 141 Z 2 BörseG 2018 kommt es nicht darauf an, ob eine falsche oder gar keine Beteiligungsmeldung erstattet wurde.“
-* **VwGH Ro 2022/02/0013 (29. 8. 2023), Rechtssatz J16 (ECLI:AT:VWGH:2023:RO2022020013.J16), zu § 141 Z 2:** „Da gemäß § 141 Z 2 BörseG 2018 die fortgesetzte Nichterfüllung einer Mitteilungs- oder Veröffentlichungspflicht unter Strafe steht, handelt es sich um ein Dauerdelikt, das durch eine nicht korrekte Beteiligungsmeldung nicht beendet wird.“ (Für den Beginn der Verjährung nach § 31 Abs 1 VStG, nicht modelliert.)
-* **VwGH Ro 2022/02/0026 (8. 5. 2025), Rechtssatz J10 (ECLI:AT:VWGH:2025:RO2022020026.J10), zu § 154 Abs 1 Z 3:** „Auf die Motivation des Handelnden kommt es nicht an und ist mit Blick auf § 5 Abs. 1 VStG Vorsatz für die Erfüllung des Tatbestandes des § 154 Abs. 1 Z 3 BörseG 2018 nicht erforderlich.“
+* **VwGH Ro 2022/02/0013 (29. 8. 2023), Rechtssatz J12 (ECLI:AT:VWGH:2023:RO2022020013.J12), zu § 141 Z 2:** »Für die Strafbarkeit nach § 141 Z 2 BörseG 2018 kommt es nicht darauf an, ob eine falsche oder gar keine Beteiligungsmeldung erstattet wurde.«
+* **VwGH Ro 2022/02/0013 (29. 8. 2023), Rechtssatz J16 (ECLI:AT:VWGH:2023:RO2022020013.J16), zu § 141 Z 2:** »Da gemäß § 141 Z 2 BörseG 2018 die fortgesetzte Nichterfüllung einer Mitteilungs- oder Veröffentlichungspflicht unter Strafe steht, handelt es sich um ein Dauerdelikt, das durch eine nicht korrekte Beteiligungsmeldung nicht beendet wird.« (Für den Beginn der Verjährung nach § 31 Abs 1 VStG, nicht modelliert.)
+* **VwGH Ro 2022/02/0026 (8. 5. 2025), Rechtssatz J10 (ECLI:AT:VWGH:2025:RO2022020026.J10), zu § 154 Abs 1 Z 3:** »Auf die Motivation des Handelnden kommt es nicht an und ist mit Blick auf § 5 Abs. 1 VStG Vorsatz für die Erfüllung des Tatbestandes des § 154 Abs. 1 Z 3 BörseG 2018 nicht erforderlich.«
 
 ## Befunde
 

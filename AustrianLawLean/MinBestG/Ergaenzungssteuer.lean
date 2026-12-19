@@ -69,7 +69,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: beim VwGH, VfGH und BVwG die Suchworte „Mindestbesteuerungsgesetz“ und „Ergänzungssteuer“, jeweils ohne Treffer. Zum
+Abgefragt: beim VwGH, VfGH und BVwG die Suchworte ‚Mindestbesteuerungsgesetz‘ und ‚Ergänzungssteuer‘, jeweils ohne Treffer. Zum
 Mindestbesteuerungsgesetz gibt es im RIS keine Rechtsprechung (Stand 8. Dezember 2026); die Auslegungsfragen sind ungeklärt.
 
 ## Befunde

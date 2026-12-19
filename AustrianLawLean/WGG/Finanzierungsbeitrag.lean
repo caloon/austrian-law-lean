@@ -35,26 +35,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WGG §17"` (Justiz). Nur was im Wortlaut steht:
-* **OGH RS0134344** (`ECLI:AT:OGH0002:2023:RS0134344`): „Seit der WGG-Novelle 2016 (BGBl I 157/2015)
+* **OGH RS0134344** (`ECLI:AT:OGH0002:2023:RS0134344`): »Seit der WGG-Novelle 2016 (BGBl I 157/2015)
   entsteht der Anspruch auf Rückzahlung des Finanzierungsbeitrags nach § 17 Abs 1 WGG erst mit der
   Auflösung des Bestandvertrags. Erfolgt die Auflösung des Vertrags nach Insolvenzeröffnung, ist der
-  Anspruch daher als Masseforderung anzusehen.“ (Das Modell setzt den Anspruch daher erst mit der
+  Anspruch daher als Masseforderung anzusehen.« (Das Modell setzt den Anspruch daher erst mit der
   Auflösung an.)
-* **OGH RS0116682** (`ECLI:AT:OGH0002:2002:RS0116682`): „Gegenüber der gemeinnützigen Bauvereinigung ist
+* **OGH RS0116682** (`ECLI:AT:OGH0002:2002:RS0116682`): »Gegenüber der gemeinnützigen Bauvereinigung ist
   gemäß § 17 Abs 1 WGG der ausscheidende Mieter, also auch ein gemäß § 14 MRG eingetretener Mieter bzw
-  dessen Erbe anspruchsberechtigt.“ (Anspruchsberechtigter ist der Ausscheidende; das Modell fragt nicht,
+  dessen Erbe anspruchsberechtigt.« (Anspruchsberechtigter ist der Ausscheidende; das Modell fragt nicht,
   wer das ist.)
 * **OGH 5 Ob 323/00m** (16. 1. 2001, `JJT_20010116_OGH0002_0050OB00323_00M0000_000`, zu § 17 Abs 4 **alter
-  Fassung**: 2 vH pro Jahr mit Aufwertung, Rechtssatz RS0114791 zu einer anderen Frage): Der OGH hält es für
-  „unvereinbar“, den Betrag „nur für 261 Monate abzuwerten, obwohl vom Erstbezug der Wohnung (Ende
-  November 1973) bis zur Auflösung des verfahrensgegenständlichen Mietverhältnisses (am 30. 8. 1998) 297
-  Monate (24,75 Jahre) vergangen sind“, und rechnet selbst „linear 2 % für 24,75 Jahre (297 Monate)“ (mit
+  Fassung**: 2 vH pro Jahr mit Aufwertung, Rechtssatz RS0114791 zu einer anderen Frage): Der OGH hält es für „unvereinbar“, den Betrag (`ECLI:AT:OGH0002:2001:0050OB00323.00M.0116.000`) »nur für 261 Monate abzuwerten, obwohl vom Erstbezug der Wohnung (Ende November 1973) bis zur Auflösung des verfahrensgegenständlichen Mietverhältnisses (am 30. 8. 1998) 297 Monate (24,75 Jahre) vergangen sind«, und rechnet selbst „linear 2 % für 24,75 Jahre (297 Monate)“ (mit
   „abzuwerten“ ist nach dieser Rechnung die lineare Abschreibung gemeint; das ist ein Schluss aus dem
   Zusammenhang). Das ist eine **Analogie**, keine Entscheidung zur geltenden Fassung: Es betrifft die alte Fassung mit
   Aufwertung, und die Monatszählung steht in einer Vorbemerkung und einer Vergleichsrechnung des Gerichts,
   nicht in einem Rechtssatz (siehe Annahme 1).
-* **OGH RS0116683** (`ECLI:AT:OGH0002:2002:RS0116683`): Herauszugeben ist die Zahlung der Bauvereinigung
-  „in voller Höhe, wie sie gemäß § 17 Abs 4 WGG errechnet wurde“ (Ausgleich zwischen Erben und
+* **OGH RS0116683** (`ECLI:AT:OGH0002:2002:RS0116683`): Herauszugeben ist die Zahlung der Bauvereinigung »in voller Höhe, wie sie gemäß § 17 Abs 4 WGG errechnet wurde« (Ausgleich zwischen Erben und
   eingetretenem Mieter nach § 1042 ABGB; nicht modelliert).
 
 ## Befunde

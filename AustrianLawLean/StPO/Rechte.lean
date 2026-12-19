@@ -92,11 +92,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen: `ris.py judikatur "StPO §65"` und `"StPO §67"`, je `--gericht Justiz`.
-* **OGH RS0130256** (Normen StPO § 65 Z 1, Z 2, § 67 Abs 1, Abs 4, § 69 Abs 1, § 371 Abs 1):
-  „Privatbeteiligter (§ 65 Z 2 StPO) kann nur sein, wer Opfer (§ 65 Z 1 StPO) ist.“ Das bildet
+* **OGH RS0130256** (Normen StPO § 65 Z 1, Z 2, § 67 Abs 1, Abs 4, § 69 Abs 1, § 371 Abs 1): »Privatbeteiligter (§ 65 Z 2 StPO) kann nur sein, wer Opfer (§ 65 Z 1 StPO) ist.« Das bildet
   `istPrivatbeteiligter` ab (`privatbeteiligt_nur_wenn_opfer`).
-* **OGH RS0034631** (Normen ABGB § 1497, StPO § 67, § 69): „Der Anschluss als Privatbeteiligter im
-  Strafverfahren hat die gleichen rechtlichen Wirkungen im Sinne des § 1497 ABGB wie eine Klage.“
+* **OGH RS0034631** (Normen ABGB § 1497, StPO § 67, § 69): »Der Anschluss als Privatbeteiligter im
+  Strafverfahren hat die gleichen rechtlichen Wirkungen im Sinne des § 1497 ABGB wie eine Klage.«
   Das Modell enthält keine Verjährung; der Rechtssatz steht nur als Hinweis auf die Wirkung der
   Erklärung.
 

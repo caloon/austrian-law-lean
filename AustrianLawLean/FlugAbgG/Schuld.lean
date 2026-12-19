@@ -28,9 +28,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen: `ris.py judikatur "FlugAbgG §6" / "§8" / "§11" --gericht Vwgh --text` (1, 5 und 1 Treffer, alle aus derselben Entscheidung); "§7" (0 Treffer). VwGH 28. 5. 2025, Ro 2025/13/0008 (Fiskalvertreterin einer Fluggesellschaft aus einem Drittland, Haftung für die Flugabgabe, Entscheidungstext gelesen):
-* `ECLI:AT:VWGH:2025:RO2025130008.J01` (Dokumentnummer `JWR_2025130008_20250528J02`): „Eine Einschränkung der Haftung des Flugplatzhalters im Hinblick auf ein Verschulden besteht nicht. Der Flugplatzhalter haftet (ohne weitere Einschränkung) nach § 6 Satz 2 FlugAbgG für die Abgabe.
+* `ECLI:AT:VWGH:2025:RO2025130008.J01` (Dokumentnummer `JWR_2025130008_20250528J02`): »Eine Einschränkung der Haftung des Flugplatzhalters im Hinblick auf ein Verschulden besteht nicht. Der Flugplatzhalter haftet (ohne weitere Einschränkung) nach § 6 Satz 2 FlugAbgG für die Abgabe.
   Diese Haftung entfällt nur, wenn er die abgeglichenen Daten korrekt, vollständig und rechtzeitig übermittelt (§ 11 Abs. 4 FlugAbgG). Eine allenfalls unverschuldete Unterlassung dieser Übermittlung würde aber die Haftung des Flugplatzhalters nicht beseitigen.
-  Auch der Fiskalvertreter haftet insoweit nur dann, wenn er gegen Pflichten verstößt, insbesondere gegen die Pflicht zur Entrichtung der Flugabgabe am Fälligkeitstag.“
+  Auch der Fiskalvertreter haftet insoweit nur dann, wenn er gegen Pflichten verstößt, insbesondere gegen die Pflicht zur Entrichtung der Flugabgabe am Fälligkeitstag.«
 * `.J03` (Dokumentnummer `…J01`): „§ 8 Abs. 2 FlugAbgG sieht hingegen eine Haftung des Fiskalvertreters für die Abgabe nach seinem Wortlaut ohne Einschränkung betreffend eine schuldhafte Verletzung von Pflichten vor.“
 * `.J04`: „[…] kann daher angenommen werden, dass auch die Haftung des Fiskalvertreters nach dem FlugAbgG als verschuldensunabhängig angesehen werden soll.“
 Weitere Rechtssätze derselben Entscheidung: `.J05` (Haftung ohne Verschulden und ohne Betragsgrenze braucht eine sachliche Rechtfertigung), `.J06` (die Beauftragung nach § 8 Abs 1 und die Möglichkeit, Kaution und Risikoprämie zu vereinbaren, rechtfertigen die Haftung; keine Bedenken gegen die Verschuldensunabhängigkeit).

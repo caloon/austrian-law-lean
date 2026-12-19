@@ -56,11 +56,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **VwGH Ra 2023/10/0437 (2024-02-12), Rechtssatz** (`ECLI:AT:VWGH:2024:RA2023100437.L01`): Ein
-  Schüler, der nur zur Wiederholungsprüfung antritt und die Entscheidung der Klassenkonferenz am Ende
-  des Unterrichtsjahres nach § 25 Abs 2 nicht mit Widerspruch bekämpft, muss sich „die
-  Unabänderlichkeit der ersten Entscheidung der Klassenkonferenz samt Begründung entgegenhalten
-  lassen“ (der VwGH nennt das „eine Art von "Teilrechtskraft"“). **Anwendung:** Wer im Juni genau ein
+* **VwGH Ra 2023/10/0437 (2024-02-12), Rechtssatz** (`ECLI:AT:VWGH:2024:RA2023100437.L01`): Ein Schüler, der nur zur Wiederholungsprüfung antritt und die Entscheidung der Klassenkonferenz am Ende des Unterrichtsjahres nach § 25 Abs 2 nicht mit Widerspruch bekämpft, muss sich »die Unabänderlichkeit der ersten Entscheidung der Klassenkonferenz samt Begründung entgegenhalten lassen« (der VwGH nennt das »eine Art von "Teilrechtskraft"«). **Anwendung:** Wer im Juni genau ein
   „Nicht genügend“ hat und die Klassenkonferenz das Aufsteigen nach § 25 Abs 2 verneint, sollte schon
   diese Entscheidung bekämpfen und nicht nur auf die Wiederholungsprüfung setzen. Das Modell bildet
   diese Bindung nicht ab; in Fall 2.1 (zwei „Nicht genügend“ im Juni) stellt sich die Frage nicht,

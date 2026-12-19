@@ -33,8 +33,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WRG 1959 §9" --gericht Vwgh --text` (219 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2024/07/0128 (13. 5. 2024), Rechtssatz (Stammrechtssatz, GRS wie 98/07/0034):** „Dies bewirkt lediglich, daß das Projekt nicht verwirklicht werden darf, solange
-  nicht alle erforderlichen wasserrechtlichen Bewilligungen vorliegen.“ Der Satz steht im Zusammenhang einer Bewilligung nach § 9 ohne die nach § 32. Er trägt hier die Vorsicht
+* **VwGH Ra 2024/07/0128 (13. 5. 2024), Rechtssatz (Stammrechtssatz, GRS wie 98/07/0034):** »Dies bewirkt lediglich, dass das Projekt nicht verwirklicht werden darf, solange nicht alle erforderlichen wasserrechtlichen Bewilligungen vorliegen« Der Satz steht im Zusammenhang einer Bewilligung nach § 9 ohne die nach § 32. Er trägt hier die Vorsicht
   bei den Ergebnissen: Das Ergebnis ‚keine Bewilligung nach § 9‘ (`Ergebnis.keineBewilligungNachParagraph9`) sagt nichts über andere wasserrechtliche Bewilligungen.
   Die Strafbarkeit der Errichtung einer Anlage ohne Benutzung (Ra 2021/07/0005) steht in `WRG.Strafen`.
 

@@ -50,17 +50,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (10. 12. 2026): OGH-Rechtssätze zu §§ 99, 101 und 109 ArbVG (Justiz); zu § 99 gibt es keinen Rechtssatz.
 
-* **§ 101:** **RS0021211** (ECLI:AT:OGH0002:1979:RS0021211, zuletzt 2025-11-20): Eine verschlechternde dauernde Versetzung bedürfe „ausnahmslos der
-  Zustimmung des Betriebsrates, ohne daß es auf die hiefür maßgebenden Gründe ankäme“. **RS0051209** (ECLI:AT:OGH0002:1985:RS0051209):
-  „Verschlechterung ist jede Änderung zum Nachteil des Arbeitnehmers“, materiell wie immateriell, verglichen wird die Lage vor und nach der Versetzung.
-  **RS0051304** (ECLI:AT:OGH0002:1993:RS0051304, zuletzt 2022-12-16): Die Zustimmung müsse „vor deren Vollzug eingeholt werden“; eine Zustimmung zu einer
+* **§ 101:** **RS0021211** (ECLI:AT:OGH0002:1979:RS0021211, zuletzt 2025-11-20): Eine verschlechternde dauernde Versetzung bedürfe »ausnahmslos der
+  Zustimmung des Betriebsrates, ohne daß es auf die hiefür maßgebenden Gründe ankäme«. **RS0051209** (ECLI:AT:OGH0002:1985:RS0051209): »Verschlechterung ist jede Änderung zum Nachteil des Arbeitnehmers«, materiell wie immateriell, verglichen wird die Lage vor und nach der Versetzung.
+  **RS0051304** (ECLI:AT:OGH0002:1993:RS0051304, zuletzt 2022-12-16): Die Zustimmung müsse »vor deren Vollzug eingeholt werden«; eine Zustimmung zu einer
   bereits vollzogenen Versetzung sei „unzulässig“. **RS0051231** (ECLI:AT:OGH0002:1994:RS0051231): Das Gericht nehme eine Interessenabwägung zwischen der
-  Verschlechterung und den betrieblichen Interessen vor. **RS0051120** (ECLI:AT:OGH0002:1984:RS0051120, zuletzt 2024-03-18): Bei vertragsändernder Versetzung
-  könne „die fehlende Zustimmung des Arbeitnehmers durch eine Zustimmung des Betriebsrates im Sinne des § 101 ArbVG nicht ersetzt werden“.
-* **§ 109:** **RS0051195** (ECLI:AT:OGH0002:1990:RS0051195, zuletzt 1995-05-11): „Die (drohende) Insolvenz ist für sich allein niemals eine
-  Betriebsänderung.“ **RS0113898** (ECLI:AT:OGH0002:2000:RS0113898, zuletzt 2005-08-31): „Die Verlegung des ganzen Betriebes ist eine Betriebsänderung im
-  Sinne des § 109 Abs 1 Z 2 ArbVG“; sie sei keine der Zustimmung des Betriebsrats bedürftige Versetzung. **RS0051190** (ECLI:AT:OGH0002:1995:RS0051190):
-  Eine Betriebsänderung liege nicht vor, „wenn zwar alle Arbeitnehmer gekündigt werden, ihnen aber der Abschluß neuer Arbeitsverhältnisse angeboten wird“.
+  Verschlechterung und den betrieblichen Interessen vor. **RS0051120** (ECLI:AT:OGH0002:1984:RS0051120, zuletzt 2024-03-18): Bei vertragsändernder Versetzung könne »die fehlende Zustimmung des Arbeitnehmers durch eine Zustimmung des Betriebsrates im Sinne des § 101 ArbVG nicht ersetzt werden«.
+* **§ 109:** **RS0051195** (ECLI:AT:OGH0002:1990:RS0051195, zuletzt 1995-05-11): »Die (drohende) Insolvenz ist für sich allein niemals eine
+  Betriebsänderung.« **RS0113898** (ECLI:AT:OGH0002:2000:RS0113898, zuletzt 2005-08-31): »Die Verlegung des ganzen Betriebes ist eine Betriebsänderung im
+  Sinne des § 109 Abs 1 Z 2 ArbVG«; sie sei keine der Zustimmung des Betriebsrats bedürftige Versetzung. **RS0051190** (ECLI:AT:OGH0002:1995:RS0051190): Eine Betriebsänderung liege nicht vor, »wenn zwar alle Arbeitnehmer gekündigt werden, ihnen aber der Abschluß neuer Arbeitsverhältnisse angeboten wird«.
 
 ## Spannungen
 

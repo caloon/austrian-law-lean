@@ -72,16 +72,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "NÄG §2"` und `"NÄG §3"` beim VwGH (die Abfrage mit dem Titel „Namensänderungsgesetz“
 liefert keine Treffer, das RIS führt die Norm als „NÄG 1988“). Wörtlich aus den Rechtssätzen:
-* **VwGH Ra 2024/01/0412 (RS, 15. 5. 2025, ECLI:AT:VWGH:2025:RA2024010412.L01 und .L03), Ra 2024/01/0362:**
-  „Nach dem allgemeinen Sprachgebrauch wird ‚gebräuchlich‘ als ‚üblich‘ oder ‚(weit) verbreitet‘
-  verstanden“ (§ 3 Abs 1 Z 2); eine „Eigenkreation eines Familiennamens ohne realen Bezugspunkt in der
+* **VwGH Ra 2024/01/0412 (RS, 15. 5. 2025, ECLI:AT:VWGH:2025:RA2024010412.L01 und .L03), Ra 2024/01/0362:** (`ECLI:AT:VWGH:2025:RA2024010412.L00`) »Nach dem allgemeinen Sprachgebrauch wird ‚gebräuchlich‘ als ‚üblich‘ oder ‚(weit) verbreitet‘ verstanden« (§ 3 Abs 1 Z 2); eine »Eigenkreation eines Familiennamens ohne realen Bezugspunkt in der
   gesellschaftlichen Entwicklung der Namen im Inland bzw. eines Österreichbezuges aufgrund der belegten
-  historischen Genealogie“ ist „nicht zulässig“; nach dem Gesetzeswortlaut ist auf das Inland abzustellen.
-* **VwGH Ra 2025/01/0042 (ECLI:AT:VWGH:2026:RA2025010042.L01, .L02):** Der nicht obsorgeberechtigte
-  Elternteil kann mit Aussicht auf Erfolg nur solche Gründe gegen die Namensänderung des Kindes vorbringen,
-  aus denen sich ergibt, dass die Führung des bisherigen Namens dem Wohl des Kindes besser entspricht und die
-  Änderung dem Kindeswohl „abträglich“ wäre (§ 3 Abs 1 Z 6); mit der Angleichung an das aktuelle Umfeld
-  (§ 2 Abs 1 Z 9) habe der Gesetzgeber psychische Belastungen des Kindes „jedenfalls im Regelfall“ als nicht
+  historischen Genealogie« ist „nicht zulässig“; nach dem Gesetzeswortlaut ist auf das Inland abzustellen.
+* **VwGH Ra 2025/01/0042 (ECLI:AT:VWGH:2026:RA2025010042.L01, .L02):** Der nicht obsorgeberechtigte Elternteil kann mit Aussicht auf Erfolg nur solche Gründe gegen die Namensänderung des Kindes vorbringen, aus denen sich ergibt, dass die Führung des bisherigen Namens dem Wohl des Kindes besser entspricht und die Änderung dem Kindeswohl „abträglich“ wäre (§ 3 Abs 1 Z 6); mit der Angleichung an das aktuelle Umfeld (§ 2 Abs 1 Z 9) habe der Gesetzgeber psychische Belastungen des Kindes „jedenfalls im Regelfall“ als nicht
   überwiegend nachteilig bewertet.
 Im Modell ist das Kindeswohl (`kindeswohlAbtraeglich`), die Üblichkeit des Namens (`beantragterNameUnzulaessig`)
 und die Parteistellung des anderen Elternteils Sache des Aufrufers (Parameter); die Rechtssätze sind

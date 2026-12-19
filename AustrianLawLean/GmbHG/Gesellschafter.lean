@@ -64,12 +64,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-OGH (Justiz), wörtlich: **RS0060256** (`ECLI:AT:OGH0002:1956:RS0060256`): „Ohne Notariatsform ist ein
+OGH (Justiz), wörtlich: **RS0060256** (`ECLI:AT:OGH0002:1956:RS0060256`): »Ohne Notariatsform ist ein
 derartiges Rechtsgeschäft nicht rechtswirksam, ja gar nicht vorhanden und es kann auch durch einen
-derartigen Vorgang ein klagbarer Anspruch nicht erworben werden.“ **RS0115336**
-(`ECLI:AT:OGH0002:2001:RS0115336`): „Nach ständiger Rechtsprechung gilt das Formgebot des
+derartigen Vorgang ein klagbarer Anspruch nicht erworben werden.« **RS0115336**
+(`ECLI:AT:OGH0002:2001:RS0115336`): »Nach ständiger Rechtsprechung gilt das Formgebot des
 Notariatsaktes gemäß § 76 Abs 2 GmbHG sowohl für das Verpflichtungsgeschäft als auch für das
-Verfügungsgeschäft“. Beide gehen über den Wortlaut des § 76 Abs 2 hinaus (Rechtsfolge,
+Verfügungsgeschäft«. Beide gehen über den Wortlaut des § 76 Abs 2 hinaus (Rechtsfolge,
 Verfügungsgeschäft) und sind im Modell als `Wirkung.keinGeschaeft` bzw. in `formgerecht` umgesetzt.
 
 ## Befunde

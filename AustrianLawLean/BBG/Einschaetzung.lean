@@ -39,19 +39,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 11. 12. 2026: `ris.py judikatur "EinschätzungsV 2010 §3" --gericht Vwgh` (3 Treffer, alle gelesen),
-`"EinschätzungsV 2010 §2"` (3 Treffer, Normenzeilen gelesen), Volltextsuche „um fünf geringerer“ (0 Treffer) und „durch zehn
-teilbaren“ (1 Treffer, VwGH 93/09/0375 zum Heeresversorgungsgesetz, nicht einschlägig).
-* **VwGH Ra 2014/11/0109, 11. 11. 2015 (`ECLI:AT:VWGH:2015:RA2014110109.L03`):** „[…] und des § 3 Abs. 1 leg. cit., wonach bei
+`"EinschätzungsV 2010 §2"` (3 Treffer, Normenzeilen gelesen), Volltextsuche ‚um fünf geringerer‘ (0 Treffer) und ‚durch zehn
+teilbaren‘ (1 Treffer, VwGH 93/09/0375 zum Heeresversorgungsgesetz, nicht einschlägig).
+* **VwGH Ra 2014/11/0109, 11. 11. 2015 (`ECLI:AT:VWGH:2015:RA2014110109.L03`):** »[…] und des § 3 Abs. 1 leg. cit., wonach bei
   Vorliegen mehrerer Beeinträchtigungen deren Auswirkungen in ihrer Gesamtheit unter Berücksichtigung ihrer Wechselbeziehungen
   maßgebend sind, geht der VwGH davon aus, dass eine entsprechende Beurteilung auch bei der Bewertung der einzelnen, in der
   Anlage zur Einschätzungsverordnung bei einem bestimmten Krankheitsbild genannten und für die Bemessung des GdB innerhalb einer
   Bandbreite entscheidenden Parameter erforderlich ist. Eine derartige Beurteilung ist gemäß § 4 Abs. 1 der EinschätzungsV 2010
-  von einem Sachverständigen vorzunehmen.“ Der Rechtssatz verlangt die Beurteilung durch einen Sachverständigen; dass das Modell
+  von einem Sachverständigen vorzunehmen.« Der Rechtssatz verlangt die Beurteilung durch einen Sachverständigen; dass das Modell
   die Einzelwerte als Eingaben (aus dem Gutachten) führt und nicht rechnet, ist eine **Modellentscheidung**, die mit ihm
   vereinbar ist, aber nicht aus ihm folgt.
-* **VwGH Ra 2017/11/0055, 26. 6. 2017 (`ECLI:AT:VWGH:2017:RA2017110055.L01`)**, wiederholt in Ra 2017/11/0256: Die mündliche
-  Verhandlung sei erforderlich, um die Funktionsbeeinträchtigungen „und vor allem ihre wechselseitige Beeinflussung (von der
-  gemäß § 3 der EinschätzungsV 2010 der Gesamtgrad der Behinderung maßgebend abhängt)“ zu klären. Mehr sagt der Rechtssatz
+* **VwGH Ra 2017/11/0055, 26. 6. 2017 (`ECLI:AT:VWGH:2017:RA2017110055.L01`)**, wiederholt in Ra 2017/11/0256: Die mündliche Verhandlung sei erforderlich, um die Funktionsbeeinträchtigungen »und vor allem ihre wechselseitige Beeinflussung (von der
+  gemäß § 3 der EinschätzungsV 2010 der Gesamtgrad der Behinderung maßgebend abhängt)« zu klären. Mehr sagt der Rechtssatz
   nicht; dass das Modell die Erhöhung als Wertung des Sachverständigen (`mindestensFuenfzig`) und als Zahl (`gesamtgrad`) als
   Eingabe führt und nicht rechnet, ist eine **Modellentscheidung**, die mit ihm vereinbar ist.
 * Zu § 2 Abs 3 Satz 2 („um fünf geringerer“) wurde keine Rechtsprechung gefunden; die Rundung ist eine **Lesart**.

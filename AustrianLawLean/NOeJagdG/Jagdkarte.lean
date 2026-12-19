@@ -79,23 +79,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "JagdG NÖ 1974 §61" --gericht Vwgh` (52 Treffer, die ersten zehn gesichtet; die
 Norm heißt im RIS „JagdG NÖ 1974“, mit dem Titel „NÖ Jagdgesetz 1974“ gibt es keine Treffer).
-* **VwGH Ra 2016/03/0022** (26. 2. 2016, ECLI:AT:VWGH:2016:RA2016030022.L02, Rechtssatz): „Der Entzug der Jagdkarte nach §
-  62 iVm § 61 Abs 1 Z 2 NÖ JagdG 1974 bedarf keiner zusätzlichen Verlässlichkeitsprüfung.“ Im selben Rechtssatz: Es
+* **VwGH Ra 2016/03/0022** (26. 2. 2016, ECLI:AT:VWGH:2016:RA2016030022.L02, Rechtssatz): »Der Entzug der Jagdkarte nach §
+  62 iVm § 61 Abs 1 Z 2 NÖ JagdG 1974 bedarf keiner zusätzlichen Verlässlichkeitsprüfung.« Im selben Rechtssatz: Es
   reiche, dass das Waffenverbot vollzogen werden kann; erst seine Aufhebung beseitige den Entzugsgrund. Im Modell:
   `waffenverbot_entzieht_immer`.
-* **VwGH Ra 2020/03/0167** (22. 1. 2021, ECLI:AT:VWGH:2021:RA2020030167.L01): Eine Bindung an die Entscheidung über das
-  Waffenverbot bestehe nur für Z 2; der Grund der Z 11 setze „ausschließlich an der rechtskräftigen Verurteilung wegen
-  einer gerichtlich strafbaren Handlung“ an.
+* **VwGH Ra 2020/03/0167** (22. 1. 2021, ECLI:AT:VWGH:2021:RA2020030167.L01): Eine Bindung an die Entscheidung über das Waffenverbot bestehe nur für Z 2; der Grund der Z 11 setze »ausschließlich an der rechtskräftigen Verurteilung wegen
+  einer gerichtlich strafbaren Handlung« an.
 * **VwGH 2013/03/0071** (23. 10. 2013, ECLI:AT:VWGH:2013:2013030071.X01, Stammrechtssatz): Für die zweite Alternative der
   Z 12 reichten Bestrafungen wegen zweier selbständig zu beurteilender Straftaten aus. Das Modell setzt das nicht um,
   sondern nimmt das Ergebnis der Prüfung als Parameter `weidgerechtigkeitVerletzt`.
 * **Z 11 Satz 2, Höchstdauer bis zur Tilgung** (Paket H1, Entscheidung 13. 12. 2026, #844; `ris.py judikatur "JagdG NÖ 1974 §61"
-  --gericht Vwgh --anzahl 50 --text`, Rechtssätze gelesen): **VwGH 2007/03/0178** (15. 11. 2007; ECLI:AT:VWGH:2007:2007030178.X03,
-  Rechtssatz): Weil nach § 61 Abs 1 Z 11 „ausdrücklich vorgesehen ist, dass die Ausstellung der Jagdkarte bis zur Tilgung der Verurteilung
-  verweigert werden kann“, gelte für diesen Fall nicht die Höchstdauer von fünf Jahren (Z 13); das lasse sich „schon auf Grund der im
-  Tilgungsgesetz je nach Strafausmaß teilweise auch deutlich längeren Tilgungsfristen nicht nachvollziehen“. Im Rechtssatz
-  ECLI:AT:VWGH:2007:2007030178.X04 spricht der VwGH von der „höchstzulässigen Entzugsdauer nach § 61 Abs 1 Z 11 NÖ Jagdgesetz 1974“ und
-  ihrer Anknüpfung „an der Tilgungsfrist“; es könne erforderlich sein, die Ausstellung „während der gesamten Tilgungsfrist“ zu verweigern.
+  --gericht Vwgh --anzahl 50 --text`, Rechtssätze gelesen): **VwGH 2007/03/0178** (15. 11. 2007; ECLI:AT:VWGH:2007:2007030178.X03, Rechtssatz): Weil nach § 61 Abs 1 Z 11 »ausdrücklich vorgesehen ist, dass die Ausstellung der Jagdkarte bis zur Tilgung der Verurteilung verweigert werden kann«, gelte für diesen Fall nicht die Höchstdauer von fünf Jahren (Z 13); das lasse sich »schon auf Grund der im
+  Tilgungsgesetz je nach Strafausmaß teilweise auch deutlich längeren Tilgungsfristen nicht nachvollziehen«. Im Rechtssatz
+  ECLI:AT:VWGH:2007:2007030178.X04 spricht der VwGH von der »höchstzulässigen Entzugsdauer nach § 61 Abs 1 Z 11 NÖ Jagdgesetz 1974« und ihrer Anknüpfung »an der Tilgungsfrist«; es könne erforderlich sein, die Ausstellung »während der gesamten Tilgungsfrist« zu verweigern.
   Satz 2 bestimmt also die **Höchstdauer** der Verweigerung nach Satz 1, nicht einen eigenen Grund. Ob Satz 2 ein eigenes Ermessen
   ohne die Voraussetzung des Satzes 1 gibt, beantworten die Rechtssätze nicht; das Modell liest Satz 2 nur als Höchstdauer
   (Annahme, unter „Nicht modelliert“ die Tilgungsfrist selbst).

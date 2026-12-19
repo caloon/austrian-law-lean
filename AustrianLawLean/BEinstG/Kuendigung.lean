@@ -69,29 +69,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BEinstG §8" --gericht Justiz` (32 Treffer, zehn gezeigt).
-* **OGH RS0052626** (ECLI:AT:OGH0002:1990:RS0052626): „Wurde der Behindertenausschuss nicht
+* **OGH RS0052626** (ECLI:AT:OGH0002:1990:RS0052626): »Wurde der Behindertenausschuss nicht
   eingeschaltet, ist die Kündigung jedenfalls rechtsunwirksam und der Behinderte berechtigt, eine
   Klage auf Feststellung des aufrechten Bestandes des Dienstverhältnisses einzubringen. In diesem
   Verfahren ist keine Interessenabwägung zwischen den Interessen des Arbeitgebers an der Beendigung
   des Dienstverhältnisses und den Interessen des Dienstnehmers und der Weiterbeschäftigung
-  vorzunehmen.“ Das bestätigt den Gesetzeswortlaut („rechtsunwirksam“); im Modell
+  vorzunehmen.« Das bestätigt den Gesetzeswortlaut („rechtsunwirksam“); im Modell
   `ohne_zustimmung_nie_wirksam`.
-* **OGH RS0052630** (ECLI:AT:OGH0002:1991:RS0052630): „Da andernfalls der Kündigungsschutz umgangen
+* **OGH RS0052630** (ECLI:AT:OGH0002:1991:RS0052630): »Da andernfalls der Kündigungsschutz umgangen
   werden könnte, löst die ungerechtfertigte Entlassung das Arbeitsverhältnis des Behinderten
-  allerdings nicht auf“. Das geht über den Gesetzestext hinaus (Entlassung), ist aber nicht
+  allerdings nicht auf«. Das geht über den Gesetzestext hinaus (Entlassung), ist aber nicht
   modelliert; das Modell betrifft nur die Kündigung.
-* **OGH RS0129631** (ECLI:AT:OGH0002:2014:RS0129631): „Der Gesetzgeber hat die Fälle, in denen die
+* **OGH RS0129631** (ECLI:AT:OGH0002:2014:RS0129631): »Der Gesetzgeber hat die Fälle, in denen die
   Ausnahme des § 8 Abs 6 lit b BEinstG nicht greifen soll, klar geregelt und auf „die Feststellung“
   der begünstigten Eigenschaft abgestellt und darauf, dass diese nicht erst während des
   Dienstverhältnisses erfolgt sein darf. Damit hat er aber klar auf die zeitliche Lagerung der
-  „Feststellung“ und nicht darauf abgestellt, auf welchen Zeitpunkt diese zurückwirkt.“ Das Modell
+  „Feststellung“ und nicht darauf abgestellt, auf welchen Zeitpunkt diese zurückwirkt.« Das Modell
   stellt deshalb auf den Monat der Feststellung ab (`Feststellung.imDienstverhaeltnis`), nicht auf
   den Zeitpunkt, auf den sie zurückwirkt.
-* **OGH RS0129177** (ECLI:AT:OGH0002:2013:RS0129177): „Begünstigte Behinderte, die nach dem 31. 12. 2010
+* **OGH RS0129177** (ECLI:AT:OGH0002:2013:RS0129177): »Begünstigte Behinderte, die nach dem 31. 12. 2010
   neu eingestellt werden, haben nunmehr vier Jahre lang keinen besonderen Kündigungsschutz.
   Arbeitnehmer, die im Zeitpunkt der Einstellung (noch) nicht begünstigte Behinderte sind, können -
   jedenfalls nach Ablauf der ersten sechs Monate des Dienstverhältnisses - nur mit vorheriger Zustimmung
-  des Behindertenausschusses rechtswirksam gekündigt werden.“ Das Modell setzt das um: die Wartezeit von
+  des Behindertenausschusses rechtswirksam gekündigt werden.« Das Modell setzt das um: die Wartezeit von
   vier Jahren nur für Dienstverhältnisse ab 2011 (`begruendetVor2011`), sonst sechs Monate.
 * **ErläutRV 981 BlgNR XXIV. GP, S 179 (Budgetbegleitgesetz 2011, „Zu Z 5 [§ 8 Abs. 2 BEinstG], 6 [§ 8 Abs.
   6 lit. b BEinstG] und 28 [§ 27 Abs. 8 BEinstG]“):** „Nunmehr soll für Dienstverhältnisse, die ab dem 1.
@@ -110,24 +110,24 @@ Abgefragt: `ris.py judikatur "BEinstG §8" --gericht Justiz` (32 Treffer, zehn g
   `begruendetVor2011 := true`, Dauer samt Vordienstzeit), ist nicht entschieden; das Modell folgt der
   Neubegründung (Lesart A). Beide Lesarten zeigt `unterbrechung_ueber_2011_zwei_lesarten`.
   Abgefragt (Issue #52, Stand 9. 12. 2026): RIS Justiz, Norm „BEinstG §8“ (32 Treffer, nur Rechtssätze) mit
-  den Suchworten Unterbrechung, Kettenvertrag, Vordienstzeiten, Wiedereinstellung, Karenz, „neu begründet“
+  den Suchworten Unterbrechung, Kettenvertrag, Vordienstzeiten, Wiedereinstellung, Karenz, ‚neu begründet‘
   (jeweils 0 Treffer; einzeln: „neu“ nur RS0129177, „begründet“ nur ein Rechtssatz zu 9 ObA 48/08m ohne Bezug zur Unterbrechung); Norm „BEinstG §27“ (0
   Treffer); Volltext ohne Normfilter („Behinderteneinstellungsgesetz“, „begünstigter Behinderter“,
   „Kettenarbeitsverträge“ usw.) ohne Entscheidung zur Unterbrechung; Entscheidungstext OGH 9 ObA 96/13b
   (26. 11. 2013, JJT_20131126_OGH0002_009OBA00096_13B0000_000, Beschäftigung ab 10. 8. 2011) gelesen: betrifft
   nur die Lage der Feststellung, nicht die Unterbrechung. Eine Entscheidung zur Zusammenrechnung von
   Vordienstzeiten bei der Wartezeit des § 8 Abs 6 lit b wurde nicht gefunden.
-* **OGH RS0107830** (ECLI:AT:OGH0002:1997:RS0107830): „Es besteht eine Pflicht des Dienstnehmers, die
+* **OGH RS0107830** (ECLI:AT:OGH0002:1997:RS0107830): »Es besteht eine Pflicht des Dienstnehmers, die
   ihm bekannte Eigenschaft als begünstigter Behinderter dem Dienstgeber mitzuteilen, weil es sich
   dabei um eine Angelegenheit handelt, die infolge gesetzlicher Bestimmungen unmittelbar Einfluss auf
-  die Gestaltung des Arbeitsverhältnisses hat.“ Nicht modelliert; im Modell ist die Kenntnis des
+  die Gestaltung des Arbeitsverhältnisses hat.« Nicht modelliert; im Modell ist die Kenntnis des
   Dienstgebers ein Parameter (`unbekanntUndNichtErkennbar`).
-* **OGH RS0128626** (ECLI:AT:OGH0002:2013:RS0128626, gekürzt): Ein begünstigter Behinderter „kann
+* **OGH RS0128626** (ECLI:AT:OGH0002:2013:RS0128626, gekürzt): Ein begünstigter Behinderter »kann
   wegen Dienstunfähigkeit nach § 27 Z 2 AngG […] nur dann entlassen werden, wenn feststeht, dass er
   nicht nur im Rahmen seiner arbeitsvertraglich geschuldeten Leistung oder trotz seiner Zustimmung an
   einem anderen geeigneten Arbeitsplatz ohne erheblichen Schaden nicht weiterbeschäftigt werden kann
   (§ 8 Abs 4 lit b BEinstG), sondern der begünstige Behinderte aufgrund seiner mangelnden
-  Leistungsfähigkeit […] überhaupt am allgemeinen Arbeitsmarkt nicht mehr arbeitsfähig ist.“ Nicht
+  Leistungsfähigkeit […] überhaupt am allgemeinen Arbeitsmarkt nicht mehr arbeitsfähig ist.« Nicht
   modelliert (Entlassung).
 
 ## Befunde

@@ -127,36 +127,16 @@ Wortlaut gelesen:
   Das ist eine Begründung der Intransparenz, kein Spruch zur Haftung eines Zahlers; ein Prüfmaßstab für die
   grobe Fahrlässigkeit steht dort nicht. Rz 15 gibt § 68 inhaltlich wieder (Abs 3 gesamter Schaden bei
   Vorsatz oder grober Fahrlässigkeit, Abs 1 höchstens 50 Euro bei leichter).
-* **OGH 8 Ob 115/25g (19.08.2026, ECLI:AT:OGH0002:2026:0080OB00115.25G.0819.000, JJT_20260819_OGH0002_0080OB00115_25G0000_000):**
-  Beschluss, mit dem das Verfahren bis zur Entscheidung des EuGH in C-70/25 unterbrochen wird (Rz 24 bis
-  26; Satz im Spruch: „Nach Vorliegen der Vorabentscheidung wird das Verfahren von Amts wegen
-  fortgesetzt.“). Zur groben Fahrlässigkeit enthält er keine Entscheidung, nennt aber den Sachverhalt
-  eines Phishing-Falls (Rz 5 und 6): Ein Kontoinhaber gab einem Unbekannten, der sich als Kaufinteressent
-  einer Kleinanzeige ausgab, seine Verfügernummer und dreimal einen QR-Code zur Verbindung eines neuen
-  Geräts weiter, worauf in einer Nacht 57 Überweisungen von zusammen 135.298,72 EUR erfolgten. Die
-  Vorinstanzen nahmen grobes Verschulden an: Das Erstgericht (Rz 13) „Der Kläger habe einem Unbekannten
-  vollen Zugang zu seinem Konto ermöglicht, was eine grob fahrlässige Verletzung seiner Sorgfaltspflichten
-  darstelle.“, das Berufungsgericht (Rz 14): „Den Kläger treffe an den unautorisierten Zahlungen ein
-  grobes Verschulden.“ Das Berufungsgericht hatte die Revision zugelassen, um (unter anderem) zu klären,
-  ob die Bank dem Anspruch nach § 67 Abs 1 einen eigenen Anspruch nach § 68 entgegenhalten kann, „in
-  welcher zeitlichen Abfolge (Zweistufigkeit oder materielle Gleichwertigkeit)“ (Rz 15). Das sind
+* **OGH 8 Ob 115/25g (19.08.2026, ECLI:AT:OGH0002:2026:0080OB00115.25G.0819.000, JJT_20260819_OGH0002_0080OB00115_25G0000_000):** Beschluss, mit dem das Verfahren bis zur Entscheidung des EuGH in C-70/25 unterbrochen wird (Rz 24 bis 26; Satz im Spruch: »Nach Vorliegen der Vorabentscheidung wird das Verfahren von Amts wegen fortgesetzt.«). Zur groben Fahrlässigkeit enthält er keine Entscheidung, nennt aber den Sachverhalt eines Phishing-Falls (Rz 5 und 6): Ein Kontoinhaber gab einem Unbekannten, der sich als Kaufinteressent einer Kleinanzeige ausgab, seine Verfügernummer und dreimal einen QR-Code zur Verbindung eines neuen Geräts weiter, worauf in einer Nacht 57 Überweisungen von zusammen 135.298,72 EUR erfolgten. Die Vorinstanzen nahmen grobes Verschulden an: Das Erstgericht (Rz 13) »Der Kläger habe einem Unbekannten vollen Zugang zu seinem Konto ermöglicht, was eine grob fahrlässige Verletzung seiner Sorgfaltspflichten darstelle.«, das Berufungsgericht (Rz 14): »Den Kläger treffe an den unautorisierten Zahlungen ein grobes Verschulden.« Das Berufungsgericht hatte die Revision zugelassen, um (unter anderem) zu klären, ob die Bank dem Anspruch nach § 67 Abs 1 einen eigenen Anspruch nach § 68 entgegenhalten kann, »in
+  welcher zeitlichen Abfolge (Zweistufigkeit oder materielle Gleichwertigkeit)« (Rz 15). Das sind
   Wiedergaben der Vorinstanzen, keine Aussage des OGH zum Maßstab. Eine Entscheidung nach dem Urteil in
   C-70/25 (Fortsetzung) fand sich im RIS bei der Abfrage vom 9. 12. 2026 noch nicht.
-* **OGH 5 Ob 54/24p (03.06.2025, Verbandsverfahren, JJT_20250603_OGH0002_0050OB00054_24P0000_000):**
-  ebenfalls ein Unterbrechungsbeschluss bis zur Entscheidung in C-70/25. Rz 13 beschreibt die beanstandete
-  Praxis einer Bank, die „eine Rückbuchung der Zahlung verweigert, wenn sie der Meinung ist, gegen den
-  Kunden Schadenersatzansprüche wegen eines (grob) sorgfaltswidrigen Verhaltens oder sonstige
-  Einwendungen zu haben“. Rz 15: Der 8. Senat sei in 8 Ob 106/20a von der zu 10 Ob 102/15w vertretenen
-  Aufrechnungsansicht „für die Rechtslage nach dem ZaDiG 2018“ abgegangen; ein acte clair liege wegen des
+* **OGH 5 Ob 54/24p (03.06.2025, Verbandsverfahren, JJT_20250603_OGH0002_0050OB00054_24P0000_000):** ebenfalls ein Unterbrechungsbeschluss bis zur Entscheidung in C-70/25. Rz 13 beschreibt die beanstandete Praxis einer Bank, die »eine Rückbuchung der Zahlung verweigert, wenn sie der Meinung ist, gegen den Kunden Schadenersatzansprüche wegen eines (grob) sorgfaltswidrigen Verhaltens oder sonstige Einwendungen zu haben«. Rz 15: Der 8. Senat sei in 8 Ob 106/20a von der zu 10 Ob 102/15w vertretenen Aufrechnungsansicht »für die Rechtslage nach dem ZaDiG 2018« abgegangen; ein acte clair liege wegen des
   deutschen Schrifttums trotzdem nicht vor. Ein Maßstab der groben Fahrlässigkeit steht nicht darin.
-* **OGH 7 Ob 95/24g (28.08.2024, JJT_20240828_OGH0002_0070OB00095_24G0000_000):** Revision wegen
-  fehlender erheblicher Rechtsfrage zurückgewiesen. Im Sachverhalt (Rz 2) klickte der Kläger auf einen Link
-  in einer als Paketzusteller-Nachricht getarnten SMS, gab seine Verfügernummer an und bestätigte später
-  nach Anleitung eines unbekannten Anrufers Überweisungen selbst in der App (27.650 EUR). Das
-  Berufungsgericht hatte das Verhalten als grob fahrlässig eingestuft (Rz 6). Der OGH (Rz 10): „Der Kläger
+* **OGH 7 Ob 95/24g (28.08.2024, JJT_20240828_OGH0002_0070OB00095_24G0000_000):** Revision wegen fehlender erheblicher Rechtsfrage zurückgewiesen. Im Sachverhalt (Rz 2) klickte der Kläger auf einen Link in einer als Paketzusteller-Nachricht getarnten SMS, gab seine Verfügernummer an und bestätigte später nach Anleitung eines unbekannten Anrufers Überweisungen selbst in der App (27.650 EUR). Das Berufungsgericht hatte das Verhalten als grob fahrlässig eingestuft (Rz 6). Der OGH (Rz 10): »Der Kläger
   geht im Rahmen seines Rechtsmittels nunmehr selbst davon aus, dass es sich bei den Zahlungsaufträgen um von
   ihm autorisierte gehandelt hat. Eine Haftung gemäß §§ 67, 68 ZaDiG 2018 kommt damit keinesfalls in
-  Betracht.“ Zur groben Fahrlässigkeit des Klägers sagt der OGH nichts; die Frage der Schutz- und
+  Betracht.« Zur groben Fahrlässigkeit des Klägers sagt der OGH nichts; die Frage der Schutz- und
   Sorgfaltspflichten der Bank nennt er eine Frage des Einzelfalls (Rz 12, RS0106373). Das zeigt für das
   Modell, dass beim Phishing mit eigener Freigabe schon die Zustimmung (§ 58, Feld zustimmung)
   entscheidend sein kann und § 68 dann nicht erreicht wird.
@@ -180,31 +160,28 @@ Wortlaut gelesen:
   nicht.
 Für Phishing ist die Frage damit nicht entschieden und bleibt Parameter (`Verschuldensgrad`).
 
-**Issue #58, teilweise:** Abgefragt (Stand 9. 12. 2026, Justiz, Entscheidungstexte): Suchworte „ZaDiG“,
-„Phishing“, „ZaDiG grob fahrlässig“, „C-70/25“ mit Entscheidungsdatum ab 2024-01-01, ab
+**Issue #58, teilweise:** Abgefragt (Stand 9. 12. 2026, Justiz, Entscheidungstexte): Suchworte ‚ZaDiG‘,
+‚Phishing‘, ‚ZaDiG grob fahrlässig‘, ‚C-70/25‘ mit Entscheidungsdatum ab 2024-01-01, ab
 2025-06-01 und ab 2026-10-01; Geschäftszahl 8 Ob 115/25g. Ab 1. 10. 2026 gibt es zu ZaDiG keinen
 Entscheidungstext (keine Fortsetzungsentscheidung zu 8 Ob 115/25g und keine Folgeentscheidung zu 5 Ob 54/24p). Ein
 Prüfmaßstab für die grobe Fahrlässigkeit beim Phishing steht in keiner gelesenen Entscheidung; die
 Vorinstanzen in 8 Ob 115/25g und 7 Ob 95/24g beurteilten sie im Einzelfall. Gelesen und für nicht
 einschlägig befunden: OGH 10 Ob 56/25w (13.01.2026, Zahlungen autorisiert, Schutzpflichten der Bank im Einzelfall).
-* **RS0133685** (OGH 8 Ob 106/20a): „Die Bestimmungen des 4. Hauptstücks sind einseitig zwingendes
+* **RS0133685** (OGH 8 Ob 106/20a): »Die Bestimmungen des 4. Hauptstücks sind einseitig zwingendes
   Recht, das den typischerweise wirtschaftlich unterlegenen und schlechter informierten Verbraucher
   davor schützt, Zahlungsdienste nur zu Vertragsbedingungen in Anspruch nehmen zu können, die für ihn
-  gegenüber dem Gesetz nachteilig sind.“ (Normen: §§ 55, 63 Abs 1 bis 3, 67.) Das stützt `abdingbar`.
-* **RS0128543** (OGH 1 Ob 244/11f u. a.), zu § 36 Abs 3 ZaDiG 2009 und § 65 Abs 1 ZaDiG 2018: „§ 36 Abs 3
-  ZaDiG sieht nur eine Rügeobliegenheit, nicht jedoch eine Prüfpflicht vor.“ Der Zahlungsdienstnutzer
-  ist „nur zur unverzüglichen Rüge nach Feststellung der Fehlerhaftigkeit verpflichtet“.
-* **RS0132540** (OGH 8 Ob 24/18i): Der Zahlungsdienstleister hat nach der Anzeige „eine
-  Erfolgsverbindlichkeit“: Er muss dafür sorgen, dass eine Nutzung im selben Moment ausgeschlossen
+  gegenüber dem Gesetz nachteilig sind.« (Normen: §§ 55, 63 Abs 1 bis 3, 67.) Das stützt `abdingbar`.
+* **RS0128543** (OGH 1 Ob 244/11f u. a.), zu § 36 Abs 3 ZaDiG 2009 und § 65 Abs 1 ZaDiG 2018: »§ 36 Abs 3 ZaDiG sieht nur eine Rügeobliegenheit, nicht jedoch eine Prüfpflicht vor.« Der Zahlungsdienstnutzer ist »nur zur unverzüglichen Rüge nach Feststellung der Fehlerhaftigkeit verpflichtet«.
+* **RS0132540** (OGH 8 Ob 24/18i): Der Zahlungsdienstleister hat nach der Anzeige »eine
+  Erfolgsverbindlichkeit«: Er muss dafür sorgen, dass eine Nutzung im selben Moment ausgeschlossen
   ist, in dem die Anzeige erfolgt (§ 64 Abs 1 Z 3).
-* **RS0128542** (OGH 1 Ob 244/11f u. a., zuletzt 5 Ob 191/24k), zu § 44 Abs 2 ZaDiG 2009, der
-  Vorgängerbestimmung des § 68: Die Haftung des Verbrauchers gegenüber der Bank ist „zwingend und
-  abschließend geregelt“; eine Haftung wegen Verletzung einer vertraglich auferlegten Prüfpflicht ist
+* **RS0128542** (OGH 1 Ob 244/11f u. a., zuletzt 5 Ob 191/24k), zu § 44 Abs 2 ZaDiG 2009, der Vorgängerbestimmung des § 68: Die Haftung des Verbrauchers gegenüber der Bank ist »zwingend und
+  abschließend geregelt«; eine Haftung wegen Verletzung einer vertraglich auferlegten Prüfpflicht ist
   darin nicht vorgesehen. **Analogie** auf § 68 ZaDiG 2018 (Lehre: gleicher Regelungsgehalt; der
   Rechtssatz nennt § 68 nicht).
-* **RS0131357** (OGH 9 Ob 46/16d), ebenfalls zu § 44 Abs 2 ZaDiG 2009: „Aus § 44 Abs 2 ZaDiG geht
+* **RS0131357** (OGH 9 Ob 46/16d), ebenfalls zu § 44 Abs 2 ZaDiG 2009: »Aus § 44 Abs 2 ZaDiG geht
   keine gegenüber § 1304 ABGB vorrangige Regelung zu einem möglichen Mitverschulden der Beklagten
-  hervor.“ **Analogie** auf § 68 Abs 4; die Schadensteilung kann sich daher auch nach § 1304 ABGB
+  hervor.« **Analogie** auf § 68 Abs 4; die Schadensteilung kann sich daher auch nach § 1304 ABGB
   (siehe `ABGB/Schadenersatz`) richten. Das Modell lässt sie offen (`mitTeilung`).
 
 ## Befunde

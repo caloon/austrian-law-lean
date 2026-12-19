@@ -28,9 +28,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FPG 2005 §120" --gericht Vwgh --text` (die ersten zehn Rechtssätze).
-* **VwGH Ro 2025/17/0003 (ECLI:AT:VWGH:2026:RO2025170003.J01):** „Ein rechtswidriger Aufenthalt kann nicht schon durch den Umstand der nicht rechtmäßigen Einreise verwirklicht werden, für den ein eigenständiger Verwaltungsstraftatbestand normiert ist.“ Das Modell trennt `Tat.einreise` und `Tat.aufenthalt`.
-* **VwGH Ra 2024/17/0068 (ECLI:AT:VWGH:2025:RA2024170068.L02):** „Bei einem Ungehorsamsdelikt, wie im vorliegenden Fall einer Verwaltungsübertretung nach § 120 Abs. 1a FPG iVm § 31 Abs. 1 und Abs. 1a FPG, kommt es auf das Vorliegen eines Vorsatzes nicht an.“ Das Modell: Für `Tat.aufenthalt` gibt es keinen Parameter für Vorsatz.
-* **VwGH Ra 2022/17/0189 (ECLI:AT:VWGH:2025:RA2022170189.L01, Stammrechtssatz):** „Die Frage, wohin der Fremde ausreist, um seinen unrechtmäßigen Aufenthalt zu beenden, ist für die Anwendbarkeit dieser Strafbestimmung nicht von Relevanz.“ Das Modell berücksichtigt den Zielstaat nur über Abs 5 Z 1 (`Sachverhalt.abschiebungUnzulaessig`).
+* **VwGH Ro 2025/17/0003 (ECLI:AT:VWGH:2026:RO2025170003.J01):** »Ein rechtswidriger Aufenthalt kann nicht schon durch den Umstand der nicht rechtmäßigen Einreise verwirklicht werden, für den ein eigenständiger Verwaltungsstraftatbestand normiert ist.« Das Modell trennt `Tat.einreise` und `Tat.aufenthalt`.
+* **VwGH Ra 2024/17/0068 (ECLI:AT:VWGH:2025:RA2024170068.L02):** »Bei einem Ungehorsamsdelikt, wie im vorliegenden Fall einer Verwaltungsübertretung nach § 120 Abs. 1a FPG iVm § 31 Abs. 1 und Abs. 1a FPG, kommt es auf das Vorliegen eines Vorsatzes nicht an.« Das Modell: Für `Tat.aufenthalt` gibt es keinen Parameter für Vorsatz.
+* **VwGH Ra 2022/17/0189 (ECLI:AT:VWGH:2025:RA2022170189.L01, Stammrechtssatz):** »Die Frage, wohin der Fremde ausreist, um seinen unrechtmäßigen Aufenthalt zu beenden, ist für die Anwendbarkeit dieser Strafbestimmung nicht von Relevanz.« Das Modell berücksichtigt den Zielstaat nur über Abs 5 Z 1 (`Sachverhalt.abschiebungUnzulaessig`).
 
 ## Modellannahmen (Lesart)
 

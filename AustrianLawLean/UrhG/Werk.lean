@@ -27,11 +27,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "UrhG §1" --gericht Justiz` (Rechtssätze des OGH):
-* **RS0076367:** „Auf dem Gebiet der bildenden Kunst muss die schöpferische Gestaltung begrifflich mit
+* **RS0076367:** »Auf dem Gebiet der bildenden Kunst muss die schöpferische Gestaltung begrifflich mit
   einem gewissen Maß an Originalität verbunden sein; hier ist eine entsprechende Werkhöhe
   erforderlich, also eine Gestalt gewordene Idee, die den Stempel der persönlichen Eigenart ihres
   Schöpfers trägt oder sich zumindest durch eine persönliche Note von anderen Erzeugnissen ähnlicher
-  Art abhebt.“ Das Modell hat dafür den Parameter `eigentuemlich`; die Schwelle selbst legt es nicht
+  Art abhebt.« Das Modell hat dafür den Parameter `eigentuemlich`; die Schwelle selbst legt es nicht
   fest.
 * **RS0076587:** Die konkrete Ausgestaltung eines menschlichen Erzeugnisses, aus der sich erst sein
   Werkcharakter ergibt, hat als Tatfrage zu behaupten und zu beweisen (bescheinigen), wer für ein

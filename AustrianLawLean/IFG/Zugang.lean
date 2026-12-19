@@ -50,10 +50,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur` zu `"IFG §6"`, `"IFG §11"`, `"IFG §4"` bei VwGH und VfGH, `"B-VG Art22a"` beim VfGH, `"IFG §6"` beim BVwG.
-* **VwGH Ro 2026/09/0007** (ECLI:AT:VWGH:2026:RO2026090007.J01), Rechtssatz: „Ein ‚Recht auf
+* **VwGH Ro 2026/09/0007** (ECLI:AT:VWGH:2026:RO2026090007.J01), Rechtssatz: »Ein ‚Recht auf
   Akteneinsicht‘ gewähren weder das Informationsfreiheitsgesetz (ungeachtet dessen § 16 IFG) noch das
   NÖ Kinder- und Jugendhilfegesetz. § 7 IFG behandelt den Antrag auf ‚Zugang zu Informationen‘
-  (Informationsbegehren); und ist ein solcher ‚Zugang zur Information‘ nach § 8 IFG zu gewähren.“ Das
+  (Informationsbegehren); und ist ein solcher ‚Zugang zur Information‘ nach § 8 IFG zu gewähren.« Das
   Modell kennt kein Recht auf Akteneinsicht: Es modelliert nur das Informationsbegehren.
 * **VwGH Ra 2026/09/0019** (ECLI:AT:VWGH:2026:RA2026090019.L06): ohne § 6-Tatbestand keine
   Informationsverweigerung (siehe `Geheimhaltung.lean`; hier `ohne_tatbestand_voller_zugang`).
@@ -79,10 +79,10 @@ Abgefragt: `ris.py judikatur` zu `"IFG §6"`, `"IFG §11"`, `"IFG §4"` bei VwGH
   `Stelle.gericht` steht für die Rechtsprechung und, nach dem Umkehrschluss der Materialien, für Geschäfte,
   die Senate oder Kommissionen erledigen. Materialien binden kein Gericht; eine Entscheidung zur
   Justizverwaltung gibt es im RIS nicht.
-* **VwGH Ra 2026/09/0032** (ECLI:AT:VWGH:2026:RA2026090032.L01), Rechtssatz: „Ein öffentliches Interesse
+* **VwGH Ra 2026/09/0032** (ECLI:AT:VWGH:2026:RA2026090032.L01), Rechtssatz: »Ein öffentliches Interesse
   an der abgefragten Information ist nach dem gemäß Art. 22a Abs. 2 B-VG jedermann eingeräumten Recht
   auf Zugang zu Informationen (Informationsbegehren nach §§ 7 ff IFG) grundsätzlich nicht
-  vorausgesetzt.“ Das Modell verlangt für den Antrag kein allgemeines Interesse (anders als für die
+  vorausgesetzt.« Das Modell verlangt für den Antrag kein allgemeines Interesse (anders als für die
   proaktive Veröffentlichung in `Pflicht.lean`).
 * **VfGH E305/2026** (ECLI:AT:VFGH:2026:E305.2026): Die Abwägung nach § 6 Abs 1 und § 13 Abs 2 IFG ist
   Sache des Verwaltungsgerichts, der VfGH prüft sie nur am Maßstab der Verfassung (Anwendung: die Abwägung

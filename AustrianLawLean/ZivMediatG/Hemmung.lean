@@ -64,10 +64,8 @@ Einlangen, Ende der Mediation = Beendigung des Verfahrens, eingetragener Mediato
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "ZivMediatG §22"` bei Justiz (0 Treffer) und `"ZivMediatG 2003 §22"` bei VwGH (1 Treffer);
-Volltextsuche „Mediator“ bei Justiz (0), VwGH (4 Rechtssätze). Zu § 22 steht im RIS nur der Rechtssatz X01 im Verfahren 2006/06/0220 (VwGH, 23. 6. 2010,
-`ECLI:AT:VWGH:2010:2006060220.X01`): »Nach dem Willen des Gesetzgebers soll lediglich ein Mediationsverfahren bei in der Liste
-eingetragenen Mediatoren die gesetzlichen Folgen des § 22 ZivMediatG 2003 (Fristenhemmung), sowie des § 320 Z. 4 ZPO und § 157 Abs. 1
-Z. 3 StPO (Recht auf Aussageverweigerung als Zeuge) nach sich tragen.« Das stützt die Voraussetzung „eingetragener Mediator“
+Volltextsuche ‚Mediator‘ bei Justiz (0), VwGH (4 Rechtssätze). Zu § 22 steht im RIS nur der Rechtssatz X01 im Verfahren 2006/06/0220 (VwGH, 23. 6. 2010,
+`ECLI:AT:VWGH:2010:2006060220.X01`): »Nach dem Willen des Gesetzgebers soll lediglich ein Mediationsverfahren bei in der Liste eingetragenen Mediatoren die gesetzlichen Folgen des § 22 ZivMediatG 2003 (Fristenhemmung), sowie des § 320 Z. 4 ZPO und § 157 Abs. 1 Z. 3 StPO (Recht auf Aussageverweigerung als Zeuge) nach sich tragen.« Das stützt die Voraussetzung »eingetragener Mediator«
 (`nicht_eingetragen_keine_hemmung`); der Satz geht über den Wortlaut des § 22 nicht hinaus. Eine Entscheidung zur Frage, wie lang
 die Frist nach der Hemmung noch läuft, oder zur „gehörigen Fortsetzung“ fand sich nicht. Zum Ende einer Verjährungsfrist auf einem freien Tag
 siehe `AStG.Verjaehrungshemmung` und `ABGB.VerjaehrungHemmung` (RS0017550).

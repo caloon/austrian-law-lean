@@ -14,7 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` für alle Dokumente des Pakets (35), jeweils 0 Treffer (das RIS führt die Schlussbestimmungen der Änderungsgesetze nicht als Norm des ABGB-Paragraphen). Stichproben mit Suchworten: siehe `UebergangAnknuepfung`; „Entmündigung Sachwalter“ ergab 3 Treffer, gelesen, keiner zum Übergang 1984; nichts übernommen. Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` für alle Dokumente des Pakets (35), jeweils 0 Treffer (das RIS führt die Schlussbestimmungen der Änderungsgesetze nicht als Norm des ABGB-Paragraphen). Stichproben mit Suchworten: siehe `UebergangAnknuepfung`; ‚Entmündigung Sachwalter‘ ergab 3 Treffer, gelesen, keiner zum Übergang 1984; nichts übernommen. Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 

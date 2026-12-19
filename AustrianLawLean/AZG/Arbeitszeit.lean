@@ -42,14 +42,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH zu § 10 AZG (114 Treffer am 4. 12. 2026).
-* **OGH RS0051431** (`ECLI:AT:OGH0002:1973:RS0051431`): „Ein Anspruch auf Überstundenbezahlung ist gegeben
+* **OGH RS0051431** (`ECLI:AT:OGH0002:1973:RS0051431`): »Ein Anspruch auf Überstundenbezahlung ist gegeben
   1.) wenn diese ausdrücklich oder schlüssig angeordnet wurden oder 2.) wenn der Dienstgeber
   Arbeitsleistungen entgegennahm, die auch bei richtiger Einteilung der Arbeit nicht in der normalen
-  Arbeitszeit erledigt werden konnten.“ (Umgesetzt als `anspruchAufUeberstundenentgelt`.)
-* **OGH RS0052428** (`ECLI:AT:OGH0002:1988:RS0052428`): „Zeitausgleich für Leistung von Überstunden oder
+  Arbeitszeit erledigt werden konnten.« (Umgesetzt als `anspruchAufUeberstundenentgelt`.)
+* **OGH RS0052428** (`ECLI:AT:OGH0002:1988:RS0052428`): »Zeitausgleich für Leistung von Überstunden oder
   Feiertagsarbeit bedarf einer Vereinbarung zwischen Arbeitgeber und Arbeitnehmer. Es ist bei Ausgleich
   mit Normalarbeitszeit nicht im Verhältnis 1 : 1 zu gewähren, sondern es sind die gesetzlichen oder
-  kollektivvertraglichen Zuschläge entsprechend zu berücksichtigen.“ (Umgesetzt als `zeitausgleichMinuten`.)
+  kollektivvertraglichen Zuschläge entsprechend zu berücksichtigen.« (Umgesetzt als `zeitausgleichMinuten`.)
 * **OGH RS0051642** (`ECLI:AT:OGH0002:1983:RS0051642`): Wurde das Wahlrecht zwischen Überstundenvergütung
   und Zeitausgleich ausgeübt, sind die Arbeitnehmer an die einmal getroffene Wahl gebunden (nicht modelliert).
 

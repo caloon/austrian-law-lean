@@ -65,7 +65,7 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
 * **RS0063021** (OGH 4 Ob 184/82 u. a., `ECLI:AT:OGH0002:1983:RS0063021`): Zeitungsunternehmung als Einheit der Mittel, die
   »ausschließlich auf die Herausgabe eines bestimmten Blattes gerichtet sind«, »weitgehend« nach der Verkehrsauffassung. Das Modell
   führt `zeitungsunternehmung` deshalb als Tatsache, die der Aufrufer nach diesem Rechtssatz entscheidet.
-* **RS0063034** (OGH 4 Ob 33/84, `ECLI:AT:OGH0002:1984:RS0063034`): Der Begriff des „aktuellen Tagesgeschehens“ sei »nur im Sinn
+* **RS0063034** (OGH 4 Ob 33/84, `ECLI:AT:OGH0002:1984:RS0063034`): Der Begriff des »aktuellen Tagesgeschehens« sei »nur im Sinn
   eines bloßen Aktualitätsbezuges des Inhaltes der Berichterstattung zu verstehen und darf daher nicht eng ausgelegt werden« (zu
   Abs 2): Maßstab für die Wertung `aktuellesTagesgeschehen`.
 * **RS0063016** (OGH 4 Ob 152/57 u. a.): Das JournG findet auf fest besoldete, hauptberuflich tätige Mitarbeiter von reinen

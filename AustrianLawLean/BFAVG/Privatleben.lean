@@ -37,41 +37,36 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BFA-VG §9" --gericht Vwgh --text` und `ris.py judikatur "FPG 2005 §46a" --gericht Vwgh --text` (je die ersten zehn Rechtssätze).
-* **VwGH Ra 2022/17/0201 (ECLI:AT:VWGH:2025:RA2022170201.L02, Stammrechtssatz):** „Wurde gemäß § 9 Abs. 3 BFA-VG 2014 die dauerhafte Unzulässigkeit der
+* **VwGH Ra 2022/17/0201 (ECLI:AT:VWGH:2025:RA2022170201.L02, Stammrechtssatz):** »Wurde gemäß § 9 Abs. 3 BFA-VG 2014 die dauerhafte Unzulässigkeit der
   Rückkehrentscheidung gemäß § 52 FrPolG 2005 festgestellt, ist ein Aufenthaltstitel nach § 55 AsylG 2005 zu erteilen (VwGH 12.11.2015, Ra 2015/21/0101). Wurde hingegen nur die vorübergehende Unzulässigkeit der
-  Rückkehrentscheidung festgestellt, weil zu erwarten ist, dass jene Gründe, auf denen die ansonsten drohende Verletzung des Privat- und Familienlebens beruht, in absehbarer Zeit wegfallen werden, ist der Aufenthalt des Fremden im Bundesgebiet für den entsprechenden Zeitraum gemäß § 46a Abs. 1 Z 4 FrPolG 2005 geduldet (VwGH 28.4.2015, Ra 2014/18/0146).“
+  Rückkehrentscheidung festgestellt, weil zu erwarten ist, dass jene Gründe, auf denen die ansonsten drohende Verletzung des Privat- und Familienlebens beruht, in absehbarer Zeit wegfallen werden, ist der Aufenthalt des Fremden im Bundesgebiet für den entsprechenden Zeitraum gemäß § 46a Abs. 1 Z 4 FrPolG 2005 geduldet (VwGH 28.4.2015, Ra 2014/18/0146).«
   Das Modell trägt das als `folge` ein.
-* **VwGH Ra 2026/20/0426 (ECLI:AT:VWGH:2026:RA2026200426.L01, Stammrechtssatz):** „Wenn eine Interessenabwägung im Sinn des Art. 8 MRK ein Überwiegen der privaten oder familiären Interessen des Fremden gegenüber dem öffentlichen Interesse an einer Aufenthaltsbeendigung ergibt, hat eine
-  Rückkehrentscheidung zu unterbleiben; zugleich ist in einem solchen Fall auszusprechen, ob die Erlassung einer Rückkehrentscheidung nur vorübergehend oder auf Dauer unzulässig ist.“ Im Weiteren sagt derselbe Rechtssatz, dass die Erteilung eines Titels nach § 55 AsylG 2005 bei dauernder Unzulässigkeit „von Amts wegen ‚zu prüfen‘“ ist. Das Modell nennt die Folge deshalb `titelNachAsylG55Pruefen` und nicht „Titel erteilt“.
-* **VwGH Ra 2023/17/0076 (ECLI:AT:VWGH:2026:RA2023170076.L02, Stammrechtssatz):** „Dem Umstand, dass der Aufenthaltsstatus des Fremden ein unsicherer war, kommt zwar Bedeutung zu, er hat aber nicht zur Konsequenz, dass der während unsicheren Aufenthaltes
-  erlangten Integration überhaupt kein Gewicht beizumessen ist“. Die Abwägung nach Abs 2 bleibt im Modell ein Parameter (`Abwaegung.dringendGeboten`).
+* **VwGH Ra 2026/20/0426 (ECLI:AT:VWGH:2026:RA2026200426.L01, Stammrechtssatz):** »Wenn eine Interessenabwägung im Sinn des Art. 8 MRK ein Überwiegen der privaten oder familiären Interessen des Fremden gegenüber dem öffentlichen Interesse an einer Aufenthaltsbeendigung ergibt, hat eine Rückkehrentscheidung zu unterbleiben; zugleich ist in einem solchen Fall auszusprechen, ob die Erlassung einer Rückkehrentscheidung nur vorübergehend oder auf Dauer unzulässig ist.« Im Weiteren sagt derselbe Rechtssatz, dass die Erteilung eines Titels nach § 55 AsylG 2005 bei dauernder Unzulässigkeit »von Amts wegen ‚zu prüfen‘« ist. Das Modell nennt die Folge deshalb `titelNachAsylG55Pruefen` und nicht „Titel erteilt“.
+* **VwGH Ra 2023/17/0076 (ECLI:AT:VWGH:2026:RA2023170076.L02, Stammrechtssatz):** »Dem Umstand, dass der Aufenthaltsstatus des Fremden ein unsicherer war, kommt zwar Bedeutung zu, er hat aber nicht zur Konsequenz, dass der während unsicheren Aufenthaltes
+  erlangten Integration überhaupt kein Gewicht beizumessen ist«. Die Abwägung nach Abs 2 bleibt im Modell ein Parameter (`Abwaegung.dringendGeboten`).
 
 Am 10. Dezember 2026 zusätzlich gesichtet (VwGH Ra 2023/22/0017 vom 17. 11. 2026, zu §§ 11 und 21 NAG, und Ra 2024/22/0067 vom
 4. 11. 2026; die Rechtssätze verweisen auf Stammrechtssätze). Sie betreffen die Abwägung nach Abs 1 und 2, die im Modell Parameter ist;
 am Modell ändert sich nichts:
-* **Aufenthaltsdauer** (ECLI:AT:VWGH:2026:RA2023220017.L05, zu Abs 2 Z 1): „Einer Aufenthaltsdauer von weniger als fünf Jahren kommt für sich
-  betrachtet noch keine maßgebliche Bedeutung für die durchzuführende Interessenabwägung zu“; auch kann „nicht gesagt werden“, dass
-  „bei Unterschreiten einer bestimmten Mindestdauer des Aufenthalts in Österreich jedenfalls von einem deutlichen Überwiegen der öffentlichen
-  Interessen an der Beendigung des Aufenthalts im Bundesgebiet gegenüber den gegenteiligen privaten Interessen auszugehen ist“. Die Fristen
+* **Aufenthaltsdauer** (ECLI:AT:VWGH:2026:RA2023220017.L05, zu Abs 2 Z 1): »Einer Aufenthaltsdauer von weniger als fünf Jahren kommt für sich betrachtet noch keine maßgebliche Bedeutung für die durchzuführende Interessenabwägung zu«; auch kann „nicht gesagt werden“, dass »bei Unterschreiten einer bestimmten Mindestdauer des Aufenthalts in Österreich jedenfalls von einem deutlichen Überwiegen der öffentlichen
+  Interessen an der Beendigung des Aufenthalts im Bundesgebiet gegenüber den gegenteiligen privaten Interessen auszugehen ist«. Die Fristen
   des Modells (60 und 96 Monate, `sperre`) sind die gesetzlichen Sperren des Abs 5 und 6, keine Schwelle der Abwägung; `Sperre.keine`
   sagt nur, dass Abs 5 und 6 nicht entgegenstehen, und das Modell schließt aus einer kürzeren Niederlassung nichts auf die Zulässigkeit.
-* **Unterbrechung** (ECLI:AT:VWGH:2026:RA2023220017.L06): „Bei einer mehrjährigen Unterbrechung des Inlandsaufenthalts ist nicht (mehr) von
+* **Unterbrechung** (ECLI:AT:VWGH:2026:RA2023220017.L06): »Bei einer mehrjährigen Unterbrechung des Inlandsaufenthalts ist nicht (mehr) von
   einer vergleichbaren ‚Verdichtung‘ der persönlichen Interessen an einem Verbleib in Österreich auszugehen, wie bei einem durchgehenden
-  langjährigen Aufenthalt“. Abs 5 und 6 verlangen „ununterbrochen“; das Modell zählt nur die Monate ununterbrochener Niederlassung
+  langjährigen Aufenthalt«. Abs 5 und 6 verlangen „ununterbrochen“; das Modell zählt nur die Monate ununterbrochener Niederlassung
   (`Niedergelassen.monate`).
-* **Trennung der Ehepartner** (ECLI:AT:VWGH:2026:RA2023220017.L08): „Eine Trennung der Ehepartner ist nur dann gerechtfertigt, wenn dem
-  öffentlichen Interesse an der Vornahme einer aufenthaltsbeendenden Maßnahme ein sehr großes Gewicht beizumessen ist, wie etwa bei
-  Straffälligkeit des Fremden“ […] „oder bei einer von Anfang an beabsichtigten Umgehung der Regelungen über eine geordnete Zuwanderung
-  und den ‚Familiennachzug‘“. Wertung im Einzelfall (Parameter `Abwaegung.dringendGeboten`).
-* **Zurückliegende Verurteilungen** (ECLI:AT:VWGH:2026:RA2023220017.L09, zu Abs 2 Z 6 und 7): „Unabhängig von einer allfälligen Tilgung ist die
+* **Trennung der Ehepartner** (ECLI:AT:VWGH:2026:RA2023220017.L08): »Eine Trennung der Ehepartner ist nur dann gerechtfertigt, wenn dem öffentlichen Interesse an der Vornahme einer aufenthaltsbeendenden Maßnahme ein sehr großes Gewicht beizumessen ist, wie etwa bei Straffälligkeit des Fremden« […] »oder bei einer von Anfang an beabsichtigten Umgehung der Regelungen über eine geordnete Zuwanderung
+  und den ‚Familiennachzug‘«. Wertung im Einzelfall (Parameter `Abwaegung.dringendGeboten`).
+* **Zurückliegende Verurteilungen** (ECLI:AT:VWGH:2026:RA2023220017.L09, zu Abs 2 Z 6 und 7): »Unabhängig von einer allfälligen Tilgung ist die
   Berücksichtigung auch länger zurückliegender Verurteilungen bzw. des zugrunde liegenden strafbaren Verhaltens bei der Beurteilung der
   Gesamtpersönlichkeit des Fremden nicht zu beanstanden, da gemäß § 9 Abs. 2 Z 6 BFA-VG die Frage der strafgerichtlichen Unbescholtenheit
   für die Beurteilung des Privat- und Familienlebens heranzuziehen ist, ohne dass das Gesetz insofern für das zeitliche Zurückliegen
-  (allfälliger Verurteilungen bzw. des zugrunde liegenden strafbaren Verhaltens) eine Grenze setzt“. Die Tilgung wirkt also unterschiedlich:
+  (allfälliger Verurteilungen bzw. des zugrunde liegenden strafbaren Verhaltens) eine Grenze setzt«. Die Tilgung wirkt also unterschiedlich:
   In Abs 6 Satz 2 ordnet das Gesetz § 73 StGB an (Parameter `Niedergelassen.voraussetzungenAbs53Abs3`, siehe „Nicht modelliert“); in der
   Abwägung nach Abs 2 Z 6 ist sie nach diesem Rechtssatz keine Grenze. Das Modell rechnet die Abwägung nicht und ändert sich nicht.
-* **Gefährdungsprognose** (Ra 2024/22/0067, ECLI:AT:VWGH:2026:RA2024220067.L01, im RIS auch unter § 9 BFA-VG): „Die damit erforderliche, auf
-  den konkreten Fall abstellende individuelle Prognosebeurteilung ist jeweils anhand der Umstände des Einzelfalles vorzunehmen“; siehe
+* **Gefährdungsprognose** (Ra 2024/22/0067, ECLI:AT:VWGH:2026:RA2024220067.L01, im RIS auch unter § 9 BFA-VG): »Die damit erforderliche, auf
+  den konkreten Fall abstellende individuelle Prognosebeurteilung ist jeweils anhand der Umstände des Einzelfalles vorzunehmen«; siehe
   `FPG.Rueckkehr` und `NAG.Voraussetzungen`.
 
 ## Modellannahmen (Lesart)

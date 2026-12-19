@@ -51,32 +51,27 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ABGB §179" --gericht Justiz` und (am 14. 12. 2026, Issue #687) `ris.py judikatur "ABGB §187" --gericht Justiz --anzahl 10 --text` (22 Treffer).
-* **OGH RS0130248** (ECLI:AT:OGH0002:2015:RS0130248, ABGB §§ 179, 180), im Wortlaut: „Die beiderseitige
+* **OGH RS0130248** (ECLI:AT:OGH0002:2015:RS0130248, ABGB §§ 179, 180), im Wortlaut: »Die beiderseitige
   Obsorge setzt eine Beteiligung beider Eltern an der Betreuung des Kindes voraus. Entscheidend ist
   daher, ob beide Elternteile bereit und in der Lage sind, an der Erfüllung der mit der Obsorge
-  verbundenen Aufgaben mitzuwirken.“
-* **OGH RS0130247** (ECLI:AT:OGH0002:2015:RS0130247), im Wortlaut: „Nach der neuen Rechtslage ist für die
-  Obsorgeregelung ausschließlich das Kindeswohl maßgeblich.“
-* **OGH RS0047754** (5 Ob 113/74 bis 4 Ob 4/25d, ECLI:AT:OGH0002:1974:RS0047754, ABGB idF KindNamRÄG 2013
-  § 187), im Wortlaut: „Das Recht auf persönlichen Verkehr zwischen Eltern und Kindern ist ein allgemein
+  verbundenen Aufgaben mitzuwirken.«
+* **OGH RS0130247** (ECLI:AT:OGH0002:2015:RS0130247), im Wortlaut: »Nach der neuen Rechtslage ist für die
+  Obsorgeregelung ausschließlich das Kindeswohl maßgeblich.«
+* **OGH RS0047754** (5 Ob 113/74 bis 4 Ob 4/25d, ECLI:AT:OGH0002:1974:RS0047754, ABGB idF KindNamRÄG 2013 § 187), im Wortlaut: »Das Recht auf persönlichen Verkehr zwischen Eltern und Kindern ist ein allgemein
   anzuerkennendes Menschenrecht. Darüber hinaus ist aber ein Mindestmaß persönlicher Beziehungen eines
   Kindes zu beiden Elternteilen höchst erwünscht und wird im Dienst der gesunden Entwicklung des Kindes
   allgemein gefordert. Den Eltern steht das Recht auf persönlichen Verkehr nur insoweit nicht zu, als die
-  Ausübung des Rechtes das Wohl des Kindes gefährdet.“
-* **OGH RS0047958** (7 Ob 112/67 bis 4 Ob 114/26g, ECLI:AT:OGH0002:1967:RS0047958, ABGB idF KindNamRÄG 2013
-  § 187), im Wortlaut: „Für die Regelung des Besuchsrechtes ist allein das Wohl des Kindes ausschlaggebend.“
-* **OGH RS0048068** (5 Ob 668/82 bis 3 Ob 51/25h, ECLI:AT:OGH0002:1982:RS0048068, ABGB idF KindNamRÄG 2013
-  § 187), im Wortlaut: „Das Recht auf persönlichen Verkehr hat im Konfliktsfall gegenüber dem Wohl des
+  Ausübung des Rechtes das Wohl des Kindes gefährdet.«
+* **OGH RS0047958** (7 Ob 112/67 bis 4 Ob 114/26g, ECLI:AT:OGH0002:1967:RS0047958, ABGB idF KindNamRÄG 2013 § 187), im Wortlaut: »Für die Regelung des Besuchsrechtes ist allein das Wohl des Kindes ausschlaggebend.«
+* **OGH RS0048068** (5 Ob 668/82 bis 3 Ob 51/25h, ECLI:AT:OGH0002:1982:RS0048068, ABGB idF KindNamRÄG 2013 § 187), im Wortlaut: »Das Recht auf persönlichen Verkehr hat im Konfliktsfall gegenüber dem Wohl des
   Kindes zurückzustehen. Der Konflikt muss jedoch in seinen nachteiligen Auswirkungen auf das Kind jenes
   Maß überschreiten, das als natürliche Folge der Zerrüttung des Familienbandes durch die Trennung der
-  Eltern in Kauf genommen werden muss.“
-* **OGH RS0047981** (5 Ob 574/88 bis 4 Ob 104/26m, ECLI:AT:OGH0002:1988:RS0047981, ABGB idF KindNamRÄG 2013
-  § 187), im Wortlaut: „Es ist nicht sinnvoll, einen mündigen Minderjährigen zur Aufnahme des persönlichen
+  Eltern in Kauf genommen werden muss.«
+* **OGH RS0047981** (5 Ob 574/88 bis 4 Ob 104/26m, ECLI:AT:OGH0002:1988:RS0047981, ABGB idF KindNamRÄG 2013 § 187), im Wortlaut: »Es ist nicht sinnvoll, einen mündigen Minderjährigen zur Aufnahme des persönlichen
   Verkehrs zu zwingen, weil dadurch seine ablehnende Haltung noch vertieft und verstärkt würde (so schon
-  7 Ob 617/87).“
-* **OGH RS0133550** (3 Ob 217/20p, 25. 2. 2021, ECLI:AT:OGH0002:2021:RS0133550, ABGB §§ 186, 187), im
-  Wortlaut: „Liegen an einem bestimmten Ort konkrete Umstände vor, die eine Gefährdung der psychischen oder
-  physischen Integrität des Kindes besorgen lassen, kann die Kontaktausübung örtlich beschränkt werden.“
+  7 Ob 617/87).«
+* **OGH RS0133550** (3 Ob 217/20p, 25. 2. 2021, ECLI:AT:OGH0002:2021:RS0133550, ABGB §§ 186, 187), im Wortlaut: »Liegen an einem bestimmten Ort konkrete Umstände vor, die eine Gefährdung der psychischen oder
+  physischen Integrität des Kindes besorgen lassen, kann die Kontaktausübung örtlich beschränkt werden.«
 Diese Rechtssätze betreffen die **gerichtliche Anordnung** der Obsorge und die Ausgestaltung bzw.
 Einschränkung der persönlichen Kontakte und sind hier nur Quelle: Das Modul rechnet mit dem Wortlaut;
 ob das Gericht die beiderseitige Obsorge anordnet oder Kontakte nach dem Kindeswohl (§ 138) einschränkt,

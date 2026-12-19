@@ -56,68 +56,45 @@ steht; Folgerungen sind als **Anwendung** gekennzeichnet.
   grundsätzlich als Verbrauchervertrag im Sinne der Artikel 13 bis 15 EuGVÜ anzusehen“; Rn 51: das
   Gericht prüft dann, ob der Verbraucher bei der anderen Partei durch sein Verhalten „den Eindruck
   erweckt hat, dass er zu beruflich‑gewerblichen Zwecken handelte“.
-* **OGH 7 Ob 94/14w, 18. 2. 2015** („Fertigparkett“; `ECLI:AT:OGH0002:2015:0070OB00094.14W.0218.000`),
-  Pkt 1.2: „Nach der Rechtsprechung des EuGH (zur Auslegung des Art 13 Abs 1 EuGVÜ) ist bei gemischter
-  privater und gewerblicher Tätigkeit ein Geschäft nur dann als Verbrauchergeschäft anzusehen, wenn der
-  berufliche Zweck so nebensächlich ist, dass er im Gesamtzusammenhang nur eine ganz untergeordnete
-  Rolle spielt“; „Dies steht im Einklang mit der Wertung des österreichischen Gesetzgebers, wonach
-  gemäß § 344 UGB von einem Unternehmer vorgenommene Rechtsgeschäfte im Zweifel als zum Betrieb seines
-  Unternehmens gehörig gelten.“ Zum Sachverhalt (Versicherungsmakler, Fertigparkett in drei Räumen,
-  einer davon sein Arbeitszimmer): „Damit ist keinesfalls davon auszugehen, dass der
-  beruflich-gewerbliche Zweck des Parkettankaufs, [...] ganz untergeordnet ist.“ Entschieden wurde
+* **OGH 7 Ob 94/14w, 18. 2. 2015** („Fertigparkett“; `ECLI:AT:OGH0002:2015:0070OB00094.14W.0218.000`), Pkt 1.2: »Nach der Rechtsprechung des EuGH (zur Auslegung des Art 13 Abs 1 EuGVÜ) ist bei gemischter privater und gewerblicher Tätigkeit ein Geschäft nur dann als Verbrauchergeschäft anzusehen, wenn der berufliche Zweck so nebensächlich ist, dass er im Gesamtzusammenhang nur eine ganz untergeordnete Rolle spielt«; »Dies steht im Einklang mit der Wertung des österreichischen Gesetzgebers, wonach gemäß § 344 UGB von einem Unternehmer vorgenommene Rechtsgeschäfte im Zweifel als zum Betrieb seines Unternehmens gehörig gelten.« Zum Sachverhalt (Versicherungsmakler, Fertigparkett in drei Räumen, einer davon sein Arbeitszimmer): »Damit ist keinesfalls davon auszugehen, dass der
+  beruflich-gewerbliche Zweck des Parkettankaufs, [...] ganz untergeordnet ist.« Entschieden wurde
   daran nur, ob die richtlinienkonforme Auslegung des § 932 ABGB für den Kläger beansprucht werden kann
   (Pkt 1.3: nein). Der OGH stellte keine Vorlagefrage.
-* **OGH RS0065326** (zu § 1 Abs 1 Z 1 KSchG und § 344 UGB, jüngste Entscheidung im Rechtssatz
-  8 Ob 46/17y vom 25. 10. 2017): „Geschäfte, die ein Unternehmer abschließt, gelten im Zweifel als zum
-  Betrieb seines Unternehmens gehörig.“ Beisatz T2 (seit 5 Ob 113/09t vom 24. 11. 2009; 6 Ob 93/12p;
-  7 Ob 94/14w; 8 Ob 46/17y): „Ist eine Zuordnung zum Unternehmen nicht eindeutig herstellbar oder liegt ein
-  Geschäft sowohl im privaten als auch im Unternehmensinteresse, kommt § 344 UGB zum Tragen“. Beisatz T3:
-  das Gruber-Kriterium („ganz untergeordnete Rolle“). Beisatz T5: Ob der berufliche Zweck „tatsächlich nur
+* **OGH RS0065326** (zu § 1 Abs 1 Z 1 KSchG und § 344 UGB, jüngste Entscheidung im Rechtssatz 8 Ob 46/17y vom 25. 10. 2017): »Geschäfte, die ein Unternehmer abschließt, gelten im Zweifel als zum Betrieb seines Unternehmens gehörig.« Beisatz T2 (seit 5 Ob 113/09t vom 24. 11. 2009; 6 Ob 93/12p; 7 Ob 94/14w; 8 Ob 46/17y) (`ECLI:AT:OGH0002:2009:0050OB00113.09T.1124.000`): »Ist eine Zuordnung zum Unternehmen nicht eindeutig herstellbar oder liegt ein Geschäft sowohl im privaten als auch im Unternehmensinteresse, kommt § 344 UGB zum Tragen«. Beisatz T3: das Gruber-Kriterium („ganz untergeordnete Rolle“). Beisatz T5: Ob der berufliche Zweck „tatsächlich nur
   eine ganz untergeordnete Rolle spielt, hängt ausschließlich von den Umständen des Einzelfalls ab“.
 * **OGH 5 Ob 113/09t, 24. 11. 2009** (Reparatur eines Oldtimer-Pkw durch einen Architekten, der ihn auch
-  beruflich nutzte; kein Kauf, kein Zweckanteil festgestellt; entscheidend war, dass „gänzlich oder doch fast
-  ausschließlich“ private Verwendung nicht einmal behauptet wurde): Zu den Hilfs- und Nebengeschäften eines Unternehmers zählt
-  „auch ein für Unternehmenszwecke eines Freiberuflers verwendetes Kraftfahrzeug“.
-* **OGH RS0062319** (zu § 344 UGB): „Die Vermutung des § 344 Abs 1 HGB wird nur dadurch widerlegt, dass
+  beruflich nutzte; kein Kauf, kein Zweckanteil festgestellt; entscheidend war, dass »gänzlich oder doch fast
+  ausschließlich« private Verwendung nicht einmal behauptet wurde): Zu den Hilfs- und Nebengeschäften eines Unternehmers zählt
+  »auch ein für Unternehmenszwecke eines Freiberuflers verwendetes Kraftfahrzeug«.
+* **OGH RS0062319** (zu § 344 UGB): »Die Vermutung des § 344 Abs 1 HGB wird nur dadurch widerlegt, dass
   nachgewiesen wird, dass das Geschäft nach objektiven Kriterien (Verkehrsauffassung) ein Privatgeschäft
-  war, und dass dieser private Charakter dem Kontrahenten auch erkennbar war.“
-* **OGH RS0115515** (zu § 1 Abs 1 Z 2 KSchG, § 30b KSchG; 4 Ob 135/01h, 7 Ob 190/12k, 4 Ob 121/19a): „Gehört
-  ein Geschäft nämlich teils zur privaten, teils zur unternehmerischen Sphäre, so ist es zur Gänze als
-  Unternehmensgeschäft zu werten.“ **OGH 4 Ob 121/19a, 24. 9. 2019**, Pkt 2 (zwei Geräte, eines für den
-  Vater privat): „Gehört aber ein Geschäft teils zur privaten, teils zur unternehmerischen Sphäre, so
-  ist es zur Gänze als Unternehmensgeschäft zu werten (RS0115515; vgl RS0065380, RS0112255 [T2]).“
-* **OGH RS0065380** (zu § 1 Abs 2 KSchG): Wer nicht als Unternehmer auftritt, ist prima facie als
-  Verbraucher anzusehen; wenn der klagende Unternehmer die selbständige Tätigkeit des Vertragspartners nachweist, hat dieser (der sich auf die Verbrauchereigenschaft beruft) zu beweisen,
-  „dass das konkrete Geschäft nicht beim Betrieb seines Unternehmens, sondern im Bereich der
+  war, und dass dieser private Charakter dem Kontrahenten auch erkennbar war.«
+* **OGH RS0115515** (zu § 1 Abs 1 Z 2 KSchG, § 30b KSchG; 4 Ob 135/01h, 7 Ob 190/12k, 4 Ob 121/19a): »Gehört ein Geschäft nämlich teils zur privaten, teils zur unternehmerischen Sphäre, so ist es zur Gänze als Unternehmensgeschäft zu werten.« **OGH 4 Ob 121/19a, 24. 9. 2019**, Pkt 2 (zwei Geräte, eines für den Vater privat) (`ECLI:AT:OGH0002:2019:E126463`): »Gehört aber ein Geschäft teils zur privaten, teils zur unternehmerischen Sphäre, so
+  ist es zur Gänze als Unternehmensgeschäft zu werten (RS0115515; vgl RS0065380, RS0112255 [T2]).«
+* **OGH RS0065380** (zu § 1 Abs 2 KSchG): Wer nicht als Unternehmer auftritt, ist prima facie als Verbraucher anzusehen; wenn der klagende Unternehmer die selbständige Tätigkeit des Vertragspartners nachweist, hat dieser (der sich auf die Verbrauchereigenschaft beruft) zu beweisen, »dass das konkrete Geschäft nicht beim Betrieb seines Unternehmens, sondern im Bereich der
   Privatsphäre abgeschlossen worden ist, weil gleich der Vermutung des § 344 HGB davon ausgegangene
   werden darf, dass jedes Geschäft eines Unternehmers im Zweifel im Unternehmensbereich abgeschlossen
-  wird.“
+  wird.«
 * **OGH 6 Ob 119/21z, 22. 12. 2021** (Verbrauchergerichtsstand, Art 17 EuGVVO; ebenso 6 Ob 146/21w,
-  8 Ob 71/21f, 5 Ob 223/21m): Das Gruber-Kriterium gilt unverändert; „Ein non liquet geht nach der
-  Rechtsprechung des EuGH zu Lasten des Vertragspartners des Verbrauchers“; „Ausgehend von einem
+  8 Ob 71/21f, 5 Ob 223/21m): Das Gruber-Kriterium gilt unverändert; »Ein non liquet geht nach der
+  Rechtsprechung des EuGH zu Lasten des Vertragspartners des Verbrauchers«; »Ausgehend von einem
   einheitlichen Rechtsverhältnis kommt eine kompetenzrechtliche Aufteilung in einen unter das
   allgemeine Zuständigkeitsrecht fallenden und einen unter den Verbrauchergerichtsstand zu
-  subsumierenden Teil nicht in Betracht“.
+  subsumierenden Teil nicht in Betracht«.
 * **EuGH C-570/21, 8. 6. 2023** (Klausel-RL 93/13/EWG, Kreditvertrag mit doppeltem Zweck; Wortlaut und
   Folgerungen bei der Spannung zur Verbraucherrechte-RL): Verbraucher auch bei teils beruflichem Zweck, wenn dieser „nicht überwiegt“;
   Gruber (Gerichtsstand) nicht übertragbar (Rn 51).
-* **OGH 9 Ob 20/26w, 18. 3. 2026** (Verbandsklage, Strombezugsverträge von Prosumern; im Rechtssatz RS0065380 geführt):
-  Rn 13: „Maßgeblich ist letztlich, dass sich eine selbständige wirtschaftliche Tätigkeit in Bezug auf das konkrete Rechtsgeschäft als
-  unternehmerisch darstellt“ (RS0065309). Es geht um die Unternehmereigenschaft der Kunden (§ 1 Abs 2 KSchG), nicht um die
+* **OGH 9 Ob 20/26w, 18. 3. 2026** (Verbandsklage, Strombezugsverträge von Prosumern; im Rechtssatz RS0065380 geführt): Rn 13 (`ECLI:AT:OGH0002:1982:RS0065309`): »Maßgeblich ist nur, dass sich eine selbständige wirtschaftliche Tätigkeit in Bezug auf das konkrete Rechtsgeschäft als unternehmerisch darstellt« (RS0065309). Es geht um die Unternehmereigenschaft der Kunden (§ 1 Abs 2 KSchG), nicht um die
   Zuordnung eines Geschäfts mit gemischtem Zweck; zu Gruber oder zur Gänze schweigt die Entscheidung.
-* **OGH RS0129424** (zu § 932 Abs 2 ABGB; 9 Ob 64/13x, 7 Ob 94/14w, 3 Ob 213/15t, 1 Ob 209/16s,
-  5 Ob 118/21w, 3 Ob 200/25w, 9 Ob 9/26b): Die „richtlinienkonforme Auslegung des § 932 Abs 2 ABGB ist auf Verträge zwischen
-  Unternehmern und Verbrauchern (§ 1 KschG) beschränkt“ („gespaltene Auslegung“: das ist etwas anderes
+* **OGH RS0129424** (zu § 932 Abs 2 ABGB; 9 Ob 64/13x, 7 Ob 94/14w, 3 Ob 213/15t, 1 Ob 209/16s, 5 Ob 118/21w, 3 Ob 200/25w, 9 Ob 9/26b): Die »richtlinienkonforme Auslegung des § 932 Abs 2 ABGB ist auf Verträge zwischen
+  Unternehmern und Verbrauchern (§ 1 KschG) beschränkt« („gespaltene Auslegung“: das ist etwas anderes
   als die Aufspaltung eines Vertrags nach Zwecken).
 
 **Ob der OGH seit 2015 dabei geblieben ist:** Soweit die genannten Abfragen reichen, hat der OGH bis
 Dezember 2026 weder das Überwiegen als Maßstab für § 1 KSchG übernommen noch das Gruber-Kriterium für
 das Verbrauchergeschäft aufgegeben noch sich mit der Gegenansicht auseinandergesetzt. Er bleibt bei
 (a) dem Gruber-Kriterium im Gerichtsstand (6 Ob 119/21z und die drei Parallelentscheidungen vom
-November und Dezember 2021), (b) § 344 UGB beim materiellen Verbrauchergeschäft (jüngste im Rechtssatz RS0065326 geführte
-Entscheidung 8 Ob 46/17y, 2017; sie betrifft eine GmbH & Co KG, wiederholt nur § 344 UGB [Beisatz T2] und nennt Gruber nicht; das
-Gruber-Kriterium [Beisatz T3] tragen im Rechtssatz nur 5 Ob 113/09t und 6 Ob 238/10h, im Entscheidungstext wendet es zuletzt
-7 Ob 94/14w an, 2015) und (c) dem Satz „zur Gänze als
+November und Dezember 2021), (b) § 344 UGB beim materiellen Verbrauchergeschäft (jüngste im Rechtssatz RS0065326 geführte Entscheidung 8 Ob 46/17y, 2017; sie betrifft eine GmbH & Co KG, wiederholt nur § 344 UGB [Beisatz T2] und nennt Gruber nicht; das Gruber-Kriterium [Beisatz T3] tragen im Rechtssatz nur 5 Ob 113/09t und 6 Ob 238/10h, im Entscheidungstext wendet es zuletzt 7 Ob 94/14w an, 2015) und (c) dem Satz „zur Gänze als
 Unternehmensgeschäft“ (4 Ob 121/19a, 2019). Eine Entscheidung, die die Frage ausdrücklich unter
 Hinweis auf Erwägungsgrund 17 der Verbraucherrechte-RL behandelt, wurde nicht gefunden (Suche nach
 „Erwägungsgrund 17“, „Überwiegensregel“, „Dual-use“; die Suche ist keine Vollständigkeitsgarantie).

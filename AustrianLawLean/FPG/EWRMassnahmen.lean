@@ -26,10 +26,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FPG 2005 §67" --gericht Vwgh --text` (die ersten zehn Rechtssätze).
-* **VwGH Ra 2026/21/0098 (ECLI:AT:VWGH:2026:RA2026210098.L01, Stammrechtssatz):** „Für die Frage, ob ein Aufenthaltsverbot erlassen werden darf, ist vom VwG auf den Zeitpunkt seiner Durchsetzbarkeit abzustellen“; „Gemäß § 70 Abs. 1 zweiter Satz FrPolG 2005 ist der Eintritt der Durchsetzbarkeit eines Aufenthaltsverbotes aber für die Dauer eines Freiheitsentzuges aufgeschoben, auf den wegen einer mit Strafe bedrohten
-  Handlung erkannt wurde.“ Das Modell trägt den zweiten Satz als `durchsetzbarAb` ein.
+* **VwGH Ra 2026/21/0098 (ECLI:AT:VWGH:2026:RA2026210098.L01, Stammrechtssatz):** »Für die Frage, ob ein Aufenthaltsverbot erlassen werden darf, ist vom VwG auf den Zeitpunkt seiner Durchsetzbarkeit abzustellen«; »Gemäß § 70 Abs. 1 zweiter Satz FrPolG 2005 ist der Eintritt der Durchsetzbarkeit eines Aufenthaltsverbotes aber für die Dauer eines Freiheitsentzuges aufgeschoben, auf den wegen einer mit Strafe bedrohten
+  Handlung erkannt wurde.« Das Modell trägt den zweiten Satz als `durchsetzbarAb` ein.
 * **VwGH Ra 2024/21/0143 (ECLI:AT:VWGH:2026:RA2024210143.L01):** Es ist zulässig, ein Verhalten, das noch nicht zu einer Bestrafung geführt hat, selbständig zu prüfen. Das Modell: Die Gefahr ist Parameter (`einfacheGefahr`), nicht an Verurteilungen geknüpft.
-* **VwGH Ra 2026/21/0045 (ECLI:AT:VWGH:2026:RA2026210045.L03, Stammrechtssatz):** „Eine Abänderung der verhängten Rückkehrentscheidung und des Einreiseverbotes in eine Ausweisung (bzw. ein Aufenthaltsverbot) kommt nicht in Betracht“ (keine „Austauschbarkeit“): Das Modell trennt deshalb `FPG.Rueckkehr` und `FPG.EWRMassnahmen`.
+* **VwGH Ra 2026/21/0045 (ECLI:AT:VWGH:2026:RA2026210045.L03, Stammrechtssatz):** »Eine Abänderung der verhängten Rückkehrentscheidung und des Einreiseverbotes in eine Ausweisung (bzw. ein Aufenthaltsverbot) kommt nicht in Betracht« (keine „Austauschbarkeit“): Das Modell trennt deshalb `FPG.Rueckkehr` und `FPG.EWRMassnahmen`.
 
 ## Modellannahmen (Lesart)
 

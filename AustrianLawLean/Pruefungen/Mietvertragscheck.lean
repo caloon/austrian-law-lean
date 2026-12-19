@@ -109,13 +109,13 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
 
 ## Rechtsprechung (OGH-Rechtssätze, im RIS gelesen)
 
-* **RS0069983** (5Ob72/87; RS vom 17. 4. 2007): „Die Überwälzung der zur Erhaltung des Mietgegenstandes
-  erforderlichen Kosten auf den Mieter fällt unter das Verbot des § 27 Abs 1 Z 1 MRG.“
+* **RS0069983** (5Ob72/87; RS vom 17. 4. 2007): »Die Überwälzung der zur Erhaltung des Mietgegenstandes
+  erforderlichen Kosten auf den Mieter fällt unter das Verbot des § 27 Abs 1 Z 1 MRG.«
 * **RS0134671** (5Ob51/23w, 11. 1. 2024): Die Erhaltungspflicht nach § 3 Abs 2 Z 2a MRG ist weit auszulegen
   und erfasst alle der Wärme- und Warmwasserversorgung dienenden Einrichtungen (Therme).
 * **RS0126571** (2Ob73/10i): generelle Überwälzung von Erhaltungspflichten in Formblättern ohne Äquivalent
   ist gröblich benachteiligend und nichtig.
-* **RS0069690** (5Ob1/84): „Die Aufzählung der Betriebskosten in § 21 Abs 1 MRG ist taxativ.“ **RS0117358**
+* **RS0069690** (5Ob1/84): »Die Aufzählung der Betriebskosten in § 21 Abs 1 MRG ist taxativ.« **RS0117358**
   (5Ob49/02w, 3. 12. 2002): Eine „Reparaturrücklage“ findet im Betriebskostenkatalog keine Deckung.
 * **RS0112440** (5Ob224/99y): Vertragserrichtungskosten, die der Vermieter auf den Mieter überwälzt, können
   zurückgefordert werden.
@@ -148,8 +148,8 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   Entfall bewirkt werden könne“. Die Entscheidung bestätigt die Unzulässigkeit, die die Vorinstanzen aus § 6 Abs 1
   Z 5 KSchG ableiteten, indem sie die Revision mangels erheblicher Rechtsfrage zurückweist; sie betrifft ein
   Feststellungsbegehren (Rz 7: keine Folgeansprüche); das MieWeG kommt nicht vor.
-* **RS0117365** (5Ob266/02g): „§ 6 Abs 1 Z 5 KSchG idF der Novelle BGBl I 1997/6 sieht die Zweiseitigkeit von
-  Preisgleitklauseln vor, sodass der Unternehmer gegebenenfalls auch den Preis herabzusetzen hat.“
+* **RS0117365** (5Ob266/02g): »§ 6 Abs 1 Z 5 KSchG idF der Novelle BGBl I 1997/6 sieht die Zweiseitigkeit von
+  Preisgleitklauseln vor, sodass der Unternehmer gegebenenfalls auch den Preis herabzusetzen hat.«
 * **RS0083814** (5Ob149/95), **RS0112180** (5Ob172/99a, 18. 12. 2025): Die Frist des § 16 Abs 8 MRG
   saniert teilnichtige Zinsvereinbarungen durch Fristablauf; auf sie kann nicht im voraus verzichtet werden.
 * **RS0134476** (5Ob211/22y, 29. 8. 2023), **RS0134477**, **RS0112326** (5Ob187/99g), **RS0034454**

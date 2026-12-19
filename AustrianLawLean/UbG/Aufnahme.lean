@@ -28,8 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UbG §3" --gericht Justiz --text` (die ersten zehn Rechtssätze; zu § 8, § 10 und § 14 wurde nicht gesondert abgefragt).
-* **OGH RS0127805** (ECLI:AT:OGH0002:2012:RS0127805): „Die Überstellung eines untergebrachten Kranken von einer psychiatrischen Anstalt oder Abteilung in eine andere ist als Teil der ‑ durch
-  die Überstellung nicht beendeten ‑ Unterbringung anzusehen. […] Einer Bescheinigung gemäß § 8 UbG bedarf es hiezu nicht.“ Das Modell kennt nur die Bringung aus der Freiheit;
+* **OGH RS0127805** (ECLI:AT:OGH0002:2012:RS0127805): »Die Überstellung eines untergebrachten Kranken von einer psychiatrischen Anstalt oder Abteilung in eine andere ist als Teil der ‑ durch
+  die Überstellung nicht beendeten ‑ Unterbringung anzusehen. […] Einer Bescheinigung gemäß § 8 UbG bedarf es hiezu nicht.« Das Modell kennt nur die Bringung aus der Freiheit;
   die Überstellung ist nicht modelliert.
 
 ## Befunde

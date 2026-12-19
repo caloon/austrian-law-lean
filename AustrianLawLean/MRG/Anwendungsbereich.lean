@@ -49,11 +49,11 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "MRG §1"` (Justiz).
-* **OGH RS0066883** (`ECLI:AT:OGH0002:1984:RS0066883`): „Das MRG umfasst auf Grund des Wortlautes seines
-  § 1 Abs 1 nur mehr "Raummiete".“ Die Miete bloßer Grundflächen fällt also nicht darunter (Parameter
+* **OGH RS0066883** (`ECLI:AT:OGH0002:1984:RS0066883`): »Das MRG umfasst auf Grund des Wortlautes seines
+  § 1 Abs 1 nur mehr "Raummiete".« Die Miete bloßer Grundflächen fällt also nicht darunter (Parameter
   `raummiete`).
-* **OGH RS0069666** (`ECLI:AT:OGH0002:1983:RS0069666`): „Bei der Frage ob eine Zweitwohnung im Sinne des
-  § 1 Abs 2 Z 4 MRG vorliegt, kommt es nicht auf die Verwendung, sondern auf den Vertragszweck an.“
+* **OGH RS0069666** (`ECLI:AT:OGH0002:1983:RS0069666`): »Bei der Frage ob eine Zweitwohnung im Sinne des
+  § 1 Abs 2 Z 4 MRG vorliegt, kommt es nicht auf die Verwendung, sondern auf den Vertragszweck an.«
 * **OGH RS0133596** (`ECLI:AT:OGH0002:2021:RS0133596`): War bei Vertragsabschluss schon klar, dass beim
   vereinbarten Mietbeginn mehr als zwei selbständige Wohnungen oder Geschäftsräumlichkeiten vorhanden
   sein werden, ist nicht auf den baulichen Zustand beim Abschluss, sondern auf jenen beim Mietbeginn
@@ -69,10 +69,10 @@ des OGH.
   24. GP: „Die Bestimmung des § 16b MRG über die Kaution soll auch im Teilanwendungsbereich des MRG gelten.“).
   Beide Materialien erwähnen Abs 5 nicht; sie sagen nichts zum Zusammentreffen.
 * **Materialien zu Abs 5** (Ausschussbericht 1268 BlgNR 18. GP, S 9 f, zugleich in OGH 1 Ob 34/99b zitiert):
-  „Zur Sicherstellung dieser übergeordneten wirtschaftlichen Interessen sind auch für die sonst dem MRG voll
+  »Zur Sicherstellung dieser übergeordneten wirtschaftlichen Interessen sind auch für die sonst dem MRG voll
   unterliegenden Gebäude, die vor dem 1. Juli 1953 oder danach unter Zuhilfenahme öffentlicher Mittel
   errichtet worden sind, Ausnahmen vom Geltungsbereich des Mietrechtsgesetzes, insbesondere zusätzliche
-  Befristungsmöglichkeiten (§ 29 Abs. 1 Z 3 lit. a), deshalb erforderlich“. Der Gesetzgeber hatte also
+  Befristungsmöglichkeiten (§ 29 Abs. 1 Z 3 lit. a), deshalb erforderlich«. Der Gesetzgeber hatte also
   Gebäude vor Augen, die nicht schon unter Abs 4 Z 1 fallen; ein Wort zum Fall, dass beide zutreffen, steht
   dort nicht. Auch § 29 Abs 1 Z 3 lit a in der Fassung des 3. WÄG nennt „einen Wirtschaftspark (§ 1 Abs. 5)“
   und „eine Wohnung in einem Wohnhaus mit nicht mehr als zwei selbständigen Wohnungen (§ 1 Abs. 4 Z 2)“
@@ -87,9 +87,8 @@ des OGH.
   `JJT_20250924_OGH0002_0030OB00087_25B0000_000`, Rz 26): „gemäß § 1 Abs 5 MRG für Mietgegenstände in einem
   Wirtschaftspark […] nur die §§ 14 und 29 bis 36, nicht jedoch die übrigen Bestimmungen des I. und II.
   Hauptstücks des MRG gelten“. Der Fall prüft nur Abs 5.
-* **OGH 5 Ob 79/20h** (2. 10. 2020, `ECLI:AT:OGH0002:2021:E129780`, `JJT_20201002_OGH0002_0050OB00079_20H0000_000`,
-  Pkt 3): „Wenn eine Vollausnahme von der Anwendbarkeit des MRG vorliegt, sind die Voraussetzungen für die
-  Annahme einer Teilausnahme gar nicht erst zu prüfen.“ Das betrifft Abs 2 (Vollausnahme) gegen Abs 5
+* **OGH 5 Ob 79/20h** (2. 10. 2020, `ECLI:AT:OGH0002:2021:E129780`, `JJT_20201002_OGH0002_0050OB00079_20H0000_000`, Pkt 3): »Wenn eine Vollausnahme von der Anwendbarkeit des MRG vorliegt, sind die Voraussetzungen für die
+  Annahme einer Teilausnahme gar nicht erst zu prüfen.« Das betrifft Abs 2 (Vollausnahme) gegen Abs 5
   (Wirtschaftspark) und stützt `vollausnahme_geht_vor`. Auf das Verhältnis Abs 4 zu Abs 5 (zwei Teilausnahmen)
   lässt es sich nur als **Analogie** übertragen, und auch das nur schwach: Der Satz sagt, dass eine Teilausnahme
   neben einer Vollausnahme nicht zu prüfen ist, nicht, dass eine Teilausnahme eine andere verdrängt.

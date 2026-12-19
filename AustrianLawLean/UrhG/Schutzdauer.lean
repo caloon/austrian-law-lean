@@ -32,9 +32,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen `ris.py judikatur "UrhG §60"` (2 Treffer, Justiz) und `"UrhG §74"` (54 Treffer, Justiz; die
 ersten zehn gesichtet):
-* **RS0105338:** „Demjenigen, der von der Zusammenstellung einzelner Bildausschnitte ein Lichtbild
+* **RS0105338:** »Demjenigen, der von der Zusammenstellung einzelner Bildausschnitte ein Lichtbild
   herstellt, kommt der Leistungsschutz nach § 74 UrhG zu, nicht aber demjenigen, der eine solche
-  Zusammenstellung bloß kopiert oder sich eines fotografischen Druckverfahrens bedient.“ Das Modell
+  Zusammenstellung bloß kopiert oder sich eines fotografischen Druckverfahrens bedient.« Das Modell
   fragt nicht, wer Hersteller ist (nur die Frist).
 * Zur Berechnung der Schutzfristen nach § 60 oder § 64 UrhG fand sich kein Rechtssatz (RS0125857 zu
   § 60 betrifft die Verwirkung nach § 58 MSchG, RS0130318 die Verlängerung von Werknutzungsrechten

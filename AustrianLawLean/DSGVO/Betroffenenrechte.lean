@@ -85,9 +85,8 @@ Zitate:
 
 Abgefragt: `ris.py judikatur "DSG §24" --gericht Vwgh` (der VwGH wendet Art 17 DSGVO an). Zum Wortlaut
 der Art 12, 15 und 17 selbst wurde keine Rechtsprechung abgefragt (EuGH ist im RIS nicht
-durchsuchbar). **VwGH Ra 2021/04/0009** (ECLI:AT:VWGH:2026:RA2021040009.L08, DSGVO Art 17 Abs 1),
-im Wortlaut: „Maßgeblich ist vielmehr, wann sie Kenntnis von der Ablehnung des von ihr erstmals
-unter Berufung auf die DSGVO gestellten Löschungsbegehrens hatte.“ Das betrifft die Beschwerdefrist
+durchsuchbar). **VwGH Ra 2021/04/0009** (ECLI:AT:VWGH:2026:RA2021040009.L08, DSGVO Art 17 Abs 1), im Wortlaut: »Maßgeblich ist vielmehr, wann sie Kenntnis von der Ablehnung des von ihr erstmals
+unter Berufung auf die DSGVO gestellten Löschungsbegehrens hatte.« Das betrifft die Beschwerdefrist
 nach § 24 Abs 4 DSG (siehe `DSG/Grundrecht.lean`), nicht den Inhalt des Löschungsrechts.
 
 ## Befunde

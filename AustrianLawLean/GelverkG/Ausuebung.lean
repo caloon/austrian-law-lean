@@ -36,9 +36,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GelVerkG 1996 §10" --gericht Vwgh --text` (1 Treffer, Ra 2023/09/0023: betrifft die Betriebsstätte nach den COVID-19-Maßnahmen, nicht den modellierten Inhalt) und
-`ris.py judikatur "GelVerkG 1996 §11" --gericht Vwgh --text` (2 Treffer). Zu § 11 sagt **VwGH Ra 2020/03/0074** (ECLI:AT:VWGH:2020:RA2020030074.L01): „Beim "Protokoll der Minister der Republik Österreich
+`ris.py judikatur "GelVerkG 1996 §11" --gericht Vwgh --text` (2 Treffer). Zu § 11 sagt **VwGH Ra 2020/03/0074** (ECLI:AT:VWGH:2020:RA2020030074.L01): »Beim "Protokoll der Minister der Republik Österreich
 und der Republik Ungarn vom 12.05.1998" handelt es sich, ausgehend vom verfassungsrechtlichen Rechtstypenzwang - schon mangels Kundmachung - um keine für die VwG oder den VwGH verbindliche Rechtsnorm
-[…].“ Das Modell hat daher bei den Titeln des Abs 1 nur solche, die das Gesetz nennt; ein nicht kundgemachtes Abkommen ist kein Titel. Zu § 10 Abs 1, 2, 5 und 6, § 10a und § 13 Abs 3a wurde keine
+[…].« Das Modell hat daher bei den Titeln des Abs 1 nur solche, die das Gesetz nennt; ein nicht kundgemachtes Abkommen ist kein Titel. Zu § 10 Abs 1, 2, 5 und 6, § 10a und § 13 Abs 3a wurde keine
 Rechtsprechung gefunden.
 
 ## Annahmen (Lesart)

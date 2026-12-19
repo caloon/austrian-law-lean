@@ -32,17 +32,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "KFG 1967 §103 Abs2" --gericht Vwgh --text` (1087 Treffer, die zehn
 neuesten Rechtssätze gelesen), dazu drei Rechtssätze und eine Entscheidung im Volltext aus dem RIS
 (unten genannt). Wortlaut:
-* VwGH Ra 2024/16/0005 (30. April 2026, `ECLI:AT:VWGH:2026:RA2024160005.L03`): Die Auskunft „darf […]
+* VwGH Ra 2024/16/0005 (30. April 2026, `ECLI:AT:VWGH:2026:RA2024160005.L03`): Die Auskunft »darf […]
   weder in sich widersprüchlich noch unklar sein; sie muss vielmehr in solcher Weise richtig und
   vollständig sein, dass auf Grund dieser Auskunft die Person, der das Kraftfahrzeug überlassen worden
   ist, bzw. der Lenker des Kraftfahrzeuges ohne weitere Umstände festgestellt und allenfalls zur
   Verantwortung gezogen werden kann, wobei allenfalls auch die Auskunft zu erteilen ist, dass der
-  Zulassungsbesitzer das Kraftfahrzeug niemandem überlassen hat“ (`inhaltGenuegt`).
-* VwGH 93/03/0156 (31. Jänner 1996, Verstärkter Senat, `ECLI:AT:VWGH:1996:1993030156.X01` und `.X02`,
-  im RIS gelesen): `.X01`: „[…] daß die Auskunftspflicht nur dann erfüllt ist, wenn die geschuldete
+  Zulassungsbesitzer das Kraftfahrzeug niemandem überlassen hat« (`inhaltGenuegt`).
+* VwGH 93/03/0156 (31. Jänner 1996, Verstärkter Senat, `ECLI:AT:VWGH:1996:1993030156.X01` und `.X02`, im RIS gelesen): `.X01`: »[…] daß die Auskunftspflicht nur dann erfüllt ist, wenn die geschuldete
   Auskunft auch tatsächlich bei der Behörde einlangt. Erfüllungsort dieser öffentlich-rechtlichen
   Verpflichtung ist daher der Ort, an dem die geschuldete Handlung vorzunehmen ist, somit der Sitz der
-  anfragenden Behörde […]“. `.X02`: „Da es sich bei der Frist des § 103 Abs 2 KFG (auch) um eine
+  anfragenden Behörde […]«. `.X02`: „Da es sich bei der Frist des § 103 Abs 2 KFG (auch) um eine
   verfahrensrechtliche Frist handelt, sind gemäß § 33 Abs 3 AVG die Tage des Postenlaufes nicht
   einzurechnen. Es kommt somit hinsichtlich der Rechtzeitigkeit der Auskunftserteilung nach § 103 Abs 2
   KFG im Postweg auf das Datum der Postaufgabe an. Dies ändert freilich nichts daran, daß die Beförderung
@@ -53,10 +52,10 @@ neuesten Rechtssätze gelesen), dazu drei Rechtssätze und eine Entscheidung im 
   dessen Auskunft auf dem Postweg verloren gegangen ist, könnte sich auch nicht darauf berufen, er habe
   seiner Auskunftspflicht durch einmalige Postaufgabe bereits genüge getan und sei zu einer neuerlichen
   Auskunftserteilung nicht mehr verpflichtet.“
-* VwGH Ra 2026/02/0067 (21. April 2026, `ECLI:AT:VWGH:2026:RA2026020067.L05`): „[…] ist die
+* VwGH Ra 2026/02/0067 (21. April 2026, `ECLI:AT:VWGH:2026:RA2026020067.L05`): »[…] ist die
   Auskunftspflicht erst dann als erfüllt anzusehen, wenn die geschuldete Auskunft auch tatsächlich bei
   der Behörde einlangt. Erfüllungsort dieser öffentlich-rechtlichen Verpflichtung ist der Sitz der
-  anfragenden Behörde.“ Der Rechtssatz steht bei den Rechtssätzen zum Tatort (`.L02`, `.L03`) und
+  anfragenden Behörde.« Der Rechtssatz steht bei den Rechtssätzen zum Tatort (`.L02`, `.L03`) und
   wiederholt die Rechtsprechung seit 93/03/0156; zur Rechtzeitigkeit (Postaufgabe) sagt er nichts und
   widerspricht dem Verstärkten Senat nicht.
 * VwGH Ra 2023/02/0246 (7. November 2025): `.L01` (Stammrechtssatz): „Da die Auskunftspflicht des
@@ -64,23 +63,16 @@ neuesten Rechtssätze gelesen), dazu drei Rechtssätze und eine Entscheidung im 
   bereits eine Anfrage an ihn zugestellt, nicht verpflichtet, eine denselben Sachverhalt erneut
   erfassende Anfrage zu beantworten“. `.L02`: Die Behörde ist „im Rahmen einer Lenkeranfrage dazu
   berechtigt, eine fehlerhafte Ortsangabe zu korrigieren, ohne dass dadurch das ‚Fragerecht‘ bereits
-  ‚verbraucht‘ wäre“. `.L04`: „Kommt der Zulassungsbesitzer einer (ersten) Aufforderung nicht nach,
-  ist damit der Tatbestand des § 103 Abs. 2 KFG 1967 vollendet und es liegt in der danach ergangenen
-  Wiederholung der Aufforderung allein noch keine Fristverlängerung für die erste Aufforderung; deren
-  Nichtbefolgung ist daher strafbar“.
+  ‚verbraucht‘ wäre“. `.L04`: »Kommt der Zulassungsbesitzer einer (ersten) Aufforderung nicht nach, ist damit der Tatbestand des § 103 Abs. 2 KFG vollendet und es liegt in der danach ergangenen Wiederholung der Aufforderung allein noch keine Fristverlängerung für die erste Aufforderung; deren Nichtbefolgung ist daher strafbar«.
 * VwGH Ra 2026/11/0032 (22. Juni 2026): `.L01` (Stammrechtssatz): „Da die Frist nach § 103 Abs 2 KFG
   (auch) als verfahrensrechtliche Frist qualifiziert wird, ist gegen die Versäumung dieser Frist die
-  Wiedereinsetzung in den vorigen Stand zulässig.“ `.L02`: „[…] die Nichterteilung einer
+  Wiedereinsetzung in den vorigen Stand zulässig.“ `.L02`: »[…] die Nichterteilung einer
   fristgerechten Lenkerauskunft [erfüllt] den Verwaltungsstraftatbestand gemäß § 103 Abs. 2 iVm. § 134
-  Abs. 1 Z 1 KFG 1967 in objektiver Hinsicht.“
-* VwGH Ra 2017/02/0091 (11. September 2017, `JWR_2017020091_20170911L03`, im RIS gelesen): Die Behörde
-  sei „nicht verpflichtet, die Lenkereigenschaft jedenfalls im Wege einer Aufforderung nach § 103 Abs.
-  2 KFG 1967 zu erheben“, die Feststellung, wer gelenkt hat, sei „ein Akt der Beweiswürdigung“ (nicht
+  Abs. 1 Z 1 KFG 1967 in objektiver Hinsicht.«
+* VwGH Ra 2017/02/0091 (11. September 2017, `JWR_2017020091_20170911L03`, im RIS gelesen): Die Behörde sei »nicht verpflichtet, die Lenkereigenschaft jedenfalls im Wege einer Aufforderung nach § 103 Abs. 2 KFG 1967 zu erheben«, die Feststellung, wer gelenkt hat, sei »Akt der Beweiswürdigung« (nicht
   modelliert).
-* VwGH 98/17/0363 (27. September 1999, `JWR_1998170363_19990927X01`, im RIS gelesen): Wer eine Person
-  als Lenker bezeichnet, die sich „ständig oder überwiegend im Ausland“ aufhält, ist zu „verstärkter
-  Mitwirkung“ verpflichtet; sonst wird die Behörde „in der Regel berechtigt sein, die Angabe eines im
-  Ausland befindlichen Lenkers als unrichtig zu qualifizieren“ (nicht modelliert, `richtig` ist ein
+* VwGH 98/17/0363 (27. September 1999, `JWR_1998170363_19990927X01`, im RIS gelesen): Wer eine Person als Lenker bezeichnet, die sich »ständig oder überwiegend im Ausland« aufhält, ist zu „verstärkter Mitwirkung“ verpflichtet; sonst wird die Behörde »in der Regel berechtigt sein, die Angabe eines im
+  Ausland befindlichen Lenkers als unrichtig zu qualifizieren« (nicht modelliert, `richtig` ist ein
   Parameter).
 
 Keine Rechtssatzstelle fand sich zur Frage, wie lange die Aufzeichnungen aufzubewahren sind; der

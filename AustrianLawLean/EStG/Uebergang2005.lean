@@ -15,7 +15,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt: Das RIS führt Rechtsprechung zu dieser Übergangsbestimmung nicht unter „EStG Art. 1“ (eine solche Abfrage ergäbe 0 Treffer, das hieße nicht „keine Rechtsprechung“), sondern allenfalls unter dem Änderungsgesetz; eine Suche unter diesem
+Nicht abgefragt: Das RIS führt Rechtsprechung zu dieser Übergangsbestimmung nicht unter „EStG Art. 1“ (eine solche Abfrage ergäbe 0 Treffer, das hieße nicht ‚keine Rechtsprechung‘), sondern allenfalls unter dem Änderungsgesetz; eine Suche unter diesem
 wurde nicht durchgeführt. VwGH und VfGH: nicht abgefragt.
 
 ## Spannungen

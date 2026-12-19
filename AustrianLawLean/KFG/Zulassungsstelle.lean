@@ -58,15 +58,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "KFG 1967 §40b" --gericht Vwgh --text` (3 Treffer, alle gelesen),
 `"KFG 1967 §40a"` (12 Treffer, die zehn neuesten gelesen) und `"KFG 1967 §40"` (43 Treffer, nicht
 gelesen, soweit sie nicht Standort oder Tatort betreffen). Wortlaut:
-* VwGH 2006/02/0227 (25. Mai 2007, `ECLI:AT:VWGH:2007:2006020227.X01`): Nach § 40b Abs 1 zweiter Satz
-  trete die Zulassungsstelle „an die Stelle der Behörde“, „dh, sie ist insoweit als ‚beliehener
-  Unternehmer‘ anzusehen“. Das bestätigt den Wortlaut; die Folge, dass der Vorwurf einer Unterlassung
+* VwGH 2006/02/0227 (25. Mai 2007, `ECLI:AT:VWGH:2007:2006020227.X01`): Nach § 40b Abs 1 zweiter Satz trete die Zulassungsstelle „an die Stelle der Behörde“, »dh, sie ist insoweit als ‚beliehener
+  Unternehmer‘ anzusehen«. Das bestätigt den Wortlaut; die Folge, dass der Vorwurf einer Unterlassung
   der Anzeige nach § 42 Abs 1 gegenüber der „Behörde“ auch bei einer Zulassungsstelle nicht
   rechtswidrig ist, wird nicht modelliert.
-* VwGH Ro 2015/04/0023 (8. August 2018, `ECLI:AT:VWGH:2018:RO2015040023.J03`): „In § 40a Abs. 5 KFG.
+* VwGH Ro 2015/04/0023 (8. August 2018, `ECLI:AT:VWGH:2018:RO2015040023.J03`): »In § 40a Abs. 5 KFG.
   1967 findet sich zwar die mit der Zulassung von Kraftfahrzeugen verbundene Zuweisung von Kennzeichen
   (Z 1) sowie die Ausgabe von Kennzeichentafeln (Z 19 und 20). Die Beschaffung der Kennzeichentafeln
-  wird in dieser taxativen Auflistung der übertragenen Aufgaben hingegen nicht genannt.“
+  wird in dieser taxativen Auflistung der übertragenen Aufgaben hingegen nicht genannt.«
 * Zu Dauer, Mietfahrzeug und Standort bei der Miete aus einem anderen Mitgliedstaat steht in den
   gelesenen Rechtssätzen nichts; eine Entscheidung zu § 40 Abs 1 lit d wurde nicht gefunden.
 

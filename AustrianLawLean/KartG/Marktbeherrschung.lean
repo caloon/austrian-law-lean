@@ -38,14 +38,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KartG 2005 §4" --gericht Justiz --text` (zehn Rechtssätze) und `ris.py judikatur "KartG 2005 §5" --gericht Justiz
 --text` (zehn von 37).
-* **OGH RS0110205** (zu § 4 KartG 2005): „Marktbeherrschung liegt vor, wenn ein Unternehmen in der Lage ist, die Aufrechterhaltung
+* **OGH RS0110205** (zu § 4 KartG 2005): »Marktbeherrschung liegt vor, wenn ein Unternehmen in der Lage ist, die Aufrechterhaltung
   eines wirksamen Wettbewerbs auf dem relevanten Markt zu verhindern, indem es die Möglichkeit hat, sich seinen Wettbewerbern, seinen
-  Abnehmern und letztlich den Verbrauchern gegenüber in einem nennenswerten Umfang unabhängig zu verhalten.“ Das Modell rechnet die
+  Abnehmern und letztlich den Verbrauchern gegenüber in einem nennenswerten Umfang unabhängig zu verhalten.« Das Modell rechnet die
   Vermutung der Marktanteile; die Frage, ob Marktbeherrschung nach Abs 1 vorliegt, ist ein Beweisergebnis (`Beweislage`).
-* **OGH RS0063539:** „Der relevante Markt ist nach örtlichen, zeitlichen und sachlichen Kriterien zu bestimmen.“ Die Abgrenzung des
+* **OGH RS0063539:** »Der relevante Markt ist nach örtlichen, zeitlichen und sachlichen Kriterien zu bestimmen.« Die Abgrenzung des
   relevanten Marktes ist Sache des Aufrufers; das Modell nimmt die Anteile als gegeben.
-* **OGH RS0123263** (zu § 5 Abs 1 KartG 2005 und UWG): „Sowohl marktmissbräuchliches als auch lauterkeitswidriges Verhalten ist am
-  selben Maßstab, nämlich jenem des sachgerechten Leistungswettbewerbs, zu beurteilen.“ (Anschluss an `UWG.Geschaeftspraktik`; das Modell
+* **OGH RS0123263** (zu § 5 Abs 1 KartG 2005 und UWG): »Sowohl marktmissbräuchliches als auch lauterkeitswidriges Verhalten ist am
+  selben Maßstab, nämlich jenem des sachgerechten Leistungswettbewerbs, zu beurteilen.« (Anschluss an `UWG.Geschaeftspraktik`; das Modell
   prüft das nicht.)
 
 ## Modellannahmen

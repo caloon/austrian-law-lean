@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §12" --gericht Vwgh` (1 Treffer, gelesen) und `--gericht Justiz` (0 Treffer); `"PKG §13"` beim OGH und VwGH (0 Treffer).
-* **VwGH 2011/17/0263 (27. 1. 2014, ECLI:AT:VWGH:2014:2011170263.X02):** „Gemäß § 12 Abs. 2 PKG ist die Führung mehrerer Veranlagungs- und Risikogemeinschaften zulässig.“ Der Rechtssatz betrifft die Frage, ob die Bildung einer neuen VRG immer eine Änderung des Geschäftsplans verlangt (nein, nicht in jedem Fall); das Modell trifft dazu keine Aussage (die Anzeige nach § 36 Abs 1 Z 8 ist nicht modelliert).
+* **VwGH 2011/17/0263 (27. 1. 2014, ECLI:AT:VWGH:2014:2011170263.X02):** »Gemäß § 12 Abs. 2 PKG ist die Führung mehrerer Veranlagungs- und Risikogemeinschaften zulässig.« Der Rechtssatz betrifft die Frage, ob die Bildung einer neuen VRG immer eine Änderung des Geschäftsplans verlangt (nein, nicht in jedem Fall); das Modell trifft dazu keine Aussage (die Anzeige nach § 36 Abs 1 Z 8 ist nicht modelliert).
 
 ## Befunde
 

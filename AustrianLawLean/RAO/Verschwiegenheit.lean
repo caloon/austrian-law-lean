@@ -24,7 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "RAO §9" --gericht Justiz --text` (10 Rechtssätze gelesen).
-* **OGH RS0055060 (Stammrechtssatz):** „Diese Verschwiegenheitspflicht erstreckt sich seit jeher auch auf die Angestellten und Hilfskräfte des Rechtsanwalts.“ Dazu: „Da die im § 9 RAO verankerte anwaltliche Verschwiegenheit eine Grundlage der ganzen Berufsausübung ist, beeinträchtigt ein Rechtsanwalt, der diese Verschwiegenheit entweder selbst bricht oder bei anderen, hiezu verpflichteten Personen zu durchbrechen versucht, folgerichtig Ehre und Ansehen seinen Standes.“ Das Modell kennt die Hilfskräfte nur im Umgehungsverbot (`umgehung`).
+* **OGH RS0055060 (Stammrechtssatz):** »Diese Verschwiegenheitspflicht erstreckt sich seit jeher auch auf die Angestellten und Hilfskräfte des Rechtsanwalts.« Dazu: »Da die im § 9 RAO verankerte anwaltliche Verschwiegenheit eine Grundlage der ganzen Berufsausübung ist, beeinträchtigt ein Rechtsanwalt, der diese Verschwiegenheit entweder selbst bricht oder bei anderen, hiezu verpflichteten Personen zu durchbrechen versucht, folgerichtig Ehre und Ansehen seinen Standes.« Das Modell kennt die Hilfskräfte nur im Umgehungsverbot (`umgehung`).
 
 ## Befunde
 

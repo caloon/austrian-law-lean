@@ -38,15 +38,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KartG 2005 §9" --gericht Justiz --text` (sieben Rechtssätze). Wörtlich:
-* **OGH RS0135347** (zu § 9 Abs 4 Z 4 KartG 2005): „Die Inlandstätigkeit ist anhand der marktbezogenen Tätigkeit zu messen. Es sind nur
-  Tätigkeiten relevant, die sich auf die Marktstruktur auswirken können.“
-* **OGH RS0135348:** „Für die Erheblichkeitsschwelle genügen Inlandsaktivitäten relativ geringen Umfangs.“ Das Modell nimmt das
+* **OGH RS0135347** (zu § 9 Abs 4 Z 4 KartG 2005): »Die Inlandstätigkeit ist anhand der marktbezogenen Tätigkeit zu messen. Es sind nur
+  Tätigkeiten relevant, die sich auf die Marktstruktur auswirken können.«
+* **OGH RS0135348:** »Für die Erheblichkeitsschwelle genügen Inlandsaktivitäten relativ geringen Umfangs.« Das Modell nimmt das
   „erhebliche“ Tätigsein im Inland als Eingabe (inlandErheblich).
-* **OGH RS0135346:** „Ungeachtet des Schwerpunkts auf digitale Bereiche ist der Tatbestand des § 9 Abs 4 KartG auf alle Wirtschaftsbereiche
-  anwendbar.“
-* **OGH RS0128932:** „Welche Unternehmen als Normadressaten des § 9 KartG anzusehen sind, hängt von dem jeweiligen Zusammenschlusstatbestand
-  und vom Normzweck ab.“ Und **RS0128934:** „Bei der Gründung eines Gemeinschaftsunternehmens gelten alle Gründer als Beteiligte, nicht aber das
-  Gemeinschaftsunternehmen, besteht dieses doch noch nicht und erzielt auch noch keinen Umsatz.“ Wer „beteiligt“ ist, bestimmt der
+* **OGH RS0135346:** »Ungeachtet des Schwerpunkts auf digitale Bereiche ist der Tatbestand des § 9 Abs 4 KartG auf alle Wirtschaftsbereiche
+  anwendbar.«
+* **OGH RS0128932:** »Welche Unternehmen als Normadressaten des § 9 KartG anzusehen sind, hängt von dem jeweiligen Zusammenschlusstatbestand
+  und vom Normzweck ab.« Und **RS0128934:** »Bei der Gründung eines Gemeinschaftsunternehmens gelten alle Gründer als Beteiligte, nicht aber das
+  Gemeinschaftsunternehmen, besteht dieses doch noch nicht und erzielt auch noch keinen Umsatz.« Wer „beteiligt“ ist, bestimmt der
   Aufrufer (die Liste `Beteiligter`).
 
 ## Modellannahmen

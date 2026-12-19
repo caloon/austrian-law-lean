@@ -67,17 +67,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Wien
 Abgefragt: `ris.py judikatur "ParkometerG Wr 2006 §2" --gericht Vwgh` (8 Treffer, alle gesichtet), zu
 § 4 mit dem Normnamen „Parkometergesetz 2006 §4“ kein Treffer (der VwGH führt es als „ParkometerG Wr
 2006“). Aus den Rechtssätzen (Wortlaut):
-* VwGH Ra 2014/17/0032 (31. August 2016, `ECLI:AT:VWGH:2016:RA2014170032.L02`): „[…] in der
+* VwGH Ra 2014/17/0032 (31. August 2016, `ECLI:AT:VWGH:2016:RA2014170032.L02`): »[…] in der
   angeforderten Auskunft [ist] jene physische Person zu nennen […], der zum fraglichen Zeitpunkt
   das mehrspurige Kraftfahrzeug überlassen war. Einem Auskunftsbegehren ist dann nicht entsprochen,
   wenn der Behörde mitgeteilt wird, das Fahrzeug einer Gesellschaft überlassen zu haben […] oder
-  wenn zwei oder mehrere bestimmt bezeichnete Personen angegeben werden“ (`auskunftGenuegt`).
+  wenn zwei oder mehrere bestimmt bezeichnete Personen angegeben werden« (`auskunftGenuegt`).
 * Ebenda `.L03`: Einem Erhebungsersuchen kann auch durch die Auskunft entsprochen werden, das Fahrzeug
   niemandem überlassen zu haben; bei einer Gesellschaft als Zulassungsbesitzerin genügt das nicht,
   weil nicht gesagt ist, welche natürliche Person abgestellt hat (`auskunftGenuegt`).
-* VwGH 2013/17/0033 (20. Jänner 2016, `ECLI:AT:VWGH:2016:2013170033.X04`): Die Verletzung der
-  Auskunftspflicht nach § 2 und die Verkürzung der Parkometerabgabe nach § 4 Abs 1 „nicht denselben
-  Tatbestand umfassen“ (keine unzulässige Doppelbestrafung). Im Modell sind es zwei getrennte
+* VwGH 2013/17/0033 (20. Jänner 2016, `ECLI:AT:VWGH:2016:2013170033.X04`): Die Verletzung der Auskunftspflicht nach § 2 und die Verkürzung der Parkometerabgabe nach § 4 Abs 1 »nicht denselben
+  Tatbestand umfassen« (keine unzulässige Doppelbestrafung). Im Modell sind es zwei getrennte
   Delikte (`Delikt`).
 * Ebenda `.X05`: Die Verletzung der Auskunftspflicht ist ein Ungehorsamsdelikt (nicht modelliert).
 

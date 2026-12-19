@@ -17,7 +17,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1083" --text --anzahl 10`, `"ABGB §1084"` und `"ABGB §1085"`: je 0 Treffer. Zu diesen Paragraphen steht im RIS (Justiz) kein Rechtssatz, der sie als Norm nennt; es gibt daher nichts zu zitieren. Volltextsuche am 15. 12. 2026 (Justiz): „besserer Käufer“ 0 Treffer, „besseren Käufer“ 2 Treffer (RS0081747 zur Vaterschaft, RS0018312 zur Gewährleistung, beide ohne Bezug), „§ 1084 ABGB“ 3 Treffer ohne Bezug (Grundbuch, Revisionsrekurs, Anfechtung); „ABGB §1082“ 2 Treffer (RS0018183, RS0024833, beide zur Zeit vor 2007 bzw. zum Handelsrecht, nicht zu § 1084). Nicht abgefragt: VwGH und VfGH.
+Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1083" --text --anzahl 10`, `"ABGB §1084"` und `"ABGB §1085"`: je 0 Treffer. Zu diesen Paragraphen steht im RIS (Justiz) kein Rechtssatz, der sie als Norm nennt; es gibt daher nichts zu zitieren. Volltextsuche am 15. 12. 2026 (Justiz): ‚besserer Käufer‘ 0 Treffer, ‚besseren Käufer‘ 2 Treffer (RS0081747 zur Vaterschaft, RS0018312 zur Gewährleistung, beide ohne Bezug), „§ 1084 ABGB“ 3 Treffer ohne Bezug (Grundbuch, Revisionsrekurs, Anfechtung); „ABGB §1082“ 2 Treffer (RS0018183, RS0024833, beide zur Zeit vor 2007 bzw. zum Handelsrecht, nicht zu § 1084). Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 

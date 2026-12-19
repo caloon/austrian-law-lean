@@ -69,13 +69,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KFG 1967 §134 Abs1" --gericht Vwgh --text` (151 Treffer, die zehn
 neuesten Rechtssätze gelesen), `"KFG 1967 §134 Abs5"` (0 Treffer). Aus den Rechtssätzen (Wortlaut):
-* VwGH Ra 2025/02/0124 (3. November 2025, `ECLI:AT:VWGH:2025:RA2025020124.L05`): Die Wertigkeit des
-  geschützten Rechtsgutes „findet ihren Ausdruck auch in der Höhe des gesetzlichen Strafrahmens, der für
-  entsprechende Zuwiderhandlungen gemäß § 134 Abs. 1 Z 1 KFG 1967 immerhin Geldstrafen bis zu € 10.000,--
-  vorsieht“. Das bestätigt den Wortlaut (Strafrahmen) und gibt ihm nichts hinzu.
+* VwGH Ra 2025/02/0124 (3. November 2025, `ECLI:AT:VWGH:2025:RA2025020124.L05`): Die Wertigkeit des geschützten Rechtsgutes »findet ihren Ausdruck auch in der Höhe des gesetzlichen Strafrahmens, der für
+  entsprechende Zuwiderhandlungen gemäß § 134 Abs. 1 Z 1 KFG 1967 immerhin Geldstrafen bis zu € 10.000« (im Original `10.000,--`)
+  »vorsieht«. Das bestätigt den Wortlaut (Strafrahmen) und gibt ihm nichts hinzu.
 * VwGH Ra 2026/11/0032 (22. Juni 2026, `.L02`): Die Nichterteilung einer fristgerechten Lenkerauskunft
-  „erfüllt […] den Verwaltungsstraftatbestand gemäß § 103 Abs. 2 iVm. § 134 Abs. 1 Z 1 KFG 1967 in
-  objektiver Hinsicht“ (siehe `KFG/Lenkerauskunft`).
+  »erfüllt […] den Verwaltungsstraftatbestand gemäß § 103 Abs. 2 iVm. § 134 Abs. 1 Z 1 KFG 1967 in
+  objektiver Hinsicht« (siehe `KFG/Lenkerauskunft`).
 * Zu Abs 3c, 3d und 5 wurde keine Rechtsprechung des VwGH gefunden (Abs 5: Abfrage ohne Treffer; zu
   Abs 3c und 3d nur die Treffer zu `§134 Abs1`).
 

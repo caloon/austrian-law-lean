@@ -51,10 +51,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KAKuG §22" --gericht Justiz --text` (1 Treffer), `"KAG §22"` (1 Treffer) und
 `"KAKuG §24"` (1 Treffer).
-* **OGH RS0119263** (`ECLI:AT:OGH0002:2004:RS0119263`, zu § 22 KAKuG): „Ist das Vertragsspital zur vollen Behandlung des
+* **OGH RS0119263** (`ECLI:AT:OGH0002:2004:RS0119263`, zu § 22 KAKuG): »Ist das Vertragsspital zur vollen Behandlung des
   verletzten Patienten verpflichtet, kann es aber wegen fehlender apparativer, personeller oder organisatorischer
   Ressourcen diese Behandlung nicht selbst erbringen, bestand die Verpflichtung zur Überstellung in ein anderes
-  Spital.“ Das ist nicht modelliert (Überstellung, Haftung).
+  Spital.« Das ist nicht modelliert (Überstellung, Haftung).
 * Zur Aufnahmepflicht und zu den Entlassungsregeln im Übrigen (RS0065906 zum Unfallhergang, RS0127805 zur Überstellung
   Untergebrachter) fand sich nichts, was die Auslegung der hier modellierten Sätze trägt. Die Verbindung von
   Abs 2 Satz 4 mit Satz 1 („weiters“) ist daher **Lesart**.
@@ -84,8 +84,7 @@ Abgefragt: `ris.py judikatur "KAKuG §22" --gericht Justiz --text` (1 Treffer), 
   dieser Satz zu Satz 4 des Bundesgesetzes steht, ist hier nicht ausgelegt.) Ob ein Land mit „soweit“ die Vorgabe des Bundes korrekt umsetzt, ist
   damit nicht gesagt.
 * **Bindende Quelle fehlt weiterhin:** Zu Abs 2 Satz 4 und Satz 2 hat die Suche in RIS Justiz und RIS Landesverwaltungsgerichte
-  (Stichworte Krankenanstalt, Aufnahmepflicht, Anstaltszweck) nichts ergeben. OGH RS0106690 (`ECLI:AT:OGH0002:1996:RS0106690`,
-  zu § 145 ASVG) sagt nur, § 145 Abs 2 ASVG habe „nicht eine Aufnahmepflicht für öffentliche Krankenanstalten im Auge“; das
+  (Stichworte Krankenanstalt, Aufnahmepflicht, Anstaltszweck) nichts ergeben. OGH RS0106690 (`ECLI:AT:OGH0002:1996:RS0106690`, zu § 145 ASVG) sagt nur, § 145 Abs 2 ASVG habe »nicht eine Aufnahmepflicht für öffentliche Krankenanstalten im Auge«; das
   trägt die Frage nicht. Die Lesart bleibt; Materialien und das Oö. Ausführungsgesetz stützen sie, entscheiden sie aber nicht.
 
 ## Befunde

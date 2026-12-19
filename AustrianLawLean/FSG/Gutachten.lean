@@ -49,17 +49,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: VwGH, Norm „FSG 1997 §8“ (Treffer gelesen: 10 von 100) und „FSG 1997 §9“ am 10. Dezember 2026.
 
-* **VwGH Ra 2023/02/0049** (18. April 2023, `ECLI:AT:VWGH:2023:RA2023020049.L01`): „Für die Annahme, dass das im Zuge der amtsärztlichen Untersuchung erstellte Gutachten die behördliche Erteilung einer
-  Lenkberechtigung ersetze, gibt es keine gesetzliche Grundlage.“ Anwendung: `Ausspruch` ist nur Voraussetzung, nie Entscheidung (siehe `FSG/Erteilung`).
-* **VwGH Ra 2024/11/0152** (19. November 2024, `ECLI:AT:VWGH:2024:RA2024110152.L02`): „Für die Überprüfbarkeit der Schlüssigkeit eines Gutachtens ist es notwendig, dass der Befund all jene
-  Grundlagen und die Art ihrer Beschaffung nennt, die für das Gutachten verwendet wurden. Fehlt es daran, belastet dies das Sachverständigengutachten mit einem wesentlichen Mangel.“ (Stammrechtssatz 2005/11/0209.)
+* **VwGH Ra 2023/02/0049** (18. April 2023, `ECLI:AT:VWGH:2023:RA2023020049.L01`): »Für die Annahme, dass das im Zuge der amtsärztlichen Untersuchung erstellte Gutachten die behördliche Erteilung einer
+  Lenkberechtigung ersetze, gibt es keine gesetzliche Grundlage.« Anwendung: `Ausspruch` ist nur Voraussetzung, nie Entscheidung (siehe `FSG/Erteilung`).
+* **VwGH Ra 2024/11/0152** (19. November 2024, `ECLI:AT:VWGH:2024:RA2024110152.L02`): »Für die Überprüfbarkeit der Schlüssigkeit eines Gutachtens ist es notwendig, dass der Befund all jene
+  Grundlagen und die Art ihrer Beschaffung nennt, die für das Gutachten verwendet wurden. Fehlt es daran, belastet dies das Sachverständigengutachten mit einem wesentlichen Mangel.« (Stammrechtssatz 2005/11/0209.)
   Anwendung: Das Modell kennt den Befund nur als Wertungen
   (`FSGGV/Eignung.Befund`); die Nachvollziehbarkeit ist nicht modelliert.
-* **VwGH Ra 2020/11/0222** (11. April 2022, `ECLI:AT:VWGH:2022:RA2020110222.L09`): „Eine auf § 5 Abs. 5 FSG 1997 gestützte Auflage ist mit einer Befristung und der Auflage einer amtsärztlichen Nachuntersuchung bei
-  Ablauf der Befristung zu verbinden.“ Anwendung: `FSGGV/Zucker.kontrolleOhneBefristung`.
-* **VwGH 2001/11/0165** (22. Oktober 2002, `ECLI:AT:VWGH:2002:2001110165.X01`): „Die Lenkberechtigung des Beschwerdeführers war gemäß § 8 Abs. 3 Z. 2 FSG 1997 mit 15. März 2001 befristet. Auf Grund seines am
+* **VwGH Ra 2020/11/0222** (11. April 2022, `ECLI:AT:VWGH:2022:RA2020110222.L09`): »Eine auf § 5 Abs. 5 FSG 1997 gestützte Auflage ist mit einer Befristung und der Auflage einer amtsärztlichen Nachuntersuchung bei
+  Ablauf der Befristung zu verbinden.« Anwendung: `FSGGV/Zucker.kontrolleOhneBefristung`.
+* **VwGH 2001/11/0165** (22. Oktober 2002, `ECLI:AT:VWGH:2002:2001110165.X01`): »Die Lenkberechtigung des Beschwerdeführers war gemäß § 8 Abs. 3 Z. 2 FSG 1997 mit 15. März 2001 befristet. Auf Grund seines am
   8. März 2001, sohin rechtzeitig im Sinne des Abs. 5 dieser Gesetzesstelle, gestellten Antrages war aber der Beschwerdeführer berechtigt, bis zu drei Monate nach Ablauf der Befristung ein Kraftfahrzeug wie bisher
-  weiter zu lenken. Mit Ablauf der Frist von drei Monaten (im Beschwerdefall also ab 16. Juni 2001) war diese Berechtigung aber weggefallen“. Anwendung: Fristende 15. März plus drei Monate ist der 15. Juni; ab 16. Juni
+  weiter zu lenken. Mit Ablauf der Frist von drei Monaten (im Beschwerdefall also ab 16. Juni 2001) war diese Berechtigung aber weggefallen«. Anwendung: Fristende 15. März plus drei Monate ist der 15. Juni; ab 16. Juni
   ist das Weiterlenken weggefallen (`weiterlenken_vwgh_2001`).
 * **VwGH Ra 2020/11/0052** (23. März 2021, `ECLI:AT:VWGH:2021:RA2020110052.L01`): In diesem Fall wurde eine Lenkberechtigung der Gruppe 1 durch Bescheid vom 16. Juli 2018 bis zum 12. Juli 2023 befristet, das Gutachten
   war vom 12. Juli 2018: genau 60 Monate (Praxisfall 16; `befristungsEnde`).

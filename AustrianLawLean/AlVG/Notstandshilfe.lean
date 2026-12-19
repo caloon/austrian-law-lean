@@ -31,13 +31,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VwGH, Abfrage `ris.py judikatur "AlVG 1977 §33" --gericht Vwgh` (159 Treffer, die ersten zehn gesehen).
-VwGH 27. 5. 2025, Ra 2024/08/0048 (ECLI:AT:VWGH:2025:RA2024080048.L04), wörtlich: „§ 33 Abs. 2 AlVG
-verlangt neben dem Vorliegen einer Notlage (§ 33 Abs. 3 AlVG), dass - nicht anders als beim Anspruch auf
-Arbeitslosengeld - Verfügbarkeit nach § 7 Abs. 2 und 3 AlVG gegeben ist.“ und „Zu den materiellen
+VwGH 27. 5. 2025, Ra 2024/08/0048 (ECLI:AT:VWGH:2025:RA2024080048.L04), wörtlich: »§ 33 Abs. 2 AlVG verlangt neben dem Vorliegen einer Notlage (§ 33 Abs. 3 AlVG), dass - nicht anders als beim Anspruch auf Arbeitslosengeld - Verfügbarkeit nach § 7 Abs. 2 und 3 AlVG gegeben ist.« und »Zu den materiellen
 Voraussetzungen des Notstandshilfeanspruches zählt im Übrigen nach § 33 Abs. 1 AlVG auch die Erschöpfung
-des Anspruches auf Arbeitslosengeld“ (das Modell bildet beides ab). VwGH 18. 9. 2026, Ro 2025/08/0011
-(ECLI:AT:VWGH:2026:RO2025080011.J02): Die Bemessung nach § 36 Abs. 1 knüpfe „an den vorangegangenen und
-nunmehr erschöpften (§ 33 Abs. 1 AlVG) Bezug von Arbeitslosengeld“ an; für eine fiktive Neuberechnung des
+des Anspruches auf Arbeitslosengeld« (das Modell bildet beides ab). VwGH 18. 9. 2026, Ro 2025/08/0011
+(ECLI:AT:VWGH:2026:RO2025080011.J02): Die Bemessung nach § 36 Abs. 1 knüpfe »an den vorangegangenen und
+nunmehr erschöpften (§ 33 Abs. 1 AlVG) Bezug von Arbeitslosengeld« an; für eine fiktive Neuberechnung des
 Grundbetrages fehle die gesetzliche Grundlage (das Modell nimmt Grundbetrag und Ergänzungsbetrag als
 Eingabe aus dem früheren Arbeitslosengeld).
 

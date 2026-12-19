@@ -115,15 +115,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "EStG 1988 §41" --gericht Vwgh` (54 Treffer) und
 `ris.py judikatur "EStG 1988 §41 Abs1 Z2" --gericht Vwgh`.
-* VwGH 20.3.2024, Ro 2022/15/0024, ECLI:AT:VWGH:2024:RO2022150024.J03: „§ 41 Abs. 1 Z 2 EStG 1988
+* VwGH 20.3.2024, Ro 2022/15/0024, ECLI:AT:VWGH:2024:RO2022150024.J03: »§ 41 Abs. 1 Z 2 EStG 1988
   dient dazu, den korrekten aus dem Gesamteinkommen abgeleiteten Progressionssteuersatz zur Anwendung zu
   bringen, weil die Anwendung des Tarifs auf die Gesamtbezüge in der Regel eine höhere
   Einkommensteuerbelastung zur Folge hat als bei getrenntem Lohnsteuerabzug. Voraussetzung ist, dass im
   Kalenderjahr gleichzeitig zwei oder mehrere gesondert versteuerte lohnsteuerpflichtige Einkünfte
-  bezogen worden sind.“
-* Derselbe Fall, ECLI:AT:VWGH:2024:RO2022150024.J02: „§ 41 Abs. 1 Z 2 EStG 1988 stellt auf das Faktum
+  bezogen worden sind.«
+* Derselbe Fall, ECLI:AT:VWGH:2024:RO2022150024.J02: »§ 41 Abs. 1 Z 2 EStG 1988 stellt auf das Faktum
   ab, dass eine gesonderte Versteuerung erfolgte, nicht darauf, ob eine gemeinsame Versteuerung zu
-  Recht unterblieben ist.“ Das Modell hat dafür den Schalter `gleichzeitigGesondert` (die Tatsache der
+  Recht unterblieben ist.« Das Modell hat dafür den Schalter `gleichzeitigGesondert` (die Tatsache der
   gesonderten Versteuerung, nicht die Rechtmäßigkeit).
 
 ## Befunde

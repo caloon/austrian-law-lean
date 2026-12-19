@@ -49,10 +49,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 OGH, Abfragen `ris.py judikatur "APG §5"` (4 Treffer) und `"APG §12"` (0 Treffer, Justiz). Zu den
 Rechenregeln des § 12 APG (Kontoprozentsatz, Gutschrift) gibt es danach keine Rechtsprechung im RIS.
-**RS0134731** (OGH, 10 ObS 110/23h u. a.) betrifft die hinzutretende Leistung (§ 5 Abs 3 APG, nicht
-modelliert): „Die Verminderung nach § 5 Abs 2 APG für einen zuerkannten Pensionsbezug ist für die
+**RS0134731** (OGH, 10 ObS 110/23h u. a.) betrifft die hinzutretende Leistung (§ 5 Abs 3 APG, nicht modelliert): »Die Verminderung nach § 5 Abs 2 APG für einen zuerkannten Pensionsbezug ist für die
 hinzutretende Leistung nach § 5 Abs 3 APG nur insofern heranzuziehen, als diesen Leistungen dieselben
-Beitragszeiten zugrunde liegen.“
+Beitragszeiten zugrunde liegen.«
 
 ## Befunde
 

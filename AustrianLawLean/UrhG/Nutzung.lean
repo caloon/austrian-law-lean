@@ -48,17 +48,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen `ris.py judikatur "UrhG §42"` (34 Treffer, Justiz, zehn gesichtet) und `"UrhG §42f"` (5
 Treffer):
-* **RS0142726:** Die freie Werknutzung nach § 42 Abs 4 iVm Abs 1 UrhG „umfasst auch das Abspeichern
-  urheberrechtlich geschützter Inhalte in einer Cloud“ (einzelne Vervielfältigungsstücke von
+* **RS0142726:** Die freie Werknutzung nach § 42 Abs 4 iVm Abs 1 UrhG »umfasst auch das Abspeichern
+  urheberrechtlich geschützter Inhalte in einer Cloud« (einzelne Vervielfältigungsstücke von
   natürlichen Personen zum privaten Gebrauch, nicht gewerblich). Das Modell macht keinen Unterschied
   nach der Speichertechnik; die Cloud ist ein „anderer Träger“.
-* **RS0131705:** „Ein nach § 42f UrhG zulässiges Bildzitat muss erkennbar der Auseinandersetzung mit
+* **RS0131705:** »Ein nach § 42f UrhG zulässiges Bildzitat muss erkennbar der Auseinandersetzung mit
   dem übernommenen Werk dienen, etwa als Beleg oder Hilfsmittel der eigenen Darstellung. Es muss eine
-  innere Verbindung zwischen dem eigenen und dem fremden Werk hergestellt werden.“ Im Modell ist das
-  der Parameter `zitatzweck`; eine bloße Illustration erfüllt ihn nicht (RS0124069: das Bild
-  „nicht nur dazu diente, die Berichterstattung zu illustrieren“).
-* **RS0076725** (Sprachwerke, Zitat): „Das Zitat darf kein Ersatz und keine Konkurrenz der
-  unmittelbaren Verwertung des benutzten fremden Werkes sein.“ Das ist ein Gesichtspunkt für
+  innere Verbindung zwischen dem eigenen und dem fremden Werk hergestellt werden.« Im Modell ist das
+  der Parameter `zitatzweck`; eine bloße Illustration erfüllt ihn nicht (RS0124069: das Bild »nicht nur dazu diente, die Berichterstattung zu illustrieren«).
+* **RS0076725** (Sprachwerke, Zitat): »Das Zitat darf kein Ersatz und keine Konkurrenz der
+  unmittelbaren Verwertung des benutzten fremden Werkes sein.« Das ist ein Gesichtspunkt für
   `umfangGerechtfertigt` (Parameter), nicht eigens modelliert.
 
 ## Befunde

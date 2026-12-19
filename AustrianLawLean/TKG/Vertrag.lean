@@ -78,10 +78,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Zur Kernbestimmung § 135 TKG 2021 liefert das RIS keine Rechtsprechung: Abfragen
 `ris.py judikatur "TKG 2021 §135"` beim OGH (Justiz) und beim VwGH, jeweils 0 Treffer. Zur
 Vorgängerbestimmung § 25 TKG 2003 (Änderung der Vertragsbedingungen; Analogie, nicht zu § 135 TKG 2021
-entschieden) gibt es OGH RS0132146 (`ECLI:AT:OGH0002:2018:RS0132146`): „§ 25 Abs 2 und 3 TKG 2003
+entschieden) gibt es OGH RS0132146 (`ECLI:AT:OGH0002:2018:RS0132146`): »§ 25 Abs 2 und 3 TKG 2003
 räumt dem Telekommunikationsanbieter im Einklang mit Art 20 Abs 2 der Universaldienstrichtlinie ein
 einseitiges gesetzliches Änderungsrecht zur Änderung von Allgemeinen Geschäftsbedingungen und
-Entgeltbestimmungen ein.“ Ob das für § 135 Abs 8 TKG 2021 weiter so gilt, ist eine Lehrfrage; das
+Entgeltbestimmungen ein.« Ob das für § 135 Abs 8 TKG 2021 weiter so gilt, ist eine Lehrfrage; das
 Modell nimmt es als Hintergrund und prüft nur die Fristen und das Kündigungsrecht.
 
 ## Befunde

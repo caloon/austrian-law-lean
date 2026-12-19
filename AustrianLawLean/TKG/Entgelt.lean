@@ -61,10 +61,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zu den Kernbestimmungen §§ 143 und 145 TKG 2021 liefert das RIS keine Rechtsprechung: Abfragen
 `ris.py judikatur "TKG 2021 §143"` und `"TKG 2021 §145"` beim OGH (Justiz), jeweils 0 Treffer. Zur
-Vorgängerbestimmung § 70 TKG 2003 gibt es OGH RS0123618 (`ECLI:AT:OGH0002:2008:RS0123618`): „§ 70 TKG
+Vorgängerbestimmung § 70 TKG 2003 gibt es OGH RS0123618 (`ECLI:AT:OGH0002:2008:RS0123618`): »§ 70 TKG
 gewährt dem Dienstebetreiber kein Recht, eine Sperre vorzunehmen, sondern beschränkt nur dessen
 Möglichkeiten der Vertragsgestaltung. Voraussetzung für die Zulässigkeit einer Sperre ist daher, dass
-diese im Vertrag - etwa nach maßgebenden AGB - vereinbart wurde.“ Das Modell überträgt das als
+diese im Vertrag - etwa nach maßgebenden AGB - vereinbart wurde.« Das Modell überträgt das als
 **Analogie** auf § 143 TKG 2021 (der Wortlaut ist ähnlich, entschieden ist es dazu nicht): die Sperre
 braucht eine Vertragsgrundlage (Parameter `vertragsgrundlage` in `sperreZulaessig`), und § 143
 `mahnmaengel` zählt nur die Mängel nach dem Gesetzeswortlaut.

@@ -25,33 +25,25 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **VwGH Ra 2025/11/0054** (8. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110054.L01`, Stammrechtssatz
-  VwGH Ra 2023/11/0148 vom 16. Dezember 2025, Normen: `FSG 1997 §25 Abs3; §26 Abs1; §26 Abs2;
-  §26 Abs2a; §26 Abs3; §7 Abs4`): „Die Behörde hat bei Vorliegen der in § 26 Abs. 1 bis 3 FSG
+* **VwGH Ra 2025/11/0054** (8. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110054.L01`, Stammrechtssatz VwGH Ra 2023/11/0148 vom 16. Dezember 2025, Normen: `FSG 1997 §25 Abs3; §26 Abs1; §26 Abs2; §26 Abs2a; §26 Abs3; §7 Abs4`): »Die Behörde hat bei Vorliegen der in § 26 Abs. 1 bis 3 FSG
   umschriebenen Voraussetzungen - unter Entfall der gemäß § 7 Abs. 4 FSG sonst vorgesehenen Wertung
   - jedenfalls eine Entziehung der Lenkberechtigung für den jeweils vorgesehenen fixen Zeitraum oder
-  Mindestzeitraum auszusprechen […]. Die in § 26 Abs. 1 und 2 FSG normierten
-  Mindestentziehungszeiten stehen dem Ausspruch einer Entziehung für einen längeren Zeitraum dann
-  nicht entgegen, wenn Umstände vorliegen, die auf Grund der Verwerflichkeit und Gefährlichkeit der
-  strafbaren Handlung die Prognose der Verkehrsunzuverlässigkeit für einen über die
-  Mindestentziehungszeit hinausreichenden Zeitraum rechtfertigen […]“; die Behörde „darf über eine
+  Mindestzeitraum auszusprechen […]. Die in § 26 Abs. 1 und 2 FSG normierten Mindestentziehungszeiten stehen dem Ausspruch einer Entziehung für einen längeren Zeitraum dann nicht entgegen, wenn Umstände vorliegen, die auf Grund der Verwerflichkeit und Gefährlichkeit der strafbaren Handlung die Prognose der Verkehrsunzuverlässigkeit für einen über die Mindestentziehungszeit hinausreichenden Zeitraum rechtfertigen […]«; die Behörde »darf über eine
   solche Mindestentziehungszeit nur insoweit hinausgehen, als der Betreffende noch im maßgeblichen
   Entscheidungszeitpunkt für einen die Mindestentziehungsdauer überschreitenden Zeitraum
-  verkehrsunzuverlässig ist“ (`ausgesprocheneDauer`, `mindestdauer_nur_durch_prognose_verlaengert`).
-* **VwGH Ra 2025/11/0097** (8. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110097.L02`, Stammrechtssatz
-  VwGH Ra 2023/11/0067 vom 28. August 2024): Bei Vorliegen der Voraussetzungen des § 26 Abs 1 bis 3
-  ist die Entziehung „jedenfalls - das heißt alleine aufgrund der Verwirklichung einer bestimmten
+  verkehrsunzuverlässig ist« (`ausgesprocheneDauer`, `mindestdauer_nur_durch_prognose_verlaengert`).
+* **VwGH Ra 2025/11/0097** (8. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110097.L02`, Stammrechtssatz VwGH Ra 2023/11/0067 vom 28. August 2024): Bei Vorliegen der Voraussetzungen des § 26 Abs 1 bis 3 ist die Entziehung »jedenfalls - das heißt alleine aufgrund der Verwirklichung einer bestimmten
   Tatsache im Sinne des § 7 Abs. 3 FSG und damit unabhängig davon, ob der Revisionswerber bei
   Einleitung des Entziehungsverfahrens oder bei Erlassung der Entscheidung über die Entziehung als
-  verkehrsunzuverlässig zu betrachten war -“ für den fixen Zeitraum bzw. Mindestzeitraum
+  verkehrsunzuverlässig zu betrachten war -« für den fixen Zeitraum bzw. Mindestzeitraum
   auszusprechen (`gesetzliche_dauer_unabhaengig_von_prognose`).
 
 **Abgrenzung (Wortlauttreue):** Der im RIS angezeigte Text des Rechtssatzes Ra 2025/11/0054 L01 spricht die
 Verlängerung über die Mindestdauer in seinem zweiten Satz für die Mindestentziehungszeiten des
 **§ 26 Abs 1 und 2** aus; der Hinweis auf den Stammrechtssatz vermerkt, dass der zweite Satz in
-Ra 2025/11/0054 selbst mit „Die in § 26 Abs. 1 bis 3 FSG“ beginnt, und der Entscheidungstext sagt in
-Randzahl 17 „Die in § 26 Abs. 1 bis 3 FSG normierten Mindestentziehungszeiten stehen […] dem Ausspruch
-einer Entziehung für einen längeren Zeitraum“ nicht entgegen und wendet das in Randzahl 20 auf § 26 Abs 3
+Ra 2025/11/0054 selbst mit »Die in § 26 Abs. 1 bis 3 FSG« beginnt, und der Entscheidungstext sagt in
+Randzahl 17 »Die in § 26 Abs. 1 bis 3 FSG normierten Mindestentziehungszeiten stehen […] dem Ausspruch
+einer Entziehung für einen längeren Zeitraum« nicht entgegen und wendet das in Randzahl 20 auf § 26 Abs 3
 zweiter Satz (Wiederholung binnen vier Jahren) an (Praxisfall 11, `Praxisfaelle/EntziehungMindestdauer.lean`).
 Für diese Mindestdauer ist die Verlängerung durch die Prognose also belegt (so geprüft beim Review von AP 111).
 Dass dasselbe für die Mindestdauer nach § 26 Abs 2a und die übrigen Mindestdauern des Abs 3 gilt, ist im

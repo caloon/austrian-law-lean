@@ -45,70 +45,57 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "VersVG §39" --gericht Justiz` (75 Treffer, die ersten zehn gesichtet):
-* **RS0080742** (OGH, zu § 39 Abs 1): „Die Wirkungen der Mahnung treten nur insoweit ein, als die
+* **RS0080742** (OGH, zu § 39 Abs 1): »Die Wirkungen der Mahnung treten nur insoweit ein, als die
   Mahnung beim Adressaten wirklich eingelangt ist. Dem Versicherer obliegt der Beweis, daß der
-  Versicherungsnehmer diese Mahnung erhalten und wann er sie erhalten hat.“ Im Modell zählt der Tag,
+  Versicherungsnehmer diese Mahnung erhalten und wann er sie erhalten hat.« Im Modell zählt der Tag,
   an dem die Fristbestimmung dem Versicherungsnehmer zugegangen ist (`zugang`); der Beweis ist nicht
   modelliert.
-* **RS0080582** (OGH, 1Ob224/74 vom 18. Dezember 1974; zu § 38 Abs 1): „Wenn der Anspruch auf Prämie auch
+* **RS0080582** (OGH, 1Ob224/74 vom 18. Dezember 1974; zu § 38 Abs 1): »Wenn der Anspruch auf Prämie auch
   innerhalb von drei Monaten vom Fälligkeitstag an nicht gerichtlich geltend gemacht wird, wird der
   Rücktritt vom Gesetz fingiert. Der Unterlassung der Klageführung wird die Bedeutung der
   unwiderlegbaren Vermutung einer stillschweigenden Rücktrittserklärung beigemessen (SZ 25/78, SZ
-  23/348).“ Die Dreimonatsfrist knüpft damit am Fälligkeitstag an (so auch der Gesetzestext, Satz 2);
+  23/348).« Die Dreimonatsfrist knüpft damit am Fälligkeitstag an (so auch der Gesetzestext, Satz 2);
   das Modell folgt dem (Parameter `faelligkeit`).
-* **RS0080555** (OGH, 7Ob39/81 vom 17. September 1981; zu § 38 Abs 1 Satz 2): „Die sonst unwiderlegbare
+* **RS0080555** (OGH, 7Ob39/81 vom 17. September 1981; zu § 38 Abs 1 Satz 2): »Die sonst unwiderlegbare
   Vermutung des Rücktritts des Versicherers vom Vertrag kann durch den Nachweis einer auch nur
   schlüssigen Vereinbarung über die Aufrechterhaltung des Vertrages widerlegt werden; vor Ablauf der
   Klagefrist kann diese Vereinbarung aber nur zum Vorteil des Versicherungsnehmers, das ist unter
   Aufrechterhaltung der Deckung, geschlossen werden. Ein einseitiges Verhalten des Versicherers kann die
-  Rücktrittsvermutung nicht widerlegen.“ Die Fiktion ist also nur durch eine Vereinbarung widerlegbar;
+  Rücktrittsvermutung nicht widerlegen.« Die Fiktion ist also nur durch eine Vereinbarung widerlegbar;
   im Modell nicht abgebildet.
 * **RS0017546** (OGH, 3 Ob 348/58 vom 11. September 1958, zuletzt 4 Ob 546/92; zu § 38 Abs 1; Abfrage am
-  6. Dezember 2026): „§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber
+  6. Dezember 2026): »§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber
   für Verjährungsfristen und Klagsausschlußfristen. Fällt der letzte Tag der Dreimonatsfrist des § 38 Abs 1
   VersVG auf einen Sonntag oder anerkannten Feiertag, so muß die Klage spätestens am vorangegangenen
-  letzten Werktag bei Gericht eingebracht werden.“ Das war die Rechtsprechung bis 1965; nach den Angaben im RIS ist sie überholt: Das RIS führt
+  letzten Werktag bei Gericht eingebracht werden.« Das war die Rechtsprechung bis 1965; nach den Angaben im RIS ist sie überholt: Das RIS führt
   die Entscheidungen seit 2 Ob 15/65 und auch 4 Ob 546/92 als ‚gegenteilig‘, und RS0017550 wendet § 903 letzter Satz auch auf Verjährungsfristen an
   (`Grundlagen.Fristende`). Eine Entscheidung, die das ausdrücklich für § 38 VersVG sagt, fand sich nicht; dass das Fristende der Dreimonatsfrist auf den **nächsten** Werktag rückt, ist eine Folgerung (Analogie zu den
   Verjährungsfristen des ABGB), keine entschiedene Frage. Das Modell
   rechnet das Ende ohne diese Anpassung (`plusMonate faelligkeit 3`), siehe „Nicht modelliert“.
-* **RS0038785** (OGH, 3 Ob 503/58 vom 12. März 1959, SZ 32/35; zu § 38 Abs 1): „Fordert der Versicherer
+* **RS0038785** (OGH, 3 Ob 503/58 vom 12. März 1959, SZ 32/35; zu § 38 Abs 1): »Fordert der Versicherer
   nach Ablauf der im § 38 Abs 1 VersVG vorgesehenen Frist die Prämie gerichtlich oder außergerichtlich
   und nimmt er die Zahlung des Versicherungsnehmers an, so kann er sich unbeschadet einer allfälligen
-  Haftungsfreiheit nicht auf den Rücktritt vom Vertrag berufen.“ Das entscheidet die Zahlung nach
+  Haftungsfreiheit nicht auf den Rücktritt vom Vertrag berufen.« Das entscheidet die Zahlung nach
   Fristablauf nur für den Fall, dass der Versicherer die Prämie nach Fristablauf fordert **und** die
   Zahlung annimmt; die Zahlung ohne Zutun des Versicherers und die Fiktion nach Satz 2 (statt einer
   ausdrücklichen Erklärung) sind dort nicht entschieden. Das Modell lässt die Fiktion deshalb bei einer
   späten Zahlung bestehen (Prüftag nach Fristablauf, Prämie am Tag nach Fristablauf noch offen) und
   sagt nichts zu ihrer Wirkung (siehe „Nicht modelliert“). Entscheidungstext (Abfrage 9. Dezember 2026,
-  JJT_19590312_OGH0002_0030OB00503_5800000_000, SZ 32/35; die Zahlung erfolgte hier
-  am 16. 9. 1957, zwei Tage nach der Mahnklage vom 14. 9. 1957, also nach Fristablauf): „Es ist aber ohne
-  weiteres zulässig, nach Ablauf der dreimonatigen Frist zu vereinbaren, daß das Versicherungsverhältnis
-  ungeachtet der genannten Bestimmung bestehen bleiben und der Rücktritt vom Vertrag aufgehoben sein
-  soll.“ Und: „Die nachträgliche gerichtliche Einklagung und Annahme der Prämie stellt eine derartige
-  Vereinbarung dar.“ Der OGH stützt die Wirkung also auf eine (schlüssige) Vereinbarung (§ 863 ABGB), die
+  JJT_19590312_OGH0002_0030OB00503_5800000_000, SZ 32/35; die Zahlung erfolgte hier am 16. 9. 1957, zwei Tage nach der Mahnklage vom 14. 9. 1957, also nach Fristablauf): »Es ist aber ohne weiteres zulässig, nach Ablauf der dreimonatigen Frist zu vereinbaren, daß das Versicherungsverhältnis ungeachtet der genannten Bestimmung bestehen bleiben und der Rücktritt vom Vertrag aufgehoben sein soll.« Und: »Die nachträgliche gerichtliche Einklagung und Annahme der Prämie stellt eine derartige
+  Vereinbarung dar.« Der OGH stützt die Wirkung also auf eine (schlüssige) Vereinbarung (§ 863 ABGB), die
   er im Einklagen und Annehmen der Prämie sieht; ob die bloße Annahme einer ohne Aufforderung gezahlten
   Prämie genügt, sagt der Text nicht.
 * **7 Ob 39/81** (OGH, 17. September 1981, SZ 54/127; Entscheidungstext
   JJT_19810917_OGH0002_0070OB00039_8100000_000; zu § 38 Abs 1 Satz 2; Abfrage 9. Dezember 2026), Grundlage
-  von RS0080555: Der Versicherer hatte die Erstprämie (bis 1. 12. 1979 gestundet) nicht binnen dreier
-  Monate eingeklagt; der Versicherungsnehmer hatte am 6. 2. 1980, also innerhalb der drei Monate, die
-  Prämie begleichen wollen. Der OGH: „Nach der zutreffenden Ansicht des Berufungsgerichtes kann die sonst
-  unwiderlegbare Vermutung des Rücktrittes vom Vertrag jedoch keinesfalls aus einem Verhalten des
-  Versicherers während der dreimonatigen Klagefrist widerlegt werden (SZ 32/35).“ Der Umstand, dass der
-  Beklagte die Prämie begleichen wollte, helfe der klagenden Partei nicht, „wenn sie die Annahme der
-  Leistung verweigerte und dennoch die Klage nicht rechtzeitig erhob“. Das betrifft ein Angebot innerhalb
-  der Frist, das der Versicherer ablehnt; eine tatsächlich gezahlte Prämie (Modell: `gezahltAm`) ist dort
-  nicht entschieden. Der Satz, dass die Vermutung „nur dann nicht anwendbar“ sei, wenn der Vertrag
+  von RS0080555: Der Versicherer hatte die Erstprämie (bis 1. 12. 1979 gestundet) nicht binnen dreier Monate eingeklagt; der Versicherungsnehmer hatte am 6. 2. 1980, also innerhalb der drei Monate, die Prämie begleichen wollen. Der OGH (`ECLI:AT:OGH0002:1981:0070OB00039.81.0917.000`): »Nach der zutreffenden Ansicht des Berufungsgerichtes kann die sonst unwiderlegbare Vermutung des Rücktrittes vom Vertrag jedoch keinesfalls aus einem Verhalten des Versicherers während der dreimonatigen Klagefrist widerlegt werden (SZ 32/35).« Der Umstand, dass der Beklagte die Prämie begleichen wollte, helfe der klagenden Partei nicht, (`ECLI:AT:OGH0002:1981:0070OB00039.81.0917.000`) »wenn sie die Annahme der Leistung verweigerte und dennoch die Klage nicht rechtzeitig erhob«. Das betrifft ein Angebot innerhalb der Frist, das der Versicherer ablehnt; eine tatsächlich gezahlte Prämie (Modell: `gezahltAm`) ist dort nicht entschieden. Der Satz, dass die Vermutung „nur dann nicht anwendbar“ sei, wenn der Vertrag
   durch eine ausdrückliche oder stillschweigende Vereinbarung aufrechterhalten wurde, nennt die
   Vereinbarung als den Weg, die Fiktion zu beseitigen.
-* **RS0080566** (OGH, 1Ob467/50, 1Ob280/52, 1Ob224/74; zu § 38 Abs 1 und FristenG § 1; Abfrage 9. Dezember
-  2026): „§ 38 Abs 1 Satz 2 VersVG behandelt einen besonders geregelten stillschweigenden Rücktritt vom
+* **RS0080566** (OGH, 1Ob467/50, 1Ob280/52, 1Ob224/74; zu § 38 Abs 1 und FristenG § 1; Abfrage 9. Dezember 2026): »§ 38 Abs 1 Satz 2 VersVG behandelt einen besonders geregelten stillschweigenden Rücktritt vom
   Vertrag, bei dem schon der Unterlassung der fristgemäßen gerichtlichen Geltendmachung durch das Gesetz
-  die Bedeutung einer stillschweigenden Rücktrittserklärung im Sinne des § 863 ABGB beigemessen wird.“
+  die Bedeutung einer stillschweigenden Rücktrittserklärung im Sinne des § 863 ABGB beigemessen wird.«
   Die Fiktion ist damit ein gesetzlich angeordneter stillschweigender Rücktritt.
 * **RS0080545** (OGH, 7 Ob 1/84, 7 Ob 6/07v; zu § 38; Abfrage 9. Dezember 2026): § 38 regle die Folgen
-  nicht rechtzeitiger Zahlung „nur bei einem aufrecht bestehenden Versicherungsvertrag“; für eine bereits
+  nicht rechtzeitiger Zahlung (RS0080545) »nur bei einem aufrecht bestehenden Versicherungsvertrag«; für eine bereits
   beendete Versicherung enthalte er keine Fallfrist für die Einklagung der Prämie. Das Modell setzt einen
   bestehenden Vertrag voraus (nicht geprüft).
 * Suche nach Entscheidungstexten mit Stichworten wie „Erstprämie“, „Rücktrittsvermutung“, „Dauerauftrag“,

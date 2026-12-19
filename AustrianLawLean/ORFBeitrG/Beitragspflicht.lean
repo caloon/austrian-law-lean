@@ -72,17 +72,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "ORF-Beitrags-Gesetz 2024 §3" --gericht Vwgh` (7 Treffer), beim VfGH 0 Treffer.
-* VwGH 2. 9. 2026, Ra 2025/15/0009, RS 1 (ECLI:AT:VWGH:2026:RA2025150009.L01): „Der VwGH schließt sich den
+* VwGH 2. 9. 2026, Ra 2025/15/0009, RS 1 (ECLI:AT:VWGH:2026:RA2025150009.L01): »Der VwGH schließt sich den
   Ausführungen des VfGH im Erkenntnis vom 24. Juni 2025, E 4624/2024, an. Aus § 31 Abs. 19 ORF-G iVm Abs. 20
   bis 22 sowie den Erläuterungen zur Regierungsvorlage (RV 2082 BlgNR 27. GP, 20) ergibt sich, dass der
-  Gesetzgeber den ORF-Beitrag für den Übergangszeitraum mit monatlich 15,30 € festlegen wollte.“ Daher ist
+  Gesetzgeber den ORF-Beitrag für den Übergangszeitraum mit monatlich 15,30 € festlegen wollte.« Daher ist
   `beitragMonat` 15,30 Euro.
-* VwGH 7. 10. 2025, Ra 2025/15/0014, RS 2 (ECLI:AT:VWGH:2025:RA2025150014.L02): „Der ORF-Beitrag ist ein
+* VwGH 7. 10. 2025, Ra 2025/15/0014, RS 2 (ECLI:AT:VWGH:2025:RA2025150014.L02): »Der ORF-Beitrag ist ein
   monatlich bemessener Beitrag (§ 3 Abs. 1 ORF-Beitrags-Gesetz iVm § 31 Abs. 19 ORF-Gesetz […]), der jedoch
-  grundsätzlich jährlich zu entrichten ist (§ 17 Abs. 4 ORF-Beitrags-Gesetz 2024).“
-* VwGH 29. 9. 2026, Ra 2026/15/0018, RS 2 (ECLI:AT:VWGH:2026:RA2026150018.L02): „Die Beitragspflicht ist im
+  grundsätzlich jährlich zu entrichten ist (§ 17 Abs. 4 ORF-Beitrags-Gesetz 2024).«
+* VwGH 29. 9. 2026, Ra 2026/15/0018, RS 2 (ECLI:AT:VWGH:2026:RA2026150018.L02): »Die Beitragspflicht ist im
   ORF-Beitrags-Gesetz 2024 geregelt. Nach dem eindeutigen Wortlaut dieses Gesetzes ist die Beitragspflicht
-  nicht davon abhängig, dass dem Beitragspflichtigen ein Beschwerderecht nach dem ORF-Gesetz zukommt.“
+  nicht davon abhängig, dass dem Beitragspflichtigen ein Beschwerderecht nach dem ORF-Gesetz zukommt.«
 
 ## Befunde
 

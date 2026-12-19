@@ -75,48 +75,46 @@ denselben Text; eine künftige Fassung ist nicht bekannt. StVO 1960 (Gesetzesnum
 Abgefragt mit `ris.py judikatur` beim OGH (Justiz): „StVO §7 Abs1“ (77 Treffer, 10 gelesen) und „StVO §11 Abs2“ (46 Treffer, 10
 gelesen), dazu RS0079255 aus der Abfrage zu § 16. Wortlaut der Rechtssätze:
 
-* **Geschwindigkeit und Rechtsfahrgebot (OGH RS0073306 `ECLI:AT:OGH0002:1973:RS0073306`):** „Von einem Kraftfahrer muß die Einhaltung
+* **Geschwindigkeit und Rechtsfahrgebot (OGH RS0073306 `ECLI:AT:OGH0002:1973:RS0073306`):** »Von einem Kraftfahrer muß die Einhaltung
   einer solchen Geschwindigkeit verlangt werden, die es ihm ermöglicht, sein Fahrzeug jederzeit unter Kontrolle zu halten und
-  insbesondere das Gebot des § 7 Abs 1 StVO einzuhalten.“
-* **Auch der Überholende bleibt an § 7 Abs 1 gebunden (OGH RS0073342 `ECLI:AT:OGH0002:1977:RS0073342`):** „Der Überholende darf den
+  insbesondere das Gebot des § 7 Abs 1 StVO einzuhalten.«
+* **Auch der Überholende bleibt an § 7 Abs 1 gebunden (OGH RS0073342 `ECLI:AT:OGH0002:1977:RS0073342`):** »Der Überholende darf den
   Seitenabstand nicht größer als nach § 15 Abs 4 StVO erforderlich wählen, denn auch er bleibt an die Grundregel des § 7 Abs 1 StVO
   gebunden, dann jeweils so weit rechts zu fahren ist, als dies unter Bedachtnahme auf Leichtigkeit und Flüssigkeit des Verkehrs
-  zumutbar und ohne Gefährdung oder Behinderung anderer Straßenbenützer und ohne Beschädigung von Sachen möglich ist.“
-* **Schutz des Folgeverkehrs (OGH RS0073321 `ECLI:AT:OGH0002:1974:RS0073321`):** „Die Bestimmungen der §§ 7 Abs 1, 12 Abs 2, 13 Abs 1 StVO
+  zumutbar und ohne Gefährdung oder Behinderung anderer Straßenbenützer und ohne Beschädigung von Sachen möglich ist.«
+* **Schutz des Folgeverkehrs (OGH RS0073321 `ECLI:AT:OGH0002:1974:RS0073321`):** »Die Bestimmungen der §§ 7 Abs 1, 12 Abs 2, 13 Abs 1 StVO
   dienen insbesondere auch dem Schutz des Folgeverkehrs (Mitverschulden an Unfall mit nachfolgendem Personenkraftwagen bei
-  Blockierung einer zwei Fahrstreifen umfassenden Fahrbahnhälfte durch eine Fahrweise zwei Meter vom rechten Fahrbahnrand).“ Die
+  Blockierung einer zwei Fahrstreifen umfassenden Fahrbahnhälfte durch eine Fahrweise zwei Meter vom rechten Fahrbahnrand).« Die
   Rechtssätze zur Verschuldensteilung (etwa RS0027383, RS0026841: Abstand von 1,95 m beziehungsweise zwei Metern zum rechten Rand) sind
   Einzelfälle der Verschuldensabwägung; das Modell nennt keine Meterzahl (`rechtsfahren` ist eine Wertung).
-* **Die StVO als Schutzgesetz (OGH RS0027803 `ECLI:AT:OGH0002:1976:RS0027803`):** „Die Normen der Straßenverkehrsordnung sind grundsätzlich
-  Schutzvorschriften im Sinne des § 1311 ABGB.“ (Schadenersatzrecht, nicht modelliert.)
-* **Rückblick vor dem Einbiegen (OGH RS0073793 `ECLI:AT:OGH0002:1958:RS0073793`):** „Vor einem Einbiegen ist dann nach rückwärts zu
+* **Die StVO als Schutzgesetz (OGH RS0027803 `ECLI:AT:OGH0002:1976:RS0027803`):** »Die Normen der Straßenverkehrsordnung sind grundsätzlich
+  Schutzvorschriften im Sinne des § 1311 ABGB.« (Schadenersatzrecht, nicht modelliert.)
+* **Rückblick vor dem Einbiegen (OGH RS0073793 `ECLI:AT:OGH0002:1958:RS0073793`):** »Vor einem Einbiegen ist dann nach rückwärts zu
   blicken, wenn der Einbiegende damit rechnen muss, dass hinter ihm eine unklare Verkehrslage besteht und dass seine Zeichen von den
-  hinter ihm kommenden Fahrzeugen missdeutet oder nicht wahrgenommen werden.“ Dazu OGH RS0073770 (`ECLI:AT:OGH0002:1969:RS0073770`):
-  Eine Verpflichtung, sich unmittelbar vor dem Abbiegen noch einmal zu überzeugen, ob man links überholt wird, „kann nur dann
-  angenommen werden, wenn besondere Gründe eine Gefahr erkennen lassen“. Und RS0079255 (`ECLI:AT:OGH0002:1963:RS0079255`): Wer die Absicht
-  „rechtzeitig angezeigt (§ 11 Abs 2) und sich davon überzeugt, dass niemand zum Überholen angesetzt hat (§ 12 Abs 1), dann ist er
+  hinter ihm kommenden Fahrzeugen missdeutet oder nicht wahrgenommen werden.« Dazu OGH RS0073770 (`ECLI:AT:OGH0002:1969:RS0073770`): Eine Verpflichtung, sich unmittelbar vor dem Abbiegen noch einmal zu überzeugen, ob man links überholt wird, »kann nur dann
+  angenommen werden, wenn besondere Gründe eine Gefahr erkennen lassen«. Und RS0079255 (`ECLI:AT:OGH0002:1963:RS0079255`): Wer die Absicht »rechtzeitig angezeigt (§ 11 Abs 2) und sich davon überzeugt, dass niemand zum Überholen angesetzt hat (§ 12 Abs 1), dann ist er
   nicht verpflichtet, unmittelbar vor dem Abbiegen nach links noch einmal den nachfolgenden Verkehr zu beobachten. Er darf vielmehr
-  darauf vertrauen (§ 3) […]“. Das sind **Präzisierungen** der Überzeugungspflicht des Abs 1 (`Wechsel`, Feld `ueberzeugt`:
+  darauf vertrauen (§ 3) […]«. Das sind **Präzisierungen** der Überzeugungspflicht des Abs 1 (`Wechsel`, Feld `ueberzeugt`:
   Tatsache, ob er sich überzeugt hat; was dafür genügt, ist Beweisfrage).
 * **Fahrstreifenwechsel: rechtzeitig anzeigen, schon die Möglichkeit einer Gefährdung genügt (OGH RS0074341
-  `ECLI:AT:OGH0002:1971:RS0074341`):** „Ein Fahrstreifenwechsel muss so rechtzeitig angezeigt werden, dass der Nachkommende die
+  `ECLI:AT:OGH0002:1971:RS0074341`):** »Ein Fahrstreifenwechsel muss so rechtzeitig angezeigt werden, dass der Nachkommende die
   Möglichkeit hat, sich in Ruhe auf das Verhalten des Angeklagten einzustellen und Überlegungen über die notwendig gewordenen
   Gegenmaßnahmen anzustellen. Er muss unterbleiben, wenn die bloße Möglichkeit einer Gefährdung oder Behinderung anderer
   Verkehrsteilnehmer gegeben ist, wobei eine Behinderung insbesonders dann vorliegt, wenn ein anderer Straßenbenützer zu einem Bremsen
-  oder Ausweichen genötigt wird.“ Das trägt, dass im Modell das Nötigen zum Bremsen oder Ausweichen immer eine Behinderung ist
+  oder Ausweichen genötigt wird.« Das trägt, dass im Modell das Nötigen zum Bremsen oder Ausweichen immer eine Behinderung ist
   (`wechsel_genoetigt_nie_ohne_verstoss`), und dass die „bloße Möglichkeit“ einer Gefährdung die Gefährdung ist (Wertung des Aufrufers).
-* **Übersehen des Blinkers (OGH RS0073783 `ECLI:AT:OGH0002:1977:RS0073783`):** „Das Übersehen eines in Tätigkeit befindlichen Blinkers ist
-  stets schwerwiegend (ZVR 1974/160).“ Und OGH RS0073772: schwerwiegendes Verschulden, wenn jemand den Winker links betätigt, „dann aber
-  stehen bleibt und schließlich doch links einbiegt, ohne die nachfahrenden Verkehrsteilnehmer zu beachten (Rückspiegel)“ (beides
+* **Übersehen des Blinkers (OGH RS0073783 `ECLI:AT:OGH0002:1977:RS0073783`):** »Das Übersehen eines in Tätigkeit befindlichen Blinkers ist
+  stets schwerwiegend (ZVR 1974/160).« Und OGH RS0073772: schwerwiegendes Verschulden, wenn jemand den Winker links betätigt, »dann aber
+  stehen bleibt und schließlich doch links einbiegt, ohne die nachfahrenden Verkehrsteilnehmer zu beachten (Rückspiegel)« (beides
   Verschuldensabwägung, nicht modelliert).
-* **Was „Fahrtrichtung“ ist (OGH RS0073764 `ECLI:AT:OGH0002:1969:RS0073764`, RS0073882 `ECLI:AT:OGH0002:1970:RS0073882`):** „Fahrtrichtung ist
+* **Was „Fahrtrichtung“ ist (OGH RS0073764 `ECLI:AT:OGH0002:1969:RS0073764`, RS0073882 `ECLI:AT:OGH0002:1970:RS0073882`):** (`ECLI:AT:OGH0002:1969:RS0073764`) »Fahrtrichtung ist
   nicht eine Bewegungsrichtung im geographischen Sinn, sondern grundsätzlich die sich aus dem natürlichen oder besonders vorgeschriebenen
-  Verlauf einer Fahrbahn ergebende Richtung.“ und: Ist die Krümmung einer Straße so erheblich, dass ihre geradlinige Fortsetzung durch
+  Verlauf einer Fahrbahn ergebende Richtung.« und: Ist die Krümmung einer Straße so erheblich, dass ihre geradlinige Fortsetzung durch
   eine andere Straße als der natürliche Verlauf der bisherigen Fahrtrichtung angesehen werden muss, ist die Weiterbenützung der
   gekrümmten Straße „rechtzeitig anzuzeigen“ (Wertung des Aufrufers, ob eine Fahrtrichtungsänderung vorliegt; nicht modelliert).
-* **Kreisverkehr (OGH RS0125383 `ECLI:AT:OGH0002:2009:RS0125383`):** „Weist die Fahrbahn eines Kreisverkehrs zwei Fahrstreifen auf, hat ein
+* **Kreisverkehr (OGH RS0125383 `ECLI:AT:OGH0002:2009:RS0125383`):** »Weist die Fahrbahn eines Kreisverkehrs zwei Fahrstreifen auf, hat ein
   Lenker, der den Kreisverkehr verlassen möchte, sein Fahrzeug gemäß § 12 Abs 2 StVO auf den rechten Fahrstreifen zu lenken. Ist dazu ein
-  Fahrstreifenwechsel erforderlich, gelten die Regeln des § 11 Abs 1 und 2 StVO.“ (Das Modell trägt es: `einordnen` mit `rechtsEinbiegen`,
+  Fahrstreifenwechsel erforderlich, gelten die Regeln des § 11 Abs 1 und 2 StVO.« (Das Modell trägt es: `einordnen` mit `rechtsEinbiegen`,
   `wechselErlaubt`.)
 
 Die Rechtsprechung zum Reißverschlusssystem (Abs 5, eingefügt in jüngerer Zeit) wurde nicht abgefragt (Treffer in den abgefragten

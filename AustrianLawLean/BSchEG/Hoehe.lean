@@ -47,9 +47,8 @@ Zitate:
 
 Abfrage `ris.py judikatur "BSchEG"` (Justiz, Vwgh, Vfgh) und Suchwörter `Schlechtwetterentschädigung` und
 `Schlechtwetterentschädigungsbeitrag` (Justiz, Vwgh), am 13. 12. 2026: Rechtssätze nur unter `BArbSchlwEntschG`, siehe
-`Anspruch.lean`. Zu Höhe, Rückerstattung und Beitrag wurde keine Entscheidung gefunden. Zu OGH 11 Os 160/70 (RS0052179) lautet der
-Rechtssatz nur: „Zum Anspruch der Bauarbeiter auf Schlechtwetterentschädigung und zum Anspruch des Dienstgebers auf Rückerstattung
-der von ihm hiefür ausgelegten Beträge.“ (Strafsache, ohne Aussage zur Höhe; nicht modelliert).
+`Anspruch.lean`. Zu Höhe, Rückerstattung und Beitrag wurde keine Entscheidung gefunden. Zu OGH 11 Os 160/70 (RS0052179) lautet der Rechtssatz nur: »Zum Anspruch der Bauarbeiter auf Schlechtwetterentschädigung und zum Anspruch des Dienstgebers auf Rückerstattung
+der von ihm hiefür ausgelegten Beträge.« (Strafsache, ohne Aussage zur Höhe; nicht modelliert).
 
 ## Befunde
 

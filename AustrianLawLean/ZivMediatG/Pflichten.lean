@@ -71,7 +71,7 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "ZivMediatG §16"` und `§18` bei Justiz (je 0 Treffer) und `"ZivMediatG 2003 §N"` bei VwGH für
-§§ 15 bis 18, 31 und 32 (je 0 Treffer); Volltextsuche „Mediator“ bei
+§§ 15 bis 18, 31 und 32 (je 0 Treffer); Volltextsuche ‚Mediator‘ bei
 Justiz (0) und VwGH (4 Rechtssätze, keiner zu §§ 15 bis 18, 31, 32). Der VwGH-Rechtssatz zu § 15 Abs 1 und zur Bezeichnung „eingetragener
 Mediator“ (VwGH 2006/06/0220, Rechtssatz X01, `ECLI:AT:VWGH:2010:2006060220.X01`): »nur die Bezeichnung "eingetragener Mediator" ist
 durch dieses Gesetz besonders geschützt«. Das stützt § 32 Z 1 (`unbefugteBezeichnung`), geht aber über den Wortlaut nicht hinaus.

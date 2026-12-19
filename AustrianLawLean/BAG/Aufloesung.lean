@@ -62,19 +62,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (Review 6. 12. 2026): OGH zu § 15 BAG (Rechtssätze).
 
-* **OGH RS0052724** (ECLI:AT:OGH0002:1991:RS0052724, zuletzt 2026-08-19): „Dem Erfordernis der
-  Schriftlichkeit ist erst dann vollinhaltlich entsprochen, wenn die Auflösungserklärung von der
-  Lehrvertragspartei, welche die vorzeitige Auflösung bewirken will, unterzeichnet worden ist.“
-  Die Erklärung sei „an den Vertragspartner des Lehrvertrages zu richten“. Das Modell kennt nur den
+* **OGH RS0052724** (ECLI:AT:OGH0002:1991:RS0052724, zuletzt 2026-08-19): »Dem Erfordernis der Schriftlichkeit ist erst dann vollinhaltlich entsprochen, wenn die Auflösungserklärung von der Lehrvertragspartei, welche die vorzeitige Auflösung bewirken will, unterzeichnet worden ist.« Die Erklärung sei »an den Vertragspartner des Lehrvertrages zu richten«. Das Modell kennt nur den
   Wahrheitswert `schriftlich`.
-* **OGH RS0028238** (ECLI:AT:OGH0002:1980:RS0028238, zuletzt 2019-03-28): Der Lehrling könne sich mit
-  einer „an sich rechtsunwirksamen einseitigen Auflösungserklärung des Lehrberechtigten
-  ausdrücklich oder schlüssig einverstanden erklärt“ und „damit das Lehrverhältnis rückwirkend mit
-  dem Zeitpunkt des Zugehens dieser Erklärung beendet“ haben. **RS0113482** (zuletzt 2013-04-24): „Auch
+* **OGH RS0028238** (ECLI:AT:OGH0002:1980:RS0028238, zuletzt 2019-03-28): Der Lehrling könne sich mit einer »an sich rechtsunwirksamen einseitigen Auflösungserklärung des Lehrberechtigten ausdrücklich oder schlüssig einverstanden erklärt« und »damit das Lehrverhältnis rückwirkend mit
+  dem Zeitpunkt des Zugehens dieser Erklärung beendet« haben. **RS0113482** (zuletzt 2013-04-24): »Auch
   wenn die Entlassung mangels Schriftlichkeit rechtsunwirksam ist, steht dem Lehrling die Wahl zwischen
-  "Unwirksamkeitslösung" und "Schadenersatzlösung" zu.“ **RS0132623** (zuletzt 2026-08-19): Lässt der
-  Lehrling eine formwidrige Kündigung gegen sich gelten, könne er „allein aus der Formwidrigkeit
-  keine Ansprüche ableiten“; in der Probezeit bestehe dann kein Schadenersatzanspruch. Im Modell:
+  "Unwirksamkeitslösung" und "Schadenersatzlösung" zu.« **RS0132623** (zuletzt 2026-08-19): Lässt der Lehrling eine formwidrige Kündigung gegen sich gelten, könne er »allein aus der Formwidrigkeit
+  keine Ansprüche ableiten«; in der Probezeit bestehe dann kein Schadenersatzanspruch. Im Modell:
   `pruefeNachRechtsprechung`.
 
 ## Spannungen

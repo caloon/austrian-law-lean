@@ -24,11 +24,11 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Alle Zitate sind aus dem RIS gelesen (Abfrage `ris.py judikatur "EMRK 1. ZP Art2" --gericht Vfgh`).
 
-* **Pflicht zur Achtung, keine Pflicht zur besonderen Erziehung.** VfGH G287/09 (9. 3. 2011, ECLI:AT:VFGH:2011:G287.2009, Kreuz im Kindergarten): „Verpflichtung des Staates, religiöse und
+* **Pflicht zur Achtung, keine Pflicht zur besonderen Erziehung.** VfGH G287/09 (9. 3. 2011, ECLI:AT:VFGH:2011:G287.2009, Kreuz im Kindergarten): »Verpflichtung des Staates, religiöse und
   weltanschauliche Überzeugungen der Eltern zu respektieren; jedoch keine Verpflichtung, eine Erziehung gemäß den besonderen religiösen oder weltanschaulichen
-  Überzeugungen der Eltern in staatlichen Bildungseinrichtungen zu gewährleisten; Indoktrinierungsverbot; Hinweis auf Rechtsprechung des EGMR.“
-* **Häuslicher Unterricht.** VfGH G3494/2023 ua (25. 6. 2024, ECLI:AT:VFGH:2024:G3494.2023): „Art2 1. ZPEMRK garantiert nicht die Möglichkeit, die Schulpflicht durch häuslichen
-  Unterricht zu erfüllen.“
+  Überzeugungen der Eltern in staatlichen Bildungseinrichtungen zu gewährleisten; Indoktrinierungsverbot; Hinweis auf Rechtsprechung des EGMR.«
+* **Häuslicher Unterricht.** VfGH G3494/2023 ua (25. 6. 2024, ECLI:AT:VFGH:2024:G3494.2023): »Art2 1. ZPEMRK garantiert nicht die Möglichkeit, die Schulpflicht durch häuslichen
+  Unterricht zu erfüllen.«
 
 ## Befunde
 

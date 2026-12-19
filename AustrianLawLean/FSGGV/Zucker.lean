@@ -37,15 +37,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: VwGH, Norm „FSG-GV 1997 §11“ und „§2“ am 10. Dezember 2026 (gelesen: Rechtssätze und, für Ra 2020/11/0052, der Entscheidungstext).
 
-* **VwGH Ra 2020/11/0052** (23. März 2021, `ECLI:AT:VWGH:2021:RA2020110052.L01`): „Damit normiert § 11 Abs. 2 FSG-GV 1997 zwar kein bestimmtes Untersuchungsintervall, aber implizit mindestens zwei
+* **VwGH Ra 2020/11/0052** (23. März 2021, `ECLI:AT:VWGH:2021:RA2020110052.L01`): »Damit normiert § 11 Abs. 2 FSG-GV 1997 zwar kein bestimmtes Untersuchungsintervall, aber implizit mindestens zwei
   Kontrolluntersuchungen im genannten fünfjährigen Zeitraum, also im Zeitabstand von 2,5 Jahren. Die Vorschreibung häufigerer Kontrolluntersuchungen oder anderer Zeitabstände bedarf daher einer näheren
-  Begründung.“ Das ist die Grundlage der Rechenregel `regelAbstandMonate` und von `begruendungNoetig`; siehe Praxisfall 16.
-* **VwGH Ra 2015/11/0072** (11. November 2015, `ECLI:AT:VWGH:2015:RA2015110072.L02`): § 11 Abs 2 sehe „neben der Befristung der Lenkberechtigung (zwingend) die Auflage ärztlicher Kontrolluntersuchungen
-  und amtsärztlicher Nachuntersuchungen“ vor, „ohne ein bestimmtes Untersuchungsintervall zu normieren“; bei fünfjähriger Befristung seien „mindestens zwei Kontrolluntersuchungen im genannten fünfjährigen
-  Zeitraum“ vorzuschreiben.
-* **VwGH Ra 2020/11/0152** (12. September 2022, `ECLI:AT:VWGH:2022:RA2020110152.L01`, Stammrechtssatz Ra 2014/11/0099): Kontrolluntersuchungen dürfen „niemals alleine, sondern immer nur in Verbindung mit
-  einer Befristung der Lenkberechtigung und einer amtsärztlichen Nachuntersuchung bei Ablauf dieser Befristung verfügt werden“; „die Gründe für häufigere als zweimalige Kontrolluntersuchungen - in der Mitte
-  und am Ende der Befristungszeit - darzulegen sind“. Die Rechenregel nimmt beides auf: `kontrolleOhneBefristung` und `begruendungNoetig`.
+  Begründung.« Das ist die Grundlage der Rechenregel `regelAbstandMonate` und von `begruendungNoetig`; siehe Praxisfall 16.
+* **VwGH Ra 2015/11/0072** (11. November 2015, `ECLI:AT:VWGH:2015:RA2015110072.L02`): § 11 Abs 2 sehe »neben der Befristung der Lenkberechtigung (zwingend) die Auflage ärztlicher Kontrolluntersuchungen und amtsärztlicher Nachuntersuchungen« vor, »ohne ein bestimmtes Untersuchungsintervall zu normieren«; bei fünfjähriger Befristung seien »mindestens zwei Kontrolluntersuchungen im genannten fünfjährigen
+  Zeitraum« vorzuschreiben.
+* **VwGH Ra 2020/11/0152** (12. September 2022, `ECLI:AT:VWGH:2022:RA2020110152.L01`, Stammrechtssatz Ra 2014/11/0099): Kontrolluntersuchungen dürfen »niemals alleine, sondern immer nur in Verbindung mit einer Befristung der Lenkberechtigung und einer amtsärztlichen Nachuntersuchung bei Ablauf dieser Befristung verfügt werden«; »die Gründe für häufigere als zweimalige Kontrolluntersuchungen - in der Mitte
+  und am Ende der Befristungszeit - darzulegen sind«. Die Rechenregel nimmt beides auf: `kontrolleOhneBefristung` und `begruendungNoetig`.
 
 ## Befunde
 

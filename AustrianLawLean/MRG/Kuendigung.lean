@@ -42,9 +42,9 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "MRG §30"` und `"MRG §33"` (Justiz).
-* **OGH RS0042773** (`ECLI:AT:OGH0002:1993:RS0042773`): „Dem Rechtsanwender ist bei Beurteilung eines
+* **OGH RS0042773** (`ECLI:AT:OGH0002:1993:RS0042773`): »Dem Rechtsanwender ist bei Beurteilung eines
   bestimmten Verhaltens als grobes Verschulden an der nicht rechtzeitigen Zahlung des Mietzinses ein
-  gewisser Beurteilungsspielraum eingeräumt.“ Das Modell führt das grobe Verschulden als Wertung
+  gewisser Beurteilungsspielraum eingeräumt.« Das Modell führt das grobe Verschulden als Wertung
   (`Grundlagen.Wertung.Wertung`) in `ausgang`.
 * **OGH RS0069316** (`ECLI:AT:OGH0002:1954:RS0069316`): Die Beweislast dafür, dass ein grobes Verschulden
   an der Nichtzahlung des Zinses nicht vorliege, trifft den Beklagten.

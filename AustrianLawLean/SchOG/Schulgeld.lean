@@ -20,9 +20,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 9. 12. 2026: `ris.py judikatur "SchOG §5" --gericht Vwgh` (acht Treffer) und `--gericht Vfgh` (null Treffer).
-* **VwGH 95/10/0080 (29. 6. 1998), Rechtssatz** (`ECLI:AT:VWGH:1998:1995100080.X03`), zu § 5 Abs 2 SchOG in der Fassung BGBl. Nr. 323/1975
-  (Internatsbeitrag im öffentlichen Schülerheim): „Ebensowenig erscheint die Festsetzung von Beiträgen unmittelbar auf Grund des § 5
-  Abs 2 SchOG 1962 zulässig.“ Das stützt, dass die Beiträge nach Abs 2 Z 2 eine Rechtsgrundlage brauchen; die geltende Fassung
+* **VwGH 95/10/0080 (29. 6. 1998), Rechtssatz** (`ECLI:AT:VWGH:1998:1995100080.X03`), zu § 5 Abs 2 SchOG in der Fassung BGBl. Nr. 323/1975 (Internatsbeitrag im öffentlichen Schülerheim): »Ebensowenig erscheint die Festsetzung von Beiträgen unmittelbar auf Grund des § 5
+  Abs 2 SchOG 1962 zulässig.« Das stützt, dass die Beiträge nach Abs 2 Z 2 eine Rechtsgrundlage brauchen; die geltende Fassung
   verlangt sie ausdrücklich in Abs 3 („durch Verordnung festzulegen“). Das Modell rechnet nur die Zulässigkeit der Art des Entgelts
   und die Höchstgrenze, nicht die Verordnung (Nicht modelliert).
 * Die Rechtssätze VwGH 88/14/0218 (30. 1. 1990) und 87/13/0081 (24. 10. 1990) betreffen die außergewöhnliche Belastung durch Schulgeld

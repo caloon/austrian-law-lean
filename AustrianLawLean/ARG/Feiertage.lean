@@ -36,13 +36,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH zu § 9 ARG (22 Treffer am 4. 12. 2026).
-* **OGH RS0133338** (`ECLI:AT:OGH0002:2020:RS0133338`, 9ObA29/20k): „Ein Arbeitnehmer hat für die von ihm an
+* **OGH RS0133338** (`ECLI:AT:OGH0002:2020:RS0133338`, 9ObA29/20k): »Ein Arbeitnehmer hat für die von ihm an
   einem Feiertag, der gleichzeitig ein Sonntag ist, geleistete Arbeit keinen Anspruch auf
   Feiertagsarbeitsentgelt nach § 9 Abs 5 ARG, weil in diesem Fall keine Beschäftigung während der
-  Feiertagsruhe vorliegt (§ 7 Abs 7 ARG).“ Umgesetzt in `feiertagsentgelt`.
-* **OGH RS0101803** (`ECLI:AT:OGH0002:1996:RS0101803`): „Für einen in einen Krankenstand fallenden Feiertag
+  Feiertagsruhe vorliegt (§ 7 Abs 7 ARG).« Umgesetzt in `feiertagsentgelt`.
+* **OGH RS0101803** (`ECLI:AT:OGH0002:1996:RS0101803`): »Für einen in einen Krankenstand fallenden Feiertag
   ist das Entgelt weiter zu bezahlen, dieser Tag ist jedoch nicht vom Entgeltfortzahlungsanspruch gemäß
-  § 2 Abs 1 EFZG in Abzug zu bringen.“ Umgesetzt in `krankenstandstageVerbraucht` (Anschluss an
+  § 2 Abs 1 EFZG in Abzug zu bringen.« Umgesetzt in `krankenstandstageVerbraucht` (Anschluss an
   `EFZG.Krankenstand`).
 * **OGH RS0132547** (`ECLI:AT:OGH0002:2019:RS0132547`, 9ObA11/19m): Die frühere Karfreitagsregel
   (Feiertag nur für Angehörige bestimmter Kirchen) sei eine mit Art 21 GRC unvereinbare unmittelbare

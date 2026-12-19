@@ -30,8 +30,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ForstG 1975 §17" --gericht Vwgh --text` (847 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2025/10/0059 (6. 10. 2026), Rechtssatz L05 (ECLI:AT:VWGH:2026:RA2025100059.L05):** „Der Eigentümer der zur Rodung beantragten Grundfläche ist berechtigt geltend zu machen, die im Sinne des § 17 Abs. 3 ForstG vorzunehmende
-  Interessenabwägung sei nicht dem Gesetz entsprechend vorgenommen worden, weshalb diese Fläche ihre Waldeigenschaft in gesetzwidriger Weise verloren habe“. Das betrifft die Parteistellung, nicht die Rechenregel; es zeigt, dass die Abwägung nach Abs 3 gerichtlich überprüfbar ist.
+* **VwGH Ra 2025/10/0059 (6. 10. 2026), Rechtssatz L05 (ECLI:AT:VWGH:2026:RA2025100059.L05):** »Der Eigentümer der zur Rodung beantragten Grundfläche ist berechtigt geltend zu machen, die im Sinne des § 17 Abs. 3 ForstG vorzunehmende
+  Interessenabwägung sei nicht dem Gesetz entsprechend vorgenommen worden, weshalb diese Fläche ihre Waldeigenschaft in gesetzwidriger Weise verloren habe«. Das betrifft die Parteistellung, nicht die Rechenregel; es zeigt, dass die Abwägung nach Abs 3 gerichtlich überprüfbar ist.
 * **Ebenda, Rechtssatz L03:** „Waldnachbarn der von der Rodungsbewilligung umfassten Grundstücke kommt nur eine eingeschränkte Parteistellung zu, die die Geltendmachung von Einwendungen hinsichtlich der Abwägung des öffentlichen Interesses an der
   Walderhaltung mit jenem an einer anderen Verwendung der zur Rodung beantragten Fläche nicht beinhaltet.“ Nicht modelliert (Verfahren).
 * **Ebenda, Rechtssätze L04 und L06:** „Der Eigentümer der zur Rodung beantragten Grundfläche kann durch einen

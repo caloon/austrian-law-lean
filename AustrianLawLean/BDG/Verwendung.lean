@@ -58,15 +58,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BDG 1979 §38" --gericht Vwgh --text` (676 Treffer) und `… §40` (456 Treffer), je die ersten zehn gelesen.
-* **VwGH Ra 2022/12/0158 (ECLI:AT:VWGH:2025:RA2022120158.L07):** „Auch eine länger zurückliegende Organisationsänderung kann ein
+* **VwGH Ra 2022/12/0158 (ECLI:AT:VWGH:2025:RA2022120158.L07):** »Auch eine länger zurückliegende Organisationsänderung kann ein
   wichtiges dienstliches Interesse begründen, wenn dem Beamten nach wie vor dienstrechtlich wirksam ein Arbeitsplatz zugewiesen
-  ist, der organisationsrechtlich (lediglich) bis zum Inkrafttreten dieser Organisationsänderung existent war.“ Das Modell lässt
+  ist, der organisationsrechtlich (lediglich) bis zum Inkrafttreten dieser Organisationsänderung existent war«. Das Modell lässt
   für Abs 3 Z 1 keine zeitliche Grenze zu (Anlass `aenderungVerwaltungsorganisation`).
-* **VwGH Ra 2022/12/0158 (ECLI:AT:VWGH:2025:RA2022120158.L06, Stammrechtssatz GRS wie 2012/12/0116):** Bei einer anderen
-  qualifizierten Verwendungsänderung als jener nach § 40 Abs 2 Z 3 ist die Dienstbehörde im Rahmen ihrer Fürsorgepflicht
-  verpflichtet, von mehreren Möglichkeiten die für den Beamten schonendste zu wählen; er soll eine gleichwertige oder, wenn das
-  nicht möglich ist, eine möglichst adäquate Verwendung erhalten. Das Modell bildet nur die gesetzliche Gleichwertigkeit des
-  Abs 3 ab, nicht die Auswahl des „schonendsten Mittels“.
+* **VwGH Ra 2022/12/0158 (ECLI:AT:VWGH:2025:RA2022120158.L06, Stammrechtssatz GRS wie 2012/12/0116):** Bei einer anderen qualifizierten Verwendungsänderung als jener nach § 40 Abs 2 Z 3 ist die Dienstbehörde im Rahmen ihrer Fürsorgepflicht verpflichtet, von mehreren Möglichkeiten die für den Beamten schonendste zu wählen; er soll eine gleichwertige oder, wenn das nicht möglich ist, eine möglichst adäquate Verwendung erhalten. Das Modell bildet nur die gesetzliche Gleichwertigkeit des Abs 3 ab, nicht die Auswahl des »schonendsten Mittels«.
 * **VwGH Ra 2023/12/0097 (ECLI:AT:VWGH:2026:RA2023120097.L02, GRS wie Ra 2023/12/0006):** § 8 Abs 2 BDG (schriftliche Zustimmung
   bei Überstellung in eine niedrigere Verwendungsgruppe) gilt auch in den Fällen des § 38 Abs 10; das Gesetz lasse nicht erkennen,
   dass er dort nicht anzuwenden wäre. Das Modell lässt deshalb eine Überstellung in eine niedrigere Gruppe von Amts wegen nicht zu

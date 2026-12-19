@@ -63,7 +63,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ErdgasAbgG §1"`, `"ErdgasAbgG §3"` und `"ErdgasAbgG"` (Vwgh): je 0 Treffer, die Bezeichnung im RIS ist
-offenbar eine andere; daher eine Volltextsuche (OGD-Schnittstelle, Rechtssätze des VwGH) nach „Erdgasabgabegesetz“. Die Treffer
+offenbar eine andere; daher eine Volltextsuche (OGD-Schnittstelle, Rechtssätze des VwGH) nach ‚Erdgasabgabegesetz‘. Die Treffer
 betreffen die Energieabgabenvergütung (siehe `EnAbgVergG.Verguetung`), keine den Steuergegenstand, die Sätze oder die Befreiungen des
 ErdgasAbgG im engeren Sinn. Alles Weitere ist Wortlaut.
 

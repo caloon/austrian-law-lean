@@ -40,14 +40,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "VOG §8" --gericht Vwgh` (5. 12. 2026): 2 Treffer, beide gelesen.
-* **VwGH 2011/11/0025 (ECLI:AT:VWGH:2014:2011110025.X02):** „Ein Ausschlussgrund nach § 8 Abs. 1 Z 2
-  zweiter Fall VOG 1972 ist dann gegeben, wenn der Betroffene sich ohne anerkennenswerten Grund grob
-  fahrlässig der Gefahr ausgesetzt hat, Opfer eines Verbrechens zu werden.“ und „Grobe Fahrlässigkeit liegt
-  dann vor, wenn der Schaden als wahrscheinlich vorhersehbar war“, mit schwerer subjektiver
+* **VwGH 2011/11/0025 (ECLI:AT:VWGH:2014:2011110025.X02):** »Ein Ausschlussgrund nach § 8 Abs. 1 Z 2 zweiter Fall VOG 1972 ist dann gegeben, wenn der Betroffene sich ohne anerkennenswerten Grund grob fahrlässig der Gefahr ausgesetzt hat, Opfer eines Verbrechens zu werden.« und »Grobe Fahrlässigkeit liegt
+  dann vor, wenn der Schaden als wahrscheinlich vorhersehbar war«, mit schwerer subjektiver
   Vorwerfbarkeit. Das Modell nimmt die grobe Fahrlässigkeit als Parameter (`grobAusgesetzt`).
-* **VwGH 2012/11/0209 (ECLI:AT:VWGH:2015:2012110209.X04):** Der Unbeteiligte nach § 1 Abs 1 (damals Z 2)
-  hängt davon ab, ob man an dem Raufhandel unbeteiligt war; bei tätlicher Teilnahme wäre zugleich
-  „der Ausschlussgrund des § 8 Abs. 1 Z 3 VOG 1972 verwirklicht“. Das Modell trennt beides: `Anspruch`
+* **VwGH 2012/11/0209 (ECLI:AT:VWGH:2015:2012110209.X04):** Der Unbeteiligte nach § 1 Abs 1 (damals Z 2) hängt davon ab, ob man an dem Raufhandel unbeteiligt war; bei tätlicher Teilnahme wäre zugleich »der Ausschlussgrund des § 8 Abs. 1 Z 3 VOG 1972 verwirklicht«. Das Modell trennt beides: `Anspruch`
   (Unbeteiligter) und hier (Raufhandel).
 
 ## Befunde

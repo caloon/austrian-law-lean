@@ -57,15 +57,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"` (`--gericht Justiz --text`); zu § 14 kein Treffer.
-* **OGH RS0121876** (zu § 11 Abs 1 KartG 2005): „Die Frist des §11 Abs 1 KartG zur Einbringung eines Prüfungsantrages ist als Verfahrenseinleitungsfrist eine
-  prozessuale Frist, für deren Einhaltung die Postaufgabe am letzten Tag der Frist ausreicht.“ Folgesatz des Rechtssatzes: Wiedereinsetzung in den vorigen
+* **OGH RS0121876** (zu § 11 Abs 1 KartG 2005): »Die Frist des §11 Abs 1 KartG zur Einbringung eines Prüfungsantrages ist als Verfahrenseinleitungsfrist eine
+  prozessuale Frist, für deren Einhaltung die Postaufgabe am letzten Tag der Frist ausreicht.« Folgesatz des Rechtssatzes: Wiedereinsetzung in den vorigen
   Stand gegen die Versäumung der Frist ist nicht zulässig. Das Modell prüft deshalb Einbringung am letzten Tag (`antragRechtzeitig`).
-* **OGH RS0134923** (zu § 17 KartG 2005): „Der Verstoß gegen das Durchführungsverbot endet mit dem vorzeitigen Prüfungsverzicht beider Amtsparteien.“
-* **OGH RS0124420** (zu § 12 KartG 2005): „Bei der Prüfung eines Zusammenschlusses ist eine Prognoseentscheidung über die Auswirkung des
-  Zusammenschlussvorhabens auf die Wettbewerbsbedingungen zu treffen.“ Die Prognose ist im Modell Eingabe (`Pruefung`).
-* **OGH RS0130902** (zu § 12 Abs 3 KartG 2005): „‚Auflage‘ ist eine Anordnung, mit der den am Zusammenschluss beteiligten Unternehmen ein bestimmtes Tun, Dulden oder Unterlassen vorgeschrieben wird. Sie müssen so
-  beschaffen sein, dass sie entweder eine marktbeherrschende Stellung nicht entstehen lassen oder deren Verstärkung verhindern oder die Marktbeherrschungseffekte derart abfedern, dass einer der Rechtsfertigungsgründe nach
-  § 12 Abs 2 KartG 2005 verwirklicht wird.“ (so im RIS-Text, „Rechtsfertigungsgründe“ ohne „t“.)
+* **OGH RS0134923** (zu § 17 KartG 2005): »Der Verstoß gegen das Durchführungsverbot endet mit dem vorzeitigen Prüfungsverzicht beider Amtsparteien.«
+* **OGH RS0124420** (zu § 12 KartG 2005): »Bei der Prüfung eines Zusammenschlusses ist eine Prognoseentscheidung über die Auswirkung des
+  Zusammenschlussvorhabens auf die Wettbewerbsbedingungen zu treffen.« Die Prognose ist im Modell Eingabe (`Pruefung`).
+* **OGH RS0130902** (zu § 12 Abs 3 KartG 2005): »‚Auflage‘ ist eine Anordnung, mit der den am Zusammenschluss beteiligten Unternehmen ein bestimmtes Tun, Dulden oder Unterlassen vorgeschrieben wird. Sie müssen so beschaffen sein, dass sie entweder eine marktbeherrschende Stellung nicht entstehen lassen oder deren Verstärkung verhindern oder die Marktbeherrschungseffekte derart abfedern, dass einer der Rechtsfertigungsgründe nach § 12 Abs 2 KartG 2005 verwirklicht wird.« (so im RIS-Text, »Rechtsfertigungsgründe« ohne „t“.)
 
 ## Modellannahmen
 

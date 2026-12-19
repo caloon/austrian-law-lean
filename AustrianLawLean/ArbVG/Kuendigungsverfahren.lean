@@ -35,28 +35,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt (10. 12. 2026): OGH-Rechtssätze zu §§ 40, 105 und 107 ArbVG (Justiz). Es gibt keinen gefundenen Rechtssatz, der ausdrücklich sagt, dass eine Kündigung
 ganz ohne Verständigung rechtsunwirksam ist (siehe Annahmen).
 
-* **OGH RS0051100** (ECLI:AT:OGH0002:1986:RS0051100): „Die Pflicht, Belegschaftsorgane zu bilden, trifft nicht den Betriebsinhaber, sondern die Arbeiterschaft
+* **OGH RS0051100** (ECLI:AT:OGH0002:1986:RS0051100): »Die Pflicht, Belegschaftsorgane zu bilden, trifft nicht den Betriebsinhaber, sondern die Arbeiterschaft
   des Unternehmens. Die Rechte der Arbeitnehmer sind, wenn ein Betriebsrat nicht besteht, durch § 107 ArbVG geschützt. Ein betriebsverfassungsrechtliches
-  Vorverfahren im Sinne des § 105 ArbVG findet in derartigen Fällen nicht statt.“ Im Modell: `pflichtenBeiKuendigung`, `brLage`.
-* **OGH RS0132155** (ECLI:AT:OGH0002:2018:RS0132155): „Bei der Wochenfrist des § 105 Abs 1 ArbVG handelt es sich um eine nicht verlängerbare Höchstfrist. Eine
-  verspätet zugegangene Stellungnahme des Betriebsrats ist daher unwirksam.“ Im Modell zählt nur eine rechtzeitig abgegebene Stellungnahme
+  Vorverfahren im Sinne des § 105 ArbVG findet in derartigen Fällen nicht statt.« Im Modell: `pflichtenBeiKuendigung`, `brLage`.
+* **OGH RS0132155** (ECLI:AT:OGH0002:2018:RS0132155): »Bei der Wochenfrist des § 105 Abs 1 ArbVG handelt es sich um eine nicht verlängerbare Höchstfrist. Eine
+  verspätet zugegangene Stellungnahme des Betriebsrats ist daher unwirksam.« Im Modell zählt nur eine rechtzeitig abgegebene Stellungnahme
   (`kuendigungAusgesprochen`, Parameter `stellungnahmeAbgegeben`).
-* **OGH RS0051587** (ECLI:AT:OGH0002:1983:RS0051587, zuletzt 1992-09-16): „In der am selben Tag erfolgen Übergabe einer Gleichschrift des Kündigungsschreibens an
+* **OGH RS0051587** (ECLI:AT:OGH0002:1983:RS0051587, zuletzt 1992-09-16): »In der am selben Tag erfolgen Übergabe einer Gleichschrift des Kündigungsschreibens an
   den Betriebsratsobmann kann nicht die Verständigung von der beabsichtigten Kündigung, sondern nur die Verständigung von der bereits erfolgten Kündigung
-  erblickt werden.“ Eine solche Übergabe ist daher im Modell keine Verständigung (`Verstaendigung.keine`).
-* **OGH RS0051609** (ECLI:AT:OGH0002:1992:RS0051609, zuletzt 2025-12-18): Die Verständigung nach § 105 Abs 1 könne „stets nur eine Absichtserklärung sein“.
+  erblickt werden.« Eine solche Übergabe ist daher im Modell keine Verständigung (`Verstaendigung.keine`).
+* **OGH RS0051609** (ECLI:AT:OGH0002:1992:RS0051609, zuletzt 2025-12-18): Die Verständigung nach § 105 Abs 1 könne »stets nur eine Absichtserklärung sein«.
   **RS0051605** (ECLI:AT:OGH0002:1990:RS0051605): Auch eine Verständigung, die nur eine bedingte Kündigungsabsicht zum Gegenstand hat, sei wirksam. **RS0051581**
-  (ECLI:AT:OGH0002:1990:RS0051581): Sie sei an keine Form gebunden, müsse aber „eindeutig, bestimmt und verständlich“ sein. **RS0051615**
+  (ECLI:AT:OGH0002:1990:RS0051581): Sie sei an keine Form gebunden, müsse aber »eindeutig, bestimmt und verständlich« sein. **RS0051615**
   (ECLI:AT:OGH0002:1990:RS0051615): Die Verständigung von einer erst bei Eintritt verschiedener Umstände geplanten Kündigung sei „nicht konkret genug“. Ob eine
   Verständigung diese Anforderungen erfüllt, ist eine Wertung des Aufrufers: Nur dann ist sie `Verstaendigung.am`; ist das zweifelhaft, `Verstaendigung.zweifelhaft` (Ausgang `offen`).
-* **OGH RS0133000** (ECLI:AT:OGH0002:2020:RS0133000): „Das Recht auf Kündigungsanfechtung geht auch dann nicht auf den Arbeitnehmer über, wenn sich herausstellt, dass der Betriebsrat einem
-  (tatsächlich nicht gestellten) Verlangen auf Anfechtung der Kündigung jedenfalls nicht entsprochen hätte.“ Im Modell: Nach Widerspruch des Betriebsrats ficht der Arbeitnehmer nur an, wenn er den
+* **OGH RS0133000** (ECLI:AT:OGH0002:2020:RS0133000): »Das Recht auf Kündigungsanfechtung geht auch dann nicht auf den Arbeitnehmer über, wenn sich herausstellt, dass der Betriebsrat einem
+  (tatsächlich nicht gestellten) Verlangen auf Anfechtung der Kündigung jedenfalls nicht entsprochen hätte.« Im Modell: Nach Widerspruch des Betriebsrats ficht der Arbeitnehmer nur an, wenn er den
   Betriebsrat zur Anfechtung verlangt hat (`anfechtungsfrist`, Parameter `verlangtVonBetriebsrat`).
-* **OGH RS0101805** (ECLI:AT:OGH0002:1996:RS0101805, zuletzt 2018-06-28): Die Stellungnahme des Betriebsrats sei eine Willenserklärung, die „klar und eindeutig“ zum Ausdruck
-  bringen müsse, ob der Kündigung widersprochen oder zugestimmt wird; nur Stellungnahmen ohne eindeutigen Erklärungsinhalt seien „dem Stillschweigen gleichzusetzen“. Im Modell zählt eine solche
+* **OGH RS0101805** (ECLI:AT:OGH0002:1996:RS0101805, zuletzt 2018-06-28): Die Stellungnahme des Betriebsrats sei eine Willenserklärung, die „klar und eindeutig“ zum Ausdruck bringen müsse, ob der Kündigung widersprochen oder zugestimmt wird; nur Stellungnahmen ohne eindeutigen Erklärungsinhalt seien »dem Stillschweigen gleichzusetzen«. Im Modell zählt eine solche
   Äußerung als nicht abgegeben (`stellungnahmeAbgegeben := false`).
-* **OGH RS0111403** (ECLI:AT:OGH0002:1998:RS0111403, zuletzt 1999-10-21): Als „Arbeitstag“ sei jeder Tag anzusehen, an dem die betriebliche Tätigkeit im ganzen Umfang oder
-  teilweise fortgeführt wird, „ohne Rücksicht darauf, ob es sich um einen Werktag, Samstag, Sonntag oder Feiertag handelt“. Der Rechtssatz betrifft § 105 Abs 1 ArbVG und § 63 Abs 1 BRGO; dass sein Begriff „Arbeitstag“ auch für die Frist von drei Arbeitstagen in § 106 Abs 1 gilt, ist eine **Lesart**
+* **OGH RS0111403** (ECLI:AT:OGH0002:1998:RS0111403, zuletzt 1999-10-21): Als „Arbeitstag“ sei jeder Tag anzusehen, an dem die betriebliche Tätigkeit im ganzen Umfang oder teilweise fortgeführt wird, »ohne Rücksicht darauf, ob es sich um einen Werktag, Samstag, Sonntag oder Feiertag handelt«. Der Rechtssatz betrifft § 105 Abs 1 ArbVG und § 63 Abs 1 BRGO; dass sein Begriff „Arbeitstag“ auch für die Frist von drei Arbeitstagen in § 106 Abs 1 gilt, ist eine **Lesart**
   (Analogie, ein Rechtssatz zu § 106 wurde nicht gelesen). Im Modell ist der Betriebskalender ein Parameter (`dritterArbeitstag`).
 
 ## Befunde

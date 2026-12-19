@@ -37,14 +37,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "Sozialhilfe-GrundsatzG §5" --gericht Vfgh` (so heißt die Norm im RIS; die
 Abfragen mit „SH-GG“, „SHG-G“ und dem ausgeschriebenen Titel ergaben 0 Treffer): 5 Rechtssätze.
-* **VfGH G 164/2019 u. a.** (12. Dezember 2019, `ECLI:AT:VFGH:2019:G164.2019`): „Aufhebung des §5 Abs2 Z3
-  und §5 Abs6 bis Abs9 Sozialhilfe-GrundsatzG (SH-GG), BGBl I 41/2019“; abgewiesen wurde der Antrag unter
-  anderem gegen „§5 Abs2 Z1, Z2, Z4 und Z5 sowie Abs3, Abs4 und Abs5“. Im Leitsatz heißt es: „keine
+* **VfGH G 164/2019 u. a.** (12. Dezember 2019, `ECLI:AT:VFGH:2019:G164.2019`): »Aufhebung des §5 Abs2 Z3 und §5 Abs6 bis Abs9 Sozialhilfe-GrundsatzG (SH-GG), BGBl I 41/2019«; abgewiesen wurde der Antrag unter anderem gegen »§5 Abs2 Z1, Z2, Z4 und Z5 sowie Abs3, Abs4 und Abs5«. Im Leitsatz heißt es: »keine
   Verletzung im Gleichheitsrecht durch Festlegung einer Obergrenze für Geldleistungen für volljährige
-  Bezugsberechtigte einer Haushaltsgemeinschaft“. Das Modell hat damit den geltenden Text (Z 3 und
+  Bezugsberechtigte einer Haushaltsgemeinschaft«. Das Modell hat damit den geltenden Text (Z 3 und
   Abs 6 bis 9 fehlen, die übrigen Höchstsätze und die Deckelung von 175 % stehen).
-* **VfGH G 270/2022 u. a.** (15. März 2023, `ECLI:AT:VFGH:2023:G270.2022`): Leitsatz: „kein Spielraum für
-  Landesgesetzgeber, die im Grundsatzgesetz festgelegten Höchstsätze zu überschreiten“. Der VfGH hob
+* **VfGH G 270/2022 u. a.** (15. März 2023, `ECLI:AT:VFGH:2023:G270.2022`): Leitsatz: »kein Spielraum für
+  Landesgesetzgeber, die im Grundsatzgesetz festgelegten Höchstsätze zu überschreiten«. Der VfGH hob
   deshalb § 8 Abs 2 Z 2 des Wiener Mindestsicherungsgesetzes auf (damals 75 Prozent für Personen in
   Ehe oder Lebensgemeinschaft gegenüber den 70 Prozent des § 5 Abs 2 Z 2 lit a SH-GG). Folgen für die
   heutigen 75-Prozent-Sätze in Wien: siehe `Sozialhilfe.lean` (`wien_75_ueber_grundsatzhoechstsatz`).

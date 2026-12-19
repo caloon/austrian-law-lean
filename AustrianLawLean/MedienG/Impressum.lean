@@ -47,9 +47,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen `ris.py judikatur "MedienG §25"` (4 Treffer) und `"MedienG §24"` (13 Treffer, zehn gesichtet),
 Justiz:
-* **RS0067533:** „Das Impressum soll die Medienkonsumenten darüber aufklären, wer hinter dem Medium
+* **RS0067533:** »Das Impressum soll die Medienkonsumenten darüber aufklären, wer hinter dem Medium
   steht; seine Angaben sollen aber auch den von einer Berichterstattung Betroffenen in die Lage
-  versetzen, seine Ansprüche gegen die richtige Person zu richten und richtig zu adressieren.“ Das
+  versetzen, seine Ansprüche gegen die richtige Person zu richten und richtig zu adressieren.« Das
   Modell zeigt das nur an den Angaben (Name, Anschrift), nicht an der Zweckauslegung.
 * **RS0067510:** Die Pflicht zur Veröffentlichung des Impressums trifft nach dem Wortlaut des
   Gesetzes nur den Hersteller eines Medienwerkes, der Medieninhaber habe aber die erforderlichen

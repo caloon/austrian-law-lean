@@ -38,9 +38,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WRG §38" --gericht Vwgh --text` (410 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2026/06/0033 (1. 3. 2026), Rechtssatz L01 (ECLI:AT:VWGH:2026:RA2026060033.L01):** „Für die Qualifikation als „Bau an Ufern“ im Sinn des § 38 Abs. 1 WRG 1959 reicht es nicht aus, wenn sich die
+* **VwGH Ra 2026/06/0033 (1. 3. 2026), Rechtssatz L01 (ECLI:AT:VWGH:2026:RA2026060033.L01):** »Für die Qualifikation als „Bau an Ufern“ im Sinn des § 38 Abs. 1 WRG 1959 reicht es nicht aus, wenn sich die
   gegenständliche Zaunanlage im Nahbereich des Ufers befindet; auf das allfällige Bestehen eines „funktionalen Uferbezuges“ kommt es für die Qualifikation als „Bau an Ufern“ im Sinn des § 38 Abs. 1 WRG 1959
-  hingegen nicht an.“ Im Modell: Ein Bau an Ufern ist ein Bau am Rand des Gewässerbettes (Eingabe `amRandDesGewaesserbettes`), nicht schon einer im Nahbereich.
+  hingegen nicht an.« Im Modell: Ein Bau an Ufern ist ein Bau am Rand des Gewässerbettes (Eingabe `amRandDesGewaesserbettes`), nicht schon einer im Nahbereich.
 * **VwGH Ra 2025/07/0006 (16. 12. 2025), Rechtssatz L01 (Stammrechtssatz GRS wie 92/07/0076):** „[…] daß das Grundeigentum (§ 12 Abs 2 WRG 1959) des Bf durch das Vorhaben der mitbeteiligten Partei nicht verletzt wurde.
   Eine solche Verletzung des Grundeigentums des Bf käme dann in Betracht, wenn seine Liegenschaft durch die Auswirkungen einer durch das Projekt bedingten Änderung der Hochwasserabfuhr größere Nachteile im
   Hochwasserfall als zuvor erfahren würde […]“ Als Bedingung für die Bewilligung im Hochwasserabflussgebiet, nicht modelliert (Eingriff in fremde Rechte).

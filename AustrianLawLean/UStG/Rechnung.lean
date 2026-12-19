@@ -62,9 +62,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "UStG 1994 §11" --gericht Vwgh` (192 Treffer, die ersten zehn gesehen).
-* VwGH 11.6.2026, Ra 2026/13/0071, ECLI:AT:VWGH:2026:RA2026130071.L02: „Der Liefer- oder
+* VwGH 11.6.2026, Ra 2026/13/0071, ECLI:AT:VWGH:2026:RA2026130071.L02: »Der Liefer- oder
   Leistungszeitraum stellt ein Rechnungsmerkmal dar, dessen Fehlen eine formal mangelhafte Rechnung
-  begründet (vgl. EuGH 15.9.2016, C-516/14, Barlis 06, Rn 30 ff).“ Im Modell fehlt dann `leistungsdatum`
+  begründet (vgl. EuGH 15.9.2016, C-516/14, Barlis 06, Rn 30 ff).« Im Modell fehlt dann `leistungsdatum`
   (`Mangel.leistungsdatumFehlt`).
 * VwGH 22.4.2026, Ra 2023/15/0099, ECLI:AT:VWGH:2026:RA2023150099.L02 (zu § 11 Abs 12): Zu Unrecht
   ausgewiesene Steuer wird nach § 11 Abs 12 geschuldet und berechtigt nicht zum Vorsteuerabzug.

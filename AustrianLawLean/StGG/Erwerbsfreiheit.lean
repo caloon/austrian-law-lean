@@ -23,33 +23,14 @@ Gelesen sind die Rechtssätze (Abfragen `ris.py judikatur "StGG Art6" --gericht 
 Erkenntnisse sind nicht gelesen.
 
 * **Wechselseitiger Bezug von Art 6 und Art 18; Erwerbsantritt und Erwerbsausübung.** VfGH G79/87 (1. 3. 1988, VfSlg 11.625,
-  ECLI:AT:VFGH:1988:G79.1987), Schrottlenkungsgesetz 1985: Der VfGH hat „für gesetzliche Regelungen, die den Zugang zu einem Beruf
-  (also den Erwerbsantritt) beschränken, wegen des dadurch bewirkten, besonders gravierenden Eingriffs […] einen geringeren
-  rechtspolitischen Gestaltungsspielraum des Gesetzgebers angenommen als für Vorschriften, die lediglich die Berufsausübung
-  betreffen“. Aus dem „wechselseitigen Bezug der beiden grundrechtlichen Gewährleistungen“ sei zu schließen, „daß gesetzliche
-  Regelungen, die weitere Bewerber aus nicht in deren Person gelegenen Gründen von einem bestimmten Beruf ausschließen, […] vom
-  Gesetzesvorbehalt des Art6 StGG verfahrensrechtlich nur dann gedeckt sind, wenn öffentliche Interessen diese Einschränkung
-  gebieten“. Zitiert wird VfSlg 4011/1961: Art 18 verbiete nicht, „daß durch gesetzliche Vorschriften für die Antretung gewisser
-  Berufe bestimmte Voraussetzungen aufgestellt werden, zumal ja Art6 StGG die Freiheit der Erwerbsbetätigung nur unter den
-  gesetzlichen Bedingungen gewährleistet“. Der Rechtssatz hält die ordnungsgemäße Schrottentsorgung für ein öffentliches Interesse,
-  sieht aber die Nichtzulassung weiterer Werkbelieferungshändler nicht als „geeignetes, zur Zielerreichung adäquates und auch sonst
-  sachlich zu rechtfertigendes Mittel“.
-* **Ziele und Konkurrenzschutz.** VfGH G49/2013 (27. 11. 2013, VfSlg 19.814, ECLI:AT:VFGH:2013:G49.2013), § 94 Z 20 GewO 1994
-  (Berufsfotograf als reglementiertes Gewerbe, aufgehoben): § 94 Z 20 regle „nicht bloß die Erwerbsausübung, sondern auch den
-  Erwerbsantritt“, daher sei „der rechtspolitische Gestaltungsspielraum des Gesetzgebers […] insoweit geringer“. Ziele
-  reglementierter Gewerbe seien „der Schutz vor Gefahren für die Gesundheit und Sicherheit sowie der Schutz der Konsumenten“; sie
-  „liegen im öffentlichen Interesse“. Die Regelung sei aber „unter Berücksichtigung der Gegenüberstellung der Schwere des Eingriffs
-  mit dem Gewicht der ihn rechtfertigenden Gründe nicht verhältnismäßig“. Und: „Das Ziel eines (bloßen) Konkurrenzschutzes kann
-  für sich genommen nicht als legitimes öffentliches Interesse angesehen werden“ (mit Verweis auf VfSlg 16538/2002).
-* **Erwerbsausübung.** VfGH V75/2019 ua, G207/2019 ua (3. 3. 2021, VfSlg 20.445, ECLI:AT:VFGH:2021:V75.2019), Apothekenvorbehalt:
-  Gesundheits- und Konsumentenschutz, der Schutz von Kindern und Jugendlichen und die Heilmittelversorgung seien „legitime
-  öffentliche Interessen“, die „eine Beschränkung der Erwerbsausübungsfreiheit rechtfertigen können“; die Anträge wurden abgewiesen.
-* **Ärzte-Wohlfahrtsfonds.** VfGH E3591/2025 (29. 9. 2026, ECLI:AT:VFGH:2026:E3591.2025): Ablehnung der Behandlung der Beschwerde
-  (Art 144 Abs 2 B-VG, keine Sachentscheidung) gegen die Höhe der Altersversorgungsleistungen, die Pensionssicherungsbeiträge nach
-  § 109 Abs 8 ÄrzteG 1998 und der Satzung des Wohlfahrtsfonds der Ärztekammer für Tirol (höchstens 20 vH der Versorgungsleistung);
-  der Eingriff in erworbene Versorgungsleistungen habe nicht hohe Intensität, sei „gerechtfertigt und verhältnismäßig“. Das betrifft
+  ECLI:AT:VFGH:1988:G79.1987), Schrottlenkungsgesetz 1985: Der VfGH hat »für gesetzliche Regelungen, die den Zugang zu einem Beruf (also den Erwerbsantritt) beschränken, wegen des dadurch bewirkten, besonders gravierenden Eingriffs […] einen geringeren rechtspolitischen Gestaltungsspielraum des Gesetzgebers angenommen als für Vorschriften, die lediglich die Berufsausübung betreffen«. Aus dem »wechselseitigen Bezug der beiden grundrechtlichen Gewährleistungen« sei zu schließen, »daß gesetzliche Regelungen, die weitere Bewerber aus nicht in deren Person gelegenen Gründen von einem bestimmten Beruf ausschließen, […] vom Gesetzesvorbehalt des Art6 StGG verfahrensrechtlich nur dann gedeckt sind, wenn öffentliche Interessen diese Einschränkung gebieten«. Zitiert wird VfSlg 4011/1961: Art 18 verbiete nicht, »daß durch gesetzliche Vorschriften für die Antretung gewisser Berufe bestimmte Voraussetzungen aufgestellt werden, zumal ja Art6 StGG die Freiheit der Erwerbsbetätigung nur unter den gesetzlichen Bedingungen gewährleistet«. Der Rechtssatz hält die ordnungsgemäße Schrottentsorgung für ein öffentliches Interesse, sieht aber die Nichtzulassung weiterer Werkbelieferungshändler nicht als »geeignetes, zur Zielerreichung adäquates und auch sonst
+  sachlich zu rechtfertigendes Mittel«.
+* **Ziele und Konkurrenzschutz.** VfGH G49/2013 (27. 11. 2013, VfSlg 19.814, ECLI:AT:VFGH:2013:G49.2013), § 94 Z 20 GewO 1994 (Berufsfotograf als reglementiertes Gewerbe, aufgehoben): § 94 Z 20 regle »nicht bloß die Erwerbsausübung, sondern auch den Erwerbsantritt«, daher sei »der rechtspolitische Gestaltungsspielraum des Gesetzgebers […] insoweit geringer«. Ziele reglementierter Gewerbe seien »der Schutz vor Gefahren für die Gesundheit und Sicherheit sowie der Schutz der Konsumenten«; sie »liegen im öffentlichen Interesse«. Die Regelung sei aber »unter Berücksichtigung der Gegenüberstellung der Schwere des Eingriffs mit dem Gewicht der ihn rechtfertigenden Gründe nicht verhältnismäßig«. Und: »Das Ziel eines (bloßen) Konkurrenzschutzes kann
+  für sich genommen nicht als legitimes öffentliches Interesse angesehen werden« (mit Verweis auf VfSlg 16538/2002).
+* **Erwerbsausübung.** VfGH V75/2019 ua, G207/2019 ua (3. 3. 2021, VfSlg 20.445, ECLI:AT:VFGH:2021:V75.2019), Apothekenvorbehalt: Gesundheits- und Konsumentenschutz, der Schutz von Kindern und Jugendlichen und die Heilmittelversorgung seien »legitime öffentliche Interessen«, die »eine Beschränkung der Erwerbsausübungsfreiheit rechtfertigen können«; die Anträge wurden abgewiesen.
+* **Ärzte-Wohlfahrtsfonds.** VfGH E3591/2025 (29. 9. 2026, ECLI:AT:VFGH:2026:E3591.2025): Ablehnung der Behandlung der Beschwerde (Art 144 Abs 2 B-VG, keine Sachentscheidung) gegen die Höhe der Altersversorgungsleistungen, die Pensionssicherungsbeiträge nach § 109 Abs 8 ÄrzteG 1998 und der Satzung des Wohlfahrtsfonds der Ärztekammer für Tirol (höchstens 20 vH der Versorgungsleistung); der Eingriff in erworbene Versorgungsleistungen habe nicht hohe Intensität, sei »gerechtfertigt und verhältnismäßig«. Das betrifft
   Art 5 StGG und Art 1 des 1. ZP (Eigentum), nicht die Erwerbsfreiheit (Praxisfall 32).
-* **Abs 2 (tote Hand):** Im RIS findet sich kein Rechtssatz des VfGH zur „todten Hand“ (Suchworte „todte Hand“, Abfrage vom 11. 12. 2026,
+* **Abs 2 (tote Hand):** Im RIS findet sich kein Rechtssatz des VfGH zur „todten Hand“ (Suchworte ‚todte Hand‘, Abfrage vom 11. 12. 2026,
   0 Treffer); der Wortlaut ist nur zitiert, nicht modelliert.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)

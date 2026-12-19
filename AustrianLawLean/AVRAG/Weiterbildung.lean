@@ -93,17 +93,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 VwGH, Abfrage `ris.py judikatur "AVRAG §11" --gericht Vwgh --text` (13 Treffer, die ersten zehn
 gesehen) und `--gericht Justiz` (ein Treffer, betrifft § 3 AVRAG, nicht einschlägig). Alle Entscheidungen
 betreffen das Weiterbildungsgeld nach § 26 AlVG in seiner früheren Fassung. Im Wortlaut:
-* **VwGH 6. 9. 2023, Ra 2022/08/0010** (ECLI:AT:VWGH:2023:RA2022080010.L01): „Kern der zwischen den
-  Parteien abzuschließenden Vereinbarung ist somit die Karenzierung der beiderseitigen
-  Hauptleistungspflichten des Arbeitsvertrages, somit der Arbeitspflicht und der Entgeltpflicht.“ Und:
-  „Ohne die Erfüllung dieser Bedingungen liegt keine Bildungskarenz nach § 11 AVRAG 1993 vor und treten
+* **VwGH 6. 9. 2023, Ra 2022/08/0010** (ECLI:AT:VWGH:2023:RA2022080010.L01): »Kern der zwischen den Parteien abzuschließenden Vereinbarung ist somit die Karenzierung der beiderseitigen Hauptleistungspflichten des Arbeitsvertrages, somit der Arbeitspflicht und der Entgeltpflicht.« Und: »Ohne die Erfüllung dieser Bedingungen liegt keine Bildungskarenz nach § 11 AVRAG 1993 vor und treten
   daher die an deren Vorliegen geknüpften Rechtswirkungen - insbesondere die Möglichkeit zum Bezug von
-  Weiterbildungsgeld nach § 26 AlVG 1977 - nicht ein.“ Das Modell macht daraus: Fehlt eine
+  Weiterbildungsgeld nach § 26 AlVG 1977 - nicht ein.« Das Modell macht daraus: Fehlt eine
   Voraussetzung des § 11 (hier: Mindestdauer, Vorbeschäftigung, Rahmenfrist), ist die Vereinbarung nach
   § 11 AVRAG nicht zulässig (`Ergebnis.unzulaessig`). Dass sie als bloße Karenzierung nach der
   Privatautonomie dennoch möglich bleibt, ist im Rechtssatz angesprochen, aber nicht modelliert.
-* **VwGH 13. 6. 2023, Ra 2021/08/0032** (ECLI:AT:VWGH:2023:RA2021080032.L02) zu § 11 Abs 1a AVRAG und
-  § 26 Abs 2 AlVG (Saisonbetrieb): keine „teleologische Reduktion“ der Anwartschaftsregel; betrifft das
+* **VwGH 13. 6. 2023, Ra 2021/08/0032** (ECLI:AT:VWGH:2023:RA2021080032.L02) zu § 11 Abs 1a AVRAG und § 26 Abs 2 AlVG (Saisonbetrieb): keine »teleologische Reduktion« der Anwartschaftsregel; betrifft das
   Geld, nicht die Vereinbarung, siehe `AlVG.Weiterbildungsgeld`.
 Zu § 11a AVRAG wurde keine eigene Entscheidung gefunden (dieselbe Abfrage mit `AVRAG §11a` nicht
 gesondert gestellt, weil § 11a nach Abs 5 auf § 11 verweist).

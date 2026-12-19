@@ -78,30 +78,25 @@ Abgefragt: `ris.py judikatur "ABGB §193"`, `"§194"`, `"§195"`, `"§199"` beim
 Treffer betreffen frühere Fassungen (§§ 180, 180a, 181 ABGB aF), die Rechtsstellung von Vormund und
 Pflegschaft oder die Exekution (RS0003741 zu einer Betriebsliegenschaft) und passen nicht zum heutigen
 Wortlaut der Bestimmungen. Einzig einschlägig:
-* **OGH RS0108316** (`ECLI:AT:OGH0002:1997:RS0108316`, §§ 191 bis 195), im Wortlaut: „Die
-  Untauglichkeitsgründe der §§ 191 bis 195 ABGB sind im Sachwalterschaftsverfahren analog anzuwenden“.
+* **OGH RS0108316** (`ECLI:AT:OGH0002:1997:RS0108316`, §§ 191 bis 195), im Wortlaut: »Die
+  Untauglichkeitsgründe der §§ 191 bis 195 ABGB sind im Sachwalterschaftsverfahren analog anzuwenden«.
   Das betrifft die Auswahl eines Sachwalters, nicht die Annahme an Kindesstatt; das Modul setzt es nicht
   um und führt es nur als Quelle an.
 Zur gemeinsamen Annahme durch eingetragene Partner und Lebensgefährten siehe „Spannungen“ (VfGH
 G119-120/2014 und G247/2021). Zum maßgeblichen Zeitpunkt (Issue #36; Abfrage der Rechtssätze zu ABGB
 § 180a am 6. Dezember 2026 und Nachlesen der Entscheidungen im RIS):
-* **OGH RS0048768** (3 Ob 509/91, zu § 180a ABGB aF), Beisatz T6 aus **6 Ob 297/05b** vom 16. 2. 2006:
-  „Die Voraussetzungen für die Bewilligung einer beantragten Adoption sind nach der Sachlage und
-  Rechtslage zum Zeitpunkt der Beschlussfassung erster Instanz zu beurteilen und vom Rechtsmittelgericht
-  zu überprüfen.“
+* **OGH RS0048768** (3 Ob 509/91, zu § 180a ABGB aF), Beisatz T6 aus **6 Ob 297/05b** vom 16. 2. 2006 (`ECLI:AT:OGH0002:2006:0060OB00297.05B.0216.000`): »Die Voraussetzungen für die Bewilligung einer beantragten Adoption sind nach der Sach- und Rechtslage zum Zeitpunkt der Beschlussfassung erster Instanz zu beurteilen und vom Rechtsmittelgericht zu überprüfen«
 * **OGH 2 Ob 201/06g** vom 21. 9. 2006 (zur Volljährigkeit des Wahlkindes, die nach der Antragstellung
-  eintrat): „Eine nur auf den Zeitpunkt des Vertragsabschlusses abstellende und daher während des
+  eintrat): »Eine nur auf den Zeitpunkt des Vertragsabschlusses abstellende und daher während des
   Bewilligungsverfahrens eintretende Umstände außer Acht lassende Beurteilung der gesetzlich geforderten
   Voraussetzungen für eine Adoption kommt nicht in Betracht, soferne nicht der ausdrücklich geregelte
   spezielle Fall des Todes des Annehmenden nach Abschluss des Adoptionsvertrages (§ 179a Satz 3 ABGB)
-  eintritt“ (Ausnahme, hier nicht modelliert); „nur der Zeitpunkt der gerichtlichen Beschlussfassung
-  maßgeblich ist (RIS-Justiz RS0048768 […])“. Der Kern von RS0048768 betrifft die Eltern-Kind-Beziehung
+  eintritt« (Ausnahme, hier nicht modelliert); »nur der Zeitpunkt der gerichtlichen Beschlussfassung
+  maßgeblich ist (RIS-Justiz RS0048768 […])«. Der Kern von RS0048768 betrifft die Eltern-Kind-Beziehung
   nach § 180a Abs 1 aF; 6 Ob 297/05b (T6) betrifft die Rechtslage (Übergangsbestimmungen FamErbRÄG 2004),
   2 Ob 201/06g (T7) die Volljährigkeit des Wahlkindes.
   Beide Entscheidungen ergingen zu § 180a ABGB in der Fassung vor dem 2. Erwachsenenschutz-Gesetz; die
-  Zweiaktigkeit (Vertrag und Bewilligung, jetzt § 192 Abs 1) ist gleich geblieben (RS0048726, zuletzt
-  8 Ob 2/24p, nennt auch § 192 idF 2. ErwSchG). Die Übertragung auf das Mindestalter des § 193 ist
-  **Anwendung** der allgemeinen Aussage zu den „gesetzlich geforderten Voraussetzungen“; eine
+  Zweiaktigkeit (Vertrag und Bewilligung, jetzt § 192 Abs 1) ist gleich geblieben (RS0048726, zuletzt 8 Ob 2/24p, nennt auch § 192 idF 2. ErwSchG). Die Übertragung auf das Mindestalter des § 193 ist **Anwendung** der allgemeinen Aussage zu den „gesetzlich geforderten Voraussetzungen“; eine
   Entscheidung ausdrücklich zu § 193 gibt es nicht gefunden.
 Sonst keine Rechtsprechung zu den Voraussetzungen der Adoption selbst gefunden; das Modell setzt den
 Wortlaut um.

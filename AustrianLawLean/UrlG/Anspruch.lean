@@ -66,15 +66,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH zu § 4 UrlG (76 Treffer am 4. 12. 2026).
-* **OGH RS0134421** (`ECLI:AT:OGH0002:2023:RS0134421`, 8ObA23/23z): „Der unionsrechtlich gesicherte
+* **OGH RS0134421** (`ECLI:AT:OGH0002:2023:RS0134421`, 8ObA23/23z): »Der unionsrechtlich gesicherte
   Urlaubsanspruch kann nicht verjähren, wenn der Arbeitgeber seiner Aufforderungs- und Hinweispflicht
-  gegenüber dem Arbeitnehmer nicht nachgekommen ist.“ Das Modell `AngG.Arbeitsvertrag` setzt das als
+  gegenüber dem Arbeitnehmer nicht nachgekommen ist.« Das Modell `AngG.Arbeitsvertrag` setzt das als
   `unionsrechtlicherUrlaubVerjaehrt` um; dieses Modul knüpft daran an (`verjaehrt_nach_para4`).
-* **OGH RS0077520** (`ECLI:AT:OGH0002:1984:RS0077520`): „Ein Verfall von Urlaubsansprüchen kommt
-  außerhalb der Verjährung grundsätzlich nicht in Betracht.“
-* **OGH RS0077515** (`ECLI:AT:OGH0002:1995:RS0077515`): „Der Arbeitnehmer hat vom Entstehen des
+* **OGH RS0077520** (`ECLI:AT:OGH0002:1984:RS0077520`): »Ein Verfall von Urlaubsansprüchen kommt
+  außerhalb der Verjährung grundsätzlich nicht in Betracht.«
+* **OGH RS0077515** (`ECLI:AT:OGH0002:1995:RS0077515`): »Der Arbeitnehmer hat vom Entstehen des
   Urlaubsanspruches bis zum Ende der Verjährungsfrist insgesamt drei Jahre zur Geltendmachung zur
-  Verfügung (Cerny, Urlaubsrecht, 121).“ (Im Modell: Urlaubsjahr plus 24 Monate.)
+  Verfügung (Cerny, Urlaubsrecht, 121).« (Im Modell: Urlaubsjahr plus 24 Monate.)
 * **OGH RS0077424** (`ECLI:AT:OGH0002:1983:RS0077424`): Eine verbindliche Vereinbarung über Antritt
   und Ende des Urlaubs bindet beide Teile; der Arbeitgeber kann nur aus besonders schwerwiegenden
   Gründen einseitig zurücktreten (nicht modelliert).

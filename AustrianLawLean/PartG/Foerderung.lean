@@ -28,7 +28,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "PartG 2012 §3" --gericht Vfgh` und `--gericht Vwgh`; `ris.py judikatur "PartFörG §1" --gericht Vwgh`.
-* **VwGH Ro 2021/03/0002** (ECLI:AT:VWGH:2022:RO2021030002.J02, zu § 3 PartG): „Nicht als Spende im Sinne des § 2 Z 5 PartG 2012 anzusehen ist jedenfalls die Parteienförderung im Sinne der Verfassungsbestimmung des § 3 PartG 2012“. Die Förderung nach § 3 PartG ist also keine Spende und fällt nicht unter die Grenzen von `PartG.Spenden`; für andere Förderungen aus öffentlichen Mitteln enthält das PartG nach demselben Rechtssatz „keine ausdrückliche Regelung“.
+* **VwGH Ro 2021/03/0002** (ECLI:AT:VWGH:2022:RO2021030002.J02, zu § 3 PartG): »Nicht als Spende im Sinne des § 2 Z 5 PartG 2012 anzusehen ist jedenfalls die Parteienförderung im Sinne der Verfassungsbestimmung des § 3 PartG 2012«. Die Förderung nach § 3 PartG ist also keine Spende und fällt nicht unter die Grenzen von `PartG.Spenden`; für andere Förderungen aus öffentlichen Mitteln enthält das PartG nach demselben Rechtssatz »keine ausdrückliche Regelung«.
 Zur Rechenregel des PartFörG wurde keine Rechtsprechung gefunden.
 
 ## Befunde

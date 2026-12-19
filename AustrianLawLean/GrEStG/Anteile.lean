@@ -92,19 +92,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "GrEStG §1 Abs3" --gericht Vwgh` (88 Treffer, die ersten zehn gesehen). Die
 Rechtssätze betreffen größtenteils die Fassung bis 30. Juni 2025.
-* **VwGH 13. 12. 2022, Ra 2021/16/0082** (ECLI:AT:VWGH:2022:RA2021160082.L01, Stammrechtssatz): „§ 1
-  Abs. 3 GrEStG 1987 kann als Sondertatbestand der Verschaffung der wirtschaftlichen oder rechtlichen
-  Verfügungsmacht über ein Grundstück verstanden werden.“ Der Tatbestand „wird also nicht durch einen
+* **VwGH 13. 12. 2022, Ra 2021/16/0082** (ECLI:AT:VWGH:2022:RA2021160082.L01, Stammrechtssatz): »§ 1 Abs. 3 GrEStG 1987 kann als Sondertatbestand der Verschaffung der wirtschaftlichen oder rechtlichen Verfügungsmacht über ein Grundstück verstanden werden.« Der Tatbestand »wird also nicht durch einen
   Grundstückserwerb verwirklicht, sondern durch eine Vereinigung von Gesellschaftsanteilen in einer
-  Hand.“ Das trägt die Modellierung: Besteuert wird der Anteilsübergang, die Gesellschaft bleibt
+  Hand.« Das trägt die Modellierung: Besteuert wird der Anteilsübergang, die Gesellschaft bleibt
   Eigentümerin.
 * **Ra 2021/16/0082, ECLI:AT:VWGH:2022:RA2021160082.L02:** Der Begriff der „Gesellschaft“ in § 1 Abs 3
   ist im weitesten Sinne zu verstehen; er erfasst auch Personengesellschaften (zur Fassung bis
   30. Juni 2025; seit 1. Juli 2025 nennt der Gesetzestext ausdrücklich die „Personen- oder
   Kapitalgesellschaft“).
-* **VwGH 24. 10. 2024, Ro 2022/16/0023** (ECLI:AT:VWGH:2024:RO2022160023.J01): Bei der Anteilsvereinigung
-  nach § 1 Abs 3 hat die Berechnung „immer“ vom Grundstückswert zu erfolgen, der damit „den Charakter
-  einer Ersatzbemessungsgrundlage bekommt“ (Fassung bis 30. Juni 2025; seither gilt zusätzlich der
+* **VwGH 24. 10. 2024, Ro 2022/16/0023** (ECLI:AT:VWGH:2024:RO2022160023.J01): Bei der Anteilsvereinigung nach § 1 Abs 3 hat die Berechnung „immer“ vom Grundstückswert zu erfolgen, der damit »den Charakter
+  einer Ersatzbemessungsgrundlage bekommt« (Fassung bis 30. Juni 2025; seither gilt zusätzlich der
   gemeine Wert nach § 4 Abs 4).
 
 ## Befunde

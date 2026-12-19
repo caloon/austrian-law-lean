@@ -40,19 +40,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: VwGH, Norm „FSG-GV 1997 §7“ (4 Treffer, alle gelesen) und „FSG-GV 1997 §8“ (13 Treffer, 10 gezeigt und gelesen) am 10. Dezember 2026; keine Rechtsprechung zur Berechnung der Sechs-Monate-Frist (Abs 4) gefunden.
 
-* **VwGH 2006/11/0130** (24. April 2007, `ECLI:AT:VWGH:2007:2006110130.X01`): Wer „auf beiden Augen (mit Korrektur) jeweils einen Visus von 0,1“ hat, hat „eine mangelnde Sehschärfe gemäß § 6 Abs. 1
-  Z. 6 iVm § 7 Abs. 2 Z. 1 FSG-GV 1997“; „eine Eignung auch im Wege des § 8 Abs. 1 FSG-GV 1997“ scheidet aus. Anwendung: `visusGenuegt` ist für Gruppe 1 mit 0,1 beidäugig falsch (Grenze 0,5), siehe
+* **VwGH 2006/11/0130** (24. April 2007, `ECLI:AT:VWGH:2007:2006110130.X01`): Wer »auf beiden Augen (mit Korrektur) jeweils einen Visus von 0,1« hat, hat »eine mangelnde Sehschärfe gemäß § 6 Abs. 1 Z. 6 iVm § 7 Abs. 2 Z. 1 FSG-GV 1997«; »eine Eignung auch im Wege des § 8 Abs. 1 FSG-GV 1997« scheidet aus. Anwendung: `visusGenuegt` ist für Gruppe 1 mit 0,1 beidäugig falsch (Grenze 0,5), siehe
   `visus_grenzen`.
-* **VwGH 99/11/0272** (14. Dezember 1999, `ECLI:AT:VWGH:1999:1999110272.X02`): „muss das ärztliche Sachverständigengutachen eindeutig klarstellen, ob bei einer Sehschärfe von 0,16 des linken Auges von
-  funktioneller Einäugigkeit überhaupt gesprochen werden kann“. Anwendung: Ob „funktionelle Einäugigkeit“ vorliegt, ist ärztliche Feststellung, nicht Rechnung; das Modell nimmt sie als Eingabe (`einaeugig`
+* **VwGH 99/11/0272** (14. Dezember 1999, `ECLI:AT:VWGH:1999:1999110272.X02`): »muss das ärztliche Sachverständigengutachen eindeutig klarstellen, ob bei einer Sehschärfe von 0,16 des linken Auges von
+  funktioneller Einäugigkeit überhaupt gesprochen werden kann«. Anwendung: Ob „funktionelle Einäugigkeit“ vorliegt, ist ärztliche Feststellung, nicht Rechnung; das Modell nimmt sie als Eingabe (`einaeugig`
   als `Wertung`).
 
-* **VwGH 2000/11/0242** (28. Mai 2002, `ECLI:AT:VWGH:2002:2000110242.X03`, zu § 8 Abs 5 FSG-GV 1997 in der damaligen Zählung; die Regel steht heute in § 8 Abs 4): „Die Behörde ist dazu verpflichtet, wenn nicht schon durch das
-  amtsärztliche Gutachten sämtliche Zweifel ausgeräumt werden können.“ Und: „Für eine Beobachtungsfahrt gemäß § 3 Abs. 4 FSG-GV 1997 bleibt bei Mängel des Sehvermögens auf Grund des Charakters des § 8 Abs. 5 FSG-GV 1997
-  als lex specialis zu § 3 Abs. 4 FSG-GV 1997 hingegen kein Raum.“ Anwendung: Bei Einäugigkeit geht § 8 der Geübtheit nach `Eignung.geuebtheit` vor; das Modell führt die beiden nicht zusammen (nicht modelliert).
-* **VwGH 2004/11/0149** (24. Jänner 2006, `ECLI:AT:VWGH:2006:2004110149.X03`, zu § 8 Abs 4 FSG-GV 1997 in der damaligen Zählung, heute Abs 3): „Wenngleich in § 8 Abs. 4 erster Halbsatz FSG-GV 1997 nur horizontale Defekte des
+* **VwGH 2000/11/0242** (28. Mai 2002, `ECLI:AT:VWGH:2002:2000110242.X03`, zu § 8 Abs 5 FSG-GV 1997 in der damaligen Zählung; die Regel steht heute in § 8 Abs 4): »Die Behörde ist dazu verpflichtet, wenn nicht schon durch das amtsärztliche Gutachten sämtliche Zweifel ausgeräumt werden können.« Und: »Für eine Beobachtungsfahrt gemäß § 3 Abs. 4 FSG-GV 1997 bleibt bei Mängel des Sehvermögens auf Grund des Charakters des § 8 Abs. 5 FSG-GV 1997
+  als lex specialis zu § 3 Abs. 4 FSG-GV 1997 hingegen kein Raum.« Anwendung: Bei Einäugigkeit geht § 8 der Geübtheit nach `Eignung.geuebtheit` vor; das Modell führt die beiden nicht zusammen (nicht modelliert).
+* **VwGH 2004/11/0149** (24. Jänner 2006, `ECLI:AT:VWGH:2006:2004110149.X03`, zu § 8 Abs 4 FSG-GV 1997 in der damaligen Zählung, heute Abs 3): »Wenngleich in § 8 Abs. 4 erster Halbsatz FSG-GV 1997 nur horizontale Defekte des
   Gesichtsfeldes ausdrücklich genannt sind, schließt dies nicht aus, dass auch vertikale Gesichtsfeldausfälle, wenn sie vom Augenfacharzt bzw. vom Amtsarzt als relevant angesehen werden, der Beurteilung der gesundheitlichen
-  Eignung zum Lenken von Kraftfahrzeugen zu Grunde gelegt werden müssen.“ Anwendung: Das Modell prüft die vier Messwerte des § 7 Abs 2 Z 2; ob ein Ausfall relevant ist, entscheidet der Arzt (nicht modelliert).
+  Eignung zum Lenken von Kraftfahrzeugen zu Grunde gelegt werden müssen.« Anwendung: Das Modell prüft die vier Messwerte des § 7 Abs 2 Z 2; ob ein Ausfall relevant ist, entscheidet der Arzt (nicht modelliert).
 
 ## Befunde
 

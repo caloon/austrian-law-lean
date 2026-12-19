@@ -52,18 +52,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: VwGH, Norm „FSG-GV 1997 §2“ (34 Treffer, 10 gelesen) und „FSG 1997 §3“ (119 Treffer, 10 gelesen) am 10. Dezember 2026.
 
-* **VwGH Ra 2021/11/0191** (30. November 2023, `ECLI:AT:VWGH:2023:RA2021110191.L03`): „Sowohl die in § 17 Abs. 1 Z 1 FSG-GV 1997 genannte kraftfahrspezifische Leistungsfähigkeit als auch die
-  in Z 2 leg. cit genannte Bereitschaft zur Verkehrsanpassung sind jeweils als Teil der gesundheitlichen Eignung zum Lenken von Kraftfahrzeugen zu verstehen“; gleichlautend Ra 2023/11/0163 L01
-  (30. Jänner 2025, `ECLI:AT:VWGH:2025:RA2023110163.L01`, zu § 1 Z 3 FSG-GV): Beide sind „Teil der gesundheitlichen Eignung, die ihrerseits eine unabdingbare Voraussetzung für die Erteilung
-  (vgl. § 3 Abs. 1 Z 3 FSG) und für die Beibehaltung (vgl. § 24 Abs. 1 FSG) einer Lenkerberechtigung ist“. Anwendung im Modell: Die kraftfahrspezifische Leistungsfähigkeit steht in der Eignung
+* **VwGH Ra 2021/11/0191** (30. November 2023, `ECLI:AT:VWGH:2023:RA2021110191.L03`): »Sowohl die in § 17 Abs. 1 Z 1 FSG-GV 1997 genannte kraftfahrspezifische Leistungsfähigkeit als auch die
+  in Z 2 leg. cit genannte Bereitschaft zur Verkehrsanpassung sind jeweils als Teil der gesundheitlichen Eignung zum Lenken von Kraftfahrzeugen zu verstehen«; gleichlautend Ra 2023/11/0163 L01
+  (30. Jänner 2025, `ECLI:AT:VWGH:2025:RA2023110163.L01`, zu § 1 Z 3 FSG-GV): Beide sind »Teil der gesundheitlichen Eignung, die ihrerseits eine unabdingbare Voraussetzung für die Erteilung
+  (vgl. § 3 Abs. 1 Z 3 FSG) und für die Beibehaltung (vgl. § 24 Abs. 1 FSG) einer Lenkerberechtigung ist«. Anwendung im Modell: Die kraftfahrspezifische Leistungsfähigkeit steht in der Eignung
   neben Gesundheit, Größe und Behinderungen (`gesamt`, Feld `leistungsfaehigkeit`); dass § 3 Abs 1 Z 4 „aus ärztlicher Sicht“ von der verkehrspsychologischen Leistungsfähigkeit spricht, ist eine
   Frage der Beweisaufnahme, nicht des Modells.
-* **VwGH Ra 2020/11/0222** (11. April 2022, `ECLI:AT:VWGH:2022:RA2020110222.L07`, § 12a FSG-GV): Die Aufzählung der Auflagen in der Verordnung ist nicht abschließend, weil § 2 Abs 5 FSG-GV
-  „die Möglichkeit zusätzlicher Einschränkungen der Lenkberechtigung als der in der FSG-GV 1997 ausdrücklich vorgesehenen offenlässt“. Anwendung: Alle Auflagen, die das Modell kennt, sind die
+* **VwGH Ra 2020/11/0222** (11. April 2022, `ECLI:AT:VWGH:2022:RA2020110222.L07`, § 12a FSG-GV): Die Aufzählung der Auflagen in der Verordnung ist nicht abschließend, weil § 2 Abs 5 FSG-GV »die Möglichkeit zusätzlicher Einschränkungen der Lenkberechtigung als der in der FSG-GV 1997 ausdrücklich vorgesehenen offenlässt«. Anwendung: Alle Auflagen, die das Modell kennt, sind die
   ausdrücklich genannten; es gibt darüber hinaus weitere (siehe `FSG/Gutachten`).
-* **VwGH 2003/11/0315** (20. April 2004, `ECLI:AT:VWGH:2004:2003110315.X01`): „§ 3 Abs. 5 zweiter Satz FSG-GV 1997 regelt, dass eine Stabilisierung der Erkrankung oder Behinderung die Grundlage für die
+* **VwGH 2003/11/0315** (20. April 2004, `ECLI:AT:VWGH:2004:2003110315.X01`): »§ 3 Abs. 5 zweiter Satz FSG-GV 1997 regelt, dass eine Stabilisierung der Erkrankung oder Behinderung die Grundlage für die
   Aufhebung der bei der befristeten Erteilung oder Belassung der Lenkberechtigung zu verfügenden Auflagen bildet. Damit ist im gegebenen Zusammenhang nicht schon eine vorübergehende, sondern eine
-  dauerhafte Stabilisierung […] gemeint.“ Im Modell nicht erfasst (die Prognose ist Sache des Sachverständigen).
+  dauerhafte Stabilisierung […] gemeint.« Im Modell nicht erfasst (die Prognose ist Sache des Sachverständigen).
 
 ## Befunde
 

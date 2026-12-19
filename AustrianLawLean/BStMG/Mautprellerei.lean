@@ -82,13 +82,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen `ris.py judikatur "BStMG 2002 §20" --gericht Vwgh --text` und `"BStMG 2002 §19"` (Vwgh).
 * **Ersatzmaut als Strafaufhebungsgrund** (VwGH Ra 2019/06/0174, 28. April 2022,
-  ECLI:AT:VWGH:2022:RA2019060174.L01, wortgleich Ra 2020/06/0134): „Die Entrichtung der in der
-  Mautordnung festgesetzten Ersatzmaut gemäß § 20 Abs. 5 BStMG 2002 stellt einen Strafaufhebungsgrund
-  dar.“ Der Lenker hat das strafbare Verhalten schon verwirklicht, „bei Bezahlung der Ersatzmaut
-  entfällt die Strafbarkeit aber (nachträglich) wieder“. Und: „Das Unterbleiben einer Aufforderung
+  ECLI:AT:VWGH:2022:RA2019060174.L01, wortgleich Ra 2020/06/0134): »Die Entrichtung der in der Mautordnung festgesetzten Ersatzmaut gemäß § 20 Abs. 5 BStMG 2002 stellt einen Strafaufhebungsgrund dar.« Der Lenker hat das strafbare Verhalten schon verwirklicht, »bei Bezahlung der Ersatzmaut entfällt die Strafbarkeit aber (nachträglich) wieder«. Und: »Das Unterbleiben einer Aufforderung
   gemäß § 19 BStMG 2002 hat die Folge, dass die Frist für die Bezahlung der Ersatzmaut nicht in Gang
   gesetzt wird, womit die Möglichkeit besteht, gegebenenfalls die Ersatzmaut noch im Zuge des
-  Strafverfahrens ‚fristgerecht‘ zu bezahlen“. (Der Rechtssatz zitiert § 20 Abs 5 und § 19 in der
+  Strafverfahrens ‚fristgerecht‘ zu bezahlen«. (Der Rechtssatz zitiert § 20 Abs 5 und § 19 in der
   Fassung vor den heutigen Absätzen; der Wortlaut des geltenden § 20 Abs 5 ist derselbe Gedanke.)
 * **Zustellung der Aufforderung** (VwGH Ra 2019/06/0174, ECLI:AT:VWGH:2022:RA2019060174.L02 und `.L03`):
   Die Wortfolge „binnen vier Wochen ab Ausfertigung der Aufforderung“ in § 19 Abs 4 bezieht sich nur
@@ -96,9 +93,9 @@ Abfragen `ris.py judikatur "BStMG 2002 §20" --gericht Vwgh --text` und `"BStMG 
   stellt ein Unterbleiben der Aufforderung dar, die Frist wird nicht in Gang gesetzt, und die
   Ersatzmaut kann noch im Strafverfahren bezahlt werden.
 * **Keine Ermahnung, keine Einstellung** (VwGH Ra 2025/06/0122 vom 29. Oktober 2025,
-  ECLI:AT:VWGH:2025:RA2025060122.L01; Stammrechtssatz Ra 2024/06/0173 vom 10. Juni 2025): „Beim
+  ECLI:AT:VWGH:2025:RA2025060122.L01; Stammrechtssatz Ra 2024/06/0173 vom 10. Juni 2025): »Beim
   Straftatbestand der Mautprellerei gemäß § 20 BStMG kommt eine Einstellung des Strafverfahrens oder
-  eine Ermahnung nicht in Frage“, weil die Bedeutung des geschützten Rechtsgutes nicht gering im Sinne
+  eine Ermahnung nicht in Frage«, weil die Bedeutung des geschützten Rechtsgutes nicht gering im Sinne
   des § 33a Abs. 1 VStG ist und nicht alle drei Umstände des § 45 Abs. 1 Z 4 VStG kumulativ vorliegen.
   Ra 2026/06/0105 vom 10. Juli 2026 (ECLI:AT:VWGH:2026:RA2026060105.L01) wiederholt das für § 20 Abs 1
   bis 3 (Strafrahmen jeweils 300 bis 3 000 Euro).

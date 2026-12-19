@@ -37,13 +37,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WehrG 2001 §20"` (14 Treffer) und `"WehrG 2001 §10"` (2 Treffer) beim VwGH.
-* **VwGH 2010/11/0198** (Rechtssatz, `ECLI:AT:VWGH:2010:2010110198.X01`; Normen WehrG 2001 §10 Abs 1, §20):
-  Der Wehrpflichtige „hätte […] die Möglichkeit gehabt, geltend zu machen, dass die Einberufung für
-  einen nach der Vollendung seines 35. Lebensjahres festgelegten Einrückungstermin unrechtmäßig sei“,
+* **VwGH 2010/11/0198** (Rechtssatz, `ECLI:AT:VWGH:2010:2010110198.X01`; Normen WehrG 2001 §10 Abs 1, §20): Der Wehrpflichtige »hätte […] die Möglichkeit gehabt, geltend zu machen, dass die Einberufung für
+  einen nach der Vollendung seines 35. Lebensjahres festgelegten Einrückungstermin unrechtmäßig sei«,
   im Rahmen einer Beschwerde gegen den Einberufungsbefehl (zu `antrittZulaessig`).
-* **VwGH 2008/03/0028** (Rechtssatz, `ECLI:AT:VWGH:2010:2008030028.X01`): Die Zivildienstpflicht „tritt
+* **VwGH 2008/03/0028** (Rechtssatz, `ECLI:AT:VWGH:2010:2008030028.X01`): Die Zivildienstpflicht »tritt
   damit an die Stelle der Wehrpflicht, welche gemäß § 10 Abs 1 WehrG 2001 – von bestimmten Ausnahmen
-  abgesehen – mit Vollendung des 50. Lebensjahres endet“ (siehe `ZDG.Zivildiensterklaerung`).
+  abgesehen – mit Vollendung des 50. Lebensjahres endet« (siehe `ZDG.Zivildiensterklaerung`).
 * Die übrigen Rechtssätze zu § 20 betreffen Einberufung, Befreiung und Aufschub, nicht die Dauer.
 
 ## Befunde

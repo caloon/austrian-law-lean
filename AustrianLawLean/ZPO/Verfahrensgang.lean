@@ -78,13 +78,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu § 27 Abs 2 (Issue #21): **OGH 16. 2. 2005, 7 Ob 10/05d** (RS0119921): „Gemäß § 27 Abs 2 ZPO sind
-streitige Ehescheidungssachen nach § 49 Abs 2 Z 2a JN […] vor den Bezirksgerichten von der (absoluten)
-Anwaltspflicht nach § 27 Abs 1 ZPO nur für das Verfahren erster Instanz ausgenommen; im
-Rechtsmittelverfahren herrscht indes volle Anwaltspflicht“ (mit Hinweis auf Zib in Fasching/Konecny);
-ebenso für einstweilige Verfügungen im Zusammenhang damit: Ausnahmen „nur vor den Bezirksgerichten und
-den Gerichtshöfen erster Instanz (§ 52 Satz 2 EO), nicht also auch vor dem Obersten Gerichtshof“, und
-Rechtsmittel „unterliegen auch der absoluten Anwaltspflicht“ (RS0119921). Die Entscheidung betrifft
+Zu § 27 Abs 2 (Issue #21): **OGH 16. 2. 2005, 7 Ob 10/05d** (RS0119921) (`ECLI:AT:OGH0002:2005:0070OB00010.05D.0216.000`): »Gemäß § 27 Abs 2 ZPO sind streitige Ehescheidungssachen nach § 49 Abs 2 Z 2a JN […] vor den Bezirksgerichten von der (absoluten) Anwaltspflicht nach § 27 Abs 1 ZPO nur für das Verfahren erster Instanz ausgenommen; im Rechtsmittelverfahren herrscht indes volle Anwaltspflicht« (mit Hinweis auf Zib in Fasching/Konecny); ebenso für einstweilige Verfügungen im Zusammenhang damit: Ausnahmen (`ECLI:AT:OGH0002:2005:0070OB00010.05D.0216.000`) »nur vor den Bezirksgerichten und den Gerichtshöfen erster Instanz (§ 52 Satz 2 EO), nicht also auch vor dem Obersten Gerichtshof«, und Rechtsmittel „unterliegen auch der absoluten Anwaltspflicht“ (RS0119921). Die Entscheidung betrifft
 Ehescheidungssachen; dass dasselbe für die übrigen wertunabhängigen Bezirksgerichtssachen des § 49 Abs 2
 JN (etwa Besitzstörung) gilt, ist eine **Analogie** aus demselben Text des Abs 2 (Issue #21, teilweise:
 keine Entscheidung zu § 27 Abs 2 ZPO gefunden; **OGH 18. 9. 2009, 6 Ob 146/09b**
@@ -103,8 +97,8 @@ nicht befreit, wenn sie fälschlich vor dem Bezirksgericht verhandelt wird.
 
 Abfrage `ris.py judikatur "ZPO §501" --gericht Justiz` (für § 244, 248, 464 nicht gesondert
 abgefragt). Ergebnis zu § 501:
-* **OGH RS0111425:** „Es kommt nicht darauf an, wie die geltend gemachten Berufungsgründe bezeichnet
-  werden, sondern darauf, welchem Berufungsgrund die Ausführungen im Rechtsmittel zu zuzählen sind.“
+* **OGH RS0111425:** »Es kommt nicht darauf an, wie die geltend gemachten Berufungsgründe bezeichnet
+  werden, sondern darauf, welchem Berufungsgrund die Ausführungen im Rechtsmittel zu zuzählen sind.«
   Das Modell fragt deshalb nach dem Berufungsgrund selbst (`Berufungsgrund`), nicht nach der Bezeichnung.
 * Die übrigen gezeigten Rechtssätze betreffen Zusammenrechnung (§ 55 JN), Rekurse und die Bewertung des
   Streitgegenstands; sie sind nicht modelliert. Zu § 54 Abs 2 JN siehe `JN/Zustaendigkeit.lean`

@@ -50,24 +50,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **VwGH Ra 2022/16/0036 (2025-09-09), Rechtssatz 1** (`ECLI:AT:VWGH:2025:RA2022160036.L01`): „Zwar
+* **VwGH Ra 2022/16/0036 (2025-09-09), Rechtssatz 1** (`ECLI:AT:VWGH:2025:RA2022160036.L01`): »Zwar
   folgt aus § 17 Abs. 1 Z 2 StudFG, dass ein Studienwechsel nach dem dritten inskribierten Semester
   zu einem Verlust des Anspruchs auf Familienbeihilfe führt, jedoch ist dieser Verlust nicht
   endgültig, da aus § 17 Abs. 3 StudFG folgt, dass ein solcher Anspruch (bei Vorliegen der übrigen
   Voraussetzungen) nach Ablauf der Wartezeit, die sich nach der Anzahl der Semester bestimmt, die im
-  "zu spät" gewechselten Studium zurückgelegt wurden, wieder besteht.“ (Das Verfahren betraf die
+  "zu spät" gewechselten Studium zurückgelegt wurden, wieder besteht.« (Das Verfahren betraf die
   Familienbeihilfe, die auf § 17 StudFG verweist; die Auslegung des § 17 gilt auch hier.)
-* **VwGH Ra 2022/16/0036 (2025-09-09), Rechtssatz 2** (`ECLI:AT:VWGH:2025:RA2022160036.L02`): „Nach dem
+* **VwGH Ra 2022/16/0036 (2025-09-09), Rechtssatz 2** (`ECLI:AT:VWGH:2025:RA2022160036.L02`): »Nach dem
   klaren Wortlaut des § 17 Abs. 3 StudFG kommt es auf die Anzahl der Semester "in dem gemäß Abs. 1
-  Z 2 zu spät gewechselten Studium" an […]“
-* **VwGH Ro 2023/10/0024 (2024-11-07), Rechtssatz** (`ECLI:AT:VWGH:2024:RO2023100024.J01`): „[…] Liegt
+  Z 2 zu spät gewechselten Studium" an […]«
+* **VwGH Ro 2023/10/0024 (2024-11-07), Rechtssatz** (`ECLI:AT:VWGH:2024:RO2023100024.J01`): »[…] Liegt
   demnach auch nur eine anerkannte Prüfung vor, so ist - lege non distinguente - auf ganze Semester
-  aufzurunden.“
-* **VwGH Ra 2024/16/0076 (2025-02-06), Stammrechtssatz** (`ECLI:AT:VWGH:2025:RA2024160076.L01`): „Nach
+  aufzurunden.«
+* **VwGH Ra 2024/16/0076 (2025-02-06), Stammrechtssatz** (`ECLI:AT:VWGH:2025:RA2024160076.L01`): »Nach
   § 17 Abs. 2 Z 2 StudFG liegt kein schädlicher Studienwechsel vor, wenn dieser durch ein unabwendbares
   Ereignis ohne Verschulden des Studierenden zwingend herbeigeführt wurde. Dies ist nach der
   Rechtsprechung des Verwaltungsgerichtshofes der Fall, wenn ein Ereignis eintritt, das eine
-  erfolgreiche Fortsetzung des bisher betriebenen Studiums unmöglich macht […]“
+  erfolgreiche Fortsetzung des bisher betriebenen Studiums unmöglich macht […]«
 
 ## Befunde
 

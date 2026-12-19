@@ -30,7 +30,7 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 ## Rechtsprechung
 
-Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Vorarlberger Fischereigesetz gefunden (RIS-Abfragen am 17. 12. 2026: Volltext „Fischerkarte“, „Fischereiberechtigter“, „Schonzeit“).
+Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Vorarlberger Fischereigesetz gefunden (RIS-Abfragen am 17. 12. 2026: Volltext „Fischerkarte“, ‚Fischereiberechtigter‘, ‚Schonzeit‘).
 
 ## Befunde
 

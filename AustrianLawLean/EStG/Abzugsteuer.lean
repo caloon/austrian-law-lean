@@ -67,21 +67,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EStG 1988 §99" --gericht Vwgh` (44 Treffer, davon die einschlägigen unten).
-* **VwGH Ra 2020/13/0089 (RS L01, ECLI:AT:VWGH:2021:RA2020130089.L01)**, im Wortlaut: „Die Steuerabzugstatbestände des § 99 Abs. 1 EStG 1988
-  stellen eine besondere Form der Erhebung der Einkommensteuer dar und setzen daher eine Steuerpflicht nach § 98 EStG 1988 voraus“.
-* **VwGH Ra 2020/13/0089 (RS L02, ECLI:AT:VWGH:2021:RA2020130089.L02)**, im Wortlaut: „Der Abzugsteuer unterliegt grundsätzlich der volle Betrag
+* **VwGH Ra 2020/13/0089 (RS L01, ECLI:AT:VWGH:2021:RA2020130089.L01)**, im Wortlaut: »Die Steuerabzugstatbestände des § 99 Abs. 1 EStG 1988
+  stellen eine besondere Form der Erhebung der Einkommensteuer dar und setzen daher eine Steuerpflicht nach § 98 EStG 1988 voraus«.
+* **VwGH Ra 2020/13/0089 (RS L02, ECLI:AT:VWGH:2021:RA2020130089.L02)**, im Wortlaut: »Der Abzugsteuer unterliegt grundsätzlich der volle Betrag
   der Betriebseinnahmen (§ 99 Abs. 2 Z 1 EStG 1988; Bruttoabzugsbesteuerung). Eine Nettoabzugsbesteuerung - Besteuerung der Betriebseinnahmen
   abzüglich der damit unmittelbar zusammenhängenden Betriebsausgaben - ist nur unter näher genannten Voraussetzungen zulässig (§ 99 Abs. 2 Z 2
-  EStG 1988).“
-* **VwGH Ra 2020/13/0089 (RS L06, ECLI:AT:VWGH:2021:RA2020130089.L06)**, im Wortlaut: „Eine Anrechnung der durch Steuerabzug einbehaltenen
+  EStG 1988).«
+* **VwGH Ra 2020/13/0089 (RS L06, ECLI:AT:VWGH:2021:RA2020130089.L06)**, im Wortlaut: »Eine Anrechnung der durch Steuerabzug einbehaltenen
   Beträge im Rahmen der Veranlagung kommt nur insoweit in Betracht, als die Abzugsteuern eine Vorentrichtung der Einkommensteuer
-  (Körperschaftsteuer) darstellen.“
-* **VwGH Ra 2024/15/0034 (RS L05, ECLI:AT:VWGH:2025:RA2024150034.L05)**, im Wortlaut: „Die Abzugsteuer nach § 99 EStG 1988 stellt, gleich wie die
+  (Körperschaftsteuer) darstellen.«
+* **VwGH Ra 2024/15/0034 (RS L05, ECLI:AT:VWGH:2025:RA2024150034.L05)**, im Wortlaut: »Die Abzugsteuer nach § 99 EStG 1988 stellt, gleich wie die
   Lohnsteuer oder die Kapitalertragsteuer, eine besondere Erhebungsform der Einkommen- bzw. Körperschaftsteuer dar. Welche der beiden Steuern
-  zur Anwendung kommt, bestimmt sich dabei nach der Rechtsform des Primärschuldners (vgl. § 24 Abs. 2 und 3 KStG 1988).“
-* **VwGH Ra 2020/15/0055 (RS L02, ECLI:AT:VWGH:2022:RA2020150055.L02)**, im Wortlaut: „Bei der Haftung nach § 100 Abs. 2 EStG 1988 für
+  zur Anwendung kommt, bestimmt sich dabei nach der Rechtsform des Primärschuldners (vgl. § 24 Abs. 2 und 3 KStG 1988).«
+* **VwGH Ra 2020/15/0055 (RS L02, ECLI:AT:VWGH:2022:RA2020150055.L02)**, im Wortlaut: »Bei der Haftung nach § 100 Abs. 2 EStG 1988 für
   Steuerabzugsbeträge nach § 99 Abs. 1 Z 5 EStG 1988 aus der Gestellung von Arbeitskräften ist die Identität der Sache durch die Person des
-  Gestellers und den Zeitraum, dem die Steuerabzugspflicht jeweils zugeordnet wird, festgelegt.“
+  Gestellers und den Zeitraum, dem die Steuerabzugspflicht jeweils zugeordnet wird, festgelegt.«
 
 Kein Praxisfall mit Beträgen: Die Rechtssätze nennen keine Zahlen.
 

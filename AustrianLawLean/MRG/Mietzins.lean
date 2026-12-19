@@ -80,10 +80,10 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
-* **OGH RS0117881** (`ECLI:AT:OGH0002:2003:RS0117881`): „Mit der in § 16 Abs 2 MRG geforderten
+* **OGH RS0117881** (`ECLI:AT:OGH0002:2003:RS0117881`): »Mit der in § 16 Abs 2 MRG geforderten
   Orientierung an der allgemeinen Verkehrsauffassung und Erfahrung des täglichen Lebens ist es
   unvereinbar, alle (auch die winzigsten) Ausstattungsdetails gesondert zu bewerten und die so
-  gewonnenen Zuschläge einfach zusammenzuzählen.“ Geboten ist eine Gesamtschau; die Auflistung ist
+  gewonnenen Zuschläge einfach zusammenzuzählen.« Geboten ist eine Gesamtschau; die Auflistung ist
   Kontrollinstrument. Das Modell addiert die Zu- und Abschläge, die ihm als Parameter übergeben werden;
   welche Beträge das Gericht im Einzelfall ansetzt, ist Ermessen.
 * **OGH RS0083814** (`ECLI:AT:OGH0002:1996:RS0083814`): Die Anordnung, dass die Unwirksamkeit einer
@@ -95,12 +95,12 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
   (§ 29 Abs 3 lit a MRG) genügt der Zugang einer einseitigen Erklärung des Vermieters, ein unbefristetes
   Mietverhältnis anzuerkennen, um die Fristen des § 16 Abs 8 Satz 2 und 3 MRG auszulösen.
 * **OGH RS0124342** (`ECLI:AT:OGH0002:2008:RS0124342`, 7Ob181/08f; zuletzt 5Ob106/26p vom 22. 10. 2026,
-  `ECLI:AT:OGH0002:2026:0050OB00106.26P.1022.000`, zu Abs 1 Z 5): „Zur Erfüllung des Formerfordernisses der
+  `ECLI:AT:OGH0002:2026:0050OB00106.26P.1022.000`, zu Abs 1 Z 5): »Zur Erfüllung des Formerfordernisses der
   Schriftlichkeit (das wohl in erster Linie dem Übereilungsschutz des Mieters, aber auch der Beweissicherung
   dient) ist die Unterschrift beider Vertragsteile auf der Vertragsurkunde (oder die Unterfertigung der
   Vertragsurkunde nur durch eine Partei mit schriftlicher Zustimmungserklärung der anderen) notwendig. Eine
   bloß konkludente Zustimmung des anderen Vertragspartners zu einer nur von einer Partei (hier: vom Mieter)
-  unterfertigten Mietzinserhöhungsvereinbarung genügt daher nicht.“ Dazu 5Ob106/26p (Rz 13 und 17): „Eine –
+  unterfertigten Mietzinserhöhungsvereinbarung genügt daher nicht.« Dazu 5Ob106/26p (Rz 13 und 17): „Eine –
   entgegen § 16 Abs 1 Z 5 MRG – bloß mündlich und nicht schriftlich abgeschlossene Mietzinsvereinbarung ist
   unwirksam“, und „Schon der Schutzzweck der Formvorschrift verlangt, dass die Höhe des Hauptmietzines aus
   dem Wortlaut der Urkunde selbst hervorgeht und nicht erst durch Zuhilfenahme der Auslegungsregeln der

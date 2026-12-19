@@ -22,7 +22,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt (8. 12. 2026): beim VwGH `ris.py judikatur "ALSAG §6"`, `"ALSAG 1989 §4"` und `"ALSAG 1989 §5"` (siehe `ALSAG.Beitrag`); die Rechtssätze zu § 3 Abs 1a Z 10 und Z 11 (Verbrennungsrückstände, Stahlwerksschlacken) betreffen nicht modellierte Ausnahmen. Zu Abs 3b und Abs 4 wurde keine Entscheidung gelesen.
-Der Stammrechtssatz VwGH 22. 9. 2021, Ra 2019/13/0080 (wiederholt in VwGH 25. 2. 2022, Ro 2019/13/0036, ECLI:AT:VWGH:2022:RO2019130036.J02): „Beitragspflichtig ist eine Tätigkeit dann, wenn sie unter § 3 Abs. 1 ALSAG 1989 unter Berücksichtigung der in § 3 Abs. 1a ALSAG 1989 normierten Ausnahmebestimmungen fällt.“
+Der Stammrechtssatz VwGH 22. 9. 2021, Ra 2019/13/0080 (wiederholt in VwGH 25. 2. 2022, Ro 2019/13/0036, ECLI:AT:VWGH:2022:RO2019130036.J02): »Beitragspflichtig ist eine Tätigkeit dann, wenn sie unter § 3 Abs. 1 ALSAG 1989 unter Berücksichtigung der in § 3 Abs. 1a ALSAG 1989 normierten Ausnahmebestimmungen fällt.«
 Das Modul folgt dem: Erst die Tätigkeit (`ALSAG.Beitrag`), dann die Ausnahmen. **Kein Praxisfall** (keine Entscheidung mit Zahlen).
 
 ## Befunde

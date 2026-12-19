@@ -61,16 +61,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WGG §15c"` (Justiz). Nur was im Wortlaut steht:
-* **OGH RS0114513** (`ECLI:AT:OGH0002:2000:RS0114513`): „Bei dem in §§ 15b, 15c WGG normierten Anspruch des
+* **OGH RS0114513** (`ECLI:AT:OGH0002:2000:RS0114513`): »Bei dem in §§ 15b, 15c WGG normierten Anspruch des
   Mieters oder sonstigen Nutzungsberechtigten auf Übertragung des Mietobjektes ins Wohnungseigentum
   handelt es sich um einen besonderen gesetzlichen Anspruch, der die auf einer anderen Rechtsgrundlage
-  beruhenden Ansprüche auf Erwerb von Wohnungseigentum unberührt lässt.“
-* **OGH RS0134530** (`ECLI:AT:OGH0002:2023:RS0134530`): „Für eine analoge Anwendung des § 15c WGG auf
+  beruhenden Ansprüche auf Erwerb von Wohnungseigentum unberührt lässt.«
+* **OGH RS0134530** (`ECLI:AT:OGH0002:2023:RS0134530`): »Für eine analoge Anwendung des § 15c WGG auf
   nicht mit der Wohnung oder einem Geschäftsraum mitvermietete Ein- und Abstellplätze verbleibt kein
-  Raum.“ (Das Modell kennt nur Wohnungen und Geschäftsräume.)
-* **OGH RS0131096** (`ECLI:AT:OGH0002:2016:RS0131096`): „Ein Nachmieter kann einen Antrag auf Übertragung
+  Raum.« (Das Modell kennt nur Wohnungen und Geschäftsräume.)
+* **OGH RS0131096** (`ECLI:AT:OGH0002:2016:RS0131096`): »Ein Nachmieter kann einen Antrag auf Übertragung
   in das Wohnungseigentum nur nach § 15c lit a Z 2 iVm § 15e Abs 1 lit b WGG stellen, das heißt, wenn er
-  auf eine zumindest eigene 10‑jährige Nutzungsdauer verweisen kann.“ (Zur älteren Fassung des § 15e
+  auf eine zumindest eigene 10‑jährige Nutzungsdauer verweisen kann.« (Zur älteren Fassung des § 15e
   Abs 1 mit lit b; der geltende Wortlaut kennt drei Fenster. Das Modell zählt die Dauer des
   Nutzungsvertrags des Antragstellers; Nachmieter und frühere Fassung sind nicht modelliert.)
 * **OGH RS0113518** (`ECLI:AT:OGH0002:2000:RS0113518`): Im außerstreitigen Verfahren nach § 22 WGG sind

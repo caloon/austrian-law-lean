@@ -67,39 +67,38 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 1497 II (Anerkenntnis).
-* **OGH RS0034206** (Norm § 1486 Z 1): „Die Verjährung einer Forderung für den Werklohn in einem
+* **OGH RS0034206** (Norm § 1486 Z 1): »Die Verjährung einer Forderung für den Werklohn in einem
   geschäftlichen Betrieb - wenn keine anderen Vereinbarungen vorliegen - beginnt grundsätzlich in dem
   Zeitpunkt zu laufen, in dem die Rechnungslegung objektiv möglich ist. Dieser Zeitpunkt fällt praktisch
-  mit der Vollendung des Werkes zusammen.“ Im Modell ist der Beginn ein Parameter (`beginn`).
-* **OGH RS0034205** (Norm § 1486): „Für die kurze Verjährungszeit ist allein die Aufzählung der
-  konkreten Forderung im Gesetz maßgebend.“
-* **OGH RS0034477** (Norm § 1497 II): „‚Anerkennung‘ im Sinne des § 1497 ABGB ist jede Rechtshandlung
+  mit der Vollendung des Werkes zusammen.« Im Modell ist der Beginn ein Parameter (`beginn`).
+* **OGH RS0034205** (Norm § 1486): »Für die kurze Verjährungszeit ist allein die Aufzählung der
+  konkreten Forderung im Gesetz maßgebend.«
+* **OGH RS0034477** (Norm § 1497 II): »‚Anerkennung‘ im Sinne des § 1497 ABGB ist jede Rechtshandlung
   des Schuldners, die eine Anerkennung des Rechts des Gläubigers denknotwendig voraussetzt oder seine
-  Absicht, die Schuld anzuerkennen, deutlich erkennen lässt.“ Dazu **RS0034516**: „Für die Unterbrechung
+  Absicht, die Schuld anzuerkennen, deutlich erkennen lässt.« Dazu **RS0034516**: »Für die Unterbrechung
   der Verjährung genügt jede Handlung des Schuldners, die in irgend einer Weise sein Bewusstsein, aus dem
-  betreffenden Schuldverhältnis dem Gläubiger verpflichtet zu sein, zum Ausdruck bringt […]“. Ob eine
+  betreffenden Schuldverhältnis dem Gläubiger verpflichtet zu sein, zum Ausdruck bringt […]«. Ob eine
   Ratenzahlung ein solches Anerkenntnis ist, ist **Anwendung** dieser Sätze; das Modell nimmt es mit
   dem Parameter `anerkenntnisse` als gegeben.
-* **OGH RS0032394** (Norm § 1497 II): „Ein Anerkenntnis unterbricht zwar den Lauf der Verjährung, doch
-  beginnt nach der Unterbrechung nur wieder eine dreijährige Verjährung zu laufen.“ Das Modell lässt nach
+* **OGH RS0032394** (Norm § 1497 II): »Ein Anerkenntnis unterbricht zwar den Lauf der Verjährung, doch
+  beginnt nach der Unterbrechung nur wieder eine dreijährige Verjährung zu laufen.« Das Modell lässt nach
   einem Anerkenntnis die Frist derselben Länge neu beginnen; für die dreijährigen Fristen deckt sich das
   mit diesem Satz, für die dreißigjährigen ist es **nicht** abgesichert.
-* **OGH RS0032386** (Norm § 1497 II): „Die Anerkennung der Rechte des anderen bedeutet in der Regel den
-  Verzicht des Schuldners auf die Einrede der Verjährung […]“; **RS0032401**: „Zusage, eine Schuld zu
+* **OGH RS0032386** (Norm § 1497 II): »Die Anerkennung der Rechte des anderen bedeutet in der Regel den
+  Verzicht des Schuldners auf die Einrede der Verjährung […]«; **RS0032401**: »Zusage, eine Schuld zu
   bezahlen, wenn sie noch offen sein sollte, ist zwar nicht Anerkenntnis, wohl aber Verzicht auf
-  Verjährungseinrede. Sie ist nach Eintritt der Verjährung abgegeben wirksam […]“ (Parameter
+  Verjährungseinrede. Sie ist nach Eintritt der Verjährung abgegeben wirksam […]« (Parameter
   `verzichtNachEintritt`).
-* **OGH RS0034849** (`ECLI:AT:OGH0002:1984:RS0034849`, Normen § 1497 IVF, IVG): „Eine gehörige Fortsetzung
+* **OGH RS0034849** (`ECLI:AT:OGH0002:1984:RS0034849`, Normen § 1497 IVF, IVG): »Eine gehörige Fortsetzung
   ist nicht anzunehmen, wenn der Kläger eine ungewöhnliche Untätigkeit an den Tag legt und damit zum
   Ausdruck bringt, dass ihm an der Erreichung seines Prozesszieles nichts gelegen ist. Dabei ist nicht nur
-  auf die Dauer der Untätigkeit, sondern vor allem auf die Gründe Bedacht zu nehmen.“ Im Modell
+  auf die Dauer der Untätigkeit, sondern vor allem auf die Gründe Bedacht zu nehmen.« Im Modell
   Wertungsfeld `Sachverhalt.klageGehoerigFortgesetzt` (`Wertung`, Voreinstellung `offen`).
 * **OGH RS0034911** (Norm § 1497 IVG): Eine in der mündlichen Streitverhandlung erklärte Einschränkung
   des Klagebegehrens scheidet das Begehren aus dem Prozessrechtsverhältnis aus; eine spätere
   Wiederausdehnung ist eine neue Geltendmachung. Nicht modelliert.
-* **Hemmung bei Vergleichsgesprächen:** Unter der Norm § 1494 steht **OGH RS0034636** (Norm auch § 1497 IVB):
-  „Die Dauer der Vergleichsverhandlungen ist nicht, wie bei der Hemmung der Verjährung, in die
-  Verjährungsfrist eingerechnet.“ Das verneint nur eine Fortlaufshemmung; für Verhandlungen bis zum Fristende
+* **Hemmung bei Vergleichsgesprächen:** Unter der Norm § 1494 steht **OGH RS0034636** (Norm auch § 1497 IVB): »Die Dauer der Vergleichsverhandlungen ist nicht, wie bei der Hemmung der Verjährung, in die
+  Verjährungsfrist eingerechnet.« Das verneint nur eine Fortlaufshemmung; für Verhandlungen bis zum Fristende
   nimmt der OGH eine Ablaufhemmung an (RS0034518, RS0034501), siehe `ABGB.VerjaehrungHemmung`. Hier nicht
   modelliert.
 

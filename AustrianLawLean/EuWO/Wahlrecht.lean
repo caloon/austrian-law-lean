@@ -55,7 +55,7 @@ Feld).
 
 ## Rechtsprechung
 
-Abgefragt (RIS-Website, 11. 12. 2026): VfGH, Suchworte „Europawahlordnung“ (13 Treffer, siehe
+Abgefragt (RIS-Website, 11. 12. 2026): VfGH, Suchworte ‚Europawahlordnung‘ (13 Treffer, siehe
 `EuWO.Mandatsverteilung`). Keiner der Treffer entscheidet über das Wahlrecht oder die Wählbarkeit nach §§ 10 und 29
 EuWO; keine Rechtsprechung zu diesen Bestimmungen gefunden.
 

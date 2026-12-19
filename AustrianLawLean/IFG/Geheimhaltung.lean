@@ -44,16 +44,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "IFG §6"` beim VwGH (ein Rechtssatz), beim VfGH (kein Treffer).
-* **VwGH Ra 2026/09/0019** (ECLI:AT:VWGH:2026:RA2026090019.L06), Rechtssatz: „Steht die Möglichkeit
+* **VwGH Ra 2026/09/0019** (ECLI:AT:VWGH:2026:RA2026090019.L06), Rechtssatz: »Steht die Möglichkeit
   offen, sich gegenüber der Behörde auf das IFG zu berufen, kommt eine Informationsverweigerung für die
-  Behörde in der Folge nur dann in Betracht, sofern einer der Tatbestände des § 6 IFG erfüllt ist.“
+  Behörde in der Folge nur dann in Betracht, sofern einer der Tatbestände des § 6 IFG erfüllt ist.«
   Das Modell setzt das so um: Ohne Tatbestand (und ohne § 9 Abs 3) gibt es keine Verweigerung
   (`ohne_grund_keine_geheimhaltung`, `Zugang.ohne_tatbestand_voller_zugang`).
-* **VwGH Ro 2026/09/0010** (12. Oktober 2026, ECLI:AT:VWGH:2026:RO2026090010.J04), Rechtssatz: „Ein besonderes
-  öffentliches oder ein bestimmtes rechtliches Interesse an der begehrten Information wird auch im IFG nicht
-  verlangt“, und: „Der Umstand einer allenfalls beabsichtigten Veröffentlichung der erhaltenen Information
+* **VwGH Ro 2026/09/0010** (12. Oktober 2026, ECLI:AT:VWGH:2026:RO2026090010.J04), Rechtssatz: »Ein besonderes öffentliches oder ein bestimmtes rechtliches Interesse an der begehrten Information wird auch im IFG nicht verlangt«, und: »Der Umstand einer allenfalls beabsichtigten Veröffentlichung der erhaltenen Information
   kann aber für die bei der Prüfung von Geheimhaltungstatbeständen nach § 6 IFG vorzunehmende
-  Interessenabwägung von Bedeutung sein“. Das Modell nimmt das Ergebnis der Interessenabwägung als Eingabe
+  Interessenabwägung von Bedeutung sein«. Das Modell nimmt das Ergebnis der Interessenabwägung als Eingabe
   (die Veröffentlichungsabsicht ist ein Umstand dieser Abwägung, nicht modelliert); das Interesse verlangt es
   für den Antrag nicht (Modul Zugang).
 Beim Bundesverwaltungsgericht gibt es schon viele Erkenntnisse zu § 6 (Abfrage `--gericht Bvwg`,

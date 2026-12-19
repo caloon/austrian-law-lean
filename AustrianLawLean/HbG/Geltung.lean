@@ -30,19 +30,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 13. Dezember 2026 im RIS: Justiz mit der Norm „HbG §1“ (fünf Rechtssätze, die drei hier benutzten sind gelesen);
 „HbG §31“ (keine Treffer); „HbG §2“ (13 Treffer, darunter RS0062815).
 
-* **OGH RS0062815** (4 Ob 20/82 und weitere; ECLI:AT:OGH0002:1983:RS0062815): „Wer die in § 2 Z 1 HbG genannten drei wesentlichen
+* **OGH RS0062815** (4 Ob 20/82 und weitere; ECLI:AT:OGH0002:1983:RS0062815): »Wer die in § 2 Z 1 HbG genannten drei wesentlichen
   Hausbesorgerpflichten - kumulativ - übernommen hat, erlangt nach herrschender Rechtsprechung die Stellung eines Hausbesorgers;
   seine Rechtsbeziehungen aus diesem Arbeitsverhältnis richten sich, soweit § 1 Abs 2 HbG nichts anderes bestimmt, nach diesem
-  Gesetz. Dabei ist dem Gesetz auch dann entsprochen, wenn keine Dienstleistungspflichten im vollen Umfang zu erfüllen sind.“
+  Gesetz. Dabei ist dem Gesetz auch dann entsprochen, wenn keine Dienstleistungspflichten im vollen Umfang zu erfüllen sind.«
   Quelle für `hausbesorger_kumulativ`, **kein Rechtsprechungssatz**: Das „kumulativ“ sagt schon der Wortlaut „sowohl … als auch“;
   was der Rechtssatz darüber hinaus sagt (ein geringerer Umfang schadet nicht), bildet das Modell nicht ab, es kennt nur das Ja oder
   Nein der drei Pflichten (Reinhaltung, Wartung, Beaufsichtigung) und des Auftrags gegen Entgelt.
-* **OGH RS0062824** (9 ObA 139/88; ECLI:AT:OGH0002:1988:RS0062824): „§ 1 Abs 2 lit b HbG ist nicht anwendbar, wenn das Haus nur
-  zum Teil gewerblichen Tätigkeiten dient.“ **Auslegung der Ausnahme**, kein Satz in Lean (die Ausnahme geht als Tatsache ein):
+* **OGH RS0062824** (9 ObA 139/88; ECLI:AT:OGH0002:1988:RS0062824): »§ 1 Abs 2 lit b HbG ist nicht anwendbar, wenn das Haus nur
+  zum Teil gewerblichen Tätigkeiten dient.« **Auslegung der Ausnahme**, kein Satz in Lean (die Ausnahme geht als Tatsache ein):
   `Ausnahme.gewerblichesHaus` ist nur zu setzen, wenn das Haus **ganz** einer gewerblichen Tätigkeit dient.
-* **OGH RS0062802** (4 Ob 46/74, 14 Ob 156/86; ECLI:AT:OGH0002:1974:RS0062802): Wer als Mieter des größten Teils eines Hauses
-  übernimmt, die Obliegenheiten eines Hausbesorgers vornehmen zu lassen, handelt beim Dienstvertrag als „mittelbarer Stellvertreter
-  des Hauseigentümers“; „Auf den Dienstvertrag sind die Vorschriften des HbG anzuwenden.“ Im Modell steht das Merkmal „im Auftrag des
+* **OGH RS0062802** (4 Ob 46/74, 14 Ob 156/86; ECLI:AT:OGH0002:1974:RS0062802): Wer als Mieter des größten Teils eines Hauses übernimmt, die Obliegenheiten eines Hausbesorgers vornehmen zu lassen, handelt beim Dienstvertrag als »mittelbarer Stellvertreter des Hauseigentümers«; »Auf den Dienstvertrag sind die Vorschriften des HbG anzuwenden.« Im Modell steht das Merkmal „im Auftrag des
   Hauseigentümers“ (`Dienstverhaeltnis.imAuftragDesEigentuemers`) als Tatsache; die Zurechnung selbst ist nicht modelliert.
 
 ## Befunde

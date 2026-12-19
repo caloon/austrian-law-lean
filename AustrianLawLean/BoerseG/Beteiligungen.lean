@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Ansch
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BörseG 2018 §130" --gericht Vwgh` (11 Treffer, die ersten zehn gelesen) und beim OGH (`Justiz`, 0 Treffer).
-* **VwGH Ro 2022/02/0013 (29. 8. 2023), Rechtssatz J01 (ECLI:AT:VWGH:2023:RO2022020013.J01), zu § 130 Abs 1:** „Voraussetzung für eine Meldepflicht nach § 130 Abs. 1 BörseG 2018 ist der unmittelbare oder mittelbare Erwerb oder die Veräußerung von Aktien, sofern der Anteil an Stimmrechten, der nach diesem Erwerb oder dieser Veräußerung gehalten wird, einen in der Bestimmung genannten Schwellenwert erreicht, über- oder unterschreitet.“
+* **VwGH Ro 2022/02/0013 (29. 8. 2023), Rechtssatz J01 (ECLI:AT:VWGH:2023:RO2022020013.J01), zu § 130 Abs 1:** »Voraussetzung für eine Meldepflicht nach § 130 Abs. 1 BörseG 2018 ist der unmittelbare oder mittelbare Erwerb oder die Veräußerung von Aktien, sofern der Anteil an Stimmrechten, der nach diesem Erwerb oder dieser Veräußerung gehalten wird, einen in der Bestimmung genannten Schwellenwert erreicht, über- oder unterschreitet.«
   Das Modell prüft die Schwellenberührung (siehe `schwellenBeruehrt`); den Erwerb und die Zurechnung nach § 133 (die übrigen Rechtssätze der Entscheidung zur mittelbaren Veräußerung und zur Kontrollkette) prüft der Aufrufer.
 
 ## Befunde

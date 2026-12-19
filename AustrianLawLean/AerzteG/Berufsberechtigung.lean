@@ -59,9 +59,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "ÄrzteG 1998 §4" --gericht Justiz --text` (1 Treffer) und
 `ris.py judikatur "ÄrzteG 1998 §59" --gericht Justiz --text` (0 Treffer).
-* **OGH RS0111591** (10ObS340/98t, `ECLI:AT:OGH0002:1999:RS0111591`): „Durch die Eintragung als Facharzt für
+* **OGH RS0111591** (10ObS340/98t, `ECLI:AT:OGH0002:1999:RS0111591`): »Durch die Eintragung als Facharzt für
   ein Sonderfach ist der Facharzt zur Ausübung dieses ärztlichen Berufes in Österreich befugt. Bei der
-  Eintragung in die Ärzteliste handelt es sich um einen konstitutiven Rechtsakt.“ Der Rechtssatz stützt, dass
+  Eintragung in die Ärzteliste handelt es sich um einen konstitutiven Rechtsakt.« Der Rechtssatz stützt, dass
   die Eintragung Voraussetzung ist (§ 4 Abs 1 ÄrzteG) und nicht bloß bestätigt; das Modell setzt sie als
   eigene Bedingung an (`ohne_eintragung_keine_ausuebung`).
 * Zu § 59 Abs 1 Z 3 fand sich keine Rechtsprechung. Die Zählung der sechs Monate ist daher eine **Lesart**

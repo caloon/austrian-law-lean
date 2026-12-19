@@ -81,13 +81,9 @@ Volltextsuche in den Entscheidungstexten der Justiz, 9. Dezember 2026):
 * **OGH 20. 9. 1995, 13 Os 127/95 (13 Os 128/95)** (Entscheidungstext
   JJT_19950920_OGH0002_0130OS00127_9500000_000, ECLI:AT:OGH0002:1995:0130OS00127.95.0920.000; daraus die
   Rechtssätze RS0091901 und RS0074823) zur Sechsmonatsfrist für den selbständigen Entschädigungsantrag
-  (§ 8a Abs 2 MedienG, damals „binnen sechs Monaten nach Beginn der dem Anspruch zugrunde liegenden
-  Verbreitung“), nicht zu § 11: „Das Mediengesetz enthält jedoch keine Regelung, wie diese Frist zu
-  berechnen ist. Der Beginn einer Frist fällt (sowohl nach den materiellen und formellen Vorschriften des
-  Straf- bzw Zivilrechts, vgl § 68 StGB, § 6 Abs 1 StPO; § 902 Abs 1 und 2 ABGB, § 125 Abs 1 ZPO) auf den
-  dem fristauslösenden Ereignis nachfolgenden Tag.“ Und: „Fristen des materiellen Rechts enden nach dem
+  (§ 8a Abs 2 MedienG, damals „binnen sechs Monaten nach Beginn der dem Anspruch zugrunde liegenden Verbreitung“), nicht zu § 11: „Das Mediengesetz enthält jedoch keine Regelung, wie diese Frist zu berechnen ist. Der Beginn einer Frist fällt (sowohl nach den materiellen und formellen Vorschriften des Straf- bzw Zivilrechts, vgl § 68 StGB, § 6 Abs 1 StPO; § 902 Abs 1 und 2 ABGB, § 125 Abs 1 ZPO) auf den dem fristauslösenden Ereignis nachfolgenden Tag.“ Und: »Fristen des materiellen Rechts enden nach dem
   inhaltlich mit § 902 Abs 1 und 2 ABGB übereinstimmenden § 68 StGB grundsätzlich mit dem Ablauf ihres
-  letzten Tages, der Postenlauf wird dabei miteinbezogen“. Der Artikel war am 31. August 1993 erschienen,
+  letzten Tages, der Postenlauf wird dabei miteinbezogen«. Der Artikel war am 31. August 1993 erschienen,
   der Antrag am 28. Februar 1994 zur Post gegeben und am 1. März 1994 eingelangt. Er hätte „innerhalb der
   (spätestens, siehe das Vorbringen über den Verbreitungsbeginn S 18 und ON 7, am 1. September 1993 in
   Gang gesetzten und mit Ablauf des 28.Februar 1994, des Postaufgabetages, verstrichenen) Ausschlußfrist
@@ -116,9 +112,9 @@ Zum Fristende an einem Sonntag oder Feiertag (§ 903 Satz 3 ABGB, Art 5 des Fris
   gesetzlich nicht anderes bestimmt ist, für alle materiellrechtlichen Fristen, somit auch für einseitige
   Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist.“ Der Rechtssatz selbst verbindet
   § 903 Satz 3 mit dem Fristenablauf-Hemmungsgesetz BGBl 1961/37 (Samstag, Karfreitag; seit 1. 1. 2012 aufgehoben).
-* **OGH RS0017541** (1 Ob 783/33 bis 9 ObA 44/08y, ECLI:AT:OGH0002:1933:RS0017541): „Fällt der für die
+* **OGH RS0017541** (1 Ob 783/33 bis 9 ObA 44/08y, ECLI:AT:OGH0002:1933:RS0017541): »Fällt der für die
   Abgabe einer Erklärung bestimmte letzte Tag auf einen Sonntag oder Feiertag, so tritt an dessen Stelle
-  der nächstfolgende Werktag.“
+  der nächstfolgende Werktag.«
 * **OLG Wien 13. 2. 1998, 19 Bs 472/97** (ECLI:AT:OLG0009:1998:0190BS00472.97.0213.000), beiläufig in
   einer Aufsichtsbeschwerde über die Briefüberwachung eines Untersuchungshäftlings: „das darin enthaltene
   Gegendarstellungsbegehren gemäß § 11 Abs 1 Z 10 MedienG spätestens am 7. September 1997 bei der

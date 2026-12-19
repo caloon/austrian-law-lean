@@ -14,8 +14,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 14. Dezember 2026 im RIS (VwGH, Suchwort „Campingplatz“, Treffer zum Salzburger Gesetz):
-* **VwGH 14. August 2020, Ro 2020/06/0006 (ECLI:AT:VWGH:2020:RO2020060006.J01):** „Dem eindeutigen Wortlaut des § 2 Z 2 Slbg CampingplatzG 2013 nach ist ein Campingplatz ein Grundstück oder Grundstücksteil oder mehrere Grundstücke, das bzw. die zum Campen für wenigstens zehn Gäste länger als eine Woche bereitgestellt wird bzw. werden. … das Erfordernis ‚länger als eine Woche‘ bezieht sich aber auf die Bereitstellung und nicht auf die Dauer des Aufenthaltes der Gäste.“ Das Modell folgt dieser Auslegung: die Woche ist eine Dauer der Bereitstellung im Kalenderjahr.
+Abgefragt am 14. Dezember 2026 im RIS (VwGH, Suchwort ‚Campingplatz‘, Treffer zum Salzburger Gesetz):
+* **VwGH 14. August 2020, Ro 2020/06/0006 (ECLI:AT:VWGH:2020:RO2020060006.J01):** »Dem eindeutigen Wortlaut des § 2 Z 2 Slbg CampingplatzG 2013 nach ist ein Campingplatz ein Grundstück oder Grundstücksteil oder mehrere Grundstücke, das bzw. die zum Campen für wenigstens zehn Gäste länger als eine Woche bereitgestellt wird bzw. werden. … das Erfordernis ‚länger als eine Woche‘ bezieht sich aber auf die Bereitstellung und nicht auf die Dauer des Aufenthaltes der Gäste.« Das Modell folgt dieser Auslegung: die Woche ist eine Dauer der Bereitstellung im Kalenderjahr.
 * **VwGH 30. September 2019, Ra 2019/01/0312 (ECLI:AT:VWGH:2019:RA2019010312.L10):** Die Definitionen von Campingplatz, Campieren und Stellplatz zeigen gemeinsam, dass auch das Aufstellen von Wohnmobilen als Zweck eines Campingplatzes gilt. Das Modell hat diesen Satz nicht übernommen, weil es Wohnmobile hier nicht unterscheidet.
 
 Zu § 7 Abs 2 und § 12 keine Entscheidung gefunden.

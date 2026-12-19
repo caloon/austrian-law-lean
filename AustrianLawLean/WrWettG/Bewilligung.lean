@@ -65,18 +65,15 @@ Abgefragt (nur VwGH; das Gesetz heißt im RIS „WettenG Wr 2016“): `ris.py ju
 (0 Treffer), `"Wiener Wettengesetz §…"` (0 Treffer unter dieser Bezeichnung). Gelesen sind die Rechtssätze (RS), nicht die
 Volltexte der Entscheidungen.
 
-* **VwGH 16. 3. 2023, Ro 2023/02/0004** (ECLI:AT:VWGH:2023:RO2023020004.J03, RS J03): „Der Gesetzgeber hat in § 11 Abs. 2 Wr
-  WettenG 2016 eine Aufzählung jener ‚Tatsachen‘ vorgenommen, bei deren Vorliegen er selbst jedenfalls von der fehlenden
-  Zuverlässigkeit des Bewilligungswerbers ausgeht. In diesen Fällen bleibt der Behörde kein Beurteilungsspielraum, vielmehr liegt
-  keine Zuverlässigkeit vor.“ Das trägt `feststehend_schlaegt_offen`. RS J02 (ECLI …J02): § 11 Abs 1 „räumt der Behörde daher einen
-  weiten Beurteilungsspielraum ein“; das ist die offene Wertung `Lage.zweifelAnVertrauenswuerdigkeit`. RS J04 (ECLI …J04): Ein
+* **VwGH 16. 3. 2023, Ro 2023/02/0004** (ECLI:AT:VWGH:2023:RO2023020004.J03, RS J03): »Der Gesetzgeber hat in § 11 Abs. 2 Wr WettenG 2016 eine Aufzählung jener ‚Tatsachen‘ vorgenommen, bei deren Vorliegen er selbst jedenfalls von der fehlenden Zuverlässigkeit des Bewilligungswerbers ausgeht. In diesen Fällen bleibt der Behörde kein Beurteilungsspielraum, vielmehr liegt keine Zuverlässigkeit vor.« Das trägt `feststehend_schlaegt_offen`. RS J02 (ECLI …J02): § 11 Abs 1 (`ECLI:AT:VWGH:2023:RO2023020004.J00`) »räumt der Behörde daher einen
+  weiten Beurteilungsspielraum ein«; das ist die offene Wertung `Lage.zweifelAnVertrauenswuerdigkeit`. RS J04 (ECLI …J04): Ein
   Schuldenregulierungsverfahren darf als „Tatsache“ im Sinn des Abs 1 herangezogen werden; auch eine verantwortliche Person
   nach § 5 Abs 1 lit a muss die Voraussetzungen des § 11 erfüllen (RS J01).
-* **VwGH 2. 12. 2020, Ra 2020/02/0227** (ECLI:AT:VWGH:2020:RA2020020227.L01, RS L01): Die Bewilligung wird „für die jeweilige ‚Art der
-  ausgeübten Tätigkeit als Wettunternehmer‘, sohin für die Tätigkeit als Buchmacher, Totalisateur und/oder Vermittler“ erteilt
+* **VwGH 2. 12. 2020, Ra 2020/02/0227** (ECLI:AT:VWGH:2020:RA2020020227.L01, RS L01): Die Bewilligung wird »für die jeweilige ‚Art der
+  ausgeübten Tätigkeit als Wettunternehmer‘, sohin für die Tätigkeit als Buchmacher, Totalisateur und/oder Vermittler« erteilt
   (ebenso VwGH 20. 9. 2019, Ra 2019/02/0080, RS L02). Modell: `Taetigkeitsart`, `darfAusueben`.
-* **VwGH 21. 7. 2020, Ra 2020/02/0092** (ECLI:AT:VWGH:2020:RA2020020092.L03, RS L03): „Das Aufstellen oder der Betrieb von
-  Wettterminals ist zweifellos eine Tätigkeit im Rahmen der gewerbsmäßigen Vermittlung von Wettkunden“. Modell: `terminalbetrieb`
+* **VwGH 21. 7. 2020, Ra 2020/02/0092** (ECLI:AT:VWGH:2020:RA2020020092.L03, RS L03): »Das Aufstellen oder der Betrieb von
+  Wettterminals ist zweifellos eine Tätigkeit im Rahmen der gewerbsmäßigen Vermittlung von Wettkunden«. Modell: `terminalbetrieb`
   (Anwendung auf die Einteilung des Modells).
 * **VwGH 12. 2. 2020, Ra 2020/02/0008** (RS L01): Eine Gewerbeberechtigung vermittelt nicht die wettengesetzliche Berechtigung
   nach §§ 3 und 4 (nicht eigens modelliert).

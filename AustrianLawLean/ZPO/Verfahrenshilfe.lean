@@ -58,15 +58,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "ZPO §63" --gericht Justiz` (71 Treffer, die ersten zehn gesichtet):
-* **OGH RS0117144:** „Offenbar aussichtslos ist eine Prozessführung, die schon ohne nähere Prüfung der
-  Angriffsmittel oder Verteidigungsmittel als erfolglos erkannt werden kann, wie insbesondere bei
-  Unschlüssigkeit des Begehrens oder bei unbehebbarem Beweisnotstand. Eine nicht ganz entfernte
-  Möglichkeit des Erfolges genügt.“ Der Rechtssatz nennt § 63 ZPO und die Rechtsschutzversicherung
-  (ARB); die Übertragung auf die Verfahrenshilfe ist hier eine **Analogie**. Das Modell lässt
-  „offenbar aussichtslos“ ein Parameter.
-* **OGH RS0052781:** „Gemäß § 528 Abs 2 Z 4 ZPO ist der Rekurs gegen Entscheidungen über die
+* **OGH RS0117144:** »Offenbar aussichtslos ist eine Prozessführung, die schon ohne nähere Prüfung der
+  Angriffsmittel oder Verteidigungsmittel als erfolglos erkannt werden kann, wie insbesondere bei Unschlüssigkeit des Begehrens oder bei unbehebbarem Beweisnotstand. Eine nicht ganz entfernte Möglichkeit des Erfolges genügt.« Der Rechtssatz nennt § 63 ZPO und die Rechtsschutzversicherung (ARB); die Übertragung auf die Verfahrenshilfe ist hier eine **Analogie**. Das Modell lässt »offenbar aussichtslos« ein Parameter.
+* **OGH RS0052781:** »Gemäß § 528 Abs 2 Z 4 ZPO ist der Rekurs gegen Entscheidungen über die
   Verfahrenshilfe jedenfalls unzulässig. Hiezu gehören insbesondere Beschlüsse über die Bewilligung
-  und den Umfang der Verfahrenshilfe […]“ (nicht modelliert).
+  und den Umfang der Verfahrenshilfe […]« (nicht modelliert).
 
 ## Befunde
 

@@ -202,6 +202,7 @@ def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
     geprueft = nicht = 0
     for m in re.finditer(r"»(.+?)«", src, re.S):
         zitat = re.sub(r"\s*(--|///|/--|-/)\s*", " ", m.group(1))
+        zitat = re.sub(r"\s*\[sic\]", "", zitat)  # Hinweis auf einen Fehler im Original, kein Wortlaut
         if len(zitat) < 20:
             continue
         zeile_start = src.rfind("\n", 0, m.start()) + 1
@@ -220,7 +221,8 @@ def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
             continue
         geprueft += 1
         text = zitate.norm(rechtsprechung.volltext(e))
-        stuecke = [x for x in re.split(r"\[…\]|\[\.\.\.\]|…|\.\.\.", zitat) if len(x.strip()) > 12]
+        stuecke = [x for x in re.split(r"\[…\]|\[\.\.\.\]|…|\.\.\.|(?<!\w)\w*\[[^\[\]…]{1,30}\]", zitat)
+                   if len(x.strip()) > 12]  # `[ist]`: Einfügung des Moduls wie `[…]
         schlecht = [x for x in stuecke if zitate.norm(x).strip(" .,;") not in text]
         if schlecht:
             aus.append((_zeile(src, m.start()), f"Zitat steht nicht im Text von {k}: »{zitat[:100]}«"))

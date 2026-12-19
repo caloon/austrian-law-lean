@@ -102,23 +102,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "VZKG §23" --gericht Justiz` (OGH): ein Rechtssatz, **RS0132480**
-(9 Ob 76/18v, 24. 1. 2019, ECLI:AT:OGH0002:2019:RS0132480, Normen VZKG § 23, § 24). Im Wortlaut: „[…]
+(9 Ob 76/18v, 24. 1. 2019, ECLI:AT:OGH0002:2019:RS0132480, Normen VZKG § 23, § 24). Im Wortlaut: »[…]
 ein Kreditinstitut den Antrag auf ein Zahlungskonto mit grundlegenden Funktionen („Basiskonto“) nicht
 ablehnen darf, wenn der Verbraucher bei seinem bestehenden Konto nicht sämtliche im § 25 Abs 1 VZKG
 genannten Dienste nutzen kann. Eine Nutzungsmöglichkeit besteht etwa dann nicht, wenn das Konto wegen
 einer Insolvenzeröffnung, wegen Pfändung eines Gläubigers oder aufgrund kontokorrentmäßiger
-Verrechnung oder Aufrechnung durch das kontoführende Kreditinstitut blockiert ist […]“. Das
+Verrechnung oder Aufrechnung durch das kontoführende Kreditinstitut blockiert ist […]«. Das
 bestätigt den Wortlaut von § 24 Abs 1 Z 1 („und er die in § 25 Abs. 1 genannten Dienste nutzen
 kann“) und nennt Beispiele für fehlende Nutzbarkeit; das Modell setzt die Nutzbarkeit als Parameter
 (`Lage.kontoErlaubtAlleDienste`). Zu § 27 liefert die Abfrage (`VZKG §27`, Justiz) keinen Treffer.
 
 Zu § 26 (Issue #57, teilweise): OGH 9 Ob 76/18v, 24. 1. 2019 (`JJT_20190124_OGH0002_0090OB00076_18V0000_000`)
 und OLG Wien 129 R 21/18h, 19. 4. 2018 (`JJT_20180419_OLG0009_12900R00021_18H0000_000`, Rechtssatz
-`JJR_20180419_OLG0009_12900R00021_18H0000_001`) behandeln Basiskonto-Klauseln gegen die Obergrenze des
-§ 26 Abs 1. Der OGH rechnet mit dem im Vertrag vereinbarten „jährliches Pauschalentgelt von 80 EUR“
+`JJR_20180419_OLG0009_12900R00021_18H0000_001`) behandeln Basiskonto-Klauseln gegen die Obergrenze des § 26 Abs 1. Der OGH rechnet mit dem im Vertrag vereinbarten »jährliches Pauschalentgelt von 80 EUR«
 (Sachverhalt aus 2018, also vor der ersten Änderung nach Abs 3 mit 1. 1. 2019); einen valorisierten
-Betrag nennt keine Entscheidung. Volltextsuche in `Justiz`, `Vfgh`, `Vwgh`, `Lvwg` (Suchworte „Basiskonto“,
-„VZKG 26“, „Zahlungskonto grundlegenden Funktionen Entgelt“) und `Bvwg` (Treffer ohne Bezug zu § 26 Abs 3):
+Betrag nennt keine Entscheidung. Volltextsuche in `Justiz`, `Vfgh`, `Vwgh`, `Lvwg` (Suchworte ‚Basiskonto‘,
+‚VZKG 26‘, ‚Zahlungskonto grundlegenden Funktionen Entgelt‘) und `Bvwg` (Treffer ohne Bezug zu § 26 Abs 3):
 kein Betrag nach Abs 3.
 
 ## Befunde

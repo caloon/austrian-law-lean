@@ -120,39 +120,33 @@ gelesen, die Entscheidung 10ObS156/98h im Volltext.
   systemkonformer Weise auf diesen Zeitraum bezogen sein.“ Das stützt die Höchstbeitragsgrundlage des letzten
   Kalenderjahres als Grenze (`hbgTag2025` für 2026). Zur Reihenfolge von Anpassung und Kappung sagen die
   Materialien nichts; sie bleibt eine Lesart (`kappung_reihenfolge`).
-* **OGH RS0084400** (10ObS28/92 u. a.): „Für die Geldleistungen der Unfallversicherung nach dem ASVG
-  ist der Bemessungszeitraum immer ein volles Jahr.“ Das ist das Rechenziel der Abs 2 und 3
+* **OGH RS0084400** (10ObS28/92 u. a.): »Für die Geldleistungen der Unfallversicherung nach dem ASVG
+  ist der Bemessungszeitraum immer ein volles Jahr.« Das ist das Rechenziel der Abs 2 und 3
   (`hochrechnen`).
-* **OGH RS0084423** (10ObS28/92, 10ObS131/02s): Abs 2 und 3 sind „eine notwendige Rechenregel, die -
+* **OGH RS0084423** (10ObS28/92, 10ObS131/02s): Abs 2 und 3 sind »eine notwendige Rechenregel, die -
   weil die Unfallversicherung (nach dem ASVG) nur eine Jahresbemessungsgrundlage kennt - zu einem
-  fiktiven Jahreseinkommen führt.“
-* **OGH RS0110072** (10ObS82/98a, 10ObS170/02a): „Für sämtliche Geldleistungen aus der
+  fiktiven Jahreseinkommen führt.«
+* **OGH RS0110072** (10ObS82/98a, 10ObS170/02a): »Für sämtliche Geldleistungen aus der
   Unfallversicherung kommt stets nur ein und dieselbe Bemessungsgrundlage in Betracht.
   Bemessungszeitraum ist stets ein volles Jahr. Einkünfte werden bis zur Höchstbeitragsgrundlage
-  herangezogen.“ (`bemessung_le_hoechst`)
-* **OGH RS0110094** (10ObS156/98h u. a.): „Wenn die Grundlagen für die Errechnung der
+  herangezogen.« (`bemessung_le_hoechst`)
+* **OGH RS0110094** (10ObS156/98h u. a.): »Wenn die Grundlagen für die Errechnung der
   Bemessungsgrundlage nach den §§ 179 bis 181b ASVG zur Verfügung stehen, kann die Ermittlung der
-  Bemessungsgrundlage nach § 182 ASVG nur einen Ausnahmsfall bilden.“ Das Modell liefert `ermessen`
+  Bemessungsgrundlage nach § 182 ASVG nur einen Ausnahmsfall bilden.« Das Modell liefert `ermessen`
   nur, wo § 181b keinen Betrag nennt.
-* **OGH RS0084405** (10ObS226/90 u. a.): § 182 gilt „nicht nur dann ..., wenn sie nach den §§ 179 bis
+* **OGH RS0084405** (10ObS226/90 u. a.): § 182 gilt »nicht nur dann ..., wenn sie nach den §§ 179 bis
   181b nicht errechnet werden kann (§ 182 Satz 1 Halbsatz 1), sondern auch dann, wenn ihre
-  Errechnung nach diesen Bestimmungen eine Unbilligkeit bedeuten würde (§ 182 Satz 1 Halbsatz 2).“
+  Errechnung nach diesen Bestimmungen eine Unbilligkeit bedeuten würde (§ 182 Satz 1 Halbsatz 2).«
   (nicht modelliert: Unbilligkeit)
-* **OGH RS0110095** (10ObS156/98h, 10ObS131/02s, 10ObS32/23p): „Grundsätzlich ist immer dann, wenn das
-  Dienstverhältnis noch nicht 6 Wochen gedauert hat, die Bemessungsgrundlage nach § 179 Abs 3 ASVG
-  heranzuziehen.“ Mit dem Beisatz zu 10ObS32/23p: „Nunmehr § 179 Abs 4 ASVG.“ Der Rechtssatz meint
-  also die Fassung vor der Umnummerierung; er stützt `vergleichsperson` für weniger als sechs Wochen
-  und ist keine Abweichung vom heutigen Wortlaut. Beisatz zu 10ObS131/02s: Die Bestimmung stelle
-  „nicht auf den tatsächlichen Verdienst, sondern auf einen objektiven Vergleich mit Versicherten
-  derselben Art mit ähnlicher Ausbildung in derselben Gegend“ ab.
-* **OGH RS0084418** (10ObS28/92): Bei mehrfacher Versicherung sind Einkünfte auch aus
-  Arbeitsverhältnissen, die noch kein volles Jahr gedauert haben, im Sinn des § 179 Abs 2 oder 3
-  „voll zu berücksichtigen“; die Entscheidung 10ObS156/98h rechnet zu einer Bemessungsgrundlage nach
+* **OGH RS0110095** (10ObS156/98h, 10ObS131/02s, 10ObS32/23p): »Grundsätzlich ist immer dann, wenn das
+  Dienstverhältnis noch nicht 6 Wochen gedauert hat, die Bemessungsgrundlage nach § 179 Abs 3 ASVG heranzuziehen.« Mit dem Beisatz zu 10ObS32/23p: „Nunmehr § 179 Abs 4 ASVG.“ Der Rechtssatz meint also die Fassung vor der Umnummerierung; er stützt `vergleichsperson` für weniger als sechs Wochen und ist keine Abweichung vom heutigen Wortlaut. Beisatz zu 10ObS131/02s: Die Bestimmung stelle »nicht auf den tatsächlichen Verdienst, sondern auf einen objektiven Vergleich mit Versicherten
+  derselben Art mit ähnlicher Ausbildung in derselben Gegend« ab.
+* **OGH RS0084418** (10ObS28/92): Bei mehrfacher Versicherung sind Einkünfte auch aus Arbeitsverhältnissen, die noch kein volles Jahr gedauert haben, im Sinn des § 179 Abs 2 oder 3 »voll zu berücksichtigen«; die Entscheidung 10ObS156/98h rechnet zu einer Bemessungsgrundlage nach
   § 179 Abs 3 zusätzlich die nach § 181 Abs 2 hinzu und nennt das „der Bestimmung des § 178 Abs 1“
   entsprechend (`zusammenrechnung`).
-* **OGH RS0115810** (10ObS314/01a): „Auch hinsichtlich der Sonderzahlungen sind nur jene
+* **OGH RS0115810** (10ObS314/01a): »Auch hinsichtlich der Sonderzahlungen sind nur jene
   Höchstbeitragsgrundlagen zu berücksichtigen, die im Sinne des § 45 Abs 1 ASVG und des § 108b
-  (nunmehr § 108 Abs 1 und 3) ASVG für den jeweiligen Zeitraum festgesetzt sind.“
+  (nunmehr § 108 Abs 1 und 3) ASVG für den jeweiligen Zeitraum festgesetzt sind.«
 * **Keine Rechtsprechung gefunden** zur Reihenfolge von Anpassung (§ 179 Abs 5) und Kappung (§ 178
   Abs 2): Gesucht wurden § 178 und § 179 (OGH und VwGH) wie oben. Das Modell kappt nach der Anpassung
   (`bemessung`); die andere Reihenfolge ist `bemessungKappungDavor`, der Unterschied

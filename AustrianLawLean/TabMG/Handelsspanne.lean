@@ -32,8 +32,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "TabMG §38" --gericht Vwgh --text` (3 Treffer, gesichtet; die weiteren Treffer betreffen die Fassung 1975). VwGH
-Ro 2019/04/0231, 20. Juli 2021 (`ECLI:AT:VWGH:2021:RO2019040231.J03`): „wobei die aufgrund des Verkaufs der Tabakwaren zustehende
-Handelsspanne in § 38 TabMG 1996 festgelegt ist“; der Rechtssatz betrifft die Gegenleistung für die Nahversorgung, nicht die Höhe. Zur Höhe
+Ro 2019/04/0231, 20. Juli 2021 (`ECLI:AT:VWGH:2021:RO2019040231.J03`): »wobei die aufgrund des Verkaufs der Tabakwaren zustehende
+Handelsspanne in § 38 TabMG 1996 festgelegt ist«; der Rechtssatz betrifft die Gegenleistung für die Nahversorgung, nicht die Höhe. Zur Höhe
 der Spanne gibt es keine Rechtsprechung des VwGH zur geltenden Fassung. Die Verfassungsmäßigkeit der Handelsspannen früherer Fassungen hat der
 VfGH am 30. September 2002 (G 71/01 ua) behandelt; das Modell nimmt die geltende Fassung als gegeben.
 

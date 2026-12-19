@@ -63,8 +63,8 @@ Abgefragt (Issue #34, Stand 9. 12. 2026): `ris.py judikatur "ABGB §93a"` und `"
 Lvwg, Vfgh, Bvwg und Justiz (nur ein Rechtssatz zu § 93a: VwGH 2000/01/0368, 21. 8. 2001, alte Fassung, „Bei
 Inanspruchnahme der vom Gesetzgeber eingeräumten Möglichkeit, nach Auflösung einer Ehe einen früheren
 Familiennamen wieder anzunehmen (§ 93a ABGB) kann von einem "willkürlichen" Vorgehen nicht die Rede sein“,
-zur Namensänderung nach dem NÄG, nichts zur Einmaligkeit), Volltextsuche (Suchworte „93b ABGB“,
-„Wiederannahme Familienname Ehe“, „Familienname Scheidung wieder annehmen“, „einmalig“) bei Vwgh, Lvwg,
+zur Namensänderung nach dem NÄG, nichts zur Einmaligkeit), Volltextsuche (Suchworte ‚93b ABGB‘,
+„Wiederannahme Familienname Ehe“, „Familienname Scheidung wieder annehmen“, ‚einmalig‘) bei Vwgh, Lvwg,
 Bvwg, Justiz und Vfgh ohne Treffer zu § 93b; die Landesverwaltungsgerichte-Treffer betreffen § 157 (Kind),
 Staatsbürgerschaft oder das NÄG. Zu `bestimmungZulaessigFuer` gibt es weiterhin nur Erlass und ErläutRV.
 Keine brauchbare Rechtsprechung zum heutigen Wortlaut; das Modell setzt den Wortlaut um (Ausnahme: die Wiederannahme nach Auflösung der Ehe als eigener

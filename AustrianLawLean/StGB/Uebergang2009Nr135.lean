@@ -15,7 +15,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten „BGBl. I Nr. 135/2009“ (Volltext): 1 Treffer, RS0126638 (OGH, zur Normenzeile FMedG idF BGBl I 2009/135 § 2 Abs 1, B-VG Art 89 und Art 140); nur die Normenzeile gelesen, nicht der Text des Rechtssatzes; er betrifft das Fortpflanzungsmedizingesetz (Art. 4 des Änderungsgesetzes) und nicht die Übergangsbestimmung zu den Strafbestimmungen; nicht übernommen. Für den Günstigkeitsvergleich, auf den Abs 2 Satz 2 verweist, siehe RS0112939 und RS0088953 in `StGB.Uebergang2001` (dort wörtlich zitiert; sie behandeln diesen Artikel nicht). Zu Art. 79 selbst wurde kein Rechtssatz gelesen. Nicht abgefragt: VwGH und VfGH.
+RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten ‚BGBl. I Nr. 135/2009‘ (Volltext): 1 Treffer, RS0126638 (OGH, zur Normenzeile FMedG idF BGBl I 2009/135 § 2 Abs 1, B-VG Art 89 und Art 140); nur die Normenzeile gelesen, nicht der Text des Rechtssatzes; er betrifft das Fortpflanzungsmedizingesetz (Art. 4 des Änderungsgesetzes) und nicht die Übergangsbestimmung zu den Strafbestimmungen; nicht übernommen. Für den Günstigkeitsvergleich, auf den Abs 2 Satz 2 verweist, siehe RS0112939 und RS0088953 in `StGB.Uebergang2001` (dort wörtlich zitiert; sie behandeln diesen Artikel nicht). Zu Art. 79 selbst wurde kein Rechtssatz gelesen. Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 

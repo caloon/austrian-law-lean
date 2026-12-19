@@ -52,16 +52,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UmgrStG §13" --gericht Vwgh --text` (7 Treffer) und `"UmgrStG §12"` (39 Treffer, die ersten zehn gelesen).
-* **VwGH Ro 2016/15/0032 (ECLI:AT:VWGH:2018:RO2016150032.J01):** „Bei der - dem Steuerrecht im Allgemeinen fremden - Rückwirkung (auf den Einbringungsstichtag nach § 13 UmgrStG) handelt es sich erst um die Rechtsfolge einer
+* **VwGH Ro 2016/15/0032 (ECLI:AT:VWGH:2018:RO2016150032.J01):** »Bei der - dem Steuerrecht im Allgemeinen fremden - Rückwirkung (auf den Einbringungsstichtag nach § 13 UmgrStG) handelt es sich erst um die Rechtsfolge einer
   Umgründung nach UmgrStG. Erst wenn die für eine Umgründung nach UmgrStG erforderlichen Voraussetzungen vorliegen, kommt die im UmgrStG normierte Rückwirkungsfiktion zum Tragen oder - im Falle einer Umgründung, die sich
-  nachträglich als missglückt erweist - auch nicht.“
-* **VwGH 2009/13/0154 (ECLI:AT:VWGH:2014:2009130154.X01):** „Kommt Art. III UmgrStG nach Auffassung der Abgabenbehörde ("missglückte" Einbringung) nicht zur Anwendung, richtet sich die Beurteilung des Einbringungsvorgangs
+  nachträglich als missglückt erweist - auch nicht.«
+* **VwGH 2009/13/0154 (ECLI:AT:VWGH:2014:2009130154.X01):** »Kommt Art. III UmgrStG nach Auffassung der Abgabenbehörde ("missglückte" Einbringung) nicht zur Anwendung, richtet sich die Beurteilung des Einbringungsvorgangs
   nach dem allgemeinen Steuerrecht. Nach § 6 Z 14 lit. b EStG 1988 stellt die Einbringung einen Tauschvorgang dar, der als Veräußerung und Anschaffung zu behandeln ist, sodass es zur Aufdeckung der im eingebrachten Vermögen
-  enthaltenen stillen Reserven und damit zur Gewinnrealisierung kommt“. Das Modell rechnet die missglückte Einbringung deshalb als Aufdeckung (`aufdeckungsgewinn`).
-* **VwGH 2009/13/0154 (ECLI:AT:VWGH:2014:2009130154.X02):** „Maßgeblich für die Zurechnung ist daher das wirtschaftliche Eigentum am einzubringenden Vermögen“ (zu § 13 Abs 2: die Zurechnung zum Einbringenden am Stichtag;
+  enthaltenen stillen Reserven und damit zur Gewinnrealisierung kommt«. Das Modell rechnet die missglückte Einbringung deshalb als Aufdeckung (`aufdeckungsgewinn`).
+* **VwGH 2009/13/0154 (ECLI:AT:VWGH:2014:2009130154.X02):** »Maßgeblich für die Zurechnung ist daher das wirtschaftliche Eigentum am einzubringenden Vermögen« (zu § 13 Abs 2: die Zurechnung zum Einbringenden am Stichtag;
   im Modell der Parameter stichtag des Sachverhalts, nicht gerechnet).
-* **VwGH Ra 2025/13/0080 (ECLI:AT:VWGH:2026:RA2025130080.L09, Hinweis auf Stammrechtssatz Ro 2018/15/0002):** „[…] ist aber auch der gemeine Wert eines Betriebs oder Teilbetriebs grundsätzlich als Fortführungswert unter Einschluss von
-  Firmenwertkomponenten zu bestimmen, wobei der Zerschlagungs- oder Liquidationswert die Wertuntergrenze darstellt“ (zum Wert der Gegenleistung; der gemeine Wert ist im Modell ein Parameter).
+* **VwGH Ra 2025/13/0080 (ECLI:AT:VWGH:2026:RA2025130080.L09, Hinweis auf Stammrechtssatz Ro 2018/15/0002):** »[…] ist aber auch der gemeine Wert eines Betriebs oder Teilbetriebs grundsätzlich als Fortführungswert unter Einschluss von
+  Firmenwertkomponenten zu bestimmen, wobei der Zerschlagungs- oder Liquidationswert die Wertuntergrenze darstellt« (zum Wert der Gegenleistung; der gemeine Wert ist im Modell ein Parameter).
 
 ## Befunde
 

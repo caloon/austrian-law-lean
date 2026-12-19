@@ -61,15 +61,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "EStG 1988 §34 Abs4" --gericht Vwgh` (12 Treffer, die ersten zehn
 gesichtet).
-* VwGH 19.2.2025, Ra 2024/13/0110, ECLI:AT:VWGH:2025:RA2024130110.L02: „Diesfalls hat der
+* VwGH 19.2.2025, Ra 2024/13/0110, ECLI:AT:VWGH:2025:RA2024130110.L02: »Diesfalls hat der
   Steuerpflichtige die Wahl, entweder die Freibeträge gemäß § 35 Abs. 3 EStG 1988 oder seine
-  tatsächlichen Aufwendungen (dann ohne Selbstbehalt) geltend zu machen.“ Umgesetzt in
+  tatsächlichen Aufwendungen (dann ohne Selbstbehalt) geltend zu machen.« Umgesetzt in
   `behinderungAbzugCent`. Der Rechtssatz verlangt dafür die amtliche Bescheinigung der Behinderung
   (§ 35 Abs 2); sie ist hier Teil der Annahme „Freibetrag steht zu“.
-* VwGH 18.2.2021, Ra 2019/15/0113, ECLI:AT:VWGH:2021:RA2019150113.L03: „Gemäß § 35 Abs. 1 EStG 1988
+* VwGH 18.2.2021, Ra 2019/15/0113, ECLI:AT:VWGH:2021:RA2019150113.L03: »Gemäß § 35 Abs. 1 EStG 1988
   kann auch der (Ehe-)Partner die behinderungsbedingten Mehraufwendungen geltend machen, sofern entweder
   Anspruch auf den Alleinverdienerabsetzbetrag besteht oder die Einkünfte des (Ehe-)Partners höchstens
-  6.000 Euro jährlich betragen.“ (Nicht modelliert; die Zahl 6 000 Euro steht im Rechtssatz noch als
+  6.000 Euro jährlich betragen.« (Nicht modelliert; die Zahl 6 000 Euro steht im Rechtssatz noch als
   Grenze, der Gesetzestext nennt heute 7 411 Euro.)
 
 ## Befunde

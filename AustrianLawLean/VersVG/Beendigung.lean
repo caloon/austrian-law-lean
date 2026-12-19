@@ -54,10 +54,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Abfrage `ris.py judikatur "VersVG §5c" --gericht Justiz`: keine Treffer (die Fassung gilt erst seit
   1. Oktober 2026).
 * Abfrage `ris.py judikatur "VersVG §8" --gericht Justiz` (34 Treffer, die ersten zehn gesichtet):
-  **RS0130859** (OGH): „Das Unterbleiben der Zurückweisung eines während des noch aufrechten
+  **RS0130859** (OGH): »Das Unterbleiben der Zurückweisung eines während des noch aufrechten
   Versicherungsverhältnisses erklärten „Widerrufs“ einer zuvor wirksam erfolgten Kündigung, ist als
   Zustimmung zu dem darin gelegenen Anbot auf Fortführung des bisherigen Versicherungsverhältnisses
-  anzusehen.“ Das betrifft den Widerruf einer Kündigung und ist nicht modelliert.
+  anzusehen.« Das betrifft den Widerruf einer Kündigung und ist nicht modelliert.
 
 ## Befunde
 

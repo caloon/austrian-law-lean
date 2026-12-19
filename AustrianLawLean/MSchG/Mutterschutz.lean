@@ -70,10 +70,10 @@ Abgefragt am 6. Dezember 2026 beim Gericht `Justiz`: `ris.py judikatur "MuttSchG
 `"MuttSchG §3"` (35 Treffer) und `"MuttSchG §10"` (62 Treffer). Unter dem Kurztitel „MSchG“ liefert das RIS das
 Markenschutzgesetz; die Rechtssätze zum Mutterschutzgesetz stehen unter dem alten Kurztitel „MuttSchG“. Die
 früher hier genannten Abfragen (`"MSchG §10"` u. a.) lieferten nur das Markenschutzgesetz oder nichts.
-* **OGH RS0106549** (10ObS2248/96b, 10ObS2249/96z, 10ObS41/99y): „Die Berechnung der Schutzfrist ist jeweils
+* **OGH RS0106549** (10ObS2248/96b, 10ObS2249/96z, 10ObS41/99y): »Die Berechnung der Schutzfrist ist jeweils
   so vorzunehmen, daß die Verkürzung der Schutzfrist vor der Geburt (§ 3 Abs 1) zu den in § 5 Abs 1 Sätze 1
   und 2 MSchG angeführten Fristen hinzuzurechnen ist, wobei die Höchstdauer nach der Entbindung mit 16
-  Wochen begrenzt ist.“ Danach rechnet `schutzfristNachWochen`.
+  Wochen begrenzt ist.« Danach rechnet `schutzfristNachWochen`.
 * **OGH RS0106550, RS0106548, RS0070615** (Verlängerung nur im Ausmaß der Verkürzung, höchstens 16
   Wochen; Freistellung nach § 3 Abs 3): siehe `MSchG/Schutzfristen`, wo die Rechtssätze im Wortlaut stehen.
 * Zum Kündigungsschutz (§ 10) und zum Entlassungsschutz (§ 12) siehe `MSchG/Entlassungsschutz`; die dort

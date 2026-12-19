@@ -34,9 +34,8 @@ zulässig.“), § 3 Abs 2 („ist die Abgabe auch für diese Benützungen zu en
 Zum K-GGBG keine. Abfragen und Ergebnis stehen im Kopf von `Gemeindegrundbenuetzung` (VwGH, VfGH, Landesverwaltungsgerichte: je 0 Treffer). Die Sätze dieses Moduls sind
 Aussagen über das Modell, keine Rechtsprechungssätze.
 
-**Vergleichbares Landesgesetz (Analogie, nicht übertragen):** VfGH 3. 3. 2007, G152/06 ua (ECLI:AT:VFGH:2007:G152.2006), Rechtssatz zum Tiroler Gebrauchsabgabegesetz idF LGBl 110/2002 (gefunden am 13. 12. 2026 mit
-`ris.py judikatur "Tir GebrauchsabgabeG" --gericht Vfgh`; zum K-GGBG selbst ergibt keine Abfrage etwas): „Die Tiroler Gebrauchsabgabe bemisst sich nach den Entgelten für die von diesen Unternehmen erbrachten Leistungen (somit am Umsatz);
-sie darf 6 v H der Bemessungsgrundlage nicht übersteigen. Eine Gebrauchsabgabe dieses Ausmaßes ist für Unternehmen, bei denen der Gebrauch des öffentlichen Grundes eine erhebliche Rolle spielt, noch verhältnismäßig“; auch die Einbeziehung nicht gemeindeeigener
+**Vergleichbares Landesgesetz (Analogie, nicht übertragen):** VfGH 3. 3. 2007, G152/06 ua (ECLI:AT:VFGH:2007:G152.2006), Rechtssatz zum Tiroler Gebrauchsabgabegesetz idF LGBl 110/2002 (gefunden am 13. 12. 2026 mit `ris.py judikatur "Tir GebrauchsabgabeG" --gericht Vfgh`; zum K-GGBG selbst ergibt keine Abfrage etwas): »Die Tiroler Gebrauchsabgabe bemisst sich nach den Entgelten für die von diesen Unternehmen erbrachten Leistungen (somit am Umsatz);
+sie darf 6 v H der Bemessungsgrundlage nicht übersteigen. Eine Gebrauchsabgabe dieses Ausmaßes ist für Unternehmen, bei denen der Gebrauch des öffentlichen Grundes eine erhebliche Rolle spielt, noch verhältnismäßig«; auch die Einbeziehung nicht gemeindeeigener
 Versorgungsunternehmen verletzte nach dem Leitsatz keine Verfassungsbestimmung. Das zeigt, dass ein Rahmen von 6 v.H. des Umsatzes beim Tiroler Gesetz hielt; es beantwortet keine der offenen Fragen des Moduls `Gemeindegrundbenuetzung` (Pauschale, Bemessungsgrundlage der
 Durchleitung) und sagt nichts zum K-GGBG. Die Sätze unten sind Rechenregeln des Modells, keine Aussage über die Verfassungsmäßigkeit.
 

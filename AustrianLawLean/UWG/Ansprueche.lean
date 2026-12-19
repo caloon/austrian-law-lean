@@ -76,10 +76,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "UWG §7 Abs1" --gericht Justiz --text` (zur Kernnorm § 7):
-* **RS0078856 (OGH, zuletzt 4 Ob 91/24x, 25.2.2025):** „§ 7 Abs 1 UWG gewährt dem durch die Behauptung oder
+* **RS0078856 (OGH, zuletzt 4 Ob 91/24x, 25.2.2025):** »§ 7 Abs 1 UWG gewährt dem durch die Behauptung oder
   Verbreitung herabsetzender Tatsachen Verletzten einen Schadenersatzanspruch, sofern diese Tatsachen
   nicht erweislich wahr sind. Das Gesetz normiert hier eine Verschuldenshaftung mit umgekehrter
-  Beweislast, also gegebenenfalls auch eine Haftung bei gutem Glauben.“ Gleichlautend RS0079042
+  Beweislast, also gegebenenfalls auch eine Haftung bei gutem Glauben.« Gleichlautend RS0079042
   (Stammentscheidung OGH 4 Ob 126/89 vom 5.12.1989, SZ 62/192, `ECLI:AT:OGH0002:1989:0040OB00126.89.1205.000`).
   In beiden Stammentscheidungen folgt der Anspruch allein aus dem gescheiterten Wahrheitsbeweis, ein
   Vorbringen zum Verschulden prüft der OGH nicht: „Da den Beklagten der Wahrheitsbeweis nicht gelungen
@@ -88,22 +88,18 @@ Abfrage `ris.py judikatur "UWG §7 Abs1" --gericht Justiz --text` (zur Kernnorm 
   Wahrheitsbeweis gar nicht angetreten hat, besteht der Schadenersatzanspruch der Klägerin grundsätzlich
   zu Recht.“ (4 Ob 135/90 vom 6.11.1990, `ECLI:AT:OGH0002:1990:0040OB00135.9.1106.000`) Umgesetzt in
   `schadenersatzRechtsprechung` mit dem Parameter `Entlastungsbeweis` (Spannung unten).
-* **RS0079736 (OGH, 4 Ob 1089/93 vom 28.9.1993, zuletzt 6 Ob 262/10p; zu § 7 UWG und § 1330 Abs 2
-  ABGB):** „Der gute Glaube reicht nicht aus, einen Verstoß gegen § 7 UWG auszuschließen. Der Verbreiter
-  einer kreditschädigenden Tatsachenbehauptung muss den Wahrheitsbeweis erbringen.“ Die Stammentscheidung
-  (`ECLI:AT:OGH0002:1993:0040OB01089.93.0928.000`) erging im Provisorialverfahren (Revisionsrekurs, § 528
-  ZPO; die Beklagte hatte die Wahrheit nicht „bescheinigt“), nicht zum Schadenersatz: „Die Beklagte hat
+* **RS0079736 (OGH, 4 Ob 1089/93 vom 28.9.1993, zuletzt 6 Ob 262/10p; zu § 7 UWG und § 1330 Abs 2 ABGB):** »Der gute Glaube reicht nicht aus, einen Verstoß gegen § 7 UWG auszuschließen. Der Verbreiter
+  einer kreditschädigenden Tatsachenbehauptung muss den Wahrheitsbeweis erbringen.« Die Stammentscheidung
+  (`ECLI:AT:OGH0002:1993:0040OB01089.93.0928.000`) erging im Provisorialverfahren (Revisionsrekurs, § 528 ZPO; die Beklagte hatte die Wahrheit nicht „bescheinigt“), nicht zum Schadenersatz: »Die Beklagte hat
   sich nur darauf berufen, daß sie die Aussage […] im guten Glauben auf die Aussage des Geschäftsführers
-  der Klägerin gemacht habe.“
-* **OGH 4 Ob 163/89 vom 20.2.1990** (`ECLI:AT:OGH0002:1990:0040OB00163.89.0220.000`; Klage auf
-  Unterlassung und Urteilsveröffentlichung): „§ 7 UWG setzt kein Verschulden des Beklagten voraus (SZ
+  der Klägerin gemacht habe.«
+* **OGH 4 Ob 163/89 vom 20.2.1990** (`ECLI:AT:OGH0002:1990:0040OB00163.89.0220.000`; Klage auf Unterlassung und Urteilsveröffentlichung): »§ 7 UWG setzt kein Verschulden des Beklagten voraus (SZ
   50/86); es genügt, daß die wahrheitswidrig behauptete Tatsache objektiv geeignet ist, das Unternehmen
   oder den Kredit des Klägers zu schädigen (ÖBl 1984, 102). Den Verbreiter einer zur Schädigung
-  geeigneten Behauptung schützt nur der Wahrheitsbeweis, nicht sein guter Glaube“. Zum Widerruf OGH
-  6 Ob 2334/96w vom 27.2.1997 (`ECLI:AT:OGH0002:1997:0060OB02334.96W.0227.000`, zu § 1330 ABGB): Der
-  Widerrufsanspruch ist „für den Bereich des gewerblichen Rechtsschutzes zufolge des § 15 UWG ein vom
+  geeigneten Behauptung schützt nur der Wahrheitsbeweis, nicht sein guter Glaube«. Zum Widerruf OGH
+  6 Ob 2334/96w vom 27.2.1997 (`ECLI:AT:OGH0002:1997:0060OB02334.96W.0227.000`, zu § 1330 ABGB): Der Widerrufsanspruch ist »für den Bereich des gewerblichen Rechtsschutzes zufolge des § 15 UWG ein vom
   Unterlassungsanspruch umfaßter Beseitigungsanspruch, dort also nicht verschuldensabhängig (SZ
-  63/110).“ Deshalb hat `herabsetzung` für Unterlassung und Widerruf keinen Parameter zum Verschulden.
+  63/110).« Deshalb hat `herabsetzung` für Unterlassung und Widerruf keinen Parameter zum Verschulden.
 * **OGH 4 Ob 320/77 vom 14.6.1977 (SZ 50/86,** `ECLI:AT:OGH0002:1977:0040OB00320.77.0614.000`**):** „Nach
   dieser Gesetzesstelle - welche allerdings entgegen der Meinung des Berufungsgerichtes keineswegs ein
   Verschulden des Beklagten voraussetzt - kann auf Unterlassung, Schadenersatz und Widerruf in Anspruch
@@ -115,37 +111,36 @@ Abfrage `ris.py judikatur "UWG §7 Abs1" --gericht Justiz --text` (zur Kernnorm 
   zum Schadenersatz (RS0079042, RS0078856) folgt dem nicht (Spannung unten).
 * **Was der Entlastungsbeweis enthält (Analogie, keine Entscheidung des OGH gefunden):** Eine
   Entscheidung des OGH, die den Inhalt des Entlastungsbeweises nach § 7 Abs 1 UWG bestimmt, wurde nicht
-  gefunden (RIS-Volltextsuche am 9.12.2026 nach „umgekehrter Beweislast“ mit UWG, nach
-  Verschuldenshaftung mit „7 UWG“ und nach Anhaltspunkte mit „7 UWG“, Schadenersatz und Wahrheit: in den
+  gefunden (RIS-Volltextsuche am 9.12.2026 nach ‚umgekehrter Beweislast‘ mit UWG, nach
+  Verschuldenshaftung mit ‚7 UWG‘ und nach Anhaltspunkte mit „7 UWG“, Schadenersatz und Wahrheit: in den
   gefundenen Entscheidungen des OGH nur die Formel von RS0078856). Zu § 1330 Abs 2 ABGB, wo der Kläger die Unwahrheit
-  und die Erkennbarkeit beweist, sagt **RS0031822** (`ECLI:AT:OGH0002:1971:RS0031822`, 1 Ob 87/71 = SZ
-  44/45, 4 Ob 320/77 u. a.): „Sache des Beklagten ist es dann, zu behaupten, dass ihm dennoch keine grobe
+  und die Erkennbarkeit beweist, sagt **RS0031822** (`ECLI:AT:OGH0002:1971:RS0031822`, 1 Ob 87/71 = SZ 44/45, 4 Ob 320/77 u. a.): »Sache des Beklagten ist es dann, zu behaupten, dass ihm dennoch keine grobe
   Fahrlässigkeit bei Verbreitung der unwahren Tatsachen treffe, und zu beweisen, dass er Anhaltspunkte für
-  die Wahrheit der von ihm verbreiteten Tatsachen hatte.“ Ein Instanzgericht überträgt das auf § 7 UWG:
+  die Wahrheit der von ihm verbreiteten Tatsachen hatte.« Ein Instanzgericht überträgt das auf § 7 UWG:
   OLG Linz 2 R 56/04z vom 29.3.2004 (`ECLI:AT:OLG0459:2004:00200R00056.04Z.0329.000`): „Nach der zu § 7
   Abs 1 UWG ergangenen Rechtsprechung besteht für den Schadenersatzanspruch Verschuldenshaftung mit
   umgekehrter Beweislast (SZ 68/177), dh der Beklagte muss beweisen, dass er wenigstens Anhaltspunkte für
   die Richtigkeit seiner Behauptung hatte und sie daher mit Grund als wahr ansehen konnte (SZ 23/354,
   44/45 uva).“ SZ 23/354 und SZ 44/45 führt OGH 4 Ob 320/77 als Entscheidungen zu § 1330 Abs 2 ABGB an.
   Das Modell lässt offen, was als `Entlastungsbeweis.keinVerschulden` genügt (Issue 27).
-* **RS0079693 (OGH, zuletzt 4 Ob 138/24h u. a.; zu § 7 UWG E1):** „Der Wahrheitsbeweis ist schon dann als
-  erbracht anzusehen, wenn er den Inhalt der Mitteilung im Wesentlichen bestätigt.“ Das Modell kennt nur
+* **RS0079693 (OGH, zuletzt 4 Ob 138/24h u. a.; zu § 7 UWG E1):** »Der Wahrheitsbeweis ist schon dann als
+  erbracht anzusehen, wenn er den Inhalt der Mitteilung im Wesentlichen bestätigt.« Das Modell kennt nur
   die drei Stufen der Wahrheit (`Wahrheit`), nicht diese Abstufung.
 
 Abfrage `ris.py judikatur "UWG §14"`, `"UWG §14 Abs1"` und `"UWG §14 Abs2"` (Justiz). Nur was im
 Wortlaut steht:
-* **RS0037461 (OGH):** „Ein Unterlassungsgebot ist dann zu weit gefasst, wenn der Beklagte damit zu
+* **RS0037461 (OGH):** »Ein Unterlassungsgebot ist dann zu weit gefasst, wenn der Beklagte damit zu
   Unterlassungen verurteilt worden ist, zu denen er bei richtiger Auslegung des materiellen Rechtes nicht
-  verpflichtet wäre.“ Das Modell enthält keine Fassung des Gebots (nicht modelliert).
-* **RS0121489 (OGH,** `ECLI:AT:OGH0002:2006:RS0121489`**, Satz 1):** „Die Klagebefugnis der in § 14 Abs 1 UWG
+  verpflichtet wäre.« Das Modell enthält keine Fassung des Gebots (nicht modelliert).
+* **RS0121489 (OGH,** `ECLI:AT:OGH0002:2006:RS0121489`**, Satz 1):** »Die Klagebefugnis der in § 14 Abs 1 UWG
   genannten Vereinigungen besteht bereits dann, wenn die bloß abstrakte Möglichkeit einer Beeinträchtigung
-  der von der Vereinigung vertretenen Interessen gegeben ist.“
-* **RS0079371 (OGH,** `ECLI:AT:OGH0002:1973:RS0079371`**):** „Keine Klagslegitimation eines Verbandes, wenn
-  ein Wettbewerbsverstoß außerhalb des satzungsgemäß festgelegten Aufgabenbereiches liegt.“
-* **RS0121487 (OGH,** `ECLI:AT:OGH0002:2006:RS0121487`**, Satz 1, Auszug):** „Die Unterlassungsklagen-Richtlinie
+  der von der Vereinigung vertretenen Interessen gegeben ist.«
+* **RS0079371 (OGH,** `ECLI:AT:OGH0002:1973:RS0079371`**):** »Keine Klagslegitimation eines Verbandes, wenn
+  ein Wettbewerbsverstoß außerhalb des satzungsgemäß festgelegten Aufgabenbereiches liegt.«
+* **RS0121487 (OGH,** `ECLI:AT:OGH0002:2006:RS0121487`**, Satz 1, Auszug):** »Die Unterlassungsklagen-Richtlinie
   (innerstaatlich umgesetzt durch § 14 Abs 2 UWG) erweitert nicht etwa die Klagebefugnis der
   Verbraucherverbände des Schadenstaats auf Sachverhalte mit Auslandsberührung […], sondern anerkennt die
-  Klagebefugnis der Verbraucherverbände des Schadensstaats im Handlungsstaat.“
+  Klagebefugnis der Verbraucherverbände des Schadensstaats im Handlungsstaat.«
 
 ## Spannungen
 

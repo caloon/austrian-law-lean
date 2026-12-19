@@ -56,10 +56,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   werden die Werte aller in einem einzigen diebischen Angriff weggenommenen Sachen zusammengerechnet
   (`diebstahl_zusammenrechnung`).
 
-* **OGH RS0092408** (`ECLI:AT:OGH0002:1987:RS0092408`): „Als Gesundheitsschädigung ist jede nicht ganz
+* **OGH RS0092408** (`ECLI:AT:OGH0002:1987:RS0092408`): »Als Gesundheitsschädigung ist jede nicht ganz
   unerhebliche Beeinträchtigung des körperlichen oder seelischen Wohlbefindens einer Person anzusehen,
   wobei das Andauern diese Zustandes nicht mit der Heilungsdauer identisch sein muß. Sie liegt ua auch
-  vor, so lange ein Körperteil einen Gipsverband benötigt.“ Für § 84 Abs 1 und § 88 Abs 2 Z 2 zählt also
+  vor, so lange ein Körperteil einen Gipsverband benötigt.« Für § 84 Abs 1 und § 88 Abs 2 Z 2 zählt also
   die **Dauer der Gesundheitsschädigung oder Berufsunfähigkeit**, nicht die Heilungsdauer; das Feld
   `gesundheitsschaedigungTage` der `Koerperverletzung` (bis 6. 12. 2026 `heilungsdauerTage`) meint genau
   das (siehe `StGB/Koerperverletzung`, `gips_laenger_als_heilung`).

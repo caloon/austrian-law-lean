@@ -33,15 +33,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KSchG §15" --gericht Justiz` (10 Treffer, alle gesichtet, Rechtssätze mit
 Text gelesen).
-* **OGH RS0114187** (`ECLI:AT:OGH0002:2000:RS0114187`): „§ 15 KSchG gilt für Verträge über wiederkehrende
+* **OGH RS0114187** (`ECLI:AT:OGH0002:2000:RS0114187`): »§ 15 KSchG gilt für Verträge über wiederkehrende
   Leistungen von beweglichen körperlichen Sachen, Energie oder wiederholte Werkleistungen eines Unternehmers
   (Wartungsverträge, Serviceverträge, Entsorgungsverträge), wenn der Verbraucher zu wiederholten
-  Geldzahlungen verpflichtet ist.“ Das entspricht dem Parameter `lieferungOderWerkleistung`.
-* **OGH RS0115412** (`ECLI:AT:OGH0002:2001:RS0115412`): „Bei Mischverträgen ist es für die Anwendbarkeit des
+  Geldzahlungen verpflichtet ist.« Das entspricht dem Parameter `lieferungOderWerkleistung`.
+* **OGH RS0115412** (`ECLI:AT:OGH0002:2001:RS0115412`): »Bei Mischverträgen ist es für die Anwendbarkeit des
   § 15 KSchG entscheidend, dass die werkvertraglichen oder kaufvertraglichen Elemente nicht bloß eine
-  untergeordnete Rolle spielen.“ Wann das so ist, bleibt Parameter.
-* **OGH RS0065670** (`ECLI:AT:OGH0002:1981:RS0065670`): Die Umdeutung der verspäteten Kündigung des
-  Verbrauchers nach Abs 4 gestattet „jedenfalls keinen Umkehrschluß“ für Rechtsverhältnisse außerhalb des
+  untergeordnete Rolle spielen.« Wann das so ist, bleibt Parameter.
+* **OGH RS0065670** (`ECLI:AT:OGH0002:1981:RS0065670`): Die Umdeutung der verspäteten Kündigung des Verbrauchers nach Abs 4 gestattet »jedenfalls keinen Umkehrschluß« für Rechtsverhältnisse außerhalb des
   Konsumentenschutzes.
 
 ## Befunde

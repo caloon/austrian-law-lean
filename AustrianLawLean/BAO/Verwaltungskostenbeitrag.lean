@@ -35,11 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen `ris.py judikatur "BAO §118" --gericht Vwgh` (6 Treffer, alle gesichtet; drei davon gehören zu älteren Fassungen mit anderem Inhalt
 und betreffen die Haushaltsliste und die Ermittlung, nicht den Verwaltungskostenbeitrag), `"BAO §118 Abs10"` (3 Treffer) und `"BAO §118 Abs11"` (1 Treffer,
 dieselbe Entscheidung); `--gericht Vfgh`, `Justiz`, `Bvwg`: je 0 Treffer. Alle einschlägigen Treffer sind **ein** Erkenntnis:
-* **VwGH Ro 2024/15/0020, 2. 9. 2026** (Erkenntnis, im RIS seit 8. Oktober 2026; `ECLI:AT:VWGH:2026:RO2024150020.J05`, `…J04`, `…J02`). Rechtssatz J05:
-  „Auf die Erlassung und den Inhalt des jeweiligen Auskunftsbescheides kommt es für die Entstehung und die Höhe des Abgabenanspruches nicht an.“ Weiter: „Damit
-  determiniert § 118 Abs. 11 BAO aber auch abschließend, unter welchen Umständen ein von § 118 Abs. 10 abweichender Verwaltungskostenbeitrag zu leisten ist.“
-  „Der Verwaltungskostenbeitrag differenziert nicht nach dem Inhalt, der Rechtsrichtigkeit oder der konkret entfalteten Bindungswirkung der erteilten Auskunft,
-  sondern es wird allein zwischen meritorischen und nicht-meritorischen Bearbeitungen der Anfrage unterschieden.“ J02: „Leidet der Auskunftsbescheid an
+* **VwGH Ro 2024/15/0020, 2. 9. 2026** (Erkenntnis, im RIS seit 8. Oktober 2026; `ECLI:AT:VWGH:2026:RO2024150020.J05`, `…J04`, `…J02`). Rechtssatz J05: »Auf die Erlassung und den Inhalt des jeweiligen Auskunftsbescheides kommt es für die Entstehung und die Höhe des Abgabenanspruches nicht an.« Weiter: »Damit determiniert § 118 Abs. 11 BAO aber auch abschließend, unter welchen Umständen ein von § 118 Abs. 10 abweichender Verwaltungskostenbeitrag zu leisten ist.« »Der Verwaltungskostenbeitrag differenziert nicht nach dem Inhalt, der Rechtsrichtigkeit oder der konkret entfalteten Bindungswirkung der erteilten Auskunft,
+  sondern es wird allein zwischen meritorischen und nicht-meritorischen Bearbeitungen der Anfrage unterschieden.« J02: „Leidet der Auskunftsbescheid an
   inhaltlichen Mängeln, sind diese im Beschwerdeweg zu relevieren.“ Das Modell bildet das ab: `Erledigung.sachlich` trägt ein Merkmal „mit Mängeln“, das
   den Betrag nicht ändert (`maengel_aendern_nichts`). Die Entscheidung ist die einzige und neu (siehe Lesart 3); siehe `AustrianLawLean.Praxisfaelle.VerwaltungskostenbeitragMaengel`.
 

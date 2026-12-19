@@ -45,10 +45,10 @@ Zitate:
 Abgefragt: `ris.py judikatur "MRG §16 Abs8"` und `"MRG §16"` (Justiz). Zum neuen Mieten-
 Wertsicherungsgesetz gibt es im RIS noch keine Rechtssätze (Abfragen `MieWeG §1` und
 `Mieten-WertsicherungsG §1`: 0 Treffer).
-* **OGH RS0135378** (`ECLI:AT:OGH0002:2025:RS0135378`): „Der Außerstreitrichter hat in einem Verfahren
+* **OGH RS0135378** (`ECLI:AT:OGH0002:2025:RS0135378`): »Der Außerstreitrichter hat in einem Verfahren
   nach § 37 Abs 1 Z 8 MRG, in dem der aufgrund einer Wertsicherungsvereinbarung erhöhte Mietzins
   Gegenstand ist, als Vorfrage zwar zu prüfen, ob eine Wertsicherungsvereinbarung (im Sinn des § 16 Abs 9
-  MRG) vorliegt.“ Als Hauptfrage ist zu klären, ob der erhöhte Hauptmietzins den zwingenden
+  MRG) vorliegt.« Als Hauptfrage ist zu klären, ob der erhöhte Hauptmietzins den zwingenden
   Bestimmungen über die Mietzinsbildung entspricht (so der Rechtssatz weiter).
 
 ## Befunde

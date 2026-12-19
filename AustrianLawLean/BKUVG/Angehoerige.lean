@@ -30,7 +30,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "B-KUVG §56" --gericht Justiz` (3 Treffer; beim VwGH 0 Treffer).
-* **OGH RS0086022 (ECLI:AT:OGH0002:1990:RS0086022):** „Das B-KUVG räumt den Angehörigen eines Versicherten durchgehend einen eigenen Anspruch auf Leistungen der Krankenversicherung ein.“ Das Modell prüft deshalb die
+* **OGH RS0086022 (ECLI:AT:OGH0002:1990:RS0086022):** »Das B-KUVG räumt den Angehörigen eines Versicherten durchgehend einen eigenen Anspruch auf Leistungen der Krankenversicherung ein.« Das Modell prüft deshalb die
   Voraussetzungen in der Person des Angehörigen (`anspruch`), nicht beim Versicherten.
 * **OGH RS0134061 (10 ObS 3/22x):** betrifft den Vorrang des Anspruchs des Angehörigen bei Konkurrenz mit einem eigenständigen Sachleistungsanspruch in einem anderen Mitgliedstaat (Unionsrecht); nicht modelliert.
 

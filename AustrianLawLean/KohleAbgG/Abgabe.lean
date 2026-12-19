@@ -41,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KohleAbgG §1"` und `"KohleAbgG"` (Vwgh): je 0 Treffer, die Bezeichnung im RIS ist offenbar eine andere;
-daher eine Volltextsuche (OGD-Schnittstelle, Rechtssätze des VwGH) nach „Kohleabgabegesetz“: keine Entscheidung zu Steuergegenstand,
+daher eine Volltextsuche (OGD-Schnittstelle, Rechtssätze des VwGH) nach ‚Kohleabgabegesetz‘: keine Entscheidung zu Steuergegenstand,
 Satz oder Befreiungen, soweit gefunden. Alles Weitere ist Wortlaut.
 
 ## Befunde

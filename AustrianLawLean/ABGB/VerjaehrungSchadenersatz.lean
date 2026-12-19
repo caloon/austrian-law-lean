@@ -31,48 +31,41 @@ Zitate:
 
 Abgefragt: `ris.py judikatur "ABGB §1489"` und `"ABGB §1494"` beim OGH (Justiz); die Entscheidungstexte
 wurden im RIS selbst gelesen.
-* **RS0034951** (Norm § 1489 II B, D): „Die Verjährungsfrist des § 1489 ABGB beginnt mit dem Zeitpunkte zu
+* **RS0034951** (Norm § 1489 II B, D): »Die Verjährungsfrist des § 1489 ABGB beginnt mit dem Zeitpunkte zu
   laufen, in dem dem Geschädigten sowohl der Schaden und die Person des Schädigers als auch die
-  Schadensursache bekannt geworden ist.“ Das präzisiert die „Kenntnis“ des Wortlauts (der Sachverhalt, der
+  Schadensursache bekannt geworden ist.« Das präzisiert die „Kenntnis“ des Wortlauts (der Sachverhalt, der
   den Anspruch begründet, gehört dazu: RS0034524 unten, Kausalzusammenhang RS0034366); es ist die enge Lesart
   (nur Schaden und Schädiger), die dahinter zurückbleibt. Keine Spannung; die fiktive Kenntnis bei Erkundigung
   steht unter `## Spannungen`.
-* **RS0034524**: „Die Kenntnis des Sachverhaltes, der den Grund des Entschädigungsanspruches darstellt,
+* **RS0034524**: »Die Kenntnis des Sachverhaltes, der den Grund des Entschädigungsanspruches darstellt,
   beginnt erst, wenn dem Beschädigten der Sachverhalt soweit bekannt wurde, dass er eine Klage mit
-  Aussicht auf Erfolg anstellen hätte können.“
-* **RS0034327** (Erkundigungsobliegenheit): „Wenn der Geschädigte die für die erfolgversprechende
+  Aussicht auf Erfolg anstellen hätte können.«
+* **RS0034327** (Erkundigungsobliegenheit): »Wenn der Geschädigte die für die erfolgversprechende
   Anspruchsverfolgung notwendigen Voraussetzungen ohne nennenswerte Mühe in Erfahrung bringen kann, gilt
   die Kenntnisnahme schon als in dem Zeitpunkt erlangt, in welchem sie ihm bei angemessener Erkundigung
   zuteil geworden wäre. Dabei ist auf die Umstände des konkreten Falles abzustellen. Die
-  Erkundigungspflicht des Geschädigten darf nicht überspannt werden.“ Entscheidungstext **OGH 1 Ob 535/90,
-  4. April 1990**: „Nur wenn der Geschädigte diese für die erfolgversprechende Anspruchsverfolgung
-  notwendige Voraussetzungen ohne nennenswerte Mühe in Erfahrung bringen könnte, gilt die Kenntnisnahme
-  schon als in dem Zeitpunkt erlangt, in welchem sie den Berechtigten bei angemessener Erkundigung
-  zuteil geworden wäre“. Ob die Erkundigung „ohne nennenswerte Mühe“ möglich war, ist Wertung: im Modell
-  der Parameter `Wissen.beiErkundigung`. **RS0113916**: „Bei der Frage des Ausmaßes der Erkundungspflicht des
+  Erkundigungspflicht des Geschädigten darf nicht überspannt werden.« Entscheidungstext **OGH 1 Ob 535/90,
+  4. April 1990**: „Nur wenn der Geschädigte diese für die erfolgversprechende Anspruchsverfolgung notwendige Voraussetzungen ohne nennenswerte Mühe in Erfahrung bringen könnte, gilt die Kenntnisnahme schon als in dem Zeitpunkt erlangt, in welchem sie den Berechtigten bei angemessener Erkundigung zuteil geworden wäre“. Ob die Erkundigung »ohne nennenswerte Mühe« möglich war, ist Wertung: im Modell
+  der Parameter `Wissen.beiErkundigung`. **RS0113916**: »Bei der Frage des Ausmaßes der Erkundungspflicht des
   Geschädigten über den die Verjährungsfrist auslösenden Sachverhalt kommt es immer auf die Umstände des
-  Einzelfalles an“.
-* **RS0083144** (Verstärkter Senat **OGH 1 Ob 621/95, 19. Dezember 1995**): „Die kurze Verjährung von
+  Einzelfalles an«.
+* **RS0083144** (Verstärkter Senat **OGH 1 Ob 621/95, 19. Dezember 1995**): »Die kurze Verjährung von
   Ersatzansprüchen (§ 1489 erster Satz ABGB) beginnt nicht vor dem tatsächlichen Eintritt des Schadens zu
-  laufen.“ Im Modell: Kenntnis nie vor `schadenseintritt`.
-* **RS0034502**: „Der Beginn des Ablaufs der dreißigjährigen Verjährungsfrist ist unabhängig davon, wann der
-  Schaden selbst eingetreten ist sowie ob und wann der Geschädigte davon Kenntnis erlangt hat.“ Dazu
-  **RS0133416** (Entscheidungstext **OGH 4 Ob 178/20k, 26. November 2020**, Verstärkung der ständigen
-  Rechtsprechung): „Auf den Zeitpunkt des Schadenseintritts kommt es nicht an. Mit Ablauf dieser langen,
-  objektiven Verjährungsfrist ist der späteste Zeitpunkt für die Geltendmachung des Ersatzanspruchs
-  verstrichen.“ Aus dem Entscheidungstext (Randzahl 16): „Daraus, dass diese Bestimmung die
+  laufen.« Im Modell: Kenntnis nie vor `schadenseintritt`.
+* **RS0034502**: »Der Beginn des Ablaufs der dreißigjährigen Verjährungsfrist ist unabhängig davon, wann der
+  Schaden selbst eingetreten ist sowie ob und wann der Geschädigte davon Kenntnis erlangt hat.« Dazu
+  **RS0133416** (Entscheidungstext **OGH 4 Ob 178/20k, 26. November 2020**, Verstärkung der ständigen Rechtsprechung): »Auf den Zeitpunkt des Schadenseintritts kommt es nicht an. Mit Ablauf dieser langen, objektiven Verjährungsfrist ist der späteste Zeitpunkt für die Geltendmachung des Ersatzanspruchs verstrichen.« Aus dem Entscheidungstext (Randzahl 16) (`ECLI:AT:OGH0002:2022:E130533`): »Daraus, dass diese Bestimmung die
   Schadensverursachung als Anknüpfungspunkt wählt, folgt gleichzeitig, dass die 30-jährige
-  Verjährungsfrist mit der schadensverursachenden Handlung zu laufen beginnt.“ Das stützt sich nach dem
+  Verjährungsfrist mit der schadensverursachenden Handlung zu laufen beginnt.« Das stützt sich nach dem
   Gericht schon auf den Wortlaut; deshalb keine Spannung.
-* **RS0034432**: „Verjährung von Ansprüchen aus einer oder mehreren gerichtlichen strafbaren Handlungen,
+* **RS0034432**: »Verjährung von Ansprüchen aus einer oder mehreren gerichtlichen strafbaren Handlungen,
   die nur vorsätzlich begangen werden können und mit mehr als einjähriger Freiheitsstrafe bedroht sind,
-  erst in dreißig Jahren, ohne daß hiezu eine strafgerichtliche Verurteilung erforderlich wäre.“
-* **RS0034456**: „Für den Beginn der Verjährungsfrist ist der Beklagte beweispflichtig.“ **RS0034647**:
-  „Wer sich auf eine Hemmung der Verjährung beruft, muss auch nachweisen, dass zufolge eines konkreten
-  Sachverhaltes eine solche Hemmung eingetreten ist.“ (Beweislast, im Modell nicht abgebildet.)
-* **RS0126098** (Norm § 1494): „Im Fall der Ablaufhemmung kann ein Recht unabhängig von bereits
+  erst in dreißig Jahren, ohne daß hiezu eine strafgerichtliche Verurteilung erforderlich wäre.«
+* **RS0034456**: »Für den Beginn der Verjährungsfrist ist der Beklagte beweispflichtig.« **RS0034647**: »Wer sich auf eine Hemmung der Verjährung beruft, muss auch nachweisen, dass zufolge eines konkreten
+  Sachverhaltes eine solche Hemmung eingetreten ist.« (Beweislast, im Modell nicht abgebildet.)
+* **RS0126098** (Norm § 1494): »Im Fall der Ablaufhemmung kann ein Recht unabhängig von bereits
   verstrichenen Fristen nicht vor Ablauf eines bestimmten Zeitraums nach Wegfall des Hindernisses
-  verjähren.“ **RS0122386** beschreibt § 1494 noch nach der Fassung vor 1. Juli 2018 („Satz 1“ und „Satz 2“);
+  verjähren.« **RS0122386** beschreibt § 1494 noch nach der Fassung vor 1. Juli 2018 („Satz 1“ und „Satz 2“);
   die Unterscheidung zwischen Beginnhemmung und Ablaufhemmung gilt auch in Abs 2 und 3 der heutigen Fassung.
 
 ## Spannungen

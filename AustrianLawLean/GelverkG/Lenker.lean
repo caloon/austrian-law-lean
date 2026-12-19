@@ -33,10 +33,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GelVerkG 1996 §14a" --gericht Vwgh` (0 Treffer), `… §14c` (2 Treffer, beide Ra 2016/03/0063), `… §18c` und `… §18d` (je 0 Treffer). Zu § 14c Abs 2 sagt **VwGH Ra 2016/03/0063**
-(ECLI:AT:VWGH:2017:RA2016030063.L09): „§ 14c Abs 2 zweiter Satz GelverkG 1996, § 19b Abs 2 zweiter Satz GütbefG 1995 und § 44c Abs 2 zweiter Satz KflG 1999 iVm § 13 Grundqualifikations- WeiterbildungsV
+(ECLI:AT:VWGH:2017:RA2016030063.L09): »§ 14c Abs 2 zweiter Satz GelverkG 1996, § 19b Abs 2 zweiter Satz GütbefG 1995 und § 44c Abs 2 zweiter Satz KflG 1999 iVm § 13 Grundqualifikations- WeiterbildungsV
 Berufskraftfahrer 2008 dürfen daher nicht so ausgelegt werden, dass die Ermächtigung einer Ausbildungsstätte zur Weiterbildung von Berufskraftfahrern schon dann widerrufen werden dürfte, wenn die betreffende
 Ausbildungsstätte das in § 13 Abs 2 Z 5 Grundqualifikations-WeiterbildungsV Berufskraftfahrer 2008 geforderte Qualitätssicherungssystem zur Gewährleistung der Vermittlung der Inhalte und zur Erreichung der Ziele der
-Weiterbildung nicht hinreichend nachweisen kann.“ Das Modell übernimmt das in `widerrufZulaessig`. Zum Fahrerqualifizierungsnachweis und zur Arbeitszeit wurde keine Rechtsprechung gefunden.
+Weiterbildung nicht hinreichend nachweisen kann.« Das Modell übernimmt das in `widerrufZulaessig`. Zum Fahrerqualifizierungsnachweis und zur Arbeitszeit wurde keine Rechtsprechung gefunden.
 
 ## Annahmen (Lesart)
 

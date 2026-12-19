@@ -44,22 +44,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "GGG §26a" --gericht Vwgh` (32 Treffer) und `"GGG §26a Abs2"`. Alle Rechtssätze
 zu Abs 2 betreffen die Fassung vor BGBl. I Nr. 61/2022 („idF 2013/I/001“).
-* **VwGH Ra 2024/16/0006 vom 29. 7. 2025** (ECLI:AT:VWGH:2025:RA2024160006.L01, Stammrechtssatz): Die
-  Ermäßigung nach § 26a Abs 2 (in der Fassung vor BGBl. I Nr. 61/2022) in Verbindung mit § 7 GGV 2014
-  setzt voraus, dass sie „eingangs der Eingabe, bei Einbringung im ERV in der Eingabe an leicht auffindbarer
-  Stelle, unter Hinweis entweder auf § 26a Abs. 1 Z 1 GGG 1984 oder auf § 26a Abs. 1 Z 2 GGG 1984 und unter
-  Bezifferung der ermäßigten Bemessungsgrundlage in Anspruch zu nehmen“ ist. „Dies gilt auch bei einer
-  vorgenommenen Selbstberechnung der Eintragungsgebühr“.
-* **VwGH Ra 2024/16/0006** (ECLI:AT:VWGH:2025:RA2024160006.L05): „Die Inanspruchnahme der Ermäßigung nach § 26a
-  Abs. 2 GGG erst in der Vorstellung ist verspätet (VwGH 26.5.2021, Ra 2021/16/0023).“
-* **VwGH Ra 2025/16/0085 vom 17. 11. 2025** (ECLI:AT:VWGH:2025:RA2025160085.L02): „Die bloße ziffernmäßige
+* **VwGH Ra 2024/16/0006 vom 29. 7. 2025** (ECLI:AT:VWGH:2025:RA2024160006.L01, Stammrechtssatz): Die Ermäßigung nach § 26a Abs 2 (in der Fassung vor BGBl. I Nr. 61/2022) in Verbindung mit § 7 GGV 2014 setzt voraus, dass sie »eingangs der Eingabe, bei Einbringung im ERV in der Eingabe an leicht auffindbarer Stelle, unter Hinweis entweder auf § 26a Abs. 1 Z 1 GGG 1984 oder auf § 26a Abs. 1 Z 2 GGG 1984 und unter Bezifferung der ermäßigten Bemessungsgrundlage in Anspruch zu nehmen« ist. »Dies gilt auch bei einer
+  vorgenommenen Selbstberechnung der Eintragungsgebühr«.
+* **VwGH Ra 2024/16/0006** (ECLI:AT:VWGH:2025:RA2024160006.L05): »Die Inanspruchnahme der Ermäßigung nach § 26a
+  Abs. 2 GGG erst in der Vorstellung ist verspätet (VwGH 26.5.2021, Ra 2021/16/0023).«
+* **VwGH Ra 2025/16/0085 vom 17. 11. 2025** (ECLI:AT:VWGH:2025:RA2025160085.L02): »Die bloße ziffernmäßige
   Anführung der (ermäßigten) Bemessungsgrundlage im Grundbuchsgesuch genügt den Anforderungen des § 26a Abs. 2
-  GGG nicht.“
-* **VwGH Ra 2025/16/0085** (ECLI:AT:VWGH:2025:RA2025160085.L04, ebenso Ra 2026/16/0026 vom 22. 6. 2026, L02): „Bei
+  GGG nicht.«
+* **VwGH Ra 2025/16/0085** (ECLI:AT:VWGH:2025:RA2025160085.L04, ebenso Ra 2026/16/0026 vom 22. 6. 2026, L02): »Bei
   der fehlenden Inanspruchnahme der Gebührenermäßigung nach § 26a Abs. 2 GGG eingangs der Eingabe handelt
-  es sich um keinen verbesserungsfähigen Mangel iSd § 13 Abs. 3 AVG.“
-* **VwGH Ra 2025/16/0085** (ECLI:AT:VWGH:2025:RA2025160085.L01): „Die Gebührenpflicht knüpft bewusst an formale
-  äußere Tatbestände an.“
+  es sich um keinen verbesserungsfähigen Mangel iSd § 13 Abs. 3 AVG.«
+* **VwGH Ra 2025/16/0085** (ECLI:AT:VWGH:2025:RA2025160085.L01): »Die Gebührenpflicht knüpft bewusst an formale
+  äußere Tatbestände an.«
 * Zum Erwerb durch Einantwortung und zur Erwerbskette (VwGH Ro 2015/16/0036, Ro 2018/16/0019) und zur
   GGG-Richtlinie TP 9 (Erlass) siehe `GGG/Eintragungsgebuehr`; das Modell übernimmt `Verhaeltnis` und
   `beguenstigt` von dort.

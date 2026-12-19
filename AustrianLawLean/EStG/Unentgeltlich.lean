@@ -29,50 +29,38 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen `ris.py judikatur "EStG 1988 §30 Abs1"` und `"EStG 1988 §6 Z9"` beim `Vwgh`:
-* **VwGH Ra 2022/13/0086 (ECLI:AT:VWGH:2024:RA2022130086.L03):** Die Altvermögenseigenschaft eines
-  Grundstücks ist grundstücksbezogen zu sehen, weil die Beurteilung „unter Einbeziehung der Umstände des
+* **VwGH Ra 2022/13/0086 (ECLI:AT:VWGH:2024:RA2022130086.L03):** Die Altvermögenseigenschaft eines Grundstücks ist grundstücksbezogen zu sehen, weil die Beurteilung »unter Einbeziehung der Umstände des
   Rechtsvorgängers zu beurteilen ist und unentgeltliche Übertragungsvorgänge zwischen der erstmaligen
   entgeltlichen Anschaffung und der Veräußerung unbeachtlich sind. Bei unentgeltlicher Übertragung
-  übernimmt der Rechtsnachfolger daher die Altvermögenseigenschaft des Grundstückes.“ Das trägt
+  übernimmt der Rechtsnachfolger daher die Altvermögenseigenschaft des Grundstückes.« Das trägt
   `erbe_wie_vorgaenger` und `kette_egal`.
 * **VwGH Ro 2016/15/0013 vom 18. 10. 2018 (ECLI:AT:VWGH:2018:RO2016150013.J01, Entscheidungstext
-  `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vwgh&Dokumentnummer=JWT_2016150013_20181018J00`, Rn 18
-  und 20; derselbe Rechtssatz in Ra 2019/15/0146 vom 14. 9. 2020):** Rn 18: „Bis zu diesem Zeitpunkt löste die
-  Veräußerung von im Privatvermögen gehaltenen Grundstücken nur dann eine Steuerpflicht aus, wenn der
-  Zeitraum zwischen Anschaffung und Veräußerung nicht mehr als zehn Jahre betrug. Für Grundstücke, bei denen
-  innerhalb von zehn Jahren nach ihrer Anschaffung Herstellungsaufwendungen in Teilbeträgen gemäß § 28
-  Abs. 3 EStG 1988 abgesetzt wurden, verlängerte sich die Frist auf 15 Jahre“; Rn 20: „Ein Grundstück gilt
+  `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vwgh&Dokumentnummer=JWT_2016150013_20181018J00`, Rn 18 und 20; derselbe Rechtssatz in Ra 2019/15/0146 vom 14. 9. 2020):** Rn 18: »Bis zu diesem Zeitpunkt löste die Veräußerung von im Privatvermögen gehaltenen Grundstücken nur dann eine Steuerpflicht aus, wenn der Zeitraum zwischen Anschaffung und Veräußerung nicht mehr als zehn Jahre betrug. Für Grundstücke, bei denen innerhalb von zehn Jahren nach ihrer Anschaffung Herstellungsaufwendungen in Teilbeträgen gemäß § 28 Abs. 3 EStG 1988 abgesetzt wurden, verlängerte sich die Frist auf 15 Jahre«; Rn 20: »Ein Grundstück gilt
   als „am 31. März 2012 nicht steuerverfangen“ iSd § 30 Abs. 4 EStG 1988, wenn an diesem Tag die
-  Spekulationsfrist iSd § 30 Abs. 1 Z 1 lit. a EStG 1988 idF vor dem 1. StabG 2012 abgelaufen war“. Der
+  Spekulationsfrist iSd § 30 Abs. 1 Z 1 lit. a EStG 1988 idF vor dem 1. StabG 2012 abgelaufen war«. Der
   VwGH setzt die Steuerverfangenheit also mit dem Ablauf der Spekulationsfrist der lit a gleich, und
   beschreibt diese Frist mit zehn und, bei verteilten Herstellungsaufwendungen, 15 Jahren
   (`steuerverfangenAltesRecht`). Entschieden war ein Grundstück von 2006 ohne Verlängerung.
 * **VfGH G 3/2017 vom 3. 3. 2017 (VfSlg 20136, ECLI:AT:VFGH:2017:G3.2017, Leitsatz-Dokument
-  `JFR_20170303_17G00003_01`, Entscheidungstext `JFT_20170303_17G00003_00`, Rn 4.3 des dort
-  wiedergegebenen Prüfungsbeschlusses):** Der Fall mit der 15-Jahres-Verlängerung. „Auf Antrag des
+  `JFR_20170303_17G00003_01`, Entscheidungstext `JFT_20170303_17G00003_00`, Rn 4.3 des dort wiedergegebenen Prüfungsbeschlusses):** Der Fall mit der 15-Jahres-Verlängerung. »Auf Antrag des
   Beschwerdeführers wurden für die mit Kaufvertrag vom 10. Mai 2001 bzw. vom 26. Juni 2002 erworbenen
   Grundstücksteile Herstellungsaufwendungen in Teilbeträgen gemäß §28 Abs3 EStG 1988 abgesetzt, wodurch
-  sich die Spekulationsfrist gemäß §30 Abs1 Z1 lita zweiter Satz EStG 1988 von zehn auf fünfzehn Jahre
-  verlängerte. Nach der bis zum 31. März 2012 geltenden Rechtslage wäre eine steuerfreie Veräußerung der in
-  Rede stehenden Liegenschaft daher frühestens im Jahr 2016 möglich gewesen. Da die Grundstücksteile zum
-  Stichtag somit noch steuerverfangen waren, gelten diese […] als Neuvermögen“. Rechtssatz: Kein Verstoß
-  gegen den Vertrauensschutz, „auch für jene Fälle, in denen der Steuerpflichtige nach Anschaffung der
+  sich die Spekulationsfrist gemäß §30 Abs1 Z1 lita zweiter Satz EStG 1988 von zehn auf fünfzehn Jahre verlängerte. Nach der bis zum 31. März 2012 geltenden Rechtslage wäre eine steuerfreie Veräußerung der in Rede stehenden Liegenschaft daher frühestens im Jahr 2016 möglich gewesen. Da die Grundstücksteile zum Stichtag somit noch steuerverfangen waren, gelten diese […] als Neuvermögen«. Rechtssatz: Kein Verstoß gegen den Vertrauensschutz, »auch für jene Fälle, in denen der Steuerpflichtige nach Anschaffung der
   Liegenschaft Herstellungsaufwendungen getätigt hat, die gemäß §28 Abs3 EStG 1988 über seinen Antrag
-  gleichmäßig auf fünfzehn Jahre verteilt worden sind“; die „verlängerte“ Steuerverfangenheit sei „nicht
+  gleichmäßig auf fünfzehn Jahre verteilt worden sind«; die „verlängerte“ Steuerverfangenheit sei „nicht
   unsachlich“ (beides im Rechtssatz). Am Modell: `verlaengerung_vfgh_fall`.
-* **Anknüpfung der Frist (Anschaffungstag):** VwGH Ro 2019/15/0177 vom 24. 10. 2019 (`JWR_2019150177_20191024J01`): „Für die Berechnung der Spekulationsfrist ist daher
+* **Anknüpfung der Frist (Anschaffungstag):** VwGH Ro 2019/15/0177 vom 24. 10. 2019 (`JWR_2019150177_20191024J01`): »Für die Berechnung der Spekulationsfrist ist daher
   der Zeitpunkt des Zustandekommens dieser schuldrechtlichen Rechtsgeschäfte - insbesondere Kaufverträge -
-  maßgeblich.“ (ebenso VwGH Ra 2018/13/0052 vom 23. 1. 2019, `JWR_2018130052_20190123L06`; VwGH
-  2010/15/0079 vom 25. 4. 2013, `JWR_2010150079_20130425X03`: „nicht das Verfügungsgeschäft, sondern das
-  Verpflichtungsgeschäft maßgebend“). Maßgebend ist also der Tag des Kaufvertrags, nicht der der
+  maßgeblich.« (ebenso VwGH Ra 2018/13/0052 vom 23. 1. 2019, `JWR_2018130052_20190123L06`; VwGH
+  2010/15/0079 vom 25. 4. 2013, `JWR_2010150079_20130425X03`: »nicht das Verfügungsgeschäft, sondern das
+  Verpflichtungsgeschäft maßgebend«). Maßgebend ist also der Tag des Kaufvertrags, nicht der der
   Grundbuchseintragung.
 * **VwGH Ra 2019/15/0052 (ECLI:AT:VWGH:2021:RA2019150052.L03):** Ein unentgeltlicher Erwerb ist nicht nur
   bei einer reinen, sondern auch bei einer gemischten Schenkung anzunehmen (subjektives Element des
   Bereichernwollens, bei nahen Angehörigen im Zweifel vermutet). Das Modell nimmt die Unentgeltlichkeit
   als Parameter.
-* **VwGH Ra 2019/15/0052 (ECLI:AT:VWGH:2021:RA2019150052.L04):** Bei unentgeltlicher Betriebsübergabe führt
-  der Rechtsnachfolger nach § 6 Z 9 lit a die Buchwerte fort und übernimmt „mit den Buchwerten die aus
-  diesen stillen Reserven resultierende Nachversteuerungslatenz“; die Behaltefrist des Rechtsvorgängers
+* **VwGH Ra 2019/15/0052 (ECLI:AT:VWGH:2021:RA2019150052.L04):** Bei unentgeltlicher Betriebsübergabe führt der Rechtsnachfolger nach § 6 Z 9 lit a die Buchwerte fort und übernimmt »mit den Buchwerten die aus
+  diesen stillen Reserven resultierende Nachversteuerungslatenz«; die Behaltefrist des Rechtsvorgängers
   läuft weiter (nicht modelliert).
 
 ## Befunde

@@ -71,8 +71,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **OGH RS0134379** (2Ob25/23z; 3Ob34/23f, `ECLI:AT:OGH0002:2023:RS0134379`): „Die Mitgliederversammlung
-  eines Vereins kann in den Statuten nicht als Schlichtungseinrichtung iSd § 8 VerG vorgesehen werden.“
+* **OGH RS0134379** (2Ob25/23z; 3Ob34/23f, `ECLI:AT:OGH0002:2023:RS0134379`): »Die Mitgliederversammlung
+  eines Vereins kann in den Statuten nicht als Schlichtungseinrichtung iSd § 8 VerG vorgesehen werden.«
   Als Satz: `mv_als_schlichtung_nie_zulaessig`.
 * **OGH RS0094154** (9Ob501/96; 3Ob34/23f u. a., `ECLI:AT:OGH0002:1996:RS0094154`): Eine gegen die
   Grundsätze des fair trial nach Art 6 EMRK verstoßende Regelung über die Besetzung der

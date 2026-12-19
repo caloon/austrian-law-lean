@@ -29,7 +29,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Zum Volksgruppengesetz im Allgemeinen: `ris.py judikatur "VolksgruppenG §13" --gericht Vfgh` (3 Treffer) und `"VolksgruppenG §12"` (6 Treffer), siehe `VoGrG.Amtssprache` und `VoGrG.Topographie`. Zu den hier modellierten Normen (§§ 1, 2, 4, 9, 9a) ist **keine** Entscheidung gelesen:
-Insbesondere zur neuen Fassung ab 30. 7. 2026 gibt es keine gelesene Rechtsprechung. **VfGH B1085/07** (12. 6. 2008) nennt in anderem Zusammenhang „heute Minderheiten und deren Rechte“ (zu Art 19 StGG, siehe `StGG.Volksstaemme`); für den Volksgruppenbegriff des § 1 trägt das nichts.
+Insbesondere zur neuen Fassung ab 30. 7. 2026 gibt es keine gelesene Rechtsprechung. **VfGH B1085/07** (12. 6. 2008) nennt in anderem Zusammenhang »heute Minderheiten und deren Rechte« (zu Art 19 StGG, siehe `StGG.Volksstaemme`); für den Volksgruppenbegriff des § 1 trägt das nichts.
 
 ## Modell
 

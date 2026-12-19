@@ -28,24 +28,21 @@ Alle Zitate sind aus dem RIS gelesen (Abfrage `ris.py judikatur "StGG Art14" --g
 dieser Liste und nicht in der Liste zu `RelKEG`, sondern kam über eine Volltextsuche: `ris.py judikatur --suchworte "religionsmündigen
 Kindern Religionsfrage gesetzliche Vertretung"`).
 
-* **Negative Religionsfreiheit, Zwang zu religiösen Handlungen.** VfGH B1168/2012 (27. 11. 2013, ECLI:AT:VFGH:2013:B1168.2012):
-  „Art9 EMRK und Art14 StGG schützen nicht nur die (aktive) Religionsausübung, sondern umfassen auch das Recht, keiner Religion
-  anzugehören und insbesondere nicht zu religiösen Handlungen bzw zur Teilnahme an diesen gezwungen zu werden.“ Ebenso VfGH G287/09
-  (9. 3. 2011, ECLI:AT:VFGH:2011:G287.2009): „Nicht nur (aktive) Religionsausübung durch Art9 EMRK und Art14 StGG geschützt, sondern
-  auch Schutz vor Zwang zu religiösen Handlungen bzw zur Teilnahme an diesen.“
-* **Zusammenspiel mit Art 9 Abs 2 EMRK.** VfGH G287/09: „Ergänzung des Art14 StGG durch Art63 Abs2 StV St Germain; harmonisierende
+* **Negative Religionsfreiheit, Zwang zu religiösen Handlungen.** VfGH B1168/2012 (27. 11. 2013, ECLI:AT:VFGH:2013:B1168.2012): »Art9 EMRK und Art14 StGG schützen nicht nur die (aktive) Religionsausübung, sondern umfassen auch das Recht, keiner Religion
+  anzugehören und insbesondere nicht zu religiösen Handlungen bzw zur Teilnahme an diesen gezwungen zu werden.« Ebenso VfGH G287/09
+  (9. 3. 2011, ECLI:AT:VFGH:2011:G287.2009): »Nicht nur (aktive) Religionsausübung durch Art9 EMRK und Art14 StGG geschützt, sondern
+  auch Schutz vor Zwang zu religiösen Handlungen bzw zur Teilnahme an diesen.«
+* **Zusammenspiel mit Art 9 Abs 2 EMRK.** VfGH G287/09: »Ergänzung des Art14 StGG durch Art63 Abs2 StV St Germain; harmonisierende
   Interpretation von Art9 Abs2 EMRK (materieller Gesetzesvorbehalt) und Art63 Abs2 StV St Germain; Konkretisierung des letzteren durch
-  Art9 Abs2 EMRK“. Das „letztere“ ist Art 63 Abs 2 StV St Germain, nicht Art 14 StGG.
-* **Nur religiöse Fragen (ältere Rechtssätze).** VfGH B460/86 (28. 11. 1986, ECLI:AT:VFGH:1986:B460.1986): „das Recht auf Glaubens- und
-  Gewissensfreiheit nach Art14 StGG bezieht sich nur auf religiöse Fragen“. VfGH B161/58 (12. 3. 1959, ECLI:AT:VFGH:1959:B161.1959): „Aus
+  Art9 Abs2 EMRK«. Das „letztere“ ist Art 63 Abs 2 StV St Germain, nicht Art 14 StGG.
+* **Nur religiöse Fragen (ältere Rechtssätze).** VfGH B460/86 (28. 11. 1986, ECLI:AT:VFGH:1986:B460.1986): »das Recht auf Glaubens- und
+  Gewissensfreiheit nach Art14 StGG bezieht sich nur auf religiöse Fragen«. VfGH B161/58 (12. 3. 1959, ECLI:AT:VFGH:1959:B161.1959): »Aus
   dem Zusammenhang der Bestimmungen der Art. 14 bis 16 StGG ergibt sich, daß die Glaubensfreiheit und Gewissensfreiheit lediglich die
-  religiöse Sphäre betrifft, nicht aber auch das Bekenntnis zu einer Sprachengruppe oder zu einer Volkstumsgruppe.“ Beide sind alt; ob sie
+  religiöse Sphäre betrifft, nicht aber auch das Bekenntnis zu einer Sprachengruppe oder zu einer Volkstumsgruppe.« Beide sind alt; ob sie
   heute noch so gelten, wurde nicht geprüft.
-* **Höchstpersönliches Recht.** VfGH B41/31 (23. 6. 1931, ECLI:AT:VFGH:1931:B41.1931): Das Recht „stellt sich als höchst persönliches
-  Recht, als ausschließliches Individualrecht dar“; der einzelne Bewohner wird „ohne Rücksicht auf die Staatsbürgerschaft“ berechtigt;
-  „Eine juristische Person kann aus Art. 14 StGG niemals irgendwelche verfassungsgesetzlich gewährleisteten Rechte ableiten.“ (alt)
-* **Religionsmündige Kinder.** OGH RS0048112 (`ECLI:AT:OGH0002:1986:RS0048112`, zu § 5 RelKEG): „Bei religionsmündigen Kindern gibt es in der
-  Religionsfrage keine gesetzliche Vertretung mehr.“
+* **Höchstpersönliches Recht.** VfGH B41/31 (23. 6. 1931, ECLI:AT:VFGH:1931:B41.1931): Das Recht »stellt sich als höchst persönliches Recht, als ausschließliches Individualrecht dar«; der einzelne Bewohner wird »ohne Rücksicht auf die Staatsbürgerschaft« berechtigt; »Eine juristische Person kann aus Art. 14 StGG niemals irgendwelche verfassungsgesetzlich gewährleisteten Rechte ableiten.« (alt)
+* **Religionsmündige Kinder.** OGH RS0048112 (`ECLI:AT:OGH0002:1986:RS0048112`, zu § 5 RelKEG): »Bei religionsmündigen Kindern gibt es in der
+  Religionsfrage keine gesetzliche Vertretung mehr.«
 
 ## Befunde
 
