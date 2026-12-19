@@ -46,17 +46,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "AbgEO §18"` und `"AbgEO §77"` (`--gericht Vwgh --text`; zehn von elf Rechtssätzen zu § 77, neun zu § 18). Die Rechtssätze stammen großteils aus der Zeit
 vor der Verwaltungsgerichtsbarkeits-Novelle 2012 (Beschwerde statt Berufung seit 1. Jänner 2014, § 243 BAO in der Fassung ab 2014) und sprechen von Berufung, Instanzenzug und UVS; sie sind unten wörtlich wiedergegeben,
 gelten aber als **Vorgängerrecht**: Sie sind nicht auf die heutige Beschwerde umgeschrieben, und das Modell überträgt sie nicht darauf (siehe Anwendung).
-* **VwGH 90/14/0177** (ECLI:AT:VWGH:1990:1990140177.X01), im Wortlaut: „Zur Bekämpfung gesetzwidriger Vollzugsmaßnahmen (hier in concreto: eines gesetzwidrigen
-  Pfändungsvorganges) im finanzbehördlichen Vollstreckungsverfahren steht die in § 18 Z 5 AbgEO erwähnte Beschwerde gegen den Vollstreckungsvollzug zu Gebote“.
-* **VwGH 84/13/0259** (ECLI:AT:VWGH:1986:1984130259.X01), im Wortlaut: „Da § 77 Abs 1 Z 1 AbgEO ein Rechtsmittel nur gegen Bescheide versagt, die dem Abgabenschuldner nach der
+* **VwGH 90/14/0177** (ECLI:AT:VWGH:1990:1990140177.X01), im Wortlaut: »Zur Bekämpfung gesetzwidriger Vollzugsmaßnahmen (hier in concreto: eines gesetzwidrigen
+  Pfändungsvorganges) im finanzbehördlichen Vollstreckungsverfahren steht die in § 18 Z 5 AbgEO erwähnte Beschwerde gegen den Vollstreckungsvollzug zu Gebote«.
+* **VwGH 84/13/0259** (ECLI:AT:VWGH:1986:1984130259.X01), im Wortlaut: »Da § 77 Abs 1 Z 1 AbgEO ein Rechtsmittel nur gegen Bescheide versagt, die dem Abgabenschuldner nach der
   Pfändung die Verfügung über das gepfändete Recht und das für die gepfändete Forderung bestellte Pfand untersagen, ist über eine Berufung des Abgabenschuldners, die sich gegen
-  die Pfändung richtet, meritorisch zu entscheiden“.
-* **VwGH 95/13/0274** (ECLI:AT:VWGH:1998:1995130274.X01), im Wortlaut: „Der im zweiten Satz des § 65 Abs 1 AbgEO genannte Pfändungsbescheid, dessen Spruch die dort enthaltenen
-  Angaben zu enthalten hat, muß an den Abgabenschuldner ergehen. Dieser Pfändungsbescheid ist mit Berufung uneingeschränkt bekämpfbar.“
-* **VwGH 87/13/0012** (ECLI:AT:VWGH:1990:1987130012.X01), im Wortlaut: „Das Unterlassen eines fristgerechten Zahlungserleichterungsansuchens oder einer Antragstellung nach § 18
-  AbgEO - sofern ein solcher überhaupt in Betracht gekommen wäre - kann daher durch amtswegiges Tätigwerden der Vollstreckungsbehörde nicht substituiert werden.“
-* **VwGH 95/15/0058** (ECLI:AT:VWGH:2001:1995150058.X02), im Wortlaut: „Die Erhebung einer Beschwerde an den Verwaltungsgerichtshof stellt weder eine taugliche Begründung für einen
-  Stundungsantrag (Hinweis E 20. Februar 1996, 95/13/0190) noch eine solche für einen Aufschiebungsantrag dar.“
+  die Pfändung richtet, meritorisch zu entscheiden«.
+* **VwGH 95/13/0274** (ECLI:AT:VWGH:1998:1995130274.X01), im Wortlaut: »Der im zweiten Satz des § 65 Abs 1 AbgEO genannte Pfändungsbescheid, dessen Spruch die dort enthaltenen
+  Angaben zu enthalten hat, muß an den Abgabenschuldner ergehen. Dieser Pfändungsbescheid ist mit Berufung uneingeschränkt bekämpfbar.«
+* **VwGH 87/13/0012** (ECLI:AT:VWGH:1990:1987130012.X01), im Wortlaut: »Das Unterlassen eines fristgerechten Zahlungserleichterungsansuchens oder einer Antragstellung nach § 18
+  AbgEO - sofern ein solcher überhaupt in Betracht gekommen wäre - kann daher durch amtswegiges Tätigwerden der Vollstreckungsbehörde nicht substituiert werden.«
+* **VwGH 95/15/0058** (ECLI:AT:VWGH:2001:1995150058.X02), im Wortlaut: »Die Erhebung einer Beschwerde an den Verwaltungsgerichtshof stellt weder eine taugliche Begründung für einen
+  Stundungsantrag (Hinweis E 20. Februar 1996, 95/13/0190) noch eine solche für einen Aufschiebungsantrag dar.«
 
 **Anwendung (nicht im Wortlaut der Rechtssätze):** Die Rechtssätze VwGH 84/13/0259 X01 und 95/13/0274 X01 beziehen sich auf die Berufung nach der BAO vor 2014 und auf die Fassung der §§ 65 und 77, die
 damals galt (der Wortlaut des § 77 Abs 1 Z 1 ist nach RIS seit der Berufungszeit gleich geblieben, soweit er hier zitiert wird). Dass der Pfändungsbescheid an den Abgabenschuldner heute mit Beschwerde
@@ -65,10 +65,10 @@ gegen Bescheide nach §§ 52, 77 seit 2014 wurde im RIS nicht gefunden.
 
 **Seit 2014: VwGH Ro 2015/16/0012 (30. 5. 2017), Issue #385 (teilweise):** Abgefragt am 10. Dezember 2026: `ris.py judikatur "AbgEO §52"` (null
 Treffer), `"AbgEO §77"` (elf Rechtssätze, der jüngste von 1998), beim VfGH zu § 77 ein Rechtssatz von 1992, zu § 52 keiner; `"AbgEO §65"`
-(38 Rechtssätze) mit der Entscheidung Ro 2015/16/0012. Rechtssatz J04 (ECLI:AT:VWGH:2017:RO2015160012.J04), im Wortlaut: „Der rechtlichen
+(38 Rechtssätze) mit der Entscheidung Ro 2015/16/0012. Rechtssatz J04 (ECLI:AT:VWGH:2017:RO2015160012.J04), im Wortlaut: »Der rechtlichen
 Beurteilung des Verwaltungsgerichtes ist daher nicht entgegenzutreten, wenn es über eine Beschwerde gegen einen Pfändungsbescheid in einer
 Abgabenexekutionssache betreffend Vollstreckung auf Arbeitseinkommen erkennt, dass eine Berechnung des Existenzminimums gemäß § 291a EO durch
-die Abgabenbehörde nicht vorgesehen ist.“ Aus dem Entscheidungstext (`JWT_2015160012_20170530J00`, Rz 1 bis 5): Das Finanzamt erließ am
+die Abgabenbehörde nicht vorgesehen ist.« Aus dem Entscheidungstext (`JWT_2015160012_20170530J00`, Rz 1 bis 5): Das Finanzamt erließ am
 3. März 2014 einen Pfändungsbescheid nach § 65 AbgEO und „[m]it weiteren Bescheiden vom selben Tag“ die Überweisung nach § 71 und das
 Verfügungsverbot nach § 65 Abs 1; „Mit der gegen den Pfändungsbescheid gerichteten Beschwerde beantragte der Revisionswerber denselben
 aufzuheben“; nach Beschwerdevorentscheidung und Vorlageantrag wies das Bundesfinanzgericht die Beschwerde als unbegründet ab, der VwGH die

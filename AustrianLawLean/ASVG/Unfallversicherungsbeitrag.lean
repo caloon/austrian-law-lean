@@ -34,9 +34,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VwGH, Abfrage `ris.py judikatur "ASVG §74" --gericht Vwgh --text` (8 Treffer): VwGH 15. 2. 2006, 2004/08/0180
-(ECLI:AT:VWGH:2006:2004080180.X02), wörtlich: „Ist jemand nicht während des gesamten Kalenderjahres gemäß § 8 Abs. 1 Z. 3 lit. a ASVG
+(ECLI:AT:VWGH:2006:2004080180.X02), wörtlich: »Ist jemand nicht während des gesamten Kalenderjahres gemäß § 8 Abs. 1 Z. 3 lit. a ASVG
 in der Unfallversicherung teilversichert, so ist der Jahresbeitrag nach § 74 Abs. 1 Z. 1 ASVG entsprechend der Anzahl der
-Versicherungsmonate im Kalenderjahr aufzuteilen“. Das Modell rechnet den Beitrag je Versicherungsmonat (`selbstaendigJahr`).
+Versicherungsmonate im Kalenderjahr aufzuteilen«. Das Modell rechnet den Beitrag je Versicherungsmonat (`selbstaendigJahr`).
 
 ## Spannungen
 

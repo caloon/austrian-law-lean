@@ -39,15 +39,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH (Justiz) zu ASVG § 131 am 5. Dezember 2026 (48 Treffer, zehn gezeigt).
-* **OGH RS0113972** (10ObS28/26d u. a.): „Kostenzuschüsse für Leistungen, hinsichtlich derer ein Tarif
+* **OGH RS0113972** (10ObS28/26d u. a.): »Kostenzuschüsse für Leistungen, hinsichtlich derer ein Tarif
   mangels Zustandekommens entsprechender vertraglicher Vereinbarungen nicht vorgesehen ist, haben
   sich an den für vergleichbare Pflichtleistungen festgelegten Tarifen zu orientieren […] Kein
-  Kostenersatz nach "Marktpreisen" in der gesetzlichen Krankenversicherung.“ Das Modell rechnet
+  Kostenersatz nach "Marktpreisen" in der gesetzlichen Krankenversicherung.« Das Modell rechnet
   deshalb vom Kassentarif, nie vom Honorar des Wahlarztes.
-* **OGH RS0084811** (10ObS101/24m u. a.): „Es besteht für den Versicherten keine Verpflichtung, in
-  erster Linie vom System der Vertragsärzte (Vertragseinrichtungen) Gebrauch zu machen.“
-* **OGH RS0135344** (10ObS101/24m): Die Höhe der Kostenerstattung richte sich „grundsätzlich nach
-  § 131 Abs 1 ASVG und nur in akuten Notfällen nach § 131 Abs 3 ASVG.“
+* **OGH RS0084811** (10ObS101/24m u. a.): »Es besteht für den Versicherten keine Verpflichtung, in
+  erster Linie vom System der Vertragsärzte (Vertragseinrichtungen) Gebrauch zu machen.«
+* **OGH RS0135344** (10ObS101/24m): Die Höhe der Kostenerstattung richte sich »grundsätzlich nach
+  § 131 Abs 1 ASVG und nur in akuten Notfällen nach § 131 Abs 3 ASVG.«
 
 **Satzungen (Verlautbarungen der Sozialversicherung, keine Gesetze; sie binden die Gerichte nicht wie ein Gesetz,
 das Modell folgt ihnen als Regelhöhe):**
@@ -79,12 +79,8 @@ das Modell folgt ihnen als Regelhöhe):**
   stehen nicht im Modell; die Satzungen der Vorarlberger Gebietskrankenkasse und der Betriebskrankenkassen
   wurden nicht gelesen. Die ÖGK-Satzung 2025 verweist für die Höhe auf diese Satzungstexte vom 31. 12. 2019
   (die Neufassung vom 20. 12. 2019, Nr. 186/2019, § 23 Abs 1, enthält denselben Verweis, keine eigene Regel).
-* **OGH zum Grundgedanken (RS0073064, 10ObS327/91 vom 26. 11. 1991, zuletzt 10ObS65/23s):** „Der Grundgedanke
-  dieser Regelung ist es, dass der Krankenversicherungsträger nicht mit höheren (aber auch nicht mit niedrigeren)
-  Kosten belastet sein soll, als wenn der Versicherte einen Vertragsarzt in Anspruch genommen hätte.“ Das
-  Urteil entscheidet die Frage der Kappung am Honorar nicht; es betraf die wahlzahnärztliche Behandlung der Klägerin
-  durch ihren Ehegatten, einen Nichtvertragsarzt, und nennt als Kern: „Entscheidend ist, welches Honorar die Klägerin bei Inanspruchnahme eines
-  Wahlarztes aufzuwenden hatte.“ (RIS-Dokumentnummer des Rechtssatzes: JJR_19911126_OGH0002_010OBS00327_9100000_001).
+* **OGH zum Grundgedanken (RS0073064, 10ObS327/91 vom 26. 11. 1991, zuletzt 10ObS65/23s):** »Der Grundgedanke dieser Regelung ist es, dass der Krankenversicherungsträger nicht mit höheren (aber auch nicht mit niedrigeren) Kosten belastet sein soll, als wenn der Versicherte einen Vertragsarzt in Anspruch genommen hätte.« Das Urteil entscheidet die Frage der Kappung am Honorar nicht; es betraf die wahlzahnärztliche Behandlung der Klägerin durch ihren Ehegatten, einen Nichtvertragsarzt, und nennt als Kern: »Entscheidend ist, welches Honorar die Klägerin bei Inanspruchnahme eines
+  Wahlarztes aufzuwenden hatte.« (RIS-Dokumentnummer des Rechtssatzes: JJR_19911126_OGH0002_010OBS00327_9100000_001).
   Eine OGH-Entscheidung, die ausdrücklich die Erstattung beim Wahlarzt mit dem tatsächlich bezahlten Honorar
   deckelt, wurde nicht gefunden.
 Danach deckelt die Satzung beim Wahlarzt die Erstattung mit dem tatsächlich gezahlten Honorar; das Modell
@@ -92,8 +88,8 @@ Danach deckelt die Satzung beim Wahlarzt die Erstattung mit dem tatsächlich gez
 
 Issue #55, teilweise: Der Deckel steht in der Mustersatzung 2016 und 2020 und in den Satzungen von sechs
 Gebietskrankenkassen (Fassungen 2016), nicht im Gesetz; gerichtlich entschieden ist er nach den Abfragen nicht.
-Abgefragt (Stand 9. 12. 2026): OGH (Justiz) mit den Suchworten „Wahlarzt Kostenerstattung“, „Wahlarzt Honorar
-Kostenersatz Satzung“, „Wahlarzt“ (22 Treffer, alle Rechtssätze zu ASVG § 131 gesichtet), Avsv (SVS, BVAEB, ÖGK,
+Abgefragt (Stand 9. 12. 2026): OGH (Justiz) mit den Suchworten ‚Wahlarzt Kostenerstattung‘, ‚Wahlarzt Honorar
+Kostenersatz Satzung‘, ‚Wahlarzt‘ (22 Treffer, alle Rechtssätze zu ASVG § 131 gesichtet), Avsv (SVS, BVAEB, ÖGK,
 Gebietskrankenkassen) mit „Wahlarzt Honorar tatsächlich entrichtet“. Die Satzung der SVS (avsv Nr. 153/2019, § 40
 Abs 1) verweist für Kostenzuschüsse bei Wahlärzten auf § 88 Abs 1 BSVG; dessen Text wurde nicht gelesen.
 

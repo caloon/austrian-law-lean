@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen am 14. 12. 2026: `ris.py judikatur "ABGB §345" --gericht Justiz --text` (1 Treffer), `ris.py judikatur "ABGB §346"` (6 Treffer, gelesen), `ris.py judikatur "ABGB §326"` (56 Treffer, die ersten 50 durchgesehen) und die Volltextsuchen „unechter Besitz“,
 „unechten Besitzer“, „heimlich einschleicht“, „fortwährendes Recht verwandeln“ und „§ 345 ABGB“ (105 Treffer, die ersten 20 durchgesehen; alle betreffen andere Normen). **Zur Frage, wie die drei Teile des § 345 verknüpft sind, fand sich keine Entscheidung.**
 Was sich fand:
-* **OGH RS0010227** (2 Ob 8/52, 20. 2. 1952): „Der unechte Besitz kann gleichwohl redlich sein.“ Das betrifft das Verhältnis von Echtheit und Redlichkeit, nicht den Aufbau des Tatbestands.
+* **OGH RS0010227** (2 Ob 8/52, 20. 2. 1952): »Der unechte Besitz kann gleichwohl redlich sein.« Das betrifft das Verhältnis von Echtheit und Redlichkeit, nicht den Aufbau des Tatbestands.
 * **LG für Zivilrechtssachen Wien, RWZ0000230** (34 R 176/22t, 34 R 35/25m, 22. 7. 2025): spricht vom „Kernbereich des § 345 ABGB“ und lässt einen Wiederherstellungsanspruch nach § 346 nur außerhalb davon unter Bedingungen zu; zur Verknüpfung nichts.
 * **Lehre (Sekundärquelle, nur Wegweiser):** Eine Vorlesungsfolie von Kodek (Zivilgerichtstag 2026, Wirtschaftsuniversität Wien) liest § 345 als Anknüpfung an den unechten Besitzerwerb schlechthin und nennt „aus § 1464 ABGB“ vier Tatbestandsvarianten: Gewalt im weiteren
   Sinn (vis), heimlicher Besitzerwerb (clam), Prekarium (precario) und List. Das ist die Lesart `alternativ`. Im Original ist das nicht nachgelesen (Kommentarliteratur nicht geprüft).

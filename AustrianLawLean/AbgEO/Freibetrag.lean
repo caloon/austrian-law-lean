@@ -45,12 +45,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AbgEO §59" --gericht Vwgh --text` (vier Rechtssätze) und `"AbgEO §54"` (vier Rechtssätze).
-* **VwGH 2006/13/0047** (ECLI:AT:VWGH:2007:2006130047.X01), im Wortlaut: „Während § 53 AbgEO ohne Vornahme von Modifikationen jene Vorschriften
+* **VwGH 2006/13/0047** (ECLI:AT:VWGH:2007:2006130047.X01), im Wortlaut: »Während § 53 AbgEO ohne Vornahme von Modifikationen jene Vorschriften
   der EO nennt, die im abgabebehördlichen Vollstreckungsverfahren sinngemäß anzuwenden sind, und § 54 AbgEO im Wesentlichen mit § 292i EO
-  inhaltsgleich ist“.
-* **VwGH 2006/13/0047** (ECLI:AT:VWGH:2007:2006130047.X02), im Wortlaut: „Wie im Bereich des gerichtlichen Exekutionsverfahrens kommt daher ebenso
+  inhaltsgleich ist«.
+* **VwGH 2006/13/0047** (ECLI:AT:VWGH:2007:2006130047.X02), im Wortlaut: »Wie im Bereich des gerichtlichen Exekutionsverfahrens kommt daher ebenso
   wenig im abgabenbehördlichen Exekutionsverfahren eine rückwirkende Erhöhung des Pfändungsfreibetrages in Betracht; eine derartige Erhöhung kann
-  nur mit Wirkung für die Zukunft erfolgen (vgl. auch § 60 AbgEO letzter Satz).“
+  nur mit Wirkung für die Zukunft erfolgen (vgl. auch § 60 AbgEO letzter Satz).«
 
 ## Befunde
 

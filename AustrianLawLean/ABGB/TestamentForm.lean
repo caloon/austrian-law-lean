@@ -63,21 +63,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "ABGB §579" --gericht Justiz` und `"ABGB §578"` am 4. Dezember 2026.
-* **OGH RS0132171** (`ECLI:AT:OGH0002:2018:RS0132171`): „Ein fremdhändiges Testament ist formungültig,
+* **OGH RS0132171** (`ECLI:AT:OGH0002:2018:RS0132171`): »Ein fremdhändiges Testament ist formungültig,
   wenn die Testamentszeugen nicht auf dem Blatt (oder den Blättern) mit dem Text der letztwilligen
   Verfügung, also ‚auf der Urkunde selbst‘ unterschrieben haben. Die Anbringung der Unterschriften auf
-  einem zusätzlichen losen und leeren Blatt reicht für die Erfüllung der Formvorschrift nicht aus.“
+  einem zusätzlichen losen und leeren Blatt reicht für die Erfüllung der Formvorschrift nicht aus.«
   Im Modell: `zeugenAufUrkunde`.
-* **OGH RS0012464** (`ECLI:AT:OGH0002:1968:RS0012464`): „Die Unterschrift muss am Schluss der
+* **OGH RS0012464** (`ECLI:AT:OGH0002:1968:RS0012464`): »Die Unterschrift muss am Schluss der
   letztwilligen Erklärung oder doch in einer solchen räumlichen Verbindung zum Text stehen, dass sie
   als Abschluss der letztwilligen Verfügung und nach der Verkehrsauffassung diese deckend angesehen
-  werden kann.“ Im Modell: `unterschriftAmSchluss` (Rechtsprechungssatz über den Wortlaut hinaus).
-* **OGH RS0133647** (`ECLI:AT:OGH0002:2021:RS0133647`): „Ob die Identität der Zeugen aus der Urkunde
-  hervorgeht, unterliegt der Beurteilung im Einzelfall.“ Im Modell: Parameter `identitaetAusUrkunde`.
-* **OGH RS0012507** (`ECLI:AT:OGH0002:1982:RS0012507`, zu § 588 ABGB idF ErbRÄG 2015 und § 594 ABGB aF;
-  5 Ob 620/82 vom 13.7.1982, zuletzt 2 Ob 78/21s vom 2021): „Die Ungültigkeit der letztwilligen Verfügung
+  werden kann.« Im Modell: `unterschriftAmSchluss` (Rechtsprechungssatz über den Wortlaut hinaus).
+* **OGH RS0133647** (`ECLI:AT:OGH0002:2021:RS0133647`): »Ob die Identität der Zeugen aus der Urkunde
+  hervorgeht, unterliegt der Beurteilung im Einzelfall.« Im Modell: Parameter `identitaetAusUrkunde`.
+* **OGH RS0012507** (`ECLI:AT:OGH0002:1982:RS0012507`, zu § 588 ABGB idF ErbRÄG 2015 und § 594 ABGB aF; 5 Ob 620/82 vom 13.7.1982, zuletzt 2 Ob 78/21s vom 2021): »Die Ungültigkeit der letztwilligen Verfügung
   erfasst jeweils nur die Zuwendung, auf die sich die Unfähigkeit des Zeugen bezieht. Die Zuwendung ist
-  gültig, wenn noch andere Zeugen in ausreichender Zahl beigezogen wurden.“ Ebenso **2 Ob 84/20x vom
+  gültig, wenn noch andere Zeugen in ausreichender Zahl beigezogen wurden.« Ebenso **2 Ob 84/20x vom
   18.12.2020** (Rn 15): „Nach der daher weiter anwendbaren Rechtsprechung erfasst die Ungültigkeit der
   letztwilligen Verfügung jeweils nur die Zuwendung, auf die sich die Unfähigkeit der Zeugen bezieht
   (RS0012507 [T1]). Enthält die letztwillige Anordnung weitere Verfügungen, auf die sich die von Gesetzes

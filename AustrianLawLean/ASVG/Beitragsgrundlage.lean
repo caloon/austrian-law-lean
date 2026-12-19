@@ -91,10 +91,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VwGH, Abfrage `ris.py judikatur "ASVG §49 Abs1" --gericht Vwgh` (656 Treffer, die ersten zehn gesehen):
-VwGH 3. 7. 2026, Ra 2025/08/0048 (ECLI:AT:VWGH:2026:RA2025080048.L18), wörtlich: „Vom Entgeltbegriff
+VwGH 3. 7. 2026, Ra 2025/08/0048 (ECLI:AT:VWGH:2026:RA2025080048.L18), wörtlich: »Vom Entgeltbegriff
 des § 49 ASVG erfasst werden alle Leistungen, auf die - im Gegenzug für die Arbeitsleistung - ein
 Anspruch des Dienstnehmers besteht (Anspruchslohn) sowie auch ein allenfalls tatsächlich geleistetes
-höheres Arbeitsentgelt“. Das Modell nimmt das Entgelt als Eingabewert; welche Bezüge dazugehören, ist
+höheres Arbeitsentgelt«. Das Modell nimmt das Entgelt als Eingabewert; welche Bezüge dazugehören, ist
 nicht modelliert.
 
 ## Befunde

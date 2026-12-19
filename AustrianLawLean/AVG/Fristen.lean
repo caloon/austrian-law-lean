@@ -31,22 +31,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "AVG §33" --gericht Vwgh` (522 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2024/04/0322:** „Gemäß § 33 Abs. 3 AVG werden die Tage von der Übergabe an einen
+* **VwGH Ra 2024/04/0322:** »Gemäß § 33 Abs. 3 AVG werden die Tage von der Übergabe an einen
   Zustelldienst zur Übermittlung an die Behörde bis zum Einlangen bei dieser (Postlauf) in die Frist
   nicht eingerechnet. Diese Bestimmung findet allerdings nur auf Fristen Anwendung, die
-  verfahrensrechtlicher Natur sind […]“ (ECLI:AT:VWGH:2025:RA2024040322.L01). Das Modell wendet den
+  verfahrensrechtlicher Natur sind […]« (ECLI:AT:VWGH:2025:RA2024040322.L01). Das Modell wendet den
   Postlauf deshalb nur auf verfahrensrechtliche Fristen an (der Aufrufer wählt).
-* **VwGH Ra 2025/09/0091:** „Eine einmal abgelaufene Frist kann rechtens nicht verlängert
-  werden“ (ECLI:AT:VWGH:2026:RA2025090091.L02, zu § 33 Abs 4). Eine Fristverlängerung kennt das
+* **VwGH Ra 2025/09/0091:** »Eine einmal abgelaufene Frist kann rechtens nicht verlängert
+  werden« (ECLI:AT:VWGH:2026:RA2025090091.L02, zu § 33 Abs 4). Eine Fristverlängerung kennt das
   Modell nicht.
 * **VwGH Fr 2025/20/0024:** Im Anwendungsbereich des VwGVG ist wegen § 17 VwGVG, sofern
   gesetzlich nicht anderes bestimmt ist, auf §§ 32 und 33 AVG abzustellen
   (ECLI:AT:VWGH:2026:FR2025200024.F03, dort zur Entscheidungsfrist des Verwaltungsgerichts). Dass das
   auch für die Beschwerdefrist gilt, ist die Anwendung dieses Satzes auf § 7 Abs 4 VwGVG, nicht sein
   Wortlaut.
-* **VwGH Ra 2025/01/0014** (5. November 2026, ECLI:AT:VWGH:2026:RA2025010014.L19, Stammrechtssatz 98/01/0485,
-  § 33 Abs 4 AVG, § 20 Abs 1 StbG 1985), im Wortlaut: „Der Nachweis muß binnen zwei Jahren erbracht werden.“
-  „Es handelt sich um eine materiell-rechtliche Frist, diese kann daher nicht erstreckt werden.“ Das ist ein
+* **VwGH Ra 2025/01/0014** (5. November 2026, ECLI:AT:VWGH:2026:RA2025010014.L19, Stammrechtssatz 98/01/0485, § 33 Abs 4 AVG, § 20 Abs 1 StbG 1985), im Wortlaut: »Der Nachweis muß binnen zwei Jahren erbracht werden.« »Es handelt sich um eine materiell-rechtliche Frist, diese kann daher nicht erstreckt werden.« Das ist ein
   Beispiel für die Einordnung, die im Modell der Aufrufer trifft (verfahrensrechtlich oder
   materiell-rechtlich); Fristverlängerung und Staatsbürgerschaftsfrist sind nicht modelliert.
 

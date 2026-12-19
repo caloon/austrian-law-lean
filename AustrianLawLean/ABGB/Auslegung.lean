@@ -44,41 +44,36 @@ Zitate:
 
 ## Rechtsprechung (nur Wortlaut der Rechtssätze; Zahl der Entscheidungen siehe `Grundlagen.Rechtssatz`)
 
-* **Wortsinn zuerst:** OGH RS0008896 (40 Entscheidungen): „Die Auslegung beginnt mit der Wortinterpretation“; RS0008796 (26): „Der übliche
-  normale Wortsinn ist ein Hinweis, aber nicht mehr für die Auslegung einer Norm; der noch mögliche Wortsinn begrenzt diese Auslegung.“
-  RS0016495 (10): „Der äußerste mögliche Wortsinn bildet die Grenze zwischen objektiv teleologischer Auslegung und ergänzender
-  Rechtsfortbildung.“ VwGH (ECLI:AT:VWGH:2025:RA2023040058.L03, 2 Entscheidungen): Vorrang der Wortinterpretation bei
+* **Wortsinn zuerst:** OGH RS0008896 (40 Entscheidungen): »Die Auslegung beginnt mit der Wortinterpretation«; RS0008796 (26): »Der übliche
+  normale Wortsinn ist ein Hinweis, aber nicht mehr für die Auslegung einer Norm; der noch mögliche Wortsinn begrenzt diese Auslegung.«
+  RS0016495 (10): »Der äußerste mögliche Wortsinn bildet die Grenze zwischen objektiv teleologischer Auslegung und ergänzender
+  Rechtsfortbildung.« VwGH (ECLI:AT:VWGH:2025:RA2023040058.L03, 2 Entscheidungen): Vorrang der Wortinterpretation bei
   Verwaltungsgesetzen aus Art 18 B-VG.
-* **Zweck und Absicht des Gesetzgebers:** RS0008836 (42): „[…] dann ist die Absicht des Gesetzgebers zu erforschen“ und „objektiv -
-  teleologische Interpretation“; RS0109735 (24): objektiv-teleologische Auslegung „geht“ der „isolierten subjektiv-historischen
-  Auslegung vor“, solange sie nicht zu widersprüchlichen Ergebnissen oder offenbaren Wertungswidersprüchen führt.
-* **Materialien:** RS0008776 (28): „Sie hat aber eine gewisse Vermutung der Richtigkeit für sich.“ RS0008800 (21): Materialien erst,
-  „wenn die Ausdrucksweise des Gesetzes selbst zweifelhaft ist“; RS0008799 (43): ein Rechtssatz, der nur in den Materialien steht,
-  „kann nicht durch Auslegung Geltung erlangen“. VwGH (ECLI:AT:VWGH:2026:RA2026010124.L04, `vwghMaterialienHinweis`): „Erläuterungen zur
+* **Zweck und Absicht des Gesetzgebers:** RS0008836 (42): »[…] dann ist die Absicht des Gesetzgebers zu erforschen« und »objektiv -
+  teleologische Interpretation«; RS0109735 (24): objektiv-teleologische Auslegung „geht“ der »isolierten subjektiv-historischen
+  Auslegung vor«, solange sie nicht zu widersprüchlichen Ergebnissen oder offenbaren Wertungswidersprüchen führt.
+* **Materialien:** RS0008776 (28): »Sie hat aber eine gewisse Vermutung der Richtigkeit für sich.« RS0008800 (21): Materialien erst, »wenn die Ausdrucksweise des Gesetzes selbst zweifelhaft ist«; RS0008799 (43): ein Rechtssatz, der nur in den Materialien steht, »kann nicht durch Auslegung Geltung erlangen«. VwGH (ECLI:AT:VWGH:2026:RA2026010124.L04, `vwghMaterialienHinweis`): »Erläuterungen zur
   Regierungsvorlage können im Rahmen der Interpretation des Gesetzes einen Hinweis auf das Verständnis des Gesetzes bieten. Dabei bewirkt
   die Bindung der Verwaltung nach Art. 18 B-VG einen Vorrang des Gesetzeswortlautes, wobei § 6 ABGB auf die Bedeutung des Wortlauts in
-  seinem Zusammenhang verweist“; das deckt sich mit `vwghWortlautVorrang` und mit `rangVwgh`, ändert am Modell aber nichts.
-* **Keine feste Rangfolge:** RS0008877 (12): „[…] eine generelle erschöpfende Rangordnung der einzelnen Auslegungskriterien nicht
-  aufgestellt werden kann“, die Methoden dürften „nicht mechanisch hintereinander angewendet werden“, es sei „eine Gesamtwürdigung
-  vorzunehmen“. Daher ist die Rangfolge im Modell ein Parameter.
-* **Planwidrige Lücke als Voraussetzung der Analogie:** RS0098756 (106), RS0106092 (28), RS0008866 (158): „Eine Rechtslücke ist eine
-  planwidrige Unvollständigkeit innerhalb des positiven Rechts“; RS0008757 (51): ohne sie „sind die Voraussetzungen für eine
-  Gesetzeslücke nicht gegeben“. RS0008845 (16): Eine planwidrige Lücke ist „mit Hilfe der Gesetzesanalogie, der Rechtsanalogie oder durch
-  Heranziehung der natürlichen Rechtsgrundsätze zu schließen“. RS0008826 (26) zur Gesetzesanalogie.
-* **Umkehrschluss:** RS0008870 (39): „Vom Gesetzgeber beabsichtigte Lücken rechtfertigen einen Umkehrschluss; Analogie ist hingegen
-  geboten, wenn für eine verschiedene Behandlung der Sachverhalte kein Grund zu finden ist.“
-* **Teleologische Reduktion:** RS0008979 (55): „Die (verdeckte) Lücke besteht im Fehlen einer nach der ratio notwendigen Ausnahme.“
-  Vorausgesetzt sei „stets der Nachweis“ einer Fallgruppe, die vom Zweck nicht getroffen wird, und dass die Gleichbehandlung „sachlich
-  ungerechtfertigt und willkürlich wäre“; zur Gänze entkleiden dürfe man die Vorschrift nicht. RS0106113 (42): Nachweis des Gesetzeszwecks.
-* **Im öffentlichen Recht:** OGH RS0008912 (4): „Analogie ist zwar grundsätzlich auch im Verwaltungsrecht erlaubt“, aber „im Zweifel“
-  dürfe „aus dem Fehlen einer ausdrücklichen Gesetzesregelung nicht auf eine Lücke geschlossen werden“. VwGH
-  (ECLI:AT:VWGH:2026:RO2026120001.J03 u. a., je 1 Entscheidung): Lücke „im Zweifel als beabsichtigt“.
+  seinem Zusammenhang verweist«; das deckt sich mit `vwghWortlautVorrang` und mit `rangVwgh`, ändert am Modell aber nichts.
+* **Keine feste Rangfolge:** RS0008877 (12): »[…] eine generelle erschöpfende Rangordnung der einzelnen Auslegungskriterien nicht aufgestellt werden kann«, die Methoden dürften »nicht mechanisch hintereinander angewendet werden«, es sei »eine Gesamtwürdigung
+  vorzunehmen«. Daher ist die Rangfolge im Modell ein Parameter.
+* **Planwidrige Lücke als Voraussetzung der Analogie:** RS0098756 (106), RS0106092 (28), RS0008866 (158): »Eine Rechtslücke ist eine
+  planwidrige Unvollständigkeit innerhalb des positiven Rechts«; RS0008757 (51): ohne sie »sind die Voraussetzungen für eine
+  Gesetzeslücke nicht gegeben«. RS0008845 (16): Eine planwidrige Lücke ist »mit Hilfe der Gesetzesanalogie, der Rechtsanalogie oder durch
+  Heranziehung der natürlichen Rechtsgrundsätze zu schließen«. RS0008826 (26) zur Gesetzesanalogie.
+* **Umkehrschluss:** RS0008870 (39): »Vom Gesetzgeber beabsichtigte Lücken rechtfertigen einen Umkehrschluss; Analogie ist hingegen
+  geboten, wenn für eine verschiedene Behandlung der Sachverhalte kein Grund zu finden ist.«
+* **Teleologische Reduktion:** RS0008979 (55): »Die (verdeckte) Lücke besteht im Fehlen einer nach der ratio notwendigen Ausnahme.« Vorausgesetzt sei „stets der Nachweis“ einer Fallgruppe, die vom Zweck nicht getroffen wird, und dass die Gleichbehandlung »sachlich
+  ungerechtfertigt und willkürlich wäre«; zur Gänze entkleiden dürfe man die Vorschrift nicht. RS0106113 (42): Nachweis des Gesetzeszwecks.
+* **Im öffentlichen Recht:** OGH RS0008912 (4): »Analogie ist zwar grundsätzlich auch im Verwaltungsrecht erlaubt«, aber „im Zweifel“ dürfe »aus dem Fehlen einer ausdrücklichen Gesetzesregelung nicht auf eine Lücke geschlossen werden«. VwGH
+  (ECLI:AT:VWGH:2026:RO2026120001.J03 u. a., je 1 Entscheidung): Lücke »im Zweifel als beabsichtigt«.
 * **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** Zu § 6 sagt der VwGH es in ständiger Rechtsprechung seit 2001: Unter den 38 Treffern der Abfrage tragen
   16 Rechtssätze den Satz, der älteste Stammrechtssatz ECLI:AT:VWGH:2001:1998060240.X01 (98/06/0240) mit 6 Entscheidungen, ebenso
-  ECLI:AT:VWGH:2018:RO2018080019.J01 (5): „Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses
+  ECLI:AT:VWGH:2018:RO2018080019.J01 (5): »Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses
   vorzugehen, die im ABGB für den Bereich der Privatrechtsordnung normiert sind. § 6 ABGB verweist zunächst auf die Bedeutung des Wortlautes in
-  seinem Zusammenhang.“ ECLI:AT:VWGH:2017:RA2014080056.L02 (2): „Nach der ständigen Rechtsprechung des Verwaltungsgerichtshofs ist auch im
-  öffentlichen Recht nach der grundlegenden Auslegungsregel des § 6 ABGB vorzugehen“. Zu § 7: VfGH B54/72 (1) nennt die „auch für den Bereich
+  seinem Zusammenhang.« ECLI:AT:VWGH:2017:RA2014080056.L02 (2): »Nach der ständigen Rechtsprechung des Verwaltungsgerichtshofs ist auch im
+  öffentlichen Recht nach der grundlegenden Auslegungsregel des § 6 ABGB vorzugehen«. Zu § 7: VfGH B54/72 (1) nennt die „auch für den Bereich
   des öffentlichen Rechtes geltende allgemeine Auslegungsregel“ des § 7 ABGB (ebenso WI-3/49, 1950); der VwGH erkennt die Analogie im
   öffentlichen Recht an (ECLI:AT:VWGH:2026:RO2026120001.J03, 1). Dass **beide** Paragrafen in dieser Form (und nicht nur „die im ABGB normierten
   grundlegenden Regeln“) gelten, sagt kein VwGH-Rechtssatz; für § 7 stehen nur die VfGH-Sätze von 1950 und 1972 und der Analogie-Satz.

@@ -29,26 +29,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "ABGB §231"` und `"ABGB §94"`, Gericht `Justiz`, dazu die Rechtssätze
 RS0047447, RS0047548, RS0047565 einzeln.
-* **OGH RS0057284** (ECLI:AT:OGH0002:1995:RS0057284, ABGB § 231), im Wortlaut: „Es soll zwar nicht ein
+* **OGH RS0057284** (ECLI:AT:OGH0002:1995:RS0057284, ABGB § 231), im Wortlaut: »Es soll zwar nicht ein
   mathematisch exakter Prozentsatz der Unterhaltsbemessungsgrundlage als Unterhalt errechnet werden, die
   Prozentsätze dienen - als maßgebende Orientierungshilfe für die Leistungsfähigkeit des
   Unterhaltspflichtigen - jedoch ungeachtet der Pauschalierung dazu, vergleichbare Fälle annähernd gleich
-  zu behandeln.“
-* **OGH RS0047424** (ECLI:AT:OGH0002:1994:RS0047424), im Wortlaut: „Soll einem Kind weniger oder mehr
-  zugesprochen werden, als sich nach der Prozentsatzmethode ergibt, bedarf es einer besonderen
-  Rechtfertigung der Abweichung.“ Ebenda: „es wird aber auch die Praxis gebilligt, den Unterhalt eines
-  Kindes mit dem Zweieinhalbfachen des Regelbedarfes zu limitieren.“
+  zu behandeln.«
+* **OGH RS0047424** (ECLI:AT:OGH0002:1994:RS0047424), im Wortlaut: »Soll einem Kind weniger oder mehr zugesprochen werden, als sich nach der Prozentsatzmethode ergibt, bedarf es einer besonderen Rechtfertigung der Abweichung.« Ebenda: »es wird aber auch die Praxis gebilligt, den Unterhalt eines
+  Kindes mit dem Zweieinhalbfachen des Regelbedarfes zu limitieren.«
 
-* **OGH RS0047447** (ECLI:AT:OGH0002:1990:RS0047447, ABGB aF § 140, § 231), im Wortlaut: „Hohes Einkommen
+* **OGH RS0047447** (ECLI:AT:OGH0002:1990:RS0047447, ABGB aF § 140, § 231), im Wortlaut: »Hohes Einkommen
   des Unterhaltspflichtigen darf nicht dazu führen, den Unterhaltsberechtigten über die
-  Angemessenheitsgrenze des § 140 ABGB hinaus zu alimentieren.“ Eine Staffelung nach dem Alter des Kindes
+  Angemessenheitsgrenze des § 140 ABGB hinaus zu alimentieren.« Eine Staffelung nach dem Alter des Kindes
   (zweifacher Regelbedarf unter zehn, zweieinhalbfacher ab zehn Jahren) steht **nicht** in diesem
   Rechtssatz und auch nicht in RS0047424; sie gilt hier nur als Parameter (siehe unten).
-* **OGH RS0047565** (ECLI:AT:OGH0002:1992:RS0047565, ABGB aF § 140 Abs 3, § 231), im Wortlaut: „Bei
+* **OGH RS0047565** (ECLI:AT:OGH0002:1992:RS0047565, ABGB aF § 140 Abs 3, § 231), im Wortlaut: »Bei
   einfachen Lebensverhältnissen ist das Eigeneinkommen des Minderjährigen auf die Leistungen des
   geldunterhaltspflichtigen und des betreuenden Elternteiles im Verhältnis zwischen dem Durchschnittsbedarf
   der Altersgruppe, der der Minderjährige angehört, und dessen Differenz zur Mindestpensionshöhe
-  anzurechnen.“ Das Eigeneinkommen wird also anteilig angerechnet, nicht voll auf den Geldunterhalt.
+  anzurechnen.« Das Eigeneinkommen wird also anteilig angerechnet, nicht voll auf den Geldunterhalt.
   Welcher Wert des Rechtssatzes dem Geldunterhaltspflichtigen zugeordnet wird (hier der Durchschnittsbedarf)
   ist **Anwendung** der Reihenfolge im Satz. Gilt nur bei einfachen Lebensverhältnissen.
 * **OGH RS0047548** (ECLI:AT:OGH0002:1992:RS0047548, ABGB aF § 140 Bc): betrifft nach dem Wortlaut die

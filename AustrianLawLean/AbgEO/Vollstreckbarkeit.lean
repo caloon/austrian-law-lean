@@ -89,25 +89,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "AbgEO §4" --gericht Vwgh --text` (neun Rechtssätze) und `ris.py judikatur "BAO §230"
 --gericht Vwgh --text` (die ersten zehn von 54); beide Fragen betreffen Verwaltungsrecht, daher der VwGH. Zu § 3 AbgEO
 gibt es bei den abgefragten Normen keinen Rechtssatz, der den Verfahrensweg betrifft.
-* **VwGH 2000/15/0141** (ECLI:AT:VWGH:2002:2000150141.X01), im Wortlaut: „Rückstandsausweise bilden als Exekutionstitel die
+* **VwGH 2000/15/0141** (ECLI:AT:VWGH:2002:2000150141.X01), im Wortlaut: »Rückstandsausweise bilden als Exekutionstitel die
   Grundlage der finanzbehördlichen und gerichtlichen Vollstreckung. Sie sind öffentliche Urkunden über Bestand und
-  Vollstreckbarkeit von Abgabeschulden, nicht aber Bescheide“.
-* **VwGH 96/17/0454** (ECLI:AT:VWGH:1997:1996170454.X01), im Wortlaut: „Der Rückstandsausweis muß die Person des
-  Verpflichteten sowie die Art und den Umfang der geschuldeten Leistung eindeutig bezeichnen.“
-* **VwGH Ra 2019/16/0154** (ECLI:AT:VWGH:2019:RA2019160154.L01), im Wortlaut: „Nach dem eindeutigen und
+  Vollstreckbarkeit von Abgabeschulden, nicht aber Bescheide«.
+* **VwGH 96/17/0454** (ECLI:AT:VWGH:1997:1996170454.X01), im Wortlaut: »Der Rückstandsausweis muß die Person des
+  Verpflichteten sowie die Art und den Umfang der geschuldeten Leistung eindeutig bezeichnen.«
+* **VwGH Ra 2019/16/0154** (ECLI:AT:VWGH:2019:RA2019160154.L01), im Wortlaut: »Nach dem eindeutigen und
   unmissverständlichen Wortlaut des § 230 Abs. 3 BAO entfaltet ein Ansuchen um Zahlungserleichterung nur dann die Wirkung
   der Hemmung von Einbringungsmaßnahmen und damit nach dem ebenso eindeutigen Wortlaut des § 217 Abs. 4 lit. b BAO die
   Wirkung, dass Säumniszuschläge für Abgabenschuldigkeiten insoweit nicht zu entrichten sind, wenn das Ansuchen um
   Zahlungserleichterungen vor dem Ablauf der für die Entrichtung einer Abgabe zur Verfügung stehenden Frist eingebracht
-  wurde.“ (So auch Ra 2022/13/0076, ECLI:AT:VWGH:2024:RA2022130076.L03.)
-* **VwGH Ro 2019/16/0001** (ECLI:AT:VWGH:2020:RO2019160001.J06), im Wortlaut: „Die Bestimmung des § 230 Abs. 6 BAO
-  bewirkt noch keinen Zahlungsaufschub, sondern hemmt lediglich die Einbringung.“
-* **VwGH Ra 2020/16/0158** (ECLI:AT:VWGH:2021:RA2020160158.L03), im Wortlaut: „Die mit dem Antrag auf Aussetzung
-  verbundene Wirkung der Hemmung der Einbringung nach § 230 Abs. 6 BAO besteht ab dem Zeitpunkt der Antragstellung“.
+  wurde.« (So auch Ra 2022/13/0076, ECLI:AT:VWGH:2024:RA2022130076.L03.)
+* **VwGH Ro 2019/16/0001** (ECLI:AT:VWGH:2020:RO2019160001.J06), im Wortlaut: »Die Bestimmung des § 230 Abs. 6 BAO
+  bewirkt noch keinen Zahlungsaufschub, sondern hemmt lediglich die Einbringung.«
+* **VwGH Ra 2020/16/0158** (ECLI:AT:VWGH:2021:RA2020160158.L03), im Wortlaut: »Die mit dem Antrag auf Aussetzung
+  verbundene Wirkung der Hemmung der Einbringung nach § 230 Abs. 6 BAO besteht ab dem Zeitpunkt der Antragstellung«.
 
-* **VwGH 85/14/0127** (ECLI:AT:VWGH:1985:1985140127.X04), im Wortlaut: „Das Gesetz selbst unterstreicht den bloßen
+* **VwGH 85/14/0127** (ECLI:AT:VWGH:1985:1985140127.X04), im Wortlaut: »Das Gesetz selbst unterstreicht den bloßen
   Mitteilungscharakter einer Lastschriftanzeige. Sprechen doch die §§ 227 Abs 4 lit a und 228 BAO iZm der Lastschriftanzeige von
-  einer Verständigung, die den Abgabepflichtigen über Art, Höhe und Zeitpunkt der Zahlungsverpflichtung unterrichtet“. Zum
+  einer Verständigung, die den Abgabepflichtigen über Art, Höhe und Zeitpunkt der Zahlungsverpflichtung unterrichtet«. Zum
   Verweis auf die elektronische Kenntnis sagt keiner der 19 Rechtssätze zu `BAO §227` etwas (abgefragt am 10. Dezember 2026 mit
   `ris.py judikatur "BAO §227" --gericht Vwgh --anzahl 50`; die jüngsten sind von 2016).
 

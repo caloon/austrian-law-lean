@@ -69,7 +69,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 82 (0 Treffer). Nicht abgefragt: VwGH und VfGH. „0 Treffer“ heißt nicht „keine Rechtsprechung“; für die Übergangsbestimmungen führt das RIS Rechtsprechung oft unter dem Änderungsgesetz statt unter „AVG § 82“. Das Modell enthält keinen Rechtsprechungssatz.
+Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 82 (0 Treffer). Nicht abgefragt: VwGH und VfGH. „0 Treffer“ heißt nicht ‚keine Rechtsprechung‘; für die Übergangsbestimmungen führt das RIS Rechtsprechung oft unter dem Änderungsgesetz statt unter „AVG § 82“. Das Modell enthält keinen Rechtsprechungssatz.
 
 ## Spannungen
 

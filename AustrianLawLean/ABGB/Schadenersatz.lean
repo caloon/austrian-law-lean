@@ -50,30 +50,30 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1304 und § 1489 (zu § 1295 und § 1325 gibt
 es zahllose Rechtssätze, hier nicht ausgewertet; zu § 1325 siehe auch `Faelle/Prothese.lean`).
-* **OGH RS0027129** (Norm § 1304): „Der beklagte Schädiger hat zu behaupten und zu beweisen, dass der
-  Geschädigte den eingetretenen Schaden hätte mindern können.“ (Mitverschulden und
+* **OGH RS0027129** (Norm § 1304): »Der beklagte Schädiger hat zu behaupten und zu beweisen, dass der
+  Geschädigte den eingetretenen Schaden hätte mindern können.« (Mitverschulden und
   Schadensminderung: der Schädiger trägt die Beweislast.)
-* **OGH RS0027073** (Norm § 1304 und § 9 EKHG): „Gegenüber dem krassen Verschulden einer Radfahrerin,
+* **OGH RS0027073** (Norm § 1304 und § 9 EKHG): »Gegenüber dem krassen Verschulden einer Radfahrerin,
   die bei Rotlicht in die Kreuzung einfuhr, tritt ein geringfügiges Fehlverhalten […] des
-  Personenkraftwagenlenkers so zurück, dass es bei der Schadensteilung zu vernachlässigen ist.“
-* **OGH RS0034951** (Norm § 1489): „Die Verjährungsfrist des § 1489 ABGB beginnt mit dem Zeitpunkte zu
+  Personenkraftwagenlenkers so zurück, dass es bei der Schadensteilung zu vernachlässigen ist.«
+* **OGH RS0034951** (Norm § 1489): »Die Verjährungsfrist des § 1489 ABGB beginnt mit dem Zeitpunkte zu
   laufen, in dem dem Geschädigten sowohl der Schaden und die Person des Schädigers als auch die
-  Schadensursache bekannt geworden ist.“ Das Modell fasst „Kenntnis“ in einem Parameter zusammen.
-* **OGH RS0083144** (Norm § 1489): „Die kurze Verjährung von Ersatzansprüchen (§ 1489 erster Satz
-  ABGB) beginnt nicht vor dem tatsächlichen Eintritt des Schadens zu laufen.“
-* **OGH RS0034502** (Norm § 1489 III; 4 Ob 57/78 und weitere, ECLI:AT:OGH0002:1979:RS0034502): „Der Beginn
+  Schadensursache bekannt geworden ist.« Das Modell fasst „Kenntnis“ in einem Parameter zusammen.
+* **OGH RS0083144** (Norm § 1489): »Die kurze Verjährung von Ersatzansprüchen (§ 1489 erster Satz
+  ABGB) beginnt nicht vor dem tatsächlichen Eintritt des Schadens zu laufen.«
+* **OGH RS0034502** (Norm § 1489 III; 4 Ob 57/78 und weitere, ECLI:AT:OGH0002:1979:RS0034502): »Der Beginn
   des Ablaufs der dreißigjährigen Verjährungsfrist ist unabhängig davon, wann der Schaden selbst eingetreten
-  ist sowie ob und wann der Geschädigte davon Kenntnis erlangt hat.“
-* **OGH RS0034504** (ECLI:AT:OGH0002:1979:RS0034504): „Die dreißigjährige Verjährung beginnt bereits von dem
+  ist sowie ob und wann der Geschädigte davon Kenntnis erlangt hat.«
+* **OGH RS0034504** (ECLI:AT:OGH0002:1979:RS0034504): »Die dreißigjährige Verjährung beginnt bereits von dem
   Zeitpunkt an zu laufen, zu dem die Handlung begangen ist, die den Schaden herbeigeführt hat, mag der
   Eintritt des Schadens auch später erfolgt sein; der Eintritt des Schadens kann demnach später liegen, als
-  der Ablauf der Verjährungsfrist.“
+  der Ablauf der Verjährungsfrist.«
 * **OGH 4 Ob 57/78 (16. 1. 1979, Entscheidungstext):** Die kurze Frist des Satzes 1 war bei Kenntnis des
   Schadens im Jahr 1968 und Klage 1970 nicht abgelaufen, dennoch war der Ersatzanspruch verjährt, soweit er
-  auf Unterlassungen vor dem 25. Februar 1940 (30 Jahre vor der Klage) beruhte: „Die Verjährungsfrist beginnt
+  auf Unterlassungen vor dem 25. Februar 1940 (30 Jahre vor der Klage) beruhte: »Die Verjährungsfrist beginnt
   hier also immer schon mit dem schädigenden Ereignis zu laufen, ohne dass es darauf ankäme, wann der Schaden
   selbst eingetreten ist sowie ob und wann der Geschädigte davon Kenntnis erlangt hat; selbst ein Ablauf der
-  Verjährungsfrist noch vor dem Eintritt der schädigenden Folgen ist danach durchaus denkbar“. Daraus folgt
+  Verjährungsfrist noch vor dem Eintritt der schädigenden Folgen ist danach durchaus denkbar«. Daraus folgt
   die absolute Höchstfrist (Anwendung des Entscheidungstextes, nicht der Wortlaut eines Rechtssatzes).
 * **Anwendung (keine Rechtsprechung):** Dass das Mitverschulden auch das Schmerzengeld kürzt, ist
   Lehre und Praxis; das Modell kürzt die Gesamtsumme.

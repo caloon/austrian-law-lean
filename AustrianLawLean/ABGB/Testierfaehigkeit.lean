@@ -26,10 +26,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **OGH RS0021949** (3Ob525/94; 3Ob220/22g; 2Ob12/24i u. a., `ECLI:AT:OGH0002:1994:RS0021949`):
-  „Es ist herrschende Auffassung, dass die nach § 569 Satz 4 ABGB ins Protokoll aufzunehmende Erklärung
+* **OGH RS0021949** (3Ob525/94; 3Ob220/22g; 2Ob12/24i u. a., `ECLI:AT:OGH0002:1994:RS0021949`): »Es ist herrschende Auffassung, dass die nach § 569 Satz 4 ABGB ins Protokoll aufzunehmende Erklärung
   über die Prüfung der Testierfähigkeit und deren Ergebnis eine Formvorschrift somit ein
-  Gültigkeitserfordernis ist, deren Verletzung die Erklärung des letzten Willens ungültig macht.“
+  Gültigkeitserfordernis ist, deren Verletzung die Erklärung des letzten Willens ungültig macht.«
 * **OGH RS0123218** (6Ob282/07z; 3Ob220/22g, `ECLI:AT:OGH0002:2008:RS0123218`): Die Prüfung, ob die
   Erklärung frei und überlegt erfolgt, ist im zeitlichen und räumlichen Zusammenhang mit der
   Testamentserrichtung zu protokollieren.

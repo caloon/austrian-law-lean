@@ -68,10 +68,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "ABGB §388"` und `"ABGB §393"` beim OGH (Justiz); zu den übrigen Paragraphen
 nicht eigens. Die Rechtssätze sind nach ihrem Datum teils älter als die geltende Fassung der §§ 388 ff;
 ob sie zur heutigen Fassung noch passen, ist nicht geprüft.
-* **OGH RS0012100** (Norm § 388): „Eine zur Zeit des Sommerräumungsverkaufes von einer Kundin auf einem
+* **OGH RS0012100** (Norm § 388): »Eine zur Zeit des Sommerräumungsverkaufes von einer Kundin auf einem
   Ladentisch eines Großkaufhauses vergessene Tasche, die einige Zeit später von einer Verkäuferin
   entdeckt und ins Fundbüro des Kaufhauses getragen wird, ist keine verlorene Sache i.S. der §§ 388 ff
-  ABGB.“ Wortlaut: eine in einem Geschäft vergessene Tasche ist keine verlorene Sache. **Anwendung** auf
+  ABGB.« Wortlaut: eine in einem Geschäft vergessene Tasche ist keine verlorene Sache. **Anwendung** auf
   die Straßenbahn (Fall 4.13): ein Wagen, den ein Verkehrsunternehmen beaufsichtigt, ist ein fremder,
   unter der Aufsicht eines anderen stehender Ort im Sinn des § 388 Abs 2; die Sache gilt dann im Modell
   als vergessen (eine Annahme, die das Modell als Parameter `anFremdemOrtUnterAufsicht` führt).

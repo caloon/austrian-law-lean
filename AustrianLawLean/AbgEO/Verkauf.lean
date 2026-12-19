@@ -44,12 +44,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "AbgEO §50" --gericht Vwgh --text` (zwei Rechtssätze), außerdem `"AbgEO §40"` und `"AbgEO §41"` (je null
 Treffer); Verwaltungsrecht, daher VwGH.
-* **VwGH 94/15/0002** (ECLI:AT:VWGH:1995:1994150002.X04), im Wortlaut: „Eine Verwertung von gepfändeten Gegenständen gemäß § 50 AbgEO
+* **VwGH 94/15/0002** (ECLI:AT:VWGH:1995:1994150002.X04), im Wortlaut: »Eine Verwertung von gepfändeten Gegenständen gemäß § 50 AbgEO
   ist ebenso wie eine Verwertung solcher Gegenstände durch öffentliche Versteigerung hinsichtlich von Gegenständen, die gemäß § 29
-  AbgEO der Vollstreckung entzogen sind, unzulässig.“
-* **VwGH 89/13/0268** (ECLI:AT:VWGH:1991:1989130268.X01), im Wortlaut: „Eine vom Finanzamt vorgenommene Verwertung der
+  AbgEO der Vollstreckung entzogen sind, unzulässig.«
+* **VwGH 89/13/0268** (ECLI:AT:VWGH:1991:1989130268.X01), im Wortlaut: »Eine vom Finanzamt vorgenommene Verwertung der
   Betriebsanlagen ist nicht schon deshalb rechtswidrig, weil die in Rede stehenden Steuernachforderungen "noch nicht rechtskräftig"
-  sind“.
+  sind«.
 
 Zu §§ 40, 41 und 45 wurde keine Rechtsprechung gefunden (die Abfragen nach den Paragraphen gaben null Treffer).
 

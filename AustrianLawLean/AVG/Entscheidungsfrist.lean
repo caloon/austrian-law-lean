@@ -29,8 +29,8 @@ VwGH 2001/17/0207 im RIS (`JWT_2001170207_20020625X00`). **Zu § 73 Abs 3 AVG se
   (`vwgh_2001_17_0207`). Die Norm dort lautet nicht wie § 73 Abs 3 AVG (sie spricht vom Tag, an dem der Antrag eingelangt ist: „Die Frist läuft von dem Tag, an dem der Antrag auf Sachentscheidung bei der Stelle eingelangt ist, bei der er
   einzubringen war“, wie der VwGH sie wiedergibt); die Übertragung auf § 73 Abs 3 ist **Analogie**. Der Gerichtshof nennt dort außerdem § 32 Abs 2 AVG und die entsprechende Bestimmung der Burgenländischen Landesabgabenordnung
   (gleichlautend zu § 32 Abs 2 AVG).
-* **VwGH 2012/12/0138** (17. 4. 2013, Rechtssatz `ECLI:AT:VWGH:2013:2012120138.X01`): Der Gerichtshof hat „die dem § 73 Abs. 1 AVG entsprechende Regelung des Abs. 3 leg. cit. dahingehend ausgelegt, dass die Entscheidungsfrist über
-  einen Devolutionsantrag mit Einlangen desselben bei der obersten Dienstbehörde zu laufen beginnt“. Abs 3 wird also als gleichartig zu Abs 1 verstanden (dort: „sechs Monate nach deren Einlangen“), nicht als Sonderregel für den Tag.
+* **VwGH 2012/12/0138** (17. 4. 2013, Rechtssatz `ECLI:AT:VWGH:2013:2012120138.X01`): Der Gerichtshof hat »die dem § 73 Abs. 1 AVG entsprechende Regelung des Abs. 3 leg. cit. dahingehend ausgelegt, dass die Entscheidungsfrist über
+  einen Devolutionsantrag mit Einlangen desselben bei der obersten Dienstbehörde zu laufen beginnt«. Abs 3 wird also als gleichartig zu Abs 1 verstanden (dort: „sechs Monate nach deren Einlangen“), nicht als Sonderregel für den Tag.
 * **VwGH 90/11/0212** (8. 3. 1991) und **87/07/0038** (16. 6. 1987): Mit dem zeitgerechten Einlangen des Devolutionsantrags bei der Oberbehörde verliert die Unterbehörde die Zuständigkeit; allein maßgebend ist der Zeitpunkt des Einlangens
   bei der in Betracht kommenden Oberbehörde. Sie sagen nichts zum Fristende.
 * **Gesetzgebung:** § 8 Abs 1 Satz 2 VwGVG sagt für die Säumnisbeschwerde dasselbe in der Fassung „Zeitpunkt, in dem der Antrag … eingelangt ist“; das Modell dazu (`VwGVG.Beschwerde.entscheidungsfristEnde`) rechnet das Ende mit dem Monatsende nach

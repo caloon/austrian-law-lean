@@ -34,13 +34,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH zu § 3 ARG (5 Treffer am 4. 12. 2026).
-* **OGH RS0052343** (`ECLI:AT:OGH0002:1991:RS0052343`, 9ObA164/91): „Die Wochenendruhe hat mindestens
+* **OGH RS0052343** (`ECLI:AT:OGH0002:1991:RS0052343`, 9ObA164/91): »Die Wochenendruhe hat mindestens
   sechsunddreißig Stunden zu dauern und den ganzen Sonntag zu umfassen. Wenn die Wochenendruhe (gemäß § 3
   Abs 2 ARG) mit dem gesetzlich spätesten Zeitpunkt am Samstag um dreizehn Uhr beginnt, wäre ein
   Arbeitsbeginn in der folgenden Arbeitswoche bereits am Montag um ein Uhr nachts zulässig. […] Die
   gesetzliche Dauer der Wochenendruhe ist jedoch als Mindestausmaß anzusehen, das nicht unterschritten, aber
   selbstverständlich überschritten werden darf. Die Wochenendruhe endet mit der Arbeitsaufnahme in der
-  folgenden Arbeitswoche.“ Das Modell folgt dem: ganzer Sonntag, 36 Stunden als Mindestmaß.
+  folgenden Arbeitswoche.« Das Modell folgt dem: ganzer Sonntag, 36 Stunden als Mindestmaß.
 * **OGH RS0117622** (`ECLI:AT:OGH0002:2003:RS0117622`, 8ObA15/03v): Wöchentliche Ruhezeiten können nur für
   die Mindestruhezeit einer Kalenderwoche angerechnet werden, auch wenn sie in andere Kalenderwochen
   hineinragen (nicht modelliert: Das Modell zählt die Ruhezeit ab dem Beginn am Samstag).

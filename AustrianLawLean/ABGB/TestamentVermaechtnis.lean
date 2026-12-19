@@ -45,12 +45,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "ABGB §648" --gericht Justiz` am 4. Dezember 2026.
-* **OGH RS0012583** (`ECLI:AT:OGH0002:1982:RS0012583`): „Ein Vorausvermächtnis zugunsten des Alleinerben
-  ist möglich.“
-* **OGH RS0107755** (`ECLI:AT:OGH0002:1997:RS0107755`): „Die Aussetzung eines Vermächtnisses an den
+* **OGH RS0012583** (`ECLI:AT:OGH0002:1982:RS0012583`): »Ein Vorausvermächtnis zugunsten des Alleinerben
+  ist möglich.«
+* **OGH RS0107755** (`ECLI:AT:OGH0002:1997:RS0107755`): »Die Aussetzung eines Vermächtnisses an den
   Alleinerben wird von Lehre und Rechtsprechung unter Hinweis auf § 648 ABGB als zulässig erachtet und
   hat zur Folge, dass der bedachte Erbe hinsichtlich des Vermächtnisgegenstandes in seinen
-  Rechtsverhältnissen zu anderen Personen wie ein Legatar zu behandeln ist.“
+  Rechtsverhältnissen zu anderen Personen wie ein Legatar zu behandeln ist.«
 
 ## Befunde
 

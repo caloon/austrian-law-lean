@@ -39,23 +39,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ABGB §1320" --gericht Justiz` (OGH, zahlreiche Rechtssätze zu § 1320).
-* **OGH RS0030291:** „Die Haftung des Tierhalters nach § 1320 ABGB ist grundsätzlich
-  Verschuldenshaftung und nicht Erfolgshaftung.“
-* **OGH RS0105089:** „Der Tierhalter hat bei der Verwahrung und Beaufsichtigung des Tieres die
+* **OGH RS0030291:** »Die Haftung des Tierhalters nach § 1320 ABGB ist grundsätzlich
+  Verschuldenshaftung und nicht Erfolgshaftung.«
+* **OGH RS0105089:** »Der Tierhalter hat bei der Verwahrung und Beaufsichtigung des Tieres die
   objektiv erforderliche Sorgfalt einzuhalten. Er hat daher zu beweisen, dass er sich nicht
   rechtswidrig verhielt; misslingt ihm dieser Beweis, haftet er für sein rechtswidriges, wenn auch
-  schuldloses Verhalten.“
-* **OGH RS0030365:** „Das Erfordernis einer ordnungsgemäßen Verwahrung darf nicht überspannt werden.
+  schuldloses Verhalten.«
+* **OGH RS0030365:** »Das Erfordernis einer ordnungsgemäßen Verwahrung darf nicht überspannt werden.
   Es kann vom Tierhalter nicht eine Verwahrung von in der Regel gutmütigen und ungefährlichen
   Haustieren verlangt werden, die jede nur denkbare Beschädigung mit Sicherheit ausschließt, sondern
   es müssen jene Vorkehrungen als genügend angesehen werden, die vom Tierhalter unter Berücksichtigung
-  des bisherigen Verhaltens des Tieres billigerweise erwartet werden können.“
-* **OGH RS0030041:** „Die Aufsicht über einen Hund muß nicht immer darin bestehen, daß er an die Leine
+  des bisherigen Verhaltens des Tieres billigerweise erwartet werden können.«
+* **OGH RS0030041:** »Die Aufsicht über einen Hund muß nicht immer darin bestehen, daß er an die Leine
   gelegt wird. Wenn er den Befehlen seiner Aufsichtsperson gehorcht, genügt es, daß ihn die
   Aufsichtsperson stets im Auge behält, um ihn durch Zuruf zu leiten, soweit es die Sicherung des
-  Verkehrs erfordert.“
+  Verkehrs erfordert.«
 * **Anwendung (keine Rechtsprechung):** Wie viel Verwahrung „erforderlich“ ist, ist Einzelfall
-  (RS0030567: „richtet sich immer nach den Umständen des Einzelfalls“); das Modell nimmt dafür einen
+  (RS0030567: »richtet sich immer nach den Umständen des Einzelfalls«); das Modell nimmt dafür einen
   Parameter. Die Einstufung von Tierschaden-Fällen unter § 1320 Abs 1 Satz 1 oder Satz 2 ist nicht
   modelliert.
 

@@ -40,28 +40,25 @@ Abgefragt: `ris.py judikatur "AbgEO §26" --gericht Vwgh --text` (die ersten zeh
 VwGH. Am 10. Dezember 2026 nachgefragt (Issue #374): `"AbgEO §26"` mit `--anzahl 50` (40 Rechtssätze, der jüngste VwGH 2009/16/0226 vom
 10. 5. 2010) und `"AbgEO §16"` (25 Rechtssätze, der jüngste Ra 2020/16/0114 vom 4. 5. 2023, zur Tilgung): keine Entscheidung zu den
 Gebühren nach der Neufassung durch BGBl. I Nr. 108/2022.
-* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X01), im Wortlaut: „Die Pfändungsgebühr ist eine reine Amtshandlungsgebühr.
+* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X01), im Wortlaut: »Die Pfändungsgebühr ist eine reine Amtshandlungsgebühr.
   Sie wird insbesondere wegen der der Behörde bei Durchführung der Pfändung auflaufenden Kosten erhoben und sie ist sohin
   auch dann zu entrichten, wenn die durchgeführte Amtshandlung zu keiner Pfändung führte, sei es, daß keine pfändbaren
-  Gegenstände vorgefunden oder der Schuldner nicht angetroffen wurde“.
-* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X07), im Wortlaut: „Eine Exekution, die wegen des Zutreffens der
+  Gegenstände vorgefunden oder der Schuldner nicht angetroffen wurde«.
+* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X07), im Wortlaut: »Eine Exekution, die wegen des Zutreffens der
   Voraussetzungen nach § 16 Z 6 AbgEO nicht durchgeführt bzw fortgesetzt werden durfte, ist einer "erfolglos verlaufenen"
-  Exekution iSd § 26 Abs 2 AbgEO nicht gleichzusetzen.“
-* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X03), im Wortlaut: „Wenn im Hinblick auf § 16 AbgEO von der Durchführung
+  Exekution iSd § 26 Abs 2 AbgEO nicht gleichzusetzen.«
+* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X03), im Wortlaut: »Wenn im Hinblick auf § 16 AbgEO von der Durchführung
   oder Fortsetzung einer Exekution Abstand zu nehmen wäre, liegen ungeeignete Vollstreckungsmaßnahmen vor und ist ein Anspruch
-  auf Gebühren iSd § 26 AbgEO nicht gegeben“.
-* **VwGH 92/15/0176** (ECLI:AT:VWGH:1994:1992150176.X02), im Wortlaut: „Handlungen, die sich von vornherein als objektiv ungeeignet
-  darstellen, begründen keine Kostenpflicht. Die Gebührenpflicht entfällt auch dann, wenn sich die Exekution (nachträglich) als
-  unzulässig erweist, weil bei ihrer Durchführung oder Fortsetzung ein Einstellungsgrund iSd § 16 AbgEO nicht beachtet wurde.“ Und:
-  „Dementsprechend ist bei der Gebührenvorschreibung als Vorfrage anhand einer auf den Zeitpunkt des Beginnes der Amtshandlung
+  auf Gebühren iSd § 26 AbgEO nicht gegeben«.
+* **VwGH 92/15/0176** (ECLI:AT:VWGH:1994:1992150176.X02), im Wortlaut: »Handlungen, die sich von vornherein als objektiv ungeeignet darstellen, begründen keine Kostenpflicht. Die Gebührenpflicht entfällt auch dann, wenn sich die Exekution (nachträglich) als unzulässig erweist, weil bei ihrer Durchführung oder Fortsetzung ein Einstellungsgrund iSd § 16 AbgEO nicht beachtet wurde.« Und: »Dementsprechend ist bei der Gebührenvorschreibung als Vorfrage anhand einer auf den Zeitpunkt des Beginnes der Amtshandlung
   abgestellten Betrachtungsweise zu prüfen, ob die tatsächlich durchgeführten Vollstreckungsmaßnahmen im Hinblick auf das Vorliegen
-  von Erstellungsgründen unzulässig gewesen wären.“ („Erstellungsgründen“ so im RIS.)
-* **VwGH 92/15/0176** (ECLI:AT:VWGH:1994:1992150176.X05), im Wortlaut: „Die Anordnung des § 26 Abs 2 AbgEO kommt somit dann nicht zum
+  von Erstellungsgründen unzulässig gewesen wären.« („Erstellungsgründen“ so im RIS.)
+* **VwGH 92/15/0176** (ECLI:AT:VWGH:1994:1992150176.X05), im Wortlaut: »Die Anordnung des § 26 Abs 2 AbgEO kommt somit dann nicht zum
   Tragen, wenn eine Pfändung deshalb rechtmäßig gar nicht durchgeführt werden durfte, weil ihr der Einstellungsgrund des § 16 Z 6 AbgEO
   entgegenstand. § 26 Abs 2 AbgEO verbleibt für jene Fälle, in denen die Exekution mangels Vorliegens von Einstellungsgründen rechtmäßig
-  hätte durchgeführt werden dürfen.“
-* **VwGH 2006/15/0189** (ECLI:AT:VWGH:2006:2006150189.X01), im Wortlaut: „Ein Bescheid nach § 26 AbgEO verletzt die
-  Abgabenschuldnerin nicht in ihrem Recht auf Aussetzung der Einhebung nach § 212a BAO.“
+  hätte durchgeführt werden dürfen.«
+* **VwGH 2006/15/0189** (ECLI:AT:VWGH:2006:2006150189.X01), im Wortlaut: »Ein Bescheid nach § 26 AbgEO verletzt die
+  Abgabenschuldnerin nicht in ihrem Recht auf Aussetzung der Einhebung nach § 212a BAO.«
 
 **Anwendung (nicht im Wortlaut der Rechtssätze):** Die Rechtssätze von 1994 und 2000 betreffen die Fassung vor BGBl. I Nr. 108/2022; siehe
 „Spannungen“. Der Parameter `grundBestandBeiAmtshandlung` in `gebuehrenNachRechtsprechung` folgt der „auf den Zeitpunkt des Beginnes der

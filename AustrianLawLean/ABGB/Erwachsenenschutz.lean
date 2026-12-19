@@ -116,13 +116,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "ABGB §246" --gericht Justiz` (24 Treffer, die ersten zehn angesehen) und
 mit `Abs1 Z6`.
-* **OGH RS0143702** (9Ob122/25v u. a., `ECLI:AT:OGH0002:2026:RS0143702`): „Die Frist für den Ablauf der
-  gerichtlichen Erwachsenenvertretung ist eine Höchstfrist, die das Gericht nicht ausschöpfen muss.“ Das
+* **OGH RS0143702** (9Ob122/25v u. a., `ECLI:AT:OGH0002:2026:RS0143702`): »Die Frist für den Ablauf der
+  gerichtlichen Erwachsenenvertretung ist eine Höchstfrist, die das Gericht nicht ausschöpfen muss.« Das
   Modell setzt das um: Das Gericht kann kürzer befristen (`abgelaufen`).
-* **OGH RS0143717** (6Ob198/25y u. a., `ECLI:AT:OGH0002:2026:RS0143717`): „Eine Verlängerung einer
+* **OGH RS0143717** (6Ob198/25y u. a., `ECLI:AT:OGH0002:2026:RS0143717`): »Eine Verlängerung einer
   aufrechten gerichtlichen Erwachsenenvertretung nach § 246 Abs 1 Z 6 ABGB idF BudgetbegleitG 2025, BGBl
   I 2025/25, und § 1503 Abs 27 ABGB um zwei Jahre ohne Durchführung eines Erneuerungsverfahrens ist
-  nicht zulässig.“ Das Übergangsrecht nach § 1503 Abs 27 ist nicht modelliert; die Frist ist hier die
+  nicht zulässig.« Das Übergangsrecht nach § 1503 Abs 27 ist nicht modelliert; die Frist ist hier die
   Fünfjahresfrist der geltenden Fassung, gerechnet ab dem Beschluss oder der letzten Erneuerung.
 
 ## Befunde

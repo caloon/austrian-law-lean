@@ -19,7 +19,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 80 (0 Treffer), § 80a (0), § 81 (0). Nicht abgefragt: VwGH und VfGH. „0 Treffer“ heißt nicht „keine Rechtsprechung“. Das Modell enthält keinen Rechtsprechungssatz.
+Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 80 (0 Treffer), § 80a (0), § 81 (0). Nicht abgefragt: VwGH und VfGH. „0 Treffer“ heißt nicht ‚keine Rechtsprechung‘. Das Modell enthält keinen Rechtsprechungssatz.
 
 ## Spannungen
 

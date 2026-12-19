@@ -44,17 +44,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "AÜG §12" --gericht Justiz` am 4. Dezember 2026 (3 Treffer).
-* **RS0012675** (OGH, `ECLI:AT:OGH0002:2002:RS0012675`): Die Mitteilung nach § 12 Abs 1 stelle „für sich
-  allein regelmäßig keine vertragliche Vereinbarung über die Lage der Arbeitszeit“ dar, sondern
-  informiere den Arbeitnehmer „nur deklarativ darüber“. Das Modell macht keine Aussage über die
+* **RS0012675** (OGH, `ECLI:AT:OGH0002:2002:RS0012675`): Die Mitteilung nach § 12 Abs 1 stelle »für sich allein regelmäßig keine vertragliche Vereinbarung über die Lage der Arbeitszeit« dar, sondern informiere den Arbeitnehmer »nur deklarativ darüber«. Das Modell macht keine Aussage über die
   Lage der Arbeitszeit.
 Abfrage `ris.py judikatur "AÜG §6" --gericht Justiz` am 4. Dezember 2026 (6 Treffer).
-* **RS0050631** (OGH, `ECLI:AT:OGH0002:1993:RS0050631`): „Unter den Arbeitnehmerschutzvorschriften ist der
-  technische Arbeitsschutz (auch Gefahrenschutz und Betriebsschutz) zu verstehen.“ Das Modell wertet
+* **RS0050631** (OGH, `ECLI:AT:OGH0002:1993:RS0050631`): »Unter den Arbeitnehmerschutzvorschriften ist der
+  technische Arbeitsschutz (auch Gefahrenschutz und Betriebsschutz) zu verstehen.« Das Modell wertet
   den Inhalt der Schutzvorschriften nicht aus.
-* **RS0119354** (OGH, `ECLI:AT:OGH0002:2004:RS0119354`): Die Fürsorgepflicht erstrecke sich „zumindest in
+* **RS0119354** (OGH, `ECLI:AT:OGH0002:2004:RS0119354`): Die Fürsorgepflicht erstrecke sich »zumindest in
   gewisser Weise auch auf den, in dessen Betrieb der Arbeitnehmer in abhängiger Weise eingegliedert
-  ist“. Das deckt sich mit Abs 3 (Fürsorge obliegt „auch“ dem Beschäftiger, `arbeitgeberImSinneDes`).
+  ist«. Das deckt sich mit Abs 3 (Fürsorge obliegt „auch“ dem Beschäftiger, `arbeitgeberImSinneDes`).
 * **RS0119676** (OGH, `ECLI:AT:OGH0002:2004:RS0119676`): Der Arbeitnehmer sei wegen eines vertrags- oder
   gesetzwidrigen Verhaltens des Beschäftigers nur dann zum Austritt berechtigt, wenn der Überlasser
   davon Kenntnis hat und trotz Aufforderung durch den Arbeitnehmer nicht für geeignete Abhilfe sorgt.

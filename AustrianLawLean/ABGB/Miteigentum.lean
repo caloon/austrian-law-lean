@@ -60,13 +60,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zwei Rechtssätze des OGH, nur im Wortlaut verwendet:
 
-* RS0117159 (ECLI:AT:OGH0002:2002:RS0117159): „Die fehlende Zustimmung eines Teilhabers kann im Fall
+* RS0117159 (ECLI:AT:OGH0002:2002:RS0117159): »Die fehlende Zustimmung eines Teilhabers kann im Fall
   von Veränderungen tatsächlicher und rechtlicher Natur, die § 828 ABGB zu unterstellen sind, nicht
-  durch einen Beschluss des Außerstreitrichters ersetzt werden.“ Im Modell: `alleinVeraenderung`
+  durch einen Beschluss des Außerstreitrichters ersetzt werden.« Im Modell: `alleinVeraenderung`
   liefert bei Uneinigkeit über eine Verfügung über fremde Anteile `some false`.
-* RS0013440 (ECLI:AT:OGH0002:1967:RS0013440): Der Außerstreitrichter entscheidet über die
-  Genehmigung der Aufkündigung eines Minderheitseigentümers durch die Mehrheitseigentümer „nach
-  Ermessen darnach, ob die von der Mehrheit beschlossene Maßnahme offenbar vorteilhaft ist“. Das
+* RS0013440 (ECLI:AT:OGH0002:1967:RS0013440): Der Außerstreitrichter entscheidet über die Genehmigung der Aufkündigung eines Minderheitseigentümers durch die Mehrheitseigentümer »nach Ermessen darnach zu fällen, ob die von der Mehrheit beschlossene Maßnahme offenbar vorteilhaft ist«. Das
   Modell kennt dieses Ermessen nicht (siehe unten).
 
 Dass eine Erhaltungsmaßnahme wie die Sanierung eines Daches zur ordentlichen Verwaltung gehört und
@@ -76,15 +74,15 @@ ist die Einordnung ein **Parameter** (`Massnahme`), die Beispiele treffen sie al
 Abgefragt (Review 6. 12. 2026): OGH zu § 833, § 834 und § 835 ABGB. Weitere Rechtssätze, nur im
 Wortlaut verwendet:
 
-* RS0013692 (zuletzt 5Ob38/25m): „Wichtige Veränderungen im Sinn des § 834 ABGB können gegen den
+* RS0013692 (zuletzt 5Ob38/25m): »Wichtige Veränderungen im Sinn des § 834 ABGB können gegen den
   Willen der Minderheitseigentümer nur nach Einhaltung der Vorschriften des § 835 ABGB vorgenommen
-  werden. Das betrifft auch Verträge mit dritten Personen.“
-* RS0013734 (zuletzt 5Ob126/26d): „Bei Stimmengleichheit entscheidet auch in Sachen der ordentlichen
-  Verwaltung (hier Kündigung) der Richter.“
-* RS0013418 (zuletzt 1Ob115/26g): „Der vom Minderheitseigentümer oder Hälfteeigentümer ohne
+  werden. Das betrifft auch Verträge mit dritten Personen.«
+* RS0013734 (zuletzt 5Ob126/26d): »Bei Stimmengleichheit entscheidet auch in Sachen der ordentlichen
+  Verwaltung (hier Kündigung) der Richter.«
+* RS0013418 (zuletzt 1Ob115/26g): »Der vom Minderheitseigentümer oder Hälfteeigentümer ohne
   Zustimmung der übrigen Eigentumsgenossen abgeschlossene Bestandvertrag bindet diese nicht; sie
   können vielmehr gegen den Bestandnehmer mit Räumungsklage vorgehen (mit eingehender Darstellung
-  der bisherigen, nicht einheitlichen Judikatur).“
+  der bisherigen, nicht einheitlichen Judikatur).«
 
 ## Spannungen
 

@@ -59,22 +59,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "ABGB §1175" --gericht Justiz` (4. Dezember 2026). Zur Entstehung der Gesellschaft:
 
-* **OGH RS0022210** (`ECLI:AT:OGH0002:1971:RS0022210`): „Der Vertrag über die Gründung einer Gesellschaft
+* **OGH RS0022210** (`ECLI:AT:OGH0002:1971:RS0022210`): »Der Vertrag über die Gründung einer Gesellschaft
   bürgerlichen Rechts kann ausdrücklich oder stillschweigend geschlossen werden. Er bedarf auch nicht
   der Schriftform, sondern er kann mündlich geschlossen werden; er setzt aber die Absicht der am
-  Gesellschaftsvertrag beteiligten Personen voraus, einen solchen Vertrag zu schließen.“ Im Modell der
+  Gesellschaftsvertrag beteiligten Personen voraus, einen solchen Vertrag zu schließen.« Im Modell der
   Parameter `vertrag`.
 * **OGH RS0014571** (`ECLI:AT:OGH0002:1977:RS0014571`): Voraussetzung für die konkludente Begründung
   eines Gesellschaftsverhältnisses ist zunächst die Gemeinschaftlichkeit des Zweckes; das stillschweigende
   Zustandekommen kann weiters nur angenommen werden, wenn Umstände vorliegen, die keinen Zweifel
   aufkommen lassen, dass sich die Beteiligten über den Abschluss eines Gesellschaftsvertrages einig
   gewesen sind (der Rechtssatz betrifft Lebensgefährten; auf andere Personen ist es eine **Analogie**).
-* **OGH RS0022118** (`ECLI:AT:OGH0002:1963:RS0022118`): „Das Vorliegen einer wenigstens losen
+* **OGH RS0022118** (`ECLI:AT:OGH0002:1963:RS0022118`): »Das Vorliegen einer wenigstens losen
   Gemeinschaftsorganisation und eines Einwirkungsrechtes jedes Partners ist ein wesentliches
-  Tatbestandsmerkmal einer Gesellschaft nach § 1175 ff ABGB.“ Das Modell hat dafür keinen eigenen
+  Tatbestandsmerkmal einer Gesellschaft nach § 1175 ff ABGB.« Das Modell hat dafür keinen eigenen
   Parameter; es steckt in `vertrag` und `gemeinsamerZweck`.
-* **OGH RS0110698** (`ECLI:AT:OGH0002:1998:RS0110698`): Ob schlüssig eine Erwerbsgesellschaft errichtet
-  wurde, kann „immer nur nach den Umständen des Einzelfalles beurteilt werden“. Deshalb sind die
+* **OGH RS0110698** (`ECLI:AT:OGH0002:1998:RS0110698`): Ob schlüssig eine Erwerbsgesellschaft errichtet wurde, kann »immer nur nach den Umständen des Einzelfalles beurteilt werden«. Deshalb sind die
   Tatbestandsmerkmale hier Parameter.
 
 ## Befunde

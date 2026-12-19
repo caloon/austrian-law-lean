@@ -45,11 +45,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "ASchG §10" --gericht Justiz` (keine Treffer) und `--gericht Vwgh`
 (6 Rechtssätze).
-* **VwGH 2005/02/0198** (23. 5. 2006, ECLI:AT:VWGH:2006:2005020198.X01): § 10 Abs 9 Satz 2 „regelt zwar
-  ausdrücklich nur, dass (bereits bestellte) Sicherheitsvertrauenspersonen nicht rechtswirksam zu
-  verantwortlichen Beauftragten […] bestellt werden können“; aus der „Unvereinbarkeit“ dieser beiden
-  Funktionen ist der Schluss zu ziehen, dass „umgekehrt auch die Bestellung eines solchen
-  verantwortlichen Beauftragten zur Sicherheitsvertrauensperson nicht rechtswirksam erfolgen kann“. Das
+* **VwGH 2005/02/0198** (23. 5. 2006, ECLI:AT:VWGH:2006:2005020198.X01): § 10 Abs 9 Satz 2 »regelt zwar ausdrücklich nur, dass (bereits bestellte) Sicherheitsvertrauenspersonen nicht rechtswirksam zu verantwortlichen Beauftragten […] bestellt werden können«; aus der „Unvereinbarkeit“ dieser beiden Funktionen ist der Schluss zu ziehen, dass »umgekehrt auch die Bestellung eines solchen
+  verantwortlichen Beauftragten zur Sicherheitsvertrauensperson nicht rechtswirksam erfolgen kann«. Das
   Modell setzt das in `bestellbar` um (Rechtsprechungssatz über den Wortlaut hinaus).
 
 ## Befunde

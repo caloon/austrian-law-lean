@@ -25,16 +25,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "AÜG §14" --gericht Justiz` am 4. Dezember 2026 (7 Treffer).
-* **RS0120833** (OGH, `ECLI:AT:OGH0002:2006:RS0120833`): § 14 normiere „die Haftung des Beschäftigers
+* **RS0120833** (OGH, `ECLI:AT:OGH0002:2006:RS0120833`): § 14 normiere »die Haftung des Beschäftigers
   für die gesamten der überlassenen Arbeitskraft für die Beschäftigung in seinem Betrieb zustehenden
   Entgeltansprüche und die entsprechenden Dienstgeber- und Dienstnehmerbeiträge zur Sozialversicherung
   als Bürge. Zweck dieser Regelung ist einmal die Sicherung der finanziellen Ansprüche der überlassenen
   Arbeitskräfte. Darüber hinaus soll sie auch den Beschäftiger zu einer sorgfältigen Auswahl des
-  Überlassers anregen.“
-* **RS0051731** (OGH, `ECLI:AT:OGH0002:1991:RS0051731`): Die Bestimmung gebe dem Beschäftiger „kein Recht,
+  Überlassers anregen.«
+* **RS0051731** (OGH, `ECLI:AT:OGH0002:1991:RS0051731`): Die Bestimmung gebe dem Beschäftiger »kein Recht,
   die Erfüllung seiner vertraglichen Verpflichtungen gegenüber dem Überlasser vom Nachweis der
   Bezahlung des Entgeltes an die überlassenen Arbeitskräfte oder der Sozialversicherungsbeiträge für
-  diese abhängig zu machen.“ Das Modell enthält kein solches Zurückbehaltungsrecht.
+  diese abhängig zu machen.« Das Modell enthält kein solches Zurückbehaltungsrecht.
 
 ## Befunde
 

@@ -32,19 +32,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "ASVG §333" / "§333 Abs1" / "§333 Abs3" --gericht Justiz --text`.
-* **RS0085236 (OGH):** „Durch § 333 Abs 1 ASVG werden alle sich aus einem Arbeitsunfall ergebenden
+* **RS0085236 (OGH):** »Durch § 333 Abs 1 ASVG werden alle sich aus einem Arbeitsunfall ergebenden
   Schadenersatzansprüche, soweit sie Personenschäden betreffen und sich gegen den Dienstgeber oder
   die ihm Gleichgestellten richten, abschließend geregelt und damit alle anderen Haftungsgründe,
   insbesondere auch die Bestimmungen des ABGB, des EKHG oder anderer Haftpflichtvorschriften,
-  ausgeschlossen.“ Auch die Haftung für Gehilfen (§§ 1313a, 1315 ABGB) und die Halterhaftung nach
+  ausgeschlossen.« Auch die Haftung für Gehilfen (§§ 1313a, 1315 ABGB) und die Halterhaftung nach
   dem EKHG sind danach ausgeschlossen. Umgesetzt in `ergebnis` (Personenschaden: kein Ersatz ohne
   Vorsatz, unabhängig vom Haftungsgrund).
-* **RS0031306 (OGH):** „Die Einschränkung der zivilrechtlichen Haftung nach § 333 ASVG bezieht sich
-  auf alle Schadenersatzansprüche, auch auf Schmerzengeld.“
+* **RS0031306 (OGH):** »Die Einschränkung der zivilrechtlichen Haftung nach § 333 ASVG bezieht sich
+  auf alle Schadenersatzansprüche, auch auf Schmerzengeld.«
 * **RS0122877 (OGH):** Dem nicht vorsätzlich schädigenden Dienstgeber kommt die Haftungsbefreiung
   auch bei Verletzung der Streupflicht und bei Wegehalterhaftung (§ 1319a ABGB) zugute.
-* **RS0085140 (OGH):** „Die Ausnahmeregelung des § 333 Abs 3 ASVG setzt voraus, dass der zu ersetzende
-  Schaden von einer Haftpflichtversicherung gedeckt ist.“ Umgesetzt als Eingabe `versicherungssumme`
+* **RS0085140 (OGH):** »Die Ausnahmeregelung des § 333 Abs 3 ASVG setzt voraus, dass der zu ersetzende
+  Schaden von einer Haftpflichtversicherung gedeckt ist.« Umgesetzt als Eingabe `versicherungssumme`
   für Abs 3; ein nicht gedeckter Schaden ist darin als Summe 0 abzubilden (Anwendung).
 * **RS0017545 (OGH):** § 333 schließt Ersatzansprüche nach dem ABGB gegen einen Zweitschädiger nicht
   aus. Nicht modelliert; Anwendung: Das Privileg schützt nur den Dienstgeber und die Gleichgestellten

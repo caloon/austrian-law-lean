@@ -47,9 +47,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "AVG §33" --gericht Vwgh` und `ris.py judikatur "VwGVG §7" --gericht Vwgh`
 (siehe auch `AVG/Fristen.lean`, `VwGVG/Beschwerde.lean`).
-* **VwGH Ra 2025/10/0162:** „Die Frage der Verspätung eines Rechtsmittels ist unabhängig von
+* **VwGH Ra 2025/10/0162:** »Die Frage der Verspätung eines Rechtsmittels ist unabhängig von
   einem bloß anhängigen, aber noch nicht bejahend entschiedenen Wiedereinsetzungsantrag sogleich auf
-  Grund der Aktenlage zu entscheiden“ (ECLI:AT:VWGH:2025:RA2025100162.L01, zu § 71 AVG, § 33 VwGVG,
+  Grund der Aktenlage zu entscheiden« (ECLI:AT:VWGH:2025:RA2025100162.L01, zu § 71 AVG, § 33 VwGVG,
   § 7 Abs 4 VwGVG). Das Modell trennt deshalb die Rechtzeitigkeit des Rechtsmittels
   (`rechtzeitig`) von der Wiedereinsetzung (`entscheide`).
 * Zur Parteistellung nach § 8 AVG und zu den Begriffen „unvorhergesehen“, „unabwendbar“ und „minderer
