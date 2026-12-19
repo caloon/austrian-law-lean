@@ -227,12 +227,16 @@ def rechtssatz_zitate(src: str) -> tuple[list[tuple[int, str]], int, int]:
     return aus, geprueft, nicht
 
 
-GZ = re.compile(r"\b\d+\s?(?:Ob|ObA|ObS|Os|Fsc|Fss|Nc|Nd|Ns|Bkd|Ds|Präs)\s?\d+/\d+[a-z]?\d*")
+# Registerbuchstaben in beliebiger Schreibung (das RIS schreibt „10Obs51/26m“, die Module „10 ObS 51/26m“).
+GZ = re.compile(r"\b\d+\s?(?:Ob[AaSs]?|Os|Fsc|Fss|Nc|Nd|Ns|Bkd|Ds|Präs)\s?\d+/\d+[a-z]?\d*")
+# Satzende vor einer neuen Entscheidung: Geschäftszahlen danach gehören nicht mehr zur RS-Nummer davor.
+SATZENDE = re.compile(r"\.\s+(?=(?:OGH|VwGH|VfGH|EuGH|OLG|LG|BVwG)\b)")
+LISTE = re.compile(r"\s*(?:,|;|und|sowie)\s*(?:OGH\s+)?")
 DATUM_TEXT = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})\b|\b(\d{4})-(\d\d)-(\d\d)\b")
 
 
 def _gz(s: str) -> str:
-    return re.sub(r"[a-z]\d*$", "", re.sub(r"\s+", "", s.split("(")[0]))
+    return re.sub(r"[a-z]\d*$", "", re.sub(r"\s+", "", s.split("(")[0])).lower()
 
 
 def rechtssatz_angaben(src: str) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
@@ -250,11 +254,17 @@ def rechtssatz_angaben(src: str) -> tuple[list[tuple[int, str]], list[tuple[int,
             ende = treffer[i + 1].start() if i + 1 < len(treffer) else len(zeile)
             seg = zeile[m.end():ende]
             seg = re.split(r"[»„“]", seg)[0]
+            seg = SATZENDE.split(seg)[0]
             for ecli in re.findall(r"ECLI:AT:[A-Z0-9]+:\d{4}:(?:RS\d{7})", seg):
                 if ecli.endswith(m.group(0)) and e.get("ecli") and ecli != e["ecli"]:
                     fehler.append((zeile_nr, f"{m.group(0)}: {ecli} angegeben, gespeichert ist {e['ecli']}"))
             kette = {_gz(x) for x in GZ.findall(" ; ".join(e.get("geschaeftszahl", [])))}   # auch „11Os62/92 (11Os63/92)“
-            for gz in GZ.findall(seg):
+            # „RS1, RS2, 10 ObS 1/20a“: Geschäftszahlen nach einer Liste von RS-Nummern gehören nicht zur letzten
+            liste = i > 0 and LISTE.fullmatch(zeile[treffer[i - 1].end():m.start()]) and re.match(r"\s*[,;]", seg)
+            text = rechtsprechung.volltext(e).replace(" ", "").lower()
+            for gz in ([] if liste else GZ.findall(seg)):
+                if gz.replace(" ", "").lower() in text:   # der Rechtssatz nennt die Entscheidung selbst („8 ObA 250/95 ist vereinzelt geblieben“)
+                    continue
                 if kette and _gz(gz) not in kette:
                     fehler.append((zeile_nr, f"{m.group(0)}: Geschäftszahl {gz} gehört nicht zur Kette dieses Rechtssatzes "
                                              f"({', '.join(e.get('geschaeftszahl', [])[:6])}{' …' if len(kette) > 6 else ''})"))
