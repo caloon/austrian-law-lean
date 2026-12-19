@@ -50,12 +50,11 @@ Abgefragt am 13. Dezember 2026 im RIS (siehe `WrKGG.Gruppen`): Mit der Norm „K
 VfGH und den Landesverwaltungsgerichten keine Entscheidung. Der Volltext der Entscheidung war im RIS nicht abrufbar (nur der Rechtssatz
 ist veröffentlicht); die Aussage unten steht im Wortlaut des Rechtssatzes.
 
-* **VwGH 11. 2. 2026, Ra 2022/10/0174** (Rechtssatz, ECLI:AT:VWGH:2026:RA2022100174.L01; Normen: § 14 Abs 2 und § 14 Abs 2 Z 1
-  WKGG): „Der nationale Gesetzgeber differenziert nicht danach, ob die Mitgliedschaft im Abkommen über den EWR im Sinne des § 14
+* **VwGH 11. 2. 2026, Ra 2022/10/0174** (Rechtssatz, ECLI:AT:VWGH:2026:RA2022100174.L01; Normen: § 14 Abs 2 und § 14 Abs 2 Z 1 WKGG): »Der nationale Gesetzgeber differenziert nicht danach, ob die Mitgliedschaft im Abkommen über den EWR im Sinne des § 14
   Abs. 2 Z 1 Wiener Kindergartengesetzes weiterhin vorliegt oder mittlerweile beendet wurde. Vom eindeutigen Wortlaut ist daher auch
   die Konstellation, in der eine Person in einem "Vertragsstaat des Abkommens über den Europäischen Wirtschaftsraum" eine Ausbildung
   erworben hat, dessen Mitgliedschaft im Zeitpunkt der Entscheidung über den Antrag auf Gleichstellung aber nicht mehr vorhanden
-  war, von der letztgenannten Bestimmung erfasst.“ **Rechtsprechungssatz** `z1_unabhaengig_vom_entscheidungszeitpunkt` (geht über
+  war, von der letztgenannten Bestimmung erfasst.« **Rechtsprechungssatz** `z1_unabhaengig_vom_entscheidungszeitpunkt` (geht über
   den Gesetzestext hinaus: Er stellt die Staatenfrage auf den Zeitpunkt des Erwerbs). Der umgekehrte Fall (ein Staat, der erst nach
   dem Erwerb der Ausbildung Vertragsstaat wurde) ist nicht entschieden: `z1_umgekehrt_offen`, **Analogie** oder Lehre, nicht
   Rechtsprechung.

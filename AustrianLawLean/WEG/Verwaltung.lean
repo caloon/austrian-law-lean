@@ -95,17 +95,16 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WEG §32"` und `"WEG §31"` (Justiz); Kernbestimmung § 32.
-* **RS0135279** (ECLI:AT:OGH0002:2024:RS0135279, 5 Ob 42/24y, 5 Ob 127/24y): „Einer Vereinbarung nach § 32
+* **RS0135279** (ECLI:AT:OGH0002:2024:RS0135279, 5 Ob 42/24y, 5 Ob 127/24y): »Einer Vereinbarung nach § 32
   Abs 2 WEG 2002 kommt gegenüber dem subsidiär geltenden gesetzlichen Aufteilungsschlüssel des § 32 Abs 1
   WEG 2002 der Vorrang zu. Das gilt auch für die besondere gesetzliche Aufteilungsregel des § 32 Abs 1
-  Satz 2 WEG 2002 bei Weiterbestehen auch nur eines Altmietverhältnisses.“ Das Modell stellt die
+  Satz 2 WEG 2002 bei Weiterbestehen auch nur eines Altmietverhältnisses.« Das Modell stellt die
   Vereinbarung deshalb an die erste Stelle.
-* **RS0110524** (ECLI:AT:OGH0002:1998:RS0110524, zu WEG 1975 und § 31 Abs 3): „Die Rücklage ist ein
+* **RS0110524** (ECLI:AT:OGH0002:1998:RS0110524, zu WEG 1975 und § 31 Abs 3): »Die Rücklage ist ein
   Sondervermögen der Wohnungseigentümergemeinschaft und nicht quotenmäßiges Miteigentum der
-  Liegenschaftseigentümer.“ (nicht modelliert).
-* **RS0083193** (ECLI:AT:OGH0002:1985:RS0083193, zu WEG 1975 § 19 Abs 1 Z 1 und WEG 2002 § 32 Abs 5):
-  Maßstab für den Verteilungsschlüssel bei Gemeinschaftsanlagen ist „die objektive und nicht die
-  subjektive Nutzungsmöglichkeit; auf die tatsächliche Nutzung kommt es nicht an.“ (nicht modelliert).
+  Liegenschaftseigentümer.« (nicht modelliert).
+* **RS0083193** (ECLI:AT:OGH0002:1985:RS0083193, zu WEG 1975 § 19 Abs 1 Z 1 und WEG 2002 § 32 Abs 5): Maßstab für den Verteilungsschlüssel bei Gemeinschaftsanlagen ist »die objektive und nicht die
+  subjektive Nutzungsmöglichkeit; auf die tatsächliche Nutzung kommt es nicht an.« (nicht modelliert).
 
 ## Befunde
 

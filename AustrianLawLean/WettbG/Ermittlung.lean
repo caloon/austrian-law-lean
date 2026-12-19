@@ -50,15 +50,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WettbG §12"` (zehn von 30), `"WettbG §11a"` (sieben), `"WettbG §11"` (neun) und `"WettbG §2"` (ein Treffer), je `--gericht Justiz --text`.
-* **OGH RS0127267** (zu § 12 WettbG): „Zwischen den der Bundeswettbewerbsbehörde zustehenden Ermittlungsbefugnissen besteht keine hierarchische Ordnung. Es ist daher weder die
-  Durchführung eines Auskunftsverlangens noch dessen Ankündigung Voraussetzung für die Erlassung eines Hausdurchsuchungsbefehls.“ Das Modell fragt deshalb für die Hausdurchsuchung
+* **OGH RS0127267** (zu § 12 WettbG): »Zwischen den der Bundeswettbewerbsbehörde zustehenden Ermittlungsbefugnissen besteht keine hierarchische Ordnung. Es ist daher weder die
+  Durchführung eines Auskunftsverlangens noch dessen Ankündigung Voraussetzung für die Erlassung eines Hausdurchsuchungsbefehls.« Das Modell fragt deshalb für die Hausdurchsuchung
   nicht nach einem vorangegangenen Auskunftsverlangen (`hausdurchsuchungAnzuordnen`).
-* **OGH RS0127268:** „Da Hausdurchsuchungen einen schwerwiegenden Eingriff in die Individualsphäre des Betroffenen bewirken, ist an das Interesse an der Sachaufklärung ein strengerer Maßstab
-  anzulegen als bei Auskunftsverlangen.“ Die Erforderlichkeit steht im Modell als Eingabe.
-* **OGH RS0125748:** „Der begründete Verdacht einer Zuwiderhandlung gegen die im Gesetz genannten wettbewerbsrechtlichen Vorschriften muss sich grundsätzlich nicht gegen die Person richten,
-  in deren Räumlichkeiten die Hausdurchsuchung anzuordnen ist.“
-* **OGH RS0119410** (zu § 2 WettbG): „Die Durchführung von Verfahren zur Prüfung von Zusammenschlüssen fällt nicht in den der Bundeswettbewerbsbehörde zugewiesenen Aufgabenbereich, sondern ist
-  dem Kartellgericht vorbehalten.“ (Im Modell entscheidet über die Prüfung das Kartellgericht, `entscheidet`.)
+* **OGH RS0127268:** »Da Hausdurchsuchungen einen schwerwiegenden Eingriff in die Individualsphäre des Betroffenen bewirken, ist an das Interesse an der Sachaufklärung ein strengerer Maßstab
+  anzulegen als bei Auskunftsverlangen.« Die Erforderlichkeit steht im Modell als Eingabe.
+* **OGH RS0125748:** »Der begründete Verdacht einer Zuwiderhandlung gegen die im Gesetz genannten wettbewerbsrechtlichen Vorschriften muss sich grundsätzlich nicht gegen die Person richten,
+  in deren Räumlichkeiten die Hausdurchsuchung anzuordnen ist.«
+* **OGH RS0119410** (zu § 2 WettbG): »Die Durchführung von Verfahren zur Prüfung von Zusammenschlüssen fällt nicht in den der Bundeswettbewerbsbehörde zugewiesenen Aufgabenbereich, sondern ist
+  dem Kartellgericht vorbehalten.« (Im Modell entscheidet über die Prüfung das Kartellgericht, `entscheidet`.)
 
 ## Modellannahmen
 

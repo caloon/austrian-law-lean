@@ -54,10 +54,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WEG §5"` und `"WEG §9"` (Justiz), Kernbestimmung § 5.
-* **RS0114510** (ECLI:AT:OGH0002:2000:RS0114510, zuletzt 2025): „Wer nicht über den erforderlichen
+* **RS0114510** (ECLI:AT:OGH0002:2000:RS0114510, zuletzt 2025): »Wer nicht über den erforderlichen
   Mindestanteil verfügt, kann zufolge § 3 Abs 1 WEG auch kein Wohnungseigentum erwerben, was wiederum die
   Nichtigkeit des Wohnungseigentumsvertrages und in weiterer Folge die Nichtigkeit einer darauf
-  beruhenden Verbücherung des Wohnungseigentums nach sich zieht.“ (zum WEG 1975, bestätigt den
+  beruhenden Verbücherung des Wohnungseigentums nach sich zieht.« (zum WEG 1975, bestätigt den
   Mindestanteil als Voraussetzung; das Modell nennt nur den Mangel.)
 * **RS0153199** (ECLI:AT:OGH0002:2026:RS0153199): Die Beschränkung der Kfz-Abstellplätze in den ersten drei
   Jahren auf Inhaber einer Wohnung oder eines Geschäftsraums ist „eindeutig“; sonstige selbständige

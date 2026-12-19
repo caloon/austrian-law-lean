@@ -50,32 +50,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "VwGG §24a" --gericht Vwgh --anzahl 20 --text` (39 Treffer, die ersten zwanzig gesichtet):
-* **VwGH Fr 2025/18/0011, 21. 10. 2025** (`ECLI:AT:VWGH:2025:FR2025180011.F01`), Rechtssatz: „Liegt nur ein
+* **VwGH Fr 2025/18/0011, 21. 10. 2025** (`ECLI:AT:VWGH:2025:FR2025180011.F01`), Rechtssatz: »Liegt nur ein
   (gemeinsamer) Fristsetzungsantrag vor, war die Gebühr nach § 24a VwGG nur einmal zu entrichten und daher auch nur
-  einmal zuzuerkennen (vgl. in diesem Sinn VwGH 21.11.2023, Fr 2023/18/0021 bis 0025).“ Dazu `AustrianLawLean.Praxisfaelle.EingabengebuehrFristsetzung`.
-* **VwGH Fr 2024/02/0009, 22. 10. 2024** (`ECLI:AT:VWGH:2024:FR2024020009.F02`): „Da Säumnis in Bezug auf mehrere
+  einmal zuzuerkennen (vgl. in diesem Sinn VwGH 21.11.2023, Fr 2023/18/0021 bis 0025).« Dazu `AustrianLawLean.Praxisfaelle.EingabengebuehrFristsetzung`.
+* **VwGH Fr 2024/02/0009, 22. 10. 2024** (`ECLI:AT:VWGH:2024:FR2024020009.F02`): »Da Säumnis in Bezug auf mehrere
   trennbare Absprüche geltend gemacht wurde, ist § 52 Abs. 1 VwGG sinngemäß anzuwenden und gebührt die
-  Eingabengebühr entsprechend mehrfach (VwGH 26.7.2022, Fr 2022/21/0009).“
-* **VwGH Fr 2025/15/0001, 7. 10. 2025** (`ECLI:AT:VWGH:2025:FR2025150001.F01`, gleichlautend mit Ra 2017/03/0052, RS 12):
-  „Der Ersatz der Eingabengebühr nach § 24a VwGG kann nur im tatsächlich entrichteten Ausmaß erfolgen (vgl. idS VwGH
-  17.12.2014, 2013/03/0131, mwH).“
-* **VwGH Ra 2026/14/0025, 9. 4. 2026** (`ECLI:AT:VWGH:2026:RA2026140025.L01`, Stammrechtssatz Ra 2025/02/0148, 11. 2. 2026):
-  „Ein Ersatz der Eingabegebühr ist ebensowenig zuzusprechen, wenn dem Revisionswerber Verfahrenshilfe auch im Umfang
+  Eingabengebühr entsprechend mehrfach (VwGH 26.7.2022, Fr 2022/21/0009).«
+* **VwGH Fr 2025/15/0001, 7. 10. 2025** (`ECLI:AT:VWGH:2025:FR2025150001.F01`, gleichlautend mit Ra 2017/03/0052, RS 12): »Der Ersatz der Eingabengebühr nach § 24a VwGG kann nur im tatsächlich entrichteten Ausmaß erfolgen (vgl. idS VwGH
+  17.12.2014, 2013/03/0131, mwH).«
+* **VwGH Ra 2026/14/0025, 9. 4. 2026** (`ECLI:AT:VWGH:2026:RA2026140025.L01`, Stammrechtssatz Ra 2025/02/0148, 11. 2. 2026): »Ein Ersatz der Eingabegebühr ist ebensowenig zuzusprechen, wenn dem Revisionswerber Verfahrenshilfe auch im Umfang
   der einstweiligen Befreiung von der Entrichtung der Eingabengebühr gemäß § 24a VwGG gewährt wurde (VwGH 17.7.2025,
-  Ra 2024/08/0094).“
-* **VwGH Ra 2021/17/0026, 25. 11. 2022** (`ECLI:AT:VWGH:2022:RA2021170026.L01`): „Die Gebühr nach § 24a VwGG ist aber allen
-  revisionswerbenden Parteien zuzusprechen“, auch wenn vier Revisionen gegen ein Erkenntnis durch denselben Rechtsanwalt
+  Ra 2024/08/0094).«
+* **VwGH Ra 2021/17/0026, 25. 11. 2022** (`ECLI:AT:VWGH:2022:RA2021170026.L01`): »Die Gebühr nach § 24a VwGG ist aber allen
+  revisionswerbenden Parteien zuzusprechen«, auch wenn vier Revisionen gegen ein Erkenntnis durch denselben Rechtsanwalt
   eingebracht wurden (der Aufwandersatz nach § 53 Abs 2 gebührt dann nur der erstrevisionswerbenden Partei).
-* **VwGH Ko 2025/03/0002, 28. 1. 2026** (`ECLI:AT:VWGH:2026:KO2025030002.K03`): „Auch ist die Eingabengebühr für eine
-  Revision nach § 24a Z 3 VwGG bereits im Zeitpunkt der Überreichung der Eingabe fällig.“
-* **VwGH Ra 2022/16/0095, 1. 2. 2024** (`ECLI:AT:VWGH:2024:RA2022160095.L02`): „Für die bescheidmäßige Festsetzung der nicht
+* **VwGH Ko 2025/03/0002, 28. 1. 2026** (`ECLI:AT:VWGH:2026:KO2025030002.K03`): »Auch ist die Eingabengebühr für eine
+  Revision nach § 24a Z 3 VwGG bereits im Zeitpunkt der Überreichung der Eingabe fällig.«
+* **VwGH Ra 2022/16/0095, 1. 2. 2024** (`ECLI:AT:VWGH:2024:RA2022160095.L02`): »Für die bescheidmäßige Festsetzung der nicht
   vorschriftsmäßig entrichteten Eingabengebühr - samt einer Gebührenerhöhung gemäß § 9 Abs. 1 GebG 1957 - ist gemäß §
-  24a Z 6 VwGG das Finanzamt Österreich zuständig.“
-* **VwGH Ra 2018/11/0082, 9. 7. 2020** (`ECLI:AT:VWGH:2020:RA2018110082.L11`): „Im Hinblick auf die Gebührenbefreiung nach § 23
-  BEinstG kommt ein Ersatz der Eingabengebühr (vor dem Verfahren vor dem VwGH) nicht in Betracht.“
-* **VwGH Fr 2026/04/0025, 6. 11. 2026** (`ECLI:AT:VWGH:2026:FR2026040025.F01`, miterledigt Fr 2026/04/0026 bis 0028),
-  Rechtssatz: „Die jeweils für die einzelnen Fristsetzungsanträge zu entrichtende Gebühr nach § 24a VwGG war
-  hingegen allen Antragstellern zuzusprechen“ (der Aufwandersatz nach § 53 Abs 2 nur der Erstantragstellerin). Das
+  24a Z 6 VwGG das Finanzamt Österreich zuständig.«
+* **VwGH Ra 2018/11/0082, 9. 7. 2020** (`ECLI:AT:VWGH:2020:RA2018110082.L11`): »Im Hinblick auf die Gebührenbefreiung nach § 23
+  BEinstG kommt ein Ersatz der Eingabengebühr (vor dem Verfahren vor dem VwGH) nicht in Betracht.«
+* **VwGH Fr 2026/04/0025, 6. 11. 2026** (`ECLI:AT:VWGH:2026:FR2026040025.F01`, miterledigt Fr 2026/04/0026 bis 0028), Rechtssatz: »Die jeweils für die einzelnen Fristsetzungsanträge zu entrichtende Gebühr nach § 24a VwGG war
+  hingegen allen Antragstellern zuzusprechen« (der Aufwandersatz nach § 53 Abs 2 nur der Erstantragstellerin). Das
   bestätigt Ra 2021/17/0026 oben und die Zählung je Antrag (`gesamtgebuehr`): Getrennte Anträge lösen je eine Gebühr
   aus, ein gemeinsamer nur eine.
 * Zur Wirkung der Verfahrenshilfe auf die Gebührenschuld ergeht die Rechtsprechung des VfGH zu § 64 Abs 3 ZPO

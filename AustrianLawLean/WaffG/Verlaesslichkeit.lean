@@ -60,24 +60,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "WaffG §8" --gericht Vwgh --text` (die ersten zehn Treffer gesichtet).
 Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerierung).
-* **VwGH Ra 2026/03/0052** (ECLI:AT:VWGH:2026:RA2026030052.L01): Aus den Verhaltensweisen und
-  Eigenschaften nach „§ 8 Abs. 2, 3, 5 und 6 WaffG 1996“ werde „ex lege auf deren mangelnde
-  Verlässlichkeit geschlossen, was somit eine unwiderlegliche Rechtsvermutung der Unverlässlichkeit
-  bewirkt“; es bedürfe „keiner weiteren Prüfung der Verlässlichkeit im Sinne des § 8 Abs. 1“. Das
+* **VwGH Ra 2026/03/0052** (ECLI:AT:VWGH:2026:RA2026030052.L01): Aus den Verhaltensweisen und Eigenschaften nach »§ 8 Abs. 2, 3, 5 und 6 WaffG 1996« werde »ex lege auf deren mangelnde Verlässlichkeit geschlossen, was somit eine unwiderlegliche Rechtsvermutung der Unverlässlichkeit bewirkt«; es bedürfe »keiner weiteren Prüfung der Verlässlichkeit im Sinne des § 8 Abs. 1«. Das
   Modell prüft Abs 2, 3, 5 und 6 daher vor der Prognose nach Abs 1 und lässt sie nicht von ihr
   abhängen (`tatbestand_geht_vor_prognose`).
-* **VwGH Ra 2025/03/0115** (ECLI:AT:VWGH:2026:RA2025030115.L01): Bei der Prüfung der Verlässlichkeit
-  sei „ein strenger Maßstab anzulegen“; die Verhaltensprognose könne „bereits auf der Grundlage eines
-  einzigen Vorfalles wegen besonderer Umstände“ den Schluss rechtfertigen, dass keine hinreichende
+* **VwGH Ra 2025/03/0115** (ECLI:AT:VWGH:2026:RA2025030115.L01): Bei der Prüfung der Verlässlichkeit sei »ein strenger Maßstab anzulegen«; die Verhaltensprognose könne »bereits auf der Grundlage eines
+  einzigen Vorfalles wegen besonderer Umstände« den Schluss rechtfertigen, dass keine hinreichende
   Gewähr mehr bestehe. Das Modell hat dafür den Parameter `prognoseGut` (Abs 1).
 * **VwGH Ra 2026/03/0055** (ECLI:AT:VWGH:2026:RA2026030055.L03): Ein einmaliges Fehlverhalten in Bezug
   auf die Pflicht zur sorgfältigen Verwahrung könne zur Verneinung der Verlässlichkeit führen, auch
   wenn die Zugriffsmöglichkeit nur relativ kurze Zeit bestand, und es sei weder entscheidend, ob ein
   Zugriff tatsächlich erfolgte, noch ob die Waffe geladen war. Im Modell ein Fall von `prognoseGut :=
   false` (Abs 1 Z 2).
-* **VwGH Ra 2026/03/0050** (9. November 2026, ECLI:AT:VWGH:2026:RA2026030050.L01 und .L02, § 8 Abs 1 Z 2, § 16b),
-  L01: „abhängig von objektiven Momenten zu prüfen, ob die im Einzelfall gewählte Verwahrungsart als sorgfältig
-  bezeichnet werden kann“; L02 (Stammrechtssatz Ra 2014/03/0038): Aus § 8 Abs 1 Z 2 WaffG 1996 und der 2. WaffV
+* **VwGH Ra 2026/03/0050** (9. November 2026, ECLI:AT:VWGH:2026:RA2026030050.L01 und .L02, § 8 Abs 1 Z 2, § 16b), L01: »abhängig von objektiven Momenten zu prüfen, ob die im Einzelfall gewählte Verwahrungsart als sorgfältig
+  bezeichnet werden kann«; L02 (Stammrechtssatz Ra 2014/03/0038): Aus § 8 Abs 1 Z 2 WaffG 1996 und der 2. WaffV
   1998 lasse sich „grundsätzlich kein generelles Erfordernis dafür ableiten“, bei einer allein bewohnten Wohnung
   neben dem Versperren „die Waffe noch durch ein zusätzliches ein- bzw aufbruchsicheres Behältnis zu sichern“.
   Das Modell nimmt die Sorgfalt der Verwahrung als Eingabe (`prognoseGut`); die Rechtssätze bestätigen, dass
@@ -86,11 +81,10 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   die Pflicht, Schusswaffen und Munition sicher zu verwahren, steht heute in § 15 Satz 1, siehe
   `WaffG/Registrierung.lean`.)
 
-* **VwGH 2000/20/0396** (19. 2. 2004, Waffenpass, ECLI:AT:VWGH:2004:2000200396.X01 bis .X03): Der
-  Beschwerdeführer „wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1
+* **VwGH 2000/20/0396** (19. 2. 2004, Waffenpass, ECLI:AT:VWGH:2004:2000200396.X01 bis .X03): Der Beschwerdeführer »wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1
   StGB zu unbedingten Geldstrafen verurteilt. War im Bescheiderlassungszeitpunkt keine dieser beiden
   Verurteilungen getilgt, so ergibt sich aus § 8 Abs. 3 Z. 4 WaffG […] die unwiderlegliche
-  Rechtsvermutung der waffenrechtlichen Unverlässlichkeit des Beschwerdeführers“ (Rechtssatz 1). Nach dem
+  Rechtsvermutung der waffenrechtlichen Unverlässlichkeit des Beschwerdeführers« (Rechtssatz 1). Nach dem
   Strafregisterauszug im Entscheidungstext waren es 40 und 70 Tagessätze; strittig war nur, ob die
   Verurteilung von 1988 getilgt war (§ 4 TilgG). Zur Zahl der Verurteilungen und zum Strafmaß sagt das
   Erkenntnis nichts ausdrücklich; es wendet Z 4 an und zählt dabei zwei Verurteilungen.

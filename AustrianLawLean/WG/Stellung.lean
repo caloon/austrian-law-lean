@@ -31,10 +31,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WehrG 2001 §17"` und `"WehrG 2001 §17 Abs2"` beim VwGH (35 Treffer).
-* **VwGH Ro 2014/11/0021** (Rechtssatz, `ECLI:AT:VWGH:2014:RO2014110021.J01`; Stammrechtssatz GRS wie
-  2007/11/0061): „Ein Stellungspflichtiger, der auf Grund seines körperlichen und geistigen Zustandes
+* **VwGH Ro 2014/11/0021** (Rechtssatz, `ECLI:AT:VWGH:2014:RO2014110021.J01`; Stammrechtssatz GRS wie 2007/11/0061): »Ein Stellungspflichtiger, der auf Grund seines körperlichen und geistigen Zustandes
   keine militärische Ausbildung erfahren und demnach keinen militärischen Dienst verrichten kann, ist
-  nicht zum Wehrdienst geeignet. […]“ Das Modell übernimmt die Eignung als gegebenen Beschluss; die
+  nicht zum Wehrdienst geeignet. […]« Das Modell übernimmt die Eignung als gegebenen Beschluss; die
   medizinische Beurteilung selbst ist nicht modelliert.
 * **VwGH 2009/11/0112** (Rechtssatz, Normen WehrG 2001 §17 Abs2, §18 Abs1): Entscheidungen zum
   Beschluss der Stellungskommission; der Wortlaut wird hier nicht zitiert.

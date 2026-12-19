@@ -14,13 +14,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 14. 12. 2026: `ris.py judikatur "ZustG §13 Abs3" --gericht Vwgh` und `--gericht Justiz` (mit Text, die Rechtssätze zu § 13 Abs 3 gelesen), `ris.py judikatur "ZustG §13 Abs1" --gericht Vwgh` (20 Treffer, gelesen) und die Volltextsuche „an die Stelle des Empfängers“
+Abfragen am 14. 12. 2026: `ris.py judikatur "ZustG §13 Abs3" --gericht Vwgh` und `--gericht Justiz` (mit Text, die Rechtssätze zu § 13 Abs 3 gelesen), `ris.py judikatur "ZustG §13 Abs1" --gericht Vwgh` (20 Treffer, gelesen) und die Volltextsuche ‚an die Stelle des Empfängers‘
 (VwGH und OGH, keine einschlägige Entscheidung). **Zum Zusammentreffen einer Anordnung nach Abs 1 Satz 2 mit der Vertreterregel des Abs 3 fand sich keine Entscheidung.** Die Rechtsprechung zu Abs 3 beschreibt aber, wie der Begriff „Empfänger“ dort gebraucht wird:
-* **VwGH, Stammrechtssatz 90/16/0187** (23. 4. 1992; bestätigt zuletzt Ra 2023/13/0048, 22. 11. 2023): Nach § 13 Abs 3 ZustG „ist nur in dem Fall ‚zuzustellen‘, in dem die Behörde als Empfänger eine juristische Person bestimmt“; sie schließe aber nicht aus,
+* **VwGH, Stammrechtssatz 90/16/0187** (23. 4. 1992; bestätigt zuletzt Ra 2023/13/0048, 22. 11. 2023): Nach § 13 Abs 3 ZustG »ist nur in dem Fall, in dem die Behörde als Empfänger eine juristische Person bestimmt«; sie schließe aber nicht aus,
   „daß bereits die Behörde in der Zustellverfügung ein Organ der juristischen Person als ‚Empfänger‘ bestimmt. Diesfalls ist nicht die juristische Person, sondern das betreffende Organ ‚Empfänger‘ (im formellen Sinn).“ Ebenso VwGH 2007/03/0173 (21. 4. 2010).
-* **VwGH, Stammrechtssatz 91/10/0122** (19. 10. 1992, wiedergegeben in 2004/10/0082 vom 28. 5. 2010): Das Gesetz stelle es der Behörde frei, „entweder einen - individuell bestimmten - ‚zur Empfangnahme befugten Vertreter‘ oder die
-  juristische Person selbst als Empfänger anzugeben“.
-* **OGH RS0083681** (9 ObA 88/90 u. a., zuletzt 1 Ob 49/07y, 5. 6. 2007): Die Regelung des § 13 Abs 3 ZustG lege fest, „wer bei juristischen Personen formeller Empfänger, also die physische Person ist, für die das Schriftstück bestimmt ist“; erst der Empfänger bestimme die in
+* **VwGH, Stammrechtssatz 91/10/0122** (19. 10. 1992, wiedergegeben in 2004/10/0082 vom 28. 5. 2010): Das Gesetz stelle es der Behörde frei, »entweder einen - individuell bestimmten - ‚zur Empfangnahme befugten Vertreter‘ oder die
+  juristische Person selbst als Empfänger anzugeben«.
+* **OGH RS0083681** (9 ObA 88/90 u. a., zuletzt 1 Ob 49/07y, 5. 6. 2007): Die Regelung des § 13 Abs 3 ZustG lege fest, »wer bei juristischen Personen formeller Empfänger, also die physische Person ist, für die das Schriftstück bestimmt ist«; erst der Empfänger bestimme die in
   Betracht kommenden Abgabestellen.
 * **VwGH 2013/01/0179** (23. 9. 2014): „Ist der materielle Empfänger nicht prozessfähig, ist sein gesetzlicher Vertreter als Empfänger zu bezeichnen und der Bescheid an diesen zuzustellen.“
 Diese Rechtssätze zeigen: Der „Empfänger“ im Sinn des Abs 3 ist die Person, die die Behörde in der Zustellverfügung bestimmt, und die Behörde kann statt der juristischen Person gleich deren Organ bestimmen. Wie es sich verhält, wenn die Behörde die juristische Person

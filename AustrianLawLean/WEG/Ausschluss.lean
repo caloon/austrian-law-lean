@@ -46,17 +46,16 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WEG §36"` (Justiz).
-* **RS0113758** (ECLI:AT:OGH0002:2000:RS0113758, zu § 22 WEG 1975, jetzt § 36 WEG 2002): „Aktiv
+* **RS0113758** (ECLI:AT:OGH0002:2000:RS0113758, zu § 22 WEG 1975, jetzt § 36 WEG 2002): »Aktiv
   legitimiert ist in diesem Prozess die Mehrheit der übrigen Miteigentümer, und zwar berechnet nach
-  Anteilen, wobei der Anteil des Beklagten nicht berücksichtigt wird.“ Das Modell rechnet die Mehrheit
+  Anteilen, wobei der Anteil des Beklagten nicht berücksichtigt wird.« Das Modell rechnet die Mehrheit
   danach (`klaegerMehrheit`).
-* **RS0082929** (ECLI:AT:OGH0002:1986:RS0082929, zu § 22 WEG 1975, § 36 WEG 2002): Die Bestimmung „enthält
+* **RS0082929** (ECLI:AT:OGH0002:1986:RS0082929, zu § 22 WEG 1975, § 36 WEG 2002): Die Bestimmung »enthält
   zwingendes Recht; die in ihr vorgesehene Ausschließung eines Wohnungseigentümers aus der Gemeinschaft
   ist als Gegengewicht gegen den Ausschluss des Anspruches auf Aufhebung der Gemeinschaft des Eigentums,
-  der den dauernden Bestand des Wohnungseigentums sichern soll, zu sehen.“
-* **RS0042786** (ECLI:AT:OGH0002:1995:RS0042786): Ob ein gemeinschaftsschädliches oder unleidliches
-  Verhalten „mit der für einen Ausschließungsgrund notwendigen Beharrlichkeit fortgesetzt wurde, bietet
-  einen auf die Umstände des Einzelfalles abzustellenden Beurteilungsspielraum.“ Das Modell macht
+  der den dauernden Bestand des Wohnungseigentums sichern soll, zu sehen.«
+* **RS0042786** (ECLI:AT:OGH0002:1995:RS0042786): Ob ein gemeinschaftsschädliches oder unleidliches Verhalten »mit der für einen Ausschließungsgrund notwendigen Beharrlichkeit fortgesetzt wurde, bietet
+  einen auf die Umstände des Einzelfalles abzustellenden Beurteilungsspielraum.« Das Modell macht
   daraus Parameter.
 
 ## Befunde

@@ -73,9 +73,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WGG §17"` (Justiz), darin zu § 20:
-* **OGH RS0118768** (`ECLI:AT:OGH0002:2004:RS0118768`): „Zufolge der Verweisung des § 20 WGG gilt die
+* **OGH RS0118768** (`ECLI:AT:OGH0002:2004:RS0118768`): »Zufolge der Verweisung des § 20 WGG gilt die
   Exekutionsbeschränkung des § 42 Abs 4 MRG - mit der Rechtsfolge einer Einstellung nach § 39 Abs 1 Z 2
-  EO - auch hier“ (Exekution auf Bestandrechte; nicht modelliert).
+  EO - auch hier« (Exekution auf Bestandrechte; nicht modelliert).
 Eine eigene Abfrage zu § 20 WGG wurde nicht gemacht; zur Mindestbefristung (lit c) wurde keine
 Rechtsprechung gefunden.
 

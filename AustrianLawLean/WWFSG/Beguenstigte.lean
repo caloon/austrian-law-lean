@@ -49,7 +49,7 @@ entfallen (kein Gegenstand dieses Moduls).
 ## Rechtsprechung
 
 Abgefragt (RIS, Justiz, VwGH, Landesverwaltungsgerichte): Norm `Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §11`
-beim VwGH 3 Rechtssätze, bei der Justiz keine; Suchwort „WWFSG“ bei der Justiz nur Treffer ohne Bezug zum Gesetz. Die
+beim VwGH 3 Rechtssätze, bei der Justiz keine; Suchwort ‚WWFSG‘ bei der Justiz nur Treffer ohne Bezug zum Gesetz. Die
 Rechtssätze des VwGH 2006/05/0120 (ECLI:AT:VWGH:2008:2006050120.X01) und 2008/05/0054
 (ECLI:AT:VWGH:2010:2008050054.X01, X02) betreffen den Mindesteinkommens-Test des früheren Abs 4 und den Begriff
 „Einkommen“ nach § 2 Z 14; Abs 4 ist entfallen. Zu Abs 2, 3 und 5 in der geltenden Fassung hat die Abfrage keinen

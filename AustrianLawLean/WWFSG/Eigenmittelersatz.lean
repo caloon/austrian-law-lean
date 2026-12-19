@@ -64,7 +64,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt (RIS): Suchwort „Eigenmittelersatzdarlehen“ bei der Justiz ein Rechtssatz (RS0114791, OGH 5 Ob 323/00m, zu § 17 Abs 4
+Abgefragt (RIS): Suchwort ‚Eigenmittelersatzdarlehen‘ bei der Justiz ein Rechtssatz (RS0114791, OGH 5 Ob 323/00m, zu § 17 Abs 4
 WGG und der Eigenmittelersatz-Verordnung, nicht zum WWFSG), beim VwGH ein Rechtssatz aus 1978 (zum Wohnbauförderungsgesetz
 1968), bei den Landesverwaltungsgerichten 16 Treffer (Wiener Landesverwaltungsgericht, 2014 bis 2023; Normenzeilen aller Treffer gesichtet, die Stellen
 zu § 17 Abs 3 und 4 in VGW-241/030/RP06/2053/2017 gelesen: Die Entscheidungen betreffen die Wohnbeihilfe und nehmen die

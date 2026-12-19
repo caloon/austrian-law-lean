@@ -33,9 +33,9 @@ Abgefragt: `ris.py judikatur "WRG 1959 §9" --gericht Vwgh --text` und `ris.py j
   auch u.a. bereits die Errichtung von einer solchen Benutzung dienenden bewilligungspflichtigen Anlagen. […] Sollte eine Wasserbenutzung im Tatzeitraum tatsächlich nicht stattgefunden haben, so hat dies auf die Strafbarkeit des
   Errichters der Anlage keinen Einfluss, solange der konsenslose Zustand nicht beseitigt und damit der rechtswidrige Zustand aufrechterhalten wird.“ Das Modell ordnet die Errichtung ohne Bewilligung deshalb demselben Tatbestand zu wie
   die Benutzung (`Tatbestand.ohneBewilligungTagwasser`); die Rechtsprechung bestätigt hier den Wortlaut.
-* **VwGH Ra 2024/07/0151 (22. 8. 2025), Rechtssatz L01 (ECLI:AT:VWGH:2025:RA2024070151.L01):** „Bei der Verwaltungsübertretung nach § 38 Abs. 1 iVm § 137 Abs. 1 Z 16 WRG 1959 handelt es sich um ein Ungehorsamsdelikt im Sinn von § 5 Abs. 1
+* **VwGH Ra 2024/07/0151 (22. 8. 2025), Rechtssatz L01 (ECLI:AT:VWGH:2025:RA2024070151.L01):** »Bei der Verwaltungsübertretung nach § 38 Abs. 1 iVm § 137 Abs. 1 Z 16 WRG 1959 handelt es sich um ein Ungehorsamsdelikt im Sinn von § 5 Abs. 1
   VStG, weil zum Tatbestand dieser Verwaltungsübertretung der Eintritt eines Schadens oder einer Gefahr nicht gehört, weswegen es Sache des Beschuldigten ist, glaubhaft zu machen, dass ihn an der Begehung der Verwaltungsübertretung kein
-  Verschulden trifft“. Die Beweislast für das Verschulden ist nicht modelliert; der Satz erklärt aber, warum die Rechenregel keinen Erfolg verlangt: Die Strafbarkeit des Abs 1 Z 16 hängt am Tun ohne Bewilligung, nicht an einem Schaden;
+  Verschulden trifft«. Die Beweislast für das Verschulden ist nicht modelliert; der Satz erklärt aber, warum die Rechenregel keinen Erfolg verlangt: Die Strafbarkeit des Abs 1 Z 16 hängt am Tun ohne Bewilligung, nicht an einem Schaden;
   erst die erhebliche Wirkung hebt in den Strafrahmen des Abs 3 (`erheblich_nie_milder`).
 
 ## Modellannahmen

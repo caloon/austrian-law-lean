@@ -35,9 +35,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * VwGH Ra 2019/02/0107, 22. Juli 2019, RS 2 (ECLI:AT:VWGH:2019:RA2019020107.L02), wiederholt in
-  Ra 2021/02/0060 (ECLI:AT:VWGH:2021:RA2021020060.L01): „Nach § 3 Z 1 Wr JSchG 2002 sind Jugendliche
+  Ra 2021/02/0060 (ECLI:AT:VWGH:2021:RA2021020060.L01): »Nach § 3 Z 1 Wr JSchG 2002 sind Jugendliche
   (dort als junge Menschen bezeichnet) Personen, die das 18. Lebensjahr noch nicht vollendet haben,
-  somit noch nicht volljährig sind (vgl. § 21 ABGB).“ Als Satz: `jung_gleich_minderjaehrig`.
+  somit noch nicht volljährig sind (vgl. § 21 ABGB).« Als Satz: `jung_gleich_minderjaehrig`.
 
 ## Befunde
 

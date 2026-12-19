@@ -31,21 +31,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "WehrG 2001 §26"`, `"… §26 Abs1 Z2"` und `"… §26 Abs3"` beim VwGH (67, 43
 und 3 Treffer).
-* **VwGH Ra 2022/11/0196** (Rechtssatz, `ECLI:AT:VWGH:2024:RA2022110196.L02`, Stammrechtssatz GRS wie
-  2008/11/0089): „Sind wirtschaftliche Schwierigkeiten die Folge der Verletzung der
-  Harmonisierungspflicht, können sie als Grundlage für die Befreiung nicht herangezogen werden“
+* **VwGH Ra 2022/11/0196** (Rechtssatz, `ECLI:AT:VWGH:2024:RA2022110196.L02`, Stammrechtssatz GRS wie 2008/11/0089): »Sind wirtschaftliche Schwierigkeiten die Folge der Verletzung der
+  Harmonisierungspflicht, können sie als Grundlage für die Befreiung nicht herangezogen werden«
   (Befreiung nach § 26 Abs 1 Z 2). Umgesetzt in `wirtschaftlichRuecksichtswuerdig`.
-* **VwGH Ra 2024/11/0203** (Rechtssatz, `ECLI:AT:VWGH:2025:RA2024110203.L01`): Aus der Verletzung der
-  Harmonisierungspflicht folge nicht umgekehrt, dass ohne Verletzung wirtschaftliche Interessen
-  „jedenfalls besonders rücksichtswürdig“ seien. Das Modell behandelt das als Parameter.
-* **VwGH 2008/11/0087** (Rechtssatz, `ECLI:AT:VWGH:2009:2008110087.X01`): „[…] es [ist] ein
-  kumulatives Erfordernis für die Bewilligung eines Aufschubs, dass der betreffende Wehrpflichtige nicht
-  binnen Jahresfrist nach Heranziehbarkeit einberufen wurde.“ (zu Abs 3 Z 1; umgesetzt in
+* **VwGH Ra 2024/11/0203** (Rechtssatz, `ECLI:AT:VWGH:2025:RA2024110203.L01`): Aus der Verletzung der Harmonisierungspflicht folge nicht umgekehrt, dass ohne Verletzung wirtschaftliche Interessen »jedenfalls besonders rücksichtswürdig« seien. Das Modell behandelt das als Parameter.
+* **VwGH 2008/11/0087** (Rechtssatz, `ECLI:AT:VWGH:2009:2008110087.X01`): »[…] es […] ein kumulatives Erfordernis für die Bewilligung eines Aufschubs ist, dass der betreffende Wehrpflichtige nicht binnen Jahresfrist nach Heranziehbarkeit einberufen wurde.« (zu Abs 3 Z 1; umgesetzt in
   `aufschubGrund`).
-* **VwGH 2003/11/0013** (Rechtssatz, `ECLI:AT:VWGH:2003:2003110013.X01`): „Nur ein rechtskräftiger
+* **VwGH 2003/11/0013** (Rechtssatz, `ECLI:AT:VWGH:2003:2003110013.X01`): »Nur ein rechtskräftiger
   Bescheid, mit dem der Aufschub […] oder die Befreiung […] gewährt wurde, stellt ein rechtliches
   Hindernis für die Erlassung des Einberufungsbefehles dar. Die Stellung eines Antrages […] hindert
-  demnach nicht die Einberufung zum Grundwehrdienst“ (umgesetzt in `einberufungMoeglich`).
+  demnach nicht die Einberufung zum Grundwehrdienst« (umgesetzt in `einberufungMoeglich`).
 
 ## Befunde
 

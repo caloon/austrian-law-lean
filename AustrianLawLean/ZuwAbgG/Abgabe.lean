@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: beim VwGH und VfGH mit den Suchworten „Abgabe von Zuwendungen“ und „Zuwendungsabgabe“, jeweils ohne Treffer. Zu dieser Abgabe gibt es im
+Abgefragt: beim VwGH und VfGH mit den Suchworten ‚Abgabe von Zuwendungen‘ und ‚Zuwendungsabgabe‘, jeweils ohne Treffer. Zu dieser Abgabe gibt es im
 RIS keine Rechtsprechung (Stand 8. Dezember 2026); die Auslegungsfragen sind ungeklärt.
 
 ## Befunde

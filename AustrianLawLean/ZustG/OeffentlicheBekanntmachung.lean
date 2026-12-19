@@ -17,8 +17,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 14. 12. 2026: `ris.py judikatur "ZustG §25" --gericht Vwgh` (56 Treffer, die ersten 50 gesehen, die Rechtssätze gelesen) und `--gericht Justiz` (4 Treffer), dazu die Volltextsuche „Amtstafel verstrichen“, „Kundmachung an der Amtstafel
-zwei Wochen“ (beide beim VwGH, 2 und 5 Treffer, gelesen) und „öffentliche Bekanntmachung Amtstafel Ablauf“ (VwGH und OGH, kein Treffer). **Zu der Frage, an welchem Tag die Zustellung nach Ablauf der zwei Wochen gilt, fand sich keine
+Abfragen am 14. 12. 2026: `ris.py judikatur "ZustG §25" --gericht Vwgh` (56 Treffer, die ersten 50 gesehen, die Rechtssätze gelesen) und `--gericht Justiz` (4 Treffer), dazu die Volltextsuche ‚Amtstafel verstrichen‘, ‚Kundmachung an der Amtstafel
+zwei Wochen‘ (beide beim VwGH, 2 und 5 Treffer, gelesen) und „öffentliche Bekanntmachung Amtstafel Ablauf“ (VwGH und OGH, kein Treffer). **Zu der Frage, an welchem Tag die Zustellung nach Ablauf der zwei Wochen gilt, fand sich keine
 Entscheidung.** Die Rechtssätze betreffen die Voraussetzungen:
 * **VwGH Ra 2025/17/0015** (27. 3. 2026; Stammrechtssätze 2003/11/0056, 2001/05/0295 und 2006/19/0322): Die öffentliche Bekanntmachung ist ein Ausnahmefall und „ultima ratio“; sie setzt voraus, dass die Behörde die ihr zu Gebote stehenden Mittel
   zur Ermittlung der Abgabestelle und die zumutbaren amtswegigen Ermittlungen ausgeschöpft hat (`ermittlungenAusgeschoepft`), und ist wegen der Subsidiarität zu § 8 ZustG nicht anzuwenden, wenn ein Fall des § 8 vorliegt (`fall8`).
