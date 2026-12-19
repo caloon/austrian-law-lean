@@ -137,26 +137,33 @@ theorem seitenlinie_nur_bis_zweiten_grad (g : Nat) :
   simp [personErfasst, linieErfasst]
 
 theorem person321_beispiele :
-    personErfasst .zeuge = true ∧ personErfasst (.verwandterOderVerschwaegerter .gerade) = true ∧
+    personErfasst .zeuge = true ∧ personErfasst .ehegatte = true ∧ personErfasst (.verwandterOderVerschwaegerter .gerade) = true ∧
     personErfasst (.verwandterOderVerschwaegerter (.seitenlinie 2)) = true ∧
     personErfasst (.verwandterOderVerschwaegerter (.seitenlinie 3)) = false ∧
+    personErfasst .durchAdoptionVerbunden = true ∧ personErfasst .pflegeeltern = true ∧ personErfasst .pflegekind = true ∧
+    personErfasst .obsorgePerson = true ∧ personErfasst .erwachsenenvertreter = true ∧
     personErfasst (.vorsorgebevollmaechtigter true) = true ∧ personErfasst (.vorsorgebevollmaechtigter false) = false ∧
+    personErfasst .vertretenePerson = true ∧ personErfasst .lebensgefaehrte = true ∧
+    personErfasst (.verwandterDesLebensgefaehrten .gerade) = true ∧ personErfasst (.verwandterDesLebensgefaehrten (.seitenlinie 2)) = true ∧
     personErfasst (.verwandterDesLebensgefaehrten (.seitenlinie 3)) = false ∧ personErfasst .andere = false := by
   decide
 
 /-- Z 1: Das Recht besteht, wenn die Beantwortung der Frage der betroffenen Person (dem Zeugen oder einer erfassten Person) zur Schande gereicht
     oder die Gefahr strafgerichtlicher Verfolgung zuzieht (eine verwaltungs-, finanz- oder disziplinarbehördliche Verfolgung ist keine, RS0130443:
     Eingabe `nein`). Ist die Person nicht erfasst, regelt Z 1 nichts (‚nicht geregelt‘). Ein feststehendes `ja` einer der beiden Wertungen
-    schlägt ein offenes `nein`; sind beide `nein`, ist der Grund nicht gegeben.
-    * @key p321/abs1/z1 -/
-def grundZ1 (p : Person321) (schande gefahrStrafgerichtlicheVerfolgung : Wertung) : Ausgang :=
+    schlägt ein offenes `nein`; sind beide `nein`, ist der Grund nicht gegeben. Ob das Naheverhältnis zum Zeugen noch besteht, ändert nichts
+    (Abs 2, daher der Parameter ohne Wirkung).
+    * @key p321/abs1/z1
+    * @key p321/abs2 -/
+def grundZ1 (p : Person321) (schande gefahrStrafgerichtlicheVerfolgung : Wertung) (_naheverhaeltnisBesteht : Bool) : Ausgang :=
   if personErfasst p then Ausgang.ausWertung (Wertung.oder schande gefahrStrafgerichtlicheVerfolgung) else .nichtGeregelt
 
 /-- Z 2: Das Recht besteht, wenn die Beantwortung dem Zeugen oder einer in Z 1 bezeichneten Person einen unmittelbaren vermögensrechtlichen Nachteil
     zuzieht, außer über die Gegenstände des § 322 (dort `ausgeschlossen`, siehe `ZeugnisVerweigerung320.weigerungWegenNachteil`); ist die Person
-    nicht erfasst, regelt Z 2 nichts.
-    * @key p321/abs1/z2 -/
-def grundZ2 (p : Person321) (g : Gegenstand) (unmittelbarerNachteil : Wertung) : Ausgang :=
+    nicht erfasst, regelt Z 2 nichts. Ob das Naheverhältnis zum Zeugen noch besteht, ändert nichts (Abs 2, daher der Parameter ohne Wirkung).
+    * @key p321/abs1/z2
+    * @key p321/abs2 -/
+def grundZ2 (p : Person321) (g : Gegenstand) (unmittelbarerNachteil : Wertung) (_naheverhaeltnisBesteht : Bool) : Ausgang :=
   if !personErfasst p then .nichtGeregelt
   else match weigerungWegenNachteil g .vermoegensrechtlicherNachteil with
     | .ausgeschlossen => .ausgeschlossen
@@ -189,11 +196,6 @@ def grundZ5 (muesstGeheimnisOffenbaren : Wertung) : Ausgang := Ausgang.ausWertun
 def grundZ6 (frageNachAusuebung ausuebungGesetzlichGeheim : Bool) : Ausgang :=
   if frageNachAusuebung && ausuebungGesetzlichGeheim then .besteht else .nichtGeregelt
 
-/-- Z 1 und Z 2 bei beendetem Naheverhältnis: Für eine bezeichnete Person (nicht den Zeugen selbst) besteht das Recht auch dann, wenn das
-    Naheverhältnis zum Zeugen nicht mehr besteht (Abs 2). Ohne Abs 2 wäre ein beendetes Naheverhältnis ein Zweifel; hier sagt Abs 2 das Gegenteil.
-    * @key p321/abs2 -/
-def naheverhaeltnisBestehtNochErforderlich (z1oderZ2 : Bool) (_naheverhaeltnisBesteht : Bool) : Bool := !z1oderZ2
-
 /-- Die Gründe, die das Recht bestimmen, mit den Eingaben des Falles. -/
 structure Sachlage321 where
   person : Person321
@@ -214,8 +216,8 @@ structure Sachlage321 where
 
 /-- Die Ausgänge aller Gründe. -/
 def gruende (s : Sachlage321) : List Ausgang :=
-  [grundZ1 s.person s.schande s.gefahrStrafgerichtlicheVerfolgung,
-   grundZ2 s.person s.gegenstand s.unmittelbarerNachteil,
+  [grundZ1 s.person s.schande s.gefahrStrafgerichtlicheVerfolgung s.naheverhaeltnisBesteht,
+   grundZ2 s.person s.gegenstand s.unmittelbarerNachteil s.naheverhaeltnisBesteht,
    grundZ3Z4 s.beruf s.wissen,
    grundZ4a s.inEigenschaftAlsFunktionaerOderArbeitnehmer s.arbeitsOderSozialrechtssache s.anvertrautInArbeitsOderSozialrechtssache,
    grundZ5 s.muesstGeheimnisOffenbaren,
@@ -232,8 +234,7 @@ inductive Lesart321 where
 /-- Abs 1 und 2: Darf der Zeuge die Aussage verweigern? `besteht`, wenn ein Grund der Z 1 bis 6 besteht (für Z 1 und Z 2 auch bei beendetem
     Naheverhältnis, Abs 2: `naheverhaeltnisBesteht` ändert dann nichts); sonst `offen`, wenn ein Grund offen ist; sonst nach dem Wortlaut ‚nicht
     geregelt‘ und nach der Lesart des Rechtssatzes `ausgeschlossen`.
-    * @key p321/abs1/satz1
-    * @key p321/abs2 -/
+    * @key p321/abs1/satz1 -/
 def weigerungsrecht321 (lesart : Lesart321) (s : Sachlage321) : Ausgang :=
   if (gruende s).any (· = .besteht) then .besteht
   else if (gruende s).any (· = .offen) then .offen
@@ -248,16 +249,49 @@ def ohneGrund : Sachlage321 :=
     inEigenschaftAlsFunktionaerOderArbeitnehmer := false, arbeitsOderSozialrechtssache := false, anvertrautInArbeitsOderSozialrechtssache := false,
     muesstGeheimnisOffenbaren := .nein, frageNachAusuebung := false, ausuebungGesetzlichGeheim := false, naheverhaeltnisBesteht := false }
 
+theorem ohneGrund_felder :
+    ohneGrund.person = .andere ∧ ohneGrund.gegenstand = .sonstiger ∧ ohneGrund.schande = .nein ∧ ohneGrund.gefahrStrafgerichtlicheVerfolgung = .nein ∧
+    ohneGrund.unmittelbarerNachteil = .nein ∧ ohneGrund.beruf = .rechtsanwalt ∧ ohneGrund.wissen.inBerufsEigenschaft = false ∧
+    ohneGrund.wissen.unterPflicht = false ∧ ohneGrund.wissen.anvertraut = false ∧ ohneGrund.wissen.entbunden = false ∧
+    ohneGrund.inEigenschaftAlsFunktionaerOderArbeitnehmer = false ∧ ohneGrund.arbeitsOderSozialrechtssache = false ∧
+    ohneGrund.anvertrautInArbeitsOderSozialrechtssache = false ∧ ohneGrund.muesstGeheimnisOffenbaren = .nein ∧
+    ohneGrund.frageNachAusuebung = false ∧ ohneGrund.ausuebungGesetzlichGeheim = false ∧ ohneGrund.naheverhaeltnisBesteht = false := by
+  decide
+
+/-- Jeder Grund löst das Recht für sich allein aus (alle anderen Felder wie bei `ohneGrund`). -/
+theorem jeder_grund_fuer_sich :
+    weigerungsrecht321 .wortlaut { ohneGrund with person := .ehegatte, gefahrStrafgerichtlicheVerfolgung := .ja } = .besteht ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with person := .zeuge, unmittelbarerNachteil := .ja } = .besteht ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with person := .zeuge, unmittelbarerNachteil := .ja, gegenstand := .rechtsgeschaeftAlsUrkundsperson } =
+      .nichtGeregelt ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with muesstGeheimnisOffenbaren := .ja } = .besteht ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with muesstGeheimnisOffenbaren := .offen } = .offen ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with inEigenschaftAlsFunktionaerOderArbeitnehmer := true, arbeitsOderSozialrechtssache := true, anvertrautInArbeitsOderSozialrechtssache := true } = .besteht ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with inEigenschaftAlsFunktionaerOderArbeitnehmer := true, arbeitsOderSozialrechtssache := true } =
+      .nichtGeregelt ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with inEigenschaftAlsFunktionaerOderArbeitnehmer := true, anvertrautInArbeitsOderSozialrechtssache := true } =
+      .nichtGeregelt ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with arbeitsOderSozialrechtssache := true, anvertrautInArbeitsOderSozialrechtssache := true } =
+      .nichtGeregelt ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with frageNachAusuebung := true, ausuebungGesetzlichGeheim := true } = .besteht ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with frageNachAusuebung := true } = .nichtGeregelt ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with ausuebungGesetzlichGeheim := true } = .nichtGeregelt ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with person := .ehegatte, schande := .offen } = .offen ∧
+    weigerungsrecht321 .wortlaut { ohneGrund with person := .ehegatte, gefahrStrafgerichtlicheVerfolgung := .offen } = .offen := by
+  decide
+
 theorem z1_beispiele :
-    grundZ1 .ehegatte .ja .nein = .besteht ∧ grundZ1 .ehegatte .nein .ja = .besteht ∧ grundZ1 .ehegatte .nein .nein = .nichtGeregelt ∧
-    grundZ1 .ehegatte .offen .nein = .offen ∧ grundZ1 .ehegatte .offen .ja = .besteht ∧ grundZ1 .andere .ja .ja = .nichtGeregelt ∧
-    grundZ1 (.verwandterOderVerschwaegerter (.seitenlinie 3)) .ja .ja = .nichtGeregelt := by
+    grundZ1 .ehegatte .ja .nein true = .besteht ∧ grundZ1 .ehegatte .nein .ja true = .besteht ∧ grundZ1 .ehegatte .nein .nein true = .nichtGeregelt ∧
+    grundZ1 .ehegatte .offen .nein true = .offen ∧ grundZ1 .ehegatte .offen .ja true = .besteht ∧ grundZ1 .andere .ja .ja true = .nichtGeregelt ∧
+    grundZ1 (.verwandterOderVerschwaegerter (.seitenlinie 3)) .ja .ja true = .nichtGeregelt ∧
+    grundZ1 .zeuge .ja .nein true = .besteht ∧ grundZ1 .lebensgefaehrte .nein .offen true = .offen := by
   decide
 
 theorem z2_ausnahme_322 :
-    grundZ2 .zeuge .sonstiger .ja = .besteht ∧ grundZ2 .zeuge .rechtsgeschaeftAlsUrkundsperson .ja = .ausgeschlossen ∧
-    grundZ2 .zeuge .handlungAlsRechtsvorgaengerOderVertreter .offen = .ausgeschlossen ∧
-    grundZ2 .andere .sonstiger .ja = .nichtGeregelt ∧ grundZ2 .ehegatte .sonstiger .offen = .offen := by
+    grundZ2 .zeuge .sonstiger .ja true = .besteht ∧ grundZ2 .zeuge .rechtsgeschaeftAlsUrkundsperson .ja true = .ausgeschlossen ∧
+    grundZ2 .zeuge .handlungAlsRechtsvorgaengerOderVertreter .offen true = .ausgeschlossen ∧
+    grundZ2 .andere .sonstiger .ja true = .nichtGeregelt ∧ grundZ2 .ehegatte .sonstiger .offen true = .offen ∧
+    grundZ2 .ehegatte .sonstiger .nein true = .nichtGeregelt := by
   decide
 
 theorem z3_z4_wie_rao (b : Beruf) (w : Wissen) :
@@ -276,7 +310,11 @@ theorem z5_z6_beispiele :
   decide
 
 /-- Nach Abs 2 spielt das Fortbestehen des Naheverhältnisses für Z 1 und Z 2 keine Rolle: Das Ergebnis ist dasselbe, ob es besteht oder nicht. -/
-theorem abs2_naheverhaeltnis_beendet (l : Lesart321) (s : Sachlage321) (b : Bool) :
+theorem abs2_naheverhaeltnis_beendet (p : Person321) (a b : Wertung) (g : Gegenstand) (n n' : Bool) :
+    grundZ1 p a b n = grundZ1 p a b n' ∧ grundZ2 p g a n = grundZ2 p g a n' := by
+  constructor <;> rfl
+
+theorem abs2_naheverhaeltnis_im_gesamtergebnis (l : Lesart321) (s : Sachlage321) (b : Bool) :
     weigerungsrecht321 l { s with naheverhaeltnisBesteht := b } = weigerungsrecht321 l s := by
   rfl
 

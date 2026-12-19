@@ -82,8 +82,7 @@ def rechtzeitigAls (e : Ende) (tag : Tag) : Ausgang :=
     Zahlungsbefehls (§ 125 Abs 2 Satz 1). Der Beginn ist die Zustellung, nicht die Ausfertigung oder Erlassung.
     * @key p248/abs2/satz1
     * @key p248/abs2/satz2 -/
-def einspruchsfristRechnerisch (zustellungDerAusfertigung : Tag) : Tag :=
-  (wochenfristEnde zustellungDerAusfertigung 4).getD (zustellungDerAusfertigung + 28)
+def einspruchsfristRechnerisch (zustellungDerAusfertigung : Tag) : Tag := zustellungDerAusfertigung + 28
 
 /-- Das Ende der Einspruchsfrist nach dem Rahmen `r` der Verschiebung (im Regelfall `Regel.zpo126`); eine Hemmung nach § 222 gibt es hier nicht (der
     Einspruch ist kein Rechtsmittel im Sinn des Abs 1).
@@ -103,7 +102,7 @@ def einspruchRechtzeitig (k : Fristkalender) (r : Regel) (zustellungDerAusfertig
   | some z => if einbringung < z then .nichtGeregelt else rechtzeitigAls (einspruchsfristEnde k r z) einbringung
 
 /-- Die Einspruchsfrist beträgt vier Wochen: das rechnerische Ende ist 28 Tage nach dem Zustellungstag und hat denselben Wochentag. -/
-theorem einspruch248_vier_wochen (z : Tag) : einspruchsfristRechnerisch z = z + 28 := by
+theorem einspruch248_vier_wochen (z : Tag) : wochenfristEnde z 4 = some (einspruchsfristRechnerisch z) := by
   simp [einspruchsfristRechnerisch, wochenfristEnde]
 
 /-- Zustellung am Dienstag, 1. September 2026: Ende Dienstag, 29. September (rechtzeitig); am Samstag, 31. Oktober 2026: das rechnerische Ende
@@ -114,7 +113,8 @@ theorem einspruch248_beispiele :
     einspruchRechtzeitig kalender2026 .zpo126 (some (tagNr 2026 10 31)) (tagNr 2026 11 30) false = .besteht ∧
     einspruchRechtzeitig kalender2026 .zpo126 (some (tagNr 2026 10 31)) (tagNr 2026 12 1) false = .ausgeschlossen ∧
     einspruchRechtzeitig kalender2026 .zpo126 none (tagNr 2026 9 29) false = .nichtGeregelt ∧
-    einspruchRechtzeitig kalender2026 .zpo126 (some (tagNr 2026 9 1)) (tagNr 2026 8 31) false = .nichtGeregelt := by
+    einspruchRechtzeitig kalender2026 .zpo126 (some (tagNr 2026 9 1)) (tagNr 2026 8 31) false = .nichtGeregelt ∧
+    einspruchRechtzeitig kalender2026 .zpo126 (some (tagNr 2026 9 1)) (tagNr 2026 9 1) false = .besteht := by
   decide
 
 /-- Die Frist kann nicht verlängert werden: Ob eine Verlängerung gewährt wurde, ändert die Rechtzeitigkeit nicht. -/
@@ -270,5 +270,66 @@ theorem neuerlicher_antrag_aendert_beginn_nicht (k : Fristkalender) (r : Regel) 
     berufungsfristBeginnNachNeuerlichemAntrag k r art g z (.gestelltAbgewiesen t rk) b n =
       berufungsfristBeginnNachNeuerlichemAntrag k r art g z (.gestelltAbgewiesen t rk) b n' := by
   simp [berufungsfristBeginnNachNeuerlichemAntrag, weitererAblaufUnberuehrt464, h, h']
+
+/-- Grenzen und Zweige: Einbringung am Zustellungstag ist rechtzeitig; ein am Ende der Frist offenes Fristende (Karfreitag, Notifikation offen,
+    Regel `art5`) macht die Rechtzeitigkeit zwischen den Enden offen; ein verspäteter Antrag ändert den Beginn nicht; die Hemmung nach § 222
+    entscheidet, ob ein Antrag rechtzeitig war (Zustellung 1. Juli 2026: mit Hemmung bis 1. September, gegen ein Versäumungsurteil bis
+    29. Juli). -/
+theorem berufung464_zweige :
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige false .gewoehnlich (some (tagNr 2026 9 1)) .keiner true (tagNr 2026 9 1) false = .besteht ∧
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige false .gewoehnlich (some (tagNr 2026 9 1)) .keiner true (tagNr 2026 8 31) false =
+      .nichtGeregelt ∧
+    -- unentschiedener Antrag: bis zum unverschobenen Ende besteht die Rechtzeitigkeit, danach offen
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige false .gewoehnlich (some (tagNr 2026 9 1)) (.gestelltUnentschieden (tagNr 2026 9 10)) true
+      (tagNr 2026 9 29) false = .besteht ∧
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige false .gewoehnlich (some (tagNr 2026 9 1)) (.gestelltUnentschieden (tagNr 2026 9 10)) true
+      (tagNr 2026 9 30) false = .offen ∧
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige true .gewoehnlich (some (tagNr 2026 7 1)) (.gestelltUnentschieden (tagNr 2026 7 10)) true
+      (tagNr 2026 7 29) false = .besteht ∧
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige true .gewoehnlich (some (tagNr 2026 7 1)) (.gestelltUnentschieden (tagNr 2026 7 10)) true
+      (tagNr 2026 7 30) false = .offen ∧
+    -- Beigebung: mit Bescheid des Gerichts neuer Beginn (22. September, Ende 20. Oktober), ohne ihn offen
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige false .gewoehnlich (some (tagNr 2026 9 1))
+      (.gestelltBeigegeben (tagNr 2026 9 10) (tagNr 2026 9 20) (tagNr 2026 9 22)) true (tagNr 2026 10 20) false = .besteht ∧
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige false .gewoehnlich (some (tagNr 2026 9 1))
+      (.gestelltBeigegeben (tagNr 2026 9 10) (tagNr 2026 9 20) (tagNr 2026 9 22)) true (tagNr 2026 10 21) false = .ausgeschlossen ∧
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige false .gewoehnlich (some (tagNr 2026 9 1))
+      (.gestelltBeigegeben (tagNr 2026 9 10) (tagNr 2026 9 20) (tagNr 2026 9 22)) false (tagNr 2026 10 20) false = .offen ∧
+    berufungRechtzeitig464 kalender2026 .zpo126 .sonstige false .gewoehnlich (some (tagNr 2026 9 1))
+      (.gestelltBeigegeben (tagNr 2026 9 10) (tagNr 2026 9 20) (tagNr 2026 9 22)) false (tagNr 2026 9 29) false = .besteht := by
+  decide
+
+theorem beginn464_zweige :
+    -- verspäteter Antrag (nach dem Ende der Frist): Beginn bleibt die Zustellung, für jede Art des Antrags
+    berufungsfristBeginn464 kalender2026 .zpo126 .sonstige false (some (tagNr 2026 9 1)) (.gestelltUnentschieden (tagNr 2026 9 30)) true =
+      some (tagNr 2026 9 1) ∧
+    berufungsfristBeginn464 kalender2026 .zpo126 .sonstige false (some (tagNr 2026 9 1))
+      (.gestelltBeigegeben (tagNr 2026 9 30) (tagNr 2026 10 5) (tagNr 2026 10 6)) true = some (tagNr 2026 9 1) ∧
+    berufungsfristBeginn464 kalender2026 .zpo126 .sonstige false none .keiner true = none ∧
+    berufungsfristBeginn464 kalender2026 .zpo126 .sonstige false (some (tagNr 2026 9 1)) .keiner true = some (tagNr 2026 9 1) ∧
+    -- Hemmung entscheidet, ob der Antrag rechtzeitig war: Zustellung 1. Juli, Antrag 10. August
+    berufungsfristBeginn464 kalender2026 .zpo126 .sonstige false (some (tagNr 2026 7 1))
+      (.gestelltAbgewiesen (tagNr 2026 8 10) (tagNr 2026 8 25)) true = some (tagNr 2026 8 25) ∧
+    berufungsfristBeginn464 kalender2026 .zpo126 .sonstige true (some (tagNr 2026 7 1))
+      (.gestelltAbgewiesen (tagNr 2026 8 10) (tagNr 2026 8 25)) true = some (tagNr 2026 7 1) ∧
+    berufungsfristEndeNachAntrag464 kalender2026 .zpo126 .sonstige false (some (tagNr 2026 7 1)) .keiner true = some (.am (tagNr 2026 9 1)) ∧
+    berufungsfristEndeNachAntrag464 kalender2026 .zpo126 .sonstige true (some (tagNr 2026 7 1)) .keiner true = some (.am (tagNr 2026 7 29)) ∧
+    berufungsfristEndeNachAntrag464 kalender2026 .zpo126 .sonstige false (some (tagNr 2026 9 1))
+      (.gestelltBeigegeben (tagNr 2026 9 10) (tagNr 2026 9 20) (tagNr 2026 9 22)) false = none ∧
+    -- Fristende offen (Karfreitag 2026-04-03, Regel Art 5 EuFrÜb, Notifikation offen): der Antrag am 4. April ist weder rechtzeitig noch verspätet
+    berufungsfristBeginn464 kalender2026 .art5 .sonstige false (some (tagNr 2026 3 6)) (.gestelltUnentschieden (tagNr 2026 4 4)) true = none ∧
+    berufungsfristBeginn464 kalender2026 .art5 .sonstige false (some (tagNr 2026 3 6))
+      (.gestelltBeigegeben (tagNr 2026 4 4) (tagNr 2026 4 10) (tagNr 2026 4 11)) true = none ∧
+    berufungsfristBeginn464 kalender2026 .art5 .sonstige false (some (tagNr 2026 3 6)) (.gestelltAbgewiesen (tagNr 2026 4 4) (tagNr 2026 4 10)) true = none := by
+  decide
+
+theorem neuerlicherAntrag464_hemmung :
+    berufungsfristBeginnNachNeuerlichemAntrag kalender2026 .zpo126 .sonstige true (some (tagNr 2026 7 1))
+      (.gestelltAbgewiesen (tagNr 2026 8 10) (tagNr 2026 8 25)) true (tagNr 2026 8 26) = some (tagNr 2026 7 1) ∧
+    berufungsfristBeginnNachNeuerlichemAntrag kalender2026 .zpo126 .sonstige false (some (tagNr 2026 7 1))
+      (.gestelltAbgewiesen (tagNr 2026 8 10) (tagNr 2026 8 25)) true (tagNr 2026 8 26) = some (tagNr 2026 8 25) ∧
+    berufungsfristBeginnNachNeuerlichemAntrag kalender2026 .zpo126 .sonstige false (some (tagNr 2026 7 1))
+      (.gestelltAbgewiesen (tagNr 2026 8 10) (tagNr 2026 8 25)) true (tagNr 2026 8 25) = none := by
+  decide
 
 end AustrianLawLean.ZPO.Notfristen464

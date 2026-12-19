@@ -130,11 +130,10 @@ inductive Mahnausgang244 where
   | offen
   deriving DecidableEq, Repr
 
-/-- Das erste Hindernis in der Reihenfolge des Gesetzes, das feststeht: `ja` einer Wertung oder die Tatsache selbst. -/
+/-- Das erste Hindernis der Z 1 bis 4 in der Reihenfolge des Gesetzes, das feststeht: `ja` einer Wertung oder die Tatsache selbst (die
+    Voraussetzungen des Abs 1 prüft `mahnausgang244` vorher). -/
 def ersteHindernis (k : Klageangaben244) : Option Hindernis244 :=
-  if !k.nurGeldzahlung then some .nichtNurZahlung
-  else if grenzeZahlungsbefehl < k.betrag then some .ueberGrenze
-  else if k.zurueckzuweisen = .ja then some .klageZurueckzuweisen
+  if k.zurueckzuweisen = .ja then some .klageZurueckzuweisen
   else if k.nichtKlagbar = .ja then some .nichtKlagbar
   else if k.nochNichtFaellig = .ja then some .nochNichtFaellig
   else if k.vonGegenleistungAbhaengig = .ja then some .vonGegenleistungAbhaengig
@@ -169,6 +168,31 @@ def mahnausgang244 (k : Klageangaben244) : Mahnausgang244 :=
 def klageOhneHindernis (betrag : Nat) : Klageangaben244 :=
   { nurGeldzahlung := true, betrag := betrag, zahlungsauftragZuErlassen := false, zurueckzuweisen := .nein, nichtKlagbar := .nein,
     nochNichtFaellig := .nein, vonGegenleistungAbhaengig := .nein, aufenthaltUnbekannt := false, auslandsbezug := false, unschluessig := .nein }
+
+theorem ersteHindernis_beispiele :
+    ersteHindernis (klageOhneHindernis 100) = none ∧
+    ersteHindernis { klageOhneHindernis 100 with zurueckzuweisen := .ja } = some .klageZurueckzuweisen ∧
+    ersteHindernis { klageOhneHindernis 100 with nichtKlagbar := .ja } = some .nichtKlagbar ∧
+    ersteHindernis { klageOhneHindernis 100 with nochNichtFaellig := .ja } = some .nochNichtFaellig ∧
+    ersteHindernis { klageOhneHindernis 100 with vonGegenleistungAbhaengig := .ja } = some .vonGegenleistungAbhaengig ∧
+    ersteHindernis { klageOhneHindernis 100 with aufenthaltUnbekannt := true } = some .aufenthaltUnbekannt ∧
+    ersteHindernis { klageOhneHindernis 100 with auslandsbezug := true } = some .ausland ∧
+    ersteHindernis { klageOhneHindernis 100 with unschluessig := .ja } = some .unschluessig ∧
+    ersteHindernis { klageOhneHindernis 100 with zurueckzuweisen := .ja, unschluessig := .ja, auslandsbezug := true } =
+      some .klageZurueckzuweisen ∧
+    ersteHindernis { klageOhneHindernis 100 with nichtKlagbar := .ja, nochNichtFaellig := .ja } = some .nichtKlagbar ∧
+    ersteHindernis { klageOhneHindernis 100 with auslandsbezug := true, unschluessig := .ja } = some .ausland := by
+  decide
+
+theorem hindernisOffen_beispiele :
+    hindernisOffen (klageOhneHindernis 100) = false ∧
+    hindernisOffen { klageOhneHindernis 100 with zurueckzuweisen := .offen } = true ∧
+    hindernisOffen { klageOhneHindernis 100 with nichtKlagbar := .offen } = true ∧
+    hindernisOffen { klageOhneHindernis 100 with nochNichtFaellig := .offen } = true ∧
+    hindernisOffen { klageOhneHindernis 100 with vonGegenleistungAbhaengig := .offen } = true ∧
+    hindernisOffen { klageOhneHindernis 100 with unschluessig := .offen } = true ∧
+    hindernisOffen { klageOhneHindernis 100 with zurueckzuweisen := .ja, nichtKlagbar := .ja, nochNichtFaellig := .ja, vonGegenleistungAbhaengig := .ja, unschluessig := .ja } = false := by
+  decide
 
 theorem mahnverfahren244_grenze :
     mahnausgang244 (klageOhneHindernis 7500000) = .zahlungsbefehl ∧
@@ -214,7 +238,9 @@ def ausgangMehrereBeklagte (ausgaenge : List Mahnausgang244) : Mahnausgang244 :=
 theorem mehrere_beklagte_beispiele :
     ausgangMehrereBeklagte [.zahlungsbefehl, .zahlungsbefehl] = .zahlungsbefehl ∧
     ausgangMehrereBeklagte [.zahlungsbefehl, .keinZahlungsbefehl .ausland] = .keinZahlungsbefehl .ausland ∧
-    ausgangMehrereBeklagte [.zahlungsbefehl, .offen] = .offen := by
+    ausgangMehrereBeklagte [.zahlungsbefehl, .offen] = .offen ∧
+    ausgangMehrereBeklagte [.zahlungsauftrag, .zahlungsbefehl] = .zahlungsauftrag ∧
+    ausgangMehrereBeklagte [.zahlungsauftrag, .offen] = .offen := by
   decide
 
 /-- Vor der Erlassung des Zahlungsbefehls ist eine mündliche Verhandlung ausgeschlossen, und der Beklagte wird nicht vernommen; ergeht er nicht,

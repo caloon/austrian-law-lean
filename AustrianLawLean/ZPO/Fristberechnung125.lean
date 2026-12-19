@@ -290,6 +290,40 @@ theorem hemmung222_ohne_beruehrung :
     hemmungsende (tagNr 2026 12 10) (tagNr 2026 12 10 + 28) = tagNr 2027 1 21 := by
   decide
 
+/-- Grenzen der Zeiträume (beide Enden zählen mit): Beginn am 15. Juli verlängert um 33 Tage (bis 17. August), Beginn am 17. August um nichts; endet
+    die Frist am 15. Juli (Anfang des Zeitraums), verlängert sie die ganze Dauer (34 Tage), am 14. Juli nicht; Beginn am 3. Jänner 2027 im
+    Winterzeitraum 2026/27 verlängert um die 3 übrigen Tage. -/
+theorem hemmung222_grenzen :
+    hemmungsende (tagNr 2026 7 15) (tagNr 2026 7 15 + 28) = tagNr 2026 7 15 + 28 + 33 ∧
+    hemmungsende (tagNr 2026 6 17) (tagNr 2026 7 15) = tagNr 2026 7 15 + 34 ∧
+    hemmungsende (tagNr 2026 6 16) (tagNr 2026 7 14) = tagNr 2026 7 14 ∧
+    hemmungsende (tagNr 2026 8 17) (tagNr 2026 8 17 + 28) = tagNr 2026 8 17 + 28 ∧
+    hemmungsende (tagNr 2026 8 18) (tagNr 2026 8 18 + 28) = tagNr 2026 8 18 + 28 ∧
+    hemmungsende (tagNr 2027 1 3) (tagNr 2027 1 3 + 28) = tagNr 2027 1 3 + 28 + 3 ∧
+    hemmungsende (tagNr 2027 1 6) (tagNr 2027 1 6 + 28) = tagNr 2027 1 6 + 28 ∧
+    hemmungsende (tagNr 2027 1 7) (tagNr 2027 1 7 + 28) = tagNr 2027 1 7 + 28 := by
+  decide
+
+/-- Eine lange Frist durchläuft mehrere Zeiträume nacheinander: Beginn am 1. Dezember 2026, 250 Tage: Winter 2026/27 (14 Tage) und Sommer 2027
+    (34 Tage); bei 400 Tagen auch der Winter 2027/28 (weitere 14 Tage). -/
+theorem hemmung222_mehrere_zeitraeume :
+    hemmungsende (tagNr 2026 12 1) (tagNr 2026 12 1 + 250) = tagNr 2026 12 1 + 250 + 14 + 34 ∧
+    hemmungsende (tagNr 2026 12 1) (tagNr 2026 12 1 + 400) = tagNr 2026 12 1 + 400 + 14 + 34 + 14 := by
+  decide
+
+/-- Die Zeiträume ändern sich nicht mit der Zahl der Tage: der Sommer 2026 ist der 15. Juli bis 17. August, der Winter 2026/27 der 24. Dezember bis 6. Jänner. -/
+theorem zeitraeume_beispiele :
+    sommer 2026 = (tagNr 2026 7 15, tagNr 2026 8 17) ∧ winter 2026 = (tagNr 2026 12 24, tagNr 2027 1 6) ∧
+    (winter 2026).2 - (winter 2026).1 + 1 = 14 := by
+  decide
+
+theorem letzterTag_beispiele :
+    (Fristbestimmung.tage 0 5).letzterTag = some 5 ∧ (Fristbestimmung.tage 100 5).letzterTag = some 105 ∧
+    (Fristbestimmung.tage 100 0).letzterTag = none ∧ (Fristbestimmung.wochen 100 2).letzterTag = some 114 ∧
+    (Fristbestimmung.wochen 100 0).letzterTag = none ∧ (Fristbestimmung.wochen 0 2).letzterTag = some 14 ∧
+    (Fristbestimmung.kalendertag ⟨⟨2026, 5, 1⟩, by decide⟩).letzterTag = some (tagNr 2026 5 1) := by
+  decide
+
 /-- Die Hemmung macht eine Notfrist nie kürzer. -/
 theorem hemmungsende_nie_frueher (b e : Tag) : e ≤ hemmungsende b e := by
   unfold hemmungsende

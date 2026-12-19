@@ -299,6 +299,30 @@ theorem ausspruch_beispiele :
     ausspruchZulaessig (⟨.rechtsanwalt, some .teilweise⟩ :: vollerAusspruch) = false := by
   decide
 
+/-- Jede der fünf Begünstigungen muss im Ausspruch vorkommen; fehlt eine, ist er unvollständig; kommt eine doppelt vor, auch. -/
+theorem ausspruch_jede_beguenstigung_noetig :
+    ausspruchVollstaendig (vollerAusspruch.filter (·.beguenstigung ≠ .gebuehrenbefreiung)) = false ∧
+    ausspruchVollstaendig (vollerAusspruch.filter (·.beguenstigung ≠ .sicherheitsleistung)) = false ∧
+    ausspruchVollstaendig (vollerAusspruch.filter (·.beguenstigung ≠ .rechtsanwalt)) = false ∧
+    ausspruchVollstaendig (vollerAusspruch.filter (·.beguenstigung ≠ .klageZuProtokoll)) = false ∧
+    ausspruchVollstaendig (vollerAusspruch.filter (·.beguenstigung ≠ .reisekosten)) = false ∧
+    ausspruchVollstaendig (vollerAusspruch ++ [⟨.reisekosten, none⟩]) = false := by
+  decide
+
+/-- Der Beispielausspruch gewährt die Gebührenbefreiung teilweise, die Beigebung und die Reisekosten ganz, die übrigen nicht. -/
+theorem voller_ausspruch_inhalt :
+    vollerAusspruch.map (·.umfang) = [some .teilweise, none, some .gaenzlich, none, some .gaenzlich] ∧
+    vollerAusspruch.map (·.beguenstigung) = [.gebuehrenbefreiung, .sicherheitsleistung, .rechtsanwalt, .klageZuProtokoll, .reisekosten] := by
+  decide
+
+/-- Die Teilbarkeit gilt für alle Begünstigungen außer dem Rechtsanwalt. -/
+theorem ausspruch_zulaessig_je_beguenstigung :
+    ausspruchZulaessig [⟨.gebuehrenbefreiung, some .teilweise⟩] = true ∧ ausspruchZulaessig [⟨.sicherheitsleistung, some .teilweise⟩] = true ∧
+    ausspruchZulaessig [⟨.rechtsanwalt, some .teilweise⟩] = false ∧ ausspruchZulaessig [⟨.rechtsanwalt, some .gaenzlich⟩] = true ∧
+    ausspruchZulaessig [⟨.rechtsanwalt, none⟩] = true ∧ ausspruchZulaessig [⟨.klageZuProtokoll, some .teilweise⟩] = true ∧
+    ausspruchZulaessig [⟨.reisekosten, some .teilweise⟩] = true := by
+  decide
+
 theorem wirkung_beispiele :
     wirkt true 100 100 = true ∧ wirkt true 100 99 = false ∧ wirkt false 100 150 = false ∧
     nochBeantragbar .kurator false = .besteht ∧ nochBeantragbar .kurator true = .nichtGeregelt ∧
