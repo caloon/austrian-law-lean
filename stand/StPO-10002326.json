@@ -1188,6 +1188,86 @@
       "dateien": [
         "AustrianLawLean/StPO/OertlicheZustaendigkeit.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40050499",
+      "dateien": [
+        "AustrianLawLean/StPO/SenatAbstimmung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40164013",
+      "dateien": [
+        "AustrianLawLean/StPO/SenatAbstimmung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40164014",
+      "dateien": [
+        "AustrianLawLean/StPO/SenatAbstimmung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40105976",
+      "dateien": [
+        "AustrianLawLean/StPO/AusschliessungBefangenheit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40050503",
+      "dateien": [
+        "AustrianLawLean/StPO/AusschliessungBefangenheit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40105151",
+      "dateien": [
+        "AustrianLawLean/StPO/AusschliessungBefangenheit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40050505",
+      "dateien": [
+        "AustrianLawLean/StPO/AusschliessungBefangenheit.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40105152",
+      "dateien": [
+        "AustrianLawLean/StPO/AusschliessungBefangenheit.lean"
+      ]
     }
   ],
   "judikatur": [
