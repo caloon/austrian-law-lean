@@ -62,8 +62,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "NAG §11" --gericht Vwgh`. Der VwGH-Rechtssatz zu Ra 2023/22/0151
-(ECLI:AT:VWGH:2026:RA2023220151.L01) lautet im ersten Satz: „Der gemäß § 11 Abs. 2 Z 4 NAG 2005
-geforderte Unterhalt darf grundsätzlich auch durch Sparguthaben gedeckt werden“; Guthaben dürfen nicht
+(ECLI:AT:VWGH:2026:RA2023220151.L01) lautet im ersten Satz: »Der gemäß § 11 Abs. 2 Z 4 NAG 2005
+geforderte Unterhalt darf grundsätzlich auch durch Sparguthaben gedeckt werden«; Guthaben dürfen nicht
 aus illegalen Quellen stammen, die unbekannte Herkunft allein genügt aber nicht, ihnen die Eigenschaft
 abzusprechen, zum Unterhalt herangezogen zu werden. Das Modul rechnet nur mit laufenden Einkünften
 (Sparguthaben sind nicht modelliert). Ra 2024/22/0096 (ECLI:AT:VWGH:2026:RA2024220096.L01 ff.) betrifft
@@ -71,23 +71,20 @@ Art. 8 EMRK im Rahmen des § 11 Abs 3; nicht im Wortlaut zitiert.
 
 Am 10. Dezember 2026 zusätzlich gesichtet (die zwei VwGH-Entscheidungen Ra 2024/22/0067 vom 4. 11. 2026 und Ra 2023/22/0017
 vom 17. 11. 2026, je Rechtssätze mit Hinweis auf einen Stammrechtssatz):
-* **Gefährdung nach § 11 Abs 4 Z 1** (Ra 2024/22/0067, ECLI:AT:VWGH:2026:RA2024220067.L01): „Bei der Prüfung, ob die Annahme, dass der
-  (weitere) Aufenthalt des Fremden die öffentliche Ordnung oder Sicherheit gefährden würde, gerechtfertigt ist, muss eine das
-  Gesamtverhalten des Fremden berücksichtigende Prognosebeurteilung vorgenommen werden.“ Und, im selben Rechtssatz: „Dabei hat die
+* **Gefährdung nach § 11 Abs 4 Z 1** (Ra 2024/22/0067, ECLI:AT:VWGH:2026:RA2024220067.L01): »Bei der Prüfung, ob die Annahme, dass der (weitere) Aufenthalt des Fremden die öffentliche Ordnung oder Sicherheit gefährden würde, gerechtfertigt ist, muss eine das Gesamtverhalten des Fremden berücksichtigende Prognosebeurteilung vorgenommen werden.« Und, im selben Rechtssatz: »Dabei hat die
   Behörde im Fall von strafgerichtlichen Verurteilungen gestützt auf das diesen zu Grunde liegende Fehlverhalten (zu ergänzen: unter
-  Berücksichtigung der Art und Schwere der Straftat) eine Gefährdungsprognose zu treffen.“ Nach ECLI:AT:VWGH:2026:RA2024220067.L02
-  (Ra 2024/22/0067): „[…] können durchaus auch länger zurückliegende Straftaten berücksichtigt werden, ebenso schließt eine schon
-  erfolgte Tilgung einer Verurteilung deren Berücksichtigung nicht aus“. Das Modell rechnet die Gefährdung nicht aus, sie ist
+  Berücksichtigung der Art und Schwere der Straftat) eine Gefährdungsprognose zu treffen.« Nach ECLI:AT:VWGH:2026:RA2024220067.L02 (Ra 2024/22/0067): »[…] können durchaus auch länger zurückliegende Straftaten berücksichtigt werden, ebenso schließt eine schon
+  erfolgte Tilgung einer Verurteilung deren Berücksichtigung nicht aus«. Das Modell rechnet die Gefährdung nicht aus, sie ist
   Parameter (`oeffentlichesInteresseGewahrt`); die Rechtssätze bestätigen, dass sie eine Prognose im Einzelfall ist, und
   widersprechen dem Modell nicht. Tilgung und Zeiträume kennt es nicht; wer den Parameter belegt, darf nach dem zweiten Rechtssatz
   eine getilgte oder länger zurückliegende Verurteilung nicht allein deshalb außer Acht lassen.
-* **Erteilungshindernis nach § 11 Abs 1 Z 5** (Ra 2023/22/0017, ECLI:AT:VWGH:2026:RA2023220017.L10): „Nach den Gesetzesmaterialien
+* **Erteilungshindernis nach § 11 Abs 1 Z 5** (Ra 2023/22/0017, ECLI:AT:VWGH:2026:RA2023220017.L10): »Nach den Gesetzesmaterialien
   (ErläutRV 952 BlgNR 22. GP) sollen in § 11 Abs. 1 Z 5 NAG jene Fälle erfasst werden, die zwar zur Inlandsantragstellung berechtigt
-  sind, aber dann rechtswidrig länger im Bundesgebiet bleiben, um das Ergebnis des Niederlassungsverfahrens abzuwarten.“ Der
+  sind, aber dann rechtswidrig länger im Bundesgebiet bleiben, um das Ergebnis des Niederlassungsverfahrens abzuwarten.« Der
   Rechtssatz sagt nach den Materialien, was Z 5 erfassen soll; das Hindernis Z 5 bleibt im Modell ein Wahrheitswert, an ihm ändert
   sich nichts.
-* **Abwägung nach § 11 Abs 3** (Ra 2023/22/0017, ECLI:AT:VWGH:2026:RA2023220017.L04): „Der Gesetzgeber verweist in § 21 Abs. 3 Z 2 NAG
-  ausdrücklich auf § 11 Abs. 3 NAG, weshalb die diesbezüglichen Grundsätze auch in diesem Kontext zum Tragen kommen“; die Rechtsprechung
+* **Abwägung nach § 11 Abs 3** (Ra 2023/22/0017, ECLI:AT:VWGH:2026:RA2023220017.L04): »Der Gesetzgeber verweist in § 21 Abs. 3 Z 2 NAG
+  ausdrücklich auf § 11 Abs. 3 NAG, weshalb die diesbezüglichen Grundsätze auch in diesem Kontext zum Tragen kommen«; die Rechtsprechung
   zur Interessenabwägung ist demnach maßgeblich. Die Abwägung ist hier ein Eingabewert von `pruefen`; Rechtssätze derselben Entscheidung zu
   ihren Kriterien (Dauer und Unterbrechung des Aufenthalts, Trennung von Ehepartnern, länger zurückliegende Verurteilungen, jeweils
   zu § 9 Abs 2 BFA-VG) stehen in `BFAVG.Privatleben`. Der Rechtssatz ECLI:AT:VWGH:2026:RA2023220017.L03 zum Spruch bei einem Antrag

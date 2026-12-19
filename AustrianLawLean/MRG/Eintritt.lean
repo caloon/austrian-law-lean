@@ -42,29 +42,29 @@ Zitate:
 Abgefragt: `ris.py judikatur "MRG §14"`, `"MRG §14 Abs3"` und `"MRG §12"` (Justiz). Zu § 12 Abs 1 und 3
 (Abtretung an Angehörige) ergab sich kein einschlägiger Rechtssatz; die Treffer betreffen die
 Unternehmensveräußerung (§ 12a).
-* **OGH RS0069664** (`ECLI:AT:OGH0002:1991:RS0069664`): „Bei der Bestimmung des § 14 MRG handelt es sich
+* **OGH RS0069664** (`ECLI:AT:OGH0002:1991:RS0069664`): »Bei der Bestimmung des § 14 MRG handelt es sich
   um eine durch Gesetz angeordnete Sonderrechtsnachfolge für Mietverhältnisse an einer Wohnung, die die
-  allgemeine Erbfolge ausschließt.“
-* **OGH RS0107188** (`ECLI:AT:OGH0002:1997:RS0107188`, Satz 1): „Bei der Beurteilung der Eintrittsvoraussetzung des
-  gemeinsamen Haushaltes iS § 14 Abs 3 MRG ist auf die faktischen Verhältnisse abzustellen.“ (Parameter
+  allgemeine Erbfolge ausschließt.«
+* **OGH RS0107188** (`ECLI:AT:OGH0002:1997:RS0107188`, Satz 1): »Bei der Beurteilung der Eintrittsvoraussetzung des
+  gemeinsamen Haushaltes iS § 14 Abs 3 MRG ist auf die faktischen Verhältnisse abzustellen.« (Parameter
   `gemeinsamerHaushalt`).
-* **OGH RS0069534** (`ECLI:AT:OGH0002:1986:RS0069534`): „Gemeinsamer Haushalt besteht in auf Dauer
+* **OGH RS0069534** (`ECLI:AT:OGH0002:1986:RS0069534`): »Gemeinsamer Haushalt besteht in auf Dauer
   berechnetem gemeinsamen Wohnen und Wirtschaften. Der eintretende nahe Angehörige muß seinen
   Lebensschwerpunkt in der Wohnung gehabt haben. Entsprechend der besonderen familiären Situation können
-  aber auch zwei Haushalte selbständige Schwerpunkte der Wirtschaftsführung gebildet haben.“
-* **OGH RS0069759** (`ECLI:AT:OGH0002:1987:RS0069759`): „Gemeinsames Wirtschaften als Merkmal des
+  aber auch zwei Haushalte selbständige Schwerpunkte der Wirtschaftsführung gebildet haben.«
+* **OGH RS0069759** (`ECLI:AT:OGH0002:1987:RS0069759`): »Gemeinsames Wirtschaften als Merkmal des
   "gemeinsamen Haushaltes" setzt voraus, dass die Bedürfnisse des täglichen Lebens auf gemeinsame Rechnung
   befriedigt werden; bei großen Einkommensunterschieden oder Altersunterschieden schließt aber den Umstand,
   dass ein Teil die gesamten Kosten trägt und der andere nichts dazu beiträgt, die Annahme gemeinsamer
-  Wirtschaftsführung nicht aus.“
-* **OGH RS0069705** (`ECLI:AT:OGH0002:1987:RS0069705`, Satz 1–2): „Auch bei längerer Abwesenheit muss nicht
+  Wirtschaftsführung nicht aus.«
+* **OGH RS0069705** (`ECLI:AT:OGH0002:1987:RS0069705`, Satz 1–2): »Auch bei längerer Abwesenheit muss nicht
   auf die Beendigung des gemeinsamen Haushalts geschlossen werden. Ob die Abwesenheit vorübergehend oder
   auf Dauer ist, bestimmt sich nicht bloß nach ihrer Dauer; ausschlaggebend ist vielmehr die Willensrichtung
-  der Betroffenen.“ (Ebenfalls Teil von `gemeinsamerHaushalt`).
-* **OGH RS0107852** (`ECLI:AT:OGH0002:1997:RS0107852`, Satz 1): „Mit dem Beweis des Vorliegens der
+  der Betroffenen.« (Ebenfalls Teil von `gemeinsamerHaushalt`).
+* **OGH RS0107852** (`ECLI:AT:OGH0002:1997:RS0107852`, Satz 1): »Mit dem Beweis des Vorliegens der
   Eintrittsvoraussetzungen gemäß § 14 Abs 3 MRG ist derjenige belastet, der eintrittsberechtigt zu sein
   behauptet, oder auch derjenige, der vorbringt, der vom Vermieter geltend gemachte Kündigungsgrund des
-  § 30 Abs 2 Z 5 MRG sei wegen eines eintrittsberechtigten Dritten nicht verwirklicht.“
+  § 30 Abs 2 Z 5 MRG sei wegen eines eintrittsberechtigten Dritten nicht verwirklicht.«
 
 ## Befunde
 

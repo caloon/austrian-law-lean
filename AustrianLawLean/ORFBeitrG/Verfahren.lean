@@ -44,9 +44,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "ORF-Beitrags-Gesetz 2024 §17" --gericht Vwgh`. Der Rechtssatz des VwGH
-(7. 10. 2025, Ra 2025/15/0014, RS 2, ECLI:AT:VWGH:2025:RA2025150014.L02) sagt: Der ORF-Beitrag „ist ein
+(7. 10. 2025, Ra 2025/15/0014, RS 2, ECLI:AT:VWGH:2025:RA2025150014.L02) sagt: Der ORF-Beitrag »ist ein
 monatlich bemessener Beitrag […], der jedoch grundsätzlich jährlich zu entrichten ist (§ 17 Abs. 4
-ORF-Beitrags-Gesetz 2024)“. Das Modell zählt daher den Beitrag je Monat und die Zahlung je Zahlungsperiode.
+ORF-Beitrags-Gesetz 2024)«. Das Modell zählt daher den Beitrag je Monat und die Zahlung je Zahlungsperiode.
 
 ## Befunde
 

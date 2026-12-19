@@ -100,27 +100,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KFG 1967 §43" --gericht Vwgh --text` (44 Treffer) und `"KFG 1967 §44"`
 (89 Treffer), je die zehn neuesten Rechtssätze gelesen. Wortlaut:
-* VwGH Ra 2015/11/0105 (28. Jänner 2016, `ECLI:AT:VWGH:2016:RA2015110105.L01`, Stammrechtssatz): „Bei der
-  Frage, ob in den Fällen des § 44 Abs 2 KFG die Zulassung aufzuheben ist oder nicht, handelt es sich um
-  eine Ermessensentscheidung“; ebenda `.L02`: „Die Aufhebung der Zulassung stellt keine Bestrafung eines
+* VwGH Ra 2015/11/0105 (28. Jänner 2016, `ECLI:AT:VWGH:2016:RA2015110105.L01`, Stammrechtssatz): »Bei der Frage, ob in den Fällen des § 44 Abs 2 KFG die Zulassung aufzuheben ist oder nicht, handelt es sich um eine Ermessensentscheidung«; ebenda `.L02` (`ECLI:AT:VWGH:2016:RA2015110105.L00`): »Die Aufhebung der Zulassung stellt keine Bestrafung eines
   ungehorsamen Zulassungsbesitzers dar, sondern eine vorbeugende Administrativmaßnahme im Interesse u.a.
-  der Verkehrssicherheit“. Beides bestätigt den Wortlaut („kann […] aufgehoben werden“) und gibt ihm
+  der Verkehrssicherheit«. Beides bestätigt den Wortlaut („kann […] aufgehoben werden“) und gibt ihm
   nichts hinzu (`aufhebungMoeglich` ist daher keine Pflicht).
-* VwGH Ro 2014/02/0010 (31. Jänner 2014, `ECLI:AT:VWGH:2014:RO2014020010.J02`): „Ist der
-  Zulassungsbesitzer eine physische Person, so gilt auch dann, wenn ein Gewerbe (Unternehmen) betrieben
-  wird, als dauernder Standort des Fahrzeuges iSd § 43 Abs. 4 lit. b KFG 1967 immer der ‚Hauptwohnsitz‘“
-  (Ergänzung zu lit b, im Modell steht `standortVerlegt` als Parameter); `.J01`: Die
-  Verwaltungsübertretung nach § 43 Abs 4 lit b sei „ein Unterlassungsdelikt“ (Tatort nicht modelliert).
-* VwGH 99/11/0267 (24. April 2001, `ECLI:AT:VWGH:2001:1999110267.X01`): Voraussetzung der Aufhebung nach
-  § 44 Abs 2 lit g ist, dass der Zulassungsbesitzer den Verpflichtungen aus § 43 Abs 4 lit a bis c
-  „nicht nachkommt“; bei lit b müsse er den Standort nach der Zulassung verlegt haben (Wortlaut des
-  Rechtssatzes: „dass der Zulassungsbesitzer den dauernden Standort seines Fahrzeuges nach dessen
+* VwGH Ro 2014/02/0010 (31. Jänner 2014, `ECLI:AT:VWGH:2014:RO2014020010.J02`): »Ist der Zulassungsbesitzer eine physische Person, so gilt auch dann, wenn ein Gewerbe (Unternehmen) betrieben wird, als dauernder Standort des Fahrzeuges iSd § 43 Abs. 4 lit. b KFG 1967 immer der ‚Hauptwohnsitz‘« (Ergänzung zu lit b, im Modell steht `standortVerlegt` als Parameter); `.J01`: Die Verwaltungsübertretung nach § 43 Abs 4 lit b sei „ein Unterlassungsdelikt“ (Tatort nicht modelliert).
+* VwGH 99/11/0267 (24. April 2001, `ECLI:AT:VWGH:2001:1999110267.X01`): Voraussetzung der Aufhebung nach § 44 Abs 2 lit g ist, dass der Zulassungsbesitzer den Verpflichtungen aus § 43 Abs 4 lit a bis c „nicht nachkommt“; bei lit b müsse er den Standort nach der Zulassung verlegt haben (Wortlaut des Rechtssatzes: »dass der Zulassungsbesitzer den dauernden Standort seines Fahrzeuges nach dessen
   Zulassung in den örtlichen Wirkungsbereich einer anderen Behörde verlegt, das Fahrzeug jedoch nicht
-  abgemeldet hat“).
-* VwGH 2010/11/0232 (26. September 2013, `ECLI:AT:VWGH:2013:2010110232.X01`) zu § 44 Abs 1 lit b in der
-  damaligen Fassung (inzwischen aufgehoben, BGBl. I Nr. 40/2016; Anmerkung im RIS-Text der heutigen
-  Fassung): Ob die Prämienvorschreibung zu Recht erfolgt ist, betreffe das Innenverhältnis; es komme
-  „auf die Ursache des Unterbleibens einer Prämienzahlung nicht“ an (Übergangsrecht, nicht modelliert).
+  abgemeldet hat«).
+* VwGH 2010/11/0232 (26. September 2013, `ECLI:AT:VWGH:2013:2010110232.X01`) zu § 44 Abs 1 lit b in der damaligen Fassung (inzwischen aufgehoben, BGBl. I Nr. 40/2016; Anmerkung im RIS-Text der heutigen Fassung): Ob die Prämienvorschreibung zu Recht erfolgt ist, betreffe das Innenverhältnis; es komme »auf die Ursache des Unterbleibens einer Prämienzahlung nicht« an (Übergangsrecht, nicht modelliert).
 
 ## Befunde
 

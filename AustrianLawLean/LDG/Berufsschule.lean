@@ -58,11 +58,9 @@ mit der Unterstützung in Verwaltungsaufgaben.“ Davor: „Zusätzlich kann die
 die betrauten Landeslehrpersonen verteilt werden können, ergibt sich aus der tatsächlichen Anzahl an Abzugsstunden minus die 23 Abzugsstunden für die volle Freistellung der Schulleitung. Errechnet sich an einer Berufsschule beispielsweise ein
 Gesamtausmaß von 40 Abzugsstunden, so stehen 17 Abzugsstunden zur Verteilung […] zur Verfügung.“ Das stützt die Lesart zu `LDG.Berufsschule.weitereUnterstuetzung` (eine weitere ab 30, bis zu drei ab 46) und `LDG.Berufsschule.stellvertretungMinimum`
 (40 Abzugsstunden: 17 zu verteilen, die Stellvertretung behält mindestens 6 von 23). Materialien binden nicht; zur Rundung bei „je 28 Schüler“ und zu den „Anspruchsberechtigungen“ (Abs 3) sagen sie nichts.
-* **VwGH 2003/12/0066 (ECLI:AT:VWGH:2004:2003120066.X02):** „Eine Stellvertretung setzt nämlich nach § 52 Abs. 8 LDG 1984 voraus, dass der normalen Lehrverpflichtung von 23 Wochenstunden im Hinblick auf die Schülerzahl
-  mehr als (fiktive) 29 Absetzstunden gegenüberstehen.“ Der Rechtssatz zitiert die Rechtslage von 2004 (damals Abs 8, heute Abs 11 mit demselben Inhalt); das Modell nimmt die Zahl 29 aus dem heutigen Text
-  (`LDG.Berufsschule.stellvertretungNoetig`). Daraus folgt dort weiter: „dass das LDG 1984 einen Überhang an (fiktiven) Lehrverpflichtungsstunden kennt, für den keine Mehrdienstleistungsvergütung zusteht“.
-* **VwGH 2006/12/0054 (ECLI:AT:VWGH:2006:2006120054.X03):** „Ein Berufsschullehrer hat gemäß § 52 Abs. 20 LDG 1984 in Verbindung mit § 43 Abs. 4 LDG 1984 erforderlichenfalls auch Unterricht in
-  Unterrichtsgegenständen zu erteilen, für die er nicht lehrbefähigt ist.“ Heute steht der Verweis in Abs 19; die Verpflichtung ist im Modell nicht abgebildet (keine Zahl).
+* **VwGH 2003/12/0066 (ECLI:AT:VWGH:2004:2003120066.X02):** »Eine Stellvertretung setzt nämlich nach § 52 Abs. 8 LDG 1984 voraus, dass der normalen Lehrverpflichtung von 23 Wochenstunden im Hinblick auf die Schülerzahl mehr als (fiktive) 29 Absetzstunden gegenüberstehen.« Der Rechtssatz zitiert die Rechtslage von 2004 (damals Abs 8, heute Abs 11 mit demselben Inhalt); das Modell nimmt die Zahl 29 aus dem heutigen Text (`LDG.Berufsschule.stellvertretungNoetig`). Daraus folgt dort weiter: »dass das LDG 1984 einen Überhang an (fiktiven) Lehrverpflichtungsstunden kennt, für den keine Mehrdienstleistungsvergütung zusteht«.
+* **VwGH 2006/12/0054 (ECLI:AT:VWGH:2006:2006120054.X03):** »Ein Berufsschullehrer hat gemäß § 52 Abs. 20 LDG 1984 in Verbindung mit § 43 Abs. 4 LDG 1984 erforderlichenfalls auch Unterricht in
+  Unterrichtsgegenständen zu erteilen, für die er nicht lehrbefähigt ist.« Heute steht der Verweis in Abs 19; die Verpflichtung ist im Modell nicht abgebildet (keine Zahl).
 
 ## Befunde
 

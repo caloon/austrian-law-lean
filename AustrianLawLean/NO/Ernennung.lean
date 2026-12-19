@@ -21,9 +21,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "NO §6"` (1 Treffer, ein Rechtssatz von 1952 zur Fassung vor den Novellen, nicht verwendet), `"NO §7"` (3 Treffer, alle gelesen) beim OGH.
-* **OGH RS0071112:** Zu § 7 Abs 2: „Erfaßt lediglich Geschäfte außerhalb des Notaramtes, somit nicht Beglaubigungen.“ Das Modell kennt deshalb bei Abs 2 nur den Parameter (`geschaeftUntersagt`).
-* **OGH RS0026334:** „Auf eine Tätigkeit des Notars im Rahmen des § 5 NO sind nicht die Bestimmungen des § 7 NO, sondern nur die der §§ 1299, 1300 ABGB anwendbar.“ (Nicht modelliert.)
-* **OGH RS0142785:** „Die Berufstrennung zwischen Notaren und Rechtsanwälten in Österreich steht der Anerkennung der in Liechtenstein vorgenommenen Beglaubigung der Echtheit der Unterschrift auf Privaturkunden im Firmenbuchverfahren durch einen liechtensteinischen Notar, der als Rechtsanwalt in Österreich eingetragen ist, nicht entgegen.“ Das betrifft die Anerkennung ausländischer Beglaubigungen und liegt außerhalb des Modells.
+* **OGH RS0071112:** Zu § 7 Abs 2: »Erfaßt lediglich Geschäfte außerhalb des Notaramtes, somit nicht Beglaubigungen.« Das Modell kennt deshalb bei Abs 2 nur den Parameter (`geschaeftUntersagt`).
+* **OGH RS0026334:** »Auf eine Tätigkeit des Notars im Rahmen des § 5 NO sind nicht die Bestimmungen des § 7 NO, sondern nur die der §§ 1299, 1300 ABGB anwendbar.« (Nicht modelliert.)
+* **OGH RS0142785:** »Die Berufstrennung zwischen Notaren und Rechtsanwälten in Österreich steht der Anerkennung der in Liechtenstein vorgenommenen Beglaubigung der Echtheit der Unterschrift auf Privaturkunden im Firmenbuchverfahren durch einen liechtensteinischen Notar, der als Rechtsanwalt in Österreich eingetragen ist, nicht entgegen.« Das betrifft die Anerkennung ausländischer Beglaubigungen und liegt außerhalb des Modells.
 
 ## Befunde
 

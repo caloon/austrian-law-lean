@@ -36,10 +36,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "KflG 1999 §20" --gericht Vwgh --text` (5 Treffer) und `… §47` (2 Treffer), siehe auch `KflG.Konzession`. Zu § 22 sagt **VwGH 2004/03/0007** (ECLI:AT:VWGH:2008:2004030007.X03): „Dieser Bestimmung kann weder
-ihrem Wortlaut nach noch aufgrund der Gesetzessystematik entnommen werden, dass der Betriebsführer damit zum Berechtigungsinhaber im Sinne des § 20 KflG würde.“ Und (X04): „Der Bestimmung des § 22 Abs 2 letzter Satz KflG, wonach
-der Betriebsführer der Aufsichtsbehörde "in gleicher Weise wie der Konzessionsinhaber verantwortlich" ist, kann nicht entnommen werden, dass den Konzessionsinhaber die im § 20 KflG normierten "Pflichten des Berechtigungsinhabers"
-nicht mehr treffen würden.“ Die Rechtssätze betreffen § 47 Abs 1 idF BGBl. I Nr. 77/2002 („wer gegen die Bestimmungen des § 20 verstößt“); die heutige Fassung nennt den „Berechtigungsinhaber“ ausdrücklich, sodass das Ergebnis
+Abgefragt: `ris.py judikatur "KflG 1999 §20" --gericht Vwgh --text` (5 Treffer) und `… §47` (2 Treffer), siehe auch `KflG.Konzession`. Zu § 22 sagt **VwGH 2004/03/0007** (ECLI:AT:VWGH:2008:2004030007.X03): »Dieser Bestimmung kann weder ihrem Wortlaut nach noch aufgrund der Gesetzessystematik entnommen werden, dass der Betriebsführer damit zum Berechtigungsinhaber im Sinne des § 20 KflG würde.« Und (X04): „Der Bestimmung des § 22 Abs 2 letzter Satz KflG, wonach der Betriebsführer der Aufsichtsbehörde "in gleicher Weise wie der Konzessionsinhaber verantwortlich" ist, kann nicht entnommen werden, dass den Konzessionsinhaber die im § 20 KflG normierten "Pflichten des Berechtigungsinhabers" nicht mehr treffen würden.“ Die Rechtssätze betreffen § 47 Abs 1 idF BGBl. I Nr. 77/2002 (»wer gegen die Bestimmungen des § 20 verstößt«); die heutige Fassung nennt den „Berechtigungsinhaber“ ausdrücklich, sodass das Ergebnis
 bleibt: Das Modell trifft den Konzessionsinhaber (`strafbarNachAbs1`), den Betriebsführer nicht als Berechtigungsinhaber. Zu § 20 Abs 1 Z 4 hat **VwGH 2004/03/0217** (ECLI:AT:VWGH:2007:2004030217.X02) einen Antrag auf Genehmigung eines
 Tarifs als Eventualantrag gelesen; das ist eine Auslegung eines Antrags im Einzelfall und nicht modelliert.
 

@@ -28,10 +28,8 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VwGH 2013/09/0136** (ECLI:AT:VWGH:2014:2013090136.X01, 24. 1. 2014), Rechtssatz zu § 1 Abs 2 OFG: Die Anerkennung als
-  Opfer der politischen Verfolgung setzt drei Tatsachen voraus, einen Verfolgungsgrund, eine Maßnahme einer Behörde oder
-  einen Eingriff der NSDAP und eine hiedurch eingetretene Schädigung in erheblichem Ausmaße, „zwischen diesen drei zwingend
-  notwendigen Voraussetzungen“ muss ein Kausalzusammenhang bestehen. Das Modell trennt Grund (`verfolgung`) und Kausalität
+* **VwGH 2013/09/0136** (ECLI:AT:VWGH:2014:2013090136.X01, 24. 1. 2014), Rechtssatz zu § 1 Abs 2 OFG: Die Anerkennung als Opfer der politischen Verfolgung setzt drei Tatsachen voraus, einen Verfolgungsgrund, eine Maßnahme einer Behörde oder einen Eingriff der NSDAP und eine hiedurch eingetretene Schädigung in erheblichem Ausmaße, »zwischen diesen drei zwingend
+  notwendigen Voraussetzungen« muss ein Kausalzusammenhang bestehen. Das Modell trennt Grund (`verfolgung`) und Kausalität
   (`kausal`) so, wie der Satz es verlangt; die Maßnahme einer Behörde ist im Grund enthalten.
 * **VwGH 2009/09/0062** (ECLI:AT:VWGH:2010:2009090062.X01, 25. 3. 2010), Rechtssatz zu § 1 Abs 2 lit c OFG: Kausalität,
   wenn die Verfolgung typischerweise den Erfolg nach sich zieht („adäquate Kausalität“). Dieser Satz geht über den Wortlaut

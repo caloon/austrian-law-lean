@@ -51,9 +51,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KSchG §1" --gericht Justiz` (67 Treffer, 10 gesichtet), `"KSchG §9"` bei
 `FAGG/Verbraucherkauf.lean` (dort OGH RS0065562 und RS0122042).
-* **OGH RS0065309** (`ECLI:AT:OGH0002:1982:RS0065309`, Rechtssatz): „Eine bestimmte Betriebsgröße der
+* **OGH RS0065309** (`ECLI:AT:OGH0002:1982:RS0065309`, Rechtssatz): »Eine bestimmte Betriebsgröße der
   Unternehmen des § 1 KSchG, ein Mindestkapital oder eine sonstige Mindestorganisation ist nicht
-  erforderlich.“ Das Modell fragt deshalb nur nach dem Merkmal „auf Dauer angelegte Organisation“, nie
+  erforderlich.« Das Modell fragt deshalb nur nach dem Merkmal „auf Dauer angelegte Organisation“, nie
   nach einer Größe.
 * **OGH RS0122900** (`ECLI:AT:OGH0002:2007:RS0122900`): Auch ideelle Vereine treten als Unternehmer auf,
   wenn sie wirtschaftlich relevante Tätigkeiten tatsächlich entfalten und hiefür auf Dauer organisatorisch

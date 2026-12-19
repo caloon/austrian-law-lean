@@ -59,36 +59,34 @@ Abgefragt: `ris.py judikatur "KFG 1967 §103a" --gericht Vwgh --text` (40 Treffe
 Rechtssätze gelesen; die Liste ist nach Datum geordnet, zwischen 2006 und 2023 steht kein weiterer
 Rechtssatz zur Auskunft des Mieters). Wortlaut:
 * **Der Mieter erfüllt die Auskunftspflicht anstelle des Zulassungsbesitzers** (VwGH 2005/02/0145,
-  27. Jänner 2006, `ECLI:AT:VWGH:2006:2005020145.X01`): „Da der Mieter eines Fahrzeuges die in § 103
+  27. Jänner 2006, `ECLI:AT:VWGH:2006:2005020145.X01`): »Da der Mieter eines Fahrzeuges die in § 103
   Abs. 2 KFG 1967 angeführten Pflichten anstelle des Zulassungsbesitzers zu erfüllen hat (§ 103a Abs.
   1 Z. 3 KFG 1967), gelten auch die Vorschriften in Hinsicht auf die Benennung einer Person, die die
   Auskunft erteilen kann, und deren Auskunftspflicht (vgl. § 103 Abs. 2 zweiter Satz KFG 1967)
-  sinngemäß.“ Das ist im Wortlaut von Z 3 und § 103a Abs 2 enthalten (Bestätigung, keine Spannung).
-* **Offenlassen genügt nicht** (VwGH 90/03/0164, 19. Juni 1991, `ECLI:AT:VWGH:1991:1990030164.X01`):
-  „Läßt der Zulassungsbesitzer bei Bekanntgabe des Fahrzeugmieters ausdrücklich offen, ob die
+  sinngemäß.« Das ist im Wortlaut von Z 3 und § 103a Abs 2 enthalten (Bestätigung, keine Spannung).
+* **Offenlassen genügt nicht** (VwGH 90/03/0164, 19. Juni 1991, `ECLI:AT:VWGH:1991:1990030164.X01`): »Läßt der Zulassungsbesitzer bei Bekanntgabe des Fahrzeugmieters ausdrücklich offen, ob die
   Vermietung mit oder ohne Lenkerbeistellung erfolgt ist, so genügt er nicht der Auskunftspflicht gem
   § 103 Abs 2 KFG, weil die Behörde damit nicht im Klaren ist, wen die Auskunftspflicht gem § 103
-  Abs 2 iVm § 103 a Abs 1 Z 3 KFG nun tatsächlich trifft.“ Der Wortlaut sagt dazu nichts; der Satz
+  Abs 2 iVm § 103 a Abs 1 Z 3 KFG nun tatsächlich trifft.« Der Wortlaut sagt dazu nichts; der Satz
   konkretisiert, was „die Person benennen“ bedeutet (`genuegt`). Eine Präzisierung, keine Spannung.
 * **Die bloße Nennung des Mieters genügt (VwGH 90/03/0164, 19. Juni 1991,
-  `ECLI:AT:VWGH:1991:1990030164.X03`):** „Ein Zulassungsbesitzer, der ein Fahrzeug vermietet, kommt der
+  `ECLI:AT:VWGH:1991:1990030164.X03`):** »Ein Zulassungsbesitzer, der ein Fahrzeug vermietet, kommt der
   Auskunftspflicht nach § 103 Abs 2 KFG nach, wenn er bei der Vermietung mit Lenkerbeistellung die Person
   angibt, die das Fahrzeug zu dem in der Anfrage angeführten Zeitpunkt gelenkt hat, oder, wenn er bei der
   Vermietung ohne Lenkerbeistellung den Mieter nennt. Aus der Auskunft, das Fahrzeug zum fraglichen Zeitpunkt
   an eine namentlich genannte Person vermietet zu haben, muß demnach geschlossen werden, daß das Fahrzeug ohne
-  Beistellung eines Lenkers vermietet war.“ Wer also nur sagt, an wen er vermietet hat, ohne etwas zum Lenker
+  Beistellung eines Lenkers vermietet war.« Wer also nur sagt, an wen er vermietet hat, ohne etwas zum Lenker
   zu sagen, nennt den Mieter und genügt (`nenntNurMieter`); nur das **ausdrückliche** Offenlassen (Rechtssatz
   X01) genügt nicht. Ergänzung des Wortlauts („hinsichtlich der Person eines Mieters“), keine Spannung.
 * **Der Zulassungsbesitzer bleibt für den Zustand verantwortlich** (VwGH Ra 2025/02/0190, 12. November
-  2025, `ECLI:AT:VWGH:2025:RA2025020190.L01`): „Da in § 103a Abs. 1 Z 2 KFG lediglich eine zusätzliche
+  2025, `ECLI:AT:VWGH:2025:RA2025020190.L01`): »Da in § 103a Abs. 1 Z 2 KFG lediglich eine zusätzliche
   Verantwortlichkeit des Mieters normiert wurde (vgl. demgegenüber § 103a Abs. 1 Z 3 KFG, wonach der
   Mieter näher genannte Pflichten anstelle des Zulassungsbesitzers zu erfüllen hat), bleibt im
   Hinblick auf den Zustand des Fahrzeuges jene des Zulassungsbesitzers auch über den Zeitraum der
-  Vermietung des Fahrzeuges aufrecht“. Das folgt dem Wortlaut („neben“ gegen „anstelle“).
-* **Als Mieter gehandelt** (VwGH 92/03/0228, 24. Februar 1993, `ECLI:AT:VWGH:1993:1992030228.X01`):
-  „Wesentliches Tatbestandsmerkmal bei Nichterfüllung der dem Mieter gemäß § 103a Abs 1 Z 3 KFG im
+  Vermietung des Fahrzeuges aufrecht«. Das folgt dem Wortlaut („neben“ gegen „anstelle“).
+* **Als Mieter gehandelt** (VwGH 92/03/0228, 24. Februar 1993, `ECLI:AT:VWGH:1993:1992030228.X01`): »Wesentliches Tatbestandsmerkmal bei Nichterfüllung der dem Mieter gemäß § 103a Abs 1 Z 3 KFG im
   Zusammenhalt mit § 103 Abs 2 KFG zukommenden Pflichten iSd § 44a Z 1 und Z 2 VStG ist, daß der
-  Täter als Mieter gehandelt hat“ (Spruch der Bestrafung, nicht modelliert).
+  Täter als Mieter gehandelt hat« (Spruch der Bestrafung, nicht modelliert).
 * **Leasing** (VwGH 2001/02/0146, 24. August 2001, `ECLI:AT:VWGH:2001:2001020146.X02`): Die Ansicht,
   nur der Leasingnehmer habe Verfügungsgewalt und den Leasinggeber treffe keine Verantwortlichkeit nach
   § 103 KFG, sei unzutreffend; der VwGH verweist auf § 103a Abs 1 Z 2 (nicht modelliert).

@@ -57,16 +57,15 @@ Keine Entscheidung zu den Auflösungsregeln abgefragt oder zitiert; die Auflösu
 
 Zur Fristberechnung (Issue #170, beantwortet durch Übertragung des allgemeinen Grundsatzes des VfGH, also als Analogie; siehe Befunde „Lesart der Fristenberechnung“):
 
-* **VfGH A5/68, 16. 10. 1968** (Rechtssatz `JFR_19681016_68A00005_01`, `ECLI:AT:VFGH:1968:A5.1968`; VfSlg 5814): „Im österreichischen Recht ist ganz allgemein
+* **VfGH A5/68, 16. 10. 1968** (Rechtssatz `JFR_19681016_68A00005_01`, `ECLI:AT:VFGH:1968:A5.1968`; VfSlg 5814): »Im österreichischen Recht ist ganz allgemein
   für Fristen der Grundsatz aufgestellt, daß bei einer nach Wochen, Monaten oder Jahren bestimmten Frist diese mit dem Ablauf desjenigen Tages der letzten
   Woche oder des letzten Monates, der durch seine Benennung oder Zahl dem für den Beginn der Frist maßgebenden Tag entspricht, endet. […] Dieser Grundsatz
-  gilt in gleicher Weise für prozessuale wie für materiellrechtliche Fristen.“ (Der Rechtssatz nennt dazu § 902 Abs 2 ABGB.)
+  gilt in gleicher Weise für prozessuale wie für materiellrechtliche Fristen.« (Der Rechtssatz nennt dazu § 902 Abs 2 ABGB.)
 * **VfGH WI-13/70, 16. 3. 1971** (Rechtssatz `JFR_19710316_70W0I_13_01`, `ECLI:AT:VFGH:1971:WI_13.1971`; VfSlg 6424; Beschwerdefrist nach einer Landes-Gemeindewahlordnung,
   „binnen 14 Tagen, von dem Tage angefangen, der auf der Verlautbarung … angegeben ist“): „Der erste Tag der Frist ist demnach der auf die Verlautbarung
   folgende Tag, der 14. Tag der Frist ist der auf die Verlautbarung folgende 14. Tag.“ Der VfGH verweist auf die „seit langem“ geltenden Fristgrundsätze
   (§ 902 Abs 1 ABGB, § 125 Abs 1 ZPO, § 32 Abs 1 AVG, § 108 Abs 1 BAO) und rechnet den Tag, „von dem“ die Frist „angefangen“ wird, nicht in die Frist ein.
-* **VwGH 92/12/0190, 3. 10. 1995** (Rechtssatz `JWR_1992120190_19951003X02`) und **2000/12/0231, 13. 10. 2004** (`JWR_2000120231_20041013X03`): Eine
-  materiell-rechtliche Wahlfrist ist „mangels einer eigenen Regelung“ nach den §§ 902 f ABGB zu berechnen.
+* **VwGH 92/12/0190, 3. 10. 1995** (Rechtssatz `JWR_1992120190_19951003X02`) und **2000/12/0231, 13. 10. 2004** (`JWR_2000120231_20041013X03`): Eine materiell-rechtliche Wahlfrist ist »mangels einer eigenen Regelung« nach den §§ 902 f ABGB zu berechnen.
 
 Diese Entscheidungen betreffen keine Landesverfassung ausdrücklich; sie tragen den Grundsatz für materiellrechtliche Fristen des öffentlichen Rechts, auch
 für Landesrecht und Wahlfristen. Ein Fall, in dem der VfGH eine Frist einer Landesverfassung nach § 902 ABGB berechnet, wurde nicht gefunden (RIS, 9. 12. 2026).

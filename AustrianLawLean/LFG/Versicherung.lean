@@ -41,8 +41,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "LFG §164" --gericht Justiz --text` (1 Rechtssatz), `"LFG §24j"` (Vwgh, Justiz): 0 Treffer.
-* **OGH RS0128799** (7 Ob 232/12m, `ECLI:AT:OGH0002:2013:RS0128799`, Norm § 164 Abs 2 LFG): „Mangels Eigenschaft als Fluggast besteht der Flugschülerin
-  gegenüber weder nach der Verordnung (EG) Nr 785/2004 noch nach § 164 Abs 2 LFG eine Versicherungspflicht.“ Der Rechtssatz betrifft eine Flugschülerin im
+* **OGH RS0128799** (7 Ob 232/12m, `ECLI:AT:OGH0002:2013:RS0128799`, Norm § 164 Abs 2 LFG): »Mangels Eigenschaft als Fluggast besteht der Flugschülerin
+  gegenüber weder nach der Verordnung (EG) Nr 785/2004 noch nach § 164 Abs 2 LFG eine Versicherungspflicht.« Der Rechtssatz betrifft eine Flugschülerin im
   Flugzeug; für Drohnen (niemand an Bord) hat er nur die Folge, dass § 164 Abs 2 mit null Passagierplätzen keine Summe verlangt (**Anwendung**).
 
 ## Annahmen (Lesart)

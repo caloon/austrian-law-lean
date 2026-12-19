@@ -64,21 +64,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "LDG 1984 §9" --gericht Vwgh --text` (18 Treffer, die ersten zehn gelesen) und `"LDG 1984 §10"` (26 Treffer, die ersten zehn gelesen).
-* **VwGH 2013/12/0208 (ECLI:AT:VWGH:2016:2013120208.X03, Rechtssatz):** „Für den Fall, dass sowohl der Kündigungsgrund der mangelnden gesundheitlichen Eignung
+* **VwGH 2013/12/0208 (ECLI:AT:VWGH:2016:2013120208.X03, Rechtssatz):** »Für den Fall, dass sowohl der Kündigungsgrund der mangelnden gesundheitlichen Eignung
   als auch das eine Ruhestandsversetzung bewirkende Kriterium der Dienstunfähigkeit erfüllt sind, besteht eine Normenkollision. Diese ist nicht von der
   Rechtsfolgen-, sondern von der Tatbestandsseite her zu lösen […]. § 9 LDG 1984 enthält gegenüber § 12 LDG 1984 als weiteres Tatbestandsmerkmal den Umstand,
   dass der Mangel der gesundheitlichen Eignung während des provisorischen Dienstverhältnisses eingetreten oder hervorgekommen ist, weshalb die Vorschrift des
-  § 9 LDG 1984 eine Norm darstellt, der nach dem Grundsatz der Spezialität gegenüber der Ruhestandsversetzung nach § 12 LDG 1984 der Vorrang zukommt.“
+  § 9 LDG 1984 eine Norm darstellt, der nach dem Grundsatz der Spezialität gegenüber der Ruhestandsversetzung nach § 12 LDG 1984 der Vorrang zukommt.«
   Das Modell bildet das als `LDG.Ernennung.vorrang` ab.
-* **VwGH Ra 2021/12/0037 (ECLI:AT:VWGH:2023:RA2021120037.L04, Stammrechtssatz):** „Der Eintritt der Definitivstellung setzt nach dem klaren Wortlaut des § 10 Abs. 1
+* **VwGH Ra 2021/12/0037 (ECLI:AT:VWGH:2023:RA2021120037.L04, Stammrechtssatz):** »Der Eintritt der Definitivstellung setzt nach dem klaren Wortlaut des § 10 Abs. 1
   LDG 1984 einen darauf gerichteten Antrag des Lehrers voraus, welcher für die gesetzliche Folge des Eintrittes der Definitivstellung konstitutiv ist. Ein
   solcher Antrag wirkt nicht auf den Zeitpunkt des (kumulativen) Vorliegens der Definitivstellungserfordernisse zurück, weshalb die Frage, ob dieselben
-  (kumulativ) vorlagen, erst ab dem Zeitpunkt der Antragstellung auf Definitivstellung zu prüfen sind“. Der Stichtag von `LDG.Ernennung.definitivstellung` ist deshalb der Tag des Antrags.
-* **VwGH Ra 2021/12/0037 (ECLI:AT:VWGH:2023:RA2021120037.L05, Stammrechtssatz):** „Das provisorische Dienstverhältnis bleibt bis zur Erlassung eines die
+  (kumulativ) vorlagen, erst ab dem Zeitpunkt der Antragstellung auf Definitivstellung zu prüfen sind«. Der Stichtag von `LDG.Ernennung.definitivstellung` ist deshalb der Tag des Antrags.
+* **VwGH Ra 2021/12/0037 (ECLI:AT:VWGH:2023:RA2021120037.L05, Stammrechtssatz):** »Das provisorische Dienstverhältnis bleibt bis zur Erlassung eines die
   eingetretene Definitivstellung des Beamten aussprechenden Bescheides der Dienstbehörde auch nach Ablauf der in § 10 Abs. 1 LDG 1984 genannten Frist
-  vorerst noch ein provisorisches“. Das Modell rechnet die Wirkung zum Stichtag des Antrags; der Feststellungsbescheid ist nicht modelliert.
-* **VwGH Ra 2021/12/0037 (ECLI:AT:VWGH:2023:RA2021120037.L06):** „Ein pflichtwidriges Verhalten als Kündigungsgrund kann auch durch eine einmalige Handlung des
-  Beamten verwirklicht werden.“ Ob ein Kündigungsgrund vorliegt, ist Wertung; das Modell nimmt ihn als Parameter (`LDG.Ernennung.Kuendigungsgrund`).
+  vorerst noch ein provisorisches«. Das Modell rechnet die Wirkung zum Stichtag des Antrags; der Feststellungsbescheid ist nicht modelliert.
+* **VwGH Ra 2021/12/0037 (ECLI:AT:VWGH:2023:RA2021120037.L06):** »Ein pflichtwidriges Verhalten als Kündigungsgrund kann auch durch eine einmalige Handlung des
+  Beamten verwirklicht werden.« Ob ein Kündigungsgrund vorliegt, ist Wertung; das Modell nimmt ihn als Parameter (`LDG.Ernennung.Kuendigungsgrund`).
 
 ## Befunde
 

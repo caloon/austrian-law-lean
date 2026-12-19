@@ -71,10 +71,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KSchG §3" --gericht Justiz` (42 Treffer, 10 gesichtet, Rechtssätze mit
 Text gelesen).
-* **OGH RS0119797** (`ECLI:AT:OGH0002:2005:RS0119797`, zu § 3 Abs 3 Z 1): „Eine kongruente Anbahnung iSd
+* **OGH RS0119797** (`ECLI:AT:OGH0002:2005:RS0119797`, zu § 3 Abs 3 Z 1): »Eine kongruente Anbahnung iSd
   § 3 Abs 3 Z 1 KSchG liegt nur dann vor, wenn der Verbraucher gegenüber dem späteren Vertragspartner zum
   Ausdruck bringt, in Verhandlungen zum Abschluss eines konkret bestimmten Rechtsgeschäfts treten zu
-  wollen.“ Im Modell ist `verbraucherAnbahnung` deshalb nur dann `true`, wenn die Anbahnung auf das
+  wollen.« Im Modell ist `verbraucherAnbahnung` deshalb nur dann `true`, wenn die Anbahnung auf das
   konkrete Geschäft ging; die Frage bleibt Parameter.
 * **OGH RS0079254** (`ECLI:AT:OGH0002:1982:RS0079254`, zu § 3 Abs 3): Eine Anbahnung durch den Verbraucher
   liegt vor, wenn er die Antwortkarte einer Postwurfsendung übermittelt, um die Vorführung des

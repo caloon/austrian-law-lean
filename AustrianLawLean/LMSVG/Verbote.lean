@@ -41,25 +41,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §5" --gericht Vwgh` (22 Treffer, die ersten zehn gelesen) und `--gericht Justiz` (fünf Treffer).
-* **VwGH Ra 2019/10/0144 (29. 5. 2020), Stammrechtssatz** (`ECLI:AT:VWGH:2020:RA2019100144.L01`, GRS wie Ro 2015/10/0013) zu § 5 Abs 2 Z 3: „Nach dem
+* **VwGH Ra 2019/10/0144 (29. 5. 2020), Stammrechtssatz** (`ECLI:AT:VWGH:2020:RA2019100144.L01`, GRS wie Ro 2015/10/0013) zu § 5 Abs 2 Z 3: »Nach dem
   eindeutigen Wortlaut von § 5 Abs. 2 Z. 3 LMSVG 2006 sind - wahre - Angaben, durch die zu verstehen gegeben wird, dass das Lebensmittel besondere
   Eigenschaften besitzt, obwohl alle vergleichbaren Lebensmittel dieselben Eigenschaften besitzen, zur Irreführung geeignet. Die Lösung der Frage, ob
-  Hinweise zur Irreführung geeignet sind, erfordert weder eine Verbraucherbefragung noch ein Sachverständigengutachten“. Das Modell nimmt das als
+  Hinweise zur Irreführung geeignet sind, erfordert weder eine Verbraucherbefragung noch ein Sachverständigengutachten«. Das Modell nimmt das als
   Satz: Bei Z 3 spielt es keine Rolle, ob die Angabe wahr ist (`besonderesMerkmal_wahr_oder_nicht`).
-* **VwGH Ra 2019/10/0096 (29. 5. 2020), Rechtssatz** (`ECLI:AT:VWGH:2020:RA2019100096.L01`) zu § 5 Abs 5 Z 3 letzte Variante: „§ 5 Abs. 5 Z 3 letzte
+* **VwGH Ra 2019/10/0096 (29. 5. 2020), Rechtssatz** (`ECLI:AT:VWGH:2020:RA2019100096.L01`) zu § 5 Abs 5 Z 3 letzte Variante: »§ 5 Abs. 5 Z 3 letzte
   Variante LMSVG 2006, der auf die Herstellung des Lebensmittels "nach einer unzulässigen Verfahrensart" abstellt, setzt einerseits nach dem
   allgemeinen Sprachgebrauch (eine davon abweichende Definition des Begriffs "Verfahrensart" enthält das LMSVG 2006 nicht) ein bestimmtes technisches
   Procedere bei der Herstellung des Lebensmittels sowie andererseits einen dadurch bewirkten Verstoß gegen Normen voraus. Diese Voraussetzungen
-  müssen kumulativ vorliegen.“ (`unzulaessigeVerfahrensart_kumulativ`)
-* **VwGH Ra 2020/10/0076 (3. 11. 2021), Rechtssatz** (`ECLI:AT:VWGH:2021:RA2020100076.L01`) zu § 5 Abs 5 Z 2: Das Tatbestandsmerkmal der mangelnden Eignung für den menschlichen Verzehr stellt
-  „auf eine schwer wiegende (etwa durch Verunreinigung oder durch chemische Zersetzungsprozesse verursachte) Beeinträchtigung des Lebensmittels mit Blick auf dessen beabsichtigten
-  Verwendungszweck“ ab. Ob eine solche Beeinträchtigung vorliegt, ist im Modell ein Parameter (`Lebensmittel.ungeeignet`).
-* **VwGH Ra 2017/10/0013 (25. 5. 2018), Rechtssatz** (`ECLI:AT:VWGH:2018:RA2017100013.L02`) zu § 5 Abs 1 Z 2: Der bloße Vorwurf des Inverkehrbringens wertgeminderter Lebensmittel genüge nicht, „weil dieses
-  Verhalten nur dann strafbar ist, wenn der Umstand der Wertminderung nicht deutlich und allgemein verständlich kenntlich gemacht wird“. Das Modell liest das so, dass das Fehlen der Kenntlichmachung
+  müssen kumulativ vorliegen.« (`unzulaessigeVerfahrensart_kumulativ`)
+* **VwGH Ra 2020/10/0076 (3. 11. 2021), Rechtssatz** (`ECLI:AT:VWGH:2021:RA2020100076.L01`) zu § 5 Abs 5 Z 2: Das Tatbestandsmerkmal der mangelnden Eignung für den menschlichen Verzehr stellt »auf eine schwer wiegende (etwa durch Verunreinigung oder durch chemische Zersetzungsprozesse verursachte) Beeinträchtigung des Lebensmittels mit Blick auf dessen beabsichtigten
+  Verwendungszweck« ab. Ob eine solche Beeinträchtigung vorliegt, ist im Modell ein Parameter (`Lebensmittel.ungeeignet`).
+* **VwGH Ra 2017/10/0013 (25. 5. 2018), Rechtssatz** (`ECLI:AT:VWGH:2018:RA2017100013.L02`) zu § 5 Abs 1 Z 2: Der bloße Vorwurf des Inverkehrbringens wertgeminderter Lebensmittel genüge nicht, »weil dieses
+  Verhalten nur dann strafbar ist, wenn der Umstand der Wertminderung nicht deutlich und allgemein verständlich kenntlich gemacht wird«. Das Modell liest das so, dass das Fehlen der Kenntlichmachung
   Teil des Tatbestands ist (`Lebensmittel.umstandKenntlich`); der Rechtssatz betrifft die Wertminderung; für die Verfälschung nennt der Wortlaut der Z 2 dieselbe Bedingung („verfälscht oder wertgemindert sind, ohne dass dieser Umstand […] kenntlich gemacht ist“).
-* **OGH RS0121630** (4 Ob 171/06k, 19. 12. 2006, `ECLI:AT:OGH0002:2006:RS0121630`, zu § 9 Abs 1 lit b LMG 1975, im RIS auch bei § 5 Abs 3 LMSVG
-  geführt): „Es ist schon das Erwecken des Eindrucks verboten, ein Lebensmittel habe Eigenschaften, die Krankheiten vorbeugen, behandeln oder
-  heilen.“ Das deckt sich mit dem Wortlaut von Abs 3 („den Eindruck dieser Eigenschaften entstehen zu lassen“) und ist deshalb keine eigene Aussage
+* **OGH RS0121630** (4 Ob 171/06k, 19. 12. 2006, `ECLI:AT:OGH0002:2006:RS0121630`, zu § 9 Abs 1 lit b LMG 1975, im RIS auch bei § 5 Abs 3 LMSVG geführt): »Es ist schon das Erwecken des Eindrucks verboten, ein Lebensmittel habe Eigenschaften, die Krankheiten vorbeugen, behandeln oder
+  heilen.« Das deckt sich mit dem Wortlaut von Abs 3 („den Eindruck dieser Eigenschaften entstehen zu lassen“) und ist deshalb keine eigene Aussage
   des Modells, sondern eine Bestätigung.
 
 ## Befunde

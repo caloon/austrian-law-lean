@@ -58,9 +58,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "KStG 1988 §24 Abs4" --gericht Vwgh` (26 Treffer, die ersten zehn
 gesehen) und `"KStG 1988 §22"`.
-* VwGH 22.4.2022, Ro 2021/13/0015, ECLI:AT:VWGH:2022:RO2021130015.J03: „Der VwGH teil die
+* VwGH 22.4.2022, Ro 2021/13/0015, ECLI:AT:VWGH:2022:RO2021130015.J03: »Der VwGH teil die
   Rechtsansicht, wonach die bisher noch nicht verrechneten Mindeststeuern iSd § 24 Abs. 4 KStG 1988 im
-  Zuge einer dem UmgrStG 1991 unterliegenden Verschmelzung auf den Rechtsnachfolger übergehen.“ (Das
+  Zuge einer dem UmgrStG 1991 unterliegenden Verschmelzung auf den Rechtsnachfolger übergehen.« (Das
   Modell kennt den Vortrag der Mindeststeuer; Umgründungen sind nicht modelliert.)
 * VwGH 20.10.2016, Ro 2014/13/0007, ECLI:AT:VWGH:2016:RO2014130007.J01: Vorauszahlungen beruhen auf
   § 24 Abs 3 KStG iVm § 45 EStG; bei der Berechnung gilt die Mindeststeuer nach § 24 Abs 4 Z 1 und 3.

@@ -47,20 +47,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KartG 2005 §29" --gericht Justiz --text` (zehn von 15 Rechtssätzen), `"§30"` (zehn von 23) und `"§35"` (ein Treffer zu Zwangsgeldern im Allgemeinen,
 nicht zu § 35 KartG im Besonderen).
-* **OGH RS0134925** (zu § 29 Abs 1 KartG 2005): „Es bestehen gewichtige Gründe, unter dem für die Ermittlung des Geldbußenrahmens relevanten ‚vorangegangenen‘
-  Geschäftsjahr gemäß § 29 Abs 1 KartG das dem Erlass der Entscheidung vorangegangene Geschäftsjahr zu verstehen.“ Das Modell folgt dem (`massgeblichesGeschaeftsjahr`); der
+* **OGH RS0134925** (zu § 29 Abs 1 KartG 2005): »Es bestehen gewichtige Gründe, unter dem für die Ermittlung des Geldbußenrahmens relevanten ‚vorangegangenen‘
+  Geschäftsjahr gemäß § 29 Abs 1 KartG das dem Erlass der Entscheidung vorangegangene Geschäftsjahr zu verstehen.« Das Modell folgt dem (`massgeblichesGeschaeftsjahr`); der
   Rechtssatz sagt „gewichtige Gründe“, entschieden ist das nicht in jeder Hinsicht.
-* **OGH RS0124135** (zum KartG 1988, bei der Berechnung des Höchstbetrags): „Bei der Bestimmung der Höchstgrenze einer Geldbuße nach § 142 Z 1 lit d KartG 1988 ist die
+* **OGH RS0124135** (zum KartG 1988, bei der Berechnung des Höchstbetrags): »Bei der Bestimmung der Höchstgrenze einer Geldbuße nach § 142 Z 1 lit d KartG 1988 ist die
   Berechnungsvorschrift des § 2a KartG 1988 anzuwenden. Dies hat zur Folge, dass miteinander im Sinn des § 41 KartG 1988 verbundene Unternehmen als ein einziges
-  Unternehmen gelten.“ Die Vorschrift des KartG 1988 entspricht § 22 Z 1 KartG 2005 (Anwendung): Das Modell rechnet den Gesamtumsatz des Konzerns (`Anmeldeschwellen.konzernumsatz`).
-* **OGH RS0122743:** „Die Festsetzung einer Geldbuße ist eine Ermessensentscheidung, bei der neben den - nicht taxativ aufgezählten - gesetzlichen Bemessungsfaktoren die Umstände
-  des Einzelfalls und der Kontext der Zuwiderhandlung zu berücksichtigen sind.“ Deshalb rechnet das Modell nur den Höchstbetrag und stellt die Gründe nach § 30 fest, ohne sie zu gewichten.
-* **OGH RS0120560:** „Von der Verhängung einer Geldbuße ist - in Analogie zu § 42 StGB (nunmehr § 191 Abs 1 StPO) und § 21 Abs 1 VStG - im Fall geringer Schuld und unbedeutender
-  Folgen abzusehen, wenn eine Bestrafung weder aus spezial - noch generalpräventiven Gründen erforderlich ist.“ Das Absehen ist nicht modelliert.
-* **OGH RS0134667** (zu § 29 Abs 3 KartG 2005): „Auch für vor Inkrafttreten des KaWeRÄG 2021 begangene Verstöße ist die Verhängung einer Geldbuße gegen die Muttergesellschaft, die zur selben
-  wirtschaftlichen Einheit gehört wie das zuwiderhandelnde Unternehmen, jedenfalls dann zulässig, wenn die Muttergesellschaft an der Zuwiderhandlung konkret mitwirkte.“ Die Haftung der Mutter
+  Unternehmen gelten.« Die Vorschrift des KartG 1988 entspricht § 22 Z 1 KartG 2005 (Anwendung): Das Modell rechnet den Gesamtumsatz des Konzerns (`Anmeldeschwellen.konzernumsatz`).
+* **OGH RS0122743:** »Die Festsetzung einer Geldbuße ist eine Ermessensentscheidung, bei der neben den - nicht taxativ aufgezählten - gesetzlichen Bemessungsfaktoren die Umstände
+  des Einzelfalls und der Kontext der Zuwiderhandlung zu berücksichtigen sind.« Deshalb rechnet das Modell nur den Höchstbetrag und stellt die Gründe nach § 30 fest, ohne sie zu gewichten.
+* **OGH RS0120560:** »Von der Verhängung einer Geldbuße ist - in Analogie zu § 42 StGB (nunmehr § 191 Abs 1 StPO) und § 21 Abs 1 VStG - im Fall geringer Schuld und unbedeutender
+  Folgen abzusehen, wenn eine Bestrafung weder aus spezial - noch generalpräventiven Gründen erforderlich ist.« Das Absehen ist nicht modelliert.
+* **OGH RS0134667** (zu § 29 Abs 3 KartG 2005): »Auch für vor Inkrafttreten des KaWeRÄG 2021 begangene Verstöße ist die Verhängung einer Geldbuße gegen die Muttergesellschaft, die zur selben wirtschaftlichen Einheit wie das zuwiderhandelnde Unternehmen gehört, jedenfalls dann zulässig, wenn die Muttergesellschaft an der Zuwiderhandlung konkret mitwirkte.« Die Haftung der Mutter
   ist nicht modelliert.
-* **OGH RS0119698:** „Anwendungsvoraussetzung für § 142 Z 1 KartG ist Verschulden (Vorsatz oder Fahrlässigkeit).“ (zum KartG 1988; § 29 Abs 1 KartG 2005 nennt „vorsätzlich oder fahrlässig“ im Wortlaut.)
+* **OGH RS0119698:** »Anwendungsvoraussetzung für § 142 Z 1 KartG ist Verschulden (Vorsatz oder Fahrlässigkeit).« (zum KartG 1988; § 29 Abs 1 KartG 2005 nennt „vorsätzlich oder fahrlässig“ im Wortlaut.)
 
 ## Modellannahmen
 

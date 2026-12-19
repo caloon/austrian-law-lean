@@ -51,21 +51,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KHVG §7" --gericht Justiz` (OGH, 5 Treffer).
-* **OGH RS0119238:** „Ein Versicherungsnehmer kann gemäß § 11 Abs 3 KHVG nur dann im Rahmen des § 7 KHVG
+* **OGH RS0119238:** »Ein Versicherungsnehmer kann gemäß § 11 Abs 3 KHVG nur dann im Rahmen des § 7 KHVG
   regresspflichtig werden, wenn er durch Verletzung einer der in § 5 Abs1 KHVG erschöpfend
-  aufgezählten Obliegenheiten die Leistungsfreiheit des Versicherers herbeigeführt hat.“
-* **OGH RS0121823** (Auszug): „Ein Haftpflichtversicherer, der sich lediglich auf eine Bestrafung nach
+  aufgezählten Obliegenheiten die Leistungsfreiheit des Versicherers herbeigeführt hat.«
+* **OGH RS0121823** (Auszug): »Ein Haftpflichtversicherer, der sich lediglich auf eine Bestrafung nach
   § 37a FSG beruft, kann schon deshalb keinen Regress nehmen, weil er die zwingenden Vorgaben nach § 5
   Abs 1 Z 5 KHVG [...] nämlich durch Alkohol beeinträchtigter Zustand im Sinn der
-  Straßenverkehrsvorschriften, nicht erfüllt.“ Der Rechtssatz knüpft am 0,8-‰-Maßstab des § 5 Abs 1
+  Straßenverkehrsvorschriften, nicht erfüllt.« Der Rechtssatz knüpft am 0,8-‰-Maßstab des § 5 Abs 1
   StVO an: ab 0,8 ‰ „jedenfalls“ beeinträchtigt, darunter nur mit besonderen Umständen.
-* **OGH RS0114799** (Auszug): „Die Betragsgrenzen [...] (§7 Abs 1 KHVG 1994) sind absolute Obergrenzen
+* **OGH RS0114799** (Auszug): »Die Betragsgrenzen [...] (§7 Abs 1 KHVG 1994) sind absolute Obergrenzen
   der Leistungsfreiheit. Eine Reduktion der vereinbarten Höchstversicherungssumme bzw der
-  Mindestversicherungssumme ist nicht möglich.“ Dazu **RS0114800** (Auszug): „Für die Relevanz einer
+  Mindestversicherungssumme ist nicht möglich.« Dazu **RS0114800** (Auszug): »Für die Relevanz einer
   Obliegenheitsverletzung ist die Leistungsfreiheit nach der Aliquotierungsregel des § 5 Abs 2 KHVG
   bezogen auf die konkrete Entschädigung zu berechnen, sodass diese Leistungsfreiheit entsprechend § 7
-  Abs 1 KHVG keinesfalls die S 150.000,-- bzw bei mehreren Obliegenheitsverletzungen die S 300.000,--
-  übersteigen kann.“ (Die Schillingbeträge sind die Vorgänger der Eurobeträge im Gesetz.)
+  Abs 1 KHVG keinesfalls die S 150.000,[…] bzw bei mehreren Obliegenheitsverletzungen die S 300.000,[…]
+  übersteigen kann.« (Die Schillingbeträge sind die Vorgänger der Eurobeträge im Gesetz.)
 
 ## Befunde
 

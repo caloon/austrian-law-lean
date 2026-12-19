@@ -25,9 +25,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "NO §156" --gericht Justiz --text` (6 Treffer gelesen) und `"NO §160"` (1 Treffer, betrifft die Gerichtseigenschaft des Disziplinarsenats, für das Modell ohne Bedeutung).
-* **OGH RS0070901 (Ds 32/94; Ds 31/08):** „Ein Notar, der schuldhaft eine Berufspflicht verletzt, begeht eine Standespflichtverletzung (§ 155 Abs 1 Z 1 NO). Ein vom Disziplinargericht zu ahndendes Disziplinarvergehen liegt aber nur dann vor, wenn die Berufspflicht vorsätzlich verletzt wurde, es sei denn, dass die Verletzung keinen oder nur einen unbedeutenden Schaden nach sich zu ziehen geeignet ist (§ 156 Abs 1 Z 2 NO). Unter dem Begriff ‚Schaden‘ ist (anders als im Fall der ‚unbedeutenden Folgen‘ im § 155 Abs 3 NO) nur ein (materieller) Vermögensschaden zu verstehen“.
-* **OGH RS0070930 (Ds 31/91; Ds 32/94):** Dem Schadensbegriff „dieser Strafnormen (und Kompetenzabgrenzungsnormen) liegt (anders als im Falle des von ‚unbedeutenden Folgen‘ handelnden, der Regelung des § 42 StGB nachgebildeten § 155 Abs 3 NO) ein (materieller) Vermögensschaden zugrunde.“
-* **OGH RS0070928:** „Den Anforderungen des § 156 Abs 1 Z 2 NO genügt nur ein solcher vermögensrechtlicher Schaden, der unmittelbar auf das Fehlverhalten zurückzuführen ist.“
+* **OGH RS0070901 (Ds 32/94; Ds 31/08):** »Ein Notar, der schuldhaft eine Berufspflicht verletzt, begeht eine Standespflichtverletzung (§ 155 Abs 1 Z 1 NO). Ein vom Disziplinargericht zu ahndendes Disziplinarvergehen liegt aber nur dann vor, wenn die Berufspflicht vorsätzlich verletzt wurde, es sei denn, dass die Verletzung keinen oder nur einen unbedeutenden Schaden nach sich zu ziehen geeignet ist (§ 156 Abs 1 Z 2 NO). Unter dem Begriff ‚Schaden‘ ist (anders als im Fall der ‚unbedeutenden Folgen‘ im § 155 Abs 3 NO) nur ein (materieller) Vermögensschaden zu verstehen«.
+* **OGH RS0070930 (Ds 31/91; Ds 32/94):** Dem Schadensbegriff »dieser Strafnormen (und Kompetenzabgrenzungsnormen) liegt (anders als im Falle des von ‚unbedeutenden Folgen‘ handelnden, der Regelung des § 42 StGB nachgebildeten § 155 Abs 3 NO) ein (materieller) Vermögensschaden zugrunde.«
+* **OGH RS0070928:** »Den Anforderungen des § 156 Abs 1 Z 2 NO genügt nur ein solcher vermögensrechtlicher Schaden, der unmittelbar auf das Fehlverhalten zurückzuführen ist.«
 
 Das Modell nimmt den Schaden deshalb als Betrag in Cent (Vermögensschaden) und die „unbedeutenden Folgen“ des § 155 Abs 3 als eigenen Parameter.
 

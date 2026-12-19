@@ -70,9 +70,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "NoVAG 1991 §6" --gericht Vwgh` (14 Treffer, zehn gesichtet). Zu § 6 Abs 9
 (bis BGBl. I Nr. 26/2025: Abs 7) steht im Wortlaut der Rechtssätze zu VwGH Ro 2024/15/0031
 (18. Dezember 2025; `ECLI:AT:VWGH:2025:RO2024150031.J01` bis `.J11`, gleich VwGH Ro 2025/15/0026 vom
-20. Mai 2026): „Bei der Lieferung von Neufahrzeugen werden NoVA und Umsatzsteuer nebeneinander auf
-Basis des Nettoentgeltes bemessen.“ (`ECLI:AT:VWGH:2025:RO2024150031.J03`); „Erwerber ist daher
-jemand, der die Verfügungsmacht über ein Fahrzeug erlangt.“ (`ECLI:AT:VWGH:2025:RO2024150031.J01`);
+20. Mai 2026): »Bei der Lieferung von Neufahrzeugen werden NoVA und Umsatzsteuer nebeneinander auf
+Basis des Nettoentgeltes bemessen.« (`ECLI:AT:VWGH:2025:RO2024150031.J03`); (`ECLI:AT:VWGH:2025:RO2024150031.J01`) »Erwerber ist daher
+jemand, der die Verfügungsmacht über ein Fahrzeug erlangt.« (`ECLI:AT:VWGH:2025:RO2024150031.J01`);
 nach `.J10` hatte der Gesetzgeber nicht den Leasingnehmer als Erwerber vor Augen (Wortlaut: „spricht
 dafür“). Das Modell übernimmt den ersten Satz (NoVA ist nicht Teil der Umsatzsteuer-Bemessung bei der
 Lieferung des Händlers, `nova_nicht_in_ust`); der Erwerberbegriff ist als Eingabe `erwerberIstBerechtigt`

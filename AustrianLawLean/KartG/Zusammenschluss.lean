@@ -38,8 +38,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "KartG 2005 §7" --gericht Justiz --text`: Treffer zum Zusammenschlusstatbestand vor allem zu
 Gemeinschaftsunternehmen und Beteiligungserwerb; keiner betrifft die hier gerechneten Schwellen und Zählungen im Wortlaut. Zu § 8 wurde
 nicht eigens abgefragt (neuer Wortlaut seit 2026). Der OGH sagt zum beteiligten Unternehmen bei der Gründung eines
-Gemeinschaftsunternehmens (RS0128934, zu § 9 KartG): „Bei der Gründung eines Gemeinschaftsunternehmens gelten alle Gründer als
-Beteiligte, nicht aber das Gemeinschaftsunternehmen, besteht dieses doch noch nicht und erzielt auch noch keinen Umsatz.“ (siehe
+Gemeinschaftsunternehmens (RS0128934, zu § 9 KartG): »Bei der Gründung eines Gemeinschaftsunternehmens gelten alle Gründer als
+Beteiligte, nicht aber das Gemeinschaftsunternehmen, besteht dieses doch noch nicht und erzielt auch noch keinen Umsatz.« (siehe
 `KartG.Anmeldeschwellen`, dort wird die Liste der Beteiligten vom Aufrufer gebildet).
 
 ## Modellannahmen

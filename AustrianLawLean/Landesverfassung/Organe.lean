@@ -66,11 +66,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "B-VG Art99" --gericht Vfgh` (11 Treffer, zehn gezeigt) und `ris.py judikatur "B-VG Art108" --gericht Vfgh`
 (6 Treffer, nur die Normenlisten gelesen; keine Entscheidung zur Doppelrolle selbst erkennbar). Ein VfGH-Rechtssatz hat keine
 Rechtssatznummer (RS-Nummer) wie die der ordentlichen Gerichte; angegeben sind Geschäftszahl, ECLI und die Nummer der Sammlung.
-* **VfGH WI-15/91** (11. 6. 1992, `ECLI:AT:VFGH:1992:WI15.1991`, VfSlg 13076, Wahlanfechtung der Landesregierung Oberösterreich):
-  „Über die Zahl der Mitglieder der einzelnen Landesregierungen und über die Art ihrer Wahl sagt das B-VG nichts aus. Zur Regelung
-  all dieser Fragen sind somit die Landesverfassungsgesetzgeber zuständig.“ Das trägt, dass die Tabellen dieses Moduls je Land
-  verschieden sein dürfen. Derselbe Rechtssatz nennt als Modifizierung in Oberösterreich „Landeshauptmann - Mehrheitswahl; übrige
-  Mitglieder der Landesregierung - Verhältniswahl“.
+* **VfGH WI-15/91** (11. 6. 1992, `ECLI:AT:VFGH:1992:WI15.1991`, VfSlg 13076, Wahlanfechtung der Landesregierung Oberösterreich): »Über die Zahl der Mitglieder der einzelnen Landesregierungen und über die Art ihrer Wahl sagt das B-VG nichts aus. Zur Regelung all dieser Fragen sind somit die Landesverfassungsgesetzgeber zuständig.« Das trägt, dass die Tabellen dieses Moduls je Land verschieden sein dürfen. Derselbe Rechtssatz nennt als Modifizierung in Oberösterreich »Landeshauptmann - Mehrheitswahl; übrige
+  Mitglieder der Landesregierung - Verhältniswahl«.
 
 ## Befunde
 

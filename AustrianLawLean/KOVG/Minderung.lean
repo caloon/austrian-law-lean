@@ -17,9 +17,9 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VwGH 2001/09/0097** (ECLI:AT:VWGH:2002:2001090097.X02, 14. 11. 2002), Rechtssatz zu § 9 Abs 1: „Eine um fünf v.H.
+* **VwGH 2001/09/0097** (ECLI:AT:VWGH:2002:2001090097.X02, 14. 11. 2002), Rechtssatz zu § 9 Abs 1: »Eine um fünf v.H.
   geringere MdE wird von ihnen mitumfasst, was nichts anderes bedeutet, als dass die Richtsätze der MdE in Schritten von
-  unter 10 Prozent grundsätzlich aufzurunden sind.“ Dieser Satz geht über den Wortlaut hinaus (er spricht vom Aufrunden
+  unter 10 Prozent grundsätzlich aufzurunden sind.« Dieser Satz geht über den Wortlaut hinaus (er spricht vom Aufrunden
   in Schritten unter zehn Prozent), das Modell folgt ihm nicht vollständig, siehe `mitumfasst` und die Spannung unten.
 
 ## Spannungen
