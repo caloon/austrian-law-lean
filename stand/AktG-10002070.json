@@ -131,7 +131,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AktG/Grundzuege.lean"
+        "AustrianLawLean/AktG/Grundzuege.lean",
+        "AustrianLawLean/GmbHG/Aufsichtsrat29.lean"
       ]
     },
     {
@@ -210,6 +211,19 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "260",
+      "dokumentnummer": "NOR40109419",
+      "hash": "sha256:b20b99b6eeeb2d6cb22fcdc1d1d766181de5385cff3d9e86efa233bfffd0b88a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Pflichten21.lean"
       ]
     }
   ],
