@@ -161,3 +161,7 @@ Review: `reviews/2026-12-19-gruppe-embleme-review.md` (Empfehlung: nach Fixes me
 * Die 79 Kundmachungen und rund 100 konsolidierten Einträge außerhalb der Gruppe (Lücke): nicht aufgenommen.
 * Kurztitel am Original (der Kurztitel steht nicht im gedruckten Text).
 * Kein Gate, kein Vollbau, kein Astro-Build (Auftrag); Karte und Seite der Gruppe im Browser nicht angesehen.
+
+## Gate (19. 12. 2026)
+
+Volles Gate grün auf 514220a1 und nach dem Fix auf bda4852a (mit main): build, src, ax, ris, richtlinien, verweise, hoeflich, snap, links, kern, size, dot, neg, golden, karte, stellen, hinweise, zitate und werkzeuge.
