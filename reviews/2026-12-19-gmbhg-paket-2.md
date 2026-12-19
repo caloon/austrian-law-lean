@@ -197,3 +197,7 @@ Grundlage: Review im PR (#1179, Kommentar vom 19. 12. 2026, Bericht in `reviews/
   Gleichwertig überlebt: vertauschte `Wertung.oder` in `getrennt30`, `verjaehrungsende25` statt `fuenfJahreAb25` (gleicher Rumpf) und das Minderheitsmitglied in der Lesart `nurSatz3` (bewiesen). Nicht gleichwertig überlebt haben `≤` statt `<` bei der Klage am Tag des Beginns, in `klageRechtzeitig26` (zweimal) und in `rechtzeitig24`. Die ergänzten Zeilen (Klage am selben Tag rechtzeitig) töten sie. Das ist mit fünf Handmutanten geprüft, dazu die beiden Grenzen von `fristvereinbarung25`. Die Abschnitte „Mutationstest“ der Köpfe nennen das.
 * **Nicht gelaufen:** kein Gate, kein Vollbau, kein ganzer Mutationslauf über die Module nach dem Fix. `Organe` hat keinen Abschnitt „Mutationstest“; der Lauf über `sorgfalt` steht nur hier.
 
+
+## Gate (19. Dezember 2026)
+
+Volles Gate nach dem Fix f2514f02 (main hineingemergt): alle Spalten grün, neg übersprungen (keine Änderung am Prüfcode). Den Fix hat der Hauptagent an den Kernstellen gegen die Befunde gelesen; kein zweites Review.
