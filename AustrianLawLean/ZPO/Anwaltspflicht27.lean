@@ -27,19 +27,10 @@ Abfrage `ris.py judikatur "ZPO §27"` (Justiz, 19. Dezember 2026: 46 Treffer, di
 
 ## Spannungen
 
-### Vorbehalt des § 29 Abs 1
-**Art:** Lücke
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-**Wortlaut:** § 27 Abs 2 ZPO (`NOR40106053`): „Der Abs. 1 findet – vorbehaltlich des § 29 Abs. 1 – keine Anwendung auf die Angelegenheiten, die von Gesetzes wegen ohne Rücksicht auf den Wert des Streitgegenstandes vor die Bezirksgerichte gehören, und, soweit dieses Gesetz nicht etwas anderes bestimmt, auch nicht auf diejenigen Prozeßhandlungen, welche vor einem ersuchten oder beauftragten Richter, vor dem Gerichtsvorsteher oder Vorsitzenden eines Senates vorgenommen werden;“
-
-**Modell:** Der Text stellt die Nichtanwendung des Abs 1 unter den Vorbehalt der relativen Anwaltspflicht (§ 29 Abs 1). Ob die Klammer nur die erste oder beide Gruppen erfasst, sagt der Text nicht; das Modell bezieht den Vorbehalt auf beide (`vorbehalt29`) und schließt die Gerichtskanzlei (der Satzteil nach dem Strichpunkt) und Abs 3 aus. Was § 29 Abs 1 verlangt, ist nicht modelliert.
-
-### ‚Soweit dieses Gesetz nicht etwas anderes bestimmt‘
-**Art:** Lücke
-
-**Wortlaut:** § 27 Abs 2 ZPO (`NOR40106053`): „und, soweit dieses Gesetz nicht etwas anderes bestimmt, auch nicht auf diejenigen Prozeßhandlungen, welche vor einem ersuchten oder beauftragten Richter, vor dem Gerichtsvorsteher oder Vorsitzenden eines Senates vorgenommen werden;“
-
-**Modell:** Welche andere Bestimmung der ZPO gemeint ist, nennt der Text nicht. Das Modell nimmt sie als Eingabe (`anderesBestimmt`, eine Wertung): ‚ja‘ lässt Abs 1 gelten, ‚nein‘ nimmt die Handlung aus, ‚offen‘ lässt die Frage offen.
+* **Vorbehalt des § 29 Abs 1:** § 27 Abs 2 stellt die Nichtanwendung des Abs 1 „vorbehaltlich des § 29 Abs. 1“ (relative Anwaltspflicht). Ob die Klammer nur die erste oder beide Gruppen erfasst, sagt der Text nicht; das Modell bezieht den Vorbehalt auf beide (`vorbehalt29`) und schließt die Gerichtskanzlei (der Satzteil nach dem Strichpunkt) und Abs 3 aus. Was § 29 Abs 1 verlangt, ist nicht modelliert.
+* **‚Soweit dieses Gesetz nicht etwas anderes bestimmt‘:** Welche andere Bestimmung der ZPO gemeint ist, nennt der Text nicht. Das Modell nimmt sie als Eingabe (`anderesBestimmt`, eine Wertung): ‚ja‘ lässt Abs 1 gelten, ‚nein‘ nimmt die Handlung aus, ‚offen‘ lässt die Frage offen.
 
 ## Befunde
 

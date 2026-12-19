@@ -144,20 +144,13 @@ theorem person321_beispiele :
     personErfasst (.verwandterDesLebensgefaehrten (.seitenlinie 3)) = false ∧ personErfasst .andere = false := by
   decide
 
-/-- Eine Wertung als Ausgang eines Rechts: `ja` ist `besteht`, `offen` ist `offen`, `nein` heißt, dass dieser Grund nichts hergibt
-    (‚nicht geregelt‘, kein Umkehrschluss). -/
-def ausWertung : Wertung → Ausgang
-  | .ja => .besteht
-  | .nein => .nichtGeregelt
-  | .offen => .offen
-
 /-- Z 1: Das Recht besteht, wenn die Beantwortung der Frage der betroffenen Person (dem Zeugen oder einer erfassten Person) zur Schande gereicht
     oder die Gefahr strafgerichtlicher Verfolgung zuzieht (eine verwaltungs-, finanz- oder disziplinarbehördliche Verfolgung ist keine, RS0130443:
     Eingabe `nein`). Ist die Person nicht erfasst, regelt Z 1 nichts (‚nicht geregelt‘). Ein feststehendes `ja` einer der beiden Wertungen
     schlägt ein offenes `nein`; sind beide `nein`, ist der Grund nicht gegeben.
     * @key p321/abs1/z1 -/
 def grundZ1 (p : Person321) (schande gefahrStrafgerichtlicheVerfolgung : Wertung) : Ausgang :=
-  if personErfasst p then ausWertung (Wertung.oder schande gefahrStrafgerichtlicheVerfolgung) else .nichtGeregelt
+  if personErfasst p then Ausgang.ausWertung (Wertung.oder schande gefahrStrafgerichtlicheVerfolgung) else .nichtGeregelt
 
 /-- Z 2: Das Recht besteht, wenn die Beantwortung dem Zeugen oder einer in Z 1 bezeichneten Person einen unmittelbaren vermögensrechtlichen Nachteil
     zuzieht, außer über die Gegenstände des § 322 (dort `ausgeschlossen`, siehe `ZeugnisVerweigerung320.weigerungWegenNachteil`); ist die Person
@@ -167,7 +160,7 @@ def grundZ2 (p : Person321) (g : Gegenstand) (unmittelbarerNachteil : Wertung) :
   if !personErfasst p then .nichtGeregelt
   else match weigerungWegenNachteil g .vermoegensrechtlicherNachteil with
     | .ausgeschlossen => .ausgeschlossen
-    | _ => ausWertung unmittelbarerNachteil
+    | _ => Ausgang.ausWertung unmittelbarerNachteil
 
 /-- Z 3 und Z 4: Das Recht des Berufsträgers im Zivilprozess nach `RAO.Verschwiegenheit.aussagerecht` (Z 3: staatlich anerkannte Pflicht, nicht
     gültig entbunden; Z 4: dem Rechtsanwalt von seiner Partei Anvertrautes; nach OGH 4 Ob 228/04i überlagert die Entbindung beide): `besteht`, wenn
@@ -188,7 +181,7 @@ def grundZ4a (inEigenschaftAlsFunktionaerOderArbeitnehmer arbeitsOderSozialrecht
 
 /-- Z 5: Das Recht besteht, wenn der Zeuge die Fragen nicht beantworten könnte, ohne ein Kunst- oder Geschäftsgeheimnis zu offenbaren (Wertung).
     * @key p321/abs1/z5 -/
-def grundZ5 (muesstGeheimnisOffenbaren : Wertung) : Ausgang := ausWertung muesstGeheimnisOffenbaren
+def grundZ5 (muesstGeheimnisOffenbaren : Wertung) : Ausgang := Ausgang.ausWertung muesstGeheimnisOffenbaren
 
 /-- Z 6: Das Recht besteht über die Frage, wie der Zeuge sein Wahlrecht oder Stimmrecht ausgeübt hat, wenn die Ausübung gesetzlich für geheim
     erklärt ist; sonst ist der Grund nicht gegeben (‚nicht geregelt‘).
