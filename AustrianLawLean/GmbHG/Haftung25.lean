@@ -109,7 +109,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 25 (111 T
 
 **Rechtsprechung:** OGH RS0133277, Entscheidung von 2020: »Bei § 25 GmbHG handelt es sich um eine gesetzlich zwingende Regelung, sodass die vertragliche Vereinbarung einer Verkürzung der in Abs 6 für die Geltendmachung von Ansprüchen vorgesehenen Frist von fünf Jahren unzulässig ist.«
 
-**Modell:** `fristvereinbarung25` gibt `ausgeschlossen` für eine vereinbarte Frist, die vor dem Tag fünf Jahre nach dem Beginn endet; `fristvereinbarung25_grenze` zeigt die Grenze auf den Tag.
+**Modell:** `fristvereinbarung25` gibt `ausgeschlossen` für eine vereinbarte Frist, die vor dem Tag fünf Jahre nach dem Beginn endet, und `offen`, wenn sie zwischen diesem Tag und dem spätesten verschobenen Ende (Samstag, Sonntag, Feiertag) endet; `fristvereinbarung25_grenze` zeigt die Grenzen auf den Tag.
 
 ### Der einzige Geschäftsführer ohne Aufsichtsrat braucht die Gesellschafter
 **Art:** Ergänzung
@@ -143,19 +143,19 @@ Das Modul `Haftung25` bildet §§ 25 bis 28a in Definitionen und Sätzen ab; all
 
 * **Stellvertreter (`stellvertreter_wie_geschaeftsfuehrer27`):** Für alle Eingaben haftet und meldet der Stellvertreter wie der Geschäftsführer; für andere Personen regeln § 25 Abs 2 und § 26 Abs 1 nichts.
 * **Sorgfalt und sicherer Hafen (`hafen_schuetzt25`, `ohne_hafen_abs1_25`, `sorgfalt25_beispiele`):** Liegen alle drei Merkmale des Abs 1a fest vor, ist die Sorgfalt `ja`, gleich was Abs 1 sagt; fehlt eines, entscheidet Abs 1 (Abs 1a ist nur hinreichend).
-* **Abgleich mit `GmbHG.Organe` (`organe_abgleich_hafen25`, `organe_abgleich25`):** Mit denselben zwei Tatsachen (sachfremde Interessen, angemessene Information) rechnen beide Module für alle Eingaben gleich. Abweichungen: (1) `Organe.sorgfalt` kennt das dritte Merkmal des Abs 1a (‚annehmen darf, zum Wohle der Gesellschaft zu handeln‘) nicht und gibt `jedenfallsSorgfaltsgemaess`, wo hier der Hafen fehlt und es bei `offen` nach Abs 1 bleibt; (2) bei der sorgfaltsgemäßen Zahlung nach Insolvenzreife (RS0131906) gibt `Organe` `nichtErsatzpflichtig`, § 25 Abs 3 Z 2 hier nach dem Wortlaut `besteht`; (3) `Organe` lässt Abs 2 und Abs 4 bis 7 aus, hier sind sie gerechnet. Übereinstimmend: Verteilung entgegen dem Gesetz und Zahlung ohne Ausnahme sind ersatzpflichtig.
+* **Abgleich mit `GmbHG.Organe` (`organe_abgleich_hafen25`, `organe_abgleich25`):** Mit denselben drei Tatsachen (sachfremde Interessen, angemessene Information, Annahme, zum Wohle der Gesellschaft zu handeln) rechnen beide Module für alle Eingaben gleich. Bis zum Review von Paket 2 kannte `Organe.sorgfalt` das dritte Merkmal nicht und gab ‚jedenfalls sorgfaltsgemäß‘ zu früh; das ist dort behoben. Abweichungen: (1) entfällt damit; (2) bei der sorgfaltsgemäßen Zahlung nach Insolvenzreife (RS0131906) gibt `Organe` `nichtErsatzpflichtig`, § 25 Abs 3 Z 2 hier nach dem Wortlaut `besteht`; (3) `Organe` lässt Abs 2 und Abs 4 bis 7 aus, hier sind sie gerechnet. Übereinstimmend: Verteilung entgegen dem Gesetz und Zahlung ohne Ausnahme sind ersatzpflichtig.
 * **Zahlungen nach Insolvenzreife (`z2_wie_io_wortlaut25`, `z2_wie_io_rechtsprechung25`, `ersatz25_beispiele`):** Für alle Tage stimmt Abs 3 Z 2 mit `IO.InsolvenzGmbH.zahlungErsatzpflichtigWortlaut` (Antragspflicht 60 Tage nach dem Eintritt) bzw. `IO.InsolvenzGmbH.zahlungErsatzpflichtig` (Antragspflicht ab dem Eintritt, ohne Ausnahme) überein; eine Zahlung am Tag der Antragspflicht selbst fällt nicht darunter, eine am nächsten Tag schon.
 * **Rechtsgeschäft mit der Gesellschaft (`abs4_25_beispiele`, `abs4_wortlaut_und_rechtsprechung25`):** Mit Aufsichtsrat zählt nur seine Zustimmung, ohne ihn die aller übrigen Geschäftsführer; mehr Zustimmende als übrige Geschäftsführer sind unmöglich (`none`).
 * **Weisung und Verzicht (`abs5_abs7_grenze25`, `abs5_wie_abs7_25`, `weisung25_wortlaut_und_rechtsprechung`):** Abs 5 und Abs 7 ziehen dieselbe Grenze (das für die Gläubiger Erforderliche, höchstens der Ersatz), auf den Cent gesichert.
 * **Verjährung (`verjaehrung25_beispiele`, `verjaehrung25_samstag`, `verjaehrung25_aus_fall`, `verjaehrung25_wie_10`, `fristvereinbarung25_grenze`):** Kenntnis am 8. 12. 2026: Ende am Feiertag 8. 12. 2031, verschoben auf den 9. 12.; Kenntnis an einem Tag, dessen Jahrestag 2031 ein Samstag ist: `offen` bis Montag.
 * **Anmeldung und Haftung nach § 26 (`anmeldung26_beispiele`, `anmeldung26_wie_gesamtvertretung`, `haftung26_beispiele`, `nicht_grob_ausgeschlossen26`, `verjaehrung26_beispiele`):** Die zur Vertretung notwendige Anzahl stimmt bei Gesamtvertretung für alle Zahlen mit `Organe.wirksamVertreten` überein. Bei der Anschrift eines Gesellschafters schließt leichtes Verschulden die Haftung aus. Die Gesellschaft hat fünf Jahre ab Anmeldung, ein Dritter die drei Jahre des § 1489 ABGB ab Kenntnis.
-* **Prokura (`befugnis28_beispiele`, `prokura28_grenze`, `prokura28_wie_gesamtvertretung`):** Bestellung nur durch sämtliche Geschäftsführer (für alle Zahlen wie die Gesamtvertretung in `Organe`), Widerruf durch jeden.
+* **Prokura (`befugnis28_beispiele`, `prokura28_grenze`, `prokura28_wie_gesamtvertretung`):** Bestellung nur durch sämtliche Geschäftsführer als notwendige Bedingung: fehlt einer, ausgeschlossen (für alle Zahlen genau dort, wo die Gesamtvertretung in `Organe` unwirksam ist); wirken alle mit, ‚nicht geregelt‘. Widerruf durch jeden.
 * **Berichte (`bericht28a_beispiele`, `anlass_unerheblich28a`, `lesarten28a`, `hoechstabstand28a_feiertag`, `form28a_beispiele`):** Jahres- und Quartalsbericht unabhängig von einem Anlass; die beiden Zählungen gehen auseinander, wenn ein Bericht im nächsten Kalenderzeitraum, aber nach dem Höchstabstand kommt.
 
 **Annahmen:**
 
 * Kodierung: Pflicht, Haftung oder Befugnis gegeben = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss); ‚nur‘ ist notwendige Bedingung (`notwendigeBedingung`). Ob ein Merkmal vorliegt (Sorgfalt nach Abs 1, Obliegenheitsverletzung, Schaden, Verschulden, wichtiger Anlass, Umfang der Vollmacht), ist je Merkmal eine Wertung ohne Voreinstellung.
-* Beträge stehen in Cent, Tage als Tagnummer (`AVG.Fristen.tagNr`). Die fünf Jahre rechnen mit `Datum.plusJahre` (29. Februar wird zum 28. Februar); der Rahmen ist offen zwischen `Regel.abgb903` und `Regel.art5`. Die vertragliche Frist wird mit dem rechnerischen Ende ohne Verschiebung verglichen.
+* Beträge stehen in Cent, Tage als Tagnummer (`AVG.Fristen.tagNr`). Die fünf Jahre rechnen mit `Datum.plusJahre` (29. Februar wird zum 28. Februar); der Rahmen ist offen zwischen `Regel.abgb903` und `Regel.art5`. Die vertragliche Frist wird mit dem rechnerischen Ende und dem spätesten verschobenen Ende verglichen (dazwischen `offen`). Eine Klage vor dem Beginn einer Frist ist in §§ 24 Abs 4, 25 Abs 6, 26 Abs 2 (Gesellschaft; Dritter: vor der schädigenden Handlung), 30f und 33 eine unmögliche Eingabe (`none`).
 * Der Höchstabstand des § 28a rechnet mit `Datum.plusMonate` (drei bzw. zwölf Monate) und offenem Rahmen zwischen `Regel.keine` und `Regel.art5`; die Kalenderzählung nach Jahr bzw. Vierteljahr des Berichtstags.
 * § 26 Abs 2 Satz 2 ‚nach den allgemeinen Verjährungsregeln‘ ist für Dritte § 1489 ABGB (`ABGB.VerjaehrungSchadenersatz.rechtzeitig`); andere Verjährungsregeln sind nicht gerechnet.
 * § 25 Abs 7 verweist auf § 10 Abs 6; gerechnet ist, wie dort, der Teil des Verzichts, der für die Gläubiger erforderlich ist (`Anmeldung9.unwirksamerTeil10`).
@@ -168,6 +168,7 @@ Das Modul `Haftung25` bildet §§ 25 bis 28a in Definitionen und Sätzen ab; all
 * **Sätze ohne brechenden Mutanten (3 von 33):** `stellvertreter_wie_geschaeftsfuehrer27` (Allsatz über `vorschriftenGelten27`, das keinen gültigen Werkzeug-Mutanten hat), `restschuld25_beispiele` und `befugnis28_beispiele` (ebenso); sie töten die Handmutanten unten.
 * **Definitionen ohne gültigen Werkzeug-Mutanten oder ohne Killer:** zwölf Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-haftung25/hand`), alle getötet: `vorschriftenGelten27` (Stellvertreter ‚nicht geregelt‘; andere `besteht`), `restschuld25` (Leistungen nicht abgezogen), `verjaehrungsende25` (nur § 903 ABGB), `zuweisungMoeglich28` (Beamte ‚nicht geregelt‘; andere `besteht`), `befugnis28` (Ausschluss durch die Vollmacht ‚nicht geregelt‘; im Zweifel immer `besteht`), `verjaehrungsende25AusFall` (Beginn mit der Handlung statt der Kenntnis), `klageRechtzeitig25` (Tag der Kenntnis statt der Klage), `klageRechtzeitig26` (Dritter mit fünf Jahren; Gesellschaft mit § 1489 ABGB).
 * **Definitionen ohne Killer:** keine.
+* **Nachlauf nach dem Review (19. Dezember 2026, `-j 2`, `--def haftungAbs4_25 --def prokuraBestellung28 --def fristvereinbarung25 --def klageRechtzeitig25 --def klageRechtzeitig26`, Verzeichnis `~/scratch/mut/gmbhg/p2review`):** 50 Mutanten, 34 gültig, 29 getötet, 5 überlebt, 16 ungültig. Gleichwertig: dreimal `verjaehrungsende25` statt `fuenfJahreAb25` oder umgekehrt (gleicher Rumpf, `verjaehrung25_wie_10`). Nicht gleichwertig: `≤` statt `<` bei der Klage vor der Anmeldung bzw. Handlung in `klageRechtzeitig26`; getötet durch die ergänzten Zeilen von `verjaehrung26_beispiele` (Klage am selben Tag), als Handmutanten geprüft, ebenso `≤` statt `<` an beiden Grenzen von `fristvereinbarung25`.
 
 ## Nicht modelliert
 
@@ -285,16 +286,16 @@ def zustimmenderRechtsprechung25 (aufsichtsratBesteht : Bool) (geschaeftsfuehrer
   else if aufsichtsratBesteht then some .aufsichtsrat
   else some .gesellschafter
 
-/-- **§ 25 Abs 4:** Haftet der Geschäftsführer der Gesellschaft für den Schaden aus einem Rechtsgeschäft, das er mit ihr im eigenen oder fremden Namen abgeschlossen hat, weil er nicht vorher die Zustimmung erwirkt hat? Besteht ein Aufsichtsrat: `besteht` ohne seine vorherige Zustimmung. Sonst müssen sämtliche übrige Geschäftsführer vorher zugestimmt haben: `besteht`, wenn weniger zugestimmt haben. Liegt die Zustimmung vor, regelt Abs 4 nichts (‚nicht geregelt‘, Abs 2 bleibt); ohne ein solches Rechtsgeschäft ebenso; nennt der Text niemanden (einziger Geschäftsführer, kein Aufsichtsrat), ‚nicht geregelt‘ (siehe Spannungen). Mehr zustimmende übrige Geschäftsführer, als es übrige gibt, oder kein Geschäftsführer: `none`.
+/-- **§ 25 Abs 4:** Haftet der Geschäftsführer der Gesellschaft für den Schaden aus einem Rechtsgeschäft, das er mit ihr im eigenen oder fremden Namen abgeschlossen hat, weil er nicht vorher die Zustimmung erwirkt hat? Die Haftung gilt ‚für den ihr aus einem Rechtsgeschäfte erwachsenen Schaden‘; ob ein Schaden entstanden ist, ist eine Wertung (`schaden`), ohne Schaden folgt aus Abs 4 nichts (`folgeWenn`). Besteht ein Aufsichtsrat: haftbar ohne seine vorherige Zustimmung. Sonst müssen sämtliche übrige Geschäftsführer vorher zugestimmt haben: haftbar, wenn weniger zugestimmt haben. Liegt die Zustimmung vor, regelt Abs 4 nichts (‚nicht geregelt‘, Abs 2 bleibt); ohne ein solches Rechtsgeschäft ebenso; nennt der Text niemanden (einziger Geschäftsführer, kein Aufsichtsrat), ‚nicht geregelt‘ (siehe Spannungen). Mehr zustimmende übrige Geschäftsführer, als es übrige gibt, oder kein Geschäftsführer: `none`.
     * @key p25/abs4 -/
 def haftungAbs4_25 (geschaeftMitDerGesellschaft aufsichtsratBesteht aufsichtsratHatVorherZugestimmt : Bool)
-    (geschaeftsfuehrer vorherZustimmendeUebrige : Nat) : Option Ausgang :=
+    (geschaeftsfuehrer vorherZustimmendeUebrige : Nat) (schaden : Wertung) : Option Ausgang :=
   if geschaeftsfuehrer = 0 ∨ geschaeftsfuehrer - 1 < vorherZustimmendeUebrige then none
   else if !geschaeftMitDerGesellschaft then some .nichtGeregelt
   else match zustimmenderWortlaut25 aufsichtsratBesteht geschaeftsfuehrer with
-    | some .aufsichtsrat => some (if aufsichtsratHatVorherZugestimmt then .nichtGeregelt else .besteht)
+    | some .aufsichtsrat => some (if aufsichtsratHatVorherZugestimmt then .nichtGeregelt else folgeWenn schaden)
     | some .uebrigeGeschaeftsfuehrer =>
-        some (if vorherZustimmendeUebrige = geschaeftsfuehrer - 1 then .nichtGeregelt else .besteht)
+        some (if vorherZustimmendeUebrige = geschaeftsfuehrer - 1 then .nichtGeregelt else folgeWenn schaden)
     | _ => some .nichtGeregelt
 
 /-! ## Weisung, Verzicht und Vergleich (§ 25 Abs 5 und 7) -/
@@ -347,15 +348,18 @@ def verjaehrungsende25 (k : Fristkalender) (kenntnis : Datum) : Ende :=
 def verjaehrungsende25AusFall (k : Fristkalender) (f : ABGB.VerjaehrungSchadenersatz.Fall) : Option Ende :=
   (ABGB.VerjaehrungSchadenersatz.kenntnisWortlaut f).map (verjaehrungsende25 k)
 
-/-- **§ 25 Abs 6:** Ist die Klage am Tag `klage` vor Ablauf der Verjährung erhoben? `ja` bis zum frühesten Ende, `nein` nach dem spätesten, `offen` dazwischen (Hemmung und Unterbrechung nicht gerechnet).
+/-- **§ 25 Abs 6:** Ist die Klage am Tag `klage` vor Ablauf der Verjährung erhoben? `ja` bis zum frühesten Ende, `nein` nach dem spätesten, `offen` dazwischen (Hemmung und Unterbrechung nicht gerechnet). Eine Klage vor dem Beginn (vor der Kenntnis) ist eine unmögliche Eingabe: `none` (dieselbe Linie für alle Fristen der §§ 24 bis 33 GmbHG, die ab einem Tag laufen).
     * @key p25/abs6 -/
-def klageRechtzeitig25 (k : Fristkalender) (kenntnis klage : Datum) : Wertung :=
-  (verjaehrungsende25 k kenntnis).rechtzeitig klage.toTag
+def klageRechtzeitig25 (k : Fristkalender) (kenntnis klage : Datum) : Option Wertung :=
+  if klage.toTag < kenntnis.toTag then none else some ((verjaehrungsende25 k kenntnis).rechtzeitig klage.toTag)
 
-/-- **OGH RS0133277:** »Bei § 25 GmbHG handelt es sich um eine gesetzlich zwingende Regelung, sodass die vertragliche Vereinbarung einer Verkürzung der in Abs 6 für die Geltendmachung von Ansprüchen vorgesehenen Frist von fünf Jahren unzulässig ist.« Endet die vereinbarte Frist vor dem rechnerischen Ende der fünf Jahre, ist die Vereinbarung `ausgeschlossen`; sonst regelt der Rechtssatz nichts (‚nicht geregelt‘: eine Verlängerung nennt er nicht).
+/-- **OGH RS0133277:** »Bei § 25 GmbHG handelt es sich um eine gesetzlich zwingende Regelung, sodass die vertragliche Vereinbarung einer Verkürzung der in Abs 6 für die Geltendmachung von Ansprüchen vorgesehenen Frist von fünf Jahren unzulässig ist.« Endet die vereinbarte Frist vor dem rechnerischen Ende der fünf Jahre, ist die Vereinbarung `ausgeschlossen`. Endet sie am rechnerischen Ende oder danach, aber vor dem spätesten verschobenen Ende (`fuenfJahreAb25`, Ende am Samstag, Sonntag oder Feiertag), ist sie `offen`: Ob das gesetzliche Ende dann verschoben ist und ob die vereinbarte Frist ebenso verschoben würde, sagen weder Text noch Rechtssatz. Ab dem spätesten Ende regelt der Rechtssatz nichts (‚nicht geregelt‘: eine Verlängerung nennt er nicht).
     * @key p25/abs6 -/
-def fristvereinbarung25 (beginn vereinbartesEnde : Datum) : Ausgang :=
-  if vereinbartesEnde.toTag < (Datum.plusJahre beginn 5).toTag then .ausgeschlossen else .nichtGeregelt
+def fristvereinbarung25 (k : Fristkalender) (beginn vereinbartesEnde : Datum) : Ausgang :=
+  let v := vereinbartesEnde.toTag
+  if v < (Datum.plusJahre beginn 5).toTag then .ausgeschlossen
+  else if v < (fuenfJahreAb25 k beginn).spaet then .offen
+  else .nichtGeregelt
 
 /-! ## Anmeldungen zum Firmenbuch (§ 26) -/
 
@@ -408,12 +412,12 @@ inductive Glaeubiger26 where
   | dritter
   deriving DecidableEq, Repr
 
-/-- **§ 26 Abs 2 Satz 2:** Ist die Klage am Tag `klage` vor Ablauf der Verjährung erhoben? Ersatzansprüche der Gesellschaft verjähren in fünf Jahren nach der Anmeldung der Angaben (objektiv, ab dem Tag der Anmeldung, offener Rahmen wie `fuenfJahreAb25`); Ersatzansprüche Dritter nach den allgemeinen Verjährungsregeln, gerechnet mit `ABGB.VerjaehrungSchadenersatz.rechtzeitig` (§ 1489 ABGB: drei Jahre ab Kenntnis, dreißig Jahre). Der Tag der Anmeldung zählt nur für die Gesellschaft, der Sachverhalt nach § 1489 nur für den Dritten.
+/-- **§ 26 Abs 2 Satz 2:** Ist die Klage am Tag `klage` vor Ablauf der Verjährung erhoben? Ersatzansprüche der Gesellschaft verjähren in fünf Jahren nach der Anmeldung der Angaben (objektiv, ab dem Tag der Anmeldung, offener Rahmen wie `fuenfJahreAb25`); Ersatzansprüche Dritter nach den allgemeinen Verjährungsregeln, gerechnet mit `ABGB.VerjaehrungSchadenersatz.rechtzeitig` (§ 1489 ABGB: drei Jahre ab Kenntnis, dreißig Jahre). Der Tag der Anmeldung zählt nur für die Gesellschaft, der Sachverhalt nach § 1489 nur für den Dritten. Eine Klage vor der Anmeldung (Gesellschaft) oder vor der schädigenden Handlung (Dritter) ist eine unmögliche Eingabe: `none`.
     * @key p26/abs2/satz2 -/
-def klageRechtzeitig26 (k : Fristkalender) (g : Glaeubiger26) (anmeldung : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : Datum) : Wertung :=
+def klageRechtzeitig26 (k : Fristkalender) (g : Glaeubiger26) (anmeldung : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : Datum) : Option Wertung :=
   match g with
-  | .gesellschaft => (fuenfJahreAb25 k anmeldung).rechtzeitig klage.toTag
-  | .dritter => ABGB.VerjaehrungSchadenersatz.rechtzeitig f klage.toTag
+  | .gesellschaft => if klage.toTag < anmeldung.toTag then none else some ((fuenfJahreAb25 k anmeldung).rechtzeitig klage.toTag)
+  | .dritter => if klage.toTag < f.handlung.toTag then none else some (ABGB.VerjaehrungSchadenersatz.rechtzeitig f klage.toTag)
 
 /-! ## Zuweisung von Geschäften und Prokura (§ 28) -/
 
@@ -441,12 +445,12 @@ def befugnis28 (vollmacht : Option Bool) (gewoehnlichMitSichGebracht : Wertung) 
   | some false => .ausgeschlossen
   | none => folgeWenn gewoehnlichMitSichGebracht
 
-/-- **§ 28 Abs 2 (Bestellung):** Wenn der Gesellschaftsvertrag nichts anderes bestimmt, kann die Bestellung eines Prokuristen ‚nur durch sämtliche Geschäftsführer‘ erfolgen: `besteht`, wenn alle mitwirken, `ausgeschlossen`, wenn einer fehlt; bestimmt der Vertrag anderes, ‚nicht geregelt‘. Mehr Mitwirkende als Geschäftsführer oder kein Geschäftsführer: `none`.
+/-- **§ 28 Abs 2 (Bestellung):** Wenn der Gesellschaftsvertrag nichts anderes bestimmt, kann die Bestellung eines Prokuristen ‚nur durch sämtliche Geschäftsführer‘ erfolgen. ‚nur‘ ist eine notwendige Bedingung (`notwendigeBedingung`): fehlt einer, `ausgeschlossen`; wirken alle mit, sagt Abs 2 nur, dass die Bedingung erfüllt ist (‚nicht geregelt‘; die Befugnis zur Erteilung der Prokura selbst regelt Abs 2 nicht); bestimmt der Vertrag anderes, ‚nicht geregelt‘. Mehr Mitwirkende als Geschäftsführer oder kein Geschäftsführer: `none`.
     * @key p28/abs2 -/
 def prokuraBestellung28 (vertragBestimmtAnderes : Bool) (geschaeftsfuehrer mitwirkende : Nat) : Option Ausgang :=
   if geschaeftsfuehrer = 0 ∨ geschaeftsfuehrer < mitwirkende then none
   else if vertragBestimmtAnderes then some .nichtGeregelt
-  else if mitwirkende = geschaeftsfuehrer then some .besteht else some .ausgeschlossen
+  else some (notwendigeBedingung (Wertung.ofBool (mitwirkende = geschaeftsfuehrer)))
 
 /-- **§ 28 Abs 2 (Widerruf):** Der Widerruf der Prokura kann, wenn der Gesellschaftsvertrag nichts anderes bestimmt, durch jeden Geschäftsführer erfolgen: `besteht`, sobald einer mitwirkt; ohne Mitwirkenden ‚nicht geregelt‘ (kein Widerruf). `none` wie oben.
     * @key p28/abs2 -/
@@ -569,18 +573,18 @@ theorem sorgfalt25_beispiele :
     sorgfaltsgemaess25 true .offen .ja .ja .nein = .offen ∧ sorgfaltsgemaess25 true .nein .ja .offen .ja = .ja ∧
     sorgfaltsgemaess25 true .nein .ja .ja .nein = .ja := by decide
 
-/-- **Abgleich mit `GmbHG.Organe` (§ 25 Abs 1a, für alle Eingaben):** `Organe.sorgfalt` fasst Abs 1a in zwei Bool (sachfremd, angemessene Information). Mit denselben Tatsachen, ‚annehmen darf, zum Wohle der Gesellschaft zu handeln‘ als `ja` und offener Wertung nach Abs 1 rechnen beide gleich: `jedenfallsSorgfaltsgemaess` dort ist `ja` hier, `offenNachAbs1` dort ist `offen` hier. -/
-theorem organe_abgleich_hafen25 (s i : Bool) :
-    sorgfaltsgemaess25 true (Wertung.ofBool s) (Wertung.ofBool i) .ja .offen =
-      (match Organe.sorgfalt (.unternehmerischeEntscheidung s i) with
+/-- **Abgleich mit `GmbHG.Organe` (§ 25 Abs 1a, für alle Eingaben):** `Organe.sorgfalt` fasst Abs 1a in drei Bool (sachfremd, angemessene Information, annehmen darf, zum Wohle der Gesellschaft zu handeln). Mit denselben Tatsachen und offener Wertung nach Abs 1 rechnen beide gleich: `jedenfallsSorgfaltsgemaess` dort ist `ja` hier, `offenNachAbs1` dort ist `offen` hier. -/
+theorem organe_abgleich_hafen25 (s i w : Bool) :
+    sorgfaltsgemaess25 true (Wertung.ofBool s) (Wertung.ofBool i) (Wertung.ofBool w) .offen =
+      (match Organe.sorgfalt (.unternehmerischeEntscheidung s i w) with
        | .jedenfallsSorgfaltsgemaess => .ja
        | _ => .offen) := by
-  cases s <;> cases i <;> decide
+  cases s <;> cases i <;> cases w <;> decide
 
-/-- **Abgleich mit `GmbHG.Organe` (Abweichungen):** (1) Abs 1a verlangt neben der Information, dass der Geschäftsführer annehmen darf, zum Wohl der Gesellschaft zu handeln; fehlt das, greift hier der Hafen nicht (`offen` nach Abs 1), `Organe` kennt das Merkmal nicht und gibt `jedenfallsSorgfaltsgemaess`. (2) Zahlung nach dem Zeitpunkt der Antragspflicht, die nach OGH RS0131906 sorgfaltsgemäß ist: `Organe` gibt `nichtErsatzpflichtig`, § 25 Abs 3 Z 2 nach dem Wortlaut `besteht`. (3) Übereinstimmend: Verteilung entgegen Gesetz und Zahlung ohne die Ausnahme sind in beiden Modulen ersatzpflichtig. -/
+/-- **Abgleich mit `GmbHG.Organe` (Abweichungen):** (1) Fehlt die Annahme, zum Wohl der Gesellschaft zu handeln, greift der Hafen in beiden Modulen nicht (seit der Angleichung von `Organe` im Review zu Paket 2). (2) Zahlung nach dem Zeitpunkt der Antragspflicht, die nach OGH RS0131906 sorgfaltsgemäß ist: `Organe` gibt `nichtErsatzpflichtig`, § 25 Abs 3 Z 2 nach dem Wortlaut `besteht`. (3) Übereinstimmend: Verteilung entgegen Gesetz und Zahlung ohne die Ausnahme sind in beiden Modulen ersatzpflichtig. -/
 theorem organe_abgleich25 :
     sorgfaltsgemaess25 true .nein .ja .nein .offen = .offen ∧
-    Organe.sorgfalt (.unternehmerischeEntscheidung false true) = .jedenfallsSorgfaltsgemaess ∧
+    Organe.sorgfalt (.unternehmerischeEntscheidung false true false) = .offenNachAbs1 ∧
     Organe.sorgfalt (.zahlungNachInsolvenzreife true) = .nichtErsatzpflichtig ∧ ersatzpflichtZ2_25 0 10 = .besteht ∧
     Organe.sorgfalt .ausschuettungEntgegenGesetz = .ersatzpflichtig ∧ ersatzpflichtZ1_25 .rueckgabeVonStammeinlagen .nein .ja = .besteht ∧
     Organe.sorgfalt (.zahlungNachInsolvenzreife false) = .ersatzpflichtig := by decide
@@ -614,11 +618,13 @@ theorem restschuld25_beispiele :
 
 /-- § 25 Abs 4: Mit Aufsichtsrat entscheidet seine vorherige Zustimmung; ohne ihn die aller übrigen Geschäftsführer (drei Geschäftsführer: zwei übrige; zwei zugestimmt ‚nicht geregelt‘, einer `besteht`, drei unmöglich); ohne Rechtsgeschäft mit der Gesellschaft ‚nicht geregelt‘; kein Geschäftsführer unmöglich. -/
 theorem abs4_25_beispiele :
-    haftungAbs4_25 true true false 3 0 = some .besteht ∧ haftungAbs4_25 true true true 3 0 = some .nichtGeregelt ∧
-    haftungAbs4_25 true false false 3 2 = some .nichtGeregelt ∧ haftungAbs4_25 true false false 3 1 = some .besteht ∧
-    haftungAbs4_25 true false false 3 3 = none ∧ haftungAbs4_25 false false false 3 0 = some .nichtGeregelt ∧
-    haftungAbs4_25 true false false 0 0 = none ∧ haftungAbs4_25 true false false 1 0 = some .nichtGeregelt ∧
-    haftungAbs4_25 true false false 1 1 = none ∧ haftungAbs4_25 true true false 2 1 = some .besteht := by decide
+    haftungAbs4_25 true true false 3 0 .ja = some .besteht ∧ haftungAbs4_25 true true true 3 0 .ja = some .nichtGeregelt ∧
+    haftungAbs4_25 true false false 3 2 .ja = some .nichtGeregelt ∧ haftungAbs4_25 true false false 3 1 .ja = some .besteht ∧
+    haftungAbs4_25 true false false 3 3 .ja = none ∧ haftungAbs4_25 false false false 3 0 .ja = some .nichtGeregelt ∧
+    haftungAbs4_25 true false false 0 0 .ja = none ∧ haftungAbs4_25 true false false 1 0 .ja = some .nichtGeregelt ∧
+    haftungAbs4_25 true false false 1 1 .ja = none ∧ haftungAbs4_25 true true false 2 1 .ja = some .besteht ∧
+    haftungAbs4_25 true true false 3 0 .nein = some .nichtGeregelt ∧ haftungAbs4_25 true true false 3 0 .offen = some .offen ∧
+    haftungAbs4_25 true false false 3 1 .nein = some .nichtGeregelt := by decide
 
 /-- **Wortlaut und Rechtsprechung (§ 25 Abs 4, RS0059772):** Beim einzigen Geschäftsführer ohne Aufsichtsrat nennt der Wortlaut niemanden, die Rechtsprechung die Gesellschafter. Bei mehreren Geschäftsführern und einem Aufsichtsrat nennt der Wortlaut den Aufsichtsrat, die Rechtsprechung (zur Wirksamkeit des Insichgeschäfts) die übrigen Geschäftsführer. Beim einzigen Geschäftsführer mit Aufsichtsrat und bei mehreren ohne Aufsichtsrat stimmen beide überein. -/
 theorem abs4_wortlaut_und_rechtsprechung25 :
@@ -649,8 +655,10 @@ theorem weisung25_wortlaut_und_rechtsprechung :
 /-- **§ 25 Abs 6, Fristende auf einem Feiertag und einem Sonntag:** Kenntnis am Dienstag, 8. 12. 2026: rechnerisches Ende am Feiertag, Montag, 8. 12. 2031; beide Rahmen verschieben auf Dienstag, 9. 12. 2031; Klage am 9. 12. rechtzeitig, am 10. 12. nicht mehr. Kenntnis am Montag, 2. 3. 2026: Ende am Sonntag, 2. 3. 2031, verschoben auf Montag, 3. 3. 2031. Kenntnis am 29. 2. 2028: Ende am Montag, 28. 2. 2033 (Klemmregel). -/
 theorem verjaehrung25_beispiele :
     verjaehrungsende25 (argKalender .offen) ⟨2026, 12, 8⟩ = .am (tagNr 2031 12 9) ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2031, 12, 9⟩ = .ja ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2031, 12, 10⟩ = .nein ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2031, 12, 9⟩ = some .ja ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2031, 12, 10⟩ = some .nein ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2026, 12, 7⟩ = none ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2026, 12, 8⟩ = some .ja ∧
     verjaehrungsende25 (argKalender .offen) ⟨2026, 3, 2⟩ = .am (tagNr 2031 3 3) ∧
     verjaehrungsende25 (argKalender .offen) ⟨2028, 2, 29⟩ = .am (tagNr 2033 2 28) := by decide +kernel
 
@@ -659,9 +667,9 @@ theorem verjaehrung25_samstag :
     fuenfJahreAbNach25 .abgb903 (argKalender .offen) ⟨2026, 6, 14⟩ = .am (tagNr 2031 6 14) ∧
     fuenfJahreAbNach25 .art5 (argKalender .offen) ⟨2026, 6, 14⟩ = .am (tagNr 2031 6 16) ∧
     verjaehrungsende25 (argKalender .offen) ⟨2026, 6, 14⟩ = .offen (tagNr 2031 6 14) (tagNr 2031 6 16) ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 14⟩ = .ja ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 16⟩ = .offen ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 17⟩ = .nein := by decide +kernel
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 14⟩ = some .ja ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 16⟩ = some .offen ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 17⟩ = some .nein := by decide +kernel
 
 /-- **Satz (§ 25 Abs 6 rechnet wie § 10 Abs 5, für alle Eingaben):** Ab demselben Tag enden beide fünfjährigen Fristen am selben Tag. Ausgewiesen: Die Definitionen haben denselben Rumpf; der Unterschied liegt im Beginn (Kenntnis hier, Eintragung dort). -/
 theorem verjaehrung25_wie_10 (k : Fristkalender) (d : Datum) : verjaehrungsende25 k d = Anmeldung9.verjaehrungsende10 k d := rfl
@@ -680,10 +688,14 @@ theorem verjaehrung25_aus_fall :
     verjaehrungsende25AusFall (argKalender .offen) { musterFall25 with schaediger := { tatsaechlich := none, beiErkundigung := none } } = none := by
   decide +kernel
 
-/-- **Grenze (vertragliche Verkürzung der Frist, Spannung zu Abs 6):** Kenntnis am 2. 3. 2026; eine vereinbarte Frist bis 1. 3. 2031 verkürzt die fünf Jahre und ist ausgeschlossen, eine bis 2. 3. 2031 nicht. -/
+/-- **Grenze (vertragliche Verkürzung der Frist, Spannung zu Abs 6):** Kenntnis am 2. 3. 2026; das rechnerische Ende ist Sonntag, 2. 3. 2031, verschoben auf Montag, 3. 3. Eine vereinbarte Frist bis 1. 3. 2031 verkürzt die fünf Jahre und ist ausgeschlossen; eine bis Sonntag, 2. 3. ist `offen` (gegenüber dem verschobenen Ende fehlt ein Tag, ob die vereinbarte ebenso verschoben würde, ist offen); eine bis 3. 3. regelt der Rechtssatz nicht. Kenntnis am 10. 3. 2026 (Ende Montag, 10. 3. 2031, Werktag): bis 9. 3. ausgeschlossen, bis 10. 3. nicht geregelt. -/
 theorem fristvereinbarung25_grenze :
-    fristvereinbarung25 ⟨2026, 3, 2⟩ ⟨2031, 3, 1⟩ = .ausgeschlossen ∧ fristvereinbarung25 ⟨2026, 3, 2⟩ ⟨2031, 3, 2⟩ = .nichtGeregelt := by
-  decide
+    fristvereinbarung25 (argKalender .offen) ⟨2026, 3, 2⟩ ⟨2031, 3, 1⟩ = .ausgeschlossen ∧
+    fristvereinbarung25 (argKalender .offen) ⟨2026, 3, 2⟩ ⟨2031, 3, 2⟩ = .offen ∧
+    fristvereinbarung25 (argKalender .offen) ⟨2026, 3, 2⟩ ⟨2031, 3, 3⟩ = .nichtGeregelt ∧
+    fristvereinbarung25 (argKalender .offen) ⟨2026, 3, 10⟩ ⟨2031, 3, 9⟩ = .ausgeschlossen ∧
+    fristvereinbarung25 (argKalender .offen) ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = .nichtGeregelt := by
+  decide +kernel
 
 /-- § 26 Abs 1: Pflicht zur Anmeldung ab dem Nachweis; die Anschrift der Gesellschaft ohne Nachweis; zur Vertretung notwendige Anzahl (zwei von drei genügen, wenn zwei notwendig sind, einer nicht; unmögliche Zahlen `none`). -/
 theorem anmeldung26_beispiele :
@@ -719,14 +731,18 @@ theorem nicht_grob_ausgeschlossen26 (s v : Wertung) :
     haftung26 .anschriftEinesGesellschafters true s .nein v = .ausgeschlossen := by
   cases s <;> cases v <;> rfl
 
-/-- **§ 26 Abs 2 Satz 2, Gesellschaft und Dritter:** Anmeldung am 2. 3. 2026 und Kenntnis des Dritten am selben Tag. Die Gesellschaft kann bis Montag, 3. 3. 2031 klagen (Ende am Sonntag verschoben), der Dritte nach § 1489 ABGB nur drei Jahre lang (am 2. 3. 2029 noch, am 3. 3. 2029 nicht mehr). Eine Klage am 4. 3. 2030 ist für die Gesellschaft rechtzeitig, für den Dritten nicht. -/
+/-- **§ 26 Abs 2 Satz 2, Gesellschaft und Dritter:** Anmeldung am 2. 3. 2026 und Kenntnis des Dritten am selben Tag. Die Gesellschaft kann bis Montag, 3. 3. 2031 klagen (Ende am Sonntag verschoben), der Dritte nach § 1489 ABGB nur drei Jahre lang (am 2. 3. 2029 noch, am 3. 3. 2029 nicht mehr). Eine Klage am 4. 3. 2030 ist für die Gesellschaft rechtzeitig, für den Dritten nicht. Eine Klage vor der Anmeldung bzw. der Handlung ist unmöglich (`none`), eine am selben Tag rechtzeitig. -/
 theorem verjaehrung26_beispiele :
-    klageRechtzeitig26 (argKalender .offen) .gesellschaft ⟨2026, 3, 2⟩ musterFall25 ⟨2031, 3, 3⟩ = .ja ∧
-    klageRechtzeitig26 (argKalender .offen) .gesellschaft ⟨2026, 3, 2⟩ musterFall25 ⟨2031, 3, 4⟩ = .nein ∧
-    klageRechtzeitig26 (argKalender .offen) .dritter ⟨2026, 3, 2⟩ musterFall25 ⟨2029, 3, 2⟩ = .ja ∧
-    klageRechtzeitig26 (argKalender .offen) .dritter ⟨2026, 3, 2⟩ musterFall25 ⟨2029, 3, 3⟩ = .nein ∧
-    klageRechtzeitig26 (argKalender .offen) .gesellschaft ⟨2026, 3, 2⟩ musterFall25 ⟨2030, 3, 4⟩ = .ja ∧
-    klageRechtzeitig26 (argKalender .offen) .dritter ⟨2026, 3, 2⟩ musterFall25 ⟨2030, 3, 4⟩ = .nein := by decide +kernel
+    klageRechtzeitig26 (argKalender .offen) .gesellschaft ⟨2026, 3, 2⟩ musterFall25 ⟨2031, 3, 3⟩ = some .ja ∧
+    klageRechtzeitig26 (argKalender .offen) .gesellschaft ⟨2026, 3, 2⟩ musterFall25 ⟨2031, 3, 4⟩ = some .nein ∧
+    klageRechtzeitig26 (argKalender .offen) .dritter ⟨2026, 3, 2⟩ musterFall25 ⟨2029, 3, 2⟩ = some .ja ∧
+    klageRechtzeitig26 (argKalender .offen) .dritter ⟨2026, 3, 2⟩ musterFall25 ⟨2029, 3, 3⟩ = some .nein ∧
+    klageRechtzeitig26 (argKalender .offen) .gesellschaft ⟨2026, 3, 2⟩ musterFall25 ⟨2030, 3, 4⟩ = some .ja ∧
+    klageRechtzeitig26 (argKalender .offen) .dritter ⟨2026, 3, 2⟩ musterFall25 ⟨2030, 3, 4⟩ = some .nein ∧
+    klageRechtzeitig26 (argKalender .offen) .gesellschaft ⟨2026, 3, 2⟩ musterFall25 ⟨2026, 3, 1⟩ = none ∧
+    klageRechtzeitig26 (argKalender .offen) .dritter ⟨2026, 3, 2⟩ musterFall25 ⟨2026, 3, 1⟩ = none ∧
+    klageRechtzeitig26 (argKalender .offen) .gesellschaft ⟨2026, 3, 2⟩ musterFall25 ⟨2026, 3, 2⟩ = some .ja ∧
+    klageRechtzeitig26 (argKalender .offen) .dritter ⟨2026, 3, 2⟩ musterFall25 ⟨2026, 3, 2⟩ = some .ja := by decide +kernel
 
 /-- § 28 Abs 1: Zuweisung und Umfang der Befugnis nach der Vollmacht oder im Zweifel. -/
 theorem befugnis28_beispiele :
@@ -737,25 +753,21 @@ theorem befugnis28_beispiele :
 
 /-- **Grenze (§ 28 Abs 2):** Drei Geschäftsführer: Bestellung eines Prokuristen mit dreien `besteht`, mit zweien `ausgeschlossen`; Widerruf durch einen oder alle `besteht`, auch durch den einzigen Geschäftsführer; bestimmt der Vertrag anderes, ‚nicht geregelt‘; vier Mitwirkende bei drei Geschäftsführern unmöglich. -/
 theorem prokura28_grenze :
-    prokuraBestellung28 false 3 3 = some .besteht ∧ prokuraBestellung28 false 3 2 = some .ausgeschlossen ∧
+    prokuraBestellung28 false 3 3 = some .nichtGeregelt ∧ prokuraBestellung28 false 3 2 = some .ausgeschlossen ∧
     prokuraBestellung28 true 3 1 = some .nichtGeregelt ∧ prokuraBestellung28 false 3 4 = none ∧ prokuraBestellung28 false 0 0 = none ∧
     prokuraWiderruf28 false 3 1 = some .besteht ∧ prokuraWiderruf28 false 3 0 = some .nichtGeregelt ∧
     prokuraWiderruf28 true 3 1 = some .nichtGeregelt ∧ prokuraWiderruf28 false 3 4 = none ∧
     prokuraWiderruf28 false 1 1 = some .besteht ∧ prokuraWiderruf28 false 3 3 = some .besteht := by decide
 
-/-- **Satz (§ 28 Abs 2 wie die Gesamtvertretung des § 18 Abs 2 in `GmbHG.Organe`, für alle Eingaben):** Ohne abweichenden Vertrag ist die Bestellung eines Prokuristen genau dann gegeben, wenn `Organe.wirksamVertreten .gesamt` eine Erklärung derselben Mitwirkenden für wirksam hält. -/
+/-- **Satz (§ 28 Abs 2 wie die Gesamtvertretung des § 18 Abs 2 in `GmbHG.Organe`, für alle Eingaben):** Ohne abweichenden Vertrag ist die Bestellung eines Prokuristen genau dann ausgeschlossen, wenn `Organe.wirksamVertreten .gesamt` eine Erklärung derselben Mitwirkenden für unwirksam hält. -/
 theorem prokura28_wie_gesamtvertretung (n m : Nat) (hn : 1 ≤ n) (hm : m ≤ n) :
-    prokuraBestellung28 false n m = some .besteht ↔ Organe.wirksamVertreten .gesamt n m false = true := by
+    prokuraBestellung28 false n m = some .ausgeschlossen ↔ Organe.wirksamVertreten .gesamt n m false = false := by
   unfold prokuraBestellung28 Organe.wirksamVertreten
   have h1 : ¬ (n = 0 ∨ n < m) := by omega
   by_cases h : m = n
-  · subst h; split
-    · omega
-    · simp; omega
+  · subst h; simp [Wertung.ofBool, notwendigeBedingung]; omega
   · have h3 : ¬ n ≤ m := by omega
-    split
-    · omega
-    · simp [h3]
+    simp [h1, h, h3, Wertung.ofBool, notwendigeBedingung]
 
 /-- § 28a Abs 1: Berichtspflicht nur gegenüber einem Aufsichtsrat; Sonderberichte nach dem Anlass. Der Anlass ist für die regelmäßigen Berichte unerheblich. -/
 theorem bericht28a_beispiele :

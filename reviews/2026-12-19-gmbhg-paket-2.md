@@ -25,7 +25,7 @@ Es gibt keine `@nicht-modelliert`-Stelle. Die Modellierung folgt `AGENTS.md`:
 * Unmögliche Eingaben geben `none`.
 * Fristen laufen über `Grundlagen.Fristende`, und der Rahmen der Verschiebung ist offen.
 
-**Strukturfelder:** In den neuen Modulen gibt es keine Feld-Voreinstellungen, weder `Option … := none` noch `Bool := …`. Die Zählung in `verify/check_sources.sh` ist unverändert: 1457 Bool-Voreinstellungen, 185 Option-none-Felder, beide gleich dem Bestand. Bestehende Module sind nicht geändert.
+**Strukturfelder:** In den neuen Modulen gibt es keine Feld-Voreinstellungen, weder `Option … := none` noch `Bool := …`. Die Zählung in `verify/check_sources.sh` ist unverändert: 1457 Bool-Voreinstellungen, 185 Option-none-Felder, beide gleich dem Bestand. Von den bestehenden Modulen ist nach dem Review nur `GmbHG.Organe` geändert (siehe „Review und Fix“).
 
 ## Rechtsprechung
 
@@ -94,7 +94,7 @@ Die Teil-Agenten arbeiteten parallel. Drei Stellen rechneten deshalb dieselbe Fr
 
 * **`GmbHG.Organe`:**
   * § 18 und § 20: `organe_abgleich18_gesamt`, `organe_abgleich18_einzel`, `organe_abgleich20`. Die Abweichung steht in `organe_abweichung18`.
-  * § 25 Abs 1a: Mit denselben zwei Tatsachen rechnen beide gleich (`organe_abgleich_hafen25`, `organe_abgleich25`). Abweichung: `Organe.sorgfalt` kennt das dritte Merkmal des Abs 1a nicht, die Annahme, zum Wohle der Gesellschaft zu handeln. Darum sagt `Organe` ‚jedenfalls sorgfaltsgemäß‘, wo hier `offen` steht (`sorgfalt33_abweichung_organe`).
+  * § 25 Abs 1a: Im ersten Stand kannte `Organe.sorgfalt` das dritte Merkmal des Abs 1a nicht, die Annahme, zum Wohle der Gesellschaft zu handeln, und sagte ‚jedenfalls sorgfaltsgemäß‘ zu früh. Nach dem Review ist `Organe` angeglichen; mit denselben drei Tatsachen rechnen beide für alle Eingaben gleich (`organe_abgleich_hafen25`, `sorgfalt33_abgleich_organe`, `sorgfalt33_ohne_wohl_wie_organe`). Siehe „Review und Fix“.
   * § 28: Die Prokura rechnet wie die Gesamtvertretung in `Organe` (`prokura28_wie_gesamtvertretung`).
 * **`IO.InsolvenzGmbH`:** § 25 Abs 3 Z 2 (Zahlungen nach Insolvenzreife) stimmt für alle Tage mit `zahlungErsatzpflichtigWortlaut` überein, nach dem Wortlaut und nach der Rechtsprechung (`z2_wie_io_wortlaut25`, `z2_wie_io_rechtsprechung25`).
 * **`AktG.Grundzuege`:** Von drei bis zwanzig Mitgliedern stimmt § 30 mit `aufsichtsratGroesseOk` überein. Das GmbHG kennt keine Höchstzahl, das AktG schon (`mitgliederzahl30_wie_aktg`, `mitgliederzahl30_ohne_hoechstzahl`). `vergleich_aktg30e` vergleicht § 30e mit § 90 AktG.
@@ -145,7 +145,7 @@ Die Teil-Agenten arbeiteten parallel. Drei Stellen rechneten deshalb dieselbe Fr
   * `AustrianLawLean.lean` und `site/module.md` (über `tools/module_erzeugen.py`)
   * `reviews/`
 
-  `PLAN.md`, `Grundlagen/` und bestehende Module sind nicht angefasst.
+  `PLAN.md` und `Grundlagen/` sind nicht angefasst; von den bestehenden Modulen nach dem Review nur `GmbHG/Organe.lean`.
 
 ## Offen und nicht geprüft
 
@@ -159,5 +159,41 @@ Die Teil-Agenten arbeiteten parallel. Drei Stellen rechneten deshalb dieselbe Fr
 
 ## Vorschläge außerhalb des Pakets
 
-* **`Organe.sorgfalt`:** Hier fehlt das dritte Merkmal des § 25 Abs 1a. Eine Angleichung an `Haftung25.sorgfaltsgemaess25` gehört in einen eigenen PR, weil Aufrufer außerhalb des GmbHG betroffen sein können.
 * Wie in Paket 1 bleibt der Umzug von `Ausgang` nach `Grundlagen` außerhalb dieses Pakets.
+
+## Review und Fix
+
+Grundlage: Review im PR (#1179, Kommentar vom 19. 12. 2026, Bericht in `reviews/2026-12-19-gmbhg-paket-2-review.md`), Befunde 1 bis 10 (Nummern der Kurzliste im Kommentar). Umgesetzt als Fix-Commit auf `gmbhg-paket-2`; kein Gate, kein Vollbau.
+
+| Befund | Umsetzung |
+|---|---|
+| 1. `Organe.sorgfalt`, drittes Merkmal des § 25 Abs 1a | `Handlung.unternehmerischeEntscheidung` hat das dritte Bool `zumWohl`; der sichere Hafen verlangt alle drei Merkmale. `ausschuettung_nie_sorgfaltsgemaess` rechnet den Fall ohne das Merkmal mit (`offenNachAbs1`). `organe_abgleich_hafen25` und `sorgfalt33_abgleich_organe` gelten jetzt für alle drei Bool; `sorgfalt33_abweichung_organe` heißt `sorgfalt33_ohne_wohl_wie_organe` und zeigt die Übereinstimmung. Aufrufer: nur `Haftung25` und `Aufsichtsrat30k` (`grep`); `Geschaeftsfuehrer15`, `Vertretung18`, `Pruefungen/Gesellschaftsvertrag` importieren `Organe` und bauen unverändert mit `--wfail`. |
+| 2. § 30f Abs 2 auch für Dritte | `verjaehrt30f` nimmt `Haftung25.Glaeubiger26` und den Sachverhalt nach § 1489 ABGB und rechnet über `Haftung25.klageRechtzeitig26` (Gesellschaft: fünf Jahre ab Anmeldung; Dritter: § 1489 ABGB). Der falsche Kopfsatz („§ 1489 ABGB ist im Projekt nicht modelliert“) ist ersetzt. `verjaehrung30f_feiertag` rechnet beide Gläubiger. |
+| 3. § 25 Abs 4, Schaden | `haftungAbs4_25` hat die Wertung `schaden`; ohne Zustimmung gibt es `folgeWenn schaden` statt `besteht`. |
+| 4. § 28 Abs 2, „nur durch sämtliche“ | `prokuraBestellung28` ist eine notwendige Bedingung: fehlt einer, `ausgeschlossen`; wirken alle mit, ‚nicht geregelt‘. `prokura28_wie_gesamtvertretung` zeigt jetzt: ausgeschlossen genau dort, wo `Organe.wirksamVertreten .gesamt` unwirksam ist. |
+| 5. § 30 Satz 3 mit § 86 Abs 9 Satz 3 AktG | `getrennt30` nimmt das Aufrechterhalten des Widerspruchs je Seite und den vereinbarten Verzicht als Wertungen. Neuer Satz `verzicht30_widerspruch`: Ein Verzicht nimmt auch dem rechtzeitigen Widerspruch die Wirkung (für alle Eingaben). |
+| 6. § 30b Abs 1 Satz 4, „Diese Vorschrift“ | Lesart `Bezug30b` (`nurSatz3`, `satz2und3`), `abgesonderteWahlNach30b` je Lesart, `abgesonderteWahl30b` beide zusammen: Mit einem Minderheitsmitglied im Aufsichtsrat ist das Verlangen nach Satz 2 `offen`. Satz 3 ist nach beiden Lesarten gesperrt. Neu: `abgesondert30b_nurSatz3_ohne_minderheit`. |
+| 7. `fristvereinbarung25` | Vergleich mit dem rechnerischen und dem spätesten verschobenen Ende (`fuenfJahreAb25`): davor `ausgeschlossen`, dazwischen `offen`, danach ‚nicht geregelt‘. `fristvereinbarung25_grenze` zeigt den Sonntagsfall (2. 3. 2031: `offen`) und einen Werktag. |
+| 8. Fristen einheitlich | Rahmen: § 24 Abs 4 rechnet jetzt wie § 25 Abs 6, § 26, § 30f und § 33 mit `Regel.abgb903` und `Regel.art5` (RS0088260 nennt sie eine Verjährungsfrist, RS0017550). Klage vor dem Beginn: `none` in allen fünf (`klageRechtzeitig25`, `klageRechtzeitig26`, `verjaehrt30f`, `rechtzeitig24`, `klageRechtzeitig33`); `klageRechtzeitig33` reicht an `klageRechtzeitig25` weiter. Die Linie steht in den Köpfen von `Haftung25` und `Pflichten21`. |
+| 9. Reichweite RS0059863 | Doc-Kommentare von `Fakultativ29` und `gesetzlicheRegelnNach29` und das Modell der Spannung nennen die Ausweitung auf alle gesetzlichen Regeln eine Analogie; für §§ 32 und 33 selbst gilt `Aufsichtsrat30k.anwendbarNach3233`. |
+| 10. Zählrest und Mutantenliste | `.length = 9` in `pruefen30k_beispiele` entfernt. In `Aufsichtsrat30k` stehen `wortlaut_wie_2002_3233` und `beide33_symmetrisch` unter den Sätzen ohne brechenden Mutanten (4 von 35), in `Aufsichtsrat30a` `verjaehrung30f_feiertag` (2 von 31). |
+
+**Prüfungen nach dem Fix:**
+
+* `lake build --wfail` der acht Module, von `Organe` und aller Module, die die geänderten importieren (`Geschaeftsfuehrer15`, `Pruefungen/Gesellschaftsvertrag`): erfolgreich.
+* `stellen.py --streng` über die acht Module: 93/93 Absätze, 196/196 Sätze, 0 Fehler. `zitate.py` und `hinweise.py` über die geänderten Dateien: OK, 0/0.
+* `module_erzeugen.py --pruefen` und `check_sources.sh`: OK; Bool- und Option-Voreinstellungen unverändert (1457 / 185).
+* **Mutation, `-j 2`, `--def` über die geänderten Definitionen** (`~/scratch/mut/gmbhg/p2review`):
+
+| Modul | Mutanten | gültig | getötet | überlebt | ungültig |
+|---|---|---|---|---|---|
+| `Organe` (`sorgfalt`) | 10 | 10 | 10 | 0 | 0 |
+| `Haftung25` | 50 | 34 | 29 | 5 | 16 |
+| `Pflichten21` | 13 | 6 | 5 | 1 | 7 |
+| `Aufsichtsrat29` (`getrennt30`) | 8 | 7 | 5 | 2 | 1 |
+| `Aufsichtsrat30a` | 30 | 24 | 23 | 1 | 6 |
+| `Aufsichtsrat30k` (`klageRechtzeitig33`) | 1 | 1 | 1 | 0 | 0 |
+
+  Gleichwertig überlebt: vertauschte `Wertung.oder` in `getrennt30`, `verjaehrungsende25` statt `fuenfJahreAb25` (gleicher Rumpf) und das Minderheitsmitglied in der Lesart `nurSatz3` (bewiesen). Nicht gleichwertig überlebt haben `≤` statt `<` bei der Klage am Tag des Beginns, in `klageRechtzeitig26` (zweimal) und in `rechtzeitig24`. Die ergänzten Zeilen (Klage am selben Tag rechtzeitig) töten sie. Das ist mit fünf Handmutanten geprüft, dazu die beiden Grenzen von `fristvereinbarung25`. Die Abschnitte „Mutationstest“ der Köpfe nennen das.
+* **Nicht gelaufen:** kein Gate, kein Vollbau, kein ganzer Mutationslauf über die Module nach dem Fix. `Organe` hat keinen Abschnitt „Mutationstest“; der Lauf über `sorgfalt` steht nur hier.
+

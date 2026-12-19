@@ -101,6 +101,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 30a (0 Tr
 * **Welche Sitze Abs 3 abzieht (§ 30a Abs 3):** ‚bis zu zehn Sitze‘ sagt nicht, welche, wenn es mehr Sitze der Interessenwahrung gibt, und ob ein Vorsitz dabei mit seinem doppelten Gewicht wegfällt; `sitzeAmStichtag30a` rechnet die Spanne, `hoechstzahlErreicht30a` gibt dazwischen `offen` (`interessenwahrung30a_beispiele`).
 * **Letzter Tag eines Sitzes (§ 30a Abs 5):** Ob ein Sitz an seinem letzten Tag noch zählt, sagt der Text nicht; an diesem Tag ist das Ergebnis `offen` (`berufung30a_abs5`).
 * **‚Ein Drittel‘ je Wahlgang oder in Summe (§ 30b Abs 1 Satz 3):** ‚wenigstens der dritte Teil aller abgegebenen Stimmen bei allen vorangegangenen Wahlen‘ lässt beide Lesarten zu; gehen sie auseinander, ist das Ergebnis `offen` (`letzteStelle30b_grenzen`); die Lesart je Wahlgang ist die strengere (`je_wahlgang_strenger30b`).
+* **Bezug von ‚Diese Vorschrift‘ (§ 30b Abs 1 Satz 4):** Ob Satz 4 nur die Erklärung für die letzte Stelle (Satz 3) oder auch das Verlangen der abgesonderten Wahl (Satz 2) sperrt, sagt der Text nicht; Lesart `Bezug30b`, für Satz 2 mit einem Minderheitsmitglied im Aufsichtsrat `offen` (`abgesondert30b_grenzen`), Satz 3 ist nach beiden gesperrt.
 * **Jahrestag der Eintragung (§ 30b Abs 4 Satz 1):** Ob ein Entlastungsbeschluss am Jahrestag ‚nach Ablauf eines Jahres‘ stattfindet, sagt der Text nicht; `ersterAufsichtsratEndet30b` gibt `offen` (`ersterAufsichtsrat30b_grenze`).
 * **Abweichende Mehrheit beim ersten Aufsichtsrat (§ 30b Abs 3 Satz 3 und Abs 4 Satz 2):** Ob der Gesellschaftsvertrag auch die einfache Mehrheit des Abs 4 Satz 2 ersetzen kann, sagt der Text nicht; das Modell wendet beim ersten Aufsichtsrat nur Abs 4 Satz 2 an.
 * **‚länger als drei Monate‘ (§ 30d Abs 1):** Am Tag drei Monate nach Beginn der Unterbesetzung ist das Ergebnis `offen` (`ergaenzung30d_grenze`); am Monatsende rechnet `Datum.plusMonate` mit der Klemmregel (30. November bis 28. Februar, `antrag30d_beispiele`).
@@ -118,7 +119,7 @@ Das Modul `Aufsichtsrat30a` bildet §§ 30a bis 30f in Definitionen und Sätzen 
 * **Entsendung (`entsendung30c_beispiele`, `entsendung30c_rechtsprechung`):** Einräumung nur bei vinkulierten Anteilen; Abberufung durch den Berechtigten jederzeit, durch Beschluss nur nach Wegfall der Voraussetzungen und mit einfacher Mehrheit.
 * **Gerichtliche Ergänzung (`ergaenzung30d_grenze`, `antrag30d_beispiele`, `unterbesetzt_nie_beschlussfaehig30d`):** Unterbesetzt seit 15. Jänner 2026: am 14. April keine Ergänzung, am 15. April offen, am 16. April Pflicht des Gerichts; § 30d und § 30g Abs 5 rechnen mit derselben Zahl.
 * **Unvereinbarkeit (`unvereinbar30e_beispiele`, `geschaeftsfuehrer_nie_aufsichtsrat30e`, `vertretung30e_grenzen`, `eintragung30e_rechtsprechung`):** Der Geschäftsführer der Gesellschaft ist nie zugleich Mitglied; das Tätigkeitsverbot des befristeten Vertreters gilt vom ersten bis zum letzten Tag des Zeitraums.
-* **Anmeldung und Haftung (`anmeldung30f_beispiele`, `verjaehrung30f_feiertag`):** Anmeldung am 8. Dezember 2021: Ende am 8. Dezember 2026 (Feiertag), verschoben auf den 9. Dezember; Anmeldung am 12. Dezember 2021: Ende am Samstag, nach Art 5 EuFrÜb Montag, 14. Dezember.
+* **Anmeldung und Haftung (`anmeldung30f_beispiele`, `verjaehrung30f_feiertag`):** Anmeldung am 8. Dezember 2021: Ende am 8. Dezember 2026 (Feiertag), verschoben auf den 9. Dezember; Anmeldung am 12. Dezember 2021: Ende am Samstag, nach Art 5 EuFrÜb Montag, 14. Dezember. Ansprüche Dritter verjähren nach § 1489 ABGB (drei Jahre ab Kenntnis), wie in § 26 Abs 2 Satz 2; eine Klage vor der Anmeldung ist unmöglich (`none`).
 * **Vergleich mit älteren Modulen (`vergleich_aktg30e`):** Kein Modul des Projekts bildet §§ 30a bis 30f ab (Suche nach `30a` bis `30f` in `AustrianLawLean`). `AktG.Grundzuege.kannAufsichtsratSein` (§ 90 AktG) ist nur ein Gegenstück für die Aktiengesellschaft; es stimmt mit § 30e Abs 1 Satz 1 für den Geschäftsführer überein.
 
 **Annahmen:**
@@ -128,7 +129,7 @@ Das Modul `Aufsichtsrat30a` bildet §§ 30a bis 30f in Definitionen und Sätzen 
 * ‚ein Drittel‘ und ‚der dritte Teil‘ sind Mindestanteile (gleich viel genügt); ‚drei Viertel‘ ebenso; einfache Mehrheit heißt mehr als die Hälfte der abgegebenen Stimmen; Geldbeträge in Cent.
 * Geschäftsjahre in § 30b Abs 2 sind laufende Nummern; die Höchstdauer ist das Geschäftsjahr der Wahl plus vier.
 * Fristen über `Datum.plusJahre` und `Datum.plusMonate` (Klemmregel am Monatsende); Abkühlung, Unterbesetzung und Jahresfrist als bloßer Zeitablauf; nur das Verjährungsende nach § 30f Abs 2 wird verschoben, mit `Haftung25.fuenfJahreAb25` (offen zwischen § 903 Satz 3 ABGB und Art 5 EuFrÜb, wie bei § 25 Abs 6 und § 26 Abs 2).
-* § 30f Abs 2 wird über § 26 Abs 2 (`NOR12023013`) sinngemäß gelesen: Haftung zur ungeteilten Hand bei Verschulden und Schaden (je Wertung), Verjährung der Ansprüche der Gesellschaft in fünf Jahren nach der Anmeldung. Der Halbsatz zur Anschrift eines Gesellschafters hat in § 30f keinen Gegenstand.
+* § 30f Abs 2 wird über § 26 Abs 2 (`NOR12023013`) sinngemäß gelesen: Haftung zur ungeteilten Hand bei Verschulden und Schaden (je Wertung), Verjährung der Ansprüche der Gesellschaft in fünf Jahren nach der Anmeldung, der Ansprüche Dritter nach § 1489 ABGB (`ABGB.VerjaehrungSchadenersatz`, wie `Haftung25.klageRechtzeitig26`). Der Halbsatz zur Anschrift eines Gesellschafters hat in § 30f keinen Gegenstand.
 * Ob ein Merkmal vorliegt (Beherrschung, konzernmäßige Verbindung, dauernde Verbindung, wichtiger Grund, Behinderung, Wegfall der Voraussetzungen, Verschulden, Schaden), ist je Merkmal eine Wertung ohne Voreinstellung.
 
 ## Mutationstest
@@ -136,14 +137,15 @@ Das Modul `Aufsichtsrat30a` bildet §§ 30a bis 30f in Definitionen und Sätzen 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 1`, ohne `tag30a`, `einfacheSitze30a`, `keineAnteile30a` und die Musterfälle, Verzeichnis `~/scratch/mut/gmbhg/Aufsichtsrat30a`). Erster Lauf: 322 Mutanten, 284 gültig, 253 getötet, 31 überlebt, 38 ungültig. 24 Überlebende waren nicht gleichwertig und sind mit Sätzen gebunden: elf in `abzug30a` (Grenze zehn, Gewicht zwei, Reihenfolge des Abzugs; `abzug30a_werte`), die übrigen an Grenzen gültiger Eingaben in `letzteStelle30b`, `mehrheitErreicht30b`, `ersterAufsichtsratEndet30b`, `gerichtlicheAbberufung30b`, `laengerAlsDreiMonate30d`, `abberufungGerichtlichBestellter30d` und `taetigkeitImAufsichtsrat30e` (`grenzeingaben30a`). Zweiter Lauf: 322 Mutanten, 284 gültig, 277 getötet, 7 überlebt, 38 ungültig (Fehler in einer Definition).
 
 * **Überlebende (7), alle gleichwertig:** In `abzug30a` steht zweimal `10 - min … 11` statt `10 - min … 10`; die beiden unterscheiden sich nur ab elf, und dann ergeben beide wegen der `Nat`-Subtraktion null. In `vertreterEinerTochter30a`, `ueberkreuz30a`, `mitgliedKannSein30a` und `unvereinbar30e` (zweimal) sind Argumente von `Wertung.und`, `Wertung.oder` bzw. `UGB.RechnungslegungBegriffe.tochterunternehmen` (ein `Wertung.oder`) vertauscht; beide sind kommutativ.
-* **Satz ohne brechenden Mutanten (1 von 30):** `unterbesetzt_nie_beschlussfaehig30d` ist ein Allsatz über `Ausschuesse30g.beschlussfaehig30g` und `Ausschuesse30g.noetigeZahl30g` aus dem anderen Modul, die hier nicht mutiert werden; deren Mutanten bricht `beschlussfaehig30g_grenzen`.
+* **Sätze ohne brechenden Werkzeug-Mutanten (2 von 31):** `unterbesetzt_nie_beschlussfaehig30d` ist ein Allsatz über `Ausschuesse30g.beschlussfaehig30g` und `Ausschuesse30g.noetigeZahl30g` aus dem anderen Modul, die hier nicht mutiert werden; deren Mutanten bricht `beschlussfaehig30g_grenzen`. `verjaehrung30f_feiertag` prüft `verjaehrungsendeGesellschaft30f` und `verjaehrt30f`, die keinen gültigen Werkzeug-Mutanten haben; ihre Handmutanten (unten) bricht er.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `verkuerzungsweg30b`, `wettbewerbsverbotGilt30e`, `abweisungDerEintragung30e`, `anmeldepflicht30f`, `verjaehrt30f`; acht Handmutanten (je ein Zweig auf einen anderen Ausgang gesetzt; in `verjaehrt30f` das `Wertung.nicht` weggelassen; in `verjaehrungsendeGesellschaft30f` vier statt fünf Jahre), alle getötet (`hoechstdauer30b_grenze`, `vertretung30e_grenzen`, `eintragung30e_rechtsprechung`, `anmeldung30f_beispiele`, `verjaehrung30f_feiertag`).
 * **Definitionen ohne Killer:** keine.
 * **Nachlauf nach der Zusammenführung (19. Dezember 2026, `-j 2`, `--def verjaehrungsendeGesellschaft30f --def verjaehrt30f`, Verzeichnis `~/scratch/mut/gmbhg/p2final`):** Beide rechnen jetzt mit `Haftung25.fuenfJahreAb25` (offener Rahmen statt eines Parameters `Regel`). Die zwei Werkzeug-Mutanten sind ungültig (Typfehler). Fünf Handmutanten (fester Rahmen `abgb903`, `art5` oder `keine`, Beginn ein Jahr später, `Wertung.nicht` weggelassen), alle getötet durch `verjaehrung30f_feiertag` (`decide`).
+* **Nachlauf nach dem Review (19. Dezember 2026, `-j 2`, `--def abgesonderteWahlNach30b --def abgesonderteWahl30b --def verjaehrt30f`, Verzeichnis `~/scratch/mut/gmbhg/p2review`):** 30 Mutanten, 24 gültig, 23 getötet, 1 überlebt, 6 ungültig. Der Überlebende negiert das Minderheitsmitglied in der Lesart `nurSatz3`; gleichwertig, bewiesen in `abgesondert30b_nurSatz3_ohne_minderheit`. `verjaehrt30f` hat keinen gültigen Werkzeug-Mutanten (reicht an `Haftung25.klageRechtzeitig26` weiter, dessen Mutanten dort getötet sind).
 
 ## Nicht modelliert
 
-Nicht abgebildet sind: der Verwaltungsrat nach §§ 38 ff SEG (die Art des Gremiums ist Eingabe in `Sitz30a`); die Frage, welche Sitze der Interessenwahrung dienen (Eingabe); der Inhalt des wichtigen Grundes nach § 30b Abs 5 (Wertung; Maßstab RS0132800); die Verfahren vor dem Firmenbuchgericht und dem Außerstreitgericht (Rekurs, RS0006938); die Haftung gegenüber Dritten und deren Verjährung nach den allgemeinen Regeln (§ 26 Abs 2 Satz 2 zweiter Halbsatz, § 1489 ABGB ist im Projekt nicht modelliert); das Wettbewerbsverbot selbst (§ 24); der Inhalt der Geschäftsordnung des Aufsichtsrats.
+Nicht abgebildet sind: der Verwaltungsrat nach §§ 38 ff SEG (die Art des Gremiums ist Eingabe in `Sitz30a`); die Frage, welche Sitze der Interessenwahrung dienen (Eingabe); der Inhalt des wichtigen Grundes nach § 30b Abs 5 (Wertung; Maßstab RS0132800); die Verfahren vor dem Firmenbuchgericht und dem Außerstreitgericht (Rekurs, RS0006938); andere allgemeine Verjährungsregeln für Ansprüche Dritter als § 1489 ABGB (§ 26 Abs 2 Satz 2 zweiter Halbsatz; gerechnet ist nur § 1489 ABGB über `ABGB.VerjaehrungSchadenersatz`); das Wettbewerbsverbot selbst (§ 24); der Inhalt der Geschäftsordnung des Aufsichtsrats.
 
 Alle Stellen der §§ 30a bis 30f sind in Definitionen oder Sätzen zugeordnet; es gibt keine `@nicht-modelliert`-Stelle.
 
@@ -274,14 +276,30 @@ def weg30b (w : Weg30b) (entsendungsrechtImVertrag : Bool) : Ausgang :=
   | .entsendung => if entsendungsrechtImVertrag then .besteht else .nichtGeregelt
   | .gericht | .anderer => .nichtGeregelt
 
-/-- **§ 30b Abs 1 Satz 2 und 4:** Sind wenigstens drei Mitglieder von derselben Generalversammlung zu wählen, ‚kann von einem Drittel des in der Generalversammlung vertretenen Stammkapitals verlangt werden‘, dass die Wahl für jedes Mitglied abgesondert erfolgt: `besteht` (Recht), wenn das verlangende Kapital mindestens ein Drittel des vertretenen ist (Kreuzmultiplikation; ‚ein Drittel‘ als Mindestanteil gelesen, Annahme); sonst ‚nicht geregelt‘. Satz 4: Solange ein auf diese Art durch die Minderheit gewähltes Mitglied im Aufsichtsrat ist, findet die Vorschrift keine Anwendung (‚nicht geregelt‘). Kein vertretenes Kapital oder mehr verlangendes als vertretenes ist eine unmögliche Eingabe: `none`.
+/-- Worauf sich ‚Diese Vorschrift‘ in § 30b Abs 1 Satz 4 bezieht; der Text sagt es nicht. -/
+inductive Bezug30b where
+  /-- Nur auf Satz 3 (die Erklärung für die letzte Stelle). -/
+  | nurSatz3
+  /-- Auf Satz 2 und 3 (die abgesonderte Wahl insgesamt). -/
+  | satz2und3
+  deriving DecidableEq, Repr
+
+/-- **§ 30b Abs 1 Satz 2 und 4 (eine Lesart des Bezugs):** Sind wenigstens drei Mitglieder von derselben Generalversammlung zu wählen, ‚kann von einem Drittel des in der Generalversammlung vertretenen Stammkapitals verlangt werden‘, dass die Wahl für jedes Mitglied abgesondert erfolgt: `besteht` (Recht), wenn das verlangende Kapital mindestens ein Drittel des vertretenen ist (Kreuzmultiplikation; ‚ein Drittel‘ als Mindestanteil gelesen, Annahme); sonst ‚nicht geregelt‘. Satz 4: Solange ein auf diese Art durch die Minderheit gewähltes Mitglied im Aufsichtsrat ist, findet ‚diese Vorschrift‘ keine Anwendung; bezieht sie sich auf Satz 2 und 3 (`satz2und3`), ist das Verlangen dann ‚nicht geregelt‘, bezieht sie sich nur auf Satz 3 (`nurSatz3`), bleibt Satz 2 anwendbar. Kein vertretenes Kapital oder mehr verlangendes als vertretenes ist eine unmögliche Eingabe: `none`.
+    * @key p30b/abs1/satz2
+    * @key p30b/abs1/satz4 -/
+def abgesonderteWahlNach30b (l : Bezug30b) (zuWaehlen verlangendesKapital vertretenesKapital : Nat) (minderheitsmitgliedImAufsichtsrat : Bool) : Option Ausgang :=
+  if vertretenesKapital = 0 || vertretenesKapital < verlangendesKapital then none
+  else if (minderheitsmitgliedImAufsichtsrat && l == .satz2und3) || zuWaehlen < 3 then some .nichtGeregelt
+  else if vertretenesKapital ≤ 3 * verlangendesKapital then some .besteht
+  else some .nichtGeregelt
+
+/-- **§ 30b Abs 1 Satz 2 und 4 (beide Lesarten des Bezugs):** Gleich, so das Ergebnis; verschieden (ein Minderheitsmitglied sitzt im Aufsichtsrat und das Drittel verlangt die abgesonderte Wahl), so `offen`.
     * @key p30b/abs1/satz2
     * @key p30b/abs1/satz4 -/
 def abgesonderteWahl30b (zuWaehlen verlangendesKapital vertretenesKapital : Nat) (minderheitsmitgliedImAufsichtsrat : Bool) : Option Ausgang :=
-  if vertretenesKapital = 0 || vertretenesKapital < verlangendesKapital then none
-  else if minderheitsmitgliedImAufsichtsrat || zuWaehlen < 3 then some .nichtGeregelt
-  else if vertretenesKapital ≤ 3 * verlangendesKapital then some .besteht
-  else some .nichtGeregelt
+  let a := abgesonderteWahlNach30b .nurSatz3 zuWaehlen verlangendesKapital vertretenesKapital minderheitsmitgliedImAufsichtsrat
+  let b := abgesonderteWahlNach30b .satz2und3 zuWaehlen verlangendesKapital vertretenesKapital minderheitsmitgliedImAufsichtsrat
+  if a = b then a else some .offen
 
 /-- Ein vorangegangener Wahlgang der abgesonderten Wahl (Tatsachen): die Stimmen für die Person, alle abgegebenen Stimmen und ob die Person gewählt wurde. -/
 structure Wahlgang30b where
@@ -300,7 +318,7 @@ def drittelInSumme30b (ws : List Wahlgang30b) : Bool :=
   let alle : Nat := ws.foldr (fun w n => w.abgegebeneStimmen + n) 0
   decide (alle ≤ 3 * fuer) && ws.all (fun w => !w.personGewaehlt)
 
-/-- **§ 30b Abs 1 Satz 3 und 4:** Ergibt sich vor der Wahl des letzten Mitglieds, dass ‚wenigstens der dritte Teil aller abgegebenen Stimmen bei allen vorangegangenen Wahlen zugunsten derselben Person, aber ohne Erfolg abgegeben worden ist‘, so ‚muß‘ diese Person ohne weitere Abstimmung als für die letzte Stelle gewählt erklärt werden (`besteht`). Ob das Drittel je Wahlgang oder über alle Wahlgänge zusammen gemeint ist, sagt der Satz nicht: Gehen die Lesarten auseinander, `offen` (`drittelJeWahlgang30b`, `drittelInSumme30b`). Nur im Verfahren der abgesonderten Wahl (Satz 2) und nicht, solange ein Minderheitsmitglied im Aufsichtsrat ist (Satz 4): sonst ‚nicht geregelt‘. Unmögliche Eingaben (`none`): mehr Stimmen für die Person als abgegeben, ein Wahlgang ohne Stimmen, nicht genau so viele vorangegangene Wahlgänge wie Stellen vor der letzten.
+/-- **§ 30b Abs 1 Satz 3 und 4:** Ergibt sich vor der Wahl des letzten Mitglieds, dass ‚wenigstens der dritte Teil aller abgegebenen Stimmen bei allen vorangegangenen Wahlen zugunsten derselben Person, aber ohne Erfolg abgegeben worden ist‘, so ‚muß‘ diese Person ohne weitere Abstimmung als für die letzte Stelle gewählt erklärt werden (`besteht`). Ob das Drittel je Wahlgang oder über alle Wahlgänge zusammen gemeint ist, sagt der Satz nicht: Gehen die Lesarten auseinander, `offen` (`drittelJeWahlgang30b`, `drittelInSumme30b`). Nur im Verfahren der abgesonderten Wahl (Satz 2) und nicht, solange ein Minderheitsmitglied im Aufsichtsrat ist (Satz 4; Satz 3 ist nach beiden Lesarten des Bezugs von ‚Diese Vorschrift‘ erfasst, `Bezug30b`): sonst ‚nicht geregelt‘. Unmögliche Eingaben (`none`): mehr Stimmen für die Person als abgegeben, ein Wahlgang ohne Stimmen, nicht genau so viele vorangegangene Wahlgänge wie Stellen vor der letzten.
     * @key p30b/abs1/satz3
     * @key p30b/abs1/satz4 -/
 def letzteStelle30b (zuWaehlen : Nat) (abgesondertVerlangt minderheitsmitgliedImAufsichtsrat : Bool) (ws : List Wahlgang30b) : Option Ausgang :=
@@ -601,11 +619,10 @@ def haftung30f (falscheAngabe verzoegerteEinreichung : Bool) (verschulden schade
 def verjaehrungsendeGesellschaft30f (k : Fristkalender) (anmeldung : Datum) : Ende :=
   Haftung25.fuenfJahreAb25 k anmeldung
 
-/-- **§ 30f Abs 2 iVm § 26 Abs 2 Satz 2:** Ist der Ersatzanspruch der Gesellschaft bei Klage am Tag `klage` verjährt? `nein` bis zum frühesten Ende,
-    `ja` nach dem spätesten, `offen` dazwischen (Hemmung und Unterbrechung nicht gerechnet).
+/-- **§ 30f Abs 2 iVm § 26 Abs 2 Satz 2:** Ist der Ersatzanspruch bei Klage am Tag `klage` verjährt? ‚sinngemäß‘ übernimmt beide Halbsätze des § 26 Abs 2 Satz 2: Ansprüche der Gesellschaft verjähren in fünf Jahren nach der Anmeldung (`nein` bis zum frühesten Ende, `ja` nach dem spätesten, `offen` dazwischen), Ansprüche Dritter nach den allgemeinen Verjährungsregeln (§ 1489 ABGB über `ABGB.VerjaehrungSchadenersatz`, Sachverhalt `f`). Gerechnet mit `Haftung25.klageRechtzeitig26`; eine Klage vor der Anmeldung (Gesellschaft) oder vor der schädigenden Handlung (Dritter) ist eine unmögliche Eingabe: `none`. Hemmung und Unterbrechung sind nicht gerechnet.
     * @key p30f/abs2 -/
-def verjaehrt30f (k : Fristkalender) (anmeldung klage : Datum) : Wertung :=
-  Wertung.nicht ((verjaehrungsendeGesellschaft30f k anmeldung).rechtzeitig klage.toTag)
+def verjaehrt30f (k : Fristkalender) (g : Haftung25.Glaeubiger26) (anmeldung : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : Datum) : Option Wertung :=
+  (Haftung25.klageRechtzeitig26 k g anmeldung f klage).map Wertung.nicht
 
 /-! ## Sätze -/
 
@@ -676,14 +693,22 @@ theorem weg30b_beispiele :
     weg30b .wahl false = .besteht ∧ weg30b .entsendung true = .besteht ∧ weg30b .entsendung false = .nichtGeregelt ∧
     weg30b .gericht true = .nichtGeregelt ∧ weg30b .anderer true = .nichtGeregelt := by decide
 
-/-- **Grenzen der abgesonderten Wahl (§ 30b Abs 1 Satz 2 und 4):** Drei Stellen, ein Drittel des vertretenen Kapitals (300 von 900) kann sie verlangen, 299 nicht; bei zwei Stellen nicht; mit einem Minderheitsmitglied im Aufsichtsrat nicht. Unmögliches Kapital: `none`. -/
+/-- **Grenzen der abgesonderten Wahl (§ 30b Abs 1 Satz 2 und 4):** Drei Stellen, ein Drittel des vertretenen Kapitals (300 von 900) kann sie verlangen, 299 nicht; bei zwei Stellen nicht. Mit einem Minderheitsmitglied im Aufsichtsrat hängt es am Bezug von ‚Diese Vorschrift‘ (Satz 4): nur Satz 3, dann bleibt das Recht; Satz 2 und 3, dann nicht; zusammen `offen`. Ohne ausreichendes Drittel bleibt es auch dann ‚nicht geregelt‘. Unmögliches Kapital: `none`. -/
 theorem abgesondert30b_grenzen :
     abgesonderteWahl30b 3 300 900 false = some .besteht ∧
     abgesonderteWahl30b 3 299 900 false = some .nichtGeregelt ∧
     abgesonderteWahl30b 2 900 900 false = some .nichtGeregelt ∧
-    abgesonderteWahl30b 3 900 900 true = some .nichtGeregelt ∧
+    abgesonderteWahlNach30b .nurSatz3 3 900 900 true = some .besteht ∧
+    abgesonderteWahlNach30b .satz2und3 3 900 900 true = some .nichtGeregelt ∧
+    abgesonderteWahl30b 3 900 900 true = some .offen ∧
+    abgesonderteWahl30b 3 299 900 true = some .nichtGeregelt ∧
     abgesonderteWahl30b 3 901 900 false = none ∧
     abgesonderteWahl30b 3 0 0 false = none := by decide
+
+/-- **§ 30b Abs 1 Satz 4, Lesart ‚nur Satz 3‘, für alle Eingaben:** Bezieht sich ‚Diese Vorschrift‘ nur auf Satz 3, hängt das Verlangen der abgesonderten Wahl nach Satz 2 nicht davon ab, ob ein Minderheitsmitglied im Aufsichtsrat sitzt. -/
+theorem abgesondert30b_nurSatz3_ohne_minderheit (z v w : Nat) (m : Bool) :
+    abgesonderteWahlNach30b .nurSatz3 z v w m = abgesonderteWahlNach30b .nurSatz3 z v w false := by
+  cases m <;> rfl
 
 /-- **Grenze ein Drittel bei der letzten Stelle (§ 30b Abs 1 Satz 3):** Drei Stellen, zwei vorangegangene Wahlgänge mit je 90 Stimmen; die Person erhielt je 30 Stimmen ohne Erfolg: als gewählt zu erklären; je 29: nicht; einmal gewählt: nicht. Lesarten: 40 und 20 Stimmen (in Summe 60 von 180, im zweiten Wahlgang aber unter einem Drittel): offen. Ohne Verlangen nach Satz 2 oder mit Minderheitsmitglied: nicht geregelt. Unmögliche Eingaben: `none`. -/
 theorem letzteStelle30b_grenzen :
@@ -884,23 +909,30 @@ theorem anmeldung30f_beispiele :
     Dienstag, 8. Dezember 2026 (Mariä Empfängnis); es rückt in beiden Rahmen auf Mittwoch, 9. Dezember 2026. Klage am 9. Dezember: nicht verjährt;
     am 10. Dezember: verjährt. Ohne jede Verschiebung wäre das Ende der 8. Dezember. Anmeldung am 12. Dezember 2021: Ende am Samstag, 12. Dezember
     2026; nach § 903 Satz 3 ABGB bleibt es dort, nach Art 5 EuFrÜb rückt es auf Montag, 14. Dezember: Klage am 12. nicht verjährt, am 14. `offen`,
-    am 15. verjährt. -/
+    am 15. verjährt. Ansprüche Dritter (Sachverhalt `Haftung25.musterFall25`, Kenntnis am 2. März 2026): drei Jahre nach § 1489 ABGB, am 2. März 2029
+    nicht verjährt, am 3. März 2029 verjährt, während die Gesellschaft bei Anmeldung am 2. März 2026 noch bis 3. März 2031 klagen kann. Klage vor der
+    Anmeldung: `none`. -/
 theorem verjaehrung30f_feiertag :
-    verjaehrt30f kalender2026 (tag30a 2021 12 8) (tag30a 2026 12 9) = .nein ∧
-    verjaehrt30f kalender2026 (tag30a 2021 12 8) (tag30a 2026 12 10) = .ja ∧
+    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 8) Haftung25.musterFall25 (tag30a 2026 12 9) = some .nein ∧
+    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 8) Haftung25.musterFall25 (tag30a 2026 12 10) = some .ja ∧
     Haftung25.fuenfJahreAbNach25 .keine kalender2026 (tag30a 2021 12 8) = .am (tagNr 2026 12 8) ∧
-    verjaehrt30f kalender2026 (tag30a 2021 12 12) (tag30a 2026 12 12) = .nein ∧
-    verjaehrt30f kalender2026 (tag30a 2021 12 12) (tag30a 2026 12 14) = .offen ∧
-    verjaehrt30f kalender2026 (tag30a 2021 12 12) (tag30a 2026 12 15) = .ja := by decide
+    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 12) = some .nein ∧
+    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 14) = some .offen ∧
+    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 15) = some .ja ∧
+    verjaehrt30f kalender2026 .dritter (tag30a 2026 3 2) Haftung25.musterFall25 (tag30a 2029 3 2) = some .nein ∧
+    verjaehrt30f kalender2026 .dritter (tag30a 2026 3 2) Haftung25.musterFall25 (tag30a 2029 3 3) = some .ja ∧
+    verjaehrt30f kalender2026 .gesellschaft (tag30a 2026 3 2) Haftung25.musterFall25 (tag30a 2029 3 3) = some .nein ∧
+    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2021 12 11) = none := by decide +kernel
 
 /-- **§ 30f Abs 2 und § 26 Abs 2 (`GmbHG.Haftung25`), für alle Eingaben:** Die Haftung für falsche oder verzögerte Angaben über die
     Aufsichtsratsmitglieder rechnet wie die Haftung des § 26 Abs 2 Satz 1 für eine Angabe außerhalb der Anschrift eines Gesellschafters (dort
-    `stammeinlage` als Vertreter; der Halbsatz zum groben Verschulden hat in § 30f keinen Gegenstand), und die Verjährung ist dieselbe wie für
-    Ansprüche der Gesellschaft nach § 26 Abs 2 Satz 2. -/
-theorem haftung30f_wie_haftung26 (a b : Bool) (v g s : Wertung) (k : Fristkalender) (anmeldung klage : Datum)
+    `stammeinlage` als Vertreter; der Halbsatz zum groben Verschulden hat in § 30f keinen Gegenstand), und die Verjährung ist dieselbe wie
+    nach § 26 Abs 2 Satz 2, für die Gesellschaft und für Dritte (der zweite Teil gilt nach der Definition, `rfl`; er hält fest, dass § 30f
+    keine eigene Rechnung hat). -/
+theorem haftung30f_wie_haftung26 (a b : Bool) (v g s : Wertung) (k : Fristkalender) (gl : Haftung25.Glaeubiger26) (anmeldung klage : Datum)
     (f : ABGB.VerjaehrungSchadenersatz.Fall) :
     haftung30f a b v s = Haftung25.haftung26 .stammeinlage (a || b) v g s ∧
-    verjaehrt30f k anmeldung klage = Wertung.nicht (Haftung25.klageRechtzeitig26 k .gesellschaft anmeldung f klage) := by
+    verjaehrt30f k gl anmeldung f klage = (Haftung25.klageRechtzeitig26 k gl anmeldung f klage).map Wertung.nicht := by
   refine ⟨?_, rfl⟩
   cases a <;> cases b <;> rfl
 

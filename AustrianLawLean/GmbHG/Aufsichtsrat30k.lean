@@ -133,7 +133,7 @@ Das Modul `Aufsichtsrat30k` bildet §§ 30k bis 33 in Definitionen und Sätzen a
 * **Vertretung (`befugnis30l_beispiele`, `pflicht30l_beispiele`, `pflicht_gibt_befugnis30l`, `prozessvertretung30l_wortlaut_und_rechtsprechung`, `obliegenheit30l_wortlaut_und_rechtsprechung`):** Wo der Aufsichtsrat den Rechtsstreit nach Abs 2 führen muss, ist er nach Abs 1 auch befugt, für jede Wertung; gegen einen Beschluss der Gesellschafter nur nach Abs 3.
 * **Vergütung (`zeitpunkt31_grenzen`, `verguetung31_beispiele`, `herabsetzung31_grenze`, `herabsetzung31_leichter_als_vertragsaenderung`):** Dem ersten Aufsichtsrat nur durch Beschluss nach der Entlastung (am Vortag `ausgeschlossen`, am Folgetag nach der Wertung des Einklangs). Die Herabsetzung braucht nur die einfache Mehrheit (6 zu 5 ja, 5 zu 5 nein); 6 zu 4 reicht dafür, nicht für drei Viertel nach § 50 Abs 1, und jede Dreiviertelmehrheit reicht auch für die Herabsetzung.
 * **Anwendbarkeit und Bericht nach § 32 (`anwendbar3233_sichten`, `berichtspflicht32_beispiele`, `bericht32_naechste`):** Beim fakultativen Aufsichtsrat bleibt die Anwendbarkeit offen; der Bericht in der ersten Versammlung nach dem Geschäft ist rechtzeitig, in einer späteren nicht.
-* **Sorgfalt (`sorgfalt33_wie_sorgfalt25`, `sorgfalt33_abgleich_organe`, `sorgfalt33_abweichung_organe`, `sorgfalt33_hafen`):** Für alle Eingaben derselbe Maßstab wie `Haftung25.sorgfaltsgemaess25`. Abgleich mit `GmbHG.Organe`: Darf das Mitglied annehmen, zum Wohle der Gesellschaft zu handeln, stimmen `sorgfaltsgemaess33` und `Organe.sorgfalt` für alle Eingaben überein. Sie weichen ab, wenn es das nicht darf: `Organe.sorgfalt` kennt dieses Merkmal des § 25 Abs 1a nicht und sagt ‚jedenfalls sorgfaltsgemäß‘, dieses Modul `offen` nach Abs 1. Der sichere Hafen macht ein Ergebnis nie schlechter.
+* **Sorgfalt (`sorgfalt33_wie_sorgfalt25`, `sorgfalt33_abgleich_organe`, `sorgfalt33_ohne_wohl_wie_organe`, `sorgfalt33_hafen`):** Für alle Eingaben derselbe Maßstab wie `Haftung25.sorgfaltsgemaess25`. Abgleich mit `GmbHG.Organe`: Mit denselben drei Tatsachen stimmen `sorgfaltsgemaess33` und `Organe.sorgfalt` für alle Eingaben überein. Darf das Mitglied nicht annehmen, zum Wohle der Gesellschaft zu handeln, gibt keines den Hafen; `Organe.sorgfalt` kannte dieses Merkmal bis zum Review von Paket 2 nicht. Der sichere Hafen macht ein Ergebnis nie schlechter.
 * **Haftung (`verletzung33_wortlaut_und_rechtsprechung`, `ersatz33_beispiele`, `geschaeft33_beispiele`, `ungeteilteHand33_beispiele`, `restschuld33_beispiele`, `zahler_gleich33`):** Ersatzpflicht nur mit Anwendbarkeit, haftbarer Verletzung und Schaden; zur ungeteilten Hand ist es für den Rest gleich, wer zahlt.
 * **Verjährung (`verjaehrung33_werktag`, `verjaehrung33_freie_tage`, `verjaehrung33_karfreitag`):** Beginn 10. 3. 2021: Klage am 10. 3. 2026 rechtzeitig, am 11. 3. nicht. Ende am Christtag 2026 rückt auf Montag, 28. 12.; ein Ende am Samstag, 28. 11. 2026 auf Montag, 30. 11.; ein Ende am Karfreitag 2023 ist bis Dienstag nach Ostern offen.
 
@@ -152,10 +152,11 @@ Das Modul `Aufsichtsrat30k` bildet §§ 30k bis 33 in Definitionen und Sätzen a
 
 * **Danach getötet (2):** Die vertauschten Angaben zum Corporate Governance- und Zahlungsbericht in `zuPruefen30k` tötet der ergänzte Satz `pruefen30k_cg_und_zahlung`, `Datum.le` statt `Datum.lt` in `klageRechtzeitig33` die ergänzte Zeile von `verjaehrung33_werktag` (Klage am Tag des Beginns); beide als Handmutanten an der ergänzten Datei geprüft.
 * **Überlebende, gleichwertig (9):** Vertauschte Argumente von `Wertung.oder` in `zuPruefenNachUGB30k` (zweimal) und von `Wertung.und` in `sorgfaltsgemaess33`, `haftbareVerletzung33`, `ersatzpflicht33` und `ungeteilteHand33` (kommutativ, `Grundlagen.Wertung`); vertauschte Argumente von `beide33` in `anwendbar33` (Satz `beide33_symmetrisch`); in `anwendbar3233` ein anderer Bezugspunkt des Vergleichs und der Vergleich mit dem Wortlaut statt mit 2002 (gleichwertig, weil alle drei gleich sein müssen und Wortlaut und 2002 für jede Art gleich rechnen, Satz `wortlaut_wie_2002_3233`).
-* **Sätze ohne brechenden Mutanten (2 von 31):** `jahresabschluss_immer30k` und `zahler_gleich33` sind Allsätze; die Mutanten der Definitionen töten die Beispielsätze.
+* **Sätze ohne brechenden Mutanten (4 von 35, Werkzeuglauf im Review):** `jahresabschluss_immer30k` und `zahler_gleich33` sind Allsätze; die Mutanten der Definitionen töten die Beispielsätze. `wortlaut_wie_2002_3233` und `beide33_symmetrisch` sind die Gleichwertigkeitsbeweise für die überlebenden Vertauschungen in `anwendbarNach3233` und `anwendbar33` (oben); kein Mutant kann sie brechen, ohne gleichwertig zu sein.
 * **Definition ohne Killer:** `anwendbar33`; ihr einziger gültiger Mutant ist die gleichwertige Vertauschung oben.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `anwendbarNach3233` und `verjaehrungsende33`; Handmutanten (Sicht 1938 gibt `besteht`; im ersten Stand `Regel.abgb903` statt `Regel.zivilrecht`, nach der Umstellung auf `Haftung25.verjaehrungsende25` im Nachlauf geprüft) töten `anwendbar3233_sichten` und `anwendbar33_beispiele` bzw. `verjaehrung33_freie_tage` und `verjaehrung33_karfreitag`.
 * **Nachlauf nach der Zusammenführung (19. Dezember 2026, `-j 2`, `--def verjaehrungsende33 --def sorgfaltsgemaess33 --def klageRechtzeitig33`, Verzeichnis `~/scratch/mut/gmbhg/p2final`):** 12 Mutanten, 8 gültig, 7 getötet, 1 überlebt (die gleichwertige Vertauschung in `sorgfaltsgemaess33`), 4 ungültig. `verjaehrungsende33` hat keinen gültigen Werkzeug-Mutanten; fünf Handmutanten (fester Rahmen `abgb903`, `art5` oder `keine`, Beginn ein Jahr später, fester Kalender `kalender2026`), alle getötet durch `verjaehrung33_freie_tage` und `verjaehrung33_karfreitag` (`decide`).
+* **Nachlauf nach dem Review (19. Dezember 2026, `-j 2`, `--def klageRechtzeitig33`, Verzeichnis `~/scratch/mut/gmbhg/p2review`):** `klageRechtzeitig33` reicht jetzt an `Haftung25.klageRechtzeitig25` weiter; 1 Mutant, getötet. Der Zählteil `.length = 9` in `pruefen30k_beispiele` ist entfernt (Review, Befund 10).
 
 ## Nicht modelliert
 
@@ -166,7 +167,7 @@ Alle Stellen der §§ 30k bis 33 sind in Definitionen oder Sätzen zugeordnet; e
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 30k, 30l, 31, 32, 33 GmbHG, OGH RS0059926, RS0059937, RS0059863, RS0116170, RS0116172, RS0116166 | `bericht30k_fassungen`, `pruefen30k_nach_ugb`, `pflicht_gibt_befugnis30l`, `herabsetzung31_leichter_als_vertragsaenderung`, `anwendbar3233_sichten`, `bericht32_naechste`, `sorgfalt33_abweichung_organe`, `verjaehrung33_freie_tage`, `zahler_gleich33`
+-- Modultabelle: §§ 30k, 30l, 31, 32, 33 GmbHG, OGH RS0059926, RS0059937, RS0059863, RS0116170, RS0116172, RS0116166 | `bericht30k_fassungen`, `pruefen30k_nach_ugb`, `pflicht_gibt_befugnis30l`, `herabsetzung31_leichter_als_vertragsaenderung`, `anwendbar3233_sichten`, `bericht32_naechste`, `sorgfalt33_ohne_wohl_wie_organe`, `verjaehrung33_freie_tage`, `zahler_gleich33`
 
 namespace AustrianLawLean.GmbHG.Aufsichtsrat30k
 
@@ -551,10 +552,10 @@ def haftungAusGeschaeft33 (sinngemaessAnwendbar : Wertung) (geschaeftMitDerGesel
 def verjaehrungsende33 (k : Fristkalender) (beginn : Datum) : Ende :=
   Haftung25.verjaehrungsende25 k beginn
 
-/-- **§ 33 Abs 1 mit § 25 Abs 6:** Ist die Klage am Tag `klage` vor der Verjährung erhoben? Eine Klage vor dem Beginn ist eine unmögliche Eingabe: `none`.
+/-- **§ 33 Abs 1 mit § 25 Abs 6:** Ist die Klage am Tag `klage` vor der Verjährung erhoben? Gerechnet wie für die Geschäftsführer mit `Haftung25.klageRechtzeitig25`: eine Klage vor dem Beginn ist eine unmögliche Eingabe (`none`), dieselbe Linie wie in §§ 24 Abs 4, 26 und 30f.
     * @key p33/abs1 -/
 def klageRechtzeitig33 (k : Fristkalender) (beginn klage : Datum) : Option Wertung :=
-  if Datum.lt klage beginn then none else some ((verjaehrungsende33 k beginn).rechtzeitig klage.toTag)
+  Haftung25.klageRechtzeitig25 k beginn klage
 
 /-- **§ 33 Abs 2:** Haften Aufsichtsratsmitglieder und Geschäftsführer zur ungeteilten Hand? ‚Sind die Mitglieder des Aufsichtsrates zugleich mit Geschäftsführern zum Ersatze eines Schadens verpflichtet‘: beide ersatzpflichtig (`besteht`) und für denselben Schaden (Wertung): `besteht`; ist eine Pflicht offen, `offen`; sonst sagt der Absatz nichts.
     * @key p33/abs2 -/
@@ -598,7 +599,6 @@ def konzernLage30k : Lage30k :=
 theorem pruefen30k_beispiele :
     zuPruefen30k kleineLage30k = [.nachParagraph222 .jahresabschlussMitAnhang, .nachParagraph222 .lagebericht, .gewinnverwendung] ∧
     zuPruefen30k { kleineLage30k with lageberichtEntfaellt := true } = [.nachParagraph222 .jahresabschlussMitAnhang, .gewinnverwendung] ∧
-    (zuPruefen30k konzernLage30k).length = 9 ∧
     zuPruefen30k { kleineLage30k with stellungnahmeDerBelegschaftsvertretung := true } =
       [.nachParagraph222 .jahresabschlussMitAnhang, .nachParagraph222 .lagebericht, .gewinnverwendung, .stellungnahmeDerBelegschaftsvertretung] ∧
     zuPruefen30k { kleineLage30k with konzernunterlagen := true, ertragsteuerinformationsbericht := true } =
@@ -772,23 +772,23 @@ theorem anwendbar33_beispiele :
     anwendbar33 (.stellvertreter .obligatorisch .offen) = .offen ∧ anwendbar33 (.stellvertreter .fakultativ .ja) = .offen ∧
     anwendbar33 (.stellvertreter .fakultativ .nein) = .nichtGeregelt ∧ anwendbar33 .andere = .nichtGeregelt := by decide
 
-/-- § 33 Abs 1 mit § 25 Abs 1a, Abgleich mit `Organe.sorgfalt`: Ist die Annahme, zum Wohle zu handeln, gegeben (`ja`) und die Wertung nach Abs 1 offen, stimmt das Modul mit `Organe.sorgfalt` überein: jedenfalls sorgfaltsgemäß ergibt `ja`, sonst `offen`. -/
-theorem sorgfalt33_abgleich_organe (s i : Bool) :
-    sorgfaltsgemaess33 true (Wertung.ofBool s) (Wertung.ofBool i) .ja .offen =
-      (match Organe.sorgfalt (.unternehmerischeEntscheidung s i) with
+/-- § 33 Abs 1 mit § 25 Abs 1a, Abgleich mit `Organe.sorgfalt`: Mit denselben drei Tatsachen und offener Wertung nach Abs 1 stimmt das Modul für alle Eingaben mit `Organe.sorgfalt` überein: jedenfalls sorgfaltsgemäß ergibt `ja`, sonst `offen`. -/
+theorem sorgfalt33_abgleich_organe (s i w : Bool) :
+    sorgfaltsgemaess33 true (Wertung.ofBool s) (Wertung.ofBool i) (Wertung.ofBool w) .offen =
+      (match Organe.sorgfalt (.unternehmerischeEntscheidung s i w) with
        | .jedenfallsSorgfaltsgemaess => .ja
        | _ => .offen) := by
-  cases s <;> cases i <;> decide
+  cases s <;> cases i <;> cases w <;> decide
 
 /-- § 33 Abs 1 mit § 25 Abs 1 und 1a, Abgleich mit dem Modul zu § 25: Der Sorgfaltsmaßstab für Aufsichtsratsmitglieder ist für alle Eingaben derselbe wie `Haftung25.sorgfaltsgemaess25` für Geschäftsführer. -/
 theorem sorgfalt33_wie_sorgfalt25 (u : Bool) (a b c n : Wertung) :
     sorgfaltsgemaess33 u a b c n = Haftung25.sorgfaltsgemaess25 u a b c n := by
   cases u <;> cases a <;> cases b <;> cases c <;> cases n <;> decide
 
-/-- § 33 Abs 1 mit § 25 Abs 1a, Abweichung von `Organe.sorgfalt`: Darf das Mitglied nicht annehmen, zum Wohle der Gesellschaft zu handeln, gibt der Hafen nichts (`offen` nach Abs 1), während `Organe.sorgfalt` ohne dieses Merkmal ‚jedenfalls sorgfaltsgemäß‘ sagt. -/
-theorem sorgfalt33_abweichung_organe :
+/-- § 33 Abs 1 mit § 25 Abs 1a, drittes Merkmal: Darf das Mitglied nicht annehmen, zum Wohle der Gesellschaft zu handeln, gibt der Hafen nichts (`offen` nach Abs 1); ebenso `Organe.sorgfalt` seit der Angleichung im Review zu Paket 2. -/
+theorem sorgfalt33_ohne_wohl_wie_organe :
     sorgfaltsgemaess33 true .nein .ja .nein .offen = .offen ∧
-    Organe.sorgfalt (.unternehmerischeEntscheidung false true) = .jedenfallsSorgfaltsgemaess := by decide
+    Organe.sorgfalt (.unternehmerischeEntscheidung false true false) = .offenNachAbs1 := by decide
 
 /-- § 33 Abs 1 mit § 25 Abs 1a: Der Hafen macht ein Ergebnis nie schlechter: Ist die Wertung nach Abs 1 `ja`, bleibt sie `ja`; ohne unternehmerische Entscheidung zählt nur Abs 1. -/
 theorem sorgfalt33_hafen (a b c n : Wertung) :

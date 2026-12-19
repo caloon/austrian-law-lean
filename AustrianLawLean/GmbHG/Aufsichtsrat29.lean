@@ -56,7 +56,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 29 (5 Tre
 
 **Rechtsprechung:** OGH RS0059863, Entscheidung von 1938: »Die Bestimmungen der §§ 32 und 33 sind nur dann anzuwenden, wenn nach dem § 29 ein Aufsichtsrat bestellt werden muß.« OGH RS0116170, Entscheidung von 2002: »Der fakultative und der obligatorische Aufsichtsrat ist von Gesetz wegen insoweit gleichgestellt, als die einmal bestellten Mitglieder eines fakultativen Aufsichtsrats im gleichen Umfang Pflichten und Rechte haben und von der Haftung betroffen sind wie die Mitglieder eines obligatorisch zu bestellenden Aufsichtsrats.«
 
-**Modell:** Die Lesart ist Eingabe (`Fakultativ29`); `gesetzlicheRegelnNach29` rechnet jede, `gesetzlicheRegeln29` beide zusammen: Beim Pflichtaufsichtsrat `besteht` nach beiden, beim fakultativen `offen` (`fakultativ29_lesarten`). RS0121278 (2006) stützt die jüngere Lesart für § 110 ArbVG.
+**Modell:** Die Lesart ist Eingabe (`Fakultativ29`); `gesetzlicheRegelnNach29` rechnet jede, `gesetzlicheRegeln29` beide zusammen: Beim Pflichtaufsichtsrat `besteht` nach beiden, beim fakultativen `offen` (`fakultativ29_lesarten`). RS0059863 betrifft nur §§ 32 und 33; dass die ältere Lesart alle gesetzlichen Regeln über den Aufsichtsrat erfasst, ist eine Analogie des Modells (für §§ 32 und 33 selbst: `Aufsichtsrat30k.anwendbarNach3233`). RS0121278 (2006) stützt die jüngere Lesart für § 110 ArbVG.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -87,7 +87,7 @@ Das Modul `Aufsichtsrat29` bildet §§ 29 und 30 in Definitionen und Sätzen ab;
 * Kodierung: Pflicht gegeben = `besteht`, durch Abs 2 ausgeschlossen = `ausgeschlossen`, ohne Grund ‚nicht geregelt‘ (kein Umkehrschluss); Nichtigkeit nach § 86 Abs 8 AktG = `besteht`.
 * Beträge in Cent; Arbeitnehmer je Monatsletzten des vorangegangenen Kalenderjahrs, genau zwölf Werte, sonst `none`. Wer Arbeitnehmer ist, sagt der Aufrufer.
 * Einheitliche Leitung (§ 15 Abs 1 AktG), ‚dauernd mehr als 1 000 Arbeitnehmer‘ und der Anteil der Belegschaft sind Wertungen; die Beherrschung rechnet aus unmittelbarem Anteil und Kapital. Ob eine Gesellschaft aufsichtsratspflichtig ist und ob Abs 1 Z 5 (VIII. Teil ArbVG) zutrifft, ist Tatsache der Eingabe.
-* § 86 Abs 7 bis 9 AktG (`NOR40277158`) ist sinngemäß gerechnet: Mindestanteil, Anwendung, Gesamterfüllung oder getrennte Erfüllung, Frist des Widerspruchs (42 Tage, `Fristfunktion.rueckwaerts`), Nichtigkeit. Der Widerspruch steht für die Mehrheit einer Seite.
+* § 86 Abs 7 bis 9 AktG (`NOR40277158`) ist sinngemäß gerechnet: Mindestanteil, Anwendung, Gesamterfüllung oder getrennte Erfüllung, Frist des Widerspruchs (42 Tage, `Fristfunktion.rueckwaerts`), Verzicht und Aufrechterhalten des Widerspruchs (Abs 9 Satz 3, je eine Wertung; `verzicht30_widerspruch`), Nichtigkeit. Der Widerspruch steht für die Mehrheit einer Seite.
 
 ## Mutationstest
 
@@ -97,10 +97,11 @@ Das Modul `Aufsichtsrat29` bildet §§ 29 und 30 in Definitionen und Sätzen ab;
 * **Satz ohne brechenden Mutanten (1 von 24):** `z6_ist_oeffentliches_interesse29` ist ein Allsatz mit einer Annahme über `z6_29`; die Mutanten von `z6_29` tötet `z6_nicht_lit_b29`.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** drei Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-aufsichtsrat29/hand`), alle getötet: `durchschnittUebersteigt29` (immer Schwelle dreihundert; `z2_grenze29`), `feststellungsjahre29` (Feststellung in jedem Jahr; `feststellung29_beispiele`, `drei_jahre_ohne_einfluss29`), `uebersteigtNachFeststellung29` (Zahl des laufenden Jahres statt der maßgeblichen Feststellung; `drei_jahre_ohne_einfluss29`).
 * **Definitionen ohne Killer:** keine.
+* **Nachlauf nach dem Review (19. Dezember 2026, `-j 2`, `--def getrennt30`, Verzeichnis `~/scratch/mut/gmbhg/p2review`):** 8 Mutanten, 7 gültig, 5 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden vertauschen die Argumente von `Wertung.oder` (kommutativ).
 
 ## Nicht modelliert
 
-Nicht abgebildet sind § 110 ArbVG (Entsendung der Arbeitnehmervertreter, RS0121278) und der VIII. Teil des ArbVG (Abs 1 Z 5 nur als Tatsache), § 15 AktG (einheitliche Leitung nur als Wertung), die Gültigkeit von Vertragsklauseln über den Aufsichtsrat (RS0087465), die Vorgründungsgesellschaft (RS0112165), der Verzicht auf das Widerspruchsrecht und das Aufrechterhalten eines Widerspruchs (§ 86 Abs 9 Satz 2 AktG), die Folge einer aus anderen Gründen für nichtig erklärten Wahl (§ 86 Abs 8 Satz 2 AktG), die Fristen ‚unverzüglich‘ (Abs 4 Satz 2) und ‚rechtzeitig‘ (Abs 5).
+Nicht abgebildet sind § 110 ArbVG (Entsendung der Arbeitnehmervertreter, RS0121278) und der VIII. Teil des ArbVG (Abs 1 Z 5 nur als Tatsache), § 15 AktG (einheitliche Leitung nur als Wertung), die Gültigkeit von Vertragsklauseln über den Aufsichtsrat (RS0087465), die Vorgründungsgesellschaft (RS0112165), die Folge einer aus anderen Gründen für nichtig erklärten Wahl (§ 86 Abs 8 Satz 2 AktG), die Fristen ‚unverzüglich‘ (Abs 4 Satz 2) und ‚rechtzeitig‘ (Abs 5).
 
 Alle Stellen der §§ 29 und 30 sind in Definitionen oder Sätzen zugeordnet; es gibt keine `@nicht-modelliert`-Stelle.
 
@@ -313,13 +314,13 @@ def vertraglicherAufsichtsrat29 (pflicht : Ausgang) (imVertragFestgesetzt : Bool
 
 /-- Zwei Lesarten für einen Aufsichtsrat ohne gesetzliche Pflicht (siehe die Spannung im Kopf). -/
 inductive Fakultativ29 where
-  /-- OGH 1938 (RS0059863): Ohne Pflicht richtet sich der Wirkungskreis nach dem Übereinkommen. -/
+  /-- Nach OGH 1938 (RS0059863): Der Rechtssatz betrifft nur §§ 32 und 33 (und den Wirkungskreis); dass ohne Pflicht auch die übrigen gesetzlichen Regeln über den Aufsichtsrat nicht gelten, ist eine Ausweitung des Modells (Analogie), nicht der Inhalt des Rechtssatzes. Für §§ 32 und 33 selbst rechnet `Aufsichtsrat30k.anwendbarNach3233`. -/
   | nachUebereinkommen
   /-- OGH 2002 (RS0116170): Pflichten, Rechte und Haftung wie beim obligatorischen Aufsichtsrat. -/
   | gleichgestellt
   deriving DecidableEq, Repr
 
-/-- **§ 29 Abs 6 und Rechtsprechung:** Gelten die gesetzlichen Regeln über den Aufsichtsrat für einen bestellten Aufsichtsrat? Beim Pflichtaufsichtsrat `besteht`; beim fakultativen nach der Lesart; ohne Bestellung ‚nicht geregelt‘.
+/-- **§ 29 Abs 6 und Rechtsprechung:** Gelten die gesetzlichen Regeln über den Aufsichtsrat für einen bestellten Aufsichtsrat? Beim Pflichtaufsichtsrat `besteht`; beim fakultativen nach der Lesart; ohne Bestellung ‚nicht geregelt‘. Die Lesart `nachUebereinkommen` überträgt RS0059863 (zu §§ 32 und 33) per Analogie auf alle gesetzlichen Regeln über den Aufsichtsrat; die Lesart `gleichgestellt` folgt RS0116170, das ‚Pflichten und Rechte‘ und die Haftung allgemein nennt.
     * @key p29/abs6 -/
 def gesetzlicheRegelnNach29 (l : Fakultativ29) (pflicht : Ausgang) (bestellt : Bool) : Ausgang :=
   if !bestellt then .nichtGeregelt
@@ -387,13 +388,15 @@ def quoteErfuellt30 (getrennt : Wertung) (kapital arbeitnehmer : Besetzung30) : 
 def widerspruchsfristEnde30 (k : Fristkalender) (wahl : Datum) : Ende :=
   Fristfunktion.rueckwaerts.ende k (wahl.toTag - 42)
 
-/-- **§ 30 Satz 3 mit § 86 Abs 9 AktG:** Getrennte Erfüllung, wenn die Mehrheit der Kapitalvertreter oder die der Arbeitnehmervertreter rechtzeitig widersprochen hat; der Tag des Widerspruchs je Seite (`none`: kein Widerspruch).
+/-- **§ 30 Satz 3 mit § 86 Abs 9 Satz 2 und 3 AktG (sinngemäß):** Getrennte Erfüllung, wenn die Mehrheit der Kapitalvertreter oder die der Arbeitnehmervertreter der Gesamterfüllung widerspricht: rechtzeitig für diese Wahl (Tag des Widerspruchs je Seite, `none`: kein Widerspruch für diese Wahl) oder durch die Erklärung, einen Widerspruch für den Zeitraum der Wahl aufrechtzuerhalten (Satz 3, je Seite eine Wertung). Haben beide Seiten für den Zeitraum der Wahl einen Verzicht auf das Widerspruchsrecht vereinbart (Satz 3, Wertung), wirkt kein Widerspruch. Ob die Mitteilung an den Vorsitzenden erfolgt ist, gehört zu den Wertungen.
     * @key p30/t1/satz3 -/
-def getrennt30 (k : Fristkalender) (wahl : Datum) (widerspruchKapital widerspruchArbeitnehmer : Option Datum) : Wertung :=
+def getrennt30 (k : Fristkalender) (wahl : Datum) (widerspruchKapital widerspruchArbeitnehmer : Option Datum)
+    (aufrechtKapital aufrechtArbeitnehmer verzichtVereinbart : Wertung) : Wertung :=
   let w : Option Datum → Wertung := fun
     | none => .nein
     | some d => (widerspruchsfristEnde30 k wahl).rechtzeitig d.toTag
-  Wertung.oder (w widerspruchKapital) (w widerspruchArbeitnehmer)
+  Wertung.und (Wertung.nicht verzichtVereinbart)
+    (Wertung.oder (Wertung.oder (w widerspruchKapital) aufrechtKapital) (Wertung.oder (w widerspruchArbeitnehmer) aufrechtArbeitnehmer))
 
 /-- **§ 30 Satz 3 mit § 86 Abs 8 AktG:** Eine Wahl oder Entsendung unter Verstoß gegen das Mindestanteilsgebot ist nichtig: `besteht` (Nichtigkeit), wenn das Gebot anzuwenden ist und die Besetzung nach der Wahl es nicht erfüllt.
     * @key p30/t1/satz3 -/
@@ -599,12 +602,24 @@ theorem quote30_beispiele :
 /-- **§ 86 Abs 9 AktG, Widerspruchsfrist auf einem Feiertag:** Wahl am Dienstag, 19. 1. 2027; rechnerisches Ende sechs Wochen davor ist der Feiertag Dienstag, 8. 12. 2026; rückwärts `offen` bis zum vorangehenden Werktag, Montag, 7. 12. Widerspruch am 7. 12. rechtzeitig, am 8. 12. `offen`, am 9. 12. nicht. Wahl am Dienstag, 26. 1. 2027: Ende am Dienstag, 15. 12. 2026. -/
 theorem widerspruch30_feiertag :
     widerspruchsfristEnde30 kalender2026 ⟨2027, 1, 19⟩ = .offen (tagNr 2026 12 7) (tagNr 2026 12 8) ∧
-    getrennt30 kalender2026 ⟨2027, 1, 19⟩ (some ⟨2026, 12, 7⟩) none = .ja ∧
-    getrennt30 kalender2026 ⟨2027, 1, 19⟩ (some ⟨2026, 12, 8⟩) none = .offen ∧
-    getrennt30 kalender2026 ⟨2027, 1, 19⟩ none (some ⟨2026, 12, 9⟩) = .nein ∧
-    getrennt30 kalender2026 ⟨2027, 1, 19⟩ (some ⟨2026, 12, 9⟩) (some ⟨2026, 12, 7⟩) = .ja ∧
-    getrennt30 kalender2026 ⟨2027, 1, 19⟩ none none = .nein ∧
+    getrennt30 kalender2026 ⟨2027, 1, 19⟩ (some ⟨2026, 12, 7⟩) none .nein .nein .nein = .ja ∧
+    getrennt30 kalender2026 ⟨2027, 1, 19⟩ (some ⟨2026, 12, 8⟩) none .nein .nein .nein = .offen ∧
+    getrennt30 kalender2026 ⟨2027, 1, 19⟩ none (some ⟨2026, 12, 9⟩) .nein .nein .nein = .nein ∧
+    getrennt30 kalender2026 ⟨2027, 1, 19⟩ (some ⟨2026, 12, 9⟩) (some ⟨2026, 12, 7⟩) .nein .nein .nein = .ja ∧
+    getrennt30 kalender2026 ⟨2027, 1, 19⟩ none none .nein .nein .nein = .nein ∧
     widerspruchsfristEnde30 kalender2026 ⟨2027, 1, 26⟩ = .am (tagNr 2026 12 15) := by decide
+
+/-- **§ 86 Abs 9 Satz 3 AktG (sinngemäß), Verzicht und Aufrechterhalten:** Ein vereinbarter Verzicht nimmt auch einem rechtzeitigen Widerspruch jede Wirkung, für alle Eingaben; ein aufrechterhaltener Widerspruch wirkt ohne neuen Widerspruch vor der Wahl; ist der Verzicht offen, bleibt es bei `offen`. -/
+theorem verzicht30_widerspruch (k : Fristkalender) (wahl : Datum) (a b : Option Datum) (x y : Wertung) :
+    getrennt30 k wahl a b x y .ja = .nein ∧
+    getrennt30 k wahl none none .ja .nein .nein = .ja ∧
+    getrennt30 k wahl none none .nein .nein .nein = .nein ∧
+    getrennt30 k wahl none none .nein .ja .offen = .offen := by
+  refine ⟨?_, rfl, rfl, rfl⟩
+  simp only [getrennt30]
+  generalize (match a with | none => Wertung.nein | some d => (widerspruchsfristEnde30 k wahl).rechtzeitig d.toTag) = p
+  generalize (match b with | none => Wertung.nein | some d => (widerspruchsfristEnde30 k wahl).rechtzeitig d.toTag) = q
+  cases p <;> cases q <;> cases x <;> cases y <;> rfl
 
 /-- § 86 Abs 8 AktG: Nichtig, wenn das Gebot anzuwenden und nicht erfüllt ist. -/
 theorem nichtig30_beispiele :

@@ -121,7 +121,7 @@ Das Modul `Pflichten21` bildet §§ 21 bis 24a in Definitionen und Sätzen ab; a
 * **Rechnungswesen, Abschriften, Einsicht (`pflichten22_beispiele`, `beschraenkung22_art_unerheblich`, `einsicht22_werktag`, `einsicht22_feiertag`, `anfechtung22_wortlaut_und_rechtsprechung`):** Pflichten nach Abs 1 bis 3; eine Beschränkung der Einsicht ist ohne Pflicht zum Aufsichtsrat für jede Art unzulässig; das Fenster von vierzehn Tagen mit einem Beginn auf Mariä Empfängnis.
 * **Große Gesellschaften (`ruecklagen23_wie_ugb`, `ruecklagen23_beispiele`, `bauvereinigung23_grenzen`):** § 23 rechnet die gebundenen Rücklagen über `UGB.EigenkapitalGuV`; für § 229 Abs 4 UGB fügt er für die GmbH nichts hinzu (für alle Größenklassen), weil Abs 4 die große GmbH schon nennt. § 260 AktG ist mit den Grenzen der Paragraphengruppen gerechnet.
 * **Wettbewerbsverbot (`einwilligung24_beispiele`, `verstoss24_beispiele`, `einwilligung24_schliesst_aus`, `anspruch24_beispiele`, `widerruf24_wichtiger_grund`):** Einwilligung nach Abs 2 (Vertrag, Kenntnis bei Bestellung, Widerruf), Verstoß nur im Amt, Ansprüche je nach eigener oder fremder Rechnung, Verstoß als wichtiger Grund nach `Geschaeftsfuehrer15.widerrufZulaessig16`.
-* **Frist (`kenntnis24_beispiele`, `frist24_werktag`, `frist24_feiertag`, `frist24_fuenf_jahre`, `frist24_karfreitag`, `frist24_unmoeglich`):** Drei Monate ab Kenntnis sämtlicher, jedenfalls fünf Jahre ab Entstehen; Ende auf Mariä Empfängnis, am Karfreitag (Notifikation offen) und auf einem Sonntag; Kenntnis vor dem Entstehen ist eine unmögliche Eingabe (`none`, für alle Eingaben).
+* **Frist (`kenntnis24_beispiele`, `frist24_werktag`, `frist24_feiertag`, `frist24_fuenf_jahre`, `frist24_karfreitag`, `frist24_unmoeglich`):** Drei Monate ab Kenntnis sämtlicher, jedenfalls fünf Jahre ab Entstehen; Ende auf Mariä Empfängnis und auf einem Sonntag (beide Rahmen verschieben), auf einem Samstag und am Karfreitag (`offen`); Kenntnis oder Geltendmachung vor dem Entstehen ist eine unmögliche Eingabe (`none`; für die Kenntnis für alle Eingaben bewiesen).
 * **Auskunft (`auskunft24a_grenze`, `auskunft24a_schaltjahr`):** Fünf Jahre ab Beendigung, am Jahrestag offen; 29. Februar.
 * **Abgleich:** Kein älteres Modul bildet §§ 21 bis 24a ab (Suche nach den Paragraphen in `AustrianLawLean`); `GmbHG.Organe` erfasst § 25, nicht diese Paragraphen.
 
@@ -129,7 +129,7 @@ Das Modul `Pflichten21` bildet §§ 21 bis 24a in Definitionen und Sätzen ab; a
 
 * Kodierung: Pflicht, Befugnis oder Anspruch gegeben = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss); ‚nur‘ ist notwendige Bedingung (`notwendigeBedingung`).
 * Zählweise: Der Beginn des Einsichtsrechts ist der Tag vierzehn Tage vor dem Termin (zurückberechnet mit `Fristfunktion.rueckwaerts`); die drei Monate des § 24 Abs 4 enden am gleichnamigen Tag (`Datum.plusMonate`, Klemmregel zum Monatsende), die fünf Jahre (§ 24 Abs 4, § 24a) am gleichen Tag des Jahres (`Datum.plusJahre`, 29. Februar wird 28. Februar).
-* § 24 Abs 4 rechnet die Rahmen `Regel.keine` und `Regel.art5` und gibt dazwischen `offen`; § 24a ist bloßer Zeitablauf ohne Verschiebung.
+* § 24 Abs 4 rechnet die Rahmen `Regel.abgb903` und `Regel.art5` (wie die Verjährung nach § 25 Abs 6) und gibt dazwischen `offen`; § 24a ist bloßer Zeitablauf ohne Verschiebung.
 * Kenntnis ist positives Wissen (RS0060121) und als Tag pro Person Eingabe; ‚sämtliche‘ heißt der späteste Tag der Kenntnis.
 * Gefahr im Verzug, Anforderungen an Rechnungswesen und Kontrollsystem, ‚ohne Verzug‘, Einwilligung, gleicher Geschäftszweig, wichtiger Grund und Zumutbarkeit sind je eine Wertung ohne Voreinstellung; die Größenklasse ist Eingabe (`UGB.Rechnungslegung.klasse` bestimmt sie).
 
@@ -141,6 +141,7 @@ Das Modul `Pflichten21` bildet §§ 21 bis 24a in Definitionen und Sätzen ab; a
 * **Sätze ohne brechenden Mutanten (2 von 27):** `beschraenkung22_art_unerheblich` dokumentiert einen wirkungslosen Parameter (Art der Beschränkung); `anspruch24_nur_unterlassung_strittig` ist ein Allsatz, die Mutanten von `anspruch24` und `anspruchPasst24` brechen `anspruch24_beispiele`.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `widerrufOhneEntschaedigung24` (offener Verstoß `besteht`; feststehender `offen`), `nebeneinander24` (Schadenersatz und Eintritt `offen`; Herausgabe und Abtretung ‚nicht geregelt‘), `rechtzeitig24` (ein Tag verschoben; immer `ja`): alle sechs Handmutanten getötet (`anspruch24_beispiele`, `frist24_werktag`).
 * **Definitionen ohne Killer:** keine.
+* **Nachlauf nach dem Review (19. Dezember 2026, `-j 2`, `--def erloeschensfrist24 --def rechtzeitig24`, Verzeichnis `~/scratch/mut/gmbhg/p2review`):** 13 Mutanten, 6 gültig, 5 getötet, 1 überlebt, 7 ungültig. Der Überlebende (`≤` statt `<` bei der Geltendmachung vor dem Entstehen in `rechtzeitig24`) ist nicht gleichwertig; die ergänzte Zeile von `frist24_feiertag` (Geltendmachung am Tag des Entstehens) tötet ihn, als Handmutant geprüft.
 
 ## Nicht modelliert
 
@@ -456,7 +457,7 @@ def erloeschensfristNach24 (r : Regel) (k : Fristkalender) (entstehen : Datum) (
     let drei := r.ende k (Datum.plusMonate d 3).toTag
     Ende.aus (min drei.frueh fuenf.frueh) (min drei.spaet fuenf.spaet)
 
-/-- **§ 24 Abs 4 (offene Lesart des Rahmens):** Ob ein Ende auf einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt der Text nicht, und kein gelesener Rechtssatz entscheidet es (RS0060112 und RS0088260 nennen die Frist eine ‚zeitliche Beschränkung‘ bzw. ‚kurze Verjährungsfrist‘). Das Modell rechnet die Rahmen `Regel.keine` und `Regel.art5` und gibt dazwischen `offen`. Eine Kenntnis vor dem Entstehen ist eine unmögliche Eingabe (die Kenntnis betrifft die begründende Tatsache): `none`.
+/-- **§ 24 Abs 4 (offene Lesart des Rahmens):** Ob ein Ende auf einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt der Text nicht. RS0088260 nennt die Frist eine ‚kurze Verjährungsfrist‘; für Verjährungsfristen dehnt OGH RS0017550 § 903 Satz 3 ABGB aus (Sonntag und Feiertag verschieben), ob auch ein Samstag verschiebt (Art 5 EuFrÜb), entscheidet kein gelesener Rechtssatz. Das Modell rechnet deshalb wie bei den fünf Jahren des § 25 Abs 6 (`Haftung25.fuenfJahreAb25`) die Rahmen `Regel.abgb903` und `Regel.art5` und gibt dazwischen `offen`. Eine Kenntnis vor dem Entstehen ist eine unmögliche Eingabe (die Kenntnis betrifft die begründende Tatsache): `none`.
     * @key 10001720/p24/abs4 -/
 def erloeschensfrist24 (k : Fristkalender) (entstehen : Datum) (kenntnis : Option Datum) : Option Ende :=
   let unmoeglich : Bool :=
@@ -465,14 +466,15 @@ def erloeschensfrist24 (k : Fristkalender) (entstehen : Datum) (kenntnis : Optio
     | none => false
   if unmoeglich then none
   else
-    let a := erloeschensfristNach24 .keine k entstehen kenntnis
+    let a := erloeschensfristNach24 .abgb903 k entstehen kenntnis
     let b := erloeschensfristNach24 .art5 k entstehen kenntnis
     some (Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet))
 
-/-- **§ 24 Abs 4:** Ist die Geltendmachung am Tag `tag` rechtzeitig (noch nicht erloschen)? `ja` bis zum frühesten Ende, `nein` nach dem spätesten, dazwischen `offen`; `none` bei unmöglicher Eingabe. Die Frist gilt für die ‚vorstehend bezeichneten Rechte‘; den Unterlassungsanspruch erfasst sie nach OGH RS0088260 ebenso (»Auch für die Klage auf künftige Unterlassung gilt die kurze Verjährungsfrist des § 24 Abs 4 GmbHG«; `fristGilt24`).
+/-- **§ 24 Abs 4:** Ist die Geltendmachung am Tag `tag` rechtzeitig (noch nicht erloschen)? `ja` bis zum frühesten Ende, `nein` nach dem spätesten, dazwischen `offen`; `none` bei unmöglicher Eingabe (Kenntnis oder Geltendmachung vor dem Entstehen; dieselbe Linie wie für die Klage vor dem Beginn in §§ 25, 26, 30f und 33). Die Frist gilt für die ‚vorstehend bezeichneten Rechte‘; den Unterlassungsanspruch erfasst sie nach OGH RS0088260 ebenso (»Auch für die Klage auf künftige Unterlassung gilt die kurze Verjährungsfrist des § 24 Abs 4 GmbHG«; `fristGilt24`).
     * @key 10001720/p24/abs4 -/
 def rechtzeitig24 (k : Fristkalender) (entstehen : Datum) (kenntnis : Option Datum) (tag : Datum) : Option Wertung :=
-  (erloeschensfrist24 k entstehen kenntnis).map (fun e => e.rechtzeitig tag.toTag)
+  if tag.toTag < entstehen.toTag then none
+  else (erloeschensfrist24 k entstehen kenntnis).map (fun e => e.rechtzeitig tag.toTag)
 
 /-- **§ 24 Abs 4 (welche Rechte):** Gilt die Frist für den Anspruch? Für die Rechte des Abs 3 ja; für die Unterlassung nur nach der Rechtsprechung (RS0088260), nach dem Wortlaut ist sie kein ‚vorstehend bezeichnetes Recht‘ (`none`: der Wortlaut sagt nichts).
     * @key 10001720/p24/abs4 -/
@@ -704,17 +706,22 @@ theorem frist24_werktag :
     rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 6, 15⟩) ⟨2026, 9, 15⟩ = some .ja ∧
     rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 6, 15⟩) ⟨2026, 9, 16⟩ = some .nein := by decide +kernel
 
-/-- **Drei Monate, Ende auf einem Feiertag (§ 24 Abs 4, Rahmen offen):** Kenntnis am Dienstag, 8. 9. 2026: rechnerisches Ende Dienstag, 8. 12. 2026 (Mariä Empfängnis); nach Art 5 EuFrÜb Mittwoch, 9. 12. Am 8. 12. rechtzeitig, am 9. 12. offen, am 10. 12. nicht mehr. -/
+/-- **Drei Monate, Ende auf einem Feiertag und einem Samstag (§ 24 Abs 4, Rahmen offen):** Kenntnis am Dienstag, 8. 9. 2026: rechnerisches Ende Dienstag, 8. 12. 2026 (Mariä Empfängnis); beide Rahmen verschieben auf Mittwoch, 9. 12.: am 9. 12. rechtzeitig, am 10. 12. nicht mehr. Kenntnis am 12. 9. 2026: rechnerisches Ende Samstag, 12. 12. 2026; nach § 903 Satz 3 ABGB bleibt es der Samstag, nach Art 5 EuFrÜb Montag, 14. 12.: am 12. 12. rechtzeitig, am 14. 12. offen, am 15. 12. nicht mehr. Eine Geltendmachung vor dem Entstehen ist unmöglich (`none`), am Tag des Entstehens rechtzeitig. -/
 theorem frist24_feiertag :
-    erloeschensfrist24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 8⟩) = some (.offen (tagNr 2026 12 8) (tagNr 2026 12 9)) ∧
-    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 8⟩) ⟨2026, 12, 8⟩ = some .ja ∧
-    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 8⟩) ⟨2026, 12, 9⟩ = some .offen ∧
-    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 8⟩) ⟨2026, 12, 10⟩ = some .nein := by decide +kernel
+    erloeschensfrist24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 8⟩) = some (.am (tagNr 2026 12 9)) ∧
+    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 8⟩) ⟨2026, 12, 9⟩ = some .ja ∧
+    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 8⟩) ⟨2026, 12, 10⟩ = some .nein ∧
+    erloeschensfrist24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 12⟩) = some (.offen (tagNr 2026 12 12) (tagNr 2026 12 14)) ∧
+    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 12⟩) ⟨2026, 12, 12⟩ = some .ja ∧
+    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 12⟩) ⟨2026, 12, 14⟩ = some .offen ∧
+    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 12⟩) ⟨2026, 12, 15⟩ = some .nein ∧
+    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 12⟩) ⟨2026, 3, 1⟩ = none ∧
+    rechtzeitig24 (argKalender) ⟨2026, 3, 2⟩ (some ⟨2026, 9, 12⟩) ⟨2026, 3, 2⟩ = some .ja := by decide +kernel
 
-/-- **Fünf Jahre gehen vor (§ 24 Abs 4: ‚jedenfalls aber‘):** Entstehen am Montag, 3. 4. 2028, Kenntnis erst am 1. 3. 2033: Die drei Monate enden am 1. 6. 2033, die fünf Jahre rechnerisch am Sonntag, 3. 4. 2033 (nach Art 5 EuFrÜb Montag, 4. 4.: offen); maßgeblich ist das frühere Ende. Ohne Kenntnis gelten nur die fünf Jahre. Eine Kenntnis vor dem Entstehen ist unmöglich (`none`). -/
+/-- **Fünf Jahre gehen vor (§ 24 Abs 4: ‚jedenfalls aber‘):** Entstehen am Montag, 3. 4. 2028, Kenntnis erst am 1. 3. 2033: Die drei Monate enden am 1. 6. 2033, die fünf Jahre rechnerisch am Sonntag, 3. 4. 2033, in beiden Rahmen verschoben auf Montag, 4. 4.; maßgeblich ist das frühere Ende. Ohne Kenntnis ebenso. Kenntnis vor dem Entstehen: `none`; Kenntnis am Tag des Entstehens: drei Monate bis 3. 7. 2028. -/
 theorem frist24_fuenf_jahre :
-    erloeschensfrist24 (argKalender) ⟨2028, 4, 3⟩ (some ⟨2033, 3, 1⟩) = some (.offen (tagNr 2033 4 3) (tagNr 2033 4 4)) ∧
-    erloeschensfrist24 (argKalender) ⟨2028, 4, 3⟩ none = some (.offen (tagNr 2033 4 3) (tagNr 2033 4 4)) ∧
+    erloeschensfrist24 (argKalender) ⟨2028, 4, 3⟩ (some ⟨2033, 3, 1⟩) = some (.am (tagNr 2033 4 4)) ∧
+    erloeschensfrist24 (argKalender) ⟨2028, 4, 3⟩ none = some (.am (tagNr 2033 4 4)) ∧
     erloeschensfrist24 (argKalender) ⟨2028, 4, 3⟩ (some ⟨2028, 4, 2⟩) = none ∧
     erloeschensfrist24 (argKalender) ⟨2028, 4, 3⟩ (some ⟨2028, 4, 3⟩) = some (.am (tagNr 2028 7 3)) := by decide +kernel
 
