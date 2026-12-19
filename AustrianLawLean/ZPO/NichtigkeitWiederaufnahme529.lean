@@ -39,14 +39,14 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 529 (97 T
 * § 529, OGH **RS0110082** (`ECLI:AT:OGH0002:1998:RS0110082`, 8Ob2185/96y; 3Ob213/98i; 4Ob329/98f; 2025-06-04): »Die Zuweisung von Angelegenheiten an den Sachwalter und damit die entsprechende Einschränkung der Geschäftsfähigkeit des Behinderten wirkt nur rechtsgestaltend für die Zukunft. Eine im Verfahren über eine Nichtigkeitsklage hingegen geforderte Beurteilung der Prozessfähigkeit des Behinderten für die Vergangenheit durch das Pflegschaftsgericht verstieße gegen Art 6 MRK, weil durch eine allfällige Nichtigerklärung des Verfahrens in die Rechte des Prozessgegners eingegriffen würde und diesem im Verfahren nach den §§ 236 ff AußStrG keine Parteistellung zukommt. Es ist daher vom Prozessgericht zu prüfen, ob die betroffene Partei damals die Tragweite des konkreten Rechtsstreites und der von ihr gesetzten Rechtshandlungen erkennen konnte.« Einordnung: Die Prozessfähigkeit für die Vergangenheit ist im Verfahren über die Nichtigkeitsklage vom Prozessgericht zu prüfen, nicht vom Pflegschaftsgericht; modelliert in `pruefungDerProzessfaehigkeit529`.
 * § 529, OGH **RS0037333** (`ECLI:AT:OGH0002:1949:RS0037333`, 1Ob166/49; 3Ob16/76; 8Ob547/87; 2024-08-13): »Keine Wiederaufnahmsklage oder Nichtigkeitsklage gegen einen durch gerichtlichen Vergleich beendeten Prozess.« Einordnung: Keine Wiederaufnahms- oder Nichtigkeitsklage gegen einen durch gerichtlichen Vergleich beendeten Prozess; modelliert in `gegenstandDerNichtigkeitsklage529`.
 * § 529, OGH **RS0044341** (`ECLI:AT:OGH0002:1988:RS0044341`, 3Ob95/88; 8Ob529/90; 2Ob147/97z; 2024-03-05): »Mit Nichtigkeitsklage können nur Urteile und ihnen gleichgestellte Entscheidungen anderer Art, die abschließend über das Rechtsschutzbegehren absprechen, angefochten werden.« Einordnung: Mit Nichtigkeitsklage können nur Urteile und ihnen gleichgestellte, abschließend entscheidende Entscheidungen angefochten werden; modelliert in `gegenstandDerNichtigkeitsklage529`.
-* § 529, OGH **RS0041957** (`ECLI:AT:OGH0002:1955:RS0041957`, 3Ob538/55; 2Ob389/58; 4Ob148/55; 2023-08-29): »Mangelnde Postulationsfähigkeit begründet keine Nichtigkeit.« Einordnung: Mangelnde Postulationsfähigkeit begründet keine Nichtigkeit; modelliert in `postulationsunfaehigkeit529`.
+* § 529, OGH **RS0041957** (`ECLI:AT:OGH0002:1955:RS0041957`, 3Ob538/55; 2Ob389/58; 4Ob148/55; 2023-08-29): »Mangelnde Postulationsfähigkeit begründet keine Nichtigkeit.« Einordnung: Mangelnde Postulationsfähigkeit begründet keine Nichtigkeit; modelliert in `postulationsunfaehigkeit529`. Alter: nur Entscheidungen von 1955 bis 1958; Geltung heute nicht geprüft (Eingabe `rechtssatzGiltHeute`, ohne Voreinstellung).
 * § 530, OGH **RS0044619** (`ECLI:AT:OGH0002:1975:RS0044619`, 1Ob185/75; 3Ob587/78; 4Ob598/81; 2026-08-27): »Ein Verschulden liegt vor, wenn die Partei im Hauptprozess Zeugen zu führen unterlässt, von denen sie voraussetzen musste, dass die zu erweisenden Tatsachen bekannt sind, ebenso, wenn die Partei nichts unternommen hat, um während des Verfahrens den Aufenthalt eines Zeugens zu ermitteln (Fasching IV 518 f).« Einordnung: Verschulden liegt vor, wenn die Partei Zeugen zu führen unterlässt, deren Kenntnis der Tatsachen sie voraussetzen musste, oder den Aufenthalt eines Zeugen nicht ermittelt; modelliert in `ohneVerschuldenMoeglich530`.
 * § 530, OGH **RS0109743** (`ECLI:AT:OGH0002:1998:RS0109743`, 1Ob375/97x; 8Ob334/99x; 7Ob104/01x; 2026-08-27): »Ein Verstoß gegen die prozessuale Diligenzpflicht kann auch darin bestehen, dass eine Partei nicht die ihr zumutbaren Erhebungen pflegt, um die zur Dartuung ihres Prozessstandpunkts erforderlichen Zeugen auszuforschen.« Einordnung: Ein Verstoß gegen die Diligenzpflicht kann auch in unterlassenen zumutbaren Erhebungen zur Ausforschung der Zeugen bestehen; modelliert in `ohneVerschuldenMoeglich530`.
 * § 530, OGH **RS0044533** (`ECLI:AT:OGH0002:1953:RS0044533`, 1Ob450/53; 3Ob689/54 (3Ob690/54); 4Ob14/60; 2026-08-27): »Ein Verschulden des Wiederaufnahmsklägers liegt nur dann nicht vor, wenn er trotz sorgsamer Prozessvorbereitung von der neuen Tatsache erst nach Schluss der mündlichen Verhandlung des Vorprozesses Kenntnis erlangt.« Einordnung: Ein Verschulden liegt nur dann nicht vor, wenn die Partei trotz sorgsamer Prozessvorbereitung erst nach Schluss der mündlichen Verhandlung Kenntnis erlangt; modelliert in `ohneVerschuldenMoeglich530` (notwendige Bedingung).
 * § 530, OGH **RS0044623** (`ECLI:AT:OGH0002:1957:RS0044623`, 3Ob511/57; 6Ob262/63; 6Ob35/64; 2026-08-27): »Da der Wiederaufnahmsgrund des § 530 Abs 1 Z 7 ZPO lediglich auf Billigkeit beruht, ist die Voraussetzung, dass der zu beseitigende Nachteil ohne Verschulden der Partei entstanden sei, streng zu nehmen.« Einordnung: Der Grund der Z 7 beruht auf Billigkeit, die Voraussetzung des fehlenden Verschuldens ist streng zu nehmen; Auslegungsmaßstab, nicht eigens modelliert (die Wertung des Verschuldens ist Eingabe).
 * § 530, OGH **RS0044558** (`ECLI:AT:OGH0002:1973:RS0044558`, 5Ob140/73; 4Ob70/75; 4Ob505/76; 2026-08-27): »Eine Zurückweisung der Wiederaufnahmsklage wegen Verschuldens des Klägers im Sinne des § 530 Abs 2 ZPO ist nur dann möglich, wenn sich das Verschulden des Wiederaufnahmsklägers bereits aus den - als richtig angenommenen - Tatsachenbehauptungen der Klage ergibt oder wenn in der Klage jede Behauptung fehlt, dass die Geltendmachung des als Wiederaufnahmsgrund angeführten Beweismittels im Vorprozess ohne Verschulden unmöglich war.« Einordnung: Zurückweisung der Klage wegen Verschuldens nur, wenn sich das Verschulden aus den als richtig angenommenen Klagebehauptungen ergibt oder jede Behauptung fehlt, dass die Geltendmachung ohne Verschulden unmöglich war; modelliert in `zurueckweisungWegenVerschuldens530` (notwendige Bedingung).
-* § 530, OGH **RS0044411** (`ECLI:AT:OGH0002:1960:RS0044411`, 5Ob291/60; 1Ob445/61; 1Ob45/64; 2026-08-27): »Die neuen Tatsachen und Beweismittel müssen nicht unmittelbar auf die rechtliche Beurteilung von Einfluss sein, es genügt auch, wenn sie geeignet sind, eine wesentliche Änderung der Beweiswürdigung herbeizuführen.« Einordnung: Neue Tatsachen und Beweismittel müssen nicht unmittelbar auf die rechtliche Beurteilung Einfluss haben, es genügt die Eignung zur wesentlichen Änderung der Beweiswürdigung; modelliert in `neueTatsacheGeeignet530`.
-* § 530, OGH **RS0044633** (`ECLI:AT:OGH0002:1957:RS0044633`, 7Ob263/57; 3Ob366/59; 5Ob226/61; 2026-08-27): »Der Wiederaufnahmskläger ist dafür beweispflichtig, dass er ohne sein Verschulden außerstande war, die neuen Tatsachen vor Schluss der Verhandlung, auf welche das Urteil erging, geltend zu machen.« Einordnung: Der Wiederaufnahmskläger ist beweispflichtig dafür, dass er ohne sein Verschulden außerstande war, die neuen Tatsachen rechtzeitig geltend zu machen; modelliert in `beweislastOhneVerschulden530`.
+* § 530, OGH **RS0044411** (`ECLI:AT:OGH0002:1960:RS0044411`, 5Ob291/60; 1Ob445/61; 1Ob45/64; 2026-08-27): »Die neuen Tatsachen und Beweismittel müssen nicht unmittelbar auf die rechtliche Beurteilung von Einfluss sein, es genügt auch, wenn sie geeignet sind, eine wesentliche Änderung der Beweiswürdigung herbeizuführen.« Einordnung: Neue Tatsachen und Beweismittel müssen nicht unmittelbar auf die rechtliche Beurteilung Einfluss haben, es genügt die Eignung zur wesentlichen Änderung der Beweiswürdigung; modelliert in `neueTatsacheGeeignet530`. Alter: nur Entscheidungen von 1960 bis 1964; Geltung heute nicht geprüft (Eingabe `rechtssatzGiltHeute`, ohne Voreinstellung).
+* § 530, OGH **RS0044633** (`ECLI:AT:OGH0002:1957:RS0044633`, 7Ob263/57; 3Ob366/59; 5Ob226/61; 2026-08-27): »Der Wiederaufnahmskläger ist dafür beweispflichtig, dass er ohne sein Verschulden außerstande war, die neuen Tatsachen vor Schluss der Verhandlung, auf welche das Urteil erging, geltend zu machen.« Einordnung: Der Wiederaufnahmskläger ist beweispflichtig dafür, dass er ohne sein Verschulden außerstande war, die neuen Tatsachen rechtzeitig geltend zu machen; modelliert in `beweislastOhneVerschulden530`. Alter: nur Entscheidungen von 1957 bis 1961; Geltung heute nicht geprüft (Eingabe `rechtssatzGiltHeute`, ohne Voreinstellung).
 * § 530, OGH **RS0044834** (`ECLI:AT:OGH0002:1952:RS0044834`, 3Ob634/52; 2Ob852/54; 2Ob30/55; 2026-08-25): »Ein nachträglich beigebrachtes ärztliches Gutachten ist keine neue Tatsache, wenn das Thema des Gutachtens bereits im Hauptprozess bekannt gewesen ist.« Einordnung: Ein nachträglich beigebrachtes ärztliches Gutachten ist keine neue Tatsache, wenn sein Thema im Hauptprozess bekannt war; modelliert in `gutachtenAlsNeueTatsache530`.
 * § 530, OGH **RS0044555** (`ECLI:AT:OGH0002:1976:RS0044555`, 7Ob28/76; 5Ob552/94; 9Ob359/97b; 2026-08-25): »Dass sich aus späteren Tatumständen die Unrichtigkeit eines Gutachtens oder die mangelnde Eignung des im Vorprozess vernommenen Sachverständigen ergeben soll, ist für sich allein noch kein tauglicher Wiederaufnahmsgrund.« Einordnung: Die spätere Unrichtigkeit eines Gutachtens oder die mangelnde Eignung des Sachverständigen ist allein kein tauglicher Wiederaufnahmsgrund; modelliert in `gutachtenUnrichtigkeitAlsGrund530`.
 
@@ -67,7 +67,7 @@ Das Modul `NichtigkeitWiederaufnahme529` bildet §§ 529 und 530 in Definitionen
 
 * **Nichtigkeitsklage (`gegenstand529_beispiele`, `nichtigkeitsklage529_beispiele`, `abs2abs3_529_beispiele`, `richter529_beispiele`, `prozessfaehigkeit529_beispiele`):** Die Klage besteht gegen rechtskräftige, die Sache erledigende Urteile bei ausgeschlossenem Richter oder fehlender Vertretung ohne Genehmigung; sie ist `ausgeschlossen` gegen Vergleiche und andere Entscheidungen, bei früherer erfolgloser Geltendmachung (Z 1 und Z 2) und bei Möglichkeit der Geltendmachung (nur Z 1); der bloß abgelehnte Richter genügt nicht.
 * **Wiederaufnahme (`wiederaufnahme530_beispiele`, `abs2_530_beispiele`):** Die Wiederaufnahme besteht bei einem der Gründe Z 1 bis Z 7; bei Z 6 und Z 7 nur ohne Verschulden der Partei (notwendige Bedingung): sonst `ausgeschlossen`.
-* **Rechtsprechung zum Verschulden und zu neuen Tatsachen (`verschulden530_beispiele`, `zurueckweisung530_beispiele`, `tatsache530_beispiele`):** Verschulden liegt bei unterlassener Diligenz vor; fehlendes Verschulden verlangt sorgsame Vorbereitung und späte Kenntnis; die Beweislast trägt der Kläger; neue Tatsachen genügen schon bei Eignung zur Änderung der Beweiswürdigung.
+* **Rechtsprechung zum Verschulden und zu neuen Tatsachen (`verschulden530_beispiele`, `zurueckweisung530_beispiele`, `tatsache530_beispiele`):** Verschulden liegt bei unterlassener Diligenz vor; fehlendes Verschulden verlangt sorgsame Vorbereitung und späte Kenntnis; die Beweislast trägt der Kläger; neue Tatsachen genügen schon bei Eignung zur Änderung der Beweiswürdigung. Die drei alten Rechtssätze (RS0044633: 1957 bis 1961; RS0044411: 1960 bis 1964; zu § 529 RS0041957: 1955 bis 1958) stehen unter der Eingabe `rechtssatzGiltHeute`, jeweils mit einem Satz, der die Lesarten unterscheidet (`verschulden530_beispiele`, `tatsache530_beispiele`, `richter529_beispiele`).
 
 **Annahmen:**
 
@@ -82,7 +82,8 @@ Das Modul `NichtigkeitWiederaufnahme529` bildet §§ 529 und 530 in Definitionen
 
 Keine echte Lücke im ersten Lauf. Ein Überlebender ist kein Operandentausch: In `wiederaufnahme530` wird `grundeZ1bis5_530 ∨ grundeZ6Z7_530` zu `grundeZ6Z7_530 ∨ grundeZ6Z7_530`; das ist gleichwertig, weil das ‚Vorhandensein‘ eines Grundes nur dort zählt, wo kein Grund der Z 1 bis 5 statthaft ist (dann ist `grundeZ1bis5_530` `nein`).
 
-Sätze ohne brechenden Mutanten (prozessfaehigkeit529_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: ausMitAusschluss, grundZ1_529, pruefungDerProzessfaehigkeit529, unstatthaftAbs2_529, unstatthaftAbs3_529. Dafür 12 Handmutanten (Ausgang-Literale, Hilfsfunktionen, bei `grundZ1_529` die Verneinung): alle gültig und getötet.
+Sätze ohne brechenden Mutanten (prozessfaehigkeit529_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: ausMitAusschluss, pruefungDerProzessfaehigkeit529, unstatthaftAbs2_529, unstatthaftAbs3_529 (die frühere Hilfsfunktion für die Z 1 gibt es nicht mehr, siehe Nachlauf). Dafür Handmutanten (Ausgang-Literale, Hilfsfunktionen): alle gültig und getötet.
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def postulationsunfaehigkeit529 --def beweislastOhneVerschulden530 --def neueTatsacheGeeignet530 --def nichtigkeitsklage529`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Eingabe `rechtssatzGiltHeute` bei RS0041957, RS0044633 und RS0044411, alle nur auf Entscheidungen vor 1970 gestützt; die frühere Hilfsfunktion für die Z 1 ist durch die Eingabe `z1AusgeschlossenKraftGesetzes` in `nichtigkeitsklage529` ersetzt): 17 Mutanten, 16 gültig, 11 getötet, 5 überlebt, 1 ungültig. Alle fünf Überlebenden sind gleichwertig: vertauschte Operanden kommutativer Verknüpfungen (`&&` bei Rechtskraft und Erledigung, `Wertung.oder`, `Wertung.und`). Handmutanten (alle gültig und getötet): `postulationsunfaehigkeit529` mit `.ausgeschlossen` und mit `Ausgang.ausWertung`; `beweislastOhneVerschulden530` mit `.besteht`; `neueTatsacheGeeignet530` ohne die Eingabe und mit `Wertung.oder` statt `Wertung.und`; `nichtigkeitsklage529` ohne `imstandeGeltendZuMachen`, ohne `frueherOhneErfolgGeltendGemacht` bei Z 1 und mit `.nein` für die Eingabe der Z 1 (beide Stellen).
 
 ## Nicht modelliert
 
@@ -127,10 +128,6 @@ def gegenstandDerNichtigkeitsklage529 (art : Entscheidung529) (rechtskraeftig sa
   | .andere => .ausgeschlossen
   | .urteilOderGleichgestellte => if rechtskraeftig && sacheErledigt then .besteht else .nichtGeregelt
 
-/-- **§ 529 Abs 1 Z 1:** Der Grund liegt vor, wenn ein erkennender Richter von der Ausübung des Richteramtes in dem Rechtsstreit kraft des Gesetzes ausgeschlossen war: Wertung der Eingabe (`ja`, `nein`, `offen`); die Ausschließung ist enger als die Ablehnung (siehe `richterNurAbgelehnt529`).
-    * @key p529/abs1/z1 -/
-def grundZ1_529 (ausgeschlossenKraftGesetzes : Wertung) : Wertung := ausgeschlossenKraftGesetzes
-
 /-- **§ 529 Abs 1 Z 2:** Der Grund liegt vor, wenn eine Partei in dem Verfahren gar nicht oder, falls sie eines gesetzlichen Vertreters bedarf, nicht durch einen solchen vertreten war, sofern die Prozessführung nicht nachträglich ordnungsmäßig genehmigt wurde: `ja`, wenn die Partei nicht vertreten war und keine Genehmigung vorliegt.
     * @key p529/abs1/z2 -/
 def grundZ2_529 (nichtVertreten genehmigtNachtraeglich : Wertung) : Wertung :=
@@ -141,10 +138,10 @@ def grundZ2_529 (nichtVertreten genehmigtNachtraeglich : Wertung) : Wertung :=
 def richterNurAbgelehnt529 (nurAbgelehnterRichterMitgewirkt : Bool) : Ausgang :=
   if nurAbgelehnterRichterMitgewirkt then .ausgeschlossen else .nichtGeregelt
 
-/-- Mangelnde Postulationsfähigkeit begründet keine Nichtigkeit (OGH RS0041957): `ausgeschlossen`, wenn nur sie vorliegt; sonst ‚nicht geregelt‘.
+/-- Mangelnde Postulationsfähigkeit begründet keine Nichtigkeit (OGH RS0041957). Alter: Der Rechtssatz beruht nur auf Entscheidungen aus den Jahren 1955 bis 1958 (3Ob538/55, 4Ob148/55, 2Ob389/58); ob er in der heutigen Fassung des § 529 gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: Liegt nur der Mangel vor, ist die Nichtigkeitsklage `ausgeschlossen` (`ja`), ‚nicht geregelt‘ (`nein`) oder `offen`; sonst regelt der Rechtssatz nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 529 Abs 1 Z 2. -/
-def postulationsunfaehigkeit529 (nurMangelndePostulationsfaehigkeit : Bool) : Ausgang :=
-  if nurMangelndePostulationsfaehigkeit then .ausgeschlossen else .nichtGeregelt
+def postulationsunfaehigkeit529 (nurMangelndePostulationsfaehigkeit : Bool) (rechtssatzGiltHeute : Wertung) : Ausgang :=
+  if nurMangelndePostulationsfaehigkeit then ausschlussWenn rechtssatzGiltHeute else .nichtGeregelt
 
 /-- Wer die Prozessfähigkeit für die Vergangenheit im Verfahren über die Nichtigkeitsklage beurteilt. -/
 inductive Pruefender529 where
@@ -192,7 +189,7 @@ def lage529Muster : Lage529 :=
   { art := .urteilOderGleichgestellte, rechtskraeftig := true, sacheErledigt := true, z1AusgeschlossenKraftGesetzes := .nein,
     z2NichtVertreten := .nein, genehmigtNachtraeglich := .nein, frueherOhneErfolgGeltendGemacht := .nein, imstandeGeltendZuMachen := .nein }
 
-/-- **§ 529 Abs 1 bis 3 zusammen:** Besteht die Nichtigkeitsklage? `besteht`, wenn die Entscheidung ein rechtskräftiges, die Sache erledigendes Urteil ist und ein Grund (Z 1 oder Z 2) statthaft ist (Z 1 nur, wenn weder Abs 2 noch Abs 3 greift, Z 2 nur, wenn Abs 2 nicht greift); `ausgeschlossen`, wenn der Gegenstand nicht tauglich ist oder ein Grund vorhanden, aber unstatthaft ist; `offen`, wenn das von einer offenen Wertung abhängt; sonst ‚nicht geregelt‘.
+/-- **§ 529 Abs 1 bis 3 zusammen:** (Z 1: Ein erkennender Richter war von der Ausübung des Richteramtes in dem Rechtsstreit kraft des Gesetzes ausgeschlossen; die Eingabe `z1AusgeschlossenKraftGesetzes` ist eine Wertung, die Ausschließung ist enger als die Ablehnung, siehe `richterNurAbgelehnt529`.) Besteht die Nichtigkeitsklage? `besteht`, wenn die Entscheidung ein rechtskräftiges, die Sache erledigendes Urteil ist und ein Grund (Z 1 oder Z 2) statthaft ist (Z 1 nur, wenn weder Abs 2 noch Abs 3 greift, Z 2 nur, wenn Abs 2 nicht greift); `ausgeschlossen`, wenn der Gegenstand nicht tauglich ist oder ein Grund vorhanden, aber unstatthaft ist; `offen`, wenn das von einer offenen Wertung abhängt; sonst ‚nicht geregelt‘.
     * @key p529/abs1/satz1
     * @key p529/abs1/z1
     * @key p529/abs1/z2
@@ -203,10 +200,10 @@ def nichtigkeitsklage529 (l : Lage529) : Ausgang :=
   | .besteht =>
     ausMitAusschluss
       (Wertung.oder
-        (Wertung.und (grundZ1_529 l.z1AusgeschlossenKraftGesetzes)
+        (Wertung.und l.z1AusgeschlossenKraftGesetzes
           (Wertung.nicht (Wertung.oder l.frueherOhneErfolgGeltendGemacht l.imstandeGeltendZuMachen)))
         (Wertung.und (grundZ2_529 l.z2NichtVertreten l.genehmigtNachtraeglich) (Wertung.nicht l.frueherOhneErfolgGeltendGemacht)))
-      (Wertung.oder (grundZ1_529 l.z1AusgeschlossenKraftGesetzes) (grundZ2_529 l.z2NichtVertreten l.genehmigtNachtraeglich))
+      (Wertung.oder l.z1AusgeschlossenKraftGesetzes (grundZ2_529 l.z2NichtVertreten l.genehmigtNachtraeglich))
   | a => a
 
 /-! ## Wiederaufnahmsklage (§ 530) -/
@@ -285,20 +282,22 @@ def ohneVerschuldenMoeglich530 (zeugenNichtGefuehrtObwohlBekannt aufenthaltNicht
   if zeugenNichtGefuehrtObwohlBekannt || aufenthaltNichtErmittelt || zumutbareErhebungenUnterlassen then .ausgeschlossen
   else notwendigeBedingung (Wertung.und sorgsamVorbereitet kenntnisErstNachSchluss)
 
-/-- Der Wiederaufnahmskläger ist dafür beweispflichtig, dass er ohne sein Verschulden außerstande war, die neuen Tatsachen vor Schluss der Verhandlung geltend zu machen (OGH RS0044633): `besteht` (Beweislast), wenn es der Kläger ist; sonst ‚nicht geregelt‘.
+/-- Der Wiederaufnahmskläger ist dafür beweispflichtig, dass er ohne sein Verschulden außerstande war, die neuen Tatsachen vor Schluss der Verhandlung geltend zu machen (OGH RS0044633). Alter: Der Rechtssatz beruht nur auf Entscheidungen aus den Jahren 1957 bis 1961 (7Ob263/57, 3Ob366/59, 5Ob226/61); ob er in der heutigen Fassung des § 530 gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: Für den Kläger `besteht` die Beweislast (`ja`), ‚nicht geregelt‘ (`nein`) oder `offen`; für andere regelt der Rechtssatz nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 530 Abs 2. -/
-def beweislastOhneVerschulden530 (wiederaufnahmskaeger : Bool) : Ausgang :=
-  if wiederaufnahmskaeger then .besteht else .nichtGeregelt
+def beweislastOhneVerschulden530 (wiederaufnahmskaeger : Bool) (rechtssatzGiltHeute : Wertung) : Ausgang :=
+  if wiederaufnahmskaeger then Ausgang.ausWertung rechtssatzGiltHeute else .nichtGeregelt
 
 /-- Die Zurückweisung der Wiederaufnahmsklage wegen Verschuldens ist nur möglich, wenn sich das Verschulden aus den als richtig angenommenen Tatsachenbehauptungen der Klage ergibt oder wenn in der Klage jede Behauptung fehlt, dass die Geltendmachung ohne Verschulden unmöglich war (OGH RS0044558, ‚nur dann‘: notwendige Bedingung): Trifft keines von beiden zu, ist die Zurückweisung `ausgeschlossen`; trifft eines zu, folgt daraus allein nichts (‚nicht geregelt‘); `offen`, wenn es offen ist.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 530 Abs 2. -/
 def zurueckweisungWegenVerschuldens530 (verschuldenAusKlagebehauptungenErsichtlich behauptungOhneVerschuldenFehlt : Wertung) : Ausgang :=
   notwendigeBedingung (Wertung.oder verschuldenAusKlagebehauptungenErsichtlich behauptungOhneVerschuldenFehlt)
 
-/-- Eine neue Tatsache oder ein neues Beweismittel ist geeignet, wenn es unmittelbar auf die rechtliche Beurteilung Einfluss hat oder wenn es geeignet ist, eine wesentliche Änderung der Beweiswürdigung herbeizuführen (OGH RS0044411, ‚es genügt auch‘): `besteht`, wenn eines von beiden zutrifft (`ja`); sonst ‚nicht geregelt‘; `offen`, wenn es offen ist.
+/-- Eine neue Tatsache oder ein neues Beweismittel ist geeignet, wenn es unmittelbar auf die rechtliche Beurteilung Einfluss hat oder wenn es geeignet ist, eine wesentliche Änderung der Beweiswürdigung herbeizuführen (OGH RS0044411, ‚es genügt auch‘). Alter: Der Rechtssatz beruht nur auf Entscheidungen aus den Jahren 1960 bis 1964 (5Ob291/60, 1Ob445/61, 1Ob45/64); ob er in der heutigen Fassung des § 530 gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: `besteht`, wenn eines von beiden zutrifft und der Rechtssatz gilt (beides `ja`); sonst ‚nicht geregelt‘; `offen`, wenn es offen ist und nichts feststehend fehlt.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 530 Abs 1 Z 7. -/
-def neueTatsacheGeeignet530 (unmittelbarEinflussAufRechtlicheBeurteilung aenderungDerBeweiswuerdigung : Wertung) : Ausgang :=
-  Ausgang.ausWertung (Wertung.oder unmittelbarEinflussAufRechtlicheBeurteilung aenderungDerBeweiswuerdigung)
+def neueTatsacheGeeignet530 (unmittelbarEinflussAufRechtlicheBeurteilung aenderungDerBeweiswuerdigung rechtssatzGiltHeute : Wertung) :
+    Ausgang :=
+  Ausgang.ausWertung
+    (Wertung.und (Wertung.oder unmittelbarEinflussAufRechtlicheBeurteilung aenderungDerBeweiswuerdigung) rechtssatzGiltHeute)
 
 /-- Ein nachträglich beigebrachtes ärztliches Gutachten ist keine neue Tatsache, wenn sein Thema im Hauptprozess bereits bekannt war (OGH RS0044834): `ausgeschlossen`, wenn es so ist; sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 530 Abs 1 Z 7. -/
@@ -345,7 +344,9 @@ theorem abs2abs3_529_beispiele :
 
 theorem richter529_beispiele :
     richterNurAbgelehnt529 true = .ausgeschlossen ∧ richterNurAbgelehnt529 false = .nichtGeregelt ∧
-    postulationsunfaehigkeit529 true = .ausgeschlossen ∧ postulationsunfaehigkeit529 false = .nichtGeregelt := by decide
+    postulationsunfaehigkeit529 true .ja = .ausgeschlossen ∧ postulationsunfaehigkeit529 true .nein = .nichtGeregelt ∧
+    postulationsunfaehigkeit529 true .offen = .offen ∧ postulationsunfaehigkeit529 false .ja = .nichtGeregelt ∧
+    postulationsunfaehigkeit529 false .offen = .nichtGeregelt := by decide
 
 theorem prozessfaehigkeit529_beispiele :
     pruefungDerProzessfaehigkeit529 .prozessgericht = .besteht ∧ pruefungDerProzessfaehigkeit529 .pflegschaftsgericht = .ausgeschlossen := by decide
@@ -382,15 +383,19 @@ theorem verschulden530_beispiele :
     ohneVerschuldenMoeglich530 false false false .nein .ja = .ausgeschlossen ∧
     ohneVerschuldenMoeglich530 false false false .ja .nein = .ausgeschlossen ∧
     ohneVerschuldenMoeglich530 false false false .offen .ja = .offen ∧
-    beweislastOhneVerschulden530 true = .besteht ∧ beweislastOhneVerschulden530 false = .nichtGeregelt := by decide
+    beweislastOhneVerschulden530 true .ja = .besteht ∧ beweislastOhneVerschulden530 true .nein = .nichtGeregelt ∧
+    beweislastOhneVerschulden530 true .offen = .offen ∧ beweislastOhneVerschulden530 false .ja = .nichtGeregelt ∧
+    beweislastOhneVerschulden530 false .offen = .nichtGeregelt := by decide
 
 theorem zurueckweisung530_beispiele :
     zurueckweisungWegenVerschuldens530 .nein .nein = .ausgeschlossen ∧ zurueckweisungWegenVerschuldens530 .ja .nein = .nichtGeregelt ∧
     zurueckweisungWegenVerschuldens530 .nein .ja = .nichtGeregelt ∧ zurueckweisungWegenVerschuldens530 .offen .nein = .offen := by decide
 
 theorem tatsache530_beispiele :
-    neueTatsacheGeeignet530 .ja .nein = .besteht ∧ neueTatsacheGeeignet530 .nein .ja = .besteht ∧
-    neueTatsacheGeeignet530 .nein .nein = .nichtGeregelt ∧ neueTatsacheGeeignet530 .offen .nein = .offen ∧
+    neueTatsacheGeeignet530 .ja .nein .ja = .besteht ∧ neueTatsacheGeeignet530 .nein .ja .ja = .besteht ∧
+    neueTatsacheGeeignet530 .nein .nein .ja = .nichtGeregelt ∧ neueTatsacheGeeignet530 .offen .nein .ja = .offen ∧
+    neueTatsacheGeeignet530 .ja .nein .nein = .nichtGeregelt ∧ neueTatsacheGeeignet530 .ja .nein .offen = .offen ∧
+    neueTatsacheGeeignet530 .nein .nein .offen = .nichtGeregelt ∧
     gutachtenAlsNeueTatsache530 true = .ausgeschlossen ∧ gutachtenAlsNeueTatsache530 false = .nichtGeregelt ∧
     gutachtenUnrichtigkeitAlsGrund530 true = .ausgeschlossen ∧ gutachtenUnrichtigkeitAlsGrund530 false = .nichtGeregelt := by decide
 

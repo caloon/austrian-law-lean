@@ -73,8 +73,8 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 505 (56 T
 * § 506, OGH **RS0109506** (`ECLI:AT:OGH0002:1998:RS0109506`, 4Ob73/98h; 4Ob91/98f; 4Ob121/98t; 2026-09-29): »Fehlt einem fristgebundenen Schriftsatz ein Inhaltserfordernis im Sinn des § 84 Abs 3 ZPO, dann ist - auch im Verfahren außer Streitsachen - ein Verbesserungsverfahren einzuleiten; das gilt nach § 474 Abs 2 Satz 2 ZPO auch für das Fehlen des Rechtsmittelantrages.« Einordnung: Fehlt einem fristgebundenen Schriftsatz ein Inhaltserfordernis, ist ein Verbesserungsverfahren einzuleiten, auch beim fehlenden Rechtsmittelantrag (§ 474 Abs 2 Satz 2); das Verbesserungsverfahren ist nicht modelliert.
 * § 506, OGH **RS0041911** (`ECLI:AT:OGH0002:1975:RS0041911`, 1Ob318/75; 7Ob544/76; 4Ob56/76; 2026-07-31): »Sind die Rechtsmittelgründe nicht getrennt ausgeführt schadet dies nicht, soweit sich die Zugehörigkeit der Ausführungen zu dem einen oder anderen Rechtsmittelgrund erkennen lässt.« Einordnung: Nicht getrennte Rechtsmittelgründe schaden nicht, soweit die Zugehörigkeit erkennbar ist; wie RS0041761, nicht eigens abgebildet.
 * § 506, OGH **RS0043644** (`ECLI:AT:OGH0002:1992:RS0043644`, 5Ob140/92; 4Ob2128/96m; 10ObS1003/96; 2026-07-14): »Hat das Rekursgericht das Vorliegen einer erheblichen Rechtsfrage im Sinne des § 528 Abs 1 ZPO verneint und deshalb die Unzulässigkeit des ordentlichen Revisionsrekurses ausgesprochen, so sind im außerordentlichen Rechtsmittel gesondert die Gründe anzugeben, warum dennoch der Revisionsrekurs für zulässig erachtet wird (so schon 5 Ob 1027/91, 5 Ob 1028/91).« Einordnung: Für den Revisionsrekurs gilt dasselbe wie für die außerordentliche Revision: gesonderte Gründe der Zulässigkeit; im Modul `Revisionsrekurs526` modelliert.
-* § 506, OGH **RS0043605** (`ECLI:AT:OGH0002:1969:RS0043605`, 1Ob187/69; 1Ob206/69; 4Ob27/80; 2026-06-30): »Hat es der Revisionswerber unterlassen, darzulegen, aus welchen Gründen die rechtliche Beurteilung der Sache unrichtig erscheint, ist damit die Rechtsrüge, die sich auf die bloße und nicht weiter ausgeführte Behauptung beschränkt, das Berufungsgericht habe die Sache rechtlich unrichtig beurteilt, nicht gesetzmäßig ausgeführt (ZBl 1824/279).« Einordnung: Die bloße Behauptung, das Berufungsgericht habe die Sache rechtlich unrichtig beurteilt, ist keine gesetzmäßig ausgeführte Rechtsrüge; modelliert in `rechtsruegeDargelegt`.
-* § 506, OGH **RS0043603** (`ECLI:AT:OGH0002:1987:RS0043603`, 10ObS102/87; 10ObS266/88; 7Ob32/00g; 2026-06-24): »Die Rechtsrüge ist nicht dem Gesetz gemäß ausgeführt, wenn nicht dargelegt wird, aus welchen Gründen - ausgehend vom von den Vorinstanzen festgestellten Sachverhalt - die rechtliche Beurteilung der Sache durch das Berufungsgericht unrichtig erscheint (§ 2 Abs 1 ASGG).« Einordnung: Die Rechtsrüge muss ausgehend vom festgestellten Sachverhalt darlegen, warum die rechtliche Beurteilung unrichtig sei; modelliert in `rechtsruegeDargelegt`.
+* § 506, OGH **RS0043605** (`ECLI:AT:OGH0002:1969:RS0043605`, 1Ob187/69; 1Ob206/69; 4Ob27/80; 2026-06-30): »Hat es der Revisionswerber unterlassen, darzulegen, aus welchen Gründen die rechtliche Beurteilung der Sache unrichtig erscheint, ist damit die Rechtsrüge, die sich auf die bloße und nicht weiter ausgeführte Behauptung beschränkt, das Berufungsgericht habe die Sache rechtlich unrichtig beurteilt, nicht gesetzmäßig ausgeführt (ZBl 1824/279).« Einordnung: Die bloße Behauptung, das Berufungsgericht habe die Sache rechtlich unrichtig beurteilt, ist keine gesetzmäßig ausgeführte Rechtsrüge; modelliert in `Revisionserhebung505.rechtsruegeDargelegt`.
+* § 506, OGH **RS0043603** (`ECLI:AT:OGH0002:1987:RS0043603`, 10ObS102/87; 10ObS266/88; 7Ob32/00g; 2026-06-24): »Die Rechtsrüge ist nicht dem Gesetz gemäß ausgeführt, wenn nicht dargelegt wird, aus welchen Gründen - ausgehend vom von den Vorinstanzen festgestellten Sachverhalt - die rechtliche Beurteilung der Sache durch das Berufungsgericht unrichtig erscheint (§ 2 Abs 1 ASGG).« Einordnung: Die Rechtsrüge muss ausgehend vom festgestellten Sachverhalt darlegen, warum die rechtliche Beurteilung unrichtig sei; modelliert in `Revisionserhebung505.rechtsruegeDargelegt`.
 * § 506, OGH **RS0043624** (`ECLI:AT:OGH0002:1955:RS0043624`, 1Ob579/55 (1Ob580/55); 1Ob156/72; 7Ob601/81; 2026-06-23): »Für die Prüfung des Umfanges der Anfechtung kommt dem Revisionsantrag und den Revisionsgründen auch dann Bedeutung zu, wenn in der Revision zwar eine Anfechtungserklärung enthalten ist, diese aber mit Revisionsantrag und Revisionsgründen nicht im Einklang steht.« Einordnung: Für den Umfang der Anfechtung sind Revisionsantrag und Revisionsgründe auch bei Widerspruch zur Anfechtungserklärung bedeutsam; Auslegung im Einzelfall, nicht modelliert (Wertung `anfechtungsumfang`).
 * § 507, OGH **RS0043690** (`ECLI:AT:OGH0002:1984:RS0043690`, 1Ob1509/84; 3Ob1517/84; 7Ob1515/86; 2026-10-07): »Eine vor Zustellung der Mitteilung nach § 508a Abs 2 Satz 1 ZPO erstattete Beantwortung ist auch dann nicht zu honorieren, wenn die außerordentliche Revision aus einem anderen Grund als dem Mangel der Voraussetzungen des § 502 Abs 4 Z 1 ZPO zurückgewiesen wird.« Einordnung: Beantwortung vor der Mitteilung nach § 508a Abs 2 ist auch bei Zurückweisung aus anderem Grund nicht zu honorieren; Kostenfrage, nicht modelliert.
 * § 507, OGH **RS0006957** (`ECLI:AT:OGH0002:1976:RS0006957`, 7Ob609/76; 6Ob726/76; 6Ob711/78; 2026-06-25): »Der Rechtssatz, dass ein Rechtsmittel bis zur sicheren Widerlegung von Zweifeln die Vermutung der Rechtzeitigkeit für sich habe (EvBl 1974/30 ua), kann nicht auf Fälle angewendet werden, in denen bereits eine öffentliche Urkunde vorliegt (hier: RS; vgl hiezu Fasching III 364), die zunächst vollen Beweis macht. In solchen Fällen muss der Rechtsmittelwerber den Gegenbeweis führen.« Einordnung: Die Vermutung der Rechtzeitigkeit gilt nicht, wenn eine öffentliche Urkunde vorliegt; modelliert für die Berufung in `Berufungsbeantwortung468.vermutungDerRechtzeitigkeit`, hier derselbe Maßstab, nicht eigens abgebildet.
@@ -107,7 +107,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 505 (56 T
 
 **Rechtsprechung:** OGH RS0041838: »Nach Lehre (Fasching 3.Bd 691, 4.Bd 7 und 348) und Rechtsprechung (SZ 25/298 ua) kann die Erhebung eines unzulässigen Rechtsmittels den Eintritt der Rechtskraft und damit auch der Rechtskraftwirkung nicht hindern.«
 
-**Modell:** `hemmungNachWortlaut` knüpft die Hemmung nur an die Rechtzeitigkeit; `hemmungNachRechtsprechung` verlangt zusätzlich, dass das Rechtsmittel zulässig ist (Eingabe `zulaessig` als Wertung). Der Satz `hemmung_wortlaut_und_rechtsprechung` zeigt den Unterschied: Bei einem rechtzeitigen, aber unzulässigen Rechtsmittel hemmt der Wortlaut, die Rechtsprechung nicht.
+**Modell:** `hemmungNachWortlaut` knüpft die Hemmung von Rechtskraft und Vollstreckbarkeit nur an die Rechtzeitigkeit (Abs 3); die Vollstreckbarkeit bei außerordentlicher Revision ist davon unabhängig immer `ausgeschlossen`, weil Abs 4 Satz 2 die Rechtzeitigkeit nicht nennt (Satz `ao_vollstreckbarkeit_unabhaengig_von_rechtzeitigkeit`); `hemmungNachRechtsprechung` verlangt zusätzlich, dass das Rechtsmittel zulässig ist (Eingabe `zulaessig` als Wertung). Der Satz `hemmung_wortlaut_und_rechtsprechung` zeigt den Unterschied: Bei einem rechtzeitigen, aber unzulässigen Rechtsmittel hemmt der Wortlaut, die Rechtsprechung nicht.
 
 ### Erstgerichtliche Zurückweisung der außerordentlichen Revision
 **Art:** Gerichte
@@ -116,7 +116,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 505 (56 T
 
 **Rechtsprechung:** Landesgericht RFE0000038: »Auch nach der WGN 1997 ist eine trotz absoluten Unzulässigkeitsausspruches nach § 500 Abs 2 Z 2 (§ 502 Abs 2) ZPO erhobene außerordentliche Revision nicht vom Erstgericht nach § 507 Abs 1 ZPO zurückzuweisen, sondern von diesem gemäß § 507b Abs 3 ZPO dem OGH sofort und unmittelbar zur Entscheidung vozulegen.«
 
-**Modell:** `zurueckweisungDurchErstgericht507` folgt dem Wortlaut für ordentliche Revision und Antrag; `zurueckweisungAoRevisionDurchErstgericht` führt die Entscheidung des Landesgerichts (`ausgeschlossen`). Ob andere Gerichte oder der Oberste Gerichtshof dem folgen, ist nicht abgefragt; der Satz `aoRevision_wortlaut_und_landesgericht` zeigt den Unterschied.
+**Modell:** `zurueckweisungDurchErstgericht507` folgt dem Wortlaut für ordentliche Revision und Antrag; `zurueckweisungAoRevisionDurchErstgericht` führt die Entscheidung des Landesgerichts (`ausgeschlossen`). Ob andere Gerichte oder der Oberste Gerichtshof dem folgen, ist nicht abgefragt; der Satz `aoRevision_wortlaut_und_landesgericht` zeigt den Unterschied. Der Gegenstand der Vorprüfung (ordentliche Revision oder verbundener Antrag) ändert das Ergebnis von `zurueckweisungDurchErstgericht507` nicht, weil Abs 1 für beide dasselbe anordnet (Satz `zurueckweisung507_gegenstand_unerheblich`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -130,7 +130,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 505 (56 T
 Das Modul `Revisionserhebung505` bildet §§ 505 bis 507b in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
 * **Erhebung und Frist (`erhebung505_beispiele`, `anmeldung505_beispiele`, `revisionsfrist505_beispiele`, `revisionsfrist_verfahrenshilfe`, `revisionsfrist_verlaengerung_unerheblich`, `revisionsfrist_wie_beantwortungsfrist`):** Die Revision wird durch Schriftsatz beim Erstgericht erhoben, eine Anmeldung braucht es nicht; die Frist beträgt 28 Tage, fällt das Ende auf einen freien Tag, rückt es (Feiertags-Beispiele 2026), eine Verlängerung ist unerheblich (bewiesen), ein Verfahrenshilfeantrag verschiebt den Beginn wie in § 464 Abs 3.
-* **Hemmung und außerordentliche Revision (`hemmung505_beispiele`, `hemmung_wortlaut_und_rechtsprechung`, `aoRevision505_beispiele`, `aoRevision_nur_mit_ausnahme`):** Die rechtzeitige ordentliche Revision hemmt Rechtskraft und Vollstreckbarkeit, die außerordentliche nur die Rechtskraft; eine außerordentliche Revision ist nur bei Ausspruch ‚nicht zulässig‘ vorgesehen und nur in Streitigkeiten des § 502 Abs 5 oder über 30 000 Euro.
+* **Hemmung und außerordentliche Revision (`hemmung505_beispiele`, `hemmung_wortlaut_und_rechtsprechung`, `aoRevision505_beispiele`, `aoRevision_nur_mit_ausnahme`):** Die rechtzeitige ordentliche Revision hemmt Rechtskraft und Vollstreckbarkeit, die außerordentliche nur die Rechtskraft (die Vollstreckbarkeit hemmt sie auch bei verspäteter Erhebung nicht, `ao_vollstreckbarkeit_unabhaengig_von_rechtzeitigkeit`); eine außerordentliche Revision ist nur bei Ausspruch ‚nicht zulässig‘ vorgesehen und nur in Streitigkeiten des § 502 Abs 5 oder über 30 000 Euro.
 * **Revisionsschrift (`revisionsschrift506_beispiele`, `revisionsschrift_fehlende_unterschrift`, `rechtsruege506_beispiele`, `zulassungsbeschwerde506_beispiele`):** Fehlt die Unterschrift eines Rechtsanwalts, ist die Schrift mangelhaft, auch wenn alles Übrige `offen` ist; die Zulassungsgründe sind nur bei der außerordentlichen Revision gefordert.
 * **Vorprüfung und Beantwortung (`zurueckweisung507_beispiele`, `aoRevision_wortlaut_und_landesgericht`, `zustellung507_beispiele`, `einwendung507_beispiele`, `beantwortung507_beispiele`, `neuesVorbringen507_beispiele`, `verstaendigung507_beispiele`, `protokoll507_beispiele`):** Das Erstgericht weist verspätete und aus anderem Grund als § 502 Abs 1 unzulässige Revisionen zurück; Einwendungen gehören in die Beantwortung; neue Tatsachen des Revisionsgegners zählen nur, wenn sie in der Beantwortung stehen.
 * **Revisionsbeantwortung (`beantwortungsfrist507a_beispiele`, `beginn507a_beispiele`, `beantwortung507a_beispiele`, `gericht507a_beispiele`, `beantwortung507a_verspaetet_beispiele`):** Die Frist beträgt vier Wochen ab dem Anlass nach Abs 2 (ordentlich: Zustellung der Revisionsschrift, mit Antrag: Mitteilung des Berufungsgerichts, außerordentlich: Mitteilung des Revisionsgerichts); eine verspätete Beantwortung ist nicht zu beachten.
@@ -149,7 +149,8 @@ Das Modul `Revisionserhebung505` bildet §§ 505 bis 507b in Definitionen und S�
 
 Im ersten Lauf überlebten vier echte Lücken: die Grenze der Einbringung bei unentschiedenem Antrag (`<` statt `≤`), die Beantwortung am Tag des Fristbeginns (`≤` statt `<`), die Verneinung des Falls des § 508 Abs 1 in `vorlageNachRechtsprechung507b` und ein Feld der vollständigen Revisionsschrift (`vollstaendigeRevisionsschrift`, nur bei außerordentlicher Revision mit Z 3 und Abs 2 geprüft). Der Satz `grenzfaelle505_beispiele` tötet alle vier.
 
-Sätze ohne brechenden Mutanten (anmeldung505_beispiele, revisionsfrist_verlaengerung_unerheblich, revisionsschrift_fehlende_unterschrift, rechtsruege506_beispiele, zustellung507_beispiele, einwendung507_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: anmeldungErforderlich, revisionsfristBeginn, rechtsruegeDargelegt, zustellungDerRevisionsschriftZuVerfuegen, einwendungMoeglich, beginntMitAnlass. Dafür 11 Handmutanten (Ausgang-Literale und Hilfsfunktionen wie bei § 502, bei `revisionsfristBeginn`, `beginntMitAnlass` und `rechtsruegeDargelegt` die Weiterleitung ersetzt): alle gültig und getötet.
+Sätze ohne brechenden Mutanten (anmeldung505_beispiele, revisionsfrist_verlaengerung_unerheblich, revisionsschrift_fehlende_unterschrift, rechtsruege506_beispiele, zustellung507_beispiele, einwendung507_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: anmeldungErforderlich, revisionsfristBeginn, rechtsruegeDargelegt, zustellungDerRevisionsschriftZuVerfuegen, einwendungMoeglich, beginntMitAnlass. Dafür 11 Handmutanten (Ausgang-Literale und Hilfsfunktionen wie bei § 502, bei `revisionsfristBeginn`, `beginntMitAnlass` und `Revisionserhebung505.rechtsruegeDargelegt` die Weiterleitung ersetzt): alle gültig und getötet.
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def hemmungNachWortlaut --def ausserordentlicheRevisionErhebbar --def zurueckweisungDurchErstgericht507`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Vollstreckbarkeit bei außerordentlicher Revision unabhängig von der Rechtzeitigkeit `ausgeschlossen`, `grenzeRevisionZulassung` statt des Literals, Satz zur Unerheblichkeit des Gegenstands): 14 Mutanten, 13 gültig, 11 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig (vertauschte Operanden der kommutativen `Wertung.oder`). Handmutanten (alle gültig und getötet): `hemmungNachWortlaut` mit `.nichtGeregelt` statt `.ausgeschlossen` bei der Vollstreckbarkeit, mit immer `.besteht` bei der Rechtskraft und mit der früheren Fassung (Vollstreckbarkeit nur bei Rechtzeitigkeit); `ausserordentlicheRevisionErhebbar` mit `≤` statt `<` und mit `Ausgang.ausWertung` statt `notwendigeBedingung`; `zurueckweisungDurchErstgericht507` mit einem Parameter `_g`, der das Ergebnis ändert (bricht `zurueckweisung507_gegenstand_unerheblich`).
 
 ## Nicht modelliert
 
@@ -167,7 +168,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 open AustrianLawLean.ZPO.Berufungsbeantwortung468 (Antrag464 beantwortungsfristBeginn)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (Streitigkeit502 ausnahmeAbs5 notwendigeBedingung keineAusnahme)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (Streitigkeit502 ausnahmeAbs5 notwendigeBedingung keineAusnahme grenzeRevisionZulassung)
 
 /-- Die Art der Revision (für §§ 505 bis 507b): die ordentliche Revision (das Berufungsgericht hat sie für zulässig erklärt), der Antrag nach § 508 Abs 1 verbunden mit der ordentlichen Revision und die außerordentliche Revision (§ 505 Abs 4). -/
 inductive Revisionsart505 where
@@ -235,16 +236,14 @@ structure Hemmung505 where
   vollstreckbarkeit : Ausgang
   deriving DecidableEq, Repr
 
-/-- **§ 505 Abs 3 (Wortlaut) und Abs 4 Satz 2:** Durch die rechtzeitige Erhebung einer ordentlichen Revision oder eines Antrags nach § 508 Abs 1 verbunden mit einer ordentlichen Revision wird der Eintritt der Rechtskraft und Vollstreckbarkeit im Umfang der Revisionsanträge gehemmt (beides `besteht`); die Erhebung einer außerordentlichen Revision hemmt nicht den Eintritt der Vollstreckbarkeit (`ausgeschlossen`), sondern nur den der Rechtskraft (`besteht`). Eine verspätete Revision hemmt nach dem Wortlaut nicht (Abs 3 sagt ‚rechtzeitig‘: ‚nicht geregelt‘).
+/-- **§ 505 Abs 3 (Wortlaut) und Abs 4 Satz 2:** Durch die rechtzeitige Erhebung einer ordentlichen Revision oder eines Antrags nach § 508 Abs 1 verbunden mit einer ordentlichen Revision wird der Eintritt der Rechtskraft und Vollstreckbarkeit im Umfang der Revisionsanträge gehemmt (beides `besteht`); die Erhebung einer außerordentlichen Revision hemmt nicht den Eintritt der Vollstreckbarkeit (`ausgeschlossen`), und zwar unabhängig von der Rechtzeitigkeit (Satz 2 nennt sie nicht), sondern nur den der Rechtskraft (`besteht`, bei rechtzeitiger Erhebung nach Abs 3). Eine verspätete Revision hemmt die Rechtskraft nach dem Wortlaut nicht (Abs 3 sagt ‚rechtzeitig‘: ‚nicht geregelt‘).
     * @key p505/abs3
     * @key p505/abs4/satz2 -/
 def hemmungNachWortlaut (art : Revisionsart505) (rechtzeitig : Bool) : Hemmung505 :=
-  if rechtzeitig then
-    match art with
-    | .ordentlich => ⟨.besteht, .besteht⟩
-    | .ordentlichMitAntrag508 => ⟨.besteht, .besteht⟩
-    | .ausserordentlich => ⟨.besteht, .ausgeschlossen⟩
-  else ⟨.nichtGeregelt, .nichtGeregelt⟩
+  match art with
+  | .ordentlich => if rechtzeitig then ⟨.besteht, .besteht⟩ else ⟨.nichtGeregelt, .nichtGeregelt⟩
+  | .ordentlichMitAntrag508 => if rechtzeitig then ⟨.besteht, .besteht⟩ else ⟨.nichtGeregelt, .nichtGeregelt⟩
+  | .ausserordentlich => ⟨if rechtzeitig then .besteht else .nichtGeregelt, .ausgeschlossen⟩
 
 /-- Die Hemmung nach der Rechtsprechung (OGH RS0041838): Ein unzulässiges Rechtsmittel kann den Eintritt der Rechtskraft nicht hindern; ist es unzulässig (`nein`), hemmt es nicht (beide `ausgeschlossen`); ist die Zulässigkeit offen, bleibt die Hemmung offen (beide `offen`), soweit der Wortlaut sie anordnet; sonst gilt der Wortlaut.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 505 Abs 3. -/
@@ -260,7 +259,7 @@ def hemmungNachRechtsprechung (art : Revisionsart505) (rechtzeitig : Bool) (zula
     * @key p505/abs4/satz1 -/
 def ausserordentlicheRevisionErhebbar (fuerNichtZulaessigErklaert : Bool) (entscheidungsgegenstand : Nat) (s : Streitigkeit502) : Ausgang :=
   if fuerNichtZulaessigErklaert then
-    notwendigeBedingung (Wertung.oder (ausnahmeAbs5 s) (if 3000000 < entscheidungsgegenstand then .ja else .nein))
+    notwendigeBedingung (Wertung.oder (ausnahmeAbs5 s) (if grenzeRevisionZulassung < entscheidungsgegenstand then .ja else .nein))
   else .nichtGeregelt
 
 /-! ## Revisionsschrift (§ 506) -/
@@ -332,7 +331,7 @@ inductive Gegenstand507 where
   | antragNach508VerbundenMitOrdentlicherRevision
   deriving DecidableEq, Repr
 
-/-- **§ 507 Abs 1:** Das Prozessgericht erster Instanz hat Revisionen zurückzuweisen, die verspätet oder aus einem anderen Grund als dem nach § 502 Abs 1 unzulässig sind; dasselbe gilt für Anträge nach § 508 Abs 1, die mit einer ordentlichen Revision verbunden sind: `besteht` (Pflicht), wenn einer der beiden Gründe feststeht, auch bei offener Wertung des anderen; `nichtGeregelt`, wenn keiner feststeht; ist die Unzulässigkeit allein auf § 502 Abs 1 gestützt, regelt Abs 1 nichts.
+/-- **§ 507 Abs 1:** Das Prozessgericht erster Instanz hat Revisionen zurückzuweisen, die verspätet oder aus einem anderen Grund als dem nach § 502 Abs 1 unzulässig sind; dasselbe gilt für Anträge nach § 508 Abs 1, die mit einer ordentlichen Revision verbunden sind: `besteht` (Pflicht), wenn einer der beiden Gründe feststeht, auch bei offener Wertung des anderen; `nichtGeregelt`, wenn keiner feststeht; ist die Unzulässigkeit allein auf § 502 Abs 1 gestützt, regelt Abs 1 nichts. Der Gegenstand (`_g`: ordentliche Revision oder Antrag nach § 508 Abs 1 verbunden mit ihr) ist unerheblich, weil Abs 1 für beide dasselbe anordnet (Satz `zurueckweisung507_gegenstand_unerheblich`).
     * @key p507/abs1 -/
 def zurueckweisungDurchErstgericht507 (_g : Gegenstand507) (verspaetet unzulaessigAusAnderemGrund : Wertung) : Ausgang :=
   Ausgang.ausWertung (Wertung.oder verspaetet unzulaessigAusAnderemGrund)
@@ -534,7 +533,16 @@ theorem hemmung505_beispiele :
     hemmungNachWortlaut .ordentlich true = ⟨.besteht, .besteht⟩ ∧
     hemmungNachWortlaut .ordentlichMitAntrag508 true = ⟨.besteht, .besteht⟩ ∧
     hemmungNachWortlaut .ausserordentlich true = ⟨.besteht, .ausgeschlossen⟩ ∧
-    hemmungNachWortlaut .ordentlich false = ⟨.nichtGeregelt, .nichtGeregelt⟩ := by decide
+    hemmungNachWortlaut .ordentlich false = ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
+    hemmungNachWortlaut .ordentlichMitAntrag508 false = ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
+    hemmungNachWortlaut .ausserordentlich false = ⟨.nichtGeregelt, .ausgeschlossen⟩ := by decide
+
+/-- Abs 4 Satz 2 nennt die Rechtzeitigkeit nicht: Die Erhebung einer außerordentlichen Revision hemmt den Eintritt der Vollstreckbarkeit in keinem Fall (auch nicht bei verspäteter Erhebung); die Rechtskraft hemmt sie nur bei rechtzeitiger Erhebung (Abs 3). -/
+theorem ao_vollstreckbarkeit_unabhaengig_von_rechtzeitigkeit :
+    (hemmungNachWortlaut .ausserordentlich true).vollstreckbarkeit = .ausgeschlossen ∧
+    (hemmungNachWortlaut .ausserordentlich false).vollstreckbarkeit = .ausgeschlossen ∧
+    (hemmungNachWortlaut .ausserordentlich true).rechtskraft = .besteht ∧
+    (hemmungNachWortlaut .ausserordentlich false).rechtskraft = .nichtGeregelt := by decide
 
 /-- Wortlaut und Rechtsprechung: Ein rechtzeitiges, aber unzulässiges Rechtsmittel hemmt nach dem Wortlaut (Abs 3 knüpft nur an die Rechtzeitigkeit), nach RS0041838 nicht; bei offener Zulässigkeit bleibt die Hemmung offen. -/
 theorem hemmung_wortlaut_und_rechtsprechung :
@@ -588,6 +596,10 @@ theorem rechtsruege506_beispiele :
 theorem zulassungsbeschwerde506_beispiele :
     zulassungsbeschwerdePruefbar true = .ausgeschlossen ∧ zulassungsbeschwerdePruefbar false = .nichtGeregelt ∧
     zulassungsgrundBeruecksichtigt false = .ausgeschlossen ∧ zulassungsgrundBeruecksichtigt true = .nichtGeregelt := by decide
+
+/-- Abs 1 ordnet für die ordentliche Revision und für den mit ihr verbundenen Antrag nach § 508 Abs 1 dasselbe an: Der Gegenstand ändert das Ergebnis nicht. -/
+theorem zurueckweisung507_gegenstand_unerheblich (g g' : Gegenstand507) (v u : Wertung) :
+    zurueckweisungDurchErstgericht507 g v u = zurueckweisungDurchErstgericht507 g' v u := rfl
 
 theorem zurueckweisung507_beispiele :
     zurueckweisungDurchErstgericht507 .ordentlicheRevision .ja .nein = .besteht ∧

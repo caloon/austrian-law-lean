@@ -85,7 +85,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 508 (42 T
 * § 509, OGH **RS0122288** (`ECLI:AT:OGH0002:2007:RS0122288`, 2Ob258/05p; 2Ob77/07y; 3Ob45/11f; 2022-06-30): »§ 526 Abs 1 ZPO steht der Anberaumung (auch) einer Rekursverhandlung anders als nach der Rechtslage vor der ZVN 1983 nicht entgegen. Bedarf es einer Erörterung bestimmter Grundlagen für die Beurteilung einer durch den Eintritt einer gerichtsbekannten Tatsache erst nach Einbringung der Rekurse aufgeworfenen Frage nach dem Vorliegen eines Prozesshindernisses, auf das noch in dritter Instanz von Amts wegen Bedacht zu nehmen wäre, so kann es dem Obersten Gerichtshof nicht verwehrt sein, analog § 509 Abs 2 ZPO und in insofern teleologischer Reduktion des § 526 Abs 1 ZPO eine mündliche Rekursverhandlung durchzuführen, um den Parteien vollständiges rechtliches Gehör zu gewähren und ferner zu klären, ob eine Sacherledigung der erhobenen Rekurse - allenfalls auch durch Erlassung eines Urteils in der Sache selbst wie sonst im Revisionsverfahren - überhaupt in Betracht kommt.« Einordnung: Im Rekursverfahren steht § 526 Abs 1 einer Rekursverhandlung analog § 509 Abs 2 nicht entgegen; betrifft den Revisionsrekurs, im Modul `Revisionsrekurs526` behandelt.
 * § 509, OGH **RS0041857** (`ECLI:AT:OGH0002:1992:RS0041857`, 7Ob519/92; 7Ob597/92; 10ObS165/95; 2020-11-25): »In aus verfassungsrechtlichen Erwägungen gebotener Anwendung des § 509 Abs 3 ZPO auch auf das Rechtsmittelverfahren vor den Rekursgerichten muss den Parteien zur Wahrung des rechtlichen Gehörs Gelegenheit gegeben werden, zu den Ergebnissen der Erhebungen oder Beweisaufnahmen Stellung zu nehmen. Falls sie nicht zur einer Vernehmung geladen werden, sind ihnen die Ergebnisse der Erhebungen zur Kenntnis zu bringen und ihnen eine Frist zur Stellungnahme zu setzen (SSV - NF 4/151; SSV - NF 3/77 = JBl 1990, 335).« Einordnung: § 509 Abs 3 gilt auch im Rekursverfahren, den Parteien ist Gelegenheit zur Stellungnahme zu geben; betrifft den Revisionsrekurs, im Modul `Revisionsrekurs526` behandelt.
 * § 509, OGH **RS0037167** (`ECLI:AT:OGH0002:1979:RS0037167`, 5Ob717/78; 5Ob666/78; 1Ob518/84; 1998-08-24): »Die Anwendung der Ausnahmebestimmung des § 163 Abs 3 ZPO hat zur Voraussetzung, daß eine mündliche Verhandlung bereits vor dem Eintritt der Unterbrechung geschlossen worden ist. Mangels Vorliegens der im § 163 Abs 3 ZPO, geregelten Ausnahme bewirkt die Unterbrechung die Unzulässigkeit einer bloß einleitenden, auf die Sachentscheidung gerichteten Gerichtstätigkeit, wie die Abstandnahme von der Anordnung einer Verhandlung vor dem Rechtsmittelgericht.« Einordnung: Eine Unterbrechung des Verfahrens macht die Anordnung einer Verhandlung vor dem Rechtsmittelgericht unzulässig; Folge der Unterbrechung, nicht modelliert.
-* § 510, OGH **RS0035572** (`ECLI:AT:OGH0002:1955:RS0035572`, Prä290/55; 1Ob156/56; 3Ob443/56 (3Ob444/56); 2026-06-16): »Prozesshindernisse können in höherer Instanz auch von Amts wegen nicht mehr wahrgenommen werden, wenn eine noch bindende Entscheidung über das Prozesshindernis entgegensteht.« Einordnung: Prozesshindernisse können in höherer Instanz auch von Amts wegen nicht mehr wahrgenommen werden, wenn eine noch bindende Entscheidung entgegensteht; modelliert als Einschränkung des Abs 2 in `zurueckverweisungBeiNichtigkeit510`.
+* § 510, OGH **RS0035572** (`ECLI:AT:OGH0002:1955:RS0035572`, Prä290/55; 1Ob156/56; 3Ob443/56 (3Ob444/56); 2026-06-16): »Prozesshindernisse können in höherer Instanz auch von Amts wegen nicht mehr wahrgenommen werden, wenn eine noch bindende Entscheidung über das Prozesshindernis entgegensteht.« Einordnung: Prozesshindernisse können in höherer Instanz auch von Amts wegen nicht mehr wahrgenommen werden, wenn eine noch bindende Entscheidung entgegensteht; modelliert als Einschränkung des Abs 2 in `zurueckverweisungBeiNichtigkeit510`. Alter: nur Entscheidungen von 1955 und 1956; Geltung heute nicht geprüft (Eingabe `rechtssatzGiltHeute`).
 * § 510, OGH **RS0124588** (`ECLI:AT:OGH0002:2009:RS0124588`, 1Ob1/09t; 9Ob48/09p; 1Ob8/10y; 2026-04-23): »Müsste der Oberste Gerichtshof infolge Abänderung der Entscheidung in der Hauptsache gemäß § 50 Abs 1 Satz 1 ZPO auch über die Verfahrenskosten erster und zweiter Instanz entscheiden, kann er in sinngemäßer Anwendung des § 510 Abs 1 letzter Satz ZPO die Kostenentscheidung des Berufungsgerichts aufheben und diesem eine neuerliche Kostenentscheidung auftragen, wenn dafür eingehende Berechnungen notwendig sind (hier: langes Verfahren, sieben Prozessbeteiligte, wiederholte Klageeinschränkungen, Teilabweisung).« Einordnung: Die Kostenentscheidung kann in sinngemäßer Anwendung des Abs 1 letzter Satz aufgehoben werden, wenn eingehende Berechnungen notwendig sind; modelliert in `aufhebungWegenBerechnungen510` (Analogie).
 * § 510, OGH **RS0043691** (`ECLI:AT:OGH0002:1991:RS0043691`, 1Ob637/90; 8Ob585/92; 1Ob519/94; 2025-10-23): »Die Regelung des letzten Satzes des § 510 Abs 3 ZPO gilt kraft Größenschlusses auch für die Zurückweisung eines von der zweiten Instanz wegen einer - in Wahrheit nicht vorliegenden - erheblichen Rechtsfrage zugelassenen Rekurses gegen einen Aufhebungsbeschluss im Berufungsverfahren nach § 519 Abs 2 ZPO.« Einordnung: Abs 3 letzter Satz gilt kraft Größenschlusses auch für die Zurückweisung eines Rekurses gegen einen Aufhebungsbeschluss nach § 519 Abs 2; modelliert in `begruendung510` (Analogie).
 * § 510, OGH **RS0130825** (`ECLI:AT:OGH0002:2016:RS0130825`, 4Ob116/16m; 4Ob9/19f; 5Ob78/22i; 2022-12-21): »In der begründungslosen Zurückweisung eines Rechtsmittels mangels erheblicher Rechtsfrage liegt nicht unter allen Umständen eine (inhaltliche) "Billigung" der angefochtenen Entscheidung. Eine solche - wie auch jede begründete - Zurückweisung bringt vielmehr lediglich zum Ausdruck, dass der zweiten Instanz keine aufgrund eines außerordentlichen Rechtsmittels aufzugreifende Fehlbeurteilung unterlief bzw eine solche im Rechtsmittel nicht aufgezeigt wurde.« Einordnung: Eine begründungslose Zurückweisung mangels erheblicher Rechtsfrage ist nicht unter allen Umständen eine inhaltliche Billigung; Bedeutung der Zurückweisung, nicht modelliert.
@@ -105,7 +105,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 508 (42 T
 * § 511, OGH **RS0041854** (`ECLI:AT:OGH0002:1981:RS0041854`, 7Ob788/81; 1Ob574/84; 3Ob115/95; 2023-09-20): »Die Begründungspflicht des Berufungsgerichtes findet ihre teleologisch bestimmte Grenze in der Bindung an die Rechtsansicht des OGH gemäß § 511 Abs 1 ZPO. Daher keine Nichtigkeit durch bloßen Hinweis auf diese Bindung. Ausdrückliche Ablehnung von 5 Ob 140/75.« Einordnung: Die Begründungspflicht des Berufungsgerichts endet an der Bindung; keine Nichtigkeit durch bloßen Hinweis auf die Bindung; Folge für die Begründung des Berufungsgerichts, nicht modelliert.
 * § 511, OGH **RS0042168** (`ECLI:AT:OGH0002:1966:RS0042168`, 6Ob287/65; 2Ob394/67; 5Ob16/70; 2022-05-18): »Die dritte Instanz ist an die Rechtsansicht eines unbekämpft gebliebenen Aufhebungsbeschlusses der zweiten Instanz nicht gebunden (Rkv 32/58 = EvBl 1958/291 und die dort zitierte Rechtsprechung).« Einordnung: Die dritte Instanz ist an die Rechtsansicht eines unbekämpften Aufhebungsbeschlusses der zweiten Instanz nicht gebunden; modelliert in `bindungNach511` (Spannung „Ergänzung“).
 * § 511, OGH **RS0043723** (`ECLI:AT:OGH0002:1976:RS0043723`, 5Ob548/76; 5Ob628/77; 6Ob666/78; 2018-12-20): »Die Bindung des OGH an die in seinem Aufhebungsbeschluss geäußerte Rechtsansicht fällt weg, wenn eine Änderung des zu beurteilenden Sachverhaltes oder der Rechtslage - auch im Falle einer zwischenzeitlichen Änderung der Rechtsprechung des OGH durch die Entscheidung eines verstärkten Senates eingetreten ist.« Einordnung: Die Bindung fällt bei Änderung des Sachverhalts oder der Rechtslage weg; modelliert in `bindungNach511` (Eingabe `aenderungDesSachverhalts`).
-* § 512, OGH **RS0043756** (`ECLI:AT:OGH0002:1957:RS0043756`, 2Ob346/57; 5Ob207/66 (5Ob208/66); 5Ob222/67; 2024-07-24): »Die Parteien können das Verhängen einer Mutwillensstrafe nach § 512 ZPO nicht beantragen.« Einordnung: Die Parteien können die Verhängung einer Mutwillensstrafe nicht beantragen; modelliert in `parteiantragAufMutwillensstrafe`.
+* § 512, OGH **RS0043756** (`ECLI:AT:OGH0002:1957:RS0043756`, 2Ob346/57; 5Ob207/66 (5Ob208/66); 5Ob222/67; 2024-07-24): »Die Parteien können das Verhängen einer Mutwillensstrafe nach § 512 ZPO nicht beantragen.« Einordnung: Die Parteien können die Verhängung einer Mutwillensstrafe nicht beantragen; modelliert in `parteiantragAufMutwillensstrafe`. Alter: Entscheidungen von 1957 bis 1967; Geltung heute nicht geprüft (Eingabe `rechtssatzGiltHeute`).
 * § 512, OGH **RS0043755** (`ECLI:AT:OGH0002:1956:RS0043755`, 2N21/56; 3Ob114/95; 6Ob43/05z; 2012-06-22): »Eine gemäß §§ 512, 528 Abs 2 ZPO verhängte Mutwillensstrafe kann nicht vom OGH im Gnadenwege erlassen werden.« Einordnung: Eine nach §§ 512, 528 Abs 2 verhängte Mutwillensstrafe kann der Oberste Gerichtshof nicht im Gnadenweg erlassen; modelliert in `erlassImGnadenweg512`.
 * § 512, OGH **RS0063940** (`ECLI:AT:OGH0002:1995:RS0063940`, 8ObA285/95; 1995-08-18): »Im Verfahren über Arbeitsrechtssachen besteht wegen einiger Verfahrensbesonderheiten unsoweniger ein Bedürfnis nach einer Sanktion im Sinne des § 512 ZPO, da das Gesetz zusätzliche Handhabung bietet, eine rasche Entscheidung zu gewährleisten. Für die Anwendung der Bestimmung des § 512 ZPO bleibt somit umsoweniger Raum. (§ 48 ASGG).« Einordnung: In Arbeitsrechtssachen bleibt wegen der Verfahrensbesonderheiten umso weniger Raum für § 512 (Entscheidung von 1995 als jüngster Nachweis); Wertung ohne Maßstab, nicht modelliert.
 * § 512, OGH **RS0040774** (`ECLI:AT:OGH0002:1978:RS0040774`, 7Ob720/78; 7Ob581/80; 7Ob611/88; 1990-03-13): »Verhängung einer Mutwillensstrafe wegen rechtsmißbräuchlicher Anfechtung eines Anerkenntnisurteils.« Einordnung: Mutwillensstrafe wegen rechtsmissbräuchlicher Anfechtung eines Anerkenntnisurteils (Entscheidung von 1990 als jüngster Nachweis); Einzelfall zur Wertung ‚mutwillig‘, nicht modelliert.
@@ -113,9 +113,9 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 508 (42 T
 * § 512, OGH **RS0043754** (`ECLI:AT:OGH0002:1953:RS0043754`, 2Ob387/53; 3Ob596/84; 1985-01-30): »Frivole Revisionserhebung ist mit einer Mutwillensstrafe zu ahnden.« Einordnung: Frivole Revisionserhebung ist mit einer Mutwillensstrafe zu ahnden (Entscheidung von 1985 als jüngster Nachweis); entspricht der Pflicht des § 512 in `mutwillensstrafeZuVerhaengen`.
 * § 512, OGH **RS0037350** (`ECLI:AT:OGH0002:1955:RS0037350`, 1Ob480/55; 1955-08-03): »Die Annahme, eine sorgfältig begründete Entscheidung des Patentgerichtshofes könnte zu einer Amtshaftung führen, ist so abwegig, daß die Revision als mutwillig bezeichnet werden muß.« Einordnung: Eine Revision, die in einem abwegigen Amtshaftungsgedanken gründet, ist mutwillig (Entscheidung von 1955 als jüngster Nachweis); Einzelfall, nicht modelliert.
 * § 513, OGH **RS0104364** (`ECLI:AT:OGH0002:1996:RS0104364`, 1Ob2155/96k; 8ObA218/99p; 10ObS276/01p; 2026-10-22): »Nach Entscheidung und Abgabe des Aktes an die Kanzlei ist die Zurückziehung des Rechtsmittels nicht mehr zulässig.« Einordnung: Nach Entscheidung und Abgabe des Aktes an die Kanzlei ist die Zurückziehung des Rechtsmittels nicht mehr zulässig; modelliert in `zurueckziehungDerRevision`.
-* § 513, OGH **RS0042029** (`ECLI:AT:OGH0002:1954:RS0042029`, 3Ob553/54; 8Ob564/77; 10ObS250/01i; 2026-10-22): »Eine nach Entscheidung des OGH und Hinausgabe der Entscheidung erklärte Rechtsmittelzurückziehung ist gegenstandslos.« Einordnung: Eine nach Hinausgabe der Entscheidung erklärte Zurückziehung ist gegenstandslos; modelliert in `zurueckziehungDerRevision`.
+* § 513, OGH **RS0042029** (`ECLI:AT:OGH0002:1954:RS0042029`, 3Ob553/54; 8Ob564/77; 10ObS250/01i; 2026-10-22): »Eine nach Entscheidung des OGH und Hinausgabe der Entscheidung erklärte Rechtsmittelzurückziehung ist gegenstandslos.« Einordnung: Eine nach Hinausgabe der Entscheidung erklärte Zurückziehung ist gegenstandslos; modelliert in `zurueckziehungDerRevision`. Alter: Entscheidungen von 1954 bis 2001; Geltung in der heutigen Fassung nicht geprüft.
 * § 513, OGH **RS0041994** (`ECLI:AT:OGH0002:1991:RS0041994`, 5Ob507/91; 2Ob116/97s; 9ObA165/99a; 2026-09-29): »Auch noch im Revisionsverfahren können die Parteien Ruhen des Verfahrens vereinbaren, wodurch eine Sachentscheidung des OGH für die Dauer des Ruhens des Verfahrens entfällt.« Einordnung: Auch im Revisionsverfahren können die Parteien das Ruhen vereinbaren; Ruhen des Verfahrens, nicht modelliert.
-* § 513, OGH **RS0042041** (`ECLI:AT:OGH0002:1959:RS0042041`, 2Ob468/58; 1Ob217/70; 4Ob558/83; 2026-07-14): »Rechtsmittelverzicht und Rechtsmittelzurücknahme sind Prozesshandlungen und müssen dem Gericht gegenüber ausdrücklich erklärt werden. - Überweist der Beklagte den ihm vom Urteil zur Zahlung auferlegten Betrag an den Kläger, so kann sein Verhalten weder als Rechtsmittelverzicht noch als Zurücknahme des von ihm bereits erhobenen Rechtsmittels gewertet werden.« Einordnung: Zurücknahme und Verzicht sind Prozesshandlungen und müssen dem Gericht gegenüber ausdrücklich erklärt werden; modelliert in `zurueckziehungDerRevision`.
+* § 513, OGH **RS0042041** (`ECLI:AT:OGH0002:1959:RS0042041`, 2Ob468/58; 1Ob217/70; 4Ob558/83; 2026-07-14): »Rechtsmittelverzicht und Rechtsmittelzurücknahme sind Prozesshandlungen und müssen dem Gericht gegenüber ausdrücklich erklärt werden. - Überweist der Beklagte den ihm vom Urteil zur Zahlung auferlegten Betrag an den Kläger, so kann sein Verhalten weder als Rechtsmittelverzicht noch als Zurücknahme des von ihm bereits erhobenen Rechtsmittels gewertet werden.« Einordnung: Zurücknahme und Verzicht sind Prozesshandlungen und müssen dem Gericht gegenüber ausdrücklich erklärt werden; modelliert in `zurueckziehungDerRevision`. Alter: Entscheidungen von 1958 bis 1983; Geltung in der heutigen Fassung nicht geprüft.
 * § 513, OGH **RS0135434** (`ECLI:AT:OGH0002:2013:RS0135434`, 8Ob92/12f; 4Ob208/24b; 5Ob86/26x; 2026-07-14): »Über die aus der Zurückziehung einer Revision nach § 484 Abs 3 iVm § 513 ZPO resultierende Kostenersatzpflicht des Rechtsmittelwerbers ist nicht von Amts wegen zu entscheiden. Voraussetzung für einen Kostenersatzanspruch ist ein darauf gerichteter, fristgebundener Antrag des Rechtsmittelgegners. Auch Kosten, die der Höhe nach bereits in der Rechtsmittelbeantwortung verzeichnet wurden, sind in diesem Fall nur über gesonderten Antrag zuzusprechen, zumal die Zurückziehung eines Rechtsmittels häufig eine abschließende außergerichtliche Einigung der Parteien zugrunde liegt.« Einordnung: Der Kostenersatz nach Zurückziehung der Revision verlangt einen fristgebundenen Antrag des Gegners; modelliert in `kostenersatzNachZurueckziehung`.
 * § 513, OGH **RS0118330** (`ECLI:AT:OGH0002:2003:RS0118330`, 8ObS204/02m; 10Ob17/07h; 3Ob43/08g; 2026-07-14): »Die für die Zurücknahme der Berufung geltenden Grundsätze sind auch für die Zurücknahme von Revisionen anzuwenden.« Einordnung: Die für die Zurücknahme der Berufung geltenden Grundsätze gelten auch für die Revision; durch `berufungsvorschriftenAnwendbar513` abgedeckt.
 * § 513, OGH **RS0110466** (`ECLI:AT:OGH0002:1998:RS0110466`, 6Ob182/98b; 8Ob38/00x; 8Ob231/00d; 2026-06-30): »Auf die Zurücknahme eines Rekurses ist sowohl im Zivilprozess als auch im außerstreitigen Verfahren die Bestimmung über die Zurücknahme der Berufung (§ 484 ZPO) analog anzuwenden. Die Zurücknahme des Rekurses ist bedingungsfeindlich, unwiderruflich und bewirkt den sofortigen Eintritt der Rechtskraft.« Einordnung: Auf die Zurücknahme eines Rekurses ist § 484 analog anzuwenden, sie ist bedingungsfeindlich und unwiderruflich; betrifft den Rekurs, im Modul `Rekurs514` behandelt.
@@ -127,7 +127,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 508 (42 T
 ### Rechtsmittelausschluss gegen die Zurückweisung des Antrags
 **Art:** Einschränkung
 
-**Wortlaut:** § 508 Abs 4 Satz 2 ZPO (`NOR40106073`): „Gegen diesen Beschluss ist ein Rechtsmittel nicht zulässig.“
+**Wortlaut:** § 508 Abs 4 Satz 2 ZPO (`NOR40106073`): „Gegen diesen Beschluß ist ein Rechtsmittel nicht zulässig.“
 
 **Rechtsprechung:** OGH RS0112034: »ist anfechtbar und vom Rechtsmittelausschluss des § 508 Abs 4 ZPO nicht umfasst.« OGH RS0115271: »betrifft nur Entscheidungen des Gerichtes zweiter Instanz, mit denen das Berufungsgericht die Argumente des Antragstellers, es lägen doch erhebliche Rechtsfragen im Sinne des § 502 Abs 1 ZPO vor, prüft, sie aber nicht für stichhältig hält«. OGH RS0121195 (zum Revisionsrekurs, für die Revision nur übertragen): »Dem Rechtsmittelausschluss gemäß § 508 Abs 4 ZPO gilt nicht, wenn das Gericht zweiter Instanz den Antrag auf nachträgliche Zulassung des ordentlichen Revisionsrekurses mit der Begründung zurückgewiesen hat, dass § 508 Abs 4 letzter Satz ZPO (iVm § 528 Abs 2a ZPO) nicht anwendbar ist.«
 
@@ -176,7 +176,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 508 (42 T
 
 **Rechtsprechung:** OGH RS0035572: »Prozesshindernisse können in höherer Instanz auch von Amts wegen nicht mehr wahrgenommen werden, wenn eine noch bindende Entscheidung über das Prozesshindernis entgegensteht.«
 
-**Modell:** `zurueckverweisungBeiNichtigkeit510` ist `ausgeschlossen`, wenn eine noch bindende Entscheidung über das Hindernis besteht (Eingabe `bindendeEntscheidungSteht`); sonst gilt der Wortlaut. Der Rechtssatz spricht von Prozesshindernissen, die Nichtigkeit nach Abs 2 ist darunter einzuordnen (Annahme); der Satz `nichtigkeit510_bindende_entscheidung` zeigt den Unterschied.
+**Modell:** `zurueckverweisungBeiNichtigkeit510` ist `ausgeschlossen`, wenn eine noch bindende Entscheidung über das Hindernis besteht (Eingabe `bindendeEntscheidungSteht`) und der Rechtssatz gilt; sonst gilt der Wortlaut. Der Rechtssatz beruht nur auf Entscheidungen von 1955 und 1956; ob er heute gilt, ist die Eingabe `rechtssatzGiltHeute` (ohne Voreinstellung; `ja`: ausgeschlossen, `nein`: Wortlaut, `offen`: offen, wo der Wortlaut die Zurückverweisung anordnet). Der Rechtssatz spricht von Prozesshindernissen, die Nichtigkeit nach Abs 2 ist darunter einzuordnen (Annahme); die Sätze `nichtigkeit510_bindende_entscheidung` und `zurueckverweisung510_lesarten` zeigen den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -193,11 +193,11 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 508 (42 T
 
 Das Modul `Revisionsverfahren508` bildet §§ 508 bis 513 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Antrag (`antrag508_beispiele`, `antragsschriftsatz508_beispiele`, `antragsfrist508_beispiele`, `antragsfrist_wie_revisionsfrist`, `antrag_verlaengerung_unerheblich`, `antrag_protokoll_wie_revision`):** Der Antrag ist in Streitigkeiten über 5 000 und bis 30 000 Euro und in familienrechtlichen Streitigkeiten des § 502 Abs 4 bis 30 000 Euro nach einem Ausspruch ‚nicht zulässig‘ möglich, nicht in den Abs-5-Streitigkeiten; die Frist beträgt 28 Tage wie bei der Revision, ist nicht verlängerbar (bewiesen) und rückt bei freien Tagen (Feiertags-Beispiel 2026).
+* **Antrag (`antrag508_beispiele`, `antragsschriftsatz508_beispiele`, `antragsfrist508_beispiele`, `antragsfrist_wie_revisionsfrist`, `antrag_verlaengerung_unerheblich`, `antrag_protokoll_wie_revision`, `antrag508_grenze_abs4`, `antrag508_lesarten_abs5`):** Der Antrag ist in Streitigkeiten über 5 000 und bis 30 000 Euro und in familienrechtlichen Streitigkeiten des § 502 Abs 4 bis 30 000 Euro nach einem Ausspruch ‚nicht zulässig‘ möglich; für die Abs-5-Streitigkeiten hängt es an der Lesart des Verweises (Eingabe `verweisSchliesstAbs5Aus`); die Frist beträgt 28 Tage wie bei der Revision, ist nicht verlängerbar (bewiesen) und rückt bei freien Tagen (Feiertags-Beispiel 2026).
 * **Entscheidung des Berufungsgerichts (`beschluss508_beispiele`, `abs3_abs4_schliessen_sich_aus`, `zurueckweisung_unzulaessig508_beispiele`, `rechtsmittel508_lesarten`, `mitteilung508_beispiele`):** Stichhältig: Abänderung mit kurzer Begründung; nicht stichhältig: Zurückweisung ohne Begründung; Rechtsmittel nach dem Wortlaut nie, nach der Rechtsprechung nicht bei Zurückweisung wegen der Wertgrenze; die Mitteilung an den Revisionsgegner und die Verständigung des Erstgerichts folgen der Abänderung.
 * **Revisionsgericht (`bindung508a_beispiele`, `mitteilung508a_beispiele`, `beantwortung508a_lesarten`, `verstaendigung508a_beispiele`):** Das Revisionsgericht ist an den Ausspruch nicht gebunden, wohl an die Bewertung; bei der außerordentlichen Revision folgt die Mitteilung, wenn nicht schon bei der ersten Prüfung zurückzuweisen ist.
 * **Verfahren (`verfahren509_beispiele`, `verhandlung509_beispiele`, `erhebung509_beispiele`):** Regel ist die nicht öffentliche Sitzung ohne Verhandlung; die Verhandlung ist bei Erforderlichkeit möglich; Erhebungen zu den Gründen des § 503 Z 1 und 2 führt ein ersuchter Richter unter Zuziehung der Parteien.
-* **Sachentscheidung und Zurückverweisung (`sachentscheidung510_beispiele`, `erste_instanz_nur_bei_z2`, `berechnungen510_lesarten`, `nichtigkeit510_bindende_entscheidung`, `begruendung510_beispiele`, `begruendung510_lesarten`):** Regel ist die Sachentscheidung; bei Nichtigkeit nach § 477 Z 4 und 5 oder Mangel nach § 503 Z 2 mit neuer Verhandlung wird an das Berufungsgericht, bei offenbarem Bedarf einer Verhandlung in erster Instanz (nur bei Z 2) an die erste Instanz zurückverwiesen; die Begründung ist je nach Erledigung bis zum Entfall beschränkbar.
+* **Sachentscheidung und Zurückverweisung (`sachentscheidung510_beispiele`, `erste_instanz_nur_bei_z2`, `berechnungen510_lesarten`, `nichtigkeit510_bindende_entscheidung`, `zurueckverweisung510_lesarten`, `begruendung510_beispiele`, `begruendung510_lesarten`):** Regel ist die Sachentscheidung; bei Nichtigkeit nach § 477 Z 4 und 5 oder Mangel nach § 503 Z 2 mit neuer Verhandlung wird an das Berufungsgericht, bei offenbarem Bedarf einer Verhandlung in erster Instanz (nur bei Z 2) an die erste Instanz zurückverwiesen; die Begründung ist je nach Erledigung bis zum Entfall beschränkbar.
 * **Bindung (`bindung511_beispiele`, `bindung511_lesarten`, `bindung511_gleich_bei_wegfall`, `tagsatzung511_beispiele`, `verstoss511_beispiele`):** Die Bindung besteht nach dem Wortlaut unbedingt für das Gericht, an das zurückverwiesen wurde, nach der Rechtsprechung nur für die maßgebenden Ausführungen bei gleichem Sachverhalt; die Tagsatzung ist von Amts wegen anzuberaumen.
 * **Mutwillensstrafe und Verweisung (`mutwillensstrafe512_beispiele`, `partei512_beispiele`, `gnade512_beispiele`, `zurueckziehung513_beispiele`, `kosten513_beispiele`, `berufungsvorschriften513_beispiele`):** Bei Mutwillen oder Verzögerung ist auf die Strafe zu erkennen, höchstens 4 000 Euro; die Parteien können sie nicht beantragen; die Berufungsvorschriften gelten, soweit der Abschnitt nicht abweicht.
 
@@ -207,7 +207,8 @@ Das Modul `Revisionsverfahren508` bildet §§ 508 bis 513 in Definitionen und S�
 * Die Frist des Antrags nach § 508 Abs 2 ist eine Notfrist; sie rechnet wie die Revisionsfrist (`Bevollmaechtigte34.tagesfristEnde`, vier Wochen = 28 Tage, Verfahrenshilfe nach § 464 Abs 3); die Hemmung der Notfristen nach § 222 ist nicht eingerechnet.
 * Beträge in Cent (`Nat`): 5 000 Euro sind 500 000 Cent (`Verfahrensgang.grenzeRevision`), 30 000 Euro 3 000 000 Cent (`Revisionszulaessigkeit502.grenzeRevisionZulassung`).
 * Wertungen (‚stichhältig‘, ‚offenbar‘, ‚eingehende Berechnungen‘, ‚mutwillig‘, ‚maßgebend für die Aufhebung‘) sind Eingaben; Voreinstellungen gibt es nicht.
-* Die Ausnahme der Abs-5-Streitigkeiten beim Antrag (Abs 1 Satz 1 verweist auf Abs 3 des § 502, dessen Abs 5 die Abs 2 und 3 ausnimmt) ist Lesart des Verweises.
+* **Verweis auf § 502 Abs 3 in § 508 Abs 1 Satz 1:** Ob der Verweis die Streitigkeiten des § 502 Abs 5 (dessen Abs 5 sagt nur: ‚Die Abs 2 und 3 gelten nicht‘) vom Antrag ausnimmt, sagt der Text nicht. Das Modell führt es als Lesart (Eingabe `verweisSchliesstAbs5Aus` von `antragNach508Moeglich`, ohne Voreinstellung; `ja`: für Streitigkeiten des Abs 5 gibt es in der Gruppe des Abs 3 keinen Antrag, `nein`: der Antrag hängt nur am Betrag, `offen`: offen); der Satz `antrag508_lesarten_abs5` zeigt den Unterschied.
+* **Alte Rechtssätze:** RS0035572 (Entscheidungen von 1955 und 1956) und RS0043756 (1957 bis 1967) beruhen nur auf alten Entscheidungen; ihre Geltung heute ist nicht geprüft und die Eingabe `rechtssatzGiltHeute` ohne Voreinstellung (`zurueckverweisung510_lesarten`, `partei512_beispiele`). RS0042029 (Entscheidungen von 1954 bis 2001), RS0042041 (1958 bis 1983) und RS0104364 (1996 bis 2001) zu `zurueckziehungDerRevision`: Geltung in der heutigen Fassung nicht geprüft.
 
 ## Mutationstest
 
@@ -216,6 +217,7 @@ Das Modul `Revisionsverfahren508` bildet §§ 508 bis 513 in Definitionen und S�
 Im ersten Lauf überlebten echte Lücken: die Grenze 30 000 Euro beim Antrag in den Streitigkeiten des § 502 Abs 4 und zwei Verknüpfungen in `sachentscheidung510` (Aufhebungsgrund mit Verhandlung in erster Instanz, Rechtsfrage mit Prüfung oder Berechnung). Die Sätze `antrag508_grenze_abs4` und `sachentscheidung510_einzelgruende` töten sie; zwei weitere Überlebende ersetzten in der Musterlage `keinGrund510` ein `nein` durch `offen` und waren gleichwertig, weil `nein` in der Kleene-Verknüpfung ein `offen` verschluckt.
 
 Sätze ohne brechenden Mutanten (antrag_verlaengerung_unerheblich, beschluss508_beispiele, abs3_abs4_schliessen_sich_aus, zurueckweisung_unzulaessig508_beispiele, rechtsmittel508_lesarten, bindung511_lesarten, kosten513_beispiele, berufungsvorschriften513_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: abaenderungDesAusspruchs, zurueckweisungDesAntrags, begruendungspflicht508, zurueckweisungUnzulaessigenAntrags508, rechtsmittelGegenBeschluss508, verhandlungAnordenbar509, erhebungDurchErsuchtenRichter509, mutwillensstrafeBetragZulaessig, berufungsvorschriftenAnwendbar513, kostenersatzNachZurueckziehung. Dafür 26 Handmutanten (Ausgang-Literale, Hilfsfunktionen, bei `mutwillensstrafeBetragZulaessig` der Betrag, bei `kostenersatzNachZurueckziehung` die Bedingung): alle gültig und getötet.
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def antragNach508Moeglich --def zurueckverweisungBeiNichtigkeit510 --def parteiantragAufMutwillensstrafe --def zurueckziehungDerRevision`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Lesart `verweisSchliesstAbs5Aus`, Eingabe `rechtssatzGiltHeute` bei RS0035572 und RS0043756, Altersvermerk bei `zurueckziehungDerRevision`): 21 Mutanten, 20 gültig, 18 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig (vertauschte Operanden der kommutativen `Wertung.und`). Handmutanten (alle gültig und getötet): `antragNach508Moeglich` mit `ausnahmeAbs5 s` oder `verweisSchliesstAbs5Aus` allein und mit `Wertung.oder` statt `Wertung.und` (der Satz `antrag508_lesarten_abs5` tötet sie); `zurueckverweisungBeiNichtigkeit510` mit jedem der drei Fälle der Eingabe `rechtssatzGiltHeute` einzeln geändert und mit `.ausgeschlossen` statt Wortlaut ohne bindende Entscheidung; `parteiantragAufMutwillensstrafe` mit `Ausgang.ausWertung`, mit immer ‚nicht geregelt‘ und mit vertauschter Bedingung.
 
 ## Nicht modelliert
 
@@ -235,7 +237,7 @@ open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 open AustrianLawLean.ZPO.Berufungsbeantwortung468 (Antrag464)
 open AustrianLawLean.ZPO.Verfahrensgang (grenzeRevision)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (Streitigkeit502 ausnahmeAbs4 ausnahmeAbs5 keineAusnahme grenzeRevisionZulassung)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (Streitigkeit502 ausnahmeAbs4 ausnahmeAbs5 keineAusnahme grenzeRevisionZulassung ausschlussWenn)
 open AustrianLawLean.ZPO.Revisionserhebung505 (revisionRechtzeitig revisionsfristEnde ersatzDurchProtokollErklaerung)
 
 /-- Die Lesart bei einer Spannung zwischen Wortlaut und Rechtsprechung (siehe Spannungen): der Wortlaut des Gesetzes allein oder der Wortlaut mit den Rechtssätzen des Obersten Gerichtshofs. -/
@@ -246,13 +248,14 @@ inductive Lesart where
 
 /-! ## Antrag auf Abänderung des Ausspruchs (§ 508 Abs 1 und 2) -/
 
-/-- **§ 508 Abs 1 Satz 1:** Wird im Berufungsurteil nach § 500 Abs 2 Z 3 ausgesprochen, dass die ordentliche Revision nicht nach § 502 Abs 1 zulässig ist, kann eine Partei den Antrag auf Abänderung stellen, in Streitigkeiten mit einem Entscheidungsgegenstand über 5 000, aber nicht insgesamt über 30 000 Euro (§ 502 Abs 3, nicht in den Streitigkeiten des Abs 5) und in familienrechtlichen Streitigkeiten nach § 49 Abs 2 Z 1 und 2 JN bis 30 000 Euro (§ 502 Abs 4): `besteht`, wenn der Ausspruch ergangen ist und eine der beiden Gruppen vorliegt; sonst ‚nicht geregelt‘ (auch ohne Ausspruch); `offen`, wenn die Gruppe von einer offenen Wertung abhängt. Die Ausnahme der Abs-5-Streitigkeiten ist Lesart des Verweises (Annahme).
+/-- **§ 508 Abs 1 Satz 1:** Wird im Berufungsurteil nach § 500 Abs 2 Z 3 ausgesprochen, dass die ordentliche Revision nicht nach § 502 Abs 1 zulässig ist, kann eine Partei den Antrag auf Abänderung stellen, in Streitigkeiten mit einem Entscheidungsgegenstand über 5 000, aber nicht insgesamt über 30 000 Euro (§ 502 Abs 3, nicht in den Streitigkeiten des Abs 5) und in familienrechtlichen Streitigkeiten nach § 49 Abs 2 Z 1 und 2 JN bis 30 000 Euro (§ 502 Abs 4): `besteht`, wenn der Ausspruch ergangen ist und eine der beiden Gruppen vorliegt; sonst ‚nicht geregelt‘ (auch ohne Ausspruch); `offen`, wenn die Gruppe von einer offenen Wertung abhängt. Ob der Verweis auf § 502 Abs 3 die Streitigkeiten des Abs 5 ausnimmt, sagt der Text nicht (§ 502 Abs 5 sagt nur: ‚Die Abs 2 und 3 gelten nicht‘): Das ist die Lesart `verweisSchliesstAbs5Aus` (Eingabe ohne Voreinstellung): `ja`: In der Gruppe des Abs 3 gibt es für Streitigkeiten des Abs 5 keinen Antrag (‚nicht geregelt‘); `nein`: Abs 5 spielt für den Antrag keine Rolle, er hängt nur am Betrag (Satz `antrag508_lesarten_abs5`); `offen`: bleibt für eine Streitigkeit des Abs 5 `offen`.
     * @key p508/abs1/satz1 -/
-def antragNach508Moeglich (ausspruchNichtZulaessig : Bool) (entscheidungsgegenstand : Nat) (s : Streitigkeit502) : Ausgang :=
+def antragNach508Moeglich (ausspruchNichtZulaessig : Bool) (entscheidungsgegenstand : Nat) (s : Streitigkeit502)
+    (verweisSchliesstAbs5Aus : Wertung) : Ausgang :=
   if ausspruchNichtZulaessig then
     Ausgang.ausWertung
       (Wertung.oder
-        (Wertung.und (Wertung.nicht (ausnahmeAbs5 s))
+        (Wertung.und (Wertung.nicht (Wertung.und verweisSchliesstAbs5Aus (ausnahmeAbs5 s)))
           (if grenzeRevision < entscheidungsgegenstand ∧ entscheidungsgegenstand ≤ grenzeRevisionZulassung then .ja else .nein))
         (Wertung.und (ausnahmeAbs4 s) (if entscheidungsgegenstand ≤ grenzeRevisionZulassung then .ja else .nein)))
   else .nichtGeregelt
@@ -486,11 +489,18 @@ def sachentscheidung510 (lage : Lage510) : Ausgang :=
         (Wertung.oder (Wertung.und lage.aufhebungNach503Z2 lage.verhandlungErsterInstanzOffenbarNotwendig)
           (Wertung.und lage.erheblicheRechtsfrageGeloest lage.naeherePruefungOderBerechnungNotwendig))))
 
-/-- **§ 510 Abs 2 Satz 1 und 2:** Findet das Revisionsgericht das Urteil oder Verfahren wegen einer schon in erster Instanz unterlaufenen, von Amts wegen wahrzunehmenden Nichtigkeit aufzuheben, hat die Zurückverweisung der Sache an die erste Instanz zu erfolgen (§ 478 Abs 2 und 3): `besteht` (Pflicht), wenn die Nichtigkeit vorliegt (`ja`); sonst ‚nicht geregelt‘; `offen`, wenn es offen ist. Steht dem Hindernis eine noch bindende Entscheidung entgegen (OGH RS0035572), ist die Zurückverweisung `ausgeschlossen`.
+/-- **§ 510 Abs 2 Satz 1 und 2:** Findet das Revisionsgericht das Urteil oder Verfahren wegen einer schon in erster Instanz unterlaufenen, von Amts wegen wahrzunehmenden Nichtigkeit aufzuheben, hat die Zurückverweisung der Sache an die erste Instanz zu erfolgen (§ 478 Abs 2 und 3): `besteht` (Pflicht), wenn die Nichtigkeit vorliegt (`ja`); sonst ‚nicht geregelt‘; `offen`, wenn es offen ist. Steht dem Hindernis eine noch bindende Entscheidung entgegen, gilt nach OGH RS0035572 die Einschränkung. Alter: Der Rechtssatz beruht nur auf Entscheidungen aus den Jahren 1955 und 1956 (Prä290/55, 1Ob156/56, 3Ob443/56); ob er in der heutigen Fassung des § 510 gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: Bei bindender Entscheidung ist die Zurückverweisung `ausgeschlossen` (`ja`), folgt dem Wortlaut (`nein`) oder ist `offen`, wo der Wortlaut sie anordnen würde (`offen`); ohne bindende Entscheidung gilt der Wortlaut.
     * @key p510/abs2/satz1
     * @key p510/abs2/satz2 -/
-def zurueckverweisungBeiNichtigkeit510 (bindendeEntscheidungSteht : Bool) (nichtigkeitSchonInErsterInstanz : Wertung) : Ausgang :=
-  if bindendeEntscheidungSteht then .ausgeschlossen else Ausgang.ausWertung nichtigkeitSchonInErsterInstanz
+def zurueckverweisungBeiNichtigkeit510 (bindendeEntscheidungSteht : Bool) (nichtigkeitSchonInErsterInstanz rechtssatzGiltHeute : Wertung) :
+    Ausgang :=
+  let wortlaut := Ausgang.ausWertung nichtigkeitSchonInErsterInstanz
+  if bindendeEntscheidungSteht then
+    match rechtssatzGiltHeute with
+    | .ja => .ausgeschlossen
+    | .nein => wortlaut
+    | .offen => if wortlaut = .besteht then .offen else wortlaut
+  else wortlaut
 
 /-- Die Erledigungen, für die der Umfang der Begründung geregelt ist (§ 510 Abs 3). -/
 inductive Erledigung510 where
@@ -584,10 +594,10 @@ def mutwillensstrafeZuVerhaengen (mutwillig nurZurVerzoegerung : Wertung) : Ausg
 def mutwillensstrafeBetragZulaessig (betragCent : Nat) : Ausgang :=
   AustrianLawLean.ZPO.Strafen220.mutwillensstrafeZulaessig betragCent
 
-/-- Die Parteien können die Verhängung einer Mutwillensstrafe nicht beantragen (OGH RS0043756): Ein Antrag der Partei begründet keinen Anspruch (`ausgeschlossen`); die Verhängung von Amts wegen regelt der Rechtssatz nicht (‚nicht geregelt‘).
+/-- Die Parteien können die Verhängung einer Mutwillensstrafe nicht beantragen (OGH RS0043756). Alter: Der Rechtssatz beruht nur auf Entscheidungen aus den Jahren 1957 bis 1967 (2Ob346/57, 5Ob207/66, 5Ob222/67); ob er heute gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: Ein Antrag der Partei begründet keinen Anspruch (`ausgeschlossen`, `ja`), ‚nicht geregelt‘ (`nein`) oder `offen`; die Verhängung von Amts wegen regelt der Rechtssatz nicht (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 512. -/
-def parteiantragAufMutwillensstrafe (vonPartei : Bool) : Ausgang :=
-  if vonPartei then .ausgeschlossen else .nichtGeregelt
+def parteiantragAufMutwillensstrafe (vonPartei : Bool) (rechtssatzGiltHeute : Wertung) : Ausgang :=
+  if vonPartei then ausschlussWenn rechtssatzGiltHeute else .nichtGeregelt
 
 /-- Eine nach §§ 512, 528 Abs 2 verhängte Mutwillensstrafe kann der Oberste Gerichtshof nicht im Gnadenweg erlassen (OGH RS0043755): `ausgeschlossen`, wenn der Erlass vom Obersten Gerichtshof ausgeht und es um eine solche Strafe geht; sonst ‚nicht geregelt‘ (zu den Ordnungsstrafen siehe `Strafen220.gnadenweiserErlass`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 512. -/
@@ -601,7 +611,7 @@ def erlassImGnadenweg512 (durchOberstenGerichtshof mutwillensstrafeNach512Oder52
 def berufungsvorschriftenAnwendbar513 (abweichungImAbschnitt : Wertung) : Ausgang :=
   befugnis (Wertung.nicht abweichungImAbschnitt)
 
-/-- Die Zurückziehung der Revision nach den Grundsätzen für die Zurücknahme der Berufung (OGH RS0118330): Sie ist eine Prozesshandlung und muss dem Gericht gegenüber ausdrücklich erklärt werden (RS0042041, notwendig: sonst `ausgeschlossen`); nach Entscheidung und Abgabe des Aktes an die Kanzlei (Hinausgabe der Entscheidung) ist sie nicht mehr zulässig und gegenstandslos (RS0104364, RS0042029: `ausgeschlossen`); sonst folgt aus beidem allein nichts (‚nicht geregelt‘).
+/-- Die Zurückziehung der Revision nach den Grundsätzen für die Zurücknahme der Berufung (OGH RS0118330): Sie ist eine Prozesshandlung und muss dem Gericht gegenüber ausdrücklich erklärt werden (RS0042041, notwendig: sonst `ausgeschlossen`); nach Entscheidung und Abgabe des Aktes an die Kanzlei (Hinausgabe der Entscheidung) ist sie nicht mehr zulässig und gegenstandslos (RS0104364, RS0042029: `ausgeschlossen`); sonst folgt aus beidem allein nichts (‚nicht geregelt‘). Alter: RS0042029 beruht auf Entscheidungen aus den Jahren 1954 bis 2001, RS0042041 auf solchen von 1958 bis 1983, RS0104364 auf solchen von 1996 bis 2001; ob sie in der heutigen Fassung gelten, ist nicht geprüft.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 513 (mit § 484). -/
 def zurueckziehungDerRevision (ausdruecklichErklaert entscheidungHinausgegeben : Bool) : Ausgang :=
   if entscheidungHinausgegeben then .ausgeschlossen
@@ -617,15 +627,15 @@ def kostenersatzNachZurueckziehung (antragRechtzeitigGestellt : Wertung) : Ausga
 
 /-- Beispiele zum Antrag: im Bereich über 5 000 bis 30 000 Euro (500 000 bis 3 000 000 Cent) nach dem Ausspruch ‚nicht zulässig‘ möglich, an den Grenzen und ohne den Ausspruch nicht geregelt; in Abs-5-Streitigkeiten (Arbeitsrecht) nicht; familienrechtlich (Abs 4) bis 30 000 Euro; bei offener Streitigkeit offen. -/
 theorem antrag508_beispiele :
-    antragNach508Moeglich true 500001 keineAusnahme = .besteht ∧
-    antragNach508Moeglich true 500000 keineAusnahme = .nichtGeregelt ∧
-    antragNach508Moeglich true 3000000 keineAusnahme = .besteht ∧
-    antragNach508Moeglich true 3000001 keineAusnahme = .nichtGeregelt ∧
-    antragNach508Moeglich false 600000 keineAusnahme = .nichtGeregelt ∧
-    antragNach508Moeglich true 600000 { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } = .nichtGeregelt ∧
-    antragNach508Moeglich true 600000 { keineAusnahme with z4ArbeitsOderSozialrechtssache := .offen } = .offen ∧
-    antragNach508Moeglich true 100 { keineAusnahme with familienrechtlichZ1Z2 := .ja } = .besteht ∧
-    antragNach508Moeglich true 3000001 { keineAusnahme with familienrechtlichZ1Z2 := .ja } = .nichtGeregelt := by decide
+    antragNach508Moeglich true 500001 keineAusnahme .ja = .besteht ∧
+    antragNach508Moeglich true 500000 keineAusnahme .ja = .nichtGeregelt ∧
+    antragNach508Moeglich true 3000000 keineAusnahme .ja = .besteht ∧
+    antragNach508Moeglich true 3000001 keineAusnahme .ja = .nichtGeregelt ∧
+    antragNach508Moeglich false 600000 keineAusnahme .ja = .nichtGeregelt ∧
+    antragNach508Moeglich true 600000 { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } .ja = .nichtGeregelt ∧
+    antragNach508Moeglich true 600000 { keineAusnahme with z4ArbeitsOderSozialrechtssache := .offen } .ja = .offen ∧
+    antragNach508Moeglich true 100 { keineAusnahme with familienrechtlichZ1Z2 := .ja } .ja = .besteht ∧
+    antragNach508Moeglich true 3000001 { keineAusnahme with familienrechtlichZ1Z2 := .ja } .ja = .nichtGeregelt := by decide
 
 theorem antragsschriftsatz508_beispiele :
     antragsschriftsatzErfuellt .ja .ja = .besteht ∧ antragsschriftsatzErfuellt .nein .ja = .ausgeschlossen ∧
@@ -751,11 +761,21 @@ theorem berechnungen510_lesarten :
 
 /-- Wortlaut und Rechtsprechung: Bei einer bindenden Entscheidung über das Hindernis entfällt die Zurückverweisung nach Abs 2; sonst folgt sie der Nichtigkeit. -/
 theorem nichtigkeit510_bindende_entscheidung :
-    zurueckverweisungBeiNichtigkeit510 false .ja = .besteht ∧
-    zurueckverweisungBeiNichtigkeit510 true .ja = .ausgeschlossen ∧
-    zurueckverweisungBeiNichtigkeit510 false .nein = .nichtGeregelt ∧
-    zurueckverweisungBeiNichtigkeit510 false .offen = .offen ∧
-    zurueckverweisungBeiNichtigkeit510 true .offen = .ausgeschlossen := by decide
+    zurueckverweisungBeiNichtigkeit510 false .ja .ja = .besteht ∧
+    zurueckverweisungBeiNichtigkeit510 false .ja .nein = .besteht ∧
+    zurueckverweisungBeiNichtigkeit510 false .nein .ja = .nichtGeregelt ∧
+    zurueckverweisungBeiNichtigkeit510 false .offen .nein = .offen ∧
+    zurueckverweisungBeiNichtigkeit510 true .ja .ja = .ausgeschlossen ∧
+    zurueckverweisungBeiNichtigkeit510 true .offen .ja = .ausgeschlossen ∧
+    zurueckverweisungBeiNichtigkeit510 true .nein .ja = .ausgeschlossen := by decide
+
+/-- Die Lesarten zu RS0035572 (Entscheidungen von 1955 und 1956) unterscheiden sich bei einer bindenden Entscheidung über das Hindernis: Gilt der Rechtssatz noch (`ja`), ist die Zurückverweisung ausgeschlossen; gilt er nicht (`nein`), folgt sie dem Wortlaut (hier `besteht`); unentschieden bleibt sie offen. Ohne Nichtigkeit regelt der Wortlaut nichts, die offene Lesart ändert daran nichts. -/
+theorem zurueckverweisung510_lesarten :
+    zurueckverweisungBeiNichtigkeit510 true .ja .ja = .ausgeschlossen ∧
+    zurueckverweisungBeiNichtigkeit510 true .ja .nein = .besteht ∧
+    zurueckverweisungBeiNichtigkeit510 true .ja .offen = .offen ∧
+    zurueckverweisungBeiNichtigkeit510 true .nein .offen = .nichtGeregelt ∧
+    zurueckverweisungBeiNichtigkeit510 true .nein .nein = .nichtGeregelt := by decide
 
 theorem begruendung510_beispiele :
     begruendung510 .wortlaut .bestaetigungMitZutreffenderBegruendung = .hinweisAufBerufungsgerichtGenuegt ∧
@@ -809,7 +829,9 @@ theorem mutwillensstrafe512_beispiele :
     mutwillensstrafeBetragZulaessig 400000 = .besteht ∧ mutwillensstrafeBetragZulaessig 400001 = .ausgeschlossen := by decide
 
 theorem partei512_beispiele :
-    parteiantragAufMutwillensstrafe true = .ausgeschlossen ∧ parteiantragAufMutwillensstrafe false = .nichtGeregelt := by decide
+    parteiantragAufMutwillensstrafe true .ja = .ausgeschlossen ∧ parteiantragAufMutwillensstrafe true .nein = .nichtGeregelt ∧
+    parteiantragAufMutwillensstrafe true .offen = .offen ∧ parteiantragAufMutwillensstrafe false .ja = .nichtGeregelt ∧
+    parteiantragAufMutwillensstrafe false .nein = .nichtGeregelt ∧ parteiantragAufMutwillensstrafe false .offen = .nichtGeregelt := by decide
 
 theorem gnade512_beispiele :
     erlassImGnadenweg512 true true = .ausgeschlossen ∧ erlassImGnadenweg512 true false = .nichtGeregelt ∧
@@ -838,7 +860,17 @@ theorem sachentscheidung510_einzelgruende :
 
 /-- Grenze des Abänderungsantrags in den Streitigkeiten des § 502 Abs 4: Bei genau 30 000 Euro besteht der Antrag auch dann, wenn zugleich eine Streitigkeit des Abs 5 vorliegt (die Gruppe nach § 502 Abs 3 entfällt dann). -/
 theorem antrag508_grenze_abs4 :
-    antragNach508Moeglich true 3000000 { keineAusnahme with familienrechtlichZ1Z2 := .ja, z4ArbeitsOderSozialrechtssache := .ja } = .besteht ∧
-    antragNach508Moeglich true 3000001 { keineAusnahme with familienrechtlichZ1Z2 := .ja, z4ArbeitsOderSozialrechtssache := .ja } = .nichtGeregelt := by decide
+    antragNach508Moeglich true 3000000 { keineAusnahme with familienrechtlichZ1Z2 := .ja, z4ArbeitsOderSozialrechtssache := .ja } .ja = .besteht ∧
+    antragNach508Moeglich true 3000001 { keineAusnahme with familienrechtlichZ1Z2 := .ja, z4ArbeitsOderSozialrechtssache := .ja } .ja = .nichtGeregelt := by decide
+
+/-- Die Lesarten des Verweises auf § 502 Abs 3 unterscheiden sich bei einer Streitigkeit des Abs 5 (Arbeitsrechtssache, 6 000 Euro): Schließt der Verweis Abs 5 aus (`ja`), ist beim Antrag nichts geregelt; sonst (`nein`) besteht er nach dem Betrag; unentschieden bleibt er offen. Ohne Streitigkeit des Abs 5 gibt es keinen Unterschied (die Lesart bleibt ohne Wirkung); eine Streitigkeit des Abs 4 bleibt von der Lesart unberührt. -/
+theorem antrag508_lesarten_abs5 :
+    antragNach508Moeglich true 600000 { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } .ja = .nichtGeregelt ∧
+    antragNach508Moeglich true 600000 { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } .nein = .besteht ∧
+    antragNach508Moeglich true 600000 { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } .offen = .offen ∧
+    antragNach508Moeglich true 600000 keineAusnahme .ja = .besteht ∧ antragNach508Moeglich true 600000 keineAusnahme .nein = .besteht ∧
+    antragNach508Moeglich true 600000 keineAusnahme .offen = .besteht ∧
+    antragNach508Moeglich true 3000001 { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } .nein = .nichtGeregelt ∧
+    antragNach508Moeglich true 100 { keineAusnahme with familienrechtlichZ1Z2 := .ja } .nein = .besteht := by decide
 
 end AustrianLawLean.ZPO.Revisionsverfahren508

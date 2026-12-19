@@ -105,7 +105,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 526 (134 
 
 **Rechtsprechung:** OGH RS0111093: »Hat das Rekursgericht den Beschluss der ersten Instanz mit einer "Maßgabe" bestätigt, dann kann darin eine Abänderung des angefochtenen Beschlusses liegen; dient aber die Neufassung des Spruches nur der Verdeutlichung der Entscheidung des Erstgerichtes, ohne dessen Rechtskraftwirkung zu berühren, dann liegt eine echte Bestätigung vor.«
 
-**Modell:** Der Wortlaut sagt nicht, ob eine Bestätigung mit Maßgabe ‚zur Gänze bestätigt‘ ist. `bestaetigungMitMassgabe528` mit `Lesart.wortlaut` lässt das offen; mit `Lesart.rechtsprechung` entscheidet die Wertung, ob die Maßgabe nur der Verdeutlichung dient (dann liegt eine Bestätigung vor). Der Satz `massgabe528_lesarten` zeigt den Unterschied. Das Ergebnis ist die Eingabe `zurGaenzeBestaetigt` der Lage des Revisionsrekurses.
+**Modell:** Der Wortlaut sagt nicht, ob eine Bestätigung mit Maßgabe ‚zur Gänze bestätigt‘ ist. `bestaetigungMitMassgabe528` mit `Revisionsverfahren508.Lesart.wortlaut` lässt das offen; mit `Revisionsverfahren508.Lesart.rechtsprechung` entscheidet die Wertung, ob die Maßgabe nur der Verdeutlichung dient (dann liegt eine Bestätigung vor). Der Satz `massgabe528_lesarten` zeigt den Unterschied. Das Ergebnis ist die Eingabe `zurGaenzeBestaetigt` der Lage des Revisionsrekurses.
 
 ### Aufhebungsbeschluss des Rekursgerichts: „echte“ Aufhebung (§ 527 Abs 2 Satz 1)
 **Art:** Einschränkung
@@ -114,7 +114,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 526 (134 
 
 **Rechtsprechung:** OGH RS0007218: »Diese Regelung gilt nur für "echte" Aufhebungsbeschlüsse, nicht aber für solche Beschlüsse, die zwar nach dem Wortlaut ihres Spruches aufheben, ihrem Sinn und ihrer Funktion nach aber eine Abänderung bedeuten.«
 
-**Modell:** `rekursGegenAufhebung527` mit `Lesart.wortlaut` wendet die Regel auf jede Aufhebung mit Auftrag zur neuerlichen Entscheidung an; mit `Lesart.rechtsprechung` nur auf „echte“ Aufhebungsbeschlüsse (Eingabe `echterAufhebungsbeschluss`), bei einer in Wahrheit abändernden Entscheidung gilt Satz 1 nicht. Der Satz `aufhebung527_lesarten` zeigt den Unterschied.
+**Modell:** `rekursGegenAufhebung527` mit `Revisionsverfahren508.Lesart.wortlaut` wendet die Regel auf jede Aufhebung mit Auftrag zur neuerlichen Entscheidung an; mit `Revisionsverfahren508.Lesart.rechtsprechung` nur auf „echte“ Aufhebungsbeschlüsse (Eingabe `echterAufhebungsbeschluss`), bei einer in Wahrheit abändernden Entscheidung gilt Satz 1 nicht. Der Satz `aufhebung527_lesarten` zeigt den Unterschied.
 
 ### Unterbrechung des Rechtsmittelverfahrens bei Parteiantrag (§ 528b Abs 2)
 **Art:** Ergänzung
@@ -123,14 +123,14 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 526 (134 
 
 **Rechtsprechung:** OGH RS0142753: »Wenn eine Partei aus Anlass eines rechtzeitigen und zulässigen Rechtsmittels eine Gesetzesbeschwerde erhebt und das Rechtsmittelgericht durch eine entsprechende Mitteilung des Verfassungsgerichtshofs Kenntnis davon hat, hat dieses das Rechtsmittelverfahren – funktionell als Erstgericht – zu unterbrechen.« OGH RS0131361 (Ausschnitt): »In einem solchen Fall kann der Oberste Gerichtshof das Revisions‑ oder Revisionsrekursverfahren unterbrechen.«
 
-**Modell:** § 528b sagt über eine Unterbrechung des Rechtsmittelverfahrens nichts; die Rechtssätze stützen sie auf das VfGG, dessen Text dieses Modul nicht abbildet. `unterbrechungspflicht528b` und `unterbrechungsbefugnis528b` ergeben mit `Lesart.wortlaut` ‚nicht geregelt‘ und mit `Lesart.rechtsprechung` die Pflicht (RS0142753, außer bei gleichzeitigem Antrag nach RS0131020) und die Befugnis bei verspäteter Mitteilung (RS0131361). Der Satz `unterbrechung528b_lesarten` zeigt den Unterschied.
+**Modell:** § 528b sagt über eine Unterbrechung des Rechtsmittelverfahrens nichts; die Rechtssätze stützen sie auf das VfGG, dessen Text dieses Modul nicht abbildet. `unterbrechungspflicht528b` und `unterbrechungsbefugnis528b` ergeben mit `Revisionsverfahren508.Lesart.wortlaut` ‚nicht geregelt‘ und mit `Revisionsverfahren508.Lesart.rechtsprechung` die Pflicht (RS0142753, außer bei gleichzeitigem Antrag nach RS0131020) und die Befugnis bei verspäteter Mitteilung (RS0131361). Der Satz `unterbrechung528b_lesarten` zeigt den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Nothwendig scheinende Erhebungen‘ (§ 526 Abs 1 Satz 2):** Was dem Gericht notwendig scheint, ist eine Wertung der Eingabe.
 * **‚Sofort‘ (§ 526 Abs 2 Satz 1) und ‚unverzüglich‘ (§ 528b Abs 2 Satz 2, Abs 3):** Der Text nennt keine Frist; das Modell bildet nur die Pflicht, nicht den Zeitpunkt ab.
 * **‚Mutwillig oder nur zur Verzögerung‘ (§ 528 Abs 4):** Beides sind Wertungen der Eingabe (`Revisionsverfahren508.mutwillensstrafeZuVerhaengen`).
-* **‚Abs 2a sinngemäß‘ (§ 528 Abs 2a):** Der Antrag folgt § 508; was ‚sinngemäß‘ bei einem Revisionsrekurs ändert, sagt der Text nicht; das Modell übernimmt die Regel von `Revisionsverfahren508.antragNach508Moeglich` (Annahme).
+* **‚Abs 2a sinngemäß‘ (§ 528 Abs 2a):** Der Antrag folgt § 508; was ‚sinngemäß‘ bei einem Revisionsrekurs ändert, sagt der Text nicht; das Modell übernimmt die Regel von `Revisionsverfahren508.antragNach508Moeglich` (Annahme), einschließlich der offenen Lesart des Verweises auf § 502 Abs 3 und 5 (Eingabe `verweisSchliesstAbs5Aus` von `antragNachAbs2a528`, ohne Voreinstellung; Satz `antrag528_lesarten_abs5` und in Modul 508 `antrag508_lesarten_abs5`).
 
 ## Befunde
 
@@ -159,6 +159,7 @@ Das Werkzeug fand keinen Mutanten für `bindungAnErheblicheRechtsfrage526` (kons
 Sätze ohne brechenden Mutanten (bindung526_unerheblich, bindung526_beispiele, sachentscheidung526_beispiele, abs1_528_beispiele, teilbestaetigung528_lesarten, gegenstand528_beispiele, aufhebungMitAusspruch527_beispiele, begruendung528a_lesarten, berechnungen528a_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: erhebungenVeranlassen526, bindungAnErheblicheRechtsfrage526, nichtigkeitImRekursverfahren526, sachentscheidungDurchObersteGerichtshof526, revisionsrekursZ1_528, revisionsrekursZ1a_528, bestaetigenderTeilAnfechtbar528, revisionsrekursZ3bis5_528, antragNachAbs2a528, ausserordentlicherRevisionsrekurs528, begruendungBeiRekursentscheidung528a, aufhebungWegenBerechnungen528a, unterbrechungspflicht528b. Dafür 29 Handmutanten (Ausgang-Literale, Hilfsfunktionen, bei den Weiterleitungen an § 502, § 505, § 508 und § 510 das Argument: die Wertgrenze, den Ausspruch oder die Lesart ersetzt): alle gültig und nach den zwei Nachträgen getötet.
 
 Definitionen ohne Killer: `revisionsrekursNachAbs1_528` und `rekursGegenAufhebungMitAusspruch527`: Der einzige Mutant vertauscht die Operanden von `Wertung.und` in der Weiterleitung an `Revisionszulaessigkeit502.revisionNachAbs1`, gleichwertig; die Hilfsfunktion selbst ist in `Revisionszulaessigkeit502` mutiert und von `abs1_528_beispiele` mit geprüft.
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def antragNachAbs2a528`, `-j 2`):** Die Definition hat die Eingabe `verweisSchliesstAbs5Aus` bekommen (Lesart des Verweises auf § 502 Abs 3 und 5, wie in Modul 508): 2 Mutanten des Werkzeugs, beide ungültig (Typfehler der Argumentvertauschung), also keine gültigen Mutanten. Handmutanten (alle gültig und getötet): die Lesart durch `.ja`, `.nein` und `.offen` ersetzt, der Entscheidungsgegenstand durch 0, der Ausspruch durch `true` und die Besitzstörung durch `.nein`; der neue Satz `antrag528_lesarten_abs5` unterscheidet die Lesarten in einer Arbeitsrechtssache.
 
 ## Nicht modelliert
 
@@ -394,9 +395,9 @@ def revisionsrekurs528 (l : Revisionsrekurslage528) : Ausgang :=
 
 /-- **§ 528 Abs 2a:** Die Bestimmungen über einen Antrag auf Abänderung des Ausspruchs nach § 500 Abs 2 Z 3 verbunden mit einer ordentlichen Revision (§ 508) sind sinngemäß anzuwenden: wie `Revisionsverfahren508.antragNach508Moeglich` (Annahme: ‚sinngemäß‘ ändert an den Wertgrenzen nichts); bei Besitzstörung nach Abs 3a nicht anzuwenden.
     * @key p528/abs2a -/
-def antragNachAbs2a528 (l : Revisionsrekurslage528) : Ausgang :=
+def antragNachAbs2a528 (l : Revisionsrekurslage528) (verweisSchliesstAbs5Aus : Wertung) : Ausgang :=
   entfaelltBeiAbs3a (abs3aGilt528 l.besitzstoerung l.klageEingebracht)
-    (antragNach508Moeglich l.fuerNichtZulaessigErklaert l.entscheidungsgegenstand l.streit)
+    (antragNach508Moeglich l.fuerNichtZulaessigErklaert l.entscheidungsgegenstand l.streit verweisSchliesstAbs5Aus)
 
 /-- **§ 528 Abs 3 Satz 1:** Hat das Rekursgericht ausgesprochen, dass der ordentliche Revisionsrekurs nicht nach Abs 1 zulässig ist, so kann nur in den Fällen des § 505 Abs 4 ein außerordentlicher Revisionsrekurs erhoben werden (wie `Revisionserhebung505.ausserordentlicheRevisionErhebbar`, ‚nur‘: notwendige Bedingung): sonst `ausgeschlossen`; bei Besitzstörung nach Abs 3a nicht anzuwenden.
     * @key p528/abs3/satz1 -/
@@ -682,10 +683,18 @@ theorem besitzstoerung528_beispiele :
 
 /-- Abänderungsantrag (Abs 2a), außerordentlicher Revisionsrekurs (Abs 3, 3a) und Mutwillensstrafe (Abs 4). -/
 theorem antrag528_beispiele :
-    antragNachAbs2a528 lage528Muster = .besteht ∧
-    antragNachAbs2a528 { lage528Muster with fuerNichtZulaessigErklaert := false } = .nichtGeregelt ∧
-    antragNachAbs2a528 { lage528Muster with besitzstoerung := .ja, klageEingebracht := ⟨2027, 6, 1⟩ } = .nichtGeregelt ∧
-    antragNachAbs2a528 { lage528Muster with besitzstoerung := .offen, klageEingebracht := ⟨2027, 6, 1⟩ } = .offen := by decide
+    antragNachAbs2a528 lage528Muster .ja = .besteht ∧
+    antragNachAbs2a528 { lage528Muster with fuerNichtZulaessigErklaert := false } .ja = .nichtGeregelt ∧
+    antragNachAbs2a528 { lage528Muster with besitzstoerung := .ja, klageEingebracht := ⟨2027, 6, 1⟩ } .ja = .nichtGeregelt ∧
+    antragNachAbs2a528 { lage528Muster with besitzstoerung := .offen, klageEingebracht := ⟨2027, 6, 1⟩ } .ja = .offen := by decide
+
+/-- Die Lesarten des Verweises auf § 502 Abs 3 und 5 (Eingabe `verweisSchliesstAbs5Aus`) gehen beim Revisionsrekurs in einer Arbeitsrechtssache (Abs 5 Z 4, 10 000 Euro) verschieden aus: Schließt der Verweis Abs 5 aus (`ja`), ist beim Antrag nichts geregelt; sonst (`nein`) besteht er nach dem Betrag; unentschieden bleibt er offen. Bei Besitzstörung im Fenster des Abs 3a entfällt der Antrag in jeder Lesart. -/
+theorem antrag528_lesarten_abs5 :
+    antragNachAbs2a528 { lage528Muster with streit := { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } } .ja = .nichtGeregelt ∧
+    antragNachAbs2a528 { lage528Muster with streit := { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } } .nein = .besteht ∧
+    antragNachAbs2a528 { lage528Muster with streit := { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } } .offen = .offen ∧
+    antragNachAbs2a528 lage528Muster .nein = .besteht ∧ antragNachAbs2a528 lage528Muster .offen = .besteht ∧
+    antragNachAbs2a528 { lage528Muster with besitzstoerung := .ja, klageEingebracht := ⟨2027, 6, 1⟩, streit := { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja } } .nein = .nichtGeregelt := by decide
 
 theorem ausserordentlich528_beispiele :
     ausserordentlicherRevisionsrekurs528 lage528Muster = .ausgeschlossen ∧

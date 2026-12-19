@@ -35,9 +35,21 @@ rechtsmittelStehtZu  # Parameter von berufungUnzulaessig472 (ZPO Berufungsbeantw
 z4SinngemaessErfuellt  # Parameter von beantwortungErfuellt (ZPO Berufungsbeantwortung468) und schriftsatzNach473aErfuellt (ZPO Berufungsmitteilung473a), keine eigene Deklaration
 gruendetAufFeststellungen  # Parameter von mitteilungNachWortlaut und mitteilungNachRechtsprechung (ZPO Berufungsmitteilung473a), keine eigene Deklaration
 zuRuegenGehalten  # Parameter von mitteilungNachWortlaut (ZPO Berufungsmitteilung473a), keine eigene Deklaration
-rechtssatzGiltHeute  # Parameter von vorbehaltNachtragbar und neuerlicheEntscheidungAufGrundDerVerhandlung (ZPO Berufungsverhandlung479), keine eigene Deklaration
+rechtssatzGiltHeute  # Parameter von vorbehaltNachtragbar und neuerlicheEntscheidungAufGrundDerVerhandlung (ZPO Berufungsverhandlung479), rechtsruegeNachtragbar und neueRechtlicheArgumentation504 (ZPO Revisionszulaessigkeit502), zurueckverweisungBeiNichtigkeit510 und parteiantragAufMutwillensstrafe (ZPO Revisionsverfahren508), zurueckweisungDurchRekursgericht523 (ZPO Rekursverfahren521), postulationsunfaehigkeit529, beweislastOhneVerschulden530 und neueTatsacheGeeignet530 (ZPO NichtigkeitWiederaufnahme529), keine eigene Deklaration
 rechtssatzGiltNoch  # Parameter von parteienvernehmungWiederholen und eidlicheVernehmungNachRechtssatz (ZPO Berufungszuruecknahme484), keine eigene Deklaration
 oberstgerichtlichNichtGebilligt  # Parameter von bindungNachRechtsprechung (ZPO Berufungsurteil497), keine eigene Deklaration
 zurueckverwiesenNach499Abs1  # Parameter von einleitungDerNeuenVerhandlung (ZPO Berufungsurteil497), keine eigene Deklaration
 betrifftAbs2  # Parameter von neuerungsverbotAnwendbar (ZPO Berufungsverhandlung479), keine eigene Deklaration
 fallDesParagraph471Z6  # Parameter von auftragAnErstgerichtErteilt (ZPO Berufungsmitteilung473a), keine eigene Deklaration
+amtswegigWahrzunehmen  # Parameter von ueberpruefbar504 (ZPO Revisionszulaessigkeit502), im Kopf bei RS0108589, keine eigene Deklaration
+beispielGenuegt  # Parameter von beispielsgrundFuerBedeutung (ZPO Revisionszulaessigkeit502), im Kopf zu § 502 Abs 1, keine eigene Deklaration
+verweisSchliesstAbs5Aus  # Parameter von antragNach508Moeglich (ZPO Revisionsverfahren508) und antragNachAbs2a528 (ZPO Revisionsrekurs526), im Kopf zu § 508 Abs 1, keine eigene Deklaration
+gruendeAngefuehrt  # Parameter von antragsschriftsatzErfuellt (ZPO Revisionsverfahren508), im Kopf bei RS0110049, keine eigene Deklaration
+zurueckzuweisenBeiErsterPruefung  # Parameter von mitteilungFreistehenDerBeantwortung508a (ZPO Revisionsverfahren508), im Kopf bei den Rechtssätzen zu § 508a, keine eigene Deklaration
+bindendeEntscheidungSteht  # Parameter von zurueckverweisungBeiNichtigkeit510 (ZPO Revisionsverfahren508), im Kopf bei RS0035572 und in der Spannung zu § 510 Abs 2, keine eigene Deklaration
+aenderungDesSachverhalts  # Parameter von bindungNach511 (ZPO Revisionsverfahren508), im Kopf bei den Rechtssätzen zu § 511 und in Spannungen, keine eigene Deklaration
+massgebendFuerDieAufhebung  # Parameter von bindungNach511 (ZPO Revisionsverfahren508), im Kopf bei den Rechtssätzen zu § 511, keine eigene Deklaration
+abweichungImAbschnitt  # Parameter von berufungsvorschriftenAnwendbar513 (ZPO Revisionsverfahren508), im Kopf zu § 513 und in Spannungen, keine eigene Deklaration
+ueberhauptUnanfechtbar  # Parameter von beschwerdeMitNaechstemRechtsmittel515 (ZPO Rekurs514), im Kopf bei den Rechtssätzen zu § 515, keine eigene Deklaration
+streitgegenstandDerHauptsache  # Parameter von rekursNachAbs1Von517 (ZPO Rekurs514), im Kopf bei den Rechtssätzen zu § 517, keine eigene Deklaration
+inSichGeschlossen  # Parameter von rekursschriftErfuellt520 (ZPO Rekurs514), im Kopf bei den Rechtssätzen zu § 520, keine eigene Deklaration

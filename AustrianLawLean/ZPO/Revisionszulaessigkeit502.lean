@@ -61,16 +61,16 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 501 (46 T
 * § 503, OGH **RS0043182** (`ECLI:AT:OGH0002:1966:RS0043182`, 1Ob254/66; 6Ob176/69; 6Ob127/72; 2026-10-22): »Wenn die Unteristanzen in tatsächlicher Beziehung durch Schlußfolgerungen zu Annahmen gekommen sind, die mit weiteren Feststellungen in logischem Widerspruch stehen, ergibt sich ein Aufhebungsgrund im Rahmen des § 503 Z 4 ZPO, weil dann doch eine einwandfreie rechtliche Beurteilung nicht möglich ist (2 Ob 54/64).« Einordnung: Widersprechende Schlussfolgerungen der Unterinstanzen machen die rechtliche Beurteilung unmöglich: Aufhebungsgrund im Rahmen der Rechtsrüge (§ 503 Z 4); nicht modelliert.
 * § 503, OGH **RS0037972** (`ECLI:AT:OGH0002:1974:RS0037972`, 3Ob51/74; 3Ob184/74; 3Ob120/75; 2026-10-22): »Sogenannte "überschießende Feststellungen" der ersten Instanz - tatsächliche Feststellungen, die an sich nicht durch ein entsprechendes Prozessvorbringen gedeckt sind, können bei der rechtlichen Beurteilung nicht unberücksichtigt bleiben.« Einordnung: Überschießende Feststellungen sind bei der rechtlichen Beurteilung zu berücksichtigen; nicht modelliert (kein Parameter des Modells).
 * § 503, OGH **RS0040364** (`ECLI:AT:OGH0002:1973:RS0040364`, 5Ob77/73; 3Ob560/79; 7Ob600/81; 2026-10-21): »Die Frage, ob das Gericht § 273 ZPO anzuwenden hatte, ist revisibel. Eine Ermessensentscheidung nach dieser Gesetzesstelle kommt jedoch nur in Frage, wenn feststeht, "... dass eine Partei ... eine Forderung zu stellen hat".« Einordnung: Die Frage, ob § 273 anzuwenden war, ist revisibel; Verweis auf § 273, nicht modelliert.
-* § 503, OGH **RS0043573** (`ECLI:AT:OGH0002:1954:RS0043573`, 2Ob381/54; 2Ob808/54; 1Ob91/55; 2026-10-20): »Hat die unterlegene Partei ihre Berufung nicht auch auf den Berufungsgrund einer unrichtigen Sachbeurteilung gestützt, so kann sie die von ihr versäumte Rechtsrüge in der Revision nicht mehr nachtragen (EvBl 59 Nr 283, EvBl 54 Nr 345).« Einordnung: Eine in der Berufung nicht erhobene Rechtsrüge kann in der Revision nicht mehr nachgetragen werden; modelliert in `rechtsruegeNachtragbar`.
+* § 503, OGH **RS0043573** (`ECLI:AT:OGH0002:1954:RS0043573`, 2Ob381/54; 2Ob808/54; 1Ob91/55; 2026-10-20): »Hat die unterlegene Partei ihre Berufung nicht auch auf den Berufungsgrund einer unrichtigen Sachbeurteilung gestützt, so kann sie die von ihr versäumte Rechtsrüge in der Revision nicht mehr nachtragen (EvBl 59 Nr 283, EvBl 54 Nr 345).« Einordnung: Eine in der Berufung nicht erhobene Rechtsrüge kann in der Revision nicht mehr nachgetragen werden; modelliert in `rechtsruegeNachtragbar`. Alter: nur Entscheidungen von 1954 und 1955; ob der Rechtssatz heute gilt, ist die Eingabe `rechtssatzGiltHeute` (ohne Voreinstellung).
 * § 503, OGH **RS0121557** (`ECLI:AT:OGH0002:2006:RS0121557`, 6Ob246/06d; 1Ob68/07t; 4Ob90/07z; 2026-10-20): »Die Berücksichtigung des Inhalts einer in den Feststellungen der Vorinstanzen - wenn auch ohne wörtliche Wiedergabe - enthaltenen Urkunde, deren Echtheit überdies zugestanden wurde, im Rahmen der rechtlichen Beurteilung erfordert nicht die amtswegige Durchführung einer mündlichen Berufungsverhandlung.« Einordnung: Eine in den Feststellungen enthaltene, zugestandene Urkunde verlangt keine amtswegige Berufungsverhandlung; betrifft das Berufungsverfahren, nicht modelliert.
-* § 504, OGH **RS0016473** (`ECLI:AT:OGH0002:1959:RS0016473`, 6Ob46/59; 3Ob252/51; 6Ob281/63; 2026-10-20): »Eine Änderung der rechtlichen Argumentation einer Partei beziehungsweise die Geltendmachung eines neuen Gesichtspunktes bei der rechtlichen Beurteilung ist auch im Rechtsmittelverfahren zulässig, sofern die hiezu erforderlichen Tatsachen bereits im Verfahren erster Instanz behauptet oder festgestellt wurden und nicht etwa - wie bei der Verjährung (§ 1501 ABGB) - eine ausdrückliche Vorschrift besteht, die den Erstrichter hinderte, ohne diesbezügliche Einwendung der Partei auf diese Rechtsfrage einzugehen. Zur Frage der Einwendung der Sittenwidrigkeit im Rechtsmittelverfahren.« Einordnung: Neue rechtliche Argumentation ist auch im Rechtsmittelverfahren zulässig, wenn die Tatsachen schon in erster Instanz behauptet oder festgestellt wurden und keine ausdrückliche Vorschrift entgegensteht; modelliert in `neueRechtlicheArgumentation504`.
-* § 504, OGH **RS0037612** (`ECLI:AT:OGH0002:1964:RS0037612`, 2Ob253/64; 8Ob614/88; 8Ob17/88; 2026-10-19): »Die den Anspruch begründenden Tatsachen (materielle Voraussetzungen) müssen von der klagenden Partei bereits in der Klage oder in erster Instanz behauptet und bewiesen werden. Im Revisionsverfahren kann eine solche Unterlassung nicht nachgetragen werden.« Einordnung: Anspruchsbegründende Tatsachen können im Revisionsverfahren nicht nachgetragen werden; im Modell bei `neueTatsachenFuerGrund504` für die Gründe außerhalb von Nichtigkeit und Verfahrensmangel.
-* § 504, OGH **RS0042025** (`ECLI:AT:OGH0002:1960:RS0042025`, 2Ob375/60; 3Ob588/81; 6Ob876/82 (6Ob877/82); 2026-10-19): »Ebenso wie neues Tatsachenvorbringen können auch neue Einreden rechtlicher Natur in der Revisionsinstanz nicht mehr vorgebracht werden, wenn die sie begründenden Tatsachen im Verfahren vor dem Erstgericht nicht erörtert wurden.« Einordnung: Auch neue rechtliche Einreden sind in der Revisionsinstanz nicht mehr zulässig, wenn die sie begründenden Tatsachen im Verfahren erster Instanz nicht erörtert wurden; modelliert in `neueRechtlicheArgumentation504`.
+* § 504, OGH **RS0016473** (`ECLI:AT:OGH0002:1959:RS0016473`, 6Ob46/59; 3Ob252/51; 6Ob281/63; 2026-10-20): »Eine Änderung der rechtlichen Argumentation einer Partei beziehungsweise die Geltendmachung eines neuen Gesichtspunktes bei der rechtlichen Beurteilung ist auch im Rechtsmittelverfahren zulässig, sofern die hiezu erforderlichen Tatsachen bereits im Verfahren erster Instanz behauptet oder festgestellt wurden und nicht etwa - wie bei der Verjährung (§ 1501 ABGB) - eine ausdrückliche Vorschrift besteht, die den Erstrichter hinderte, ohne diesbezügliche Einwendung der Partei auf diese Rechtsfrage einzugehen. Zur Frage der Einwendung der Sittenwidrigkeit im Rechtsmittelverfahren.« Einordnung: Neue rechtliche Argumentation ist auch im Rechtsmittelverfahren zulässig, wenn die Tatsachen schon in erster Instanz behauptet oder festgestellt wurden und keine ausdrückliche Vorschrift entgegensteht; modelliert in `neueRechtlicheArgumentation504`. Alter: Entscheidungen von 1951 bis 1963; ob der Rechtssatz heute gilt, ist die Eingabe `rechtssatzGiltHeute` (ohne Voreinstellung); ob das ‚sofern‘ auch notwendig ist, sagt der Rechtssatz nicht.
+* § 504, OGH **RS0037612** (`ECLI:AT:OGH0002:1964:RS0037612`, 2Ob253/64; 8Ob614/88; 8Ob17/88; 2026-10-19): »Die den Anspruch begründenden Tatsachen (materielle Voraussetzungen) müssen von der klagenden Partei bereits in der Klage oder in erster Instanz behauptet und bewiesen werden. Im Revisionsverfahren kann eine solche Unterlassung nicht nachgetragen werden.« Einordnung: Anspruchsbegründende Tatsachen können im Revisionsverfahren nicht nachgetragen werden; im Modell bei `neueTatsachenFuerGrund504` für die Gründe außerhalb von Nichtigkeit und Verfahrensmangel (vom Wortlaut des Abs 2 getragen). Alter: Entscheidungen von 1964 bis 1988, Geltung nicht geprüft.
+* § 504, OGH **RS0042025** (`ECLI:AT:OGH0002:1960:RS0042025`, 2Ob375/60; 3Ob588/81; 6Ob876/82 (6Ob877/82); 2026-10-19): »Ebenso wie neues Tatsachenvorbringen können auch neue Einreden rechtlicher Natur in der Revisionsinstanz nicht mehr vorgebracht werden, wenn die sie begründenden Tatsachen im Verfahren vor dem Erstgericht nicht erörtert wurden.« Einordnung: Auch neue rechtliche Einreden sind in der Revisionsinstanz nicht mehr zulässig, wenn die sie begründenden Tatsachen im Verfahren erster Instanz nicht erörtert wurden; modelliert in `neueRechtlicheArgumentation504`. Alter: Entscheidungen von 1960 bis 1982 (Geltung nicht geprüft, Eingabe `rechtssatzGiltHeute`).
 * § 504, OGH **RS0042049** (`ECLI:AT:OGH0002:1990:RS0042049`, 10ObS113/90; 10ObS378/90; 10ObS332/90; 2026-06-30): »Im Rechtsmittelverfahren in Sozialrechtssachen gilt ausnahmslos das Neuerungsverbot des § 482 Abs 2 ZPO (so schon SSV - NF 1/45).« Einordnung: In Sozialrechtssachen gilt das Neuerungsverbot des § 482 Abs 2 ausnahmslos; betrifft § 482, nicht modelliert.
 * § 504, OGH **RS0108589** (`ECLI:AT:OGH0002:1995:RS0108589`, 5Ob523/95; 3Ob285/97a; 3Ob221/00x; 2026-06-25): »Das Neuerungsverbot gemäß § 482 ZPO, das auch grundsätzlich im Rekursverfahren gilt, bezieht sich nur auf von den Parteien vorgebrachte Ansprüche, Einreden, Tatumstände und Beweise, nicht aber auch von Amts wegen zu beachtende Umstände, zu denen auch die Rechtswegzulässigkeit gehört.« Einordnung: Das Neuerungsverbot erfasst Parteivorbringen, nicht von Amts wegen zu beachtende Umstände (hier Rechtswegzulässigkeit im Rekursverfahren); fließt als Eingabe `amtswegigWahrzunehmen` in `ueberpruefbar504` ein.
 * § 504, OGH **RS0120307** (`ECLI:AT:OGH0002:2005:RS0120307`, 1Ob163/05k; 7Ob154/21d; 7Ob25/26s; 2026-06-24): »Wenngleich die §§ 2 bis 4 IPRG für Gerichtsbarkeit und Verwaltung die Amtswegigkeit der kollisionsrechtlichen Beurteilung anordnen, hängt im Rechtsmittelverfahren die amtswegige Prüfung der Rechtsanwendungsfrage von der Erhebung einer Rechtsrüge ab.« Einordnung: Die amtswegige kollisionsrechtliche Prüfung hängt im Rechtsmittelverfahren von der Erhebung einer Rechtsrüge ab; modelliert in `anzuwendendesRechtVonAmtswegen` (Lesart `nurBeiRechtsruege`).
 * § 504, OGH **RS0040083** (`ECLI:AT:OGH0002:1983:RS0040083`, 1Ob24/83; 1Ob128/07s; 2Ob137/08y; 2026-03-24): »Die Verwertung eines im Verfahren erster Instanz erfolgten Zugeständnisses kann auch noch in dritter Instanz erfolgen.« Einordnung: Ein Zugeständnis aus erster Instanz ist auch noch in dritter Instanz verwertbar; Sonderfall der Verwertung, nicht modelliert.
-* § 504, OGH **RS0043575** (`ECLI:AT:OGH0002:1957:RS0043575`, 2Ob364/57; 2Ob498/57; 5Ob423/58; 2025-05-28): »Die gesetzliche Einschränkung des Neuerungsverbotes bezieht sich nur auf die Anfechtungsgründe der Nichtigkeit oder Mangelhaftigkeit des Verfahrens, nicht aber auf sonstige Anfechtungsgründe, insbesondere nicht auf die Tatbestandsseite.« Einordnung: Die gesetzliche Einschränkung des Neuerungsverbots betrifft nur Nichtigkeit und Mangelhaftigkeit des Verfahrens, nicht die sonstigen Anfechtungsgründe; modelliert in `neueTatsachenFuerGrund504` (‚nur‘ als notwendige Bedingung).
+* § 504, OGH **RS0043575** (`ECLI:AT:OGH0002:1957:RS0043575`, 2Ob364/57; 2Ob498/57; 5Ob423/58; 2025-05-28): »Die gesetzliche Einschränkung des Neuerungsverbotes bezieht sich nur auf die Anfechtungsgründe der Nichtigkeit oder Mangelhaftigkeit des Verfahrens, nicht aber auf sonstige Anfechtungsgründe, insbesondere nicht auf die Tatbestandsseite.« Einordnung: Die gesetzliche Einschränkung des Neuerungsverbots betrifft nur Nichtigkeit und Mangelhaftigkeit des Verfahrens, nicht die sonstigen Anfechtungsgründe; modelliert in `neueTatsachenFuerGrund504` als Anwendung des Wortlauts von Abs 2 (‚nur‘ als notwendige Bedingung) auf jeden Revisionsgrund. Alter: Entscheidungen von 1957 und 1958, Geltung nicht geprüft.
 * § 504, OGH **RS0060830** (`ECLI:AT:OGH0002:1969:RS0060830`, 5Ob267/69; 8Ob288/98f; 8Ob145/18h; 2024-10-24): »Das Neuerungsverbot gilt nicht in der Frage, ob der Rekurswerber zum Rechtsmittel legitimiert ist (hier: ob der Rekurswerber (Universalrechtsnachfolger) Rechtsnachfolger der durch die berichtigte Grundbuchshandlung benachteiligten Person ist).« Einordnung: Das Neuerungsverbot gilt nicht für die Frage der Rechtsmittellegitimation; nicht modelliert (Legitimation ist keine Stelle des Pakets).
 * § 504, OGH **RS0045126** (`ECLI:AT:OGH0002:1971:RS0045126`, 1Ob8/71; 1Ob206/71; 1Ob70/72; 2024-06-25): »Zu den auch außerhalb der Revisionsausführungen von Amts wegen zu prüfenden Fragen gehört - falls sich Anhaltspunkte dafür ergeben, dass die Sache allenfalls nach ausländischem Recht zu beurteilen ist - auch die des anzuwendenden Rechts (SZ 25/17, EvBl 1965/22 ua).« Einordnung: Das anzuwendende Recht ist bei Anhaltspunkten auch außerhalb der Revisionsausführungen von Amts wegen zu prüfen; modelliert in `anzuwendendesRechtVonAmtswegen` (Lesart `vonAmtswegen`).
 
@@ -91,18 +91,18 @@ Gelesen und für das Modell gestrichen: RS0118963 (Feststellungsklage bei Servit
 
 * **‚Streitgegenstand‘ und ‚Entscheidungsgegenstand‘ (§ 501, § 502):** Wie der Streitgegenstand bei mehreren Ansprüchen oder Teilanfechtung zu bewerten ist, sagt der Text nicht; das Modell nimmt den Betrag in Cent als Eingabe (`streitgegenstand`, `entscheidungsgegenstand`).
 * **‚Gelten nicht‘ in § 502 Abs 5:** Ob bei einer Streitigkeit nach Abs 5 die Revision nur ohne Wertgrenze zulässig ist, sagt Abs 5 nicht; das Modell sagt dazu ‚nicht geregelt‘ (keine Aussage über die Zulässigkeit).
-* **‚Etwa weil‘ in § 502 Abs 1:** Die genannten Gründe sind Beispiele, keine abschließende Aufzählung; das Modell zählt sie nur als Beispiel (`beispielsgrundFuerBedeutung`) und sagt beim Fehlen nicht ‚keine Bedeutung‘.
+* **‚Etwa weil‘ in § 502 Abs 1:** Die genannten Gründe sind Beispiele, keine abschließende Aufzählung; ob ein vorliegendes Beispiel für die erhebliche Bedeutung genügt, sagt der Text nicht. Das Modell führt das als Lesart (Eingabe `beispielGenuegt` ohne Voreinstellung in `beispielsgrundFuerBedeutung`; `ja`: das Beispiel genügt, `nein` oder offen: die Bedeutung bleibt offen) und sagt beim Fehlen nie ‚keine Bedeutung‘.
 * **‚Neue thatsächliche Behauptungen‘ (§ 504 Abs 2):** Der Text unterscheidet nicht zwischen Behauptungen zu Anspruch und Einwendung; das Modell prüft nur, ob die Behauptung der Nichtigkeit oder dem Verfahrensmangel dient.
 
 ## Befunde
 
 Das Modul `Revisionszulaessigkeit502` bildet §§ 501 bis 504 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Bagatellberufung (`bagatelle501_beispiele`, `bagatelle_grenze_datum`, `neuerung473a_beispiele`, `ausnahme501_ist_ausnahme502`):** Bei einem Streitgegenstand bis zur Grenze (2 700 Euro bei Entscheidung erster Instanz bis 31. Dezember 2026, 3 500 Euro danach) sind die übrigen Berufungsgründe ausgeschlossen, bei Streitigkeiten des § 502 Abs 4 und 5 gilt das nicht; ‚nicht geregelt‘ bleibt, was der Text nicht sagt.
+* **Bagatellberufung (`bagatelle501_beispiele`, `bagatelle_grenze_datum`, `neuerung473a_beispiele`, `ausnahme501_ist_ausnahme502`, `bewertung501_beispiele`):** Bei einem Streitgegenstand bis zur Grenze (2 700 Euro bei Entscheidung erster Instanz bis 31. Dezember 2026, 3 500 Euro danach) sind die übrigen Berufungsgründe ausgeschlossen, bei Streitigkeiten des § 502 Abs 4 und 5 gilt das nicht; ‚nicht geregelt‘ bleibt, was der Text nicht sagt (auch die Bewertung durch das Berufungsgericht über der Grenze: die Rechtssätze RS0042469 und RS0042584 handeln von der Bindung bis zur Grenze und von offensichtlicher Unterbewertung).
 * **Revision (`revision502_abs2_beispiele`, `revision502_abs3_beispiele`, `revision502_abs4_beispiele`, `revision502_abs5_beispiele`, `revision502_beispiele`, `revision_wie_verfahrensgang`):** Über 5 000 Euro Entscheidungsgegenstand (Abs 2) und ab 30 000 Euro (Abs 3) ist die Revision nach den Voraussetzungen jedenfalls unzulässig; Abs 4 und 5 nehmen Streitigkeiten aus; ein feststehender Ausschluss schlägt offene Wertungen; der Abgleich mit `Verfahrensgang.revisionJedenfallsUnzulaessig` ist bewiesen.
-* **Erhebliche Rechtsfrage (`rechtsfrage502_beispiele`, `theorie502_beispiele`, `beispielsgrund_beispiele`):** Fehlt die Rechtsfrage oder ihre erhebliche Bedeutung, ist die Revision ausgeschlossen; sind beide gegeben, folgt allein daraus nichts.
-* **Revisionsgründe (`gruende503_beispiele`, `mangel503_beispiele`, `rechtsruege_beispiele`):** Die vier Gründe des § 503 sind die einzigen; ohne einen der Gründe ist die Revision ausgeschlossen.
-* **Prüfungsumfang und Neuerungen (`ueberpruefung504_beispiele`, `neuerung504_beispiele`, `neueTatsachen_beispiele`, `neueArgumentation_beispiele`, `lesarten_kollisionsrecht`):** Die Überprüfung reicht bis an die Anträge, von Amts wegen zu Beachtendes bleibt offen; neue Tatsachen sind nur zur Nichtigkeits- oder Mangelrüge möglich.
+* **Erhebliche Rechtsfrage (`rechtsfrage502_beispiele`, `theorie502_beispiele`, `beispielsgrund_beispiele`):** Fehlt die Rechtsfrage oder ihre erhebliche Bedeutung, ist die Revision ausgeschlossen; sind beide gegeben, folgt allein daraus nichts. Ob ein Beispiel des Gesetzes (‚etwa weil‘) für die erhebliche Bedeutung genügt, sagt der Text nicht: Das ist die Eingabe `beispielGenuegt` (ohne Voreinstellung) von `beispielsgrundFuerBedeutung`; `beispielsgrund_beispiele` zeigt, dass die Lesarten verschieden ausgehen und dass ein fehlendes Beispiel nie ‚keine Bedeutung‘ ergibt.
+* **Revisionsgründe (`gruende503_beispiele`, `gruende503_notwendige_bedingung`, `mangel503_beispiele`, `rechtsruege_beispiele`):** ‚Nur‘ in § 503 Satz 1 nennt eine notwendige Bedingung: Ohne einen der vier Gründe ist das Begehren ausgeschlossen; liegt einer vor, folgt daraus allein nichts (‚nicht geregelt‘, die Zulässigkeit hängt zusätzlich an § 502 und den §§ 505 ff). Ob der alte Rechtssatz zum Nachtragen der Rechtsrüge (1954 und 1955) heute gilt, ist die Eingabe `rechtssatzGiltHeute`; `rechtsruege_beispiele` zeigt die Lesarten.
+* **Prüfungsumfang und Neuerungen (`ueberpruefung504_beispiele`, `neuerung504_beispiele`, `neueTatsachen_beispiele`, `neueArgumentation_beispiele`, `lesarten_kollisionsrecht`):** Die Überprüfung reicht bis an die Anträge, von Amts wegen zu Beachtendes bleibt offen; neue Tatsachen sind nur zur Nichtigkeits- oder Mangelrüge möglich (die Tabelle `neueTatsachenFuerGrund504` wendet den Wortlaut von Abs 2 an); die alte Rechtsprechung zur neuen rechtlichen Argumentation (1951 bis 1982) steht unter der Eingabe `rechtssatzGiltHeute` (`neueArgumentation_beispiele` zeigt die Lesarten).
 
 **Annahmen:**
 
@@ -110,6 +110,7 @@ Das Modul `Revisionszulaessigkeit502` bildet §§ 501 bis 504 in Definitionen un
 * Die Ausgänge der Zulässigkeit der Revision beantworten nur die Frage dieser Stellen (Wertgrenze, Ausnahmen, Rechtsfrage); Frist, Form und Anwaltszeichnung regeln §§ 505 ff. Bei ‚nicht geregelt‘ ist die Revision also nicht schon zulässig.
 * Beträge in Cent; der Entscheidungsgegenstand ist Eingabe (kein Modell der Bewertung nach JN). Die Bagatellgrenze hängt am Datum der Entscheidung erster Instanz (§ 636 Abs 7, `Verfahrensgang.grenzeBagatelle`), das hier als Datum des Urteils gelesen wird.
 * Die Rechtssätze zu § 501 nennen noch Schillingbeträge (S 15.000) oder frühere Euro-Grenzen (2 000 Euro); das Modell überträgt sie auf die jeweilige Grenze des § 501. Das ist eine Annahme des Modells, keine Aussage der Rechtssätze.
+* Rechtssätze, die nur auf alten Entscheidungen beruhen (RS0043573: 1954 und 1955; RS0016473: 1951 bis 1963; RS0042025: 1960 bis 1982; RS0043575: 1957 und 1958; RS0037612: 1964 bis 1988; RS0042469 und RS0042584: 1984 bis 1994), sind in ihrer Geltung heute nicht geprüft; wo das Ergebnis an ihnen hängt, ist die Geltung die Eingabe `rechtssatzGiltHeute` ohne Voreinstellung.
 * Die Rechtssätze zu §§ 502 bis 504 stammen aus verschiedenen Fassungen (bis 2009 war die Rechtsfrage in „§ 502 Abs 4 Z 1“ geregelt); im Modell stehen sie nur dort, wo der Docstring die Stelle nennt.
 
 ## Mutationstest
@@ -118,7 +119,8 @@ Das Modul `Revisionszulaessigkeit502` bildet §§ 501 bis 504 in Definitionen un
 
 Im ersten Lauf überlebte die Verwechslung von `ausnahmeAbs4` mit `keineWertgrenzen` in `revisionUnzulaessigAbs4`; der Satz `abs4_gegen_abs5_beispiele` unterscheidet die Streitigkeiten des Abs 4 von denen des Abs 5 und tötet sie.
 
-Sätze ohne brechenden Mutanten (bagatelle_grenze_datum, beispielsgrund_beispiele, notwendig_ist_ausschluss_der_verneinung, kombiniere_beispiele, neueTatsachen_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: ausschlussWenn, notwendigeBedingung, kombiniere, ausnahmeAbs4, ausnahmeVonBagatelle, revisionAusGrundBegehrbar, neueTatsachenFuerGrund504. Dafür 17 Handmutanten (jedes Ausgang-Literal einzeln auf einen anderen Wert gesetzt, die Hilfsfunktion durch jede andere ersetzt, bei `ausnahmeAbs4` und `ausnahmeVonBagatelle` die Quelle vertauscht): alle gültig und getötet.
+Sätze ohne brechenden Mutanten (bagatelle_grenze_datum, beispielsgrund_beispiele, notwendig_ist_ausschluss_der_verneinung, kombiniere_beispiele, neueTatsachen_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: ausschlussWenn, notwendigeBedingung, kombiniere, ausnahmeAbs4, ausnahmeVonBagatelle (`revisionAusGrundBegehrbar` und `neueTatsachenFuerGrund504` sind nach dem Review geändert, siehe Nachlauf). Dafür Handmutanten (jedes Ausgang-Literal einzeln auf einen anderen Wert gesetzt, die Hilfsfunktion durch jede andere ersetzt, bei `ausnahmeAbs4` und `ausnahmeVonBagatelle` die Quelle vertauscht): alle gültig und getötet.
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def revisionAusGrundBegehrbar --def rechtsruegeNachtragbar --def neueTatsachenFuerGrund504 --def neueRechtlicheArgumentation504 --def beispielsgrundFuerBedeutung --def abweichendeBewertungDurchBerufungsgericht`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (‚nur‘ in § 503 als notwendige Bedingung, Eingaben `rechtssatzGiltHeute` und `beispielGenuegt` ohne Voreinstellung, `neueTatsachenFuerGrund504` über `neuesTatsachenvorbringen504`, über der Bagatellgrenze ‚nicht geregelt‘): 29 Mutanten, 29 gültig, 24 getötet, 5 überlebt, 0 ungültig. Alle fünf Überlebenden sind gleichwertig: vertauschte Operanden der kommutativen `Wertung.oder` in `beispielsgrundFuerBedeutung`, und in `neueTatsachenFuerGrund504` die Ersetzung von `.nein` durch `.offen` neben einem `.ja` (`Wertung.oder` mit `.ja` ist `.ja`, zweimal) und der Ersatz von `neuesTatsachenvorbringen504 .nein .nein` durch `revisionNachAbs1 .nein .nein` (beide `ausgeschlossen`, zweimal). Handmutanten (alle gültig und getötet): `revisionAusGrundBegehrbar` mit `Ausgang.ausWertung` (die frühere Richtung, getötet von `gruende503_beispiele` und `gruende503_notwendige_bedingung`) und mit `ausschlussWenn`; `rechtsruegeNachtragbar` mit `Ausgang.ausWertung`, mit vertauschter Bedingung und mit `.offen` statt ‚nicht geregelt‘; `neueRechtlicheArgumentation504` mit vertauschtem `Bool`, mit `.ausgeschlossen` bei hindernder Vorschrift, mit vertauschten `ausschlussWenn` und `Ausgang.ausWertung` und mit verneinter Vorschrift; `beispielsgrundFuerBedeutung` mit `.offen` statt `.ja`, mit `.nein` statt `.offen` und mit `Wertung.oder` statt `Wertung.und`; `abweichendeBewertungDurchBerufungsgericht` mit `.besteht` über der Grenze; `neueTatsachenFuerGrund504` mit vertauschten Eingaben der Aktenwidrigkeit und der Nichtigkeit.
 
 ## Nicht modelliert
 
@@ -132,7 +134,6 @@ namespace AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Verfahrensgang (Datum Berufungsgrund grenzeBagatelle grenzeRevision revisionJedenfallsUnzulaessig)
 open AustrianLawLean.ZPO.Berufungsmitteilung473a (Nichtigkeit477 einerDerGruendeVorliegt keinGrund)
 
@@ -226,12 +227,12 @@ def berufungsgrundNach501 (entscheidung : Datum) (streitgegenstand : Nat) (ausna
 def neuerungenNach473aAnwendbar (entscheidung : Datum) (streitgegenstand : Nat) (ausnahme502 : Wertung) : Ausgang :=
   ausschlussWenn (bagatelleGilt entscheidung streitgegenstand ausnahme502)
 
-/-- Die Bewertung des Berufungsgerichts bei Bagatellfällen (OGH RS0042469, RS0042584): Hat schon das Erstgericht nicht über einen Streitgegenstand über der Grenze entschieden, darf das Berufungsgericht nicht abweichend von der Bewertung des Klägers aussprechen, eine Wertgrenze sei überschritten: `ausgeschlossen`; bei offensichtlicher Unterbewertung gilt das nicht (‚nicht geregelt‘); über der Grenze ist es ‚grundsätzlich frei‘ (`besteht`). Die Rechtssätze nennen S 15.000; das Modell setzt die heutige Grenze ein (Annahme).
+/-- Die Bewertung des Berufungsgerichts bei Bagatellfällen (OGH RS0042469, RS0042584): Hat schon das Erstgericht nicht über einen Streitgegenstand über der Grenze entschieden, darf das Berufungsgericht nicht abweichend von der Bewertung des Klägers aussprechen, eine Wertgrenze sei überschritten: `ausgeschlossen`; bei offensichtlicher Unterbewertung gilt das nicht (‚nicht geregelt‘); über der Grenze sagen die Rechtssätze nichts (‚nicht geregelt‘; sie handeln von der Bindung an die Bewertung des Klägers und von offensichtlicher Unterbewertung, nicht davon, dass das Berufungsgericht darüber frei sei). Die Rechtssätze nennen S 15.000 und stammen aus den Jahren 1984 bis 1994 (RS0042469: 1984 bis 1985; RS0042584: 1986 bis 1994); das Modell setzt die heutige Grenze ein (Annahme), die Geltung heute ist nicht geprüft.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 501 (mit § 500 Abs 2). -/
 def abweichendeBewertungDurchBerufungsgericht (entscheidung : Datum) (streitgegenstandDesKlaegers : Nat)
     (offensichtlicheUnterbewertung : Wertung) : Ausgang :=
   if streitgegenstandDesKlaegers ≤ grenzeBagatelle entscheidung then ausschlussWenn (Wertung.nicht offensichtlicheUnterbewertung)
-  else .besteht
+  else .nichtGeregelt
 
 /-! ## Zulässigkeit der Revision (§ 502) -/
 
@@ -265,10 +266,13 @@ def revisionUnzulaessigAbs4 (entscheidungsgegenstand : Nat) (fuerNichtZulaessigE
 def revisionNachAbs1 (rechtsfrageHaengtAb erheblicheBedeutung : Wertung) : Ausgang :=
   notwendigeBedingung (Wertung.und rechtsfrageHaengtAb erheblicheBedeutung)
 
-/-- **§ 502 Abs 1 (Beispiele: ‚etwa weil …‘):** Das Gesetz nennt als Beispiele erheblicher Bedeutung, dass das Berufungsgericht von der Rechtsprechung des Obersten Gerichtshofs abweicht oder eine solche Rechtsprechung fehlt oder uneinheitlich ist: `besteht`, wenn eines der Beispiele vorliegt (Beispiel des Gesetzes, nicht die Entscheidung über die Bedeutung); sonst ‚nicht geregelt‘, nie ‚keine Bedeutung‘ (‚etwa‘ ist nicht abschließend).
+/-- **§ 502 Abs 1 (Beispiele: ‚etwa weil …‘):** Das Gesetz nennt als Beispiele erheblicher Bedeutung, dass das Berufungsgericht von der Rechtsprechung des Obersten Gerichtshofs abweicht oder eine solche Rechtsprechung fehlt oder uneinheitlich ist. Ob ein Beispiel vorliegt, sind rechtliche Wertungen (drei Eingaben ohne Voreinstellung). Ob ein vorliegendes Beispiel für die erhebliche Bedeutung genügt, sagt der Text nicht (‚etwa‘ nennt Beispiele, keine abschließende oder hinreichende Aufzählung): Das ist die Lesart `beispielGenuegt` (ohne Voreinstellung). Hilfsdefinition für die Eingabe `erheblicheBedeutung` von `revisionNachAbs1`: `ja`, wenn ein Beispiel vorliegt und genügt; sonst `offen`, nie `nein` (das Fehlen eines Beispiels heißt nicht ‚keine Bedeutung‘).
     * @key p502/abs1 -/
-def beispielsgrundFuerBedeutung (abweichungVonRechtsprechung rechtsprechungFehlt rechtsprechungUneinheitlich : Bool) : Ausgang :=
-  if abweichungVonRechtsprechung || rechtsprechungFehlt || rechtsprechungUneinheitlich then .besteht else .nichtGeregelt
+def beispielsgrundFuerBedeutung (abweichungVonRechtsprechung rechtsprechungFehlt rechtsprechungUneinheitlich beispielGenuegt : Wertung) :
+    Wertung :=
+  if Wertung.und (Wertung.oder abweichungVonRechtsprechung (Wertung.oder rechtsprechungFehlt rechtsprechungUneinheitlich))
+      beispielGenuegt = .ja then .ja
+  else .offen
 
 /-- Rein theoretische Fragen sind keine erhebliche Rechtsfrage (OGH RS0111271): `ausgeschlossen`, wenn die Frage nur theoretisch ist (`ja`); sonst folgt daraus nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 502 Abs 1. -/
@@ -332,24 +336,24 @@ def grundVorliegt503 (g : Gruende503) : Wertung :=
   Wertung.oder (einerDerGruendeVorliegt g.z1Nichtigkeit)
     (Wertung.oder g.z2Verfahrensmangel (Wertung.oder g.z3Aktenwidrigkeit g.z4UnrichtigeBeurteilung))
 
-/-- **§ 503 Satz 1 und Z 1 bis 4:** Die Revision kann ‚nur aus einem der folgenden Gründe begehrt werden‘: `besteht`, wenn einer der vier Gründe vorliegt (Z 1 Nichtigkeit nach § 477, Z 2 Verfahrensmangel, Z 3 Aktenwidrigkeit, Z 4 unrichtige rechtliche Beurteilung), `ausgeschlossen`, wenn keiner vorliegt, `offen`, wenn das von einer offenen Wertung abhängt. Betrifft nur die Gründe, nicht die Zulässigkeit nach § 502.
+/-- **§ 503 Satz 1 und Z 1 bis 4:** Die Revision kann ‚nur aus einem der folgenden Gründe begehrt werden‘ (Z 1 Nichtigkeit nach § 477, Z 2 Verfahrensmangel, Z 3 Aktenwidrigkeit, Z 4 unrichtige rechtliche Beurteilung). ‚Nur‘ nennt eine notwendige Bedingung: Liegt keiner der vier Gründe vor, ist das Begehren `ausgeschlossen`; liegt einer vor, folgt daraus allein nichts (‚nicht geregelt‘: die Zulässigkeit hängt zusätzlich an § 502 und den §§ 505 ff); `offen`, wenn das von einer offenen Wertung abhängt. Betrifft nur die Gründe, nicht die Zulässigkeit nach § 502.
     * @key p503/t1/satz1
     * @key p503/z1
     * @key p503/z2
     * @key p503/z3
     * @key p503/z4 -/
 def revisionAusGrundBegehrbar (g : Gruende503) : Ausgang :=
-  befugnis (grundVorliegt503 g)
+  notwendigeBedingung (grundVorliegt503 g)
 
 /-- Mangelhaftigkeit der Feststellungsgrundlage (OGH RS0053317): nur dann, wenn wesentliche Tatsachen fehlen, die nach dem Vorbringen und den Ergebnissen des Verfahrens zu prüfen waren. ‚Nur dann‘ ist notwendig: Fehlen sie nicht (`nein`), ist die Mangelhaftigkeit `ausgeschlossen`; fehlen sie, folgt daraus allein nichts.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 503 Z 2. -/
 def feststellungsgrundlageMangelhaft (wesentlicheTatsachenFehlen : Wertung) : Ausgang :=
   notwendigeBedingung wesentlicheTatsachenFehlen
 
-/-- Eine in der Berufung nicht erhobene Rechtsrüge kann in der Revision nicht mehr nachgetragen werden (OGH RS0043573): `ausgeschlossen`, wenn die Berufung nicht auf unrichtige rechtliche Beurteilung gestützt war; sonst folgt daraus nichts (‚nicht geregelt‘).
+/-- Eine in der Berufung nicht erhobene Rechtsrüge kann in der Revision nicht mehr nachgetragen werden (OGH RS0043573). Alter: Der Rechtssatz beruht nur auf Entscheidungen aus den Jahren 1954 und 1955 (2Ob381/54, 2Ob808/54, 1Ob91/55); ob er in der heutigen Fassung des § 503 gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: `ja`: ohne Rüge in der Berufung `ausgeschlossen`; `nein`: ‚nicht geregelt‘; `offen`: `offen`. Mit Rüge in der Berufung regelt der Rechtssatz nichts (‚nicht geregelt‘). § 503 Z 4 selbst sagt dazu nichts.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 503 Z 4. -/
-def rechtsruegeNachtragbar (inBerufungGeruegt : Bool) : Ausgang :=
-  if inBerufungGeruegt then .nichtGeregelt else .ausgeschlossen
+def rechtsruegeNachtragbar (inBerufungGeruegt : Bool) (rechtssatzGiltHeute : Wertung) : Ausgang :=
+  if inBerufungGeruegt then .nichtGeregelt else ausschlussWenn rechtssatzGiltHeute
 
 /-! ## Umfang der Überprüfung und Neuerungsverbot (§ 504) -/
 
@@ -364,18 +368,21 @@ def ueberpruefbar504 (innerhalbDerAntraege amtswegigWahrzunehmen : Bool) : Ausga
 def neuesTatsachenvorbringen504 (dientNichtigkeitsbehauptung dientMangelbehauptung : Wertung) : Ausgang :=
   notwendigeBedingung (Wertung.oder dientNichtigkeitsbehauptung dientMangelbehauptung)
 
-/-- Die Einschränkung des Neuerungsverbots betrifft nach der Rechtsprechung nur Nichtigkeit und Mangelhaftigkeit des Verfahrens, nicht die sonstigen Anfechtungsgründe, insbesondere nicht die Tatbestandsseite (OGH RS0043575, RS0037612): Für Aktenwidrigkeit und rechtliche Beurteilung sind neue Tatsachen `ausgeschlossen`; für Nichtigkeit und Verfahrensmangel folgt aus der Einschränkung allein nichts (‚nicht geregelt‘).
+/-- Die Einschränkung des Neuerungsverbots betrifft nach der Rechtsprechung nur Nichtigkeit und Mangelhaftigkeit des Verfahrens, nicht die sonstigen Anfechtungsgründe, insbesondere nicht die Tatbestandsseite (OGH RS0043575, RS0037612). Das trägt schon der Wortlaut des Abs 2 (`neuesTatsachenvorbringen504`, ‚nur‘ als notwendige Bedingung): Die Definition ist keine eigene Tabelle der Rechtssätze, sondern wendet `neuesTatsachenvorbringen504` auf jeden Revisionsgrund an. Für Aktenwidrigkeit und rechtliche Beurteilung sind neue Tatsachen `ausgeschlossen`; für Nichtigkeit und Verfahrensmangel folgt aus der Einschränkung allein nichts (‚nicht geregelt‘). Alter der Rechtssätze: RS0043575 beruht auf Entscheidungen von 1957 und 1958, RS0037612 auf solchen von 1964 und 1988; ihre Geltung heute ist nicht geprüft, das Ergebnis hängt hier aber allein am Wortlaut.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 504 Abs 2. -/
 def neueTatsachenFuerGrund504 : Revisionsgrund503 → Ausgang
-  | .nichtigkeit => .nichtGeregelt
-  | .verfahrensmangel => .nichtGeregelt
-  | .aktenwidrigkeit => .ausgeschlossen
-  | .rechtlicheBeurteilung => .ausgeschlossen
+  | .nichtigkeit => neuesTatsachenvorbringen504 .ja .nein
+  | .verfahrensmangel => neuesTatsachenvorbringen504 .nein .ja
+  | .aktenwidrigkeit => neuesTatsachenvorbringen504 .nein .nein
+  | .rechtlicheBeurteilung => neuesTatsachenvorbringen504 .nein .nein
 
-/-- Neue rechtliche Argumentation im Rechtsmittelverfahren (OGH RS0016473, RS0042025): `besteht`, wenn die Tatsachen schon in erster Instanz behauptet oder festgestellt wurden und keine ausdrückliche Vorschrift den Erstrichter an der Berücksichtigung hinderte (etwa Verjährung); sonst `ausgeschlossen`. Das ‚sofern‘ des Rechtssatzes ist hier als hinreichend und notwendig gelesen (Annahme).
+/-- Neue rechtliche Argumentation im Rechtsmittelverfahren (OGH RS0016473, RS0042025). Alter: RS0016473 beruht auf Entscheidungen von 1959 bis 1963, RS0042025 auf solchen von 1960 bis 1982; ob sie heute gelten, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: Nur die beiden ausdrücklichen Fälle der Rechtssätze ordnen etwas an. Waren die Tatsachen schon in erster Instanz behauptet oder festgestellt und hinderte keine ausdrückliche Vorschrift den Erstrichter (etwa Verjährung), ist die neue Argumentation `besteht` (`ja`), ‚nicht geregelt‘ (`nein`) oder `offen`. Wurden die Tatsachen in erster Instanz nicht erörtert, sind neue Einreden rechtlicher Natur `ausgeschlossen` (`ja`), ‚nicht geregelt‘ (`nein`) oder `offen`. Hinderte eine ausdrückliche Vorschrift den Erstrichter, nennt RS0016473 nur die Bedingung ‚sofern … und nicht etwa‘; ob das ‚sofern‘ auch notwendig ist, sagt der Rechtssatz nicht, das Modell lässt es ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 504 Abs 2. -/
-def neueRechtlicheArgumentation504 (tatsachenInErsterInstanz vorschriftHinderteErstrichter : Bool) : Ausgang :=
-  if tatsachenInErsterInstanz && !vorschriftHinderteErstrichter then .besteht else .ausgeschlossen
+def neueRechtlicheArgumentation504 (tatsachenInErsterInstanz vorschriftHinderteErstrichter : Bool)
+    (rechtssatzGiltHeute : Wertung) : Ausgang :=
+  if tatsachenInErsterInstanz = false then ausschlussWenn rechtssatzGiltHeute
+  else if vorschriftHinderteErstrichter then .nichtGeregelt
+  else Ausgang.ausWertung rechtssatzGiltHeute
 
 /-- Die Lesarten der Rechtsprechung zur amtswegigen Prüfung des anzuwendenden Rechts. -/
 inductive Lesart504 where
@@ -424,12 +431,14 @@ theorem ausnahme501_ist_ausnahme502 :
     berufungsgrundNach501 ⟨2026, 12, 1⟩ 100000
       (ausnahmeVonBagatelle { keineAusnahme with z4ArbeitsOderSozialrechtssache := .ja }) .uebrige = .nichtGeregelt := by decide
 
-/-- Bewertung durch das Berufungsgericht: Bis zur Grenze gebunden (außer bei offensichtlicher Unterbewertung), darüber frei. -/
+/-- Bewertung durch das Berufungsgericht: Bis zur Grenze gebunden (außer bei offensichtlicher Unterbewertung), darüber sagen die Rechtssätze nichts (‚nicht geregelt‘, nicht ‚frei‘). -/
 theorem bewertung501_beispiele :
     abweichendeBewertungDurchBerufungsgericht ⟨2026, 12, 1⟩ 270000 .nein = .ausgeschlossen ∧
     abweichendeBewertungDurchBerufungsgericht ⟨2026, 12, 1⟩ 270000 .ja = .nichtGeregelt ∧
     abweichendeBewertungDurchBerufungsgericht ⟨2026, 12, 1⟩ 270000 .offen = .offen ∧
-    abweichendeBewertungDurchBerufungsgericht ⟨2026, 12, 1⟩ 270001 .nein = .besteht := by decide
+    abweichendeBewertungDurchBerufungsgericht ⟨2026, 12, 1⟩ 270001 .nein = .nichtGeregelt ∧
+    abweichendeBewertungDurchBerufungsgericht ⟨2026, 12, 1⟩ 270001 .ja = .nichtGeregelt ∧
+    abweichendeBewertungDurchBerufungsgericht ⟨2026, 12, 1⟩ 270001 .offen = .nichtGeregelt := by decide
 
 /-- Abs 2: Grenzfälle 5 000 und 5 000,01 Euro, ohne und mit Ausnahmestreitigkeit. -/
 theorem revision502_abs2_beispiele :
@@ -511,9 +520,15 @@ theorem theorie502_beispiele :
     theoretischeFrageKeineErheblicheRechtsfrage .nein = .nichtGeregelt ∧
     theoretischeFrageKeineErheblicheRechtsfrage .offen = .offen := by decide
 
+/-- Die Lesarten zu ‚etwa weil‘ unterscheiden sich: Genügt ein Beispiel (`ja`), liefert jedes der drei Beispiele die erhebliche Bedeutung (`ja`), und `revisionNachAbs1` sagt bei vorliegender Rechtsfrage ‚nicht geregelt‘ (es folgt nur nichts Ausschließendes); genügt es nicht (`nein`) oder ist das offen, bleibt die Bedeutung `offen` und damit auch der Ausgang `offen`. Ohne Beispiel bleibt die Bedeutung in jeder Lesart `offen`, nie `nein`. -/
 theorem beispielsgrund_beispiele :
-    beispielsgrundFuerBedeutung true false false = .besteht ∧ beispielsgrundFuerBedeutung false true false = .besteht ∧
-    beispielsgrundFuerBedeutung false false true = .besteht ∧ beispielsgrundFuerBedeutung false false false = .nichtGeregelt := by decide
+    beispielsgrundFuerBedeutung .ja .nein .nein .ja = .ja ∧ beispielsgrundFuerBedeutung .nein .ja .nein .ja = .ja ∧
+    beispielsgrundFuerBedeutung .nein .nein .ja .ja = .ja ∧ beispielsgrundFuerBedeutung .ja .nein .nein .nein = .offen ∧
+    beispielsgrundFuerBedeutung .ja .nein .nein .offen = .offen ∧ beispielsgrundFuerBedeutung .nein .nein .nein .ja = .offen ∧
+    beispielsgrundFuerBedeutung .offen .nein .nein .ja = .offen ∧
+    revisionNachAbs1 .ja (beispielsgrundFuerBedeutung .ja .nein .nein .ja) = .nichtGeregelt ∧
+    revisionNachAbs1 .ja (beispielsgrundFuerBedeutung .ja .nein .nein .nein) = .offen ∧
+    revisionNachAbs1 .nein (beispielsgrundFuerBedeutung .ja .nein .nein .ja) = .ausgeschlossen := by decide
 
 /-- Die Bausteine: ‚Nur wenn‘ ist der Ausschluss der Verneinung. -/
 theorem notwendig_ist_ausschluss_der_verneinung (w : Wertung) :
@@ -526,19 +541,30 @@ theorem kombiniere_beispiele :
 
 theorem gruende503_beispiele :
     revisionAusGrundBegehrbar ⟨keinGrund, .nein, .nein, .nein⟩ = .ausgeschlossen ∧
-    revisionAusGrundBegehrbar ⟨keinGrund, .ja, .nein, .nein⟩ = .besteht ∧
-    revisionAusGrundBegehrbar ⟨keinGrund, .nein, .ja, .nein⟩ = .besteht ∧
-    revisionAusGrundBegehrbar ⟨keinGrund, .nein, .nein, .ja⟩ = .besteht ∧
-    revisionAusGrundBegehrbar ⟨{ keinGrund with z6RechtswegFehlt := .ja }, .nein, .nein, .nein⟩ = .besteht ∧
+    revisionAusGrundBegehrbar ⟨keinGrund, .ja, .nein, .nein⟩ = .nichtGeregelt ∧
+    revisionAusGrundBegehrbar ⟨keinGrund, .nein, .ja, .nein⟩ = .nichtGeregelt ∧
+    revisionAusGrundBegehrbar ⟨keinGrund, .nein, .nein, .ja⟩ = .nichtGeregelt ∧
+    revisionAusGrundBegehrbar ⟨{ keinGrund with z6RechtswegFehlt := .ja }, .nein, .nein, .nein⟩ = .nichtGeregelt ∧
     revisionAusGrundBegehrbar ⟨keinGrund, .offen, .nein, .nein⟩ = .offen ∧
-    revisionAusGrundBegehrbar ⟨keinGrund, .offen, .nein, .ja⟩ = .besteht := by decide
+    revisionAusGrundBegehrbar ⟨keinGrund, .offen, .nein, .ja⟩ = .nichtGeregelt := by decide
+
+/-- ‚Nur aus einem der folgenden Gründe‘ ist eine notwendige, keine hinreichende Bedingung: Fehlt jeder Grund, ist das Begehren ausgeschlossen (feststehend schlägt offen); liegt ein Grund vor, folgt daraus nie `besteht`, sondern höchstens ‚nicht geregelt‘ (die Zulässigkeit hängt zusätzlich an § 502 und den §§ 505 ff). -/
+theorem gruende503_notwendige_bedingung (g : Gruende503) :
+    revisionAusGrundBegehrbar g ≠ .besteht ∧
+    (grundVorliegt503 g = .nein → revisionAusGrundBegehrbar g = .ausgeschlossen) ∧
+    (grundVorliegt503 g = .ja → revisionAusGrundBegehrbar g = .nichtGeregelt) := by
+  unfold revisionAusGrundBegehrbar
+  cases h : grundVorliegt503 g <;> simp [notwendigeBedingung]
 
 theorem mangel503_beispiele :
     feststellungsgrundlageMangelhaft .nein = .ausgeschlossen ∧ feststellungsgrundlageMangelhaft .ja = .nichtGeregelt ∧
     feststellungsgrundlageMangelhaft .offen = .offen := by decide
 
+/-- Die Lesarten zu RS0043573 (Entscheidungen von 1954 und 1955) gehen ohne Rüge in der Berufung verschieden aus: gilt der Rechtssatz noch (`ja`), ist das Nachtragen ausgeschlossen, sonst nicht geregelt, unentschieden offen; mit Rüge ist in jeder Lesart nichts geregelt. -/
 theorem rechtsruege_beispiele :
-    rechtsruegeNachtragbar false = .ausgeschlossen ∧ rechtsruegeNachtragbar true = .nichtGeregelt := by decide
+    rechtsruegeNachtragbar false .ja = .ausgeschlossen ∧ rechtsruegeNachtragbar false .nein = .nichtGeregelt ∧
+    rechtsruegeNachtragbar false .offen = .offen ∧ rechtsruegeNachtragbar true .ja = .nichtGeregelt ∧
+    rechtsruegeNachtragbar true .nein = .nichtGeregelt ∧ rechtsruegeNachtragbar true .offen = .nichtGeregelt := by decide
 
 theorem ueberpruefung504_beispiele :
     ueberpruefbar504 true false = .besteht ∧ ueberpruefbar504 true true = .besteht ∧
@@ -553,9 +579,15 @@ theorem neueTatsachen_beispiele :
     neueTatsachenFuerGrund504 .nichtigkeit = .nichtGeregelt ∧ neueTatsachenFuerGrund504 .verfahrensmangel = .nichtGeregelt ∧
     neueTatsachenFuerGrund504 .aktenwidrigkeit = .ausgeschlossen ∧ neueTatsachenFuerGrund504 .rechtlicheBeurteilung = .ausgeschlossen := by decide
 
+/-- Die Lesarten zu RS0016473 und RS0042025 (Entscheidungen von 1959 bis 1982) unterscheiden sich in beiden ausdrücklichen Fällen: gilt der Rechtssatz noch (`ja`), ist die neue Argumentation bei Tatsachen aus erster Instanz `besteht`, ohne sie `ausgeschlossen`; gilt er nicht (`nein`), ist nichts geregelt; unentschieden bleibt es offen. Bei einer hindernden Vorschrift ist in jeder Lesart nichts geregelt. -/
 theorem neueArgumentation_beispiele :
-    neueRechtlicheArgumentation504 true false = .besteht ∧ neueRechtlicheArgumentation504 false false = .ausgeschlossen ∧
-    neueRechtlicheArgumentation504 true true = .ausgeschlossen := by decide
+    neueRechtlicheArgumentation504 true false .ja = .besteht ∧ neueRechtlicheArgumentation504 true false .nein = .nichtGeregelt ∧
+    neueRechtlicheArgumentation504 true false .offen = .offen ∧
+    neueRechtlicheArgumentation504 false false .ja = .ausgeschlossen ∧ neueRechtlicheArgumentation504 false false .nein = .nichtGeregelt ∧
+    neueRechtlicheArgumentation504 false false .offen = .offen ∧
+    neueRechtlicheArgumentation504 false true .ja = .ausgeschlossen ∧
+    neueRechtlicheArgumentation504 true true .ja = .nichtGeregelt ∧ neueRechtlicheArgumentation504 true true .nein = .nichtGeregelt ∧
+    neueRechtlicheArgumentation504 true true .offen = .nichtGeregelt := by decide
 
 /-- Die beiden Lesarten zum anzuwendenden Recht gehen bei Anhaltspunkten ohne Rechtsrüge verschieden aus; ohne gewählte Lesart bleibt es offen. -/
 theorem lesarten_kollisionsrecht :
