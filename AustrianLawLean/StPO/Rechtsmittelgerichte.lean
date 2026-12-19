@@ -337,4 +337,11 @@ theorem urteil_verkuendung_beispiele :
     urteilNachVerhandlungZuVerkuenden false = .besteht ∧ urteilNachVerhandlungZuVerkuenden true = .nichtGeregelt := by
   decide
 
+/-- Proben zur Ordnung der Gerichte und zum Instanzenzug: Das Bezirksgericht hat Ordnung 0, das Landesgericht 1; jede Paarung von Spruchkörper und Rechtsmittel. -/
+theorem ordnung_und_instanzen_proben :
+    Gerichtssitz.ordnung ⟨.bezirksgericht, 1, .wien⟩ = 0 ∧ Gerichtssitz.ordnung ⟨.landesgericht, 1, .wien⟩ = 1 ∧
+    rechtsmittelgericht .bezirksgericht .nichtigkeitsbeschwerde = .landesgericht ∧ rechtsmittelgericht .landesgerichtEinzelrichter .berufung = .oberlandesgericht ∧
+    rechtsmittelgericht .schoeffengericht .nichtigkeitsbeschwerde = .obersterGerichtshof ∧ rechtsmittelgericht .geschworenengericht .berufung = .oberlandesgericht := by
+  decide
+
 end AustrianLawLean.StPO.Rechtsmittelgerichte

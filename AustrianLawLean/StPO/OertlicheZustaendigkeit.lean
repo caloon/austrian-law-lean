@@ -556,4 +556,18 @@ theorem antrag_beispiele :
     delegierungsantragFormgerecht false true true = .ausgeschlossen ∧ delegierungsantragFormgerecht true false true = .ausgeschlossen := by
   decide
 
+/-- Proben zum gemeinsamen Verfahren (die Rolle als Beteiligte) und zu den Delegierungsgründen der Wirtschaftsstrafsachen (beide Bedingungen sind notwendig). -/
+theorem fuehrung_und_grund_proben :
+    let lg1 : Kandidat := ⟨2, 1, false, true, false, 7, 9⟩
+    let lg2 : Kandidat := ⟨3, 1, false, false, false, 4, 8⟩
+    fuehrendeGerichte true false [lg1, lg2] = [2] ∧ fuehrendeGerichte false false [lg1, lg2] = [3] ∧
+    fuehrtGemeinsamesVerfahren 2 true false [lg1, lg2] = .besteht ∧ fuehrtGemeinsamesVerfahren 3 true false [lg1, lg2] = .ausgeschlossen ∧
+    fuehrtGemeinsamesVerfahren 3 false false [lg1, lg2] = .besteht ∧
+    Delegierungsgrund.wichtig (.wirtschaftsstrafsacheWien true .ja) = .ja ∧ Delegierungsgrund.wichtig (.wirtschaftsstrafsacheWien false .ja) = .nein ∧
+    Delegierungsgrund.wichtig (.wirtschaftsstrafsacheWien true .nein) = .nein ∧ Delegierungsgrund.wichtig (.wirtschaftsstrafsacheWien true .offen) = .offen ∧
+    Delegierungsgrund.wichtig (.wirtschaftsstrafsacheWien false .offen) = .nein ∧
+    uebertragungAnWienerAbteilung true .ja false = .besteht ∧ uebertragungAnWienerAbteilung false .ja false = .nichtGeregelt ∧
+    uebertragungAnWienerAbteilung true .nein false = .nichtGeregelt ∧ uebertragungAnWienerAbteilung true .ja true = .ausgeschlossen := by
+  decide
+
 end AustrianLawLean.StPO.OertlicheZustaendigkeit

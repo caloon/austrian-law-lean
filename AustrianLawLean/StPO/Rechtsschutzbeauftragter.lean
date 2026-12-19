@@ -201,11 +201,24 @@ theorem entschaedigung_beispiele :
     (Monat und Tag des Folgejahres) spätestens am 31. März liegt; ein unmöglicher Tag ergibt eine offene Wertung.
     * @key p47a/abs7 -/
 def berichtFristgerecht (monat tag : Nat) : Wertung :=
-  if 1 ≤ monat ∧ monat ≤ 12 ∧ 1 ≤ tag ∧ tag ≤ 31 then Wertung.ofBool (decide (monat < 3 ∨ (monat = 3 ∧ tag ≤ 31))) else .offen
+  if 1 ≤ monat ∧ monat ≤ 12 ∧ 1 ≤ tag ∧ tag ≤ 31 then Wertung.ofBool (decide (monat ≤ 3)) else .offen
 
 /-- Beispiele zur Berichtsfrist. -/
 theorem bericht_beispiele :
     berichtFristgerecht 3 31 = .ja ∧ berichtFristgerecht 1 15 = .ja ∧ berichtFristgerecht 4 1 = .nein ∧ berichtFristgerecht 13 1 = .offen ∧ berichtFristgerecht 3 0 = .offen := by
+  decide
+
+/-- Proben zur Enthaltung wegen eines sonstigen Anlasses, zur Geheimhaltung, zur Tätigkeit bei Gericht, zum Zustellweg und zur Berichtsfrist (Grenzen der Monate und Tage). -/
+theorem rsb_proben :
+    mussSichEnthalten .selbst false .nein false false (.anhaltspunkte .ja) = .besteht ∧ mussSichEnthalten .selbst false .nein false false (.anhaltspunkte .offen) = .offen ∧
+    geheimhaltungspflicht true .ja .ja = .besteht ∧ geheimhaltungspflicht true .ja .nein = .ausgeschlossen ∧ geheimhaltungspflicht true .nein .ja = .ausgeschlossen ∧
+    geheimhaltungspflicht false .ja .ja = .nichtGeregelt ∧ geheimhaltungspflicht true .offen .ja = .offen ∧
+    gleichzeitigeTaetigkeit true true = .ausgeschlossen ∧ gleichzeitigeTaetigkeit true false = .nichtGeregelt ∧ gleichzeitigeTaetigkeit false true = .nichtGeregelt ∧
+    gleichzeitigeTaetigkeit false false = .nichtGeregelt ∧
+    zustellungZulaessig .geschaeftsstelleObersterGerichtshof = .nichtGeregelt ∧ zustellungZulaessig .unmittelbar = .ausgeschlossen ∧
+    berichtFristgerecht 1 1 = .ja ∧ berichtFristgerecht 2 28 = .ja ∧ berichtFristgerecht 3 1 = .ja ∧ berichtFristgerecht 3 31 = .ja ∧ berichtFristgerecht 4 1 = .nein ∧
+    berichtFristgerecht 12 31 = .nein ∧ berichtFristgerecht 12 32 = .offen ∧ berichtFristgerecht 1 32 = .offen ∧ berichtFristgerecht 0 1 = .offen ∧ berichtFristgerecht 13 1 = .offen ∧
+    berichtFristgerecht 1 0 = .offen ∧ weisungBindet = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.StPO.Rechtsschutzbeauftragter

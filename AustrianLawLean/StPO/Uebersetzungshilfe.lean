@@ -271,4 +271,12 @@ def uebersetzungshilfeParagraphen : List Nat := [56]
 theorem bruecke_rechte_verweis : Rechte.Beschuldigtenrecht.verweis .uebersetzungshilfe = uebersetzungshilfeParagraphen := by
   decide
 
+/-- Proben zu den Stellen der Geltendmachung: wie bei der Akteneinsicht, das Gericht nur bei Ausforschungsverfahren auf Verlangen des Opfers. -/
+theorem geltendmachung_proben :
+    stellenFuerGeltendmachung .ermittlungsverfahren true true true = [Stelle.staatsanwaltschaft, Stelle.gericht] ∧
+    stellenFuerGeltendmachung .ermittlungsverfahren true true false = [Stelle.staatsanwaltschaft] ∧
+    stellenFuerGeltendmachung .ermittlungsverfahren true false true = [Stelle.staatsanwaltschaft] ∧
+    stellenFuerGeltendmachung .hauptverfahren false false false = [Stelle.gericht] := by
+  decide
+
 end AustrianLawLean.StPO.Uebersetzungshilfe

@@ -854,4 +854,146 @@ theorem wiener_abteilung_beispiele :
     gerichtsabteilungWien .nichtGeregelt true = .nichtGeregelt := by
   decide
 
+/-! ## Zeilenproben der Kataloge und Rechenproben -/
+
+/-- Eine Tat mit niedriger Strafdrohung (zwölf Monate Höchstmaß) und gegebenem Straftatbestand, sonst wie `muster`: Für die Proben der Katalogzeilen, damit nur der Katalog entscheidet. -/
+def mitTatbestand (tb : Straftatbestand) : Anklagetat := { muster (.freiheitsstrafeMonate 0 12) with tatbestand := tb }
+
+/-- Rechenproben zu § 29 Abs 2: Straflose und lebenslang bedrohte Taten, die Grenzen der Überschreitung nach § 313 StGB (um die Hälfte, höchstens 20 Jahre) und die Untergrenze. -/
+theorem strafdrohung_proben :
+    obergrenzeUeber .straflos 0 false = false ∧ obergrenzeUeber .straflos 0 true = false ∧ obergrenzeUeber .lebenslang 9999 false = true ∧ obergrenzeUeber .lebenslang 9999 true = true ∧
+    obergrenzeUeber (.freiheitsstrafeMonate 0 200) 239 true = true ∧ obergrenzeUeber (.freiheitsstrafeMonate 0 100) 149 true = true ∧
+    obergrenzeUeber (.freiheitsstrafeMonate 0 100) 150 true = false ∧ untergrenzeUeber .lebenslang 0 = false ∧ untergrenzeUeber .straflos 0 = false ∧
+    untergrenzeUeber (.freiheitsstrafeMonate 13 20) 12 = true ∧ untergrenzeUeber (.freiheitsstrafeMonate 12 20) 12 = false := by
+  decide
+
+/-- Zeilenproben: Jede Zeile der Kataloge des § 30 Abs 1, § 31 Abs 2 und 3 trifft die Tat, die sie nennt (Absatz, Ziffer und Fall wie in der Zeile), und die Grenzen der Bereiche
+    gelten; Paragraphen daneben, mit anderem Absatz, anderer Ziffer oder anderem Fall nicht. -/
+theorem katalog_zeilen_proben :
+    (∀ t ∈ [(⟨105, 0, none, none, none⟩ : Straftatbestand), ⟨107, 0, none, none, none⟩, ⟨107, 1, none, none, none⟩, ⟨107, 3, none, none, none⟩, ⟨153, 1, none, none, none⟩,
+        ⟨153, 3, none, none, none⟩, ⟨159, 0, none, none, none⟩, ⟨177, 3, none, none, none⟩, ⟨177, 4, none, none, none⟩, ⟨177, 5, none, none, none⟩, ⟨181, 0, none, none, none⟩,
+        ⟨181, 2, some 3, none, none⟩, ⟨181, 3, none, none, none⟩, ⟨181, 5, none, none, none⟩, ⟨181, 7, none, none, none⟩, ⟨181, 9, none, none, none⟩, ⟨247, 1, some 2, none, none⟩,
+        ⟨283, 0, some 4, none, none⟩, ⟨247, 2, some 2, none, none⟩], katalogTrifft katalogBezirksgerichtAusnahmen t = .ja) ∧
+    (∀ t ∈ [(⟨103, 0, none, none, none⟩ : Straftatbestand), ⟨242, 0, none, none, none⟩, ⟨244, 0, none, none, none⟩, ⟨246, 0, none, none, none⟩, ⟨248, 0, none, none, none⟩,
+        ⟨249, 0, none, none, none⟩, ⟨251, 0, none, none, none⟩, ⟨252, 0, none, none, none⟩, ⟨258, 0, none, none, none⟩, ⟨279, 0, none, none, none⟩, ⟨280, 0, none, none, none⟩,
+        ⟨316, 0, none, none, none⟩, ⟨320, 0, none, none, none⟩, ⟨321, 11, none, none, none⟩], katalogTrifft katalogGeschworenengericht t = .ja) ∧
+    (∀ t ∈ [(⟨102, 0, none, none, none⟩ : Straftatbestand), ⟨104, 0, none, none, none⟩, ⟨241, 0, none, none, none⟩, ⟨243, 0, none, none, none⟩, ⟨245, 0, none, none, none⟩, ⟨247, 0, none, none, none⟩,
+        ⟨259, 0, none, none, none⟩, ⟨278, 0, none, none, none⟩, ⟨281, 0, none, none, none⟩, ⟨315, 0, none, none, none⟩, ⟨321, 0, none, none, none⟩, ⟨321, 10, none, none, none⟩, ⟨249, 1, none, none, none⟩],
+        katalogTrifft katalogGeschworenengericht t = .nein) ∧
+    (∀ t ∈ [(⟨77, 0, none, none, none⟩ : Straftatbestand), ⟨78, 0, none, none, none⟩, ⟨79, 0, none, none, none⟩, ⟨131, 0, none, none, none⟩, ⟨140, 0, none, none, none⟩,
+        ⟨142, 0, some 2, none, none⟩, ⟨202, 0, none, none, none⟩, ⟨205, 0, none, none, none⟩, ⟨207, 0, none, none, none⟩, ⟨274, 0, none, none, none⟩, ⟨275, 0, none, none, none⟩,
+        ⟨302, 0, none, none, none⟩], katalogTrifft katalogSchoeffengericht t = .ja) ∧
+    (∀ t ∈ [(⟨76, 0, none, none, none⟩ : Straftatbestand), ⟨80, 0, none, none, none⟩, ⟨130, 0, none, none, none⟩, ⟨141, 0, none, none, none⟩, ⟨142, 0, some 1, none, none⟩, ⟨203, 0, none, none, none⟩,
+        ⟨204, 0, none, none, none⟩, ⟨206, 0, none, none, none⟩, ⟨273, 0, none, none, none⟩, ⟨276, 0, none, none, none⟩, ⟨301, 0, none, none, none⟩, ⟨303, 0, none, none, none⟩],
+        katalogTrifft katalogSchoeffengericht t = .nein) ∧
+    (∀ t ∈ [(⟨128, 0, some 1, some 5, none⟩ : Straftatbestand), ⟨130, 0, some 2, none, some 1⟩, ⟨132, 0, some 2, none, some 1⟩, ⟨133, 0, some 2, none, some 1⟩, ⟨147, 0, some 2, none, none⟩,
+        ⟨148, 1, some 2, none, some 2⟩, ⟨153, 0, some 3, none, some 1⟩, ⟨156, 0, some 1, none, none⟩, ⟨157, 0, none, none, none⟩], katalogTrifft katalogSchoeffengerichtBetrag t = .ja) ∧
+    (∀ t ∈ [(⟨127, 0, none, none, none⟩ : Straftatbestand), ⟨128, 0, some 1, some 4, none⟩, ⟨128, 0, some 2, some 5, none⟩, ⟨130, 0, some 2, none, some 2⟩, ⟨130, 0, some 1, none, some 1⟩,
+        ⟨132, 0, some 2, none, some 2⟩, ⟨133, 0, some 2, none, some 2⟩, ⟨147, 0, some 1, none, none⟩, ⟨148, 0, some 2, none, some 2⟩, ⟨148, 1, some 2, none, some 1⟩,
+        ⟨153, 0, some 3, none, some 2⟩, ⟨153, 0, some 2, none, some 1⟩, ⟨156, 0, some 2, none, none⟩, ⟨155, 0, none, none, none⟩, ⟨158, 0, none, none, none⟩],
+        katalogTrifft katalogSchoeffengerichtBetrag t = .nein) := by
+  decide
+
+/-- Proben zur Zuständigkeit des Geschworenen- und Schöffengerichts nach Katalog: Die Katalogtat allein genügt beim Geschworenengericht; die Betragskatalogtat nur über 100 000 Euro (nicht bei genau
+    100 000 Euro); Staatsschutzbezug nur mit Bezug auf eine Katalogtat; besondere Bestimmung nur für den genannten Spruchkörper. -/
+theorem kriterium_proben :
+    geschworenenKriterium (mitTatbestand ⟨103, 0, none, none, none⟩) = .ja ∧ geschworenenKriterium (mitTatbestand ⟨999, 0, none, none, none⟩) = .nein ∧
+    geschworenenKriterium { mitTatbestand ⟨282, 0, none, none, none⟩ with bezugAufStaatsschutz := .ja } = .ja ∧
+    geschworenenKriterium { mitTatbestand ⟨282, 0, none, none, none⟩ with bezugAufStaatsschutz := .nein } = .nein ∧
+    geschworenenKriterium { mitTatbestand ⟨999, 0, none, none, none⟩ with bezugAufStaatsschutz := .ja } = .nein ∧
+    geschworenenKriterium { mitTatbestand ⟨999, 0, none, none, none⟩ with besondereBestimmung := some .geschworenengericht } = .ja ∧
+    geschworenenKriterium { mitTatbestand ⟨999, 0, none, none, none⟩ with besondereBestimmung := some .bezirksgericht } = .nein ∧
+    schoeffenKriterium (mitTatbestand ⟨77, 0, none, none, none⟩) = .ja ∧ schoeffenKriterium (mitTatbestand ⟨999, 0, none, none, none⟩) = .nein ∧
+    schoeffenKriterium { mitTatbestand ⟨157, 0, none, none, none⟩ with betragCent := 10000001 } = .ja ∧
+    schoeffenKriterium { mitTatbestand ⟨157, 0, none, none, none⟩ with betragCent := 10000000 } = .nein ∧
+    schoeffenKriterium { mitTatbestand ⟨157, 0, none, none, none⟩ with vorsatzBetragCent := 10000001 } = .ja ∧
+    schoeffenKriterium { mitTatbestand ⟨105, 0, none, none, none⟩ with betragCent := 20000000 } = .nein ∧
+    schoeffenKriterium { mitTatbestand ⟨999, 0, none, none, none⟩ with betragCent := 20000000 } = .nein ∧
+    schoeffenKriterium { mitTatbestand ⟨999, 0, none, none, none⟩ with besondereBestimmung := some .schoeffengericht } = .ja ∧
+    schoeffenKriterium { mitTatbestand ⟨999, 0, none, none, none⟩ with besondereBestimmung := some .geschworenengericht } = .nein ∧
+    einzelrichterKriterium { mitTatbestand ⟨999, 0, none, none, none⟩ with besondereBestimmung := some .landesgerichtEinzelrichter } = .ja ∧
+    einzelrichterKriterium { mitTatbestand ⟨999, 0, none, none, none⟩ with besondereBestimmung := some .schoeffengericht } = .nein ∧
+    schoeffengerichtZustaendig (mitTatbestand ⟨77, 0, none, none, none⟩) = .ja ∧ schoeffengerichtZustaendig (mitTatbestand ⟨103, 0, none, none, none⟩) = .nein ∧
+    schoeffengerichtZustaendig (mitTatbestand ⟨999, 0, none, none, none⟩) = .nein := by
+  decide
+
+/-- Proben zu den Katalogzeilen mit Absatz, Ziffer und Fall: Stimmt die Ziffer oder der Fall nicht, trifft die Zeile nicht; sie trifft nur, wenn alle drei übereinstimmen. -/
+theorem katalogzeile_proben :
+    katalogTrifft [par 128 0 (some 1) (some 5)] ⟨128, 0, some 1, some 4, none⟩ = .nein ∧ katalogTrifft [par 128 0 (some 1) (some 5)] ⟨128, 0, some 1, some 5, none⟩ = .ja ∧
+    katalogTrifft [par 128 0 (some 1) (some 5)] ⟨128, 0, some 1, none, none⟩ = .offen ∧
+    katalogTrifft [par 130 0 (some 2) none (some 1)] ⟨130, 0, some 2, none, some 2⟩ = .nein ∧ katalogTrifft [par 130 0 (some 2) none (some 1)] ⟨130, 0, some 2, some 7, some 1⟩ = .ja ∧
+    katalogTrifft [par 130 0 (some 2) none (some 1)] ⟨130, 0, some 1, none, some 1⟩ = .nein := by
+  decide
+
+/-- Zeilenproben zu den Katalogen des § 32 Abs 1a (zwei Richter im Schöffengericht): Jede Zeile trifft die Tat, die sie nennt; die Beträge gelten nur, wenn sie überschritten sind (100 000
+    Euro bei Z 5, eine Million Euro bei Z 2 und 6); Nachbarparagraphen treffen nicht. -/
+theorem zwei_richter_proben :
+    (∀ n ∈ [76, 143, 169, 171, 173, 176, 201, 202, 205, 206, 207, 278], zweiRichterKatalog (mitTatbestand ⟨n, if n = 278 then 2 else 0, none, none, none⟩) = .ja) ∧
+    zweiRichterKatalog (mitTatbestand ⟨177, 1, none, none, none⟩) = .ja ∧
+    (∀ n ∈ [75, 77, 142, 144, 168, 170, 172, 174, 175, 177, 200, 203, 204, 208, 277, 279], zweiRichterKatalog (mitTatbestand ⟨n, 0, none, none, none⟩) = .nein) ∧
+    zweiRichterKatalog (mitTatbestand ⟨177, 2, none, none, none⟩) = .nein ∧ zweiRichterKatalog (mitTatbestand ⟨278, 1, none, none, none⟩) = .nein ∧
+    zweiRichterKatalog (mitTatbestand ⟨278, 3, none, none, none⟩) = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨304, 0, none, none, none⟩ with betragCent := 10000001 } = .ja ∧ zweiRichterKatalog { mitTatbestand ⟨307, 0, none, none, none⟩ with betragCent := 10000001 } = .ja ∧
+    zweiRichterKatalog { mitTatbestand ⟨302, 0, some 2, none, some 2⟩ with betragCent := 10000001 } = .ja ∧
+    zweiRichterKatalog { mitTatbestand ⟨304, 0, none, none, none⟩ with betragCent := 10000000 } = .nein ∧ zweiRichterKatalog { mitTatbestand ⟨305, 0, none, none, none⟩ with betragCent := 10000001 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨303, 0, none, none, none⟩ with betragCent := 10000001 } = .nein ∧ zweiRichterKatalog { mitTatbestand ⟨306, 0, none, none, none⟩ with betragCent := 10000001 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨302, 0, some 2, none, some 1⟩ with betragCent := 10000001 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨302, 1, some 2, none, some 2⟩ with betragCent := 10000001 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨302, 0, some 1, none, some 2⟩ with betragCent := 10000001 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨302, 0, some 3, none, some 2⟩ with betragCent := 10000001 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨302, 0, some 2, none, some 3⟩ with betragCent := 10000001 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨999, 0, none, none, none⟩ with wertabhaengigesVermoegensdelikt := .ja, betragCent := 100000001 } = .ja ∧
+    zweiRichterKatalog { mitTatbestand ⟨999, 0, none, none, none⟩ with wertabhaengigesVermoegensdelikt := .ja, betragCent := 100000000 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨999, 0, none, none, none⟩ with wertabhaengigesVermoegensdelikt := .nein, betragCent := 100000001 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨999, 0, none, none, none⟩ with finanzvergehen := true, betragCent := 100000001 } = .ja ∧
+    zweiRichterKatalog { mitTatbestand ⟨999, 0, none, none, none⟩ with finanzvergehen := true, betragCent := 100000000 } = .nein ∧
+    zweiRichterKatalog { mitTatbestand ⟨999, 0, none, none, none⟩ with finanzvergehen := false, betragCent := 100000001 } = .nein ∧
+    zweiRichterKatalog (mitTatbestand ⟨321, 0, none, none, none⟩) = .nein ∧ zweiRichterKatalog (mitTatbestand ⟨320, 0, none, none, none⟩) = .nein ∧
+    zweiRichterKriterium (mitTatbestand ⟨999, 0, none, none, none⟩) true = .ja ∧ zweiRichterKriterium (mitTatbestand ⟨999, 0, none, none, none⟩) false = .nein ∧
+    zweiRichterKriterium (mitTatbestand ⟨76, 0, none, none, none⟩) false = .ja := by
+  decide
+
+/-- Rechenproben zu den Beträgen und zum Abschnitt: 100 000 Euro und eine Million Euro in Cent; der 25. Abschnitt des Besonderen Teils (§ 321 ff) wird an § 321 erkannt. -/
+theorem betrag_und_abschnitt_proben :
+    betragUeber { muster (.freiheitsstrafeMonate 0 12) with betragCent := 10000001 } hunderttausendEuro = true ∧
+    betragUeber { muster (.freiheitsstrafeMonate 0 12) with betragCent := 10000000 } hunderttausendEuro = false ∧
+    betragUeber { muster (.freiheitsstrafeMonate 0 12) with betragCent := 100000001 } eineMillionEuro = true ∧
+    betragUeber { muster (.freiheitsstrafeMonate 0 12) with betragCent := 100000000 } eineMillionEuro = false ∧
+    abschnitt25 ⟨321, 0, none, none, none⟩ = true ∧ abschnitt25 ⟨320, 0, none, none, none⟩ = false ∧ abschnitt25 ⟨322, 0, none, none, none⟩ = false := by
+  decide
+
+/-- Proben zu den Aufgaben des Ermittlungsverfahrens und zur Besetzung: Genau die fünf Aufgaben des Abs 1; die Zahl der Richter und Laien je Besetzung. -/
+theorem aufgaben_besetzung_proben :
+    ermittlungsaufgaben.length = 5 ∧
+    (∀ a ∈ [Landesgerichtsaufgabe.zwangsmittelantraege, .einspruchSubjektivesRecht, .einstellungsantrag, .ausforschungBeschuldigter, .verteidigungskostenbeitrag], a ∈ ermittlungsaufgaben) ∧
+    Gerichtsbesetzung.einzelrichter.richter = 1 ∧ Gerichtsbesetzung.schoeffenEinRichter.richter = 1 ∧ Gerichtsbesetzung.schoeffenZweiRichter.richter = 2 ∧ Gerichtsbesetzung.schwurgericht.richter = 3 ∧
+    Gerichtsbesetzung.einzelrichter.laien = 0 ∧ Gerichtsbesetzung.schoeffenEinRichter.laien = 2 ∧ Gerichtsbesetzung.schoeffenZweiRichter.laien = 2 ∧ Gerichtsbesetzung.schwurgericht.laien = 8 := by
+  decide
+
+/-- Grenzproben zu § 32 Abs 2: Genau zwei Geschworene des Geschlechts genügen, einer nicht; beim Schöffengericht genügt einer; die Paragraphen 201 und 207 gehören zur Regel, 200 und 208 nicht;
+    beim Bezirksgericht gibt es keine Anforderung. -/
+theorem geschlechterregel_grenzen :
+    geschlechterregelErfuellt .geschworenengericht ⟨201, 0, none, none, none⟩ true false [true, true, false, false, false, false, false, false] [] = .ja ∧
+    geschlechterregelErfuellt .geschworenengericht ⟨201, 0, none, none, none⟩ true false [true, false, false, false, false, false, false, false] [] = .nein ∧
+    geschlechterregelErfuellt .geschworenengericht ⟨201, 0, none, none, none⟩ true false [true, true, true, true, true, true, false, false] [] = .ja ∧
+    geschlechterregelErfuellt .geschworenengericht ⟨201, 0, none, none, none⟩ true false [true, true, true, true, true, true, true, false] [] = .nein ∧
+    geschlechterregelErfuellt .geschworenengericht ⟨207, 0, none, none, none⟩ true false [true, true, true, true, true, true, true, true] [] = .nein ∧
+    geschlechterregelErfuellt .geschworenengericht ⟨200, 0, none, none, none⟩ true false [true, true, true, true, true, true, true, true] [] = .ja ∧
+    geschlechterregelErfuellt .geschworenengericht ⟨208, 0, none, none, none⟩ true false [true, true, true, true, true, true, true, true] [] = .ja ∧
+    geschlechterregelErfuellt .schoeffengericht ⟨201, 0, none, none, none⟩ true false [] [true, false] = .ja ∧
+    geschlechterregelErfuellt .schoeffengericht ⟨201, 0, none, none, none⟩ true false [] [true, true] = .nein ∧
+    geschlechterregelErfuellt .schoeffengericht ⟨201, 0, none, none, none⟩ true false [] [false, false] = .nein ∧
+    geschlechterregelErfuellt .bezirksgericht ⟨201, 0, none, none, none⟩ true false [] [] = .ja ∧
+    geschlechterregelErfuellt .landesgerichtEinzelrichter ⟨201, 0, none, none, none⟩ true false [] [] = .ja := by
+  decide
+
+/-- Weitere Proben zur Wiener Abteilung: Der Einzelrichter ist ausgeschlossen, wenn Schöffen- oder Geschworenengericht zuständig wäre; das Geschworenengericht bleibt bei § 31 Abs 2. -/
+theorem wiener_abteilung_proben :
+    zustaendigkeitWienerAbteilung .landesgerichtEinzelrichter (mitTatbestand ⟨103, 0, none, none, none⟩) = .ausgeschlossen ∧
+    zustaendigkeitWienerAbteilung .landesgerichtEinzelrichter (mitTatbestand ⟨77, 0, none, none, none⟩) = .ausgeschlossen ∧
+    zustaendigkeitWienerAbteilung .landesgerichtEinzelrichter (mitTatbestand ⟨999, 0, none, none, none⟩) = .besteht ∧
+    zustaendigkeitWienerAbteilung .geschworenengericht (muster .lebenslang) = .besteht ∧
+    zustaendigkeitWienerAbteilung .geschworenengericht (mitTatbestand ⟨999, 0, none, none, none⟩) = .ausgeschlossen := by
+  decide
+
 end AustrianLawLean.StPO.SachlicheZustaendigkeit

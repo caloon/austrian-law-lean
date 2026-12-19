@@ -461,4 +461,14 @@ theorem organ_beispiele :
     gerichtBeurteiltBefangenheit .staatsanwalt = .ausgeschlossen ∧ gerichtBeurteiltBefangenheit .kriminalpolizei = .nichtGeregelt := by
   decide
 
+/-- Grenzproben: wem die Anzeige der Richter jeder Stufe gilt, und für welche Absätze des § 43 die Gründe bei Richtern, Laien und Protokollführern gelten (Absätze 0 und 5 gibt es nicht). -/
+theorem anzeige_und_absatz_proben :
+    anzeigeAn .oberlandesgericht false = ⟨.oberlandesgericht, .praesident⟩ ∧ anzeigeAn .obersterGerichtshof false = ⟨.obersterGerichtshof, .praesident⟩ ∧
+    entscheiderUeberAusschliessung .oberlandesgericht false false false = .adressat ⟨.oberlandesgericht, .praesident⟩ ∧
+    gruendeAnwendbar .richter 0 = .nichtGeregelt ∧ gruendeAnwendbar .richter 1 = .besteht ∧ gruendeAnwendbar .richter 4 = .besteht ∧ gruendeAnwendbar .richter 5 = .nichtGeregelt ∧
+    gruendeAnwendbar .geschworenerOderSchoeffe 0 = .nichtGeregelt ∧ gruendeAnwendbar .geschworenerOderSchoeffe 1 = .besteht ∧
+    gruendeAnwendbar .geschworenerOderSchoeffe 4 = .besteht ∧ gruendeAnwendbar .geschworenerOderSchoeffe 5 = .nichtGeregelt ∧
+    gruendeAnwendbar .protokollfuehrer 0 = .nichtGeregelt ∧ gruendeAnwendbar .protokollfuehrer 1 = .besteht ∧ gruendeAnwendbar .protokollfuehrer 4 = .nichtGeregelt := by
+  decide
+
 end AustrianLawLean.StPO.AusschliessungBefangenheit

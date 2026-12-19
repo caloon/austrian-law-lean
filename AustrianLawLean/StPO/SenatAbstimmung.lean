@@ -292,4 +292,18 @@ theorem enthaltung_wird_guenstigster_meinung_zugezaehlt :
     stimmenMitEnthaltungen [3, 5] 1 = [3, 5, 3] ∧ entscheidung (stimmenMitEnthaltungen [3, 5] 1) = some 3 ∧ entscheidung [3, 5] = some 3 := by
   decide
 
+/-- Proben zur Reihenfolge: die Gruppen, Gleichheit (wer gleich ist, stimmt „vor oder gleichzeitig“), Alphabet und Dienstzeit; Enthaltung ohne abgegebene Stimme. -/
+theorem reihenfolge_proben :
+    Rolle.berichterstatter.gruppe = 0 ∧ Rolle.laie.gruppe = 1 ∧ Rolle.richter.gruppe = 2 ∧ Rolle.vorsitzender.gruppe = 3 ∧
+    stimmtVorOderGleich ⟨.laie, 0, 0, 3⟩ ⟨.laie, 0, 0, 3⟩ = true ∧ stimmtVorOderGleich ⟨.laie, 0, 0, 3⟩ ⟨.laie, 0, 0, 4⟩ = true ∧ stimmtVorOderGleich ⟨.laie, 0, 0, 4⟩ ⟨.laie, 0, 0, 3⟩ = false ∧
+    stimmtVorOderGleich ⟨.richter, 9, 9, 0⟩ ⟨.richter, 9, 9, 0⟩ = true ∧ stimmtVorOderGleich ⟨.richter, 9, 8, 0⟩ ⟨.richter, 9, 9, 0⟩ = false ∧
+    stimmtVorOderGleich ⟨.richter, 9, 9, 0⟩ ⟨.richter, 9, 8, 0⟩ = true ∧ stimmtVorOderGleich ⟨.richter, 9, 9, 0⟩ ⟨.richter, 8, 9, 0⟩ = true ∧
+    stimmtVorOderGleich ⟨.richter, 8, 9, 0⟩ ⟨.richter, 9, 9, 0⟩ = false ∧
+    stimmtVorOderGleich ⟨.berichterstatter, 0, 0, 0⟩ ⟨.berichterstatter, 0, 0, 0⟩ = true ∧ stimmtVorOderGleich ⟨.vorsitzender, 0, 0, 0⟩ ⟨.vorsitzender, 0, 0, 0⟩ = true ∧
+    stimmtVorOderGleich ⟨.berichterstatter, 0, 0, 0⟩ ⟨.laie, 0, 0, 0⟩ = true ∧ stimmtVorOderGleich ⟨.laie, 0, 0, 0⟩ ⟨.berichterstatter, 0, 0, 0⟩ = false ∧
+    stimmtVorOderGleich ⟨.laie, 0, 0, 0⟩ ⟨.richter, 0, 0, 0⟩ = true ∧ stimmtVorOderGleich ⟨.richter, 0, 0, 0⟩ ⟨.vorsitzender, 0, 0, 0⟩ = true ∧
+    stimmtVorOderGleich ⟨.vorsitzender, 0, 0, 0⟩ ⟨.richter, 0, 0, 0⟩ = false ∧
+    stimmenMitEnthaltungen [] 1 = [0] ∧ stimmenMitEnthaltungen [4, 2, 6] 2 = [4, 2, 6, 2, 2] := by
+  decide
+
 end AustrianLawLean.StPO.SenatAbstimmung

@@ -351,4 +351,13 @@ def akteneinsichtParagraphen : List Nat := [51, 52, 53]
 theorem bruecke_rechte_verweis : Rechte.Beschuldigtenrecht.verweis .akteneinsicht = akteneinsichtParagraphen := by
   decide
 
+/-- Proben zu den Stellen: Das Gericht kommt nur bei Ausforschungsverfahren und Verlangen des Opfers hinzu (beides nötig); im Rechtsmittelverfahren nennt der Text keine Stelle. -/
+theorem stellen_proben :
+    stellenFuerEinsicht .ermittlungsverfahren true true false = [Stelle.staatsanwaltschaft] ∧ stellenFuerEinsicht .ermittlungsverfahren true false true = [Stelle.staatsanwaltschaft] ∧
+    stellenFuerEinsicht .ermittlungsverfahren false true true = [Stelle.staatsanwaltschaft, Stelle.kriminalpolizei, Stelle.gericht] ∧
+    stellenFuerEinsicht .rechtsmittelverfahren false false false = [] ∧
+    entscheidendeStellen false .ermittlungsverfahren true true true = [Stelle.staatsanwaltschaft, Stelle.gericht] ∧
+    entscheidendeStellen false .ermittlungsverfahren true true false = [Stelle.staatsanwaltschaft] ∧ entscheidendeStellen false .ermittlungsverfahren true false true = [Stelle.staatsanwaltschaft] := by
+  decide
+
 end AustrianLawLean.StPO.Akteneinsicht
