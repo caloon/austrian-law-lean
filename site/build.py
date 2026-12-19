@@ -53,7 +53,7 @@ Rechtsprechung (`tools/rechtsprechung_seite.py`): Der Abschnitt `## Rechtsprechu
 die Übersicht `rechtsprechung.html` (im Menü unter „Gesetze“), je Gesetz eine Detailseite `rechtsprechung/<kürzel>.html` (große Gesetze auf
 mehreren Seiten) mit dem Wortlaut in »…« und der Einordnung je Modul, und, mit `--api-docs`, in der kopierten API-Dokumentation anstelle der
 langen Liste eine kompakte Tabelle je Modul (`docs_rechtsprechung`, neben `docs_lokal`; die Lean-Dateien bleiben unverändert). Was der Parser
-nicht eindeutig erkennt, bleibt Liste; der Bau gibt die Zählung aus.
+nicht eindeutig erkennt, bleibt Liste; der Bau gibt die Zählung mit dem Grund je unverändertem Punkt aus.
 
 Unterseiten ohne Platzhalter: `DIAGRAMM_SEITEN` (unter `diagramme/`) und `VERWANDTE_SEITEN` (je Projekt eine Datei
 `site/verwandte/<name>.md`, Ausgabe `verwandte/<name>.html`, Übersicht `site/verwandte.md`).

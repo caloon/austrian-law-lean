@@ -62,7 +62,7 @@ def api_index_laden(tsv: Path) -> tuple[set[str], dict[str, str]]:
     return module, dekl
 
 
-RS_ANKER = re.compile(r"rs-R[A-Z]{1,3}\d{7}(?:-\d+)?|Rechtsprechung")
+RS_ANKER = re.compile(r"rs-(?:R[A-Z]{1,3}\d{7}|(?:vwgh|vfgh)-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)?)(?:-\d+)?|Rechtsprechung")
 RS_LINK = re.compile(r'<a href="([^"]*rechtsprechung/[^"]*)"')
 
 
