@@ -58,8 +58,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 VwGH, Abfrage `ris.py judikatur "BSVG §24" --gericht Vwgh --text` (2 Treffer, beide gelesen): Verfahrensfragen (Parteistellung bei Haftung für Beiträge,
 VwGH 15. 5. 2013, 2011/08/0043; Feststellungsinteresse für Beitragsgrundlagen, VwGH 16. 5. 1995, 94/08/0295), keine zur Höhe der Sätze.
 Abfrage `"BSVG §30"` (40 Treffer, die ersten zehn gesehen, das erste gelesen): VwGH 19. 11. 2024, Ra 2023/08/0141
-(ECLI:AT:VWGH:2024:RA2023080141.L07) betrifft die Vermutung forstwirtschaftlicher Flächen (§ 2 Abs 1 Z 1 zweiter Satz BSVG) und nennt
-„auch zu den Beiträgen in der Unfallversicherung § 23 Abs. 3 lit. g iVm. § 30 Abs. 1 BSVG“; keine Entscheidung zur Höhe des
+(ECLI:AT:VWGH:2024:RA2023080141.L07) betrifft die Vermutung forstwirtschaftlicher Flächen (§ 2 Abs 1 Z 1 zweiter Satz BSVG) und nennt »auch zu den Beiträgen in der Unfallversicherung § 23 Abs. 3 lit. g iVm. § 30 Abs. 1 BSVG«; keine Entscheidung zur Höhe des
 Betriebsbeitrags oder zur Mindestgrundlage bei Option. Zur Beitragsgrundlage siehe `BSVG.Beitragsgrundlage`.
 
 ## Spannungen

@@ -90,27 +90,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BEinstG §2"` bei `Justiz` und `Vwgh`, `"BEinstG §9"` bei `Justiz`.
-* **OGH RS0125135** (ECLI:AT:OGH0002:2009:RS0125135): „Der Nachweis der Begünstigteneigenschaft des
+* **OGH RS0125135** (ECLI:AT:OGH0002:2009:RS0125135): »Der Nachweis der Begünstigteneigenschaft des
   Arbeitnehmers ist durch einen rechtskräftigen Bescheid zu führen. Dabei ist auf jenen Zeitpunkt
-  abzustellen, nach dem das Gericht die Sach- und Rechtslage zu beurteilen hat.“ Das Modell nimmt
+  abzustellen, nach dem das Gericht die Sach- und Rechtslage zu beurteilen hat.« Das Modell nimmt
   die Begünstigteneigenschaft als gegeben (Parameter `grad`); der Nachweis (§ 14) ist nicht modelliert.
-* **VwGH Ra 2018/11/0219** (ECLI:AT:VWGH:2020:RA2018110219.L01, Stammrechtssatz): „Dem BEinstG kann
+* **VwGH Ra 2018/11/0219** (ECLI:AT:VWGH:2020:RA2018110219.L01, Stammrechtssatz): »Dem BEinstG kann
   nicht entnommen werden, dass der Grad der Behinderung auch ohne Vorliegen der Voraussetzungen des
   § 2 Abs. 1 BEinstG, also wenn der Grad der Behinderung mit weniger als 50 v. H. eingeschätzt wird,
-  bescheidmäßig festzustellen ist.“ Passt zum Modell: unter 50 vH gibt es keine Begünstigung und
+  bescheidmäßig festzustellen ist.« Passt zum Modell: unter 50 vH gibt es keine Begünstigung und
   keine Anrechnung (`unter_50_nie_beguenstigt`).
 * Zu § 9 Ausgleichstaxe: keine Rechtsprechung des OGH im RIS gefunden (Abfrage `Justiz`, 0 Treffer).
 * Abfrage `ris.py judikatur "BEinstG §1"` und `"BEinstG §4"` bei `Vwgh`:
-  **VwGH 2013/11/0130** (ECLI:AT:VWGH:2015:2013110130.X01): „erfolgt die Berechnung der Pflichtzahl und
+  **VwGH 2013/11/0130** (ECLI:AT:VWGH:2015:2013110130.X01): »erfolgt die Berechnung der Pflichtzahl und
   damit in weiterer Folge auch die Berechnung der Ausgleichstaxe nach der Anzahl der Dienstnehmer und
   nicht nach dem jeweiligen Ausmaß des Beschäftigungsverhältnisses oder der zu verrichtenden Arbeitszeit;
   teilzeitbeschäftigte Dienstnehmer sind sowohl bei der Berechnung der Pflichtzahl einzubeziehen als auch
-  auf die Erfüllung der Beschäftigungspflicht anzurechnen“. Das Modell zählt Köpfe (`zaehle`,
+  auf die Erfüllung der Beschäftigungspflicht anzurechnen«. Das Modell zählt Köpfe (`zaehle`,
   `Beschaeftigter.anrechnung`), nicht Stunden. Die Pflichtzahl als abgerundete Division durch 25
   (Annahme 1) ist durch diese Entscheidung nicht belegt, nur durch den Wortlaut „auf je 25“.
-  **VwGH Ra 2019/11/0137** (ECLI:AT:VWGH:2020:RA2019110137.L01): Die Bildungskarenz gemäß § 11 AVRAG 1993
-  „lässt den Fortbestand des Beschäftigungsverhältnisses unberührt“ und ist „eine der Sphäre des
-  Dienstnehmers zuzurechnende Dienstverhinderung“; im entschiedenen Fall war der Entgeltanspruch im
+  **VwGH Ra 2019/11/0137** (ECLI:AT:VWGH:2020:RA2019110137.L01): Die Bildungskarenz gemäß § 11 AVRAG 1993 »den Fortbestand des Beschäftigungsverhältnisses unberührt« und ist »eine der Sphäre des
+  Dienstnehmers zuzurechnende Dienstverhinderung«; im entschiedenen Fall war der Entgeltanspruch im
   Arbeitsvertrag gesichert, die Anrechnung nach § 5 Abs 1 blieb bestehen. Folge im Modell (**Anwendung**): Der Parameter `entlohnt` meint die
   Entlohnung nach § 7 (nicht wegen der Behinderung gemindert), nicht die tatsächliche Auszahlung in
   jedem Monat; ein begünstigter Behinderter in Bildungskarenz bleibt angerechnet (siehe

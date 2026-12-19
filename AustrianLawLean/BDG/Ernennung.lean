@@ -58,13 +58,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BDG 1979 §10" --gericht Vwgh --text` (229 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2023/12/0088 (ECLI:AT:VWGH:2025:RA2023120088.L01):** „In einem Verfahren betreffend die
+* **VwGH Ra 2023/12/0088 (ECLI:AT:VWGH:2025:RA2023120088.L01):** »In einem Verfahren betreffend die
   Kündigung des provisorischen Dienstverhältnisses kommt es nicht auf die Ursache für die Auslösung der
-  Krankheit an“ (zu § 10 Abs 4 Z 2). Das Modell fragt deshalb für den Kündigungsgrund nur, dass einer vorliegt,
+  Krankheit an« (zu § 10 Abs 4 Z 2). Das Modell fragt deshalb für den Kündigungsgrund nur, dass einer vorliegt,
   nicht, wodurch er verursacht wurde.
-* **VwGH Ra 2023/12/0088 (ECLI:AT:VWGH:2025:RA2023120088.L04, Stammrechtssatz):** „Es ist nicht rechtswidrig,
+* **VwGH Ra 2023/12/0088 (ECLI:AT:VWGH:2025:RA2023120088.L04, Stammrechtssatz):** »Es ist nicht rechtswidrig,
   insbesondere aus häufigen "Krankenständen" mit steigender Tendenz den Schluss zu ziehen, der Beamte habe
-  sich in Ansehung seiner körperlichen Eignung nicht bewährt“. Ob ein Kündigungsgrund vorliegt, ist
+  sich in Ansehung seiner körperlichen Eignung nicht bewährt«. Ob ein Kündigungsgrund vorliegt, ist
   Wertung (Parameter `Kuendigungsgrund`).
 * Zum Zeitpunkt, mit dem die Kündigung „erfolgt“ (Zustellung oder Erlassung des Bescheids), wurde keine
   Entscheidung gelesen; das Modell nimmt den Tag der Zustellung (Annahme, Kandidat für ein Issue).

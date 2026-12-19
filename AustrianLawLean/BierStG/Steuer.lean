@@ -50,12 +50,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BierStG §3" --gericht Vwgh --text` (2 Treffer, beide gesichtet) und `"BierStG 1995 §3"`. Zur Frage, wann eine Brauerei
-von anderen „wirtschaftlich unabhängig“ ist (Abs 5), zwei Entscheidungen zum BierStG 1995: VwGH 99/17/0450, 26. Juni 2000,
-`ECLI:AT:VWGH:2000:1999170450.X01`: „Bei einer richtlinienkonformen Interpretation des Biersteuergesetzes ist daher im hier gegebenen
-Zusammenhang die wirtschaftliche Abhängigkeit bzw Unabhängigkeit im Hinblick auf den Markt zu sehen.“ und VwGH Ro 2016/16/0009, 25. April 2017,
-`ECLI:AT:VWGH:2017:RO2016160009.J01`: der Begriff der wirtschaftlichen Unabhängigkeit stelle „auf die Möglichkeit der betreffenden Brauerei zu
-eigenständigen geschäftlichen Entscheidungen und nicht auf die Auswirkungen des tatsächlichen Marktverhaltens der Brauereien“ ab, wie der EuGH
-am 2. April 2009 (C-83/08, Rn 31 bis 35) beantwortet habe, „[n]icht anders darf daher § 3 Abs. 5 BierStG ausgelegt werden“. Die zweite
+von anderen »wirtschaftlich unabhängig« ist (Abs 5), zwei Entscheidungen zum BierStG 1995: VwGH 99/17/0450, 26. Juni 2000,
+`ECLI:AT:VWGH:2000:1999170450.X01`: »Bei einer richtlinienkonformen Interpretation des Biersteuergesetzes ist daher im hier gegebenen
+Zusammenhang die wirtschaftliche Abhängigkeit bzw Unabhängigkeit im Hinblick auf den Markt zu sehen.« und VwGH Ro 2016/16/0009, 25. April 2017,
+`ECLI:AT:VWGH:2017:RO2016160009.J01`: der Begriff der wirtschaftlichen Unabhängigkeit stelle »auf die Möglichkeit der betreffenden Brauerei zu eigenständigen geschäftlichen Entscheidungen und nicht auf die Auswirkungen des tatsächlichen Marktverhaltens der Brauereien« ab, wie der EuGH am 2. April 2009 (C-83/08, Rn 31 bis 35) beantwortet habe, »[…]icht anders darf daher § 3 Abs. 5 BierStG ausgelegt werden«. Die zweite
 Entscheidung folgt dem Unionsrecht und weicht vom Maßstab der ersten ab (siehe Spannungen). Zu den Beträgen des Abs 1 und der Staffel in Abs 3
 gibt es keine Rechtsprechung. Ein Praxisfall mit Zahlen ist nicht möglich: beide Entscheidungen legen Rechtsfragen fest, nennen aber keine
 Beträge.

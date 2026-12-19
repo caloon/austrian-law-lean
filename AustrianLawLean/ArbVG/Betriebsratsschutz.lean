@@ -46,22 +46,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (10. 12. 2026): OGH-Rechtssätze zu §§ 120, 121 und 122 ArbVG (Justiz).
 
-* **OGH RS0110651** (ECLI:AT:OGH0002:1998:RS0110651, zuletzt 2009-06-02): „Die in den Z 1 bis 3 des § 121 ArbVG angeführten Gründe … sind taxativ aufgezählt. Das bedeutet,
-  daß andere Gründe die Kündigung eines Betriebsratsmitgliedes … nicht rechtfertigen können.“ Im Modell: `voraussetzung121` kennt nur Z 1 bis 3.
-* **OGH RS0115138** (ECLI:AT:OGH0002:2001:RS0115138, zuletzt 2012-02-27): „Für das Vorliegen einer beharrlichen Pflichtverletzung iSd § 121 Z 3 ArbVG ist grundsätzlich
-  eine Abmahnung durch den Arbeitgeber erforderlich“. **RS0029746** (ECLI:AT:OGH0002:1976:RS0029746, zuletzt 2025-01-22): Unter „beharrlich“ sei die Nachhaltigkeit,
-  Unnachgiebigkeit oder Hartnäckigkeit des Willens zu verstehen; die Weigerung müsse „wiederholt“ ereignet haben oder „von derart schwerwiegender Art“ sein; nur im ersten Fall
+* **OGH RS0110651** (ECLI:AT:OGH0002:1998:RS0110651, zuletzt 2009-06-02): »Die in den Z 1 bis 3 des § 121 ArbVG angeführten Gründe … sind taxativ aufgezählt. Das bedeutet,
+  daß andere Gründe die Kündigung eines Betriebsratsmitgliedes … nicht rechtfertigen können.« Im Modell: `voraussetzung121` kennt nur Z 1 bis 3.
+* **OGH RS0115138** (ECLI:AT:OGH0002:2001:RS0115138, zuletzt 2012-02-27): »Für das Vorliegen einer beharrlichen Pflichtverletzung iSd § 121 Z 3 ArbVG ist grundsätzlich
+  eine Abmahnung durch den Arbeitgeber erforderlich«. **RS0029746** (ECLI:AT:OGH0002:1976:RS0029746, zuletzt 2025-01-22): Unter „beharrlich“ sei die Nachhaltigkeit, Unnachgiebigkeit oder Hartnäckigkeit des Willens zu verstehen; die Weigerung müsse „wiederholt“ ereignet haben oder »von derart schwerwiegender Art« sein; nur im ersten Fall
   bedürfe es einer vorangegangenen Ermahnung. Im Modell: Parameter `beharrlich` von `Kuendigung121`.
-* **OGH RS0051325** (ECLI:AT:OGH0002:1988:RS0051325, zuletzt 1995-06-28): Die klagende Partei treffe die Behauptungs- und Beweislast „auch für das Vorliegen des
-  Tatbestandsmerkmales der Unzumutbarkeit der Weiterbeschäftigung“. **RS0051313** (ECLI:AT:OGH0002:1989:RS0051313): Es genüge nicht, dass durch die Weiterbeschäftigung ein
-  Schaden entsteht; es müsse sich „um einen erheblichen Schaden handeln“. **RS0115390** (ECLI:AT:OGH0002:2001:RS0115390, zuletzt 2009-06-02): Von einer Stilllegung einer Betriebsabteilung
-  oder dauernden Einschränkung könne nur gesprochen werden, wenn die Agenden „in Zukunft zur Gänze in Wegfall kommen“.
-* **OGH RS0106955** (ECLI:AT:OGH0002:1997:RS0106955, zuletzt 2021-10-22): Zur Mandatsschutzklausel des § 120 Abs 1: Das Verhalten des Betriebsratsmitglieds werde im Verfahren „einer besonderen Prüfung unterzogen“
+* **OGH RS0051325** (ECLI:AT:OGH0002:1988:RS0051325, zuletzt 1995-06-28): Die klagende Partei treffe die Behauptungs- und Beweislast »auch für das Vorliegen des
+  Tatbestandsmerkmales der Unzumutbarkeit der Weiterbeschäftigung«. **RS0051313** (ECLI:AT:OGH0002:1989:RS0051313): Es genüge nicht, dass durch die Weiterbeschäftigung ein Schaden entsteht; es müsse sich »um einen erheblichen Schaden handeln«. **RS0115390** (ECLI:AT:OGH0002:2001:RS0115390, zuletzt 2009-06-02): Von einer Stilllegung einer Betriebsabteilung oder dauernden Einschränkung könne nur gesprochen werden, wenn die Agenden »in Zukunft zur Gänze in Wegfall kommen«.
+* **OGH RS0106955** (ECLI:AT:OGH0002:1997:RS0106955, zuletzt 2021-10-22): Zur Mandatsschutzklausel des § 120 Abs 1: Das Verhalten des Betriebsratsmitglieds werde im Verfahren »einer besonderen Prüfung unterzogen«
   und abgewogen, inwieweit besondere Umstände es als kausal und entschuldbar erscheinen lassen; provozierende Äußerungen des Arbeitgebers könnten das Verhalten entschuldbar machen (der Rechtssatz nennt
-  auch § 122 Abs 1 Z 5). **RS0106956** (ECLI:AT:OGH0002:1997:RS0106956, zuletzt 2021-10-22): Konnte das Betriebsratsmitglied der Meinung sein, dass eine befugte Mandatsausübung vorliegt, sei die Klausel
-  „auch dann anzuwenden, wenn objektiv gesehen eine Kompetenzüberschreitung vorliegt“. Im Modell: `mandatsklausel` ist eine Wertung.
-* **OGH RS0051465** (ECLI:AT:OGH0002:1987:RS0051465, zuletzt 2013-01-29): „Die Bestimmungen der §§ 120 bis 122 ArbVG sind Spezialnormen, welche den Bestandschutz … abschließend und
-  somit unter Ausschluss des allgemeinen Kündigungsschutzes des § 105 ArbVG regeln.“ Im Modell: `schutzregime`. **RS0102999** (ECLI:AT:OGH0002:1996:RS0102999, zuletzt 2007-10-22):
+  auch § 122 Abs 1 Z 5). **RS0106956** (ECLI:AT:OGH0002:1997:RS0106956, zuletzt 2021-10-22): Konnte das Betriebsratsmitglied der Meinung sein, dass eine befugte Mandatsausübung vorliegt, sei die Klausel »auch dann anzuwenden, wenn objektiv gesehen eine Kompetenzüberschreitung vorliegt«. Im Modell: `mandatsklausel` ist eine Wertung.
+* **OGH RS0051465** (ECLI:AT:OGH0002:1987:RS0051465, zuletzt 2013-01-29): »Die Bestimmungen der §§ 120 bis 122 ArbVG sind Spezialnormen, welche den Bestandschutz … abschließend und
+  somit unter Ausschluss des allgemeinen Kündigungsschutzes des § 105 ArbVG regeln.« Im Modell: `schutzregime`. **RS0102999** (ECLI:AT:OGH0002:1996:RS0102999, zuletzt 2007-10-22):
   Das Zustimmungsurteil sei nicht gleichbedeutend mit der Lösungserklärung (siehe Nicht modelliert). **RS0051226** (ECLI:AT:OGH0002:1989:RS0051226): Die Zustimmung sei eine
   Rechtsgestaltungsentscheidung.
 

@@ -47,27 +47,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 11. 12. 2026: `ris.py judikatur "BBG §40" --gericht Vwgh` (49 Treffer, die ersten 20 in der Normenzeile gesehen),
 `"BBG §41"` (11 Treffer, alle gelesen), `"BBG §42"` (52 Treffer, die ersten 20 in der Normenzeile gesehen). Die meisten Treffer
 betreffen das Verfahren (Gutachten, mündliche Verhandlung); gelesen und hier verwendet:
-* **VwGH 2007/11/0228, 21. 9. 2010 (`ECLI:AT:VWGH:2010:2007110228.X01`):** „Die Ausstellung eines Behindertenpasses durch das
+* **VwGH 2007/11/0228, 21. 9. 2010 (`ECLI:AT:VWGH:2010:2007110228.X01`):** »Die Ausstellung eines Behindertenpasses durch das
   Bundessozialamt kommt nach § 40 Abs. 1 BBG 1990 nur dann in Betracht, wenn ein Grad der Behinderung oder eine Minderung der
-  Erwerbsfähigkeit von mindestens 50 v.H. vorliegt, und zwar zusätzlich zu den in Z. 1 bis 5 genannten Voraussetzungen. Dies
-  ergibt sich nicht nur aus dem insoweit klaren Wortlaut des § 40 Abs. 1 BBG 1990 […]. Der Umstand allein, dass der Bf nach
-  bundesgesetzlichen Vorschriften eine Geldleistung iSd. § 40 Abs. 1 Z. 2 BBG 1990 bezieht, reicht für die Ausstellung eines
-  Behindertenpasses nicht aus.“ Der Rechtssatz bestätigt den Wortlaut (`geldleistung_allein_genuegt_nicht`, ausgewiesen); weiter geht er, wo
-  er sagt, dass Invalidität nach § 255 Abs 3 ASVG „nicht zwingend dazu führt, dass ein Grad der Behinderung iSd. BBG 1990 von
-  wenigstens 50 % vorliegt“. Das Modell führt den Grad deshalb als eigene Eingabe, die keine Grundlage der Z 1 bis 5 ersetzt;
+  Erwerbsfähigkeit von mindestens 50 v.H. vorliegt, und zwar zusätzlich zu den in Z. 1 bis 5 genannten Voraussetzungen. Dies ergibt sich nicht nur aus dem insoweit klaren Wortlaut des § 40 Abs. 1 BBG 1990 […]. Der Umstand allein, dass der Bf nach bundesgesetzlichen Vorschriften eine Geldleistung iSd. § 40 Abs. 1 Z. 2 BBG 1990 bezieht, reicht für die Ausstellung eines Behindertenpasses nicht aus.« Der Rechtssatz bestätigt den Wortlaut (`geldleistung_allein_genuegt_nicht`, ausgewiesen); weiter geht er, wo er sagt, dass Invalidität nach § 255 Abs 3 ASVG »nicht zwingend dazu führt, dass ein Grad der Behinderung iSd. BBG 1990 von
+  wenigstens 50 % vorliegt«. Das Modell führt den Grad deshalb als eigene Eingabe, die keine Grundlage der Z 1 bis 5 ersetzt;
   einen Satz über diese Aussage gibt es nicht.
-* **VwGH Ra 2020/11/0190, 8. 2. 2021 (`ECLI:AT:VWGH:2021:RA2020110190.L01`):** „Seit dem Ablauf der Befristung des
+* **VwGH Ra 2020/11/0190, 8. 2. 2021 (`ECLI:AT:VWGH:2021:RA2020110190.L01`):** »Seit dem Ablauf der Befristung des
   Behindertenpasses (dem gemäß § 45 Abs. 2 BBG 1990 Bescheidcharakter zukam) vermag dieser in Bezug auf den darin festgestellten
-  Grad der Behinderung (§ 42 Abs. 1 BBG 1990) keine Rechtskraftwirkung mehr zu entfalten […]“. Der Rechtssatz sagt, dass der abgelaufene Pass in Bezug auf den darin festgestellten
+  Grad der Behinderung (§ 42 Abs. 1 BBG 1990) keine Rechtskraftwirkung mehr zu entfalten […]«. Der Rechtssatz sagt, dass der abgelaufene Pass in Bezug auf den darin festgestellten
   Grad der Behinderung nichts mehr bindet; er sagt nichts darüber, ob der Ausweis „gültig“ ist, und nennt den letzten Tag der
   Befristung nicht. Dass das Modell einen abgelaufenen Pass in `gueltigAm` als ungültig führt, ist eine **Anwendung** davon
   (der Grad bindet nicht mehr), der letzte Tag „einschließlich“ eine Lesart.
-* **VwGH Ro 2021/11/0008, 14. 3. 2024 (`ECLI:AT:VWGH:2024:RO2021110008.J01`):** „Aus § 42 Abs. 2 BBG 1990 kann eine Ermächtigung
+* **VwGH Ro 2021/11/0008, 14. 3. 2024 (`ECLI:AT:VWGH:2024:RO2021110008.J01`):** »Aus § 42 Abs. 2 BBG 1990 kann eine Ermächtigung
   der Behörde zur Befristung eines Behindertenpasses abgeleitet werden, aber kein Rechtsanspruch - und folglich auch kein
   Antragsrecht - auf Änderung oder Streichung einer eingetragenen Befristung, wenn sich deren Voraussetzungen ändern oder
-  wegfallen.“ Im Modell: `Befristung.befristungZulaessig` (Ermächtigung, keine Pflicht) und `BBG.Verfahren.antragsrecht`.
-* **VwGH 93/09/0377, 23. 3. 1994 (`ECLI:AT:VWGH:1994:1993090377.X08`, Stammrechtssatz 92/08/0035):** „Auch Alterspensionisten
-  können Behinderte iSd BBG 1990 sein; […]“. Der Rechtssatz betrifft den Nachweis nach § 41 Abs 1 BBG, wenn aus Gründen des Bezugs einer Alterspension die
+  wegfallen.« Im Modell: `Befristung.befristungZulaessig` (Ermächtigung, keine Pflicht) und `BBG.Verfahren.antragsrecht`.
+* **VwGH 93/09/0377, 23. 3. 1994 (`ECLI:AT:VWGH:1994:1993090377.X08`, Stammrechtssatz 92/08/0035):** »Auch Alterspensionisten
+  können Behinderte iSd BBG 1990 sein; […]«. Der Rechtssatz betrifft den Nachweis nach § 41 Abs 1 BBG, wenn aus Gründen des Bezugs einer Alterspension die
   Nichtzugehörigkeit zum Kreis der begünstigten Personen nach § 2 und § 14 Abs 2 BEinstG festgestellt worden ist, nicht den Pass
   nach § 40 Abs 1. Dass das Modell für § 40 kein Alter kennt, ist keine Aussage dieses Rechtssatzes; die Übertragung auf § 40 ist
   eine **Analogie** (`alterspensionistin_beispiel` ist nur ein Beispiel).

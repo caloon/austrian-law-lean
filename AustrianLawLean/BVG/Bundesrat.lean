@@ -33,9 +33,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VfGH (abgefragt: `ris.py judikatur "B-VG Art42" --gericht Vfgh`): VfGH G212/03
-(ECLI:AT:VFGH:2004:G212.2003, 13. 3. 2004), Leitsatz: „keine relevante Verletzung der Bestimmungen der
+(ECLI:AT:VFGH:2004:G212.2003, 13. 3. 2004), Leitsatz: »keine relevante Verletzung der Bestimmungen der
 Geschäftsordnung des Bundesrates hinsichtlich der Behandlung von Gesetzesbeschlüssen des Nationalrates
-im Bundesrat“. Das betrifft die Geschäftsordnung des Bundesrates, nicht das Modell. VfGH G270/01 ua
+im Bundesrat«. Das betrifft die Geschäftsordnung des Bundesrates, nicht das Modell. VfGH G270/01 ua
 (ECLI:AT:VFGH:2002:G270.2001) nennt Art 42 Abs 5 und Art 44 Abs 3 B-VG unter den Normen (Bundesfinanzgesetz,
 Verfügung über Bundesvermögen); eine Aussage über das Modell lässt sich daraus nicht ableiten.
 

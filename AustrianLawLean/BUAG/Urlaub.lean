@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BUAG §4" --gericht Justiz --text` (ein Rechtssatz, RS0029058, betrifft die Anrechnung für die Abfertigung, siehe `BUAG.Abfertigung`) und `"BUAG §7"` (ein Rechtssatz). Aus dem Wortlaut:
-* **OGH RS0124724** (Norm ABGB § 1435; BUAG § 7): „Im BUAG ist ein Urlaubsvorgriff nicht vorgesehen.“ Das Modell kennt keinen Vorgriff: Das Ausmaß folgt allein den zurückgelegten Anwartschaftswochen (`ausmassWerktage`). Der Rest des Rechtssatzes (freiwillige Vereinbarung über Freistellung unter Entgeltfortzahlung)
+* **OGH RS0124724** (Norm ABGB § 1435; BUAG § 7): »Im BUAG ist ein Urlaubsvorgriff nicht vorgesehen.« Das Modell kennt keinen Vorgriff: Das Ausmaß folgt allein den zurückgelegten Anwartschaftswochen (`ausmassWerktage`). Der Rest des Rechtssatzes (freiwillige Vereinbarung über Freistellung unter Entgeltfortzahlung)
   ist nicht modelliert.
 
 Zu § 4 Abs 1a und § 6 wurde keine Rechtsprechung gefunden (Abfrage zu § 4 ergab nur RS0029058). Rechtssätze mit Zahlen gibt es nicht; kein Praxisfall.

@@ -70,15 +70,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage: `ris.py judikatur "BAO §217" --gericht Vwgh` (265 Treffer, die ersten zehn gelesen) und
 `ris.py judikatur "BAO §217 Abs7" --gericht Vwgh --text` (21 Treffer). Zu § 212 und § 210 wurde keine
 Rechtsprechung abgefragt.
-* **VwGH Ra 2025/13/0022** (ECLI:AT:VWGH:2025:RA2025130022.L01): „Grobes Verschulden fehlt, wenn überhaupt
-  kein Verschulden oder nur leichte Fahrlässigkeit vorliegt“ (Abs 7; im Modell ist die Beurteilung die
+* **VwGH Ra 2025/13/0022** (ECLI:AT:VWGH:2025:RA2025130022.L01): »Grobes Verschulden fehlt, wenn überhaupt
+  kein Verschulden oder nur leichte Fahrlässigkeit vorliegt« (Abs 7; im Modell ist die Beurteilung die
   `Wertung` `keinGrobesVerschulden`, Voreinstellung `offen`).
-* **VwGH Ra 2025/13/0016** (ECLI:AT:VWGH:2025:RA2025130016.L05): „Das Vorliegen von Verschulden an der
-  Säumnis ist keine Voraussetzung für die (amtswegige) Festsetzung von Säumniszuschlägen. Verschulden ist
-  lediglich für die Frage der Berechtigung eines Antrages auf Herabsetzung bzw. Nichtfestsetzung von
-  Säumniszuschlägen von Relevanz“. Ebenso: „Die Erhebung einer Berufung (Beschwerde) kann damit aber nicht
+* **VwGH Ra 2025/13/0016** (ECLI:AT:VWGH:2025:RA2025130016.L05): »Das Vorliegen von Verschulden an der Säumnis ist keine Voraussetzung für die (amtswegige) Festsetzung von Säumniszuschlägen. Verschulden ist lediglich für die Frage der Berechtigung eines Antrages auf Herabsetzung bzw. Nichtfestsetzung von Säumniszuschlägen von Relevanz«. Ebenso: »Die Erhebung einer Berufung (Beschwerde) kann damit aber nicht
   bereits für sich auch als Antrag auf Herabsetzung (bzw. Nichtfestsetzung) eines Säumniszuschlages
-  gewertet werden.“ Das Modell verlangt deshalb einen `antragHerabsetzung`.
+  gewertet werden.« Das Modell verlangt deshalb einen `antragHerabsetzung`.
 
 ## Befunde
 

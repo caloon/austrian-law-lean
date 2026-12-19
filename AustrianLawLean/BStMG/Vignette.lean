@@ -137,13 +137,13 @@ der Tage ab diesem (Ergänzung im Review PR #888).
 Zur Rechtsnatur der Mautordnung (siehe `## Spannungen`): VwGH Ra 2020/06/0156 (23. 3. 2022), Rechtssatz 4: „Zur
 Rechtsnatur der auf Grundlage des Bundesstraßenfinanzierungsgesetzes erlassenen Mautordnung hat der VwGH bereits
 ausgesprochen, dass diese als Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren ist“. Der
-VfGH und der OGH sahen das 2025 anders: VfGH 24. 6. 2025, V 3/2025 ua (Beschluss, `ECLI:AT:VFGH:2025:V3.2025`), Rz 62: „Daraus folgt, dass das
-BStMG die Mautordnung nicht als Verordnung, sondern als Rechtsakt des Privatrechts konzipiert hat.“; OGH 12. 8. 2025,
+VfGH und der OGH sahen das 2025 anders: VfGH 24. 6. 2025, V 3/2025 ua (Beschluss, `ECLI:AT:VFGH:2025:V3.2025`), Rz 62: »Daraus folgt, dass das
+BStMG die Mautordnung nicht als Verordnung, sondern als Rechtsakt des Privatrechts konzipiert hat.«; OGH 12. 8. 2025,
 8 Ob 102/25w (`ECLI:AT:OGH0002:2025:0080OB00102.25W.0812.000`), Rz 15: Die Regelungen der Mautordnung „sind deshalb
 nicht als Durchführungsverordnung, sondern als Allgemeine Geschäftsbedingungen zu qualifizieren“. Der Rechtssatz
-RS0124049 („ist als Durchführungsverordnung im Sinne des Art18 Abs2 B-VG zu qualifizieren“) verzeichnet seither 8 Ob
+RS0124049 (»ist als Durchführungsverordnung im Sinne des Art18 Abs2 B-VG zu qualifizieren«) verzeichnet seither 8 Ob
 102/25w mit dem Vermerk „gegenteilig“ (Beisatz T3). Eine Entscheidung des VwGH nach dem 24. 6. 2025 zur Rechtsnatur fand das RIS nicht (am 7. Dezember
-2026: `"BStMG 2002 §14"` und `"§16"` beim VwGH nur die Rechtssätze zu Ra 2020/06/0156; Volltextsuche „Mautordnung“
+2026: `"BStMG 2002 §14"` und `"§16"` beim VwGH nur die Rechtssätze zu Ra 2020/06/0156; Volltextsuche ‚Mautordnung‘
 seit 25. 6. 2025: 0 Treffer).
 
 ## Spannungen

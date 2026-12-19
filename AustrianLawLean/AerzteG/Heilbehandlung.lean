@@ -24,19 +24,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "StGB §110" --gericht Justiz --text` (2 Treffer, beide gelesen).
-* **OGH RS0120300** (4Ob121/05f, `ECLI:AT:OGH0002:2005:RS0120300`, zu ABGB § 1311 und StGB § 110 Abs 1): „Hat die ohne
+* **OGH RS0120300** (4Ob121/05f, `ECLI:AT:OGH0002:2005:RS0120300`, zu ABGB § 1311 und StGB § 110 Abs 1): »Hat die ohne
   wirksame Einwilligung des Patienten vorgenommene Operation nachteilige Folgen, so besteht das
   haftungsbegründende Verhalten in der mangelnden Aufklärung über den Operateur und nicht in der Operation
   durch einen anderen als den vereinbarten Arzt. Die mangelnde Aufklärung über den Operateur bewirkt die
   Unwirksamkeit der Einwilligung in die Operation; bereits damit wird die Haftung für die nachteiligen Folgen
-  wegen Verletzung eines Schutzgesetzes begründet.“ Der Rechtssatz betrifft die Aufklärung über den
+  wegen Verletzung eines Schutzgesetzes begründet.« Der Rechtssatz betrifft die Aufklärung über den
   Operateur; die Verallgemeinerung, dass **jede** mangelnde Aufklärung die Einwilligung unwirksam macht, ist hier
   **Lehre und Analogie** (Parameter `aufgeklaert`), nicht Wortlaut des Rechtssatzes.
-* **OGH RS0093203** (9Os121/84, `ECLI:AT:OGH0002:1984:RS0093203`): „Wenn auch der Behandlungsbegriff des § 110 StGB über
+* **OGH RS0093203** (9Os121/84, `ECLI:AT:OGH0002:1984:RS0093203`): »Wenn auch der Behandlungsbegriff des § 110 StGB über
   jenen der Heilbehandlung hinausgeht und alle Behandlungen zu diagnostischen, therapeutischen,
   prophylaktischen oder schmerzlindernden Zwecken gleichermaßen umfaßt, so können darunter wissenschaftliche
   oder experimentelle Versuche an Menschen, die keiner derartigen Behandlung des Betroffenen dienen, nicht
-  verstanden werden.“ Das Modell behandelt nur Behandlungen im Sinn dieses Rechtssatzes.
+  verstanden werden.« Das Modell behandelt nur Behandlungen im Sinn dieses Rechtssatzes.
 
 ## Befunde
 

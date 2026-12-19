@@ -56,17 +56,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "BAO §207" --gericht Vwgh` (347 Treffer, die ersten zehn gelesen) und
 `ris.py judikatur "BAO §209 Abs3" --gericht Vwgh` (37 Treffer).
-* **VwGH Ro 2022/16/0020** (ECLI:AT:VWGH:2024:RO2022160020.J02): „Die Zehnjahresfrist des § 209 Abs. 3
+* **VwGH Ro 2022/16/0020** (ECLI:AT:VWGH:2024:RO2022160020.J02): »Die Zehnjahresfrist des § 209 Abs. 3
   BAO beginnt schon mit ‚Entstehung des Abgabenanspruches (§ 4)‘ und nicht nach Maßgabe der in § 208 BAO
   für die Verjährungsfristen nach § 207 BAO getroffenen Regelungen, also nicht etwa erst mit Ablauf des
-  Jahres, in dem der Anspruch entstanden“ ist (`absoluteGrenze` rechnet ab dem Tag der Entstehung).
-* **VwGH Ra 2024/13/0121** (ECLI:AT:VWGH:2025:RA2024130121.L04): „Gemäß § 209a Abs. 1 BAO steht der
+  Jahres, in dem der Anspruch entstanden« ist (`absoluteGrenze` rechnet ab dem Tag der Entstehung).
+* **VwGH Ra 2024/13/0121** (ECLI:AT:VWGH:2025:RA2024130121.L04): »Gemäß § 209a Abs. 1 BAO steht der
   Eintritt der Verjährung einer Abgabenfestsetzung, die in einer Beschwerdevorentscheidung oder in einem
   Erkenntnis zu erfolgen hat, nicht entgegen. Dies gilt auch für die absolute Verjährung iSd § 209 Abs. 3
-  BAO“ (`festsetzungZulaessig`, Schalter `inBveOderErkenntnis`).
-* **VwGH Ro 2022/16/0020** (ECLI:AT:VWGH:2024:RO2022160020.J05): „Das Recht, einen Verspätungszuschlag,
+  BAO« (`festsetzungZulaessig`, Schalter `inBveOderErkenntnis`).
+* **VwGH Ro 2022/16/0020** (ECLI:AT:VWGH:2024:RO2022160020.J05): »Das Recht, einen Verspätungszuschlag,
   Anspruchszinsen, Säumniszuschläge oder Abgabenerhöhungen festzusetzen, verjährt gemäß § 207 Abs. 2
-  letzter Satz BAO gleichzeitig mit dem Recht auf Festsetzung der Abgabe.“ (Das Modell gibt dem
+  letzter Satz BAO gleichzeitig mit dem Recht auf Festsetzung der Abgabe.« (Das Modell gibt dem
   Säumniszuschlag keine eigene Verjährung.)
 
 ## Befunde

@@ -67,16 +67,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BDG 1979 §56" --gericht Vwgh --text` (292 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2020/12/0044 (ECLI:AT:VWGH:2021:RA2020120044.L02, Stammrechtssatz):** „Jeder der in dieser Bestimmung genannten
-  Tatbestände rechtfertigt für sich allein die Feststellung der Unzulässigkeit der Nebenbeschäftigung“ (zu § 56 Abs 2). Das
+* **VwGH Ra 2020/12/0044 (ECLI:AT:VWGH:2021:RA2020120044.L02, Stammrechtssatz):** »Jeder der in dieser Bestimmung genannten
+  Tatbestände rechtfertigt für sich allein die Feststellung der Unzulässigkeit der Nebenbeschäftigung« (zu § 56 Abs 2). Das
   Modell verknüpft die drei Tatbestände deshalb mit „oder“ (`nebenbeschaeftigung_unzulaessig_je_tatbestand`).
-* **VwGH Ra 2017/12/0123 (ECLI:AT:VWGH:2018:RA2017120123.L05):** „Das bloße Innehaben von Vermögensrechten wird vom Begriff der
+* **VwGH Ra 2017/12/0123 (ECLI:AT:VWGH:2018:RA2017120123.L05):** »Das bloße Innehaben von Vermögensrechten wird vom Begriff der
   Nebenbeschäftigung nicht umfasst. So ist beispielsweise die Stellung als Mehrheitsgesellschafter, mit der die bloße Innehabung
-  von Vermögenswerten einhergeht, für sich genommen keine Nebenbeschäftigung“ (Normen im RIS: BDG 1979 §56 und § 32 Abs 1 DPL NÖ
+  von Vermögenswerten einhergeht, für sich genommen keine Nebenbeschäftigung« (Normen im RIS: BDG 1979 §56 und § 32 Abs 1 DPL NÖ
   1972; die Entscheidung betraf die niederösterreichische Dienstpragmatik, die Übertragung auf § 56 BDG beruht auf dem Verweis des
   Gerichtshofs auf die Materialien zu § 56 BDG). Das Modell hat dafür den Parameter `bloßesInnehaben` (Feld `blossesInnehaben`).
-* **VwGH Ra 2020/12/0044 (ECLI:AT:VWGH:2021:RA2020120044.L01):** Die Beurteilung, ob eine Gefährdung wesentlicher dienstlicher
-  Interessen anzunehmen ist, ist „eine Entscheidung anhand der jeweiligen Umstände des Einzelfalls“. Sie bleibt Parameter.
+* **VwGH Ra 2020/12/0044 (ECLI:AT:VWGH:2021:RA2020120044.L01):** Die Beurteilung, ob eine Gefährdung wesentlicher dienstlicher Interessen anzunehmen ist, ist »eine Entscheidung anhand der jeweiligen Umstände des Einzelfalls«. Sie bleibt Parameter.
 * Zu § 44, § 46 und § 47 wurden keine Rechtssätze abgefragt (Kandidaten für eine spätere Runde).
 
 ## Befunde

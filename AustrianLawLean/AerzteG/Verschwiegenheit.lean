@@ -53,13 +53,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ÄrzteG 1998 §54" --gericht Justiz --text` (4 Treffer, davon die ersten gelesen).
-* **OGH RS0117236** (`ECLI:AT:OGH0002:2002:RS0117236`, zu § 54 Abs 2 Z 4): „Das Vorliegen höherwertiger Interessen
+* **OGH RS0117236** (`ECLI:AT:OGH0002:2002:RS0117236`, zu § 54 Abs 2 Z 4): »Das Vorliegen höherwertiger Interessen
   kann im Einzelfall eine Durchbrechung der ärztlichen Verschwiegenheitspflicht rechtfertigen. Die Erwähnung der
   Bereiche "öffentliche Gesundheitspflege" und "Rechtspflege" darf demgegenüber zur Vermeidung von
   Wertungswidersprüchen zu § 121 Abs 5 StGB nicht dahin interpretiert werden, dass es außerhalb dieser Bereiche
   keine anderen Interessen gebe, die als höherwertig angesehen werden dürften. Auch das Interesse dritter
   Personen an ihrer eigenen Gesundheit muss den von § 54 Abs 2 Z 4 ÄrzteG 1998 genannten Bereichen zumindest
-  gleichgesetzt werden.“ Das Modell hat dafür die Interessen `Interesse.gesundheitDritter` und
+  gleichgesetzt werden.« Das Modell hat dafür die Interessen `Interesse.gesundheitDritter` und
   `Interesse.andereHoeherwertige` (Rechtssatz, keine bloße Wiedergabe des Gesetzes).
 
 ## Befunde

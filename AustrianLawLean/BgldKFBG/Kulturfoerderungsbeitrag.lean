@@ -37,13 +37,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Burg
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "ORF-Beitrags-Gesetz 2024 §3" --gericht Vwgh` (die Treffer zum Kulturförderungsbeitrag).
-* VwGH 7. 10. 2025, Ra 2025/15/0014, RS 1 (ECLI:AT:VWGH:2025:RA2025150014.L01): „Der burgenländische
+* VwGH 7. 10. 2025, Ra 2025/15/0014, RS 1 (ECLI:AT:VWGH:2025:RA2025150014.L01): »Der burgenländische
   Kulturförderungsbeitrag ist eine Landesabgabe, die an die ORF-Beitragspflicht anknüpft. Eine Beitragspflicht
   besteht für jene Beitragspflichtigen im privaten Bereich, die auf Grund eines Hauptwohnsitzes im Burgenland
-  ORF-beitragspflichtig sind (§ 2 Abs. 1 iVm § 1 KFBG 2024 iVm § 3 Abs. 1 ORF-Beitrags-Gesetz 2024).“
-* VwGH 7. 10. 2025, Ra 2025/15/0014, RS 2 (ECLI:AT:VWGH:2025:RA2025150014.L02): Gegenstand der Rundung
-  nach § 3 Abs 4 KFBG 2024 ist „der monatliche Abgabenanspruch und nicht die zusammengefasst eingehobene
-  Summe mehrerer Beiträge“. Daher rundet `abgabeMonat` je Monat.
+  ORF-beitragspflichtig sind (§ 2 Abs. 1 iVm § 1 KFBG 2024 iVm § 3 Abs. 1 ORF-Beitrags-Gesetz 2024).«
+* VwGH 7. 10. 2025, Ra 2025/15/0014, RS 2 (ECLI:AT:VWGH:2025:RA2025150014.L02): Gegenstand der Rundung nach § 3 Abs 4 KFBG 2024 ist »der monatliche Abgabenanspruch und nicht die zusammengefasst eingehobene
+  Summe mehrerer Beiträge«. Daher rundet `abgabeMonat` je Monat.
 
 ## Befunde
 

@@ -48,20 +48,15 @@ steht im geltenden Text nirgends; Werte kommen hier nur aus dem Gesetzestext und
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "BVergG 2018 §46" --gericht Vwgh` (2 Treffer). Nur was im Wortlaut steht:
-* **Ra 2022/04/0131 (VwGH, 12.5.2025, Rechtssatz 2):** „Eine derart substanzielle Abweichung von den
-  Ausschreibungsbedingungen - eine Zuschlagserteilung, die überhaupt nicht auf den ursprünglichen
-  Ausschreibungsbedingungen beruhte […] - führt vielmehr dazu, dass der tatsächlich erteilte Zuschlag
-  nicht als einer anzusehen ist, der auf den ursprünglich bekanntgemachten Bedingungen beruhte. Es wäre
-  dies vielmehr als Fall einer Direktvergabe zu qualifizieren und mit den dagegen bestehenden
-  Rechtsmitteln zu bekämpfen […]“ Im Modell nicht abgebildet (Rechtsschutz).
+* **Ra 2022/04/0131 (VwGH, 12.5.2025, Rechtssatz 2):** »Eine derart substanzielle Abweichung von den Ausschreibungsbedingungen - fallbezogen eine Zuschlagserteilung, die überhaupt nicht auf den ursprünglichen Ausschreibungsbedingungen beruhte […] - führt vielmehr dazu, dass der tatsächlich erteilte Zuschlag nicht als einer anzusehen ist, der auf den ursprünglich bekanntgemachten Bedingungen beruhte. Es wäre dies vielmehr als Fall einer Direktvergabe zu qualifizieren und mit den dagegen bestehenden Rechtsmitteln zu bekämpfen […]« Im Modell nicht abgebildet (Rechtsschutz).
 * **Ra 2019/03/0128 (VwGH, 26.3.2021, Rechtssatz):** Die Vertraulichkeitsbestimmung (§ 27 Abs 1) komme
   „etwa bei Direktvergaben nicht zur Anwendung kommen (vgl. etwa §§ 46 und 47 BVergG 2018 […])“. Der Rechtssatz
   betrifft die Fassung vor 1. März 2026 (er zitiert § 47 Abs 8 alt); die aufgezählten Vorschriften in
   § 46 Abs 1 und § 47 Abs 1 nennen seit der Neufassung auch § 26 und § 27 (Anwendung des Rechtssatzes
   auf die geltende Fassung ist daher **nicht** gedeckt). Im Modell nicht abgebildet.
-* **Ra 2023/04/0060 (VwGH, 6.11.2026, Rechtssatz 2, ECLI:AT:VWGH:2026:RA2023040060.L02):** „Eine Direktvergabe kann ein
+* **Ra 2023/04/0060 (VwGH, 6.11.2026, Rechtssatz 2, ECLI:AT:VWGH:2026:RA2023040060.L02):** »Eine Direktvergabe kann ein
   "Vergabeverfahren ohne vorherige Bekanntmachung" sein und deren Rechtswidrigkeit im Rahmen eines Feststellungsbegehren
-  nach § 28 Abs. 1 Z 2 WVRG 2020 geltend gemacht werden.“ Die Überschreitung der Schwelle des § 151 Abs. 6 allein
+  nach § 28 Abs. 1 Z 2 WVRG 2020 geltend gemacht werden.« Die Überschreitung der Schwelle des § 151 Abs. 6 allein
   erfülle diesen Tatbestand nicht, wenn der Auftraggeber ein Verfahren ohne vorherige Bekanntmachung hätte
   durchführen dürfen. Rechtsschutz, im Modell nicht abgebildet.
 

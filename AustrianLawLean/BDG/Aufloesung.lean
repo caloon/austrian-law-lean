@@ -56,15 +56,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BDG 1979 §20" --gericht Vwgh --text` (73 Treffer, die ersten zehn gelesen).
-* **VwGH Ro 2019/12/0008 (ECLI:AT:VWGH:2021:RO2019120008.J03):** Der Gerichtshof bezeichnet den „maßgeblichen“ Einfluss des
-  § 20 BDG als Voraussetzung der Konventionalstrafe der Wartefrist (im Rechtssatz „Schadenersatzpflicht“; Vergleich mit dem NÖ LBedG 2006, das nur „Einfluss“ verlangt) und gibt die Materialien wieder
-  (AB 1610 BlgNR 24. GP): „[b]loße
+* **VwGH Ro 2019/12/0008 (ECLI:AT:VWGH:2021:RO2019120008.J03):** Der Gerichtshof bezeichnet den „maßgeblichen“ Einfluss des § 20 BDG als Voraussetzung der Konventionalstrafe der Wartefrist (im Rechtssatz »Schadenersatzpflicht«; Vergleich mit dem NÖ LBedG 2006, das nur „Einfluss“ verlangt) und gibt die Materialien wieder (AB 1610 BlgNR 24. GP): »[b]loße
   Beratungs- und Informationstätigkeiten im Rahmen der dienstlichen Aufgaben - wie sie etwa auch in § 43 Abs. 3 BDG 1979 als
-  allgemeine Dienstpflicht normiert sind - … keinen maßgeblichen Einfluss“. Ob Einfluss „maßgeblich“ war, ist Wertung
+  allgemeine Dienstpflicht normiert sind - … keinen maßgeblichen Einfluss«. Ob Einfluss „maßgeblich“ war, ist Wertung
   (Parameter `massgeblicherEinfluss`).
-* **VwGH Ra 2015/12/0031 (ECLI:AT:VWGH:2018:RA2015120031.L01):** „Die Kosten einer Ausbildung sind unabhängig davon zu
+* **VwGH Ra 2015/12/0031 (ECLI:AT:VWGH:2018:RA2015120031.L01):** »Die Kosten einer Ausbildung sind unabhängig davon zu
   ersetzen, ob der Beamte verpflichtet war, diese Ausbildung zu durchlaufen oder er dazu hätte verpflichtet werden
-  können (vgl. VwGH 30.3.2011, 2007/12/0066= VwSlg 18097 A/2011, zu § 20 Abs. 4 BDG 1979).“ Das Modell fragt deshalb nicht
+  können (vgl. VwGH 30.3.2011, 2007/12/0066= VwSlg 18097 A/2011, zu § 20 Abs. 4 BDG 1979).« Das Modell fragt deshalb nicht
   nach dem Zwang zur Ausbildung.
 * Die Frage, ob die Wartefrist (Abs 3a) mit dem Tag nach der Auflösung beginnt, wurde in dieser Abfrage nicht gefunden.
 

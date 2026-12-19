@@ -32,13 +32,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "BAO §108 Abs4" --gericht Vwgh` (48 Treffer, die ersten zehn gelesen).
-* **VwGH Ra 2016/13/0039** (ECLI:AT:VWGH:2017:RA2016130039.L01): „Da gemäß § 108 Abs. 4 BAO die Tage des
+* **VwGH Ra 2016/13/0039** (ECLI:AT:VWGH:2017:RA2016130039.L01): »Da gemäß § 108 Abs. 4 BAO die Tage des
   Postenlaufes nicht in die Beschwerdefrist eingerechnet werden, genügt es zwar, dass der
   Beschwerdeschriftsatz innerhalb der Frist der Post zur Beförderung an die Einbringungsstelle
   übergeben wird. Die Nichteinrechnung setzt jedoch voraus, dass das Schriftstück bei der
-  Abgabenbehörde tatsächlich einlangt“ (`Einbringung.einlangen`).
-* **VwGH Ro 2024/16/0009** (ECLI:AT:VWGH:2025:RO2024160009.J10): „§ 108 Abs. 4 BAO gilt nicht, wenn oder
-  soweit auf das Einlangen eines Anbringens bei der Abgabenbehörde abgestellt wird.“ Das Modell hat
+  Abgabenbehörde tatsächlich einlangt« (`Einbringung.einlangen`).
+* **VwGH Ro 2024/16/0009** (ECLI:AT:VWGH:2025:RO2024160009.J10): »§ 108 Abs. 4 BAO gilt nicht, wenn oder
+  soweit auf das Einlangen eines Anbringens bei der Abgabenbehörde abgestellt wird.« Das Modell hat
   dafür den Schalter `einlangenMassgeblich`. Dazu J08 desselben Beschlusses: „§ 108 Abs. 4 BAO regelt die
   Einrechnung der Tage des Postlaufs in Fristen, legt jedoch nicht das fristauslösende Ereignis fest.“
 * **VwGH Ra 2023/13/0166** (ECLI:AT:VWGH:2024:RA2023130166.L01) zum Botendienst statt Zustelldienst: dort

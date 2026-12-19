@@ -33,24 +33,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "DHG §2" --gericht Justiz --text` und `"DHG §2 Abs1"` (die zehn bzw. zwölf ersten Rechtssätze), `"DHG §6"`, `"DHG §4"`. Aus dem Wortlaut der Rechtssätze:
-* **OGH RS0054783** (Norm DHG § 2 Abs 1): „Der mindere Grad des Versehens stimmt mit dem Begriff der leichten Fahrlässigkeit des allgemeinen Schadenersatzrechtes überein.“ Das Modell
+* **OGH RS0054783** (Norm DHG § 2 Abs 1): »Der mindere Grad des Versehens stimmt mit dem Begriff der leichten Fahrlässigkeit des allgemeinen Schadenersatzrechtes überein.« Das Modell
   übernimmt das: `Grad.mindererGrad` ist die leichte Fahrlässigkeit (vergleiche `ABGB.Schadenersatz.Verschuldensgrad`).
-* **OGH RS0054752** (Norm DHG § 2 Abs 1): „Bei der Ermittlung des tatsächlich zu leistenden Ersatzes des Dienstnehmers ist bei Vorliegen mehrerer Schädiger und bei Anwendung des
+* **OGH RS0054752** (Norm DHG § 2 Abs 1): »Bei der Ermittlung des tatsächlich zu leistenden Ersatzes des Dienstnehmers ist bei Vorliegen mehrerer Schädiger und bei Anwendung des
   Mäßigungsrechtes richtigerweise zunächst der dem Dienstgeber an sich gebührende Ersatz (das ist der Schadenersatzanspruch, gekürzt um die Mitverschuldensquote, und die Höhe der
-  Regreßquote bei mehreren Regreßpflichtigen) festzustellen und erst dann zu entscheiden, wie weit dieser Ersatz noch zu mäßigen ist.“ Das Modell rechnet in dieser Reihenfolge:
+  Regreßquote bei mehreren Regreßpflichtigen) festzustellen und erst dann zu entscheiden, wie weit dieser Ersatz noch zu mäßigen ist.« Das Modell rechnet in dieser Reihenfolge:
   zuerst `anspruch` (Mitverschuldensquote nach `ABGB.Schadenersatz.ersatz`), dann die Grenzen der Mäßigung.
-* **OGH RS0054726** (Norm DHG § 2 Abs 1): „Die Minderung der Ersatzpflicht des Dienstnehmers ist im Gegensatz zur Verschuldensteilung nach § 1304 ABGB nicht bloß vom Verschulden
-  abhängig.“ Darum bestimmt das Modell nicht den Betrag der Mäßigung, sondern nur ihre Grenzen; der Betrag ist Ermessen des Gerichts (Parameter zuerkannt).
-* **OGH RS0120869** (Norm DHG § 6): „Fügt ein Dienstnehmer seinem Dienstgeber anlässlich seiner Dienstleistung einen Schaden zu, so wird der für die Anwendbarkeit des DHG geforderte
+* **OGH RS0054726** (Norm DHG § 2 Abs 1): »Die Minderung der Ersatzpflicht des Dienstnehmers ist im Gegensatz zur Verschuldensteilung nach § 1304 ABGB nicht bloß vom Verschulden
+  abhängig.« Darum bestimmt das Modell nicht den Betrag der Mäßigung, sondern nur ihre Grenzen; der Betrag ist Ermessen des Gerichts (Parameter zuerkannt).
+* **OGH RS0120869** (Norm DHG § 6): »Fügt ein Dienstnehmer seinem Dienstgeber anlässlich seiner Dienstleistung einen Schaden zu, so wird der für die Anwendbarkeit des DHG geforderte
   Zusammenhang zwischen der Schadenszufügung und der Dienstleistung nicht dadurch aufgehoben, dass ein erlaubtes, übliches oder sozialadäquates Verhalten (hier: Rauchen), das mit der
-  eigentlichen Dienstleistung unmittelbar nichts zu tun hat, als unmittelbare Schadensursache anzusehen ist.“ Dazu **OGH RS0054575** (Norm DHG § 2 Abs 1; DHG § 4 Abs 2): „Wurde der Schaden im Zusammenhang
+  eigentlichen Dienstleistung unmittelbar nichts zu tun hat, als unmittelbare Schadensursache anzusehen ist.« Dazu **OGH RS0054575** (Norm DHG § 2 Abs 1; DHG § 4 Abs 2): »Wurde der Schaden im Zusammenhang
   mit einem Verhalten verursacht, das nicht der Erfüllung der vom Arbeitnehmer übernommenen Verpflichtungen aus dem Arbeitsvertrag diente (unbefugte Inbetriebnahme von zur Reparatur übernommenen
   Kraftfahrzeugen durch einen Servicearbeiter mittels entwendeter Schlüssel), dann kann von einer Schadenszufügung „bei“ Erbringung der Dienstleistung keine Rede sein; die Anwendung des DHG und damit des
-  Haftungsausschlusses nach § 4 Abs 2 DHG kommt daher nicht in Frage.“ Ob der Zusammenhang besteht, ist Einzelfallbeurteilung und im Modell ein Parameter.
-* **OGH RS0032716** (Norm DHG § 5; DHG § 6): „Die Bestimmungen des § 5 DHG stehen der Gültigkeit eines Vergleiches oder eines konstitutiven Anerkenntnisses, mit dem nach Schadenseintritt ein Betrag
-  versprochen wird, der über dem durch eine richtige Mäßigung (§ 2 DHG) gemilderten liegt, grundsätzlich nicht entgegen.“
-* **OGH RS0128179** (Norm ABGB § 1302; DHG § 2): „Sind an der Schädigung des Dienstgebers neben einem Dritten auch (fahrlässig handelnde) haftungsbegünstigte Dienstnehmer beteiligt, so ist die Ersatzpflicht
-  des Privilegierten mit seiner Haftung bei alleiniger Schadensverursachung begrenzt.“ Mehrere Schädiger sind nicht modelliert.
+  Haftungsausschlusses nach § 4 Abs 2 DHG kommt daher nicht in Frage.« Ob der Zusammenhang besteht, ist Einzelfallbeurteilung und im Modell ein Parameter.
+* **OGH RS0032716** (Norm DHG § 5; DHG § 6): »Die Bestimmungen des § 5 DHG stehen der Gültigkeit eines Vergleiches oder eines konstitutiven Anerkenntnisses, mit dem nach Schadenseintritt ein Betrag
+  versprochen wird, der über dem durch eine richtige Mäßigung (§ 2 DHG) gemilderten liegt, grundsätzlich nicht entgegen.«
+* **OGH RS0128179** (Norm ABGB § 1302; DHG § 2): »Sind an der Schädigung des Dienstgebers neben einem Dritten auch (fahrlässig handelnde) haftungsbegünstigte Dienstnehmer beteiligt, so ist die Ersatzpflicht
+  des Privilegierten mit seiner Haftung bei alleiniger Schadensverursachung begrenzt.« Mehrere Schädiger sind nicht modelliert.
 
 Rechtssätze mit Zahlen (etwa RS0054730 und RS0054738, Schilling) gibt es, aber keinen gefestigten Rechtssatz mit Zahlen, der eine Rechenregel trägt: Die Höhe der Mäßigung ist Einzelfall (RS0054726). Darum kein Praxisfall.
 

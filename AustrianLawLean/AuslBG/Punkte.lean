@@ -58,18 +58,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AuslBG §12b" --gericht Vwgh` (66 Treffer, zehn angezeigt). Der
-VwGH-Rechtssatz zu Ra 2023/09/0009 (ECLI:AT:VWGH:2024:RA2023090009.L01, Stammrechtssatz wie
-Ra 2016/09/0104 B 13. Dezember 2016 RS 2) lautet: „Die Bestimmung des § 12a AuslBG (Fachkräfte in
+VwGH-Rechtssatz zu Ra 2023/09/0009 (ECLI:AT:VWGH:2024:RA2023090009.L01, Stammrechtssatz wie Ra 2016/09/0104 B 13. Dezember 2016 RS 2) lautet: »Die Bestimmung des § 12a AuslBG (Fachkräfte in
 Mangelberufen) ist mit der Bestimmung des § 12b Z 1 AuslBG (sonstige Schlüsselkräfte) nicht vergleichbar.
 Während § 12a AuslBG in seiner Z 1 ausdrücklich auf eine einschlägige abgeschlossene Berufsausbildung
 Bezug nimmt, ist eine solche Regelung § 12b Z 1 AuslBG fremd. In der zuletzt genannten Norm sind
 ausbildungsrelevante Umstände ausschließlich im Rahmen der in Anlage C angeführten Kriterien bei der
-Ermittlung der Mindestpunktezahl (allenfalls) zu berücksichtigen.“ Das Modell folgt dem: Die
+Ermittlung der Mindestpunktezahl (allenfalls) zu berücksichtigen.« Das Modell folgt dem: Die
 Berufsausbildung ist bei § 12a eigene Voraussetzung und Punktekriterium, bei § 12b Z 1 nur Punktekriterium.
-Weiter ECLI:AT:VWGH:2024:RA2023090009.L02: „Im Unterschied zu § 12b Z 1 AuslBG erfordert die Zulassung
+Weiter ECLI:AT:VWGH:2024:RA2023090009.L02: »Im Unterschied zu § 12b Z 1 AuslBG erfordert die Zulassung
 als besonders hochqualifizierter Ausländer gemäß § 12 AuslBG schon nach dessen Wortlaut, dass die
 beabsichtigte Beschäftigung der Qualifikation der Schlüsselkraft und den sonstigen für die Erreichung der
-Mindestpunkteanzahl maßgeblichen Kriterien entspricht“ (so auch im Modell: `beschaeftigungEntspricht`
+Mindestpunkteanzahl maßgeblichen Kriterien entspricht« (so auch im Modell: `beschaeftigungEntspricht`
 nur bei § 12).
 
 ## Befunde

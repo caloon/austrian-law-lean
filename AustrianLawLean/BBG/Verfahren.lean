@@ -43,30 +43,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 11. 12. 2026: `ris.py judikatur "BBG §41" --gericht Vwgh` (11 Treffer, alle gelesen), `"BBG §46"` (2 Treffer,
 beide gelesen); `ris.py judikatur "Behindertenpass Neuerungsverbot" --gericht Vfgh` (1 Treffer, VfGH G225/2021, gelesen).
-* **VwGH Ro 2021/11/0008, 14. 3. 2024 (`ECLI:AT:VWGH:2024:RO2021110008.J01`):** „In §§ 41 Abs. 2 und 45 Abs. 1 BBG 1990 werden
+* **VwGH Ro 2021/11/0008, 14. 3. 2024 (`ECLI:AT:VWGH:2024:RO2021110008.J01`):** »In §§ 41 Abs. 2 und 45 Abs. 1 BBG 1990 werden
   explizit nur Anträge auf Ausstellung eines Behindertenpasses, auf Vornahme von Zusatzeintragungen sowie auf Einschätzung (und
   damit auch auf Neueinschätzung) des Grades der Behinderung genannt. Weder der Gesetzestext noch die Erläuterungen lassen
-  erkennen, dass nach den genannten Bestimmungen andere Anträge an die belangte Behörde zulässig wären. […]“ Dazu
-  `ECLI:AT:VWGH:2024:RO2021110008.J02`: „[…] Somit hat die Behörde, wenn ihr eine den Inhalt des Behindertenpasses betreffende
-  Änderung angezeigt wird, diese von Amts wegen wahrzunehmen.“ **Rechtsprechungssatz** `kein_antrag_auf_befristungsaenderung`.
-* **VwGH 2008/11/0083, 16. 9. 2008 (`ECLI:AT:VWGH:2008:2008110083.X01`):** „Nicht einmal zwei Monate nach Zustellung dieses
-  Bescheides, hat die Bfin einen neuerlichen Antrag auf Neufestsetzung des Grades ihrer Behinderung eingebracht.“ Er war
-  zurückzuweisen; „„Offenkundig“ sind solche Tatsachen, deren Richtigkeit - unter Bedachtnahme auf die
+  erkennen, dass nach den genannten Bestimmungen andere Anträge an die belangte Behörde zulässig wären. […]« Dazu
+  `ECLI:AT:VWGH:2024:RO2021110008.J02`: »[…] Somit hat die Behörde, wenn ihr eine den Inhalt des Behindertenpasses betreffende
+  Änderung angezeigt wird, diese von Amts wegen wahrzunehmen.« **Rechtsprechungssatz** `kein_antrag_auf_befristungsaenderung`.
+* **VwGH 2008/11/0083, 16. 9. 2008 (`ECLI:AT:VWGH:2008:2008110083.X01`):** »Nicht einmal zwei Monate nach Zustellung dieses Bescheides, hat die Bfin einen neuerlichen Antrag auf Neufestsetzung des Grades ihrer Behinderung eingebracht.« Er war zurückzuweisen; »„Offenkundig“ sind solche Tatsachen, deren Richtigkeit - unter Bedachtnahme auf die
   Lebenserfahrung - der allgemeinen Überzeugung entsprechen bzw. allgemein bekannt sind. […] Denn „Offenkundigkeit“ bringt es mit
-  sich, dass eine Tatsache erkennbar ist, ohne dass eine Prüfung der individuellen Situation erforderlich ist.“
+  sich, dass eine Tatsache erkennbar ist, ohne dass eine Prüfung der individuellen Situation erforderlich ist.«
   **Rechtsprechungssatz** `pruefung_noetig_nicht_offenkundig`. Anwendung des Sachverhalts: `zwei_monate_nach_zustellung`.
-* **VwGH Ra 2023/11/0140, 25. 3. 2025 (`ECLI:AT:VWGH:2025:RA2023110140.L02`):** „Dabei ging der VfGH vor dem Hintergrund der
+* **VwGH Ra 2023/11/0140, 25. 3. 2025 (`ECLI:AT:VWGH:2025:RA2023110140.L02`):** »Dabei ging der VfGH vor dem Hintergrund der
   Gesetzesmaterialien (AB 564 BlgNR 25. GP, 2) davon aus, dass das in § 46 BBG normierte Verbot, neue Tatsachen oder Beweismittel
   vorzubringen, erst ab der Vorlage der Beschwerde an das BVwG gilt (VfSlg. 20.515/2021). Dieser Auslegung schließt sich der VwGH
-  an.“ **Rechtsprechungssatz** `neuerungen_in_der_beschwerde`. Die Entscheidung des VfGH, der der VwGH folgt, ist der nächste Punkt.
-* **VfGH G225/2021, 14. 12. 2021 (`ECLI:AT:VFGH:2021:G225.2021`, VfSlg. 20.515/2021):** Der VfGH geht „davon aus, dass das Verbot,
-  neue Tatsachen oder Beweismittel vorzubringen, erst ab der Vorlage der Beschwerde an das Bundesverwaltungsgericht (BVwG) gilt“;
-  zum Gutachten des BVwG: „[…] steht es dem Behindertenpasswerber im Rahmen des ihm seitens des BVwG einzuräumenden rechtlichen
+  an.« **Rechtsprechungssatz** `neuerungen_in_der_beschwerde`. Die Entscheidung des VfGH, der der VwGH folgt, ist der nächste Punkt.
+* **VfGH G225/2021, 14. 12. 2021 (`ECLI:AT:VFGH:2021:G225.2021`, VfSlg. 20.515/2021):** Der VfGH geht »davon aus, dass das Verbot, neue Tatsachen oder Beweismittel vorzubringen, erst ab der Vorlage der Beschwerde an das Bundesverwaltungsgericht (BVwG) gilt«; zum Gutachten des BVwG: »[…] steht es dem Behindertenpasswerber im Rahmen des ihm seitens des BVwG einzuräumenden rechtlichen
   Gehörs in der vom Behindertenpasswerber als zweckmäßig erachteten Art und Weise offen, diesem Gutachten, etwa auch durch
-  Beibringung eines Sachverständigengutachtens, entgegenzutreten.“ Das Modell folgt dem ersten Teil in `neuerungenZulaessig`; der
+  Beibringung eines Sachverständigengutachtens, entgegenzutreten.« Das Modell folgt dem ersten Teil in `neuerungenZulaessig`; der
   zweite Teil (Erwiderung auf ein vom BVwG eingeholtes Gutachten) ist nicht modelliert.
-* **VwGH Ra 2022/11/0204, 5. 9. 2023 (`ECLI:AT:VWGH:2023:RA2022110204.L02`):** Das Neuerungsverbot sei „im Sinne einer
-  Strukturierung des Verfahrens und der Verfahrensökonomie“ gerechtfertigt; holt das BVwG ein eigenes Gutachten ein, könne der
+* **VwGH Ra 2022/11/0204, 5. 9. 2023 (`ECLI:AT:VWGH:2023:RA2022110204.L02`):** Das Neuerungsverbot sei »im Sinne einer
+  Strukturierung des Verfahrens und der Verfahrensökonomie« gerechtfertigt; holt das BVwG ein eigenes Gutachten ein, könne der
   Behindertenpasswerber ihm im Parteiengehör entgegentreten. Wie in VfGH G225/2021 nicht weiter modelliert.
 
 ## Befunde

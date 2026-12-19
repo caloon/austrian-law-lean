@@ -54,29 +54,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "BAO §245 Abs1" --gericht Vwgh` (43 Treffer, die ersten zehn gelesen) und
 `ris.py judikatur "BAO §245" --gericht Vwgh` (127 Treffer).
-* **VwGH Ra 2024/13/0082** (ECLI:AT:VWGH:2025:RA2024130082.L01): „Enthält ein Bescheid keine Begründung,
+* **VwGH Ra 2024/13/0082** (ECLI:AT:VWGH:2025:RA2024130082.L01): »Enthält ein Bescheid keine Begründung,
   verweist er aber auf eine gesondert ergehende Begründung, so wird entsprechend dem zweiten Satz die
   Beschwerdefrist erst mit Bekanntgabe (Zustellung) der nachträglichen Begründungsausfertigung in Lauf
-  gesetzt“ (`fristbeginn`).
-* **VwGH Ra 2021/15/0068** (ECLI:AT:VWGH:2023:RA2021150068.L02): „Enthält ein Bescheid keine Ankündigung
+  gesetzt« (`fristbeginn`).
+* **VwGH Ra 2021/15/0068** (ECLI:AT:VWGH:2023:RA2021150068.L02): »Enthält ein Bescheid keine Ankündigung
   einer gesondert ergehenden Begründung, fehlt aber das wesentliche Bescheidmerkmal der Begründung, so
   wird trotzdem die Beschwerdefrist in Lauf gesetzt. Der Bescheidadressat kann aber innerhalb dieser Frist
-  einen Antrag nach § 245 Abs. 2 BAO stellen“ (Hemmung, `Hemmung`).
-* **VwGH Ra 2024/13/0082** (ECLI:AT:VWGH:2025:RA2024130082.L02): § 245 Abs 1 BAO stellt „auf einen
-  konkreten einzelnen Bescheid“ ab; die Frist läuft für jeden Bescheid gesondert (das Modell rechnet
+  einen Antrag nach § 245 Abs. 2 BAO stellen« (Hemmung, `Hemmung`).
+* **VwGH Ra 2024/13/0082** (ECLI:AT:VWGH:2025:RA2024130082.L02): § 245 Abs 1 BAO stellt »auf einen
+  konkreten einzelnen Bescheid« ab; die Frist läuft für jeden Bescheid gesondert (das Modell rechnet
   je Bescheid).
-* **VwGH Ro 2019/15/0008** (ECLI:AT:VWGH:2020:RO2019150008.J00): „Mit Ablauf des Tages, an dem die
+* **VwGH Ro 2019/15/0008** (ECLI:AT:VWGH:2020:RO2019150008.J00): »Mit Ablauf des Tages, an dem die
   Hemmung des Fristenlaufes endet, beginnt schließlich noch jener Teil der Beschwerdefrist weiterzulaufen,
-  der mit Ablauf des Tages, der dem Tag der Einbringung des Fristverlängerungsantrags vorangegangen ist,
-  noch unverbraucht war, hat die Hemmung des Fristenlaufes doch gemäß § 245 Abs. 4 BAO bereits mit dem
-  Tag der Einbringung des Antrages auf Fristverlängerung begonnen“. Der Tag der Einbringung ist also
-  schon gehemmt, die Restfrist läuft am Tag nach der Zustellung wieder (`Hemmung.tage` zählt beide Tage;
-  zum Tag der Zustellung sagt der Rechtssatz nur „mit Ablauf des Tages, an dem die Hemmung endet“).
-* **VwGH Ra 2021/15/0019** (ECLI:AT:VWGH:2021:RA2021150019.L02): „§ 245 Abs. 4 BAO regelt die Hemmung
+  der mit Ablauf des Tages, der dem Tag der Einbringung des Fristverlängerungsantrags vorangegangen ist, noch unverbraucht war, hat die Hemmung des Fristenlaufes doch gemäß § 245 Abs. 4 BAO bereits mit dem Tag der Einbringung des Antrages auf Fristverlängerung begonnen«. Der Tag der Einbringung ist also schon gehemmt, die Restfrist läuft am Tag nach der Zustellung wieder (`Hemmung.tage` zählt beide Tage; zum Tag der Zustellung sagt der Rechtssatz nur »Mit Ablauf des Tages, an dem die Hemmung«).
+* **VwGH Ra 2021/15/0019** (ECLI:AT:VWGH:2021:RA2021150019.L02): »§ 245 Abs. 4 BAO regelt die Hemmung
   der Beschwerdefrist durch einen Fristverlängerungsantrag, die mit dem Tag endet, an dem die
   Entscheidung über den Antrag dem Antragsteller zugestellt wird. Die Hemmung endet somit auch in Fällen
   einer Stattgabe des Fristverlängerungsansuchens mit dem Tag der Zustellung dieser Stattgabe an den
-  Antragsteller. Die noch offene Restfrist geht in der vom Finanzamt gewährten verlängerten Frist auf.“
+  Antragsteller. Die noch offene Restfrist geht in der vom Finanzamt gewährten verlängerten Frist auf.«
   Deshalb gibt es `HemmungArt.fristverlaengerungGewaehrt`.
 
 ## Befunde

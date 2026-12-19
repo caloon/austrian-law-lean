@@ -24,13 +24,13 @@ vorhandenen Bauwertes zu leisten.“
 
 Abfragen im RIS (Justiz) am 13. 12. 2026: „BauRG §9“ (1 Treffer), „BauRG §4“ (9 Treffer).
 
-* **RS0129004** (OGH, 1 Ob 90/13m; ECLI:AT:OGH0002:2013:RS0129004): „Das „Erlöschen“ des Baurechts wegen qualifizierten
+* **RS0129004** (OGH, 1 Ob 90/13m; ECLI:AT:OGH0002:2013:RS0129004): »Das „Erlöschen“ des Baurechts wegen qualifizierten
   Zahlungsverzugs iSd § 4 Abs 2 BauRG führt noch nicht zum Untergang der dinglichen Position des Bauberechtigten, sondern
   begründet nur einen Löschungstitel. Ist eine Löschung nicht erfolgt, kann der Bauberechtigte von einem titellos
-  benützenden Dritten Räumung und Zahlung eines Benützungsentgelts verlangen.“ Das Modell folgt dem für die Frage, was ein
+  benützenden Dritten Räumung und Zahlung eines Benützungsentgelts verlangen.« Das Modell folgt dem für die Frage, was ein
   zulässiger Verzug auslöst (`verzugsfolge`); das Weitere (Löschung selbst, Räumungsanspruch) ist nicht modelliert.
-* **RS0108048** (OGH, 3 Ob 2032/96m; ECLI:AT:OGH0002:1997:RS0108048): „Durch Vereinigung von Baurecht und Eigentum in einer
-  Hand entsteht ein Eigentümer-Baurecht.“ Nicht modelliert.
+* **RS0108048** (OGH, 3 Ob 2032/96m; ECLI:AT:OGH0002:1997:RS0108048): »Durch Vereinigung von Baurecht und Eigentum in einer
+  Hand entsteht ein Eigentümer-Baurecht.« Nicht modelliert.
 
 Zu § 9 Abs 2 (Entschädigung) und zu § 7 fanden sich keine Rechtssätze (Abfragen „BauRG §9“: nur RS0108048, das den
 Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage „BauRG“ nennt keinen Rechtssatz zu § 7).

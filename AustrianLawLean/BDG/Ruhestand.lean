@@ -67,17 +67,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "BDG 1979 §13" --gericht Vwgh --text` (19 Treffer, die ersten zehn gelesen) und
 `ris.py judikatur "BDG 1979 §14" --gericht Vwgh --text` (668 Treffer, die ersten zehn gelesen).
-* **VwGH 2010/12/0091 (ECLI:AT:VWGH:2011:2010120091.X01):** „Der "Übertritt in den Ruhestand" infolge Erreichens der Altersgrenze
+* **VwGH 2010/12/0091 (ECLI:AT:VWGH:2011:2010120091.X01):** »Der "Übertritt in den Ruhestand" infolge Erreichens der Altersgrenze
   erfolgt ebenso wie die "Versetzung in den Ruhestand durch Erklärung" bei Vorliegen der jeweils normierten Voraussetzungen,
-  ohne dass es dazu eines "konstitutiven" Bescheides der Dienstbehörde bedürfte“. Das Modell rechnet deshalb den Übertritt nach
+  ohne dass es dazu eines "konstitutiven" Bescheides der Dienstbehörde bedürfte«. Das Modell rechnet deshalb den Übertritt nach
   § 13 Abs 1 und die Wirksamkeit nach den §§ 15b, 15c aus den Daten, ohne einen Bescheid vorauszusetzen.
-* **VwGH Ra 2023/12/0042 (ECLI:AT:VWGH:2025:RA2023120042.L01, Stammrechtssatz):** „Im Zusammenhang mit der Beurteilung der
+* **VwGH Ra 2023/12/0042 (ECLI:AT:VWGH:2025:RA2023120042.L01, Stammrechtssatz):** »Im Zusammenhang mit der Beurteilung der
   Dienstunfähigkeit eines Bediensteten kommt es nicht auf einen nach Organisationsnormen gesollten Zustand an, entscheidend sind
-  vielmehr die nach Maßgabe der herrschenden Weisungslage wirksam zugewiesenen Arbeitsplatzaufgaben“. Ob jemand die Aufgaben
+  vielmehr die nach Maßgabe der herrschenden Weisungslage wirksam zugewiesenen Arbeitsplatzaufgaben«. Ob jemand die Aufgaben
   nicht erfüllen kann, ist Parameter des Modells (Wertung, gestützt auf Befund und Gutachten nach § 14 Abs 3).
-* **VwGH 2011/12/0007 (ECLI:AT:VWGH:2012:2011120007.X04):** „Der Antrag eines im Ruhestand befindlichen Beamten auf rückwirkende
+* **VwGH 2011/12/0007 (ECLI:AT:VWGH:2012:2011120007.X04):** »Der Antrag eines im Ruhestand befindlichen Beamten auf rückwirkende
   Ruhestandsversetzung ist mangels irgendeiner Rechtsgrundlage für eine rechtsgestaltende rückwirkende Ruhestandsversetzung
-  unzulässig.“ Das Modell kennt deshalb keine Versetzung mit Wirkung vor dem Monat der Rechtskraft.
+  unzulässig.« Das Modell kennt deshalb keine Versetzung mit Wirkung vor dem Monat der Rechtskraft.
 * Eine Entscheidung dazu, in welchem Monat jemand sein Lebensjahr vollendet, der am Ersten eines Monats Geburtstag hat, wurde in
   der Abfrage zu § 13 nicht gefunden (siehe die Lesart unten).
 

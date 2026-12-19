@@ -58,31 +58,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (10. 12. 2026): OGH-Rechtssätze zu §§ 29 bis 32, 96 und 96a ArbVG (Justiz).
 
-* **OGH RS0050981** (ECLI:AT:OGH0002:1988:RS0050981, zuletzt 2023-10-18): „Zulässiger Inhalt einer Betriebsvereinbarung kann nur sein, was
-  durch Gesetz oder KollV der Regelung durch Betriebsvereinbarung überantwortet wurde.“ **RS0050956** (ECLI:AT:OGH0002:1987:RS0050956, zuletzt
-  2006-07-13): Mündliche Vereinbarungen zwischen Belegschaft und Betriebsinhaber „sind … keine Betriebsvereinbarungen“; auch Vereinbarungen
-  über unzulässige Regelungsgegenstände seien „als Betriebsvereinbarung nichtig“. **RS0101814** (ECLI:AT:OGH0002:1996:RS0101814, zuletzt
-  2025-01-17; im RIS zu § 50 ArbVG und § 54 Abs 1 ASGG): Der Betriebsrat sei keine juristische Person; „mangels gesetzlich verliehener Regelungsbefugnis“ könnten von ihm abgeschlossene
-  „betriebliche Vereinbarungen“ „weder eine normative noch eine schuldrechtliche Wirkung“ entfalten. Das Modell liest das als Stütze für das Merkmal `vorbehalten` (**Lesart**; der Rechtssatz nennt weder
-  § 29 noch § 30); die schuldrechtliche Wirkung ist nicht modelliert. **RS0017221** (ECLI:AT:OGH0002:1993:RS0017221): Das Gebot der Schriftlichkeit bedeute im allgemeinen „Unterschriftlichkeit“.
+* **OGH RS0050981** (ECLI:AT:OGH0002:1988:RS0050981, zuletzt 2023-10-18): »Zulässiger Inhalt einer Betriebsvereinbarung kann nur sein, was
+  durch Gesetz oder KollV der Regelung durch Betriebsvereinbarung überantwortet wurde.« **RS0050956** (ECLI:AT:OGH0002:1987:RS0050956, zuletzt 2006-07-13): Mündliche Vereinbarungen zwischen Belegschaft und Betriebsinhaber »sind … keine Betriebsvereinbarungen«; auch Vereinbarungen über unzulässige Regelungsgegenstände seien »als Betriebsvereinbarung nichtig«. **RS0101814** (ECLI:AT:OGH0002:1996:RS0101814, zuletzt 2025-01-17; im RIS zu § 50 ArbVG und § 54 Abs 1 ASGG): Der Betriebsrat sei keine juristische Person; »mangels gesetzlich verliehener Regelungsbefugnis« könnten von ihm abgeschlossene »betriebliche Vereinbarungen« »weder eine normative noch eine schuldrechtliche Wirkung« entfalten. Das Modell liest das als Stütze für das Merkmal `vorbehalten` (**Lesart**; der Rechtssatz nennt weder
+  § 29 noch § 30); die schuldrechtliche Wirkung ist nicht modelliert. **RS0017221** (ECLI:AT:OGH0002:1993:RS0017221): Das Gebot der Schriftlichkeit bedeute im allgemeinen »Unterschriftlichkeit«.
   Im Modell: `bvWirkung`.
-* **OGH RS0114617** (ECLI:AT:OGH0002:2000:RS0114617, zuletzt 2016-11-29): „Die Kundmachung der Betriebsvereinbarung ist Voraussetzung für
-  deren normative Wirkung für die Arbeitnehmer.“ Die Anforderungen an Form und Nachweis dürften „nicht überspannt werden“ (siehe Spannungen).
-* **OGH RS0051094** (ECLI:AT:OGH0002:1988:RS0051094): „Betriebsvereinbarungen können bestehende Einzelvereinbarungen nur insoweit verdrängen,
-  als sie für den Arbeitnehmer günstiger sind.“ (so im Rechtssatz; der Wortlaut des § 31 Abs 3 spricht umgekehrt von der Einzelvereinbarung, die
+* **OGH RS0114617** (ECLI:AT:OGH0002:2000:RS0114617, zuletzt 2016-11-29): »Die Kundmachung der Betriebsvereinbarung ist Voraussetzung für deren normative Wirkung für die Arbeitnehmer.« Die Anforderungen an Form und Nachweis dürften »nicht überspannt werden« (siehe Spannungen).
+* **OGH RS0051094** (ECLI:AT:OGH0002:1988:RS0051094): »Betriebsvereinbarungen können bestehende Einzelvereinbarungen nur insoweit verdrängen,
+  als sie für den Arbeitnehmer günstiger sind.« (so im Rechtssatz; der Wortlaut des § 31 Abs 3 spricht umgekehrt von der Einzelvereinbarung, die
   nur gültig ist, soweit sie günstiger ist). Im Modell: `einzelvereinbarungGilt`.
-* **OGH RS0130915** (ECLI:AT:OGH0002:2016:RS0130915): „Die Bestimmung des § 32 ArbVG räumt den Vertragsparteien fakultativer
-  Betriebsvereinbarungen jede Möglichkeit ein, eine solche Vereinbarung für eine bestimmte Zeit zu befristen oder jederzeit einvernehmlich zu
-  beenden. Auch eine (schriftliche) Kündigung ist jederzeit (mangels besonderer Regelung durch die Vertragsparteien mit einer dreimonatigen
-  Frist) möglich.“ Nachwirkung nach § 32 Abs 3 zweiter Satz nur für die Fälle, „in denen die Vertragsparteien … sich über ihre Geltungsdauer
+* **OGH RS0130915** (ECLI:AT:OGH0002:2016:RS0130915): »Die Bestimmung des § 32 ArbVG räumt den Vertragsparteien fakultativer Betriebsvereinbarungen jede Möglichkeit ein, eine solche Vereinbarung für eine bestimmte Zeit zu befristen oder jederzeit einvernehmlich zu beenden. Auch eine (schriftliche) Kündigung ist jederzeit (mangels besonderer Regelung durch die Vertragsparteien mit einer dreimonatigen Frist) möglich.« Nachwirkung nach § 32 Abs 3 zweiter Satz nur für die Fälle, »in denen die Vertragsparteien … sich über ihre Geltungsdauer
   (und damit auch über eine spätere Nachwirkung nach einer Kündigung) nicht ausdrücklich geeinigt haben und sie durch eine einseitige Erklärung
-  einer der beiden Parteien endet“. **RS0114616** (ECLI:AT:OGH0002:2000:RS0114616, zuletzt 2008-05-07): Bei Wegfall des gesetzlichen oder
+  einer der beiden Parteien endet«. **RS0114616** (ECLI:AT:OGH0002:2000:RS0114616, zuletzt 2008-05-07): Bei Wegfall des gesetzlichen oder
   kollektivvertraglichen Vorbehalts erlösche die Betriebsvereinbarung „ohne Nachwirkung“. Im Modell: `bvNachwirkung`.
-* **§ 96:** **RS0119612** (ECLI:AT:OGH0002:2004:RS0119612): Unter Z 2 fielen nur Maßnahmen, die dem Arbeitgeber „Informationen über persönliche
-  Umstände oder Meinungen eines einzelnen Arbeitnehmers“ verschaffen können, an deren Geheimhaltung der Arbeitnehmer ein Interesse haben
-  könnte. **RS0134091** (ECLI:AT:OGH0002:2022:RS0134091): Z 3 verlange, dass „mit Einführung des Systems die Menschenwürde der Arbeitnehmer
-  berührt wird“. **RS0121602** (ECLI:AT:OGH0002:2006:RS0121602, zuletzt 2020-01-22): Die Zugangskontrolle des Personals eines Krankenhauses mittels personenbezogener biometrischer Daten (Fingerscanning) „berührt die
-  Menschenwürde und bedarf daher gemäß § 96 Abs 1 Z 3 ArbVG der Zustimmung des Betriebsrates oder Betriebsausschusses“; der Rechtssatz betrifft diese Fallgruppe, nicht jede Zugangskontrolle. Das sind die Wertungen in `Massnahme96`.
+* **§ 96:** **RS0119612** (ECLI:AT:OGH0002:2004:RS0119612): Unter Z 2 fielen nur Maßnahmen, die dem Arbeitgeber »Informationen über persönliche
+  Umstände oder Meinungen eines einzelnen Arbeitnehmers« verschaffen können, an deren Geheimhaltung der Arbeitnehmer ein Interesse haben
+  könnte. **RS0134091** (ECLI:AT:OGH0002:2022:RS0134091): Z 3 verlange, dass »mit Einführung des Systems die Menschenwürde der Arbeitnehmer
+  berührt wird«. **RS0121602** (ECLI:AT:OGH0002:2006:RS0121602, zuletzt 2020-01-22): Die Zugangskontrolle des Personals eines Krankenhauses mittels personenbezogener biometrischer Daten (Fingerscanning) »berührt die
+  Menschenwürde und bedarf daher gemäß § 96 Abs 1 Z 3 ArbVG der Zustimmung des Betriebsrates oder Betriebsausschusses«; der Rechtssatz betrifft diese Fallgruppe, nicht jede Zugangskontrolle. Das sind die Wertungen in `Massnahme96`.
 
 ## Spannungen
 

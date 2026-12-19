@@ -72,13 +72,13 @@ nur der Zulassungsbesitzer schriftlich zur Zahlung aufgefordert wurde, „entspr
 Abs. 4 dieses Paragraphen)“; zur Vermietung sagt er nichts. VwGH 2005/06/0387 betrifft eine GmbH als Zulassungsbesitzerin
 eines Lkw, die Entscheidung nennt keine Vermietung (Volltext `JWT_2005060387_20061128X00` gelesen).
 Wortlaut zu § 23 (VwGH 2005/06/0387, 28. November 2006):
-* `ECLI:AT:VWGH:2006:2005060387.X04`: „Nach dem letzten Halbsatz des § 23 Abs. 2 BStMG 2002 besteht
+* `ECLI:AT:VWGH:2006:2005060387.X04`: »Nach dem letzten Halbsatz des § 23 Abs. 2 BStMG 2002 besteht
   keine Bindung (im Sinne einer Vorfrage gemäß § 38 AVG) an das gegen einen Lenker ergangene
   (rechtskräftige) Straferkenntnis, vielmehr ist gegen den Zulassungsbesitzer ein neuerliches
   Verwaltungsverfahren nach den Vorschriften des BStMG 2002 durchzuführen. In diesem Verfahren wird mit
   Bescheid über die Haftung des Zulassungsbesitzers abgesprochen. Der Zulassungsbesitzer kann alles
   vorbringen, was der Inanspruchnahme seiner Haftung dem Grunde oder der (vollen) Höhe nach
-  entgegensteht.“ Das konkretisiert den Wortlaut („keine bindende Wirkung“) (`haftung`).
+  entgegensteht.« Das konkretisiert den Wortlaut („keine bindende Wirkung“) (`haftung`).
 * `.X06`: Der VwGH „hegt, ebenso wie der VfGH im in der vorliegenden Beschwerdesache ergangenen
   Ablehnungsbeschluss vom 29. November 2005, B 814/05, keine Bedenken gegen die Verfassungsmäßigkeit des
   § 23 Abs. 2 BStMG 2002“.

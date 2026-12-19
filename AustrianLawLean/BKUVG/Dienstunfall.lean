@@ -18,11 +18,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "B-KUVG §90" --gericht Justiz` (42 Treffer, die ersten zehn gelesen; beim VwGH 0 Treffer).
-* **OGH RS0084686 (ECLI:AT:OGH0002:1988:RS0084686), zu § 175 Abs 1 ASVG und § 90 B-KUVG:** „Führt eine eigenwirtschaftliche Tätigkeit nach ihrer Art und Dauer bei natürlicher Betrachtungsweise nur zu einer geringfügigen Unterbrechung der versicherten Tätigkeit und besteht
-  noch ein innerer Zusammenhang zwischen dem Unfallgeschehen und der betrieblichen Tätigkeit, entfällt der Versicherungsschutz noch nicht.“ Das Modell folgt ihr: Ist der Fall so, bleibt der Versicherungsschutz bestehen. Für den umgekehrten Fall (nicht geringfügige Unterbrechung) sagt der
+* **OGH RS0084686 (ECLI:AT:OGH0002:1988:RS0084686), zu § 175 Abs 1 ASVG und § 90 B-KUVG:** »Führt eine eigenwirtschaftliche Tätigkeit nach ihrer Art und Dauer bei natürlicher Betrachtungsweise nur zu einer geringfügigen Unterbrechung der versicherten Tätigkeit und besteht
+  noch ein innerer Zusammenhang zwischen dem Unfallgeschehen und der betrieblichen Tätigkeit, entfällt der Versicherungsschutz noch nicht.« Das Modell folgt ihr: Ist der Fall so, bleibt der Versicherungsschutz bestehen. Für den umgekehrten Fall (nicht geringfügige Unterbrechung) sagt der
   Rechtssatz nichts Ausdrückliches; das Modell liefert dann `offen`.
-* **OGH RS0133633 (ECLI:AT:OGH0002:2021:RS0133633), zu § 175 ASVG und § 90 B-KUVG:** „Die bisherige Rechtsprechung des Abstellens auf ein Überwiegen der betrieblichen Nutzung des konkreten Unfallorts bei Unfällen während dienstlicher Tätigkeiten in den eigenen Wohnräumlichkeiten wird
-  angesichts der zunehmenden Bedeutung von Homeoffice und der neueren deutschen Rechtsprechung nicht aufrecht erhalten. Entscheidendes Kriterium ist vielmehr, ob die objektivierte Handlungstendenz des Versicherten ausschließlich in Richtung einer dienstlichen Tätigkeit gerichtet ist.“
+* **OGH RS0133633 (ECLI:AT:OGH0002:2021:RS0133633), zu § 175 ASVG und § 90 B-KUVG:** »Die bisherige Rechtsprechung des Abstellens auf ein Überwiegen der betrieblichen Nutzung des konkreten Unfallorts bei Unfällen während dienstlicher Tätigkeiten in den eigenen Wohnräumlichkeiten wird
+  angesichts der zunehmenden Bedeutung von Homeoffice und der neueren deutschen Rechtsprechung nicht aufrecht erhalten. Entscheidendes Kriterium ist vielmehr, ob die objektivierte Handlungstendenz des Versicherten ausschließlich in Richtung einer dienstlichen Tätigkeit gerichtet ist.«
   Das Modell wendet das auf Unfälle in der eigenen Wohnung an (`inWohnung`); ob die Handlungstendenz ausschließlich dienstlich war, ist Eingabe.
 
 ## Befunde

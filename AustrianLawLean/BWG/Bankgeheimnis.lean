@@ -29,24 +29,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BWG §38" --gericht Justiz --text` (31 Treffer, die ersten zehn gelesen).
-* **OGH RS0013538 (1 Ob 609/93 u. a., ECLI:AT:OGH0002:1993:RS0013538):** „Dem Kunden und nach seinem Tod dem zur Vertretung des Nachlasses bestellten
-  Verlassenschaftskurator ist das Kreditinstitut jederzeit zur Auskunft über den Stand der Konten oder über Einzelheiten der Geschäftsbeziehung verpflichtet.“
+* **OGH RS0013538 (1 Ob 609/93 u. a., ECLI:AT:OGH0002:1993:RS0013538):** »Dem Kunden und nach seinem Tod dem zur Vertretung des Nachlasses bestellten
+  Verlassenschaftskurator ist das Kreditinstitut jederzeit zur Auskunft über den Stand der Konten oder über Einzelheiten der Geschäftsbeziehung verpflichtet.«
   Das Bankgeheimnis gilt also nicht gegenüber dem Kunden: `Anfrager.kunde` und `Anfrager.nachlassvertreter` ergeben `Ergebnis.kundeAuskunft`.
-* **OGH RS0102509 (7 Ob 610/95 u. a., ECLI:AT:OGH0002:1996:RS0102509):** „Der Beweis der Kundeneigenschaft obliegt demjenigen, der sich darauf gegenüber der Bank
-  beruft und Auskunft erhalten will.“ Fehlt der Nachweis, ist das Ergebnis `Ergebnis.nachweisFehlt`.
-* **OGH RS0134594 (10 Ob 43/23f, ECLI:AT:OGH0002:2023:RS0134594):** „Kann die Kundeneigenschaft von jener Person, die sich gegenüber der Bank darauf beruft, nicht
-  nachgewiesen werden, ist die Bank vertraglich nicht zur Auskunft über die aktuellen Einlage- bzw Buchstände verpflichtet.“
-* **OGH RS0130973 (2 Ob 183/15y u. a., ECLI:AT:OGH0002:2016:RS0130973):** „§ 38 Abs 2 Z 3 BWG differenziert nicht zwischen Geheimnissen des verstorbenen Kunden und
+* **OGH RS0102509 (7 Ob 610/95 u. a., ECLI:AT:OGH0002:1996:RS0102509):** »Der Beweis der Kundeneigenschaft obliegt demjenigen, der sich darauf gegenüber der Bank
+  beruft und Auskunft erhalten will.« Fehlt der Nachweis, ist das Ergebnis `Ergebnis.nachweisFehlt`.
+* **OGH RS0134594 (10 Ob 43/23f, ECLI:AT:OGH0002:2023:RS0134594):** »Kann die Kundeneigenschaft von jener Person, die sich gegenüber der Bank darauf beruft, nicht
+  nachgewiesen werden, ist die Bank vertraglich nicht zur Auskunft über die aktuellen Einlage- bzw Buchstände verpflichtet.«
+* **OGH RS0130973 (2 Ob 183/15y u. a., ECLI:AT:OGH0002:2016:RS0130973):** »§ 38 Abs 2 Z 3 BWG differenziert nicht zwischen Geheimnissen des verstorbenen Kunden und
   solchen anderer Personen, die Berufung der Bank auf das Bankgeheimnis wird dadurch gegenüber dem Gerichtskommissär und dem Abhandlungsgericht grundsätzlich
-  ausgeschlossen. Mit dem Hinweis auf Rechte Dritter oder von Kontomitinhabern kann die Auskunft nicht verweigert werden […].“ Das Modell wertet den Einwand eines Mitinhabers
+  ausgeschlossen. Mit dem Hinweis auf Rechte Dritter oder von Kontomitinhabern kann die Auskunft nicht verweigert werden […].« Das Modell wertet den Einwand eines Mitinhabers
   in keinem Fall (`mitinhaber_einwand_egal`); der Rechtssatz betrifft aber nur die Ausnahme der Z 3 (Abhandlungsgericht und Gerichtskommissär). Bei den anderen Ausnahmen
   (etwa der Zustimmung nur eines Kontoinhabers nach Z 5) ist das eine Annahme des Moduls (siehe Nicht modelliert).
 * **Issue #143, teilweise (Zustimmung nur eines Mitinhabers nach Z 5, keine einschlägige Entscheidung gefunden):** Gesucht im RIS (Justiz, Volltext zu Bankgeheimnis, Gemeinschaftskonto, Kontomitinhaber, Mitinhaber, Oderkonto; Norm BWG § 38 Abs 2 Z 5): kein Rechtssatz und keine Entscheidung, die
   die Zustimmung nur eines von mehreren Mitinhabern zur Offenbarung betrifft. Nur mittelbare Anhaltspunkte, keine Entscheidung der Frage und kein Rechtsprechungssatz des Moduls:
-  **OGH RS0017339 (3 Ob 610/90 u. a., ECLI:AT:OGH0002:1990:RS0017339):** „Die Einzelverfügungsberechtigung erstreckt sich aber nur auf die jeweiligen Forderungen gegen die Bank und nicht auf das Kontovertragsverhältnis.“ Das spricht
-  Verfügungen über Forderungen an, nicht die Offenbarung von Daten; ein Schluss auf Z 5 wäre Analogie. **OGH RS0106969 (7 Ob 2299/96f, ECLI:AT:OGH0002:1997:RS0106969):** „Bei Beurteilung einer das Bankgeheimnis aufhebenden Erklärung als wirksam kommt es darauf an, ob für den Kunden die Reichweite seines Verzichtes auf das Bankgeheimnis objektiv überschaubar ist.“
+  **OGH RS0017339 (3 Ob 610/90 u. a., ECLI:AT:OGH0002:1990:RS0017339):** »Die Einzelverfügungsberechtigung erstreckt sich aber nur auf die jeweiligen Forderungen gegen die Bank und nicht auf das Kontovertragsverhältnis.« Das spricht
+  Verfügungen über Forderungen an, nicht die Offenbarung von Daten; ein Schluss auf Z 5 wäre Analogie. **OGH RS0106969 (7 Ob 2299/96f, ECLI:AT:OGH0002:1997:RS0106969):** »Bei Beurteilung einer das Bankgeheimnis aufhebenden Erklärung als wirksam kommt es darauf an, ob für den Kunden die Reichweite seines Verzichtes auf das Bankgeheimnis objektiv überschaubar ist.«
   (zur Wirksamkeit der Erklärung des Kunden, nicht zum Mitinhaber). **OGH 6 Ob 287/08m (16. 4. 2009):** „… eine Auskunftserteilung durch die Bank jedenfalls insoweit nicht verweigert werden kann, als durch die Auskunft nicht in die Rechte der Kontomitinhaber des Erblassers eingegriffen wird“ (Verlassenschaftsgericht, Z 3);
-  weiter geht RS0130973 (2 Ob 183/15y u. a., siehe oben), wonach Z 3 „nicht zwischen Geheimnissen des verstorbenen Kunden und solchen anderer Personen“ differenziert. Der Wortlaut der Z 5 nennt „der Kunde“ im Singular und regelt Mitinhaber nicht. Das Modell bleibt bei der Lesart, den Widerspruch nicht zu werten; offen.
+  weiter geht RS0130973 (2 Ob 183/15y u. a., siehe oben), wonach Z 3 »nicht zwischen Geheimnissen des verstorbenen Kunden und solchen anderer Personen« differenziert. Der Wortlaut der Z 5 nennt „der Kunde“ im Singular und regelt Mitinhaber nicht. Das Modell bleibt bei der Lesart, den Widerspruch nicht zu werten; offen.
 
 ## Befunde
 
