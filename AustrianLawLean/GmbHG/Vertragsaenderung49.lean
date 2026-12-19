@@ -185,7 +185,7 @@ Das Modul `Vertragsaenderung49` bildet §§ 49 bis 51 in Definitionen und Sätze
 * **Mehrheit auf die Stimme (`mehrheit50_grenze`, `abs2_50_grenze`, `abs3_50_lesarten`, `abs2_leichter50`):** 300 zu 100 erreicht drei Viertel, 299 zu 100 und 300 zu 101 nicht; einfache Mehrheit bei 101 zu 100, nicht bei 100 zu 100; wer drei Viertel hat, hat für alle Stimmen auch die Befugnis nach Abs 2.
 * **Abgleich mit `GmbHG.Gesellschafter`, `Beschlussanfechtung41` und `Aufsichtsrat30k` (`mehrheit50_wie_gesellschafter`, `mehrheit50_wie_anfechtung41`, `herabsetzung50_wie_31`, `aufsichtsrat50_mit_29`):** Für alle Stimmen ohne Enthaltung gleich: drei Viertel wie `Gesellschafter.angenommen`, Anfechtbarkeit nach § 41 Abs 1 Z 2 genau bei fehlender Mehrheit, Herabsetzung der Aufsichtsratsvergütung wie `Aufsichtsrat30k.herabsetzung31`.
 * **Abweichung vom Kommentar in `GmbHG.Gesellschafter` (`abs4_nicht_einstimmig50`):** Dort steht für § 50 Abs 4 die Einstimmigkeit; nach dem Wortlaut genügen drei Viertel mit der Zustimmung aller Betroffenen (4 zu 1 Stimmen).
-* **Zustimmung der Betroffenen (`zustimmung50_beispiele`, `abs4_wie_flex50`, `folge50_beispiele`, `weitere50_beispiele`):** Fehlt ein Betroffener, ausgeschlossen, für alle Zahlen wie die Zustimmung nach § 9 Abs 5 FlexKapGG; unmögliche Zahlen `none`.
+* **Zustimmung der Betroffenen (`zustimmung50_beispiele`, `abs4_ohne_alle_betroffenen50`, `zustimmung50_ohne_betroffene`, `folge50_beispiele`, `weitere50_beispiele`):** Fehlt ein Betroffener, ausgeschlossen, für alle Zahlen; § 9 Abs 5 FlexKapGG verlangt ebenso die Zustimmung aller Betroffenen (`FlexKapGG.Anteile` rechnet nur, ob sie nötig ist). Unmögliche Zahlen `none`, auch ein Eingriff ohne Betroffene.
 * **Zusammen (`beschlossen49_beispiele`):** Muster 75 zu 25 ‚nicht geregelt‘, 74 zu 25 ausgeschlossen, Abs 2 mit einfacher Mehrheit `besteht`.
 * **Anmeldung und Veröffentlichung (`anmeldung51_beispiele`, `anmeldung51_wie_9`, `anmeldung51_abweichung_9`, `anmelder51_beispiele`, `beilagen51_beispiele`, `angaben51_beispiele`, `veroeffentlichung51_abweichung_12`, `bestimmungen51_beispiele`):** In der Sicht der Rechtsprechung für alle Zahlen wie § 9 Abs 1; das Amtsblatt ist anders als bei der Gründung erforderlich; Abs 3 lässt die Veröffentlichung entfallen.
 
@@ -201,8 +201,10 @@ Das Modul `Vertragsaenderung49` bildet §§ 49 bis 51 in Definitionen und Sätze
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 1`, ohne `musterBeschluss49`, Verzeichnis `~/scratch/mut/gmbhg/Vertragsaenderung49`): 112 Mutanten, 78 gültig, 73 getötet, 5 überlebt, 34 ungültig (Fehler in einer Definition).
 
+* **Nachlauf nach dem Review (`-j 2`, `~/scratch/mut/gmbhg-p3/review`):** `--def zustimmungNach50`: 12 Mutanten, 7 gültig, alle getötet, 5 ungültig.
+
 * **Überlebende (5), alle gleichwertig:** In `formBeschluss49` dreimal die Argumente `alleGleichzeitigEinstimmig` und `aufgriffsrecht` der Sicht des Wortlauts negiert oder vertauscht (`formBeschlussNach49` liest sie in dieser Sicht nicht), einmal `alleGleichzeitigEinstimmig` der Sicht der Rechtsprechung negiert (das Argument zählt nur beim Notariatsakt, und dort gibt der Wortlaut `offen`, die Zusammenfassung also immer `offen`); in `zustimmung50` sind die Argumente von `beide49` vertauscht (`beide49` ist symmetrisch).
-* **Sätze ohne brechenden Mutanten (4 von 30):** `weg49_beispiele`, `andere_form49`, `ergebnisabfuehrung49_ohne_eintragung`, `abs4_wie_flex50`; sie töten die Handmutanten unten.
+* **Sätze ohne brechenden Mutanten (4 von 30):** `weg49_beispiele`, `andere_form49`, `ergebnisabfuehrung49_ohne_eintragung`, `abs4_ohne_alle_betroffenen50`; sie töten die Handmutanten unten.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `weg49`. Fünf Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-vertragsaenderung49/hand`), alle getötet: `weg49` (Geschäftsführer ‚nicht geregelt‘; Beschluss `besteht`), `formBeschlussNach49` (andere Form nach dem Wortlaut `offen`), `wirkung49` (Ergebnisabführungsvertrag nur mit Eintragung), `zustimmungNach50` (Rechteverkürzung ‚nicht geregelt‘).
 * **Definitionen ohne Killer:** keine.
 
@@ -398,13 +400,13 @@ inductive Eingriff50 where
   | rueckwirkendUebertragbarkeit
   deriving DecidableEq, Repr
 
-/-- **§ 50 Abs 4 und 5 (eine Sicht):** Eine Vermehrung der Leistungen oder eine Verkürzung der einzelnen Gesellschaftern eingeräumten Rechte kann ‚nur unter Zustimmung sämtlicher von der Vermehrung oder Verkürzung betroffenen Gesellschafter beschlossen werden‘; Abs 5: ‚insbesondere‘ bei Bestimmungen über das Maß der Einzahlungen. Notwendige Bedingung: fehlt die Zustimmung eines Betroffenen, `ausgeschlossen`; stimmen alle Betroffenen zu, ‚nicht geregelt‘. Nach dem **Wortlaut** zählt die Nachschusspflicht als Vermehrung der Leistungen; ob eine Schiedsklausel oder die rückwirkende Änderung der Übertragbarkeit Rechte verkürzt, sagt der Text nicht (`offen`, solange nicht alle Betroffenen zustimmen). Nach der **Rechtsprechung** setzt die Nachschusspflicht einen einstimmigen Beschluss voraus (OGH RS0128294: alle Gesellschafter), ebenso die Schiedsklausel die Zustimmung aller Gesellschafter (OGH RS0131908); die rückwirkende Änderung der Übertragbarkeit die aller Betroffenen (OGH RS0060409). Unmöglich (`none`): mehr Betroffene als Gesellschafter, mehr zustimmende als Betroffene bzw. Gesellschafter, oder mehr zustimmende Betroffene als zustimmende Gesellschafter.
+/-- **§ 50 Abs 4 und 5 (eine Sicht):** Eine Vermehrung der Leistungen oder eine Verkürzung der einzelnen Gesellschaftern eingeräumten Rechte kann ‚nur unter Zustimmung sämtlicher von der Vermehrung oder Verkürzung betroffenen Gesellschafter beschlossen werden‘; Abs 5: ‚insbesondere‘ bei Bestimmungen über das Maß der Einzahlungen. Notwendige Bedingung: fehlt die Zustimmung eines Betroffenen, `ausgeschlossen`; stimmen alle Betroffenen zu, ‚nicht geregelt‘. Nach dem **Wortlaut** zählt die Nachschusspflicht als Vermehrung der Leistungen; ob eine Schiedsklausel oder die rückwirkende Änderung der Übertragbarkeit Rechte verkürzt, sagt der Text nicht (`offen`, solange nicht alle Betroffenen zustimmen). Nach der **Rechtsprechung** setzt die Nachschusspflicht einen einstimmigen Beschluss voraus (OGH RS0128294: alle Gesellschafter), ebenso die Schiedsklausel die Zustimmung aller Gesellschafter (OGH RS0131908); die rückwirkende Änderung der Übertragbarkeit die aller Betroffenen (OGH RS0060409). Unmöglich (`none`): mehr Betroffene als Gesellschafter, mehr zustimmende als Betroffene bzw. Gesellschafter, oder mehr zustimmende Betroffene als zustimmende Gesellschafter; ebenso ein Eingriff (nicht `keiner`) ohne einen einzigen Betroffenen (`betroffene = 0`), denn ein Eingriff trifft mindestens einen Gesellschafter.
     * @key p50/abs4
     * @key p50/abs5 -/
 def zustimmungNach50 (s : Sicht49) (e : Eingriff50) (gesellschafter zustimmendeGesellschafter betroffene zustimmendeBetroffene : Nat) :
     Option Ausgang :=
   if gesellschafter < betroffene ∨ gesellschafter < zustimmendeGesellschafter ∨ betroffene < zustimmendeBetroffene
-      ∨ zustimmendeGesellschafter < zustimmendeBetroffene then none
+      ∨ zustimmendeGesellschafter < zustimmendeBetroffene ∨ (e ≠ .keiner ∧ betroffene = 0) then none
   else
     let alleBetroffenen := Wertung.ofBool (decide (zustimmendeBetroffene = betroffene))
     let alleGesellschafter := Wertung.ofBool (decide (zustimmendeGesellschafter = gesellschafter))
@@ -724,7 +726,7 @@ theorem zustimmung50_beispiele :
     zustimmungNach50 .wortlaut .schiedsklausel 5 4 2 1 = some .offen ∧
     zustimmungNach50 .wortlaut .schiedsklausel 5 4 2 2 = some .nichtGeregelt ∧
     zustimmungNach50 .rechtsprechung .schiedsklausel 5 4 2 2 = some .ausgeschlossen ∧
-    zustimmungNach50 .rechtsprechung .schiedsklausel 5 5 0 0 = some .nichtGeregelt ∧
+    zustimmungNach50 .rechtsprechung .schiedsklausel 5 5 2 2 = some .nichtGeregelt ∧
     zustimmungNach50 .wortlaut .rueckwirkendUebertragbarkeit 5 4 2 1 = some .offen ∧
     zustimmungNach50 .rechtsprechung .rueckwirkendUebertragbarkeit 5 4 2 1 = some .ausgeschlossen ∧
     zustimmungNach50 .rechtsprechung .rueckwirkendUebertragbarkeit 5 2 2 2 = some .nichtGeregelt ∧
@@ -744,11 +746,9 @@ theorem abs4_nicht_einstimmig50 :
     zustimmungNach50 .wortlaut .leistungsvermehrung 5 4 3 3 = some .nichtGeregelt ∧
     Gesellschafter.angenommen .einstimmig 4 1 = false := by decide
 
-/-- § 50 Abs 4 und `FlexKapGG.Anteile` (§ 9 Abs 5 FlexKapGG): Beide verlangen für die Verkürzung von Rechten die Zustimmung aller Betroffenen; ohne sie ist der Beschluss nach § 50 Abs 4 für alle Zahlen ausgeschlossen. -/
-theorem abs4_wie_flex50 (g zg b zb : Nat) (h : zustimmungNach50 .wortlaut .rechteverkuerzung g zg b zb ≠ none) (hz : zb < b) :
-    zustimmungNach50 .wortlaut .rechteverkuerzung g zg b zb = some .ausgeschlossen ∧
-    FlexKapGG.Anteile.zustimmungUwaNoetig true = true := by
-  refine ⟨?_, rfl⟩
+/-- **§ 50 Abs 4, fehlende Zustimmung (für alle Zahlen):** Fehlt bei der Verkürzung von Rechten die Zustimmung auch nur eines Betroffenen, ist der Beschluss nach dem Wortlaut ausgeschlossen. § 9 Abs 5 FlexKapGG verlangt für die Änderung der Rechte der Unternehmenswert-Beteiligten ebenso die Zustimmung aller Betroffenen; `FlexKapGG.Anteile` rechnet dort nur, ob die Zustimmung nötig ist, nicht wer zugestimmt hat, darum hier kein Rechenvergleich. -/
+theorem abs4_ohne_alle_betroffenen50 (g zg b zb : Nat) (h : zustimmungNach50 .wortlaut .rechteverkuerzung g zg b zb ≠ none) (hz : zb < b) :
+    zustimmungNach50 .wortlaut .rechteverkuerzung g zg b zb = some .ausgeschlossen := by
   revert h
   simp only [zustimmungNach50]
   split
@@ -838,5 +838,13 @@ theorem bestimmungen51_beispiele :
     fehlendeBestimmungen51 true ⟨true, false, false, false⟩ = [.artDerBekanntmachungen] ∧
     fehlendeBestimmungen51 false ⟨true, false, false, false⟩ = [] ∧
     fehlendeBestimmungen51 true ⟨false, false, true, false⟩ = [.bestimmungenNachParagraph6Abs4] := by decide
+
+/-- **§ 50 Abs 4, unmögliche Eingabe:** Ein Eingriff ohne einen einzigen Betroffenen gibt `none` (nach dem Review; vorher zählte er als ‚alle Betroffenen stimmen zu‘). Ohne Eingriff bleibt es ‚nicht geregelt‘. -/
+theorem zustimmung50_ohne_betroffene :
+    zustimmungNach50 .wortlaut .rechteverkuerzung 5 3 0 0 = none ∧
+    zustimmungNach50 .rechtsprechung .nachschusspflicht 5 5 0 0 = none ∧
+    zustimmung50 .schiedsklausel 5 5 0 0 = none ∧
+    zustimmungNach50 .wortlaut .keiner 5 3 0 0 = some .nichtGeregelt ∧
+    zustimmungNach50 .wortlaut .rechteverkuerzung 5 3 1 1 = some .nichtGeregelt := by decide
 
 end AustrianLawLean.GmbHG.Vertragsaenderung49

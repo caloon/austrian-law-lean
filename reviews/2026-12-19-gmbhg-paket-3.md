@@ -23,12 +23,12 @@ Das ist Paket 3 der Paketliste `reviews/gmbhg-pakete.json`. Gearbeitet wurde wie
 
 | Modul | Paragraphen | Absätze | Sätze | Lean-Sätze (`theorem`) | Spannungen | Rechtsprechungszeilen |
 |---|---|---|---|---|---|---|
-| `Generalversammlung34` | §§ 34 bis 39 | 20/20 | 40/40 | 56 | 8 | 45 |
-| `Beschlussanfechtung41` | §§ 40 bis 42, 44 | 15/15 | 23/23 | 28 | 8 | 33 |
-| `Minderheitsrechte45` | §§ 45 bis 48 | 18/18 | 28/28 | 28 | 5 | 17 |
-| `Vertragsaenderung49` | §§ 49 bis 51 | 10/10 | 14/14 | 30 | 11 | 26 |
-| `Kapitalerhoehung52` | §§ 52, 53 | 8/8 | 9/9 | 28 | 1 | 12 |
-| `Kapitalherabsetzung54` | §§ 54 bis 58 | 13/13 | 25/25 | 31 | 1 | 9 |
+| `Generalversammlung34` | §§ 34 bis 39 | 20/20 | 40/40 | 57 | 8 | 45 |
+| `Beschlussanfechtung41` | §§ 40 bis 42, 44 | 15/15 | 23/23 | 27 | 8 | 33 |
+| `Minderheitsrechte45` | §§ 45 bis 48 | 18/18 | 28/28 | 29 | 5 | 17 |
+| `Vertragsaenderung49` | §§ 49 bis 51 | 10/10 | 14/14 | 31 | 11 | 26 |
+| `Kapitalerhoehung52` | §§ 52, 53 | 8/8 | 9/9 | 27 | 1 | 12 |
+| `Kapitalherabsetzung54` | §§ 54 bis 58 | 13/13 | 25/25 | 30 | 1 | 9 |
 | `VereinfachteHerabsetzung59` | §§ 59, 60 | 5/5 | 19/19 | 25 | 0 | 1 |
 
 **Nicht modelliert:** Eine Stelle ist mit `@nicht-modelliert` markiert und im Kopf begründet: `10001720/p60/abs1/satz6` in `VereinfachteHerabsetzung59`. Der Nachweis gegenüber dem Notar ist ein Verfahrensschritt ohne Rechtsfolge im Modell.
@@ -134,7 +134,7 @@ VwGH und VfGH sind nicht abgefragt. Materialien sind nicht gelesen.
 * **`IO.InsolvenzGmbH`:** § 36 Abs 2 rechnet wie `einberufungOhneVerzug`, wenn eine Beschlussfassung außerhalb der Versammlung nicht zulässig ist (`ohneVerzug36_wie_io`). Sonst gibt es hier `offen` (`ohneVerzug36_abweichung_io`).
 * **`FlexKapGG.Anteile`:**
   * Die schriftliche Abstimmung ohne Einverständnis aller (`weg34_wie_flex`) ist ein Unterschied der Gesetze, kein Fehler.
-  * Die Zustimmung der Betroffenen rechnet gleich (`abs4_wie_flex50`).
+  * § 9 Abs 5 FlexKapGG verlangt wie § 50 Abs 4 die Zustimmung aller Betroffenen; `FlexKapGG.Anteile` rechnet aber nur, ob sie nötig ist, darum kein Rechenvergleich (nach dem Review, siehe unten).
   * Abweichungen bei Form und Mindesteinlage: `form52_abweichung_flex`, `kapital52_abweichung_flex`.
 * **`Aufsichtsrat30a`:** Unter 700 000 Euro gleicht der zehnte Teil des § 45 der Abberufungsminderheit des § 30b (`zehntel45_wie_30b`, `nennbetrag45_abweichung_30b`).
 * **`Haftung25` und `Aufsichtsrat30k`:**
@@ -207,3 +207,37 @@ VwGH und VfGH sind nicht abgefragt. Materialien sind nicht gelesen.
 
 * Den Kommentar in `GmbHG.Gesellschafter` zu § 50 Abs 4 (Einstimmigkeit) an den Wortlaut angleichen (`abs4_nicht_einstimmig50`).
 * Wie in Paket 1 und 2 bleibt der Umzug von `Ausgang` nach `Grundlagen` außerhalb dieses Pakets.
+
+## Review und Fix
+
+Grundlage: Review im PR (#1180, Kommentar vom 19. 12. 2026, Bericht in `reviews/2026-12-19-gmbhg-paket-3-review.md`), Befunde 1 bis 4 der Kurzliste. Umgesetzt als Fix-Commit auf `gmbhg-paket-3`; kein Gate, kein Vollbau. Die Theorem-Zahlen der Tabelle oben sind nach dem Fix.
+
+| Befund | Umsetzung |
+|---|---|
+| 1. `rfl`-Sätze über wirkungslose Parameter | Parameter gestrichen und die drei Sätze mit ihnen: `anspruch55` ohne die bescheinigte Gefährdung (RS0112750 im Docstring), `zulassung52` ohne die Person (Abs 2 nennt beide gleich), `loeschung44` ohne den Ausspruch (Abs 1 nennt Urteil und Beschluss gleich; `einreichungPflicht44` behält ihn, dort zählt er). Aufrufer gab es nur in den Beispielsätzen derselben Module. Die Köpfe nennen die gestrichenen Sätze nur noch in Textform. |
+| 2. Leeres Flex-Konjunkt | `abs4_wie_flex50` heißt `abs4_ohne_alle_betroffenen50` und beweist nur noch das erste Konjunkt (für alle Zahlen). § 9 Abs 5 FlexKapGG steht im Docstring als gleiche Anforderung; einen echten Rechenvergleich lässt `FlexKapGG.Anteile` nicht zu (es rechnet nur, ob die Zustimmung nötig ist). |
+| 3. Unmögliche Eingaben | `minderheit37`: ein vertraglicher Teil mit Zähler 0 gibt `none` (`minderheit37_zaehler_null`). `minderheitErreicht48`: ein Vertragsbetrag von 0 gibt `none` (`minderheit48_vertrag_null`; `hoeherer_betrag_unerheblich48` angepasst). `beschlussfassungZulaessig60` und `beschlussfassungOffen60` geben `Option Ausgang`: keine neue Stammeinlage oder mehr eingezahlt als der Betrag gibt `none` (Zeilen in `beschlussfassung60_grenze`). `zustimmungNach50`: ein Eingriff (nicht `keiner`) mit `betroffene = 0` gibt `none` (`zustimmung50_ohne_betroffene`); ein Beispiel der Schiedsklausel mit 0 Betroffenen ist auf 2 Betroffene geändert. Null Einlagen ohne Vertragsteil bleiben möglich und erreichen die Minderheit nicht (`some false`). |
+| 4. `verfuegung60` | Neue Eingabe `guthabenNachSatz3`: Ohne Zahlung auf ein Bankkonto nach Satz 3 sagen Satz 3 bis 5 nichts (‚nicht geregelt‘, auch keine Pfändungssperre). Neue Zeilen in `guthaben60_beispiele`. |
+
+Zu Punkt 5 des Berichts (Samstag `offen` zwischen `abgb903` und `art5`): unverändert, wie im Review-Kommentar festgelegt.
+
+**Prüfungen nach dem Fix:**
+
+* `lake build --wfail` der sieben Module: erfolgreich.
+* `stellen.py --streng`: 89/89 Absätze, 158/158 Sätze, 0 Fehler. `zitate.py`: OK.
+* **Mutation, `-j 2`, `--def` über die geänderten Definitionen** (`~/scratch/mut/gmbhg-p3/review`):
+
+| Modul | Definitionen | Mutanten | gültig | getötet | überlebt | ungültig |
+|---|---|---|---|---|---|---|
+| `Kapitalherabsetzung54` | `anspruch55` | 6 | 6 | 6 | 0 | 0 |
+| `Kapitalerhoehung52` | `zulassung52` | 2 | 2 | 2 | 0 | 0 |
+| `Beschlussanfechtung41` | `loeschung44` | 4 | 4 | 4 | 0 | 0 |
+| `Vertragsaenderung49` | `zustimmungNach50` | 12 | 7 | 7 | 0 | 5 |
+| `Generalversammlung34` | `minderheit37` | 22 | 22 | 19 | 3 | 0 |
+| `Minderheitsrechte45` | `minderheitErreicht48` | 10 | 10 | 10 | 0 | 0 |
+| `VereinfachteHerabsetzung59` | `beschlussfassungZulaessig60`, `beschlussfassungOffen60`, `verfuegung60` | 27 | 20 | 20 | 0 | 7 |
+
+  Die drei Überlebenden in `minderheit37` sind gleichwertig. Sie ändern die Bedingung ‚vertraglicher Teil geringer als ein Zehntel‘ (`10 * z < n`). Ist der Teil nicht geringer, folgt aus der zweiten Bedingung schon der gesetzliche Zehntel; die Bedingung macht nur die Lesart sichtbar. Die Abschnitte „Mutationstest“ der Köpfe nennen den Nachlauf.
+* `hinweise.py`: 0 Fehler, derselbe falsch-positive Hinweis wie oben. `lake build AustrianLawLean`, `module_erzeugen.py` (`site/module.md` neu, wegen der gestrichenen Satznamen), `check_sources.sh`: Exit 0. Linkprüfung: Exit 0, zwei BPGG-Warnungen (Bestand).
+* **Nicht gelaufen:** kein Gate, kein Vollbau, kein ganzer Mutationslauf nach dem Fix.
+

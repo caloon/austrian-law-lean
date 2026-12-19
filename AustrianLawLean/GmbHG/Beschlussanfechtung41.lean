@@ -79,7 +79,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 40 (11 Tr
 * § 42, OGH **RS0059942** (`ECLI:AT:OGH0002:1977:RS0059942`, 6Ob575/77; 6Ob576/78; 6Ob7/82; 6Ob38/18h; 2018-04-26): »das Gesetz räumt ihm nicht das Recht ein, selbständig auf andere Weise, etwa durch Klagsführung, die Einhaltung der gesetzlichen und statutarischen Pflichten von der Gesellschaft zu erzwingen« Einordnung: Keine allgemeine Gesellschafterklage; im Modell ‚nicht geregelt‘ außerhalb der Klage nach § 41.
 * § 42, OGH **RS0036021** (`ECLI:AT:OGH0002:1989:RS0036021`, 7Ob681/89; 2Ob83/98i; 9Ob64/03g; 2Ob97/06p; 6Ob186/08h; 6Ob99/11v; 6Ob98/16d; 2016-06-27): »Ein von ihm eingebrachtes Rechtsmittel darf die Gesellschaft nicht gegen seinen Willen zurückziehen.« Einordnung: Stellung des Nebenintervenienten (§ 20 ZPO); nicht modelliert über `nebenintervention42` hinaus.
 * § 44, OGH **RS0060077** (`ECLI:AT:OGH0002:1975:RS0060077`, 3Ob182/75; 5Ob313/79; 1Ob612/80; 6Ob786/82; 8Ob574/83; 1Ob573/85; 1Ob695/89; 6Ob1013/92; 8Ob13/92; 5Ob556/94; 11Os114/95; 8Ob233/99v; 6Ob14/07p; 6Ob12/19m; 6Ob39/21k; 6Ob38/21p; 6Ob9/25d; 2026-02-24): »Eine Unwirksamkeit des mit Nichtigkeitsklage angefochtenen Generalversammlungsbeschlusses bewirkt erst das stattgebende rechtskräftige Urteil und zwar ex tunc.« Einordnung: Siehe Spannung zur Rückwirkung; `unwirksam42`, `ex_tunc42`.
-* § 44, OGH **RS0060346** (`ECLI:AT:OGH0002:1979:RS0060346`, 6Ob12/79; 5Ob313/79; 1979-11-20): »Die Erwähnung des Beschlusses im § 44 GmbHG erklärt sich daraus, daß der durch Art 13 Abs 2 Nr 6 der 4.EVHGB aufgehobene und durch § 144 Abs 2 FGG ersetzte § 43 GmbHG eine solche Möglichkeit vorgesehen hatte.« Einordnung: Erklärt ‚durch Urteil oder Beschluß‘ in § 44 Abs 1; `loeschung44` behandelt beide gleich (`ausspruch44_unerheblich`), `einreichungPflicht44` nennt nur das Urteil.
+* § 44, OGH **RS0060346** (`ECLI:AT:OGH0002:1979:RS0060346`, 6Ob12/79; 5Ob313/79; 1979-11-20): »Die Erwähnung des Beschlusses im § 44 GmbHG erklärt sich daraus, daß der durch Art 13 Abs 2 Nr 6 der 4.EVHGB aufgehobene und durch § 144 Abs 2 FGG ersetzte § 43 GmbHG eine solche Möglichkeit vorgesehen hatte.« Einordnung: Erklärt ‚durch Urteil oder Beschluß‘ in § 44 Abs 1; `loeschung44` behandelt beide gleich (der Ausspruch ist dort keine Eingabe), `einreichungPflicht44` nennt nur das Urteil.
 
 ## Spannungen
 
@@ -176,7 +176,7 @@ Das Modul `Beschlussanfechtung41` bildet §§ 40, 41, 42 und 44 in Definitionen 
 * **Verbindung mit `GmbHG.Pflichten21` (`pflichten21_mit_frist41`):** Die Anfechtbarkeit des Feststellungsbeschlusses nach `Pflichten21.feststellungsbeschlussAnfechtbar22` wird als Grund nach § 41 eingesetzt; die Klage gelingt am letzten Tag der Frist und ist einen Tag später ausgeschlossen.
 * **Verfahren (`verfahren42_beispiele`, `zustaendig42_sichten`, `sicherheit42_beispiele`, `urteil42_sichten`):** Die Folgen des Nichterlags rechnet `ZPO.Sicherheitsleistung56.folge60` (Klage gilt als zurückgenommen, Erlag am letzten Tag erfüllt).
 * **Wirkung des Urteils (`unwirksam42_beispiele`, `ex_tunc42`):** Nach der Rechtsprechung ist der Beschluss für alle Tage ab dem Beschluss unwirksam, sobald ein rechtskräftiges Urteil ergangen ist.
-* **Haftung und Löschung (`haftung42_beispiele`, `paragraph44_beispiele`, `ausspruch44_unerheblich`):** Die ungeteilte Hand rechnet `Haftung25.restschuld25`; Urteil und Beschluss löschen gleich.
+* **Haftung und Löschung (`haftung42_beispiele`, `paragraph44_beispiele`):** Die ungeteilte Hand rechnet `Haftung25.restschuld25`; Urteil und Beschluss löschen gleich.
 * **Ältere Module:** Kein Modul rechnet §§ 40 bis 44. Nur im Text erwähnt: `Gesellschafter` (§§ 41, 42 nicht modelliert), `Pflichten21` (RS0142784, verbunden), `FlexKapGG.Anteile` (kein Anfechtungsrecht der Unternehmenswert-Anteile, ohne Funktion), `Ausschuesse30g` (keine Analogie der §§ 41 ff auf Beschlüsse des Aufsichtsrats), `Vertretung18` (absolut nichtiger Beschluss). Nichts davon rechnet anders als dieses Modul.
 
 **Annahmen:**
@@ -190,9 +190,11 @@ Das Modul `Beschlussanfechtung41` bildet §§ 40, 41, 42 und 44 in Definitionen 
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 1`, ohne `musterStand42`, Verzeichnis `~/scratch/mut/gmbhg/Beschlussanfechtung41`): 174 Mutanten, 130 gültig, 124 getötet, 6 überlebt, 44 ungültig (Fehler in einer Definition). Ein erster Lauf ließ einen weiteren Mutanten überleben (`nichtigerklaerungBeide41` mit der Sicht des Wortlauts statt der Rechtsprechung); ihn tötet jetzt der letzte Fall in `nichtigerklaerung41_beispiele`.
 
+* **Nachlauf nach dem Review (`-j 2`, `~/scratch/mut/gmbhg-p3/review`):** `--def loeschung44`: 4 Mutanten, 4 gültig, alle getötet.
+
 * **Überlebende, gleichwertig (6):** Vertauschte Argumente von `Wertung.und` bzw. `Wertung.oder` in `anfechtungsgrund41` (zweimal, einmal mit umgestellter Klammerung), `feststellungOhneFrist41`, `klageberechtigt41`, `nichtigerklaerung41` und `haftungUngegruendet42`; gleichwertig nach `und_oder_symmetrisch41` (Symmetrie und Assoziativität).
 * **Definitionen ohne gültigen Werkzeug-Mutanten (5), Hand-Mutanten:** In Kopien unter `~/scratch/gmbhg/tmp-Beschlussanfechtung41/` je ein Zweig verändert: `richtigerBeklagter42` (2), `zustaendig42` (3), `folgeNichterlag42` (Antrag des Beklagten gestrichen), `gebunden42` (3), `restschuld42` (Leistungen übergangen); alle 10 getötet.
-* **Sätze ohne brechenden Mutanten:** `zustaendig42_sichten` (die Hand-Mutanten von `zustaendig42` töten ihn), `ausspruch44_unerheblich` und `und_oder_symmetrisch41` (Allsätze über eine absichtlich gleiche Rechnung bzw. über `Wertung`).
+* **Sätze ohne brechenden Mutanten:** `zustaendig42_sichten` (die Hand-Mutanten von `zustaendig42` töten ihn), `und_oder_symmetrisch41` (Allsatz über `Wertung`). Der frühere Satz ‚ausspruch44_unerheblich‘ (ein `rfl` über den ungelesenen Ausspruch) ist nach dem Review mit dem Parameter gestrichen.
 
 ## Nicht modelliert
 
@@ -576,9 +578,9 @@ inductive Ausspruch44 where
   | beschluss
   deriving DecidableEq, Repr
 
-/-- **§ 44 Abs 1:** Ist die Nichtigkeit eines in das Firmenbuch eingetragenen Beschlusses durch Urteil oder Beschluss rechtskräftig ausgesprochen, hat das Gericht die Eintragung von Amts wegen zu löschen und seinen Ausspruch zu veröffentlichen: Pflicht `besteht`, wenn eingetragen und rechtskräftig ausgesprochen (gleich durch welchen Ausspruch); sonst ‚nicht geregelt‘.
+/-- **§ 44 Abs 1:** Ist die Nichtigkeit eines in das Firmenbuch eingetragenen Beschlusses durch Urteil oder Beschluss rechtskräftig ausgesprochen, hat das Gericht die Eintragung von Amts wegen zu löschen und seinen Ausspruch zu veröffentlichen: Pflicht `besteht`, wenn eingetragen und rechtskräftig ausgesprochen; sonst ‚nicht geregelt‘. Ob durch Urteil oder Beschluss, ist für die Löschung gleich (Abs 1 nennt beide); der Ausspruch ist deshalb keine Eingabe (anders bei `einreichungPflicht44`).
     * @key p44/abs1 -/
-def loeschung44 (_a : Ausspruch44) (eingetragen rechtskraeftigAusgesprochen : Bool) : Ausgang :=
+def loeschung44 (eingetragen rechtskraeftigAusgesprochen : Bool) : Ausgang :=
   if eingetragen && rechtskraeftigAusgesprochen then .besteht else .nichtGeregelt
 
 /-- **§ 44 Abs 2:** Hatte der Beschluss eine Abänderung des Gesellschaftsvertrages zum Inhalt, ist ‚mit dem Urteil‘ der vollständige Wortlaut mit Beurkundung eines Notars zum Firmenbuch einzureichen: Pflicht `besteht` bei Abänderung und Urteil; ist die Nichtigkeit durch Beschluss ausgesprochen, nennt Abs 2 keine Einreichung (‚nicht geregelt‘; Wortlautfrage). Wer einreicht, sagt der Text nicht.
@@ -859,14 +861,12 @@ theorem haftung42_beispiele :
 
 /-- **§ 44:** Löschung und Veröffentlichung nur bei eingetragenem Beschluss und rechtskräftigem Ausspruch, durch Urteil wie durch Beschluss; Einreichung des Wortlauts bei Abänderung des Vertrags mit dem Urteil (beim Beschluss nicht geregelt); fehlende Teile der Einreichung. -/
 theorem paragraph44_beispiele :
-    loeschung44 .urteil true true = .besteht ∧ loeschung44 .beschluss true true = .besteht ∧
-    loeschung44 .urteil false true = .nichtGeregelt ∧ loeschung44 .urteil true false = .nichtGeregelt ∧
+    loeschung44 true true = .besteht ∧
+    loeschung44 false true = .nichtGeregelt ∧ loeschung44 true false = .nichtGeregelt ∧
     einreichungPflicht44 .urteil true true = .besteht ∧ einreichungPflicht44 .urteil false true = .nichtGeregelt ∧
     einreichungPflicht44 .beschluss true true = .nichtGeregelt ∧ einreichungPflicht44 .urteil true false = .nichtGeregelt ∧
     fehlendeTeile44 ⟨true, true, true⟩ = [] ∧ fehlendeTeile44 ⟨true, false, false⟩ = [.vollstaendigerWortlaut, .beurkundungEinesNotars] ∧
     fehlendeTeile44 ⟨false, true, true⟩ = [.urteil] := by decide
 
-/-- **Satz (§ 44 Abs 1: die Art des Ausspruchs ist für die Löschung unerheblich, für alle Eingaben).** -/
-theorem ausspruch44_unerheblich (e r : Bool) : loeschung44 .urteil e r = loeschung44 .beschluss e r := rfl
 
 end AustrianLawLean.GmbHG.Beschlussanfechtung41

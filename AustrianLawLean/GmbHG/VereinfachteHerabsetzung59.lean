@@ -96,6 +96,8 @@ Das Modul `VereinfachteHerabsetzung59` bildet §§ 59 und 60 mit den sinngemäß
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 1`, Verzeichnis `~/scratch/mut/gmbhg/VereinfachteHerabsetzung59`): 141 Mutanten, 114 gültig, 110 getötet, 4 überlebt, 27 ungültig (Fehler in einer Definition). Ein erster Lauf ließ vier weitere Mutanten überleben (`≤` statt `<` bei der Eingabe vor dem Beschluss bzw. der Erklärung in `verfuegung60`, `zeitpunktZulaessig60` und `unwirksam60`, `true` statt `false` für § 6a in `beschlussfassungZulaessig60`); sie werden jetzt von `guthaben60_beispiele`, `zeitpunkt60_feiertag`, `unwirksam60_beispiele` und `lesarten60_unterschied` getötet.
 
+* **Nachlauf nach dem Review (`-j 2`, `~/scratch/mut/gmbhg-p3/review`):** `--def beschlussfassungZulaessig60 beschlussfassungOffen60 verfuegung60`: 27 Mutanten, 20 gültig, alle getötet, 7 ungültig.
+
 * **Überlebende (4), alle gleichwertig:** In `vereinfachteHerabsetzung59` sind nicht gebundene Kapitalrücklagen und Gewinnrücklagen vertauscht (`voraussetzung183` verlangt für beide null); in `gemeinsamEingetragen60` sind die Tage vertauscht (Gleichheit ist symmetrisch); in `NeueEinlage60.alsEinlage10` sind Sacheinlage und sofortige Bewirkung geändert, die `Anmeldung9.bareinzahlungGenuegt10` und `Anmeldung9.einzahlungInsgesamtGenuegt10` nicht lesen.
 * **Sätze ohne brechenden Mutanten:** keine.
 * **Definitionen ohne gültigen Werkzeug-Mutanten oder ohne Killer:** drei Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-Kapitalherabsetzung54/hand` und `~/scratch/gmbhg/tmp-VereinfachteHerabsetzung59/hand`), alle getötet: `zugleichGefasst188` (`≤` statt `=`), `NeueEinlage60.alsEinlage10` (eingezahlter Betrag als Stammeinlage), `gemeinsamEingetragen60` (immer `true`).
@@ -321,18 +323,21 @@ inductive Lesart60 where
 def NeueEinlage60.alsEinlage10 (e : NeueEinlage60) : Anmeldung9.Einlage10 :=
   ⟨e.betrag, 0, e.eingezahlt, true⟩
 
-/-- **§ 60 Abs 1 Satz 2:** Die Beschlussfassung ist ‚nur zulässig, wenn‘ die neuen Stammeinlagen übernommen, keine Sacheinlagen bedungen sind und auf jede die Mindestzahlung nach § 10 Abs 1 geleistet ist (`Anmeldung9.bareinzahlungGenuegt10`); nach der Lesart `auchInsgesamt` auch 5 000 Euro insgesamt (`Anmeldung9.einzahlungInsgesamtGenuegt10`). Notwendige Bedingung.
+/-- **§ 60 Abs 1 Satz 2:** Die Beschlussfassung ist ‚nur zulässig, wenn‘ die neuen Stammeinlagen übernommen, keine Sacheinlagen bedungen sind und auf jede die Mindestzahlung nach § 10 Abs 1 geleistet ist (`Anmeldung9.bareinzahlungGenuegt10`); nach der Lesart `auchInsgesamt` auch 5 000 Euro insgesamt (`Anmeldung9.einzahlungInsgesamtGenuegt10`). Notwendige Bedingung. Unmöglich (`none`): keine neue Stammeinlage (Satz 1 setzt eine zugleich beschlossene Erhöhung voraus) oder eine Einlage, auf die mehr eingezahlt ist als ihr Betrag.
     * @key 10001720/p60/abs1/satz2 -/
-def beschlussfassungZulaessig60 (l : Lesart60) (sacheinlagenBedungen : Bool) (es : List NeueEinlage60) : Ausgang :=
-  notwendigeBedingung (Wertung.ofBool
+def beschlussfassungZulaessig60 (l : Lesart60) (sacheinlagenBedungen : Bool) (es : List NeueEinlage60) : Option Ausgang :=
+  if es.isEmpty || es.any (fun e => e.betrag < e.eingezahlt) then none
+  else some <| notwendigeBedingung (Wertung.ofBool
     (es.all (fun e => e.uebernommen && Anmeldung9.bareinzahlungGenuegt10 e.alsEinlage10) && !sacheinlagenBedungen &&
       (l == .jeStammeinlage || Anmeldung9.einzahlungInsgesamtGenuegt10 false (es.map NeueEinlage60.alsEinlage10))))
 
-/-- **§ 60 Abs 1 Satz 2 (offene Lesart):** Stimmen beide Lesarten überein, deren Ergebnis; sonst `offen`.
+/-- **§ 60 Abs 1 Satz 2 (offene Lesart):** Stimmen beide Lesarten überein, deren Ergebnis; sonst `offen`. `none` wie dort.
     * @key 10001720/p60/abs1/satz2 -/
-def beschlussfassungOffen60 (sacheinlagenBedungen : Bool) (es : List NeueEinlage60) : Ausgang :=
-  let a := beschlussfassungZulaessig60 .jeStammeinlage sacheinlagenBedungen es
-  if a = beschlussfassungZulaessig60 .auchInsgesamt sacheinlagenBedungen es then a else .offen
+def beschlussfassungOffen60 (sacheinlagenBedungen : Bool) (es : List NeueEinlage60) : Option Ausgang :=
+  match beschlussfassungZulaessig60 .jeStammeinlage sacheinlagenBedungen es,
+      beschlussfassungZulaessig60 .auchInsgesamt sacheinlagenBedungen es with
+  | some a, some b => some (if a = b then a else .offen)
+  | _, _ => none
 
 /-- **§ 60 Abs 1 Satz 3:** Die Zahlung kann auf ein Bankkonto des Übernehmers geleistet werden, wenn sich die Bank für die Dauer der Verbindlichkeit der Übernahmserklärung unwiderruflich verpflichtet, den Betrag samt Zinsen bei Nachweis der Eintragung der Gesellschaft zur Verfügung zu stellen: Befugnis.
     * @key 10001720/p60/abs1/satz3 -/
@@ -349,12 +354,13 @@ inductive Verfuegung60 where
   | pfaendung
   deriving DecidableEq, Repr
 
-/-- **§ 60 Abs 1 Satz 3 bis 5:** Ist die Verfügung über das Guthaben am Tag `tag` ausgeschlossen? Der Übernehmer kann vor Ablauf der Frist des Abs 2 nicht verfügen (`ausgeschlossen` bis zum frühesten Ende, ‚nicht geregelt‘ nach dem spätesten, dazwischen `offen`; Frist wie `unwirksam60`); ausgenommen Abgaben, Gebühren und Kosten (‚nicht geregelt‘); das Guthaben ist nicht pfändbar (`ausgeschlossen`, ohne Zeitgrenze). Ein Tag vor dem Beschluss: `none`.
+/-- **§ 60 Abs 1 Satz 3 bis 5:** Ist die Verfügung über das Guthaben am Tag `tag` ausgeschlossen? Der Übernehmer kann vor Ablauf der Frist des Abs 2 nicht verfügen (`ausgeschlossen` bis zum frühesten Ende, ‚nicht geregelt‘ nach dem spätesten, dazwischen `offen`; Frist wie `unwirksam60`); ausgenommen Abgaben, Gebühren und Kosten (‚nicht geregelt‘); das Guthaben ist nicht pfändbar (`ausgeschlossen`, ohne Zeitgrenze). Alle drei Sätze betreffen ‚dieses Guthaben‘ nach Satz 3: Ist nicht auf ein solches Bankkonto gezahlt (`guthabenNachSatz3 = false`), sagen sie nichts (‚nicht geregelt‘, auch keine Pfändungssperre). Ein Tag vor dem Beschluss: `none`.
     * @key 10001720/p60/abs1/satz3
     * @key 10001720/p60/abs1/satz4
     * @key 10001720/p60/abs1/satz5 -/
-def verfuegung60 (k : Fristkalender) (v : Verfuegung60) (beschluss tag : Datum) (hemmungstage : Nat) : Option Ausgang :=
+def verfuegung60 (k : Fristkalender) (v : Verfuegung60) (guthabenNachSatz3 : Bool) (beschluss tag : Datum) (hemmungstage : Nat) : Option Ausgang :=
   if tag.toTag < beschluss.toTag then none
+  else if !guthabenNachSatz3 then some .nichtGeregelt
   else some (match v with
     | .durchDenUebernehmer => ausschlussWenn ((eintragungsfristEnde54 k 3 beschluss hemmungstage).rechtzeitig tag.toTag)
     | .abgabenGebuehrenKosten => .nichtGeregelt
@@ -532,33 +538,38 @@ theorem unwirksam60_beispiele :
     unwirksam60 (argKalender .offen) true ⟨2026, 9, 8⟩ ⟨2026, 9, 8⟩ ⟨2026, 9, 8⟩ 0 = some .nichtGeregelt ∧
     unwirksam60 (argKalender .offen) true ⟨2026, 9, 8⟩ ⟨2026, 9, 7⟩ ⟨2026, 12, 1⟩ 0 = none := by decide +kernel
 
-/-- **Grenze (§ 60 Abs 1 Satz 2 mit § 10 Abs 1):** Eine neue Stammeinlage von 1 000 Euro: mit 250 Euro eingezahlt nicht ausgeschlossen, mit 249,99 Euro ausgeschlossen; nicht übernommen oder mit Sacheinlagen ausgeschlossen. -/
+/-- **Grenze (§ 60 Abs 1 Satz 2 mit § 10 Abs 1):** Eine neue Stammeinlage von 1 000 Euro: mit 250 Euro eingezahlt nicht ausgeschlossen, mit 249,99 Euro ausgeschlossen; nicht übernommen oder mit Sacheinlagen ausgeschlossen. Keine neue Stammeinlage oder mehr eingezahlt als der Betrag: `none` (nach dem Review). -/
 theorem beschlussfassung60_grenze :
-    beschlussfassungZulaessig60 .jeStammeinlage false [⟨100000, 25000, true⟩] = .nichtGeregelt ∧
-    beschlussfassungZulaessig60 .jeStammeinlage false [⟨100000, 24999, true⟩] = .ausgeschlossen ∧
-    beschlussfassungZulaessig60 .jeStammeinlage false [⟨100000, 25000, false⟩] = .ausgeschlossen ∧
-    beschlussfassungZulaessig60 .jeStammeinlage true [⟨100000, 25000, true⟩] = .ausgeschlossen ∧
-    beschlussfassungZulaessig60 .jeStammeinlage false [⟨5000, 5000, true⟩] = .nichtGeregelt ∧
-    beschlussfassungZulaessig60 .jeStammeinlage false [⟨5000, 4999, true⟩] = .ausgeschlossen := by decide
+    beschlussfassungZulaessig60 .jeStammeinlage false [⟨100000, 25000, true⟩] = some .nichtGeregelt ∧
+    beschlussfassungZulaessig60 .jeStammeinlage false [⟨100000, 24999, true⟩] = some .ausgeschlossen ∧
+    beschlussfassungZulaessig60 .jeStammeinlage false [⟨100000, 25000, false⟩] = some .ausgeschlossen ∧
+    beschlussfassungZulaessig60 .jeStammeinlage true [⟨100000, 25000, true⟩] = some .ausgeschlossen ∧
+    beschlussfassungZulaessig60 .jeStammeinlage false [⟨5000, 5000, true⟩] = some .nichtGeregelt ∧
+    beschlussfassungZulaessig60 .jeStammeinlage false [⟨5000, 4999, true⟩] = some .ausgeschlossen ∧
+    beschlussfassungZulaessig60 .jeStammeinlage false [] = none ∧
+    beschlussfassungZulaessig60 .auchInsgesamt false [⟨100000, 100001, true⟩] = none ∧
+    beschlussfassungOffen60 false [] = none := by decide
 
 /-- **Lesarten des § 60 Abs 1 Satz 2 (Wortlautfrage):** Eine Einlage von 1 000 Euro mit 250 Euro eingezahlt genügt je Stammeinlage, nicht aber für 5 000 Euro insgesamt: offen; mit 5 000 Euro eingezahlt auf 20 000 Euro übereinstimmend; 1 000 Euro voll eingezahlt genügt insgesamt nicht (keine Gründung nach § 6a). -/
 theorem lesarten60_unterschied :
-    beschlussfassungZulaessig60 .auchInsgesamt false [⟨100000, 25000, true⟩] = .ausgeschlossen ∧
-    beschlussfassungOffen60 false [⟨100000, 25000, true⟩] = .offen ∧
-    beschlussfassungZulaessig60 .auchInsgesamt false [⟨100000, 100000, true⟩] = .ausgeschlossen ∧
-    beschlussfassungOffen60 false [⟨2000000, 500000, true⟩] = .nichtGeregelt ∧
-    beschlussfassungOffen60 true [⟨2000000, 500000, true⟩] = .ausgeschlossen := by decide
+    beschlussfassungZulaessig60 .auchInsgesamt false [⟨100000, 25000, true⟩] = some .ausgeschlossen ∧
+    beschlussfassungOffen60 false [⟨100000, 25000, true⟩] = some .offen ∧
+    beschlussfassungZulaessig60 .auchInsgesamt false [⟨100000, 100000, true⟩] = some .ausgeschlossen ∧
+    beschlussfassungOffen60 false [⟨2000000, 500000, true⟩] = some .nichtGeregelt ∧
+    beschlussfassungOffen60 true [⟨2000000, 500000, true⟩] = some .ausgeschlossen := by decide
 
-/-- **§ 60 Abs 1 Satz 3 bis 5:** Bankkonto mit Verpflichtung der Bank; Beschluss am 8. 9. 2026: Verfügung des Übernehmers am 8. 12. ausgeschlossen, am 9. 12. `offen`, am 10. 12. ‚nicht geregelt‘; Abgaben und Kosten ‚nicht geregelt‘; Pfändung immer ausgeschlossen, auch am Tag des Beschlusses; vor dem Beschluss `none`. -/
+/-- **§ 60 Abs 1 Satz 3 bis 5:** Bankkonto mit Verpflichtung der Bank; Beschluss am 8. 9. 2026: Verfügung des Übernehmers am 8. 12. ausgeschlossen, am 9. 12. `offen`, am 10. 12. ‚nicht geregelt‘; Abgaben und Kosten ‚nicht geregelt‘; Pfändung immer ausgeschlossen, auch am Tag des Beschlusses; vor dem Beschluss `none`. Ohne Guthaben nach Satz 3 ist auch die Pfändung ‚nicht geregelt‘ (nach dem Review). -/
 theorem guthaben60_beispiele :
     zahlungAufBankkonto60 true = .besteht ∧ zahlungAufBankkonto60 false = .nichtGeregelt ∧
-    verfuegung60 (argKalender .offen) .durchDenUebernehmer ⟨2026, 9, 8⟩ ⟨2026, 12, 8⟩ 0 = some .ausgeschlossen ∧
-    verfuegung60 (argKalender .offen) .durchDenUebernehmer ⟨2026, 9, 8⟩ ⟨2026, 12, 9⟩ 0 = some .offen ∧
-    verfuegung60 (argKalender .offen) .durchDenUebernehmer ⟨2026, 9, 8⟩ ⟨2026, 12, 10⟩ 0 = some .nichtGeregelt ∧
-    verfuegung60 (argKalender .offen) .abgabenGebuehrenKosten ⟨2026, 9, 8⟩ ⟨2026, 9, 9⟩ 0 = some .nichtGeregelt ∧
-    verfuegung60 (argKalender .offen) .pfaendung ⟨2026, 9, 8⟩ ⟨2027, 9, 9⟩ 0 = some .ausgeschlossen ∧
-    verfuegung60 (argKalender .offen) .pfaendung ⟨2026, 9, 8⟩ ⟨2026, 9, 8⟩ 0 = some .ausgeschlossen ∧
-    verfuegung60 (argKalender .offen) .pfaendung ⟨2026, 9, 8⟩ ⟨2026, 9, 7⟩ 0 = none := by decide +kernel
+    verfuegung60 (argKalender .offen) .durchDenUebernehmer true ⟨2026, 9, 8⟩ ⟨2026, 12, 8⟩ 0 = some .ausgeschlossen ∧
+    verfuegung60 (argKalender .offen) .durchDenUebernehmer true ⟨2026, 9, 8⟩ ⟨2026, 12, 9⟩ 0 = some .offen ∧
+    verfuegung60 (argKalender .offen) .durchDenUebernehmer true ⟨2026, 9, 8⟩ ⟨2026, 12, 10⟩ 0 = some .nichtGeregelt ∧
+    verfuegung60 (argKalender .offen) .abgabenGebuehrenKosten true ⟨2026, 9, 8⟩ ⟨2026, 9, 9⟩ 0 = some .nichtGeregelt ∧
+    verfuegung60 (argKalender .offen) .pfaendung true ⟨2026, 9, 8⟩ ⟨2027, 9, 9⟩ 0 = some .ausgeschlossen ∧
+    verfuegung60 (argKalender .offen) .pfaendung true ⟨2026, 9, 8⟩ ⟨2026, 9, 8⟩ 0 = some .ausgeschlossen ∧
+    verfuegung60 (argKalender .offen) .pfaendung true ⟨2026, 9, 8⟩ ⟨2026, 9, 7⟩ 0 = none ∧
+    verfuegung60 (argKalender .offen) .pfaendung false ⟨2026, 9, 8⟩ ⟨2026, 9, 9⟩ 0 = some .nichtGeregelt ∧
+    verfuegung60 (argKalender .offen) .durchDenUebernehmer false ⟨2026, 9, 8⟩ ⟨2026, 12, 8⟩ 0 = some .nichtGeregelt := by decide +kernel
 
 /-- **§ 60 Abs 1 Satz 7, sechzigster Tag auf einem Feiertag:** Übernahmserklärung am 9. 10. 2026: Der sechzigste Tag ist der Feiertag, Dienstag, 8. 12. 2026. Zeitpunkt am 7. 12. `nein`, am 8. 12. `offen` (keine Verschiebung oder Art 5 EuFrÜb), ab dem 9. 12. `ja`; am Tag der Erklärung `nein`, davor `none`. Bei einem Werktag ist der sechzigste Tag selbst zulässig. -/
 theorem zeitpunkt60_feiertag :

@@ -72,7 +72,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 52 (41 Tr
 Das Modul `Kapitalerhoehung52` bildet §§ 52 und 53 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Beschluss (`beschluss52_beispiele`, `beschluss52_wie_49`):** Für alle Beschlüsse einer sonstigen Abänderung ist § 52 Abs 1 genau dann ausgeschlossen, wenn der Abänderungsbeschluss nach `Vertragsaenderung49.beschlossen49` es ist; als Gegenstand des § 50 Abs 2 angegeben, zählt trotzdem die Mehrheit von drei Vierteln.
-* **Zulassung und Vorrecht (`zulassung52_person_unerheblich`, `zulassung52_beispiele`, `verhaeltnis52_grenze`, `vorrecht52_feiertag`, `vorrecht52_samstag`, `vorrecht52_beispiele`):** 3 000 Euro von 10 000 Euro Erhöhung bei 30 % Beteiligung im Verhältnis, 3 000,01 Euro nicht; am letzten Tag der Frist `besteht`, am Tag danach ‚nicht geregelt‘; am Tag des Beschlusses `besteht`, davor `none`.
+* **Zulassung und Vorrecht (`zulassung52_beispiele`, `verhaeltnis52_grenze`, `vorrecht52_feiertag`, `vorrecht52_samstag`, `vorrecht52_beispiele`):** 3 000 Euro von 10 000 Euro Erhöhung bei 30 % Beteiligung im Verhältnis, 3 000,01 Euro nicht; am letzten Tag der Frist `besteht`, am Tag danach ‚nicht geregelt‘; am Tag des Beschlusses `besteht`, davor `none`.
 * **Form und Beitritt (`form52_beispiele`, `form52_abweichung_4`, `form52_abweichung_flex`, `beitritt52_beispiele`, `angaben52_beispiele`):** Notariatsakt erfüllt, andere Form ausgeschlossen; bei der FlexCo genügt für Unternehmenswert-Anteile die Schriftform, bei der GmbH nicht.
 * **Kapital, Bareinlagen und Einzahlung (`kapital52_beispiele`, `kapital52_abweichung_flex`, `baranteil52_lesarten`, `baranteil52_grenze`, `einzahlung52_lesarten`, `einzahlung52_wie_10`):** Neue Stammeinlage zu 69,99 Euro ist ein Mangel (bei der FlexCo genügt 1 Euro); nach `Lesart10_52.mitSatz2` für alle Einlagen genau wie § 10 Abs 1 bei der Gründung.
 * **Verjährung und Differenzhaftung (`verjaehrung52_beispiele`, `differenz52_beispiel`):** Eintragung am Feiertag 8. 12. 2026: Klage am 9. 12. 2031 rechtzeitig, am 10. 12. nicht. Abweichung von `Anmeldung9.differenzhaftungAnwendbar10a`: die nominelle Kapitalerhöhung (RS0126313) ist keine Erhöhung mit Sacheinlage nach § 52.
@@ -91,9 +91,11 @@ Das Modul `Kapitalerhoehung52` bildet §§ 52 und 53 in Definitionen und Sätzen
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 1`, ohne `musterErhoehung52`, Verzeichnis `~/scratch/mut/gmbhg/Kapitalerhoehung52`): 128 Mutanten, 99 gültig, 96 getötet, 3 überlebt, 29 ungültig (Fehler in einer Definition). Ein erster Lauf ließ zwölf weitere Mutanten überleben (`imVerhaeltnis52` bei einem einzigen bisherigen Gesellschafter, `formErhoehungsbeschlussNach52` mit Notariatsakt und Aufgriffsrecht, `angabenVollstaendig52` mit fehlenden sonstigen Leistungen, fünf Vertauschungen in `barAnteilNach52` und `barAnteil52`, `sacheinlagebeschluss52` mit Ankündigung am Tag der Versammlung, `anmeldepflicht53` mit niedrigeren Bareinlagen nach § 6a); sie werden jetzt von den ergänzten Zeilen in `verhaeltnis52_grenze`, `form52_beispiele`, `angaben52_beispiele`, `sacheinlage52_grenze`, `anmeldung53_grenze` und vom Satz `baranteil52_grenze` getötet.
 
+* **Nachlauf nach dem Review (`-j 2`, `~/scratch/mut/gmbhg-p3/review`):** `--def zulassung52`: 2 Mutanten, 2 gültig, beide getötet.
+
 * **Überlebende (3), alle gleichwertig:** In `einzahlungGenuegt52` ist `niedrigerNach6a` in der Lesart `Lesart10_52.ohneSatz2` negiert (`einzahlungNach52` liest es dort nicht); in `sacheinlagebeschluss52` sind zweimal die Argumente von `kombiniere` vertauscht (`kombiniere` ist symmetrisch).
-* **Sätze ohne brechenden Mutanten (6 von 28):** `beschluss52_beispiele`, `beschluss52_wie_49`, `zulassung52_person_unerheblich`, `form52_abweichung_4` und `form52_abweichung_flex` töten die Handmutanten unten; `differenz52_beispiel` rechnet nur mit `Anmeldung9` (Abgleich ohne eigene Definition).
-* **Definitionen ohne gültigen Werkzeug-Mutanten:** `erhoehungsbeschluss52`, `formUebernahme52`; dazu `zulassung52` (das Argument der Person wird nicht gelesen). Fünf Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-vertragsaenderung49/hand`), alle getötet: `erhoehungsbeschluss52` (Gegenstand nicht auf die sonstige Abänderung gesetzt; `ausgeschlossen` als ‚nicht geregelt‘), `formUebernahme52` (elektronischer Notariatsakt ‚nicht geregelt‘; andere Form `offen`), `zulassung52` (nur bisherige Gesellschafter).
+* **Sätze ohne brechenden Mutanten (5 von 27):** `beschluss52_beispiele`, `beschluss52_wie_49`, `form52_abweichung_4` und `form52_abweichung_flex` töten die Handmutanten unten; `differenz52_beispiel` rechnet nur mit `Anmeldung9` (Abgleich ohne eigene Definition).
+* **Definitionen ohne gültigen Werkzeug-Mutanten:** `erhoehungsbeschluss52`, `formUebernahme52`; dazu `zulassung52`. Fünf Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-vertragsaenderung49/hand`), alle getötet: `erhoehungsbeschluss52` (Gegenstand nicht auf die sonstige Abänderung gesetzt; `ausgeschlossen` als ‚nicht geregelt‘), `formUebernahme52` (elektronischer Notariatsakt ‚nicht geregelt‘; andere Form `offen`), `zulassung52` (nur bisherige Gesellschafter; vor dem Review, als die Person noch Eingabe war). Nach dem Review ist der Satz ‚zulassung52_person_unerheblich‘ (ein `rfl` über die ungelesene Person) mit dem Parameter gestrichen.
 * **Definitionen ohne Killer:** keine.
 
 ## Nicht modelliert
@@ -136,9 +138,9 @@ inductive Uebernehmer52 where
   | anderePerson
   deriving DecidableEq, Repr
 
-/-- **§ 52 Abs 2:** Zur Übernahme der neuen Stammeinlagen ‚können von der Gesellschaft die bisherigen Gesellschafter oder andere Personen zugelassen werden‘: Befugnis. Ist die Person von der Gesellschaft (im Beschluss) zugelassen, `besteht` die Befugnis zur Übernahme, gleich ob bisheriger Gesellschafter oder andere Person (Satz `zulassung52_person_unerheblich`); ohne Zulassung sagt Abs 2 nichts (‚nicht geregelt‘; das Vorrecht nach Abs 3 rechnet `vorrecht52`).
+/-- **§ 52 Abs 2:** Zur Übernahme der neuen Stammeinlagen ‚können von der Gesellschaft die bisherigen Gesellschafter oder andere Personen zugelassen werden‘: Befugnis. Ist die Person von der Gesellschaft (im Beschluss) zugelassen, `besteht` die Befugnis zur Übernahme, gleich ob bisheriger Gesellschafter oder andere Person (Abs 2 nennt beide gleich; die Person ist deshalb keine Eingabe); ohne Zulassung sagt Abs 2 nichts (‚nicht geregelt‘; das Vorrecht nach Abs 3 rechnet `vorrecht52`).
     * @key p52/abs2 -/
-def zulassung52 (_p : Uebernehmer52) (vonDerGesellschaftZugelassen : Bool) : Ausgang :=
+def zulassung52 (vonDerGesellschaftZugelassen : Bool) : Ausgang :=
   if vonDerGesellschaftZugelassen then .besteht else .nichtGeregelt
 
 /-- **§ 52 Abs 3 (Frist, ein Rahmen):** ‚binnen vier Wochen vom Tage der Beschlußfassung an‘: rechnerisch der Tag 28 Tage nach dem Tag des Beschlusses (der Tag des Beschlusses zählt nicht, das Ende fällt auf denselben Wochentag; Annahme), verschoben nach dem Rahmen `r`.
@@ -424,13 +426,9 @@ theorem beschluss52_wie_49 (b : Beschluss49) (h : b.gegenstand = .sonstige) :
   | none => simp
   | some a => cases a <;> simp
 
-/-- § 52 Abs 2: Ob bisheriger Gesellschafter oder andere Person, ist unerheblich (für alle Eingaben). -/
-theorem zulassung52_person_unerheblich (z : Bool) :
-    zulassung52 .bisherigerGesellschafter z = zulassung52 .anderePerson z := rfl
-
 /-- § 52 Abs 2: Mit Zulassung `besteht`, ohne ‚nicht geregelt‘. -/
 theorem zulassung52_beispiele :
-    zulassung52 .anderePerson true = .besteht ∧ zulassung52 .bisherigerGesellschafter false = .nichtGeregelt := by decide
+    zulassung52 true = .besteht ∧ zulassung52 false = .nichtGeregelt := by decide
 
 /-- **Grenze (§ 52 Abs 3, Verhältnis auf den Cent):** Bisherige Stammeinlagen 30 000 von 100 000 Euro, Erhöhung 10 000 Euro: 3 000 Euro im Verhältnis, 3 000,01 Euro nicht; ein einziger bisheriger Gesellschafter (eigene gleich Summe) hat das Vorrecht auf die ganze Erhöhung; unmögliche Eingaben `none`. -/
 theorem verhaeltnis52_grenze :

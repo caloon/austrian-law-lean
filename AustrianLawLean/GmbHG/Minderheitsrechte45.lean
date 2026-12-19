@@ -149,6 +149,8 @@ Das Modul `Minderheitsrechte45` bildet §§ 45 bis 48 in Definitionen und Sätze
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 1`, Verzeichnis `~/scratch/mut/gmbhg/Minderheitsrechte45`): 198 Mutanten, 161 gültig, 158 getötet, 3 überlebt, 37 ungültig (Fehler in einer Definition). Ein erster Lauf ließ einen weiteren Mutanten überleben (`waehrend45` mit `≤` statt `<` beim Vergleich von Ende und Beginn); ihn tötet jetzt der letzte Fall in `veraeusserung45_beispiele` (Revision an einem einzigen Tag).
 
+* **Nachlauf nach dem Review (`-j 2`, `~/scratch/mut/gmbhg-p3/review`):** `--def minderheitErreicht48`: 10 Mutanten, 10 gültig, alle getötet.
+
 * **Überlebende, gleichwertig (3):** Vertauschte Argumente von `Wertung.und` in `gegenstand45` (`Beschlussanfechtung41.und_oder_symmetrisch41`) und zweimal von `Aufsichtsrat30k.beide33` in `minderheitsklage48` (`Aufsichtsrat30k.beide33_symmetrisch`).
 * **Definitionen ohne gültigen Werkzeug-Mutanten (7), Hand-Mutanten:** In Kopien unter `~/scratch/gmbhg/tmp-Minderheitsrechte45/`: `rechtsmittelbefugt45` (4), `folgeNichterlag45`, `verguetung46` (2), `anmeldungRechtzeitig47` (2), `einberufungspflicht47`, `folgeNichterlag48`, `restschuld48`; 12 Hand-Mutanten, 11 getötet. Überlebt hat die umgekehrte Liste der Berufungen in `anmeldungRechtzeitig47`; gleichwertig, weil `Aufsichtsrat30k.berichtRechtzeitig32` nur das Minimum der Tage nimmt. Der zweite Mutant (Tag der Anmeldung statt der Vorlage) ist getötet.
 * **Nachlauf nach der Zusammenführung (`-j 2`, `--def anlassNachAnmeldung48`, `~/scratch/mut/gmbhg-p3/m45b`):** 1 Mutant, ungültig (die Definition reicht nur weiter). Drei Handmutanten (`~/scratch/mut/gmbhg-p3/hand45b`), alle von `anmeldung48_feiertag` getötet: Ausgangstag statt Anmeldung verglichen; Frist ab der Anmeldung statt ab dem Ausgangstag; Rechtzeitigkeit verneint. `minderheit48_wie_37` ist ein Allsatz über `minderheitErreicht48` und `Generalversammlung34.minderheit37`; der ganze Lauf oben lief vor diesen beiden Sätzen.
@@ -184,12 +186,13 @@ def minderheitErreicht45 (stammeinlagen stammkapital : Nat) : Option Bool :=
   if stammkapital = 0 || stammkapital < stammeinlagen then none
   else some (decide (stammkapital ≤ 10 * stammeinlagen) || decide (nennbetrag45 ≤ stammeinlagen))
 
-/-- **§ 48 Abs 1 (Minderheit):** Wie § 45 Abs 1, dazu ‚den im Gesellschaftsvertrag festgesetzten geringeren Betrag‘ (`none`: der Vertrag setzt keinen fest). Ein Vertragsbetrag, der nicht geringer ist, ändert nichts (`hoeherer_betrag_unerheblich48`). `none` wie dort.
+/-- **§ 48 Abs 1 (Minderheit):** Wie § 45 Abs 1, dazu ‚den im Gesellschaftsvertrag festgesetzten geringeren Betrag‘ (`none`: der Vertrag setzt keinen fest). Ein Vertragsbetrag, der nicht geringer ist, ändert nichts (`hoeherer_betrag_unerheblich48`). `none` wie dort; ebenso ein Vertragsbetrag von null Euro (kein ‚Betrag‘ einer Minderheit; sonst erreichten auch Einlagen von null Euro die Minderheit, `minderheit48_vertrag_null`).
     * @key p48/abs1 -/
 def minderheitErreicht48 (stammeinlagen stammkapital : Nat) (betragImVertrag : Option Nat) : Option Bool :=
   match minderheitErreicht45 stammeinlagen stammkapital with
   | none => none
-  | some m => some (m || match betragImVertrag with
+  | some m =>
+    if betragImVertrag = some 0 then none else some (m || match betragImVertrag with
       | some b => decide (b ≤ stammeinlagen)
       | none => false)
 
@@ -672,11 +675,13 @@ theorem hoeherer_betrag_unerheblich48 (e k b : Nat) (hb : k ≤ 10 * b ∨ nennb
     · simp [hv] at h
     · simp [hv] at h
       subst h
+      have hk : k ≠ 0 := by intro hk; simp [hk] at hv
+      have hb0 : b ≠ 0 := by unfold nennbetrag45 at hb; omega
       by_cases hbe : b ≤ e
       · unfold nennbetrag45 at hb
         have : k ≤ 10 * e ∨ 70000000 ≤ e := by omega
-        rcases this with h3 | h3 <;> simp [h3, hbe, nennbetrag45]
-      · simp [hbe]
+        rcases this with h3 | h3 <;> simp [h3, hbe, hb0, nennbetrag45]
+      · simp [hbe, hb0]
 
 /-- **Grenze (§ 48 Abs 1, geringerer Betrag im Vertrag):** Stammkapital 35 000 Euro, Vertrag 1 000 Euro: 1 000 Euro genügen, 999,99 Euro nicht; ohne Vertragsbetrag genügen 1 000 Euro nicht. -/
 theorem minderheit48_vertrag :
@@ -914,5 +919,12 @@ theorem minderheit48_wie_37 (e s : Nat) :
     · have h2 : ¬ (s = 0 || decide (s < e)) = true := by simpa using h1
       have h3 : ¬ 70000000 ≤ e := by omega
       simp [h1, h2, h3]
+
+/-- **§ 48 Abs 1, unmögliche Eingabe (nach dem Review):** Ein Vertragsbetrag von null Euro gibt `none`; vorher erreichten damit Einlagen von null Euro die Minderheit. Ein Vertragsbetrag von einem Cent ist möglich. -/
+theorem minderheit48_vertrag_null :
+    minderheitErreicht48 0 3500000 (some 0) = none ∧
+    minderheitErreicht48 100000 3500000 (some 0) = none ∧
+    minderheitErreicht48 0 3500000 none = some false ∧
+    minderheitErreicht48 1 3500000 (some 1) = some true := by decide
 
 end AustrianLawLean.GmbHG.Minderheitsrechte45

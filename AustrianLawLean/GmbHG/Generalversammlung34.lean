@@ -225,6 +225,8 @@ Das Modul `Generalversammlung34` bildet §§ 34 bis 39 in Definitionen und Sätz
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 1`, ohne `musterFall35` und `abschluss15komma5_36`, Verzeichnis `~/scratch/mut/gmbhg/Generalversammlung34`): 365 Mutanten, 269 gültig, 254 getötet, 15 überlebt, 96 ungültig (Fehler in einer Definition). Sieben der Überlebenden waren nicht gleichwertig (`zwingend35` mit `offen` statt `nein` bei einem nicht genannten Gegenstand, `minderheit37` mit `≤` bei Einlagen gleich dem Stammkapital und mit 11 statt 10 beim vertraglichen Teil, `ergaenzungsfrist38` mit vier statt drei Tagen im Rahmen nach Art 5, `mangelfrei38` bei einer Ankündigung am Tag der Versammlung, `beschlussfaehig38` bei vertretenem ganzem Stammkapital, `beschlussMitAusgeschlossenen39` bei Ja-Stimmen nur von Ausgeschlossenen); sie werden jetzt von ergänzten Zeilen in `abs2_35_grenze`, `minderheit37_grenze`, `ergaenzung38_feiertag`, `ankuendigung38_grenze`, `beschlussfaehig38_grenze` und `ausgeschlossene39_wortlaut_und_rechtsprechung` getötet. Nachlauf mit `--def` für diese sechs Definitionen: 91 Mutanten, 74 gültig, 71 getötet, 3 überlebt, 17 ungültig.
 
+* **Nachlauf nach dem Review (`-j 2`, `~/scratch/mut/gmbhg-p3/review`):** `--def minderheit37`: 22 Mutanten, alle gültig, 19 getötet, 3 überlebt, alle gleichwertig. Sie ändern die Bedingung ‚vertraglicher Teil geringer als ein Zehntel‘ (`10 * z < n` zu `9 * z < n`, `10 * z ≤ n`, `10 / z < n`). Diese Bedingung ist für das Ergebnis überflüssig: Ist der Teil nicht geringer, folgt aus `z * stammkapital ≤ n * einlagen` schon der gesetzliche Zehntel. Sie steht nur, um die Lesart sichtbar zu machen.
+
 * **Überlebende (8), alle gleichwertig:** In `selbstberufung37`, `ordnungsgemaessBerufen38`, `ankuendigungGenuegt38` und `beschlussMoeglich38` sind die Argumente von `Wertung.und` bzw. `Wertung.oder` vertauscht (beide kommutativ); in `angenommen39` sind Nein-Stimmen und Enthaltungen vertauscht, die in `angenommenNach39` nur addiert werden. In `minderheit37` überleben `9 * z`, `≤` und `10 / z` in der Bedingung, dass der vertragliche Teil geringer als ein Zehntel ist: Ist er es nicht, folgt aus dem Erreichen des vertraglichen Teils schon das Erreichen des Zehntels, die Bedingung ändert das Ergebnis also nie; sie steht nur für den Wortlaut ‚geringeren Teil‘.
 * **Sätze ohne brechenden Werkzeug-Mutanten (3 von 56):** `jaehrlich36_beispiele`, `massnahmen36_wortlaut_und_rechtsprechung` und `keine_vollmacht39`; sie töten die Handmutanten unten.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** zehn Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-gv34/hand`), alle getötet: `einberufungsbefugt36` (andere Personen `besteht`; Geschäftsführer ‚nicht geregelt‘), `jaehrlichNach36` und `jaehrlich36` (Zählung des Quartalsberichts), `massnahmenbeschluss36` (Wortlaut `besteht`; Rechtsprechung `ausschlussWenn`), `ankuendigungErforderlich38` (Antrag braucht Ankündigung; Beschluss nicht), `erforderlicheMehrheit39` (drei Viertel als Regel) und `zulassung39` (gesetzlicher Vertreter nur mit Vollmacht).
@@ -541,7 +543,7 @@ def massnahmenbeschluss36 (s : Sicht34) (haelfteVerloren : Wertung) : Ausgang :=
 
 /-! ## Einberufung auf Verlangen einer Minderheit (§ 37) -/
 
-/-- **§ 37 Abs 1 und § 38 Abs 3 (Minderheit):** Erreichen die Stammeinlagen der Verlangenden den zehnten Teil des Stammkapitals oder den im Vertrag bestimmten geringeren Teil (Zähler, Nenner)? ‚erreichen‘ heißt mindestens. Ein vertraglicher Teil, der nicht geringer als ein Zehntel ist, ändert nichts (Lesart: der Text lässt nur einen geringeren zu; Satz `minderheit37_grenze` mit einem vertraglichen Fünftel). Kein Stammkapital, mehr Einlagen als Stammkapital oder ein Nenner 0 sind unmögliche Eingaben (`none`).
+/-- **§ 37 Abs 1 und § 38 Abs 3 (Minderheit):** Erreichen die Stammeinlagen der Verlangenden den zehnten Teil des Stammkapitals oder den im Vertrag bestimmten geringeren Teil (Zähler, Nenner)? ‚erreichen‘ heißt mindestens. Ein vertraglicher Teil, der nicht geringer als ein Zehntel ist, ändert nichts (Lesart: der Text lässt nur einen geringeren zu; Satz `minderheit37_grenze` mit einem vertraglichen Fünftel). Kein Stammkapital, mehr Einlagen als Stammkapital, ein Nenner 0 oder ein vertraglicher Teil mit Zähler 0 (kein ‚Teil‘; sonst erreichten auch Einlagen von null Euro die Minderheit) sind unmögliche Eingaben (`none`).
     * @key p37/abs1
     * @key p38/abs3 -/
 def minderheit37 (stammkapital einlagen : Nat) (vertraglicherTeil : Option (Nat × Nat)) : Option Bool :=
@@ -551,7 +553,7 @@ def minderheit37 (stammkapital einlagen : Nat) (vertraglicherTeil : Option (Nat 
     match vertraglicherTeil with
     | none => some gesetz
     | some (z, n) =>
-        if n = 0 then none
+        if n = 0 ∨ z = 0 then none
         else some (gesetz || (decide (10 * z < n) && decide (z * stammkapital ≤ n * einlagen)))
 
 /-- **§ 37 Abs 1:** Muss die Versammlung ‚ohne Verzug‘ berufen werden? `besteht`, wenn die Minderheit erreicht ist und die Berufung schriftlich unter Angabe des Zweckes verlangt; sonst ‚nicht geregelt‘. `none` wie bei `minderheit37`. ‚ohne Verzug‘ ist keine Zahl.
@@ -1306,5 +1308,12 @@ theorem sperre39_stimmverbot_abweichung :
 theorem gemeinschaft39_beispiele :
     stimmrechtDerGemeinschaft39 true .nein = .ausgeschlossen ∧ stimmrechtDerGemeinschaft39 true .ja = .nichtGeregelt ∧
     stimmrechtDerGemeinschaft39 true .offen = .offen ∧ stimmrechtDerGemeinschaft39 false .nein = .nichtGeregelt := by decide
+
+/-- **§ 37 Abs 1, unmögliche Eingabe (nach dem Review):** Ein vertraglicher Teil mit Zähler 0 gibt `none`; vorher erreichten damit Einlagen von null Euro die Minderheit. Ohne Vertragsteil erreichen null Euro sie nicht. -/
+theorem minderheit37_zaehler_null :
+    minderheit37 3500000 0 (some (0, 10)) = none ∧
+    minderheit37 3500000 350000 (some (0, 10)) = none ∧
+    minderheit37 3500000 0 none = some false ∧
+    minderheit37 3500000 175000 (some (1, 20)) = some true := by decide
 
 end AustrianLawLean.GmbHG.Generalversammlung34

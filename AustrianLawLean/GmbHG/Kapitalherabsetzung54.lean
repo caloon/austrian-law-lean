@@ -53,7 +53,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 54 (10 Treffer), § 55 (1 Treffer), § 56 (1 Treffer), § 57 (1 Treffer), § 58 (0 Treffer). Alle Treffer sind gelesen; der einzige Treffer zu §§ 55 bis 57 ist derselbe Rechtssatz eines Oberlandesgerichts und steht nur einmal. Bei § 58 heißen 0 Treffer nur, dass unter „GmbHG §58“ nichts verzeichnet ist. VwGH/VfGH: nicht abgefragt. Rechtssätze im Wortlaut:
 * § 54, OGH **RS0060575** (`ECLI:AT:OGH0002:1990:RS0060575`, 1Ob563/90; 1990-06-20): »Die Gläubigerschutzbestimmungen des § 54 Abs 2 GmbHG stellen auf vertragliche (Verzicht, Stundung) Minderungen des Haftkapitals zwischen Gesellschaft und Gesellschaftern ab.« Einordnung: Nennt neben dem Verzicht die Stundung als vertragliche Minderung des Haftkapitals; der Wortlaut des Abs 2 nennt die Stundung nicht (siehe Spannungen, `giltAlsHerabsetzung54`).
-* § 54, OGH **RS0112750** (`ECLI:AT:OGH0002:1999:RS0112750`, 6Ob4/99b; 1999-11-11): »Die Gläubiger müssen bei einer ordentlichen Kapitalherabsetzung ihr Sicherstellungsinteresse, also die Gefährdung der Erfüllung ihrer Forderungen nicht bescheinigen.« Einordnung: Der Anspruch auf Befriedigung oder Sicherstellung nach § 55 Abs 2 hängt nicht von einer bescheinigten Gefährdung ab; das geht über den Wortlaut hinaus (der Text schweigt dazu) und ist im Modell ein Satz über die Unerheblichkeit (`gefaehrdung_unerheblich55`). Der übrige Rechtssatz betrifft die Verschmelzung (nicht modelliert).
+* § 54, OGH **RS0112750** (`ECLI:AT:OGH0002:1999:RS0112750`, 6Ob4/99b; 1999-11-11): »Die Gläubiger müssen bei einer ordentlichen Kapitalherabsetzung ihr Sicherstellungsinteresse, also die Gefährdung der Erfüllung ihrer Forderungen nicht bescheinigen.« Einordnung: Der Anspruch auf Befriedigung oder Sicherstellung nach § 55 Abs 2 hängt nicht von einer bescheinigten Gefährdung ab; das geht über den Wortlaut hinaus (der Text schweigt dazu) und ist im Modell keine Eingabe von `anspruch55` (Unerheblichkeit im Docstring). Der übrige Rechtssatz betrifft die Verschmelzung (nicht modelliert).
 * § 54, OGH **RS0112795** (`ECLI:AT:OGH0002:1999:RS0112795`, 6Ob240/99h; 1999-11-11): »Die §§ 12 und 13 1. Euro-JuBeG derogieren nicht die zwingenden, zum Zwecke des Gläubigerschutzes getroffenen Regelungen der §§ 54 ff GmbHG. Eine über den Ausgleich einer bloßen "Rundungsdifferenz" hinausgehende Kapitalherabsetzung bedarf der Durchführung des Aufgebotsverfahrens.« Einordnung: Bestätigt das Aufgebotsverfahren als notwendige Bedingung (`herabsetzungMoeglich54`); die Rundung bei der Umstellung auf Euro nach dem 1. Euro-JuBeG ist nicht modelliert.
 * § 54, OGH **RS0112744** (`ECLI:AT:OGH0002:1999:RS0112744`, 6Ob4/99b; 6Ob288/99t; 4Ob252/02s; 6Ob235/07p; 6Ob236/07k; 6Ob267/08w; 6Ob226/09t; 6Ob203/20a; 2020-11-25): »Die Verschmelzung darf im Firmenbuch nur eingetragen werden, wenn vor der Verschmelzung bei der übertragenden Gesellschaft eine ordentliche Kapitalherabsetzung auf das Ausstattungsniveau der Tochtergesellschaft durchgeführt wurde oder dem Firmenbuchgericht die Befriedigung oder Sicherstellung der Gläubiger in sinngemäßer Anwendung der §§ 54 ff GmbHG nachgewiesen wird.« Einordnung: Sinngemäße Anwendung der §§ 54 ff auf die Verschmelzung mit kapitalherabsetzendem Effekt; Verschmelzungsrecht, nicht modelliert.
 * § 54, OGH **RS0112786** (`ECLI:AT:OGH0002:1999:RS0112786`, 6Ob163/99k; 1999-11-25): »Ist die übernehmende Gesellschaft die (alleinige) Gesellschafterin der von ihr übernommenen Gesellschaft mbH, setzt die Verschmelzung wie in 6 Ob 4/99b ausgeführt, voraus, dass der übernehmenden (Tochter-)Gesellschaft im Wege der Gesamtrechtsnachfolge ein positiver Verkehrswert zukommt« Einordnung: Verschmelzung, positiver Verkehrswert; nicht modelliert.
@@ -94,7 +94,7 @@ Das Modul `Kapitalherabsetzung54` bildet §§ 54 bis 58 in Definitionen und Sät
 * **Ausnahme der zugleich beschlossenen Erhöhung (`abs4_54_beispiele`):** Herabsetzung auf null mit Bareinlage von 10 000 Euro: Befugnis; mit Sacheinlagen oder einem Cent zu wenig: ausgeschlossen.
 * **Abgleich mit `FlexKapGG.Anteile` (`flexkapg54_58_abweichung`):** Nach § 3 FlexKapGG weicht die FlexKapG von § 54 Abs 3 und § 58 ab: Ein verbleibender Betrag von 50 Euro ist bei der GmbH ausgeschlossen, bei der FlexKapG nicht; 99 Cent sind auch dort ausgeschlossen. Die Mindestbeträge stimmen mit `Gruendung.stammeinlagenOk` überein (`mindesteinlage54_wie_gruendung`).
 * **Anmeldung durch sämtliche Geschäftsführer (`anmeldung55_wie_9`):** Für alle Zahlen sind die Anmeldenden des § 55 Abs 1 Satz 1 genau dann nicht ‚sämtliche‘, wenn `Anmeldung9.eintragungAufGrundDerAnmeldung9` die Eintragung ausschließt; anders als § 9 Abs 1 (‚nur‘) nennt § 55 Abs 1 keine Folge, das Modell schließt daher nichts aus.
-* **Gläubigeraufruf und Sperrfrist (`meldefrist55_feiertag`, `meldefrist55_samstag`, `forderung55_grenze`, `gefaehrdung_unerheblich55`, `aufgebot56_beispiele`):** Letzte Veröffentlichung am 8. 9. 2026: Die drei Monate enden am Feiertag 8. 12. 2026 und rücken auf den 9. 12.; die Abänderung kann erst am 10. 12. angemeldet werden. Bei einem Ende am Samstag ist die Meldung am Montag und die Anmeldung am Sonntag und Montag `offen`. Eine Forderung, die am Tag der letzten Veröffentlichung entsteht, ist erfasst, eine am nächsten Tag nicht.
+* **Gläubigeraufruf und Sperrfrist (`meldefrist55_feiertag`, `meldefrist55_samstag`, `forderung55_grenze`, `aufgebot56_beispiele`):** Letzte Veröffentlichung am 8. 9. 2026: Die drei Monate enden am Feiertag 8. 12. 2026 und rücken auf den 9. 12.; die Abänderung kann erst am 10. 12. angemeldet werden. Bei einem Ende am Samstag ist die Meldung am Montag und die Anmeldung am Sonntag und Montag `offen`. Eine Forderung, die am Tag der letzten Veröffentlichung entsteht, ist erfasst, eine am nächsten Tag nicht.
 * **Haftung für falsche Nachweise (`haftung56_beispiele`, `hoechstbetrag56_grenze`):** Nur der Nachweis der Befriedigung oder Sicherstellung und die Erklärung über das Aufgebot führen zur Haftung, nicht der Nachweis der Veröffentlichung; der Entlastungsbeweis schließt sie aus; die Haftung ist durch den Ausfall aus dem Gesellschaftsvermögen gedeckelt.
 * **Zeitpunkt der Eintragung (`eintragung57_grenze`, `zahlung57_wie_befreiung57`):** Für alle Tage sind Zahlungen genau dann ausgeschlossen, wenn die Befreiung noch nicht wirksam ist.
 * **Vorbehaltene Zurückzahlung (`zurueckzahlung58_beispiele`, `vorbehalt58_ohne_mindestkapital`):** Mit Vorbehalt ist die Zurückzahlung bei voll eingezahlter Stammeinlage aus Reinerträgnissen befugt, über die Reinerträgnisse hinaus ausgeschlossen; die Höhe des übrig bleibenden Stammkapitals spielt keine Rolle.
@@ -112,8 +112,10 @@ Das Modul `Kapitalherabsetzung54` bildet §§ 54 bis 58 in Definitionen und Sät
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 1`, ohne `musterFall35Herabsetzung54`, Verzeichnis `~/scratch/mut/gmbhg/Kapitalherabsetzung54`): 147 Mutanten, 116 gültig, 112 getötet, 4 überlebt, 31 ungültig (Fehler in einer Definition). Ein erster Lauf ließ zwei weitere Mutanten überleben (`eintragungsfristEndeNach54` mit abgezogenen statt hinzugezählten gehemmten Tagen, `zurueckzahlung58` mit einem Rest von 1 Cent); sie werden jetzt von `hemmung54_beispiele` und `zurueckzahlung58_beispiele` getötet.
 
+* **Nachlauf nach dem Review (`-j 2`, `~/scratch/mut/gmbhg-p3/review`):** `--def anspruch55`: 6 Mutanten, 6 gültig, alle getötet.
+
 * **Überlebende (4), alle gleichwertig:** In `herabsetzungMoeglich54`, `beschlussinhaltEntspricht54` und `vorbehaltGenauBestimmt58` sind die Argumente von `Wertung.und` vertauscht, in `zurueckzahlung58` die von `Wertung.oder`; beide sind kommutativ und assoziativ (`Grundlagen.Wertung`).
-* **Sätze ohne brechenden Mutanten (1 von 31):** `gefaehrdung_unerheblich55` (Allsatz über einen Parameter, den `anspruch55` nicht liest; jeder Mutant erhält ihn).
+* **Sätze ohne brechenden Mutanten:** keine. Der frühere Satz ‚gefaehrdung_unerheblich55‘ (ein `rfl` über einen Parameter, den `anspruch55` nicht las) ist nach dem Review gestrichen, mit ihm der Parameter; die Unerheblichkeit der Gefährdung (RS0112750) steht im Docstring von `anspruch55`.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** sechs Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-Kapitalherabsetzung54/hand`), alle getötet: `gemeinsamEingetragen54` (`≤` statt `=`), `anmeldungDerAbaenderung56` (ohne `Wertung.nicht`), `restschuld56` (Leistungen nicht abgezogen), `zahlungZulaessig57` (`folgeWenn` statt `notwendigeBedingung`), `passivpost58` (Zahl der Zurückzahlungen statt Summe), `passivpostEntspricht58` (`≤` statt `=`).
 * **Definitionen ohne Killer:** keine.
 
@@ -126,7 +128,7 @@ Alle Stellen der §§ 54 bis 58 sind in Definitionen oder Sätzen zugeordnet; es
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 54 bis 58 GmbHG, OGH RS0060575, RS0112750 | `mindestkapital54_wie_maengel6`, `flexkapg54_58_abweichung`, `anmeldung55_wie_9`, `meldefrist55_feiertag`, `meldefrist55_samstag`, `gefaehrdung_unerheblich55`, `zahlung57_wie_befreiung57`, `nichtig54_feiertag`
+-- Modultabelle: §§ 54 bis 58 GmbHG, OGH RS0060575, RS0112750 | `mindestkapital54_wie_maengel6`, `flexkapg54_58_abweichung`, `anmeldung55_wie_9`, `meldefrist55_feiertag`, `meldefrist55_samstag`, `zahlung57_wie_befreiung57`, `nichtig54_feiertag`
 
 namespace AustrianLawLean.GmbHG.Kapitalherabsetzung54
 
@@ -333,9 +335,9 @@ def meldungRechtzeitig55 (k : Fristkalender) (letzteVeroeffentlichung meldung : 
   if meldung.toTag < letzteVeroeffentlichung.toTag then none
   else some ((meldefristEnde55 k letzteVeroeffentlichung).rechtzeitig meldung.toTag)
 
-/-- **§ 55 Abs 2 Satz 2 (Anspruch):** Hat der Gläubiger Anspruch auf Befriedigung oder Sicherstellung? `besteht`, wenn seine Forderung am Tag der letzten Veröffentlichung besteht und er sie rechtzeitig verlangt (sich meldet); bei offener Rechtzeitigkeit `offen`; ohne Meldung, mit verspäteter Meldung oder mit später entstandener Forderung ‚nicht geregelt‘. Eine bescheinigte Gefährdung der Forderung ist nach OGH RS0112750 nicht nötig (»ihr Sicherstellungsinteresse … nicht bescheinigen«): Der Parameter ist unerheblich (`gefaehrdung_unerheblich55`). `none` wie bei `meldungRechtzeitig55`.
+/-- **§ 55 Abs 2 Satz 2 (Anspruch):** Hat der Gläubiger Anspruch auf Befriedigung oder Sicherstellung? `besteht`, wenn seine Forderung am Tag der letzten Veröffentlichung besteht und er sie rechtzeitig verlangt (sich meldet); bei offener Rechtzeitigkeit `offen`; ohne Meldung, mit verspäteter Meldung oder mit später entstandener Forderung ‚nicht geregelt‘. Eine bescheinigte Gefährdung der Forderung ist nach OGH RS0112750 nicht nötig (»ihr Sicherstellungsinteresse … nicht bescheinigen«): Die Gefährdung ist deshalb keine Eingabe. `none` wie bei `meldungRechtzeitig55`.
     * @key 10001720/p55/abs2/satz2 -/
-def anspruch55 (k : Fristkalender) (forderungBegruendet letzteVeroeffentlichung : Datum) (meldung : Option Datum) (_gefaehrdungBescheinigt : Bool) : Option Ausgang :=
+def anspruch55 (k : Fristkalender) (forderungBegruendet letzteVeroeffentlichung : Datum) (meldung : Option Datum) : Option Ausgang :=
   if !forderungErfasst55 forderungBegruendet letzteVeroeffentlichung then some .nichtGeregelt
   else match meldung with
     | none => some .nichtGeregelt
@@ -651,7 +653,7 @@ theorem bekanntmachung55_beispiele :
 /-- **Grenze (§ 55 Abs 2 Satz 2, erfasste Forderungen):** Letzte Veröffentlichung am 8. 9. 2026: Eine Forderung vom 8. 9. ist erfasst, eine vom 9. 9. nicht; für sie besteht kein Anspruch nach § 55 und keine Zustimmungsfiktion (`none`). -/
 theorem forderung55_grenze :
     forderungErfasst55 ⟨2026, 9, 8⟩ ⟨2026, 9, 8⟩ = true ∧ forderungErfasst55 ⟨2026, 9, 9⟩ ⟨2026, 9, 8⟩ = false ∧
-    anspruch55 (argKalender .offen) ⟨2026, 9, 9⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 9, 10⟩) false = some .nichtGeregelt ∧
+    anspruch55 (argKalender .offen) ⟨2026, 9, 9⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 9, 10⟩) = some .nichtGeregelt ∧
     giltAlsZustimmend55 (argKalender .offen) ⟨2026, 9, 9⟩ ⟨2026, 9, 8⟩ none = none := by decide +kernel
 
 /-- **§ 55 Abs 2 und § 56 Abs 1, Fristende auf einem Feiertag:** Letzte Veröffentlichung am Dienstag, 8. 9. 2026: Die drei Monate enden am Feiertag, Dienstag, 8. 12. 2026; beide Rahmen verschieben auf Mittwoch, 9. 12. Meldung am 9. 12. rechtzeitig, am 10. 12. nicht mehr (der Gläubiger gilt dann als zustimmend); Meldung am Tag der letzten Veröffentlichung rechtzeitig, davor `none`. Die Abänderung kann am 9. 12. noch nicht, am 10. 12. angemeldet werden. -/
@@ -664,9 +666,9 @@ theorem meldefrist55_feiertag :
     giltAlsZustimmend55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 12, 10⟩) = some .ja ∧
     giltAlsZustimmend55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 12, 9⟩) = some .nein ∧
     giltAlsZustimmend55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ none = some .ja ∧
-    anspruch55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 12, 9⟩) false = some .besteht ∧
-    anspruch55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 12, 10⟩) false = some .nichtGeregelt ∧
-    anspruch55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ none false = some .nichtGeregelt ∧
+    anspruch55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 12, 9⟩) = some .besteht ∧
+    anspruch55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 12, 10⟩) = some .nichtGeregelt ∧
+    anspruch55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ none = some .nichtGeregelt ∧
     anmeldungDerAbaenderung56 (argKalender .offen) ⟨2026, 9, 8⟩ ⟨2026, 12, 9⟩ = .ausgeschlossen ∧
     anmeldungDerAbaenderung56 (argKalender .offen) ⟨2026, 9, 8⟩ ⟨2026, 12, 10⟩ = .nichtGeregelt := by decide +kernel
 
@@ -683,11 +685,7 @@ theorem meldefrist55_samstag :
     anmeldungDerAbaenderung56 (argKalender .offen) ⟨2026, 9, 5⟩ ⟨2026, 12, 7⟩ = .offen ∧
     anmeldungDerAbaenderung56 (argKalender .offen) ⟨2026, 9, 5⟩ ⟨2026, 12, 8⟩ = .nichtGeregelt ∧
     giltAlsZustimmend55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 5⟩ (some ⟨2026, 12, 7⟩) = some .offen ∧
-    anspruch55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 5⟩ (some ⟨2026, 12, 7⟩) true = some .offen := by decide +kernel
-
-/-- **Satz (OGH RS0112750, die Gefährdung ist unerheblich, für alle Eingaben):** Ob der Gläubiger eine Gefährdung seiner Forderung bescheinigt, ändert am Anspruch nach § 55 Abs 2 nichts. -/
-theorem gefaehrdung_unerheblich55 (k : Fristkalender) (f l : Datum) (m : Option Datum) :
-    anspruch55 k f l m true = anspruch55 k f l m false := rfl
+    anspruch55 (argKalender .offen) ⟨2026, 9, 1⟩ ⟨2026, 9, 5⟩ (some ⟨2026, 12, 7⟩) = some .offen := by decide +kernel
 
 /-- § 56 Abs 2 und Aufgebot: Fehlende Beilagen in der Reihenfolge des Gesetzes. Letzte Veröffentlichung am 8. 9. 2026, Stichtag 10. 12.: durchgeführt, wenn alles vorliegt und alle drei Gemeldeten befriedigt sind; mit zwei nicht; am 9. 12. noch nicht; vier befriedigte von drei Gemeldeten unmöglich. Am Samstagsende offen. -/
 theorem aufgebot56_beispiele :
