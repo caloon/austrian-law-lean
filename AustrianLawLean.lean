@@ -2717,11 +2717,13 @@ import AustrianLawLean.ZPO.Beweissicherung384
 import AustrianLawLean.ZPO.Bezirksgericht431
 import AustrianLawLean.ZPO.Bezirksgericht438
 import AustrianLawLean.ZPO.Bezirksgericht443
+import AustrianLawLean.ZPO.BildungSchiedsgerichts586
 import AustrianLawLean.ZPO.DiagrammAblauf
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammVerweiseDaten
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
+import AustrianLawLean.ZPO.DurchfuehrungSchiedsverfahren594
 import AustrianLawLean.ZPO.Ehesachen460
 import AustrianLawLean.ZPO.Endurteil390
 import AustrianLawLean.ZPO.ErneuerungUrkunden317
@@ -2755,6 +2757,7 @@ import AustrianLawLean.ZPO.Prozessleitung180
 import AustrianLawLean.ZPO.Prozessvertretung
 import AustrianLawLean.ZPO.Prozessvollmacht
 import AustrianLawLean.ZPO.PsychosozialeProzessbegleitung
+import AustrianLawLean.ZPO.Raeumungsfrist573
 import AustrianLawLean.ZPO.Rekurs514
 import AustrianLawLean.ZPO.Rekursverfahren521
 import AustrianLawLean.ZPO.Revisionserhebung505
@@ -2766,6 +2769,9 @@ import AustrianLawLean.ZPO.Sachverstaendige351
 import AustrianLawLean.ZPO.SachverstaendigenAblehnung355
 import AustrianLawLean.ZPO.SachverstaendigenVerfahren364
 import AustrianLawLean.ZPO.SaeumnisantragZurueckweisung402
+import AustrianLawLean.ZPO.Schiedsspruch603
+import AustrianLawLean.ZPO.Schiedsvereinbarung581
+import AustrianLawLean.ZPO.Schiedsverfahren577
 import AustrianLawLean.ZPO.SchriftsatzBeleidigung
 import AustrianLawLean.ZPO.SchriftsatzInhalt
 import AustrianLawLean.ZPO.SchriftsatzVerbesserung
@@ -2798,6 +2804,7 @@ import AustrianLawLean.ZPO.Vergleich204
 import AustrianLawLean.ZPO.Verhandlungsoeffentlichkeit171
 import AustrianLawLean.ZPO.Verhandlungsprotokoll207
 import AustrianLawLean.ZPO.VerhandlungsSchluss193
+import AustrianLawLean.ZPO.VersaeumungSchiedsverfahren600
 import AustrianLawLean.ZPO.Versaeumungsurteil396
 import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 import AustrianLawLean.ZPO.VorbereitendeTagsatzung257
@@ -2811,6 +2818,7 @@ import AustrianLawLean.ZPO.ZeugenLadung327
 import AustrianLawLean.ZPO.ZeugenRechtsmittel345
 import AustrianLawLean.ZPO.ZeugenVernehmung339
 import AustrianLawLean.ZPO.ZeugnisVerweigerung320
+import AustrianLawLean.ZPO.ZustaendigkeitSchiedsgericht592
 import AustrianLawLean.ZPO.ZustellungOeffentlichKurator
 import AustrianLawLean.ZPO.Zustellungsbevollmaechtigter
 import AustrianLawLean.ZPO.ZustellungZivilprozess

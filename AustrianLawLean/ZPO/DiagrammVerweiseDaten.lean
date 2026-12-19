@@ -38,7 +38,7 @@ structure Verweis where
   beispiel : String
   deriving DecidableEq, Repr
 
-/-- Die 118 Module der ZPO mit Modultabelle. -/
+/-- Die 126 Module der ZPO mit Modultabelle. -/
 def module : List Modul :=
   [ { name := "Akten218", bestimmungen := "§§ 218, 219", kurz := "§§ 218, 219", nor := "NOR12020352" },
     { name := "Aufkuendigung560", bestimmungen := "§§ 560 bis 564 und 567", kurz := "§§ 560 bis 564 und 567", nor := "NOR12020706" },
@@ -66,6 +66,8 @@ def module : List Modul :=
     { name := "Bezirksgericht431", bestimmungen := "§§ 431 bis 437", kurz := "§§ 431 bis 437", nor := "NOR12020569" },
     { name := "Bezirksgericht438", bestimmungen := "§§ 438 bis 442a", kurz := "§§ 438 bis 442a", nor := "NOR12020576" },
     { name := "Bezirksgericht443", bestimmungen := "§§ 443, 446, 447, 448", kurz := "§§ 443, 446, 447, 448", nor := "NOR12020582" },
+    { name := "BildungSchiedsgerichts586", bestimmungen := "§§ 586 bis 591", kurz := "§§ 586 bis 591", nor := "NOR40072261" },
+    { name := "DurchfuehrungSchiedsverfahren594", bestimmungen := "§§ 594 bis 599", kurz := "§§ 594 bis 599", nor := "NOR40072275" },
     { name := "Ehesachen460", bestimmungen := "§ 460", kurz := "§ 460", nor := "NOR40254132" },
     { name := "Endurteil390", bestimmungen := "§ 390", kurz := "§ 390", nor := "NOR12020526" },
     { name := "ErneuerungUrkunden317", bestimmungen := "§§ 317, 318, 319", kurz := "§§ 317, 318, 319", nor := "NOR40072250" },
@@ -99,6 +101,7 @@ def module : List Modul :=
     { name := "Prozessvertretung", bestimmungen := "§§ 26, 28, 29", kurz := "§§ 26, 28, 29", nor := "NOR12020157" },
     { name := "Prozessvollmacht", bestimmungen := "§§ 30 bis 33", kurz := "§§ 30 bis 33", nor := "NOR40192651" },
     { name := "PsychosozialeProzessbegleitung", bestimmungen := "§ 73b", kurz := "§ 73b", nor := "NOR40243642" },
+    { name := "Raeumungsfrist573", bestimmungen := "§§ 573 bis 576", kurz := "§§ 573 bis 576", nor := "NOR12020719" },
     { name := "Rekurs514", bestimmungen := "§§ 514 bis 520", kurz := "§§ 514 bis 520", nor := "NOR12020658" },
     { name := "Rekursverfahren521", bestimmungen := "§§ 521 bis 525", kurz := "§§ 521 bis 525", nor := "NOR40105052" },
     { name := "Revisionserhebung505", bestimmungen := "§§ 505 bis 507b", kurz := "§§ 505 bis 507b", nor := "NOR40106072" },
@@ -110,6 +113,9 @@ def module : List Modul :=
     { name := "SachverstaendigenAblehnung355", bestimmungen := "§§ 355, 356", kurz := "§§ 355, 356", nor := "NOR12020491" },
     { name := "SachverstaendigenVerfahren364", bestimmungen := "§§ 364, 365, 366, 367", kurz := "§§ 364, 365, 366, 367", nor := "NOR12020500" },
     { name := "SaeumnisantragZurueckweisung402", bestimmungen := "§§ 401, 402, 403", kurz := "§§ 401, 402, 403", nor := "NOR12020538" },
+    { name := "Schiedsspruch603", bestimmungen := "§§ 603 bis 607", kurz := "§§ 603 bis 607", nor := "NOR40072289" },
+    { name := "Schiedsvereinbarung581", bestimmungen := "§§ 581 bis 585", kurz := "§§ 581 bis 585", nor := "NOR40072256" },
+    { name := "Schiedsverfahren577", bestimmungen := "§§ 577 bis 580", kurz := "§§ 577 bis 580", nor := "NOR40072252" },
     { name := "SchriftsatzBeleidigung", bestimmungen := "§§ 86, 86a", kurz := "§§ 86, 86a", nor := "NOR12020219" },
     { name := "SchriftsatzInhalt", bestimmungen := "§§ 74 bis 78", kurz := "§§ 74 bis 78", nor := "NOR12020207" },
     { name := "SchriftsatzVerbesserung", bestimmungen := "§§ 79, 81 bis 85", kurz := "§§ 79, 81 bis 85", nor := "NOR12020212" },
@@ -142,6 +148,7 @@ def module : List Modul :=
     { name := "VerhandlungsSchluss193", bestimmungen := "§ 193", kurz := "§ 193", nor := "NOR40030178" },
     { name := "Verhandlungsoeffentlichkeit171", bestimmungen := "§§ 171 bis 175", kurz := "§§ 171 bis 175", nor := "NOR12039002" },
     { name := "Verhandlungsprotokoll207", bestimmungen := "§§ 207, 208, 209", kurz := "§§ 207, 208, 209", nor := "NOR40243649" },
+    { name := "VersaeumungSchiedsverfahren600", bestimmungen := "§§ 600 bis 602", kurz := "§§ 600 bis 602", nor := "NOR40072285" },
     { name := "VersaeumungWiedereinsetzung", bestimmungen := "§§ 144 bis 150, 152 bis 154", kurz := "§§ 144, 145, …", nor := "NOR12020277" },
     { name := "Versaeumungsurteil396", bestimmungen := "§§ 396, 397, 397a, 398, 399, 400", kurz := "§§ 396, 397, …", nor := "NOR40243667" },
     { name := "VorbereitendeTagsatzung257", bestimmungen := "§§ 257, 258, 259", kurz := "§§ 257, 258, 259", nor := "NOR40030237" },
@@ -155,11 +162,12 @@ def module : List Modul :=
     { name := "ZeugenRechtsmittel345", bestimmungen := "§§ 345, 348, 349, 350", kurz := "§§ 345, 348, 349, 350", nor := "NOR12020481" },
     { name := "ZeugenVernehmung339", bestimmungen := "§§ 339, 340, 341, 342, 343, 344", kurz := "§§ 339, 340, …", nor := "NOR12020475" },
     { name := "ZeugnisVerweigerung320", bestimmungen := "§§ 320, 322, 323, 324, 325, 326", kurz := "§§ 320, 322, …", nor := "NOR40271318" },
+    { name := "ZustaendigkeitSchiedsgericht592", bestimmungen := "§§ 592, 593", kurz := "§§ 592, 593", nor := "NOR40072273" },
     { name := "ZustellungOeffentlichKurator", bestimmungen := "§§ 112, 115 bis 119", kurz := "§§ 112, 115 bis 119", nor := "NOR40007669" },
     { name := "ZustellungZivilprozess", bestimmungen := "§§ 87 bis 93", kurz := "§§ 87 bis 93", nor := "NOR40124563" },
     { name := "Zustellungsbevollmaechtigter", bestimmungen := "§§ 97 bis 100, 103, 106", kurz := "§§ 97 bis 100, 103, 106", nor := "NOR40105042" } ]
 
-/-- Die 248 Verweise zwischen verschiedenen Modulen. -/
+/-- Die 259 Verweise zwischen verschiedenen Modulen. -/
 def verweise : List Verweis :=
   [ { von := "Aufkuendigung560", nach := "SchriftsatzVerbesserung", anzahl := 1, beispiel := "§ 562 → § 84" },
     { von := "Augenschein368", nach := "UrkundenVorlage299", anzahl := 3, beispiel := "§ 369 → § 301" },
@@ -274,6 +282,8 @@ def verweise : List Verweis :=
     { von := "Prozessleitung180", nach := "Verfahrensgang", anzahl := 1, beispiel := "§ 185 → § 27" },
     { von := "Prozessvertretung", nach := "Verfahrensgang", anzahl := 1, beispiel := "§ 29 → § 27" },
     { von := "Prozessvollmacht", nach := "Streitgenossenschaft", anzahl := 1, beispiel := "§ 31 → § 16" },
+    { von := "Raeumungsfrist573", nach := "Aufkuendigung560", anzahl := 1, beispiel := "§ 575 → § 567" },
+    { von := "Raeumungsfrist573", nach := "Urteilsinhalt404", anzahl := 1, beispiel := "§ 573 → § 409" },
     { von := "Rekurs514", nach := "Berufung461", anzahl := 1, beispiel := "§ 518 → § 461" },
     { von := "Rekurs514", nach := "Berufungsmitteilung473a", anzahl := 1, beispiel := "§ 514 → § 477" },
     { von := "Rekurs514", nach := "Besitzstoerung454", anzahl := 1, beispiel := "§ 518 → § 454" },
@@ -314,6 +324,10 @@ def verweise : List Verweis :=
     { von := "SachverstaendigenVerfahren364", nach := "ZeugenLadung327", anzahl := 1, beispiel := "§ 365 → § 332" },
     { von := "SaeumnisantragZurueckweisung402", nach := "Streitgenossenschaft", anzahl := 1, beispiel := "§ 402 → § 14" },
     { von := "SaeumnisantragZurueckweisung402", nach := "Versaeumungsurteil396", anzahl := 1, beispiel := "§ 402 → § 396" },
+    { von := "Schiedsspruch603", nach := "DurchfuehrungSchiedsverfahren594", anzahl := 1, beispiel := "§ 606 → § 595" },
+    { von := "Schiedsverfahren577", nach := "Schiedsvereinbarung581", anzahl := 3, beispiel := "§ 577 → § 583" },
+    { von := "Schiedsverfahren577", nach := "VersaeumungSchiedsverfahren600", anzahl := 1, beispiel := "§ 577 → § 602" },
+    { von := "Schiedsverfahren577", nach := "ZustaendigkeitSchiedsgericht592", anzahl := 1, beispiel := "§ 577 → § 593" },
     { von := "SchriftsatzInhalt", nach := "Prozessvertretung", anzahl := 1, beispiel := "§ 75 → § 28" },
     { von := "SchriftsatzVerbesserung", nach := "SchriftsatzInhalt", anzahl := 2, beispiel := "§ 84 → § 75" },
     { von := "SchriftsatzVerbesserung", nach := "VerfahrenshilfeFristlauf", anzahl := 1, beispiel := "§ 85 → § 73" },
@@ -376,6 +390,10 @@ def verweise : List Verweis :=
     { von := "Verhandlungsoeffentlichkeit171", nach := "TagsatzungAnberaumung", anzahl := 1, beispiel := "§ 171 → § 132" },
     { von := "Verhandlungsprotokoll207", nach := "ProtokollWiderspruch210", anzahl := 1, beispiel := "§ 207 → § 210" },
     { von := "Verhandlungsprotokoll207", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 207 → § 418" },
+    { von := "VersaeumungSchiedsverfahren600", nach := "BeweisaufnahmeAkten286", anzahl := 1, beispiel := "§ 602 → § 289" },
+    { von := "VersaeumungSchiedsverfahren600", nach := "BildungSchiedsgerichts586", anzahl := 2, beispiel := "§ 601 → § 588" },
+    { von := "VersaeumungSchiedsverfahren600", nach := "DurchfuehrungSchiedsverfahren594", anzahl := 1, beispiel := "§ 600 → § 597" },
+    { von := "VersaeumungSchiedsverfahren600", nach := "Prozessfaehigkeit", anzahl := 1, beispiel := "§ 601 → § 2" },
     { von := "Versaeumungsurteil396", nach := "RuhenVerfahren168", anzahl := 4, beispiel := "§ 397a → § 170" },
     { von := "Versaeumungsurteil396", nach := "VersaeumungWiedereinsetzung", anzahl := 3, beispiel := "§ 396 → § 144" },
     { von := "VorbereitendeTagsatzung257", nach := "Klage226", anzahl := 1, beispiel := "§ 257 → § 229" },
@@ -406,6 +424,7 @@ def verweise : List Verweis :=
     { von := "ZeugenRechtsmittel345", nach := "ZeugenVernehmung339", anzahl := 4, beispiel := "§ 349 → § 339" },
     { von := "ZeugenVernehmung339", nach := "BeweisaufnahmeAkten286", anzahl := 1, beispiel := "§ 341 → § 289" },
     { von := "ZeugenVernehmung339", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 340 → § 76" },
+    { von := "ZustaendigkeitSchiedsgericht592", nach := "Schiedsspruch603", anzahl := 1, beispiel := "§ 593 → § 606" },
     { von := "ZustellungOeffentlichKurator", nach := "Prozessfaehigkeitsmangel", anzahl := 1, beispiel := "§ 116 → § 9" },
     { von := "ZustellungZivilprozess", nach := "Bevollmaechtigte34", anzahl := 1, beispiel := "§ 93 → § 36" },
     { von := "ZustellungZivilprozess", nach := "ZustellungOeffentlichKurator", anzahl := 1, beispiel := "§ 92 → § 115" } ]
