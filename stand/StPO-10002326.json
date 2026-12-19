@@ -1278,6 +1278,66 @@
       "dateien": [
         "AustrianLawLean/StPO/Rechtsschutzbeauftragter.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40050510",
+      "dateien": [
+        "AustrianLawLean/StPO/Akteneinsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40267159",
+      "dateien": [
+        "AustrianLawLean/StPO/Akteneinsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40267160",
+      "dateien": [
+        "AustrianLawLean/StPO/Akteneinsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40202483",
+      "dateien": [
+        "AustrianLawLean/StPO/Akteneinsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40050514",
+      "dateien": [
+        "AustrianLawLean/StPO/Beweisantraege.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40208398",
+      "dateien": [
+        "AustrianLawLean/StPO/Uebersetzungshilfe.lean"
+      ]
     }
   ],
   "judikatur": [
