@@ -51,7 +51,7 @@ theorem maengel_nil_iff (m : Nat) (v : Vertrag) :
       (v.firma = true ∧ v.sitz = true ∧ v.gegenstand = true ∧
         ∃ k, v.stammkapitalAngabe = some k ∧ mindestStammkapital ≤ k ∧ k = stammkapital v.einlagen) ∧
       v.einlagen.isEmpty = false ∧ stammeinlagenOk m v.einlagen = true ∧
-      barAnteilOk v.ausnahme6a v.einlagen = true ∧ einzahlungOk m v.ausnahme6a v.einlagen = true ∧
+      barAnteilOk v.ausnahme6a v.einlagen v.anrechnungUnternehmen6a = true ∧ einzahlungOk m v.ausnahme6a v.einlagen = true ∧
       formOk v = true := by
   unfold maengel
   simp only [List.append_eq_nil_iff, ite_eq_left_iff, reduceCtorEq, imp_false, Classical.not_not]
@@ -88,7 +88,7 @@ theorem tauglich_folgerungen (m : Nat) (v : Vertrag) (h : maengel m v = []) (ha 
     m * v.einlagen.length ≤ stammkapital v.einlagen := by
   obtain ⟨⟨_, _, _, k, _, hk1, hk2⟩, _, ho, hb, hz, _⟩ := (maengel_nil_iff m v).1 h
   refine ⟨by omega, ?_, ?_, summe_stammeinlage_ge m _ ho⟩
-  · simp only [barAnteilOk, ha, Bool.false_or, decide_eq_true_eq] at hb
+  · simp only [barAnteilOk, ha, Bool.false_eq_true, ↓reduceIte, decide_eq_true_eq] at hb
     omega
   · have := (viertel_und_fuenftausend m v.einlagen (by simpa [ha] using hz)).1
     exact this
