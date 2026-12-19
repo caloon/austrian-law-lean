@@ -8005,6 +8005,318 @@
       "dateien": [
         "AustrianLawLean/ZPO/UebergangsbestimmungenZPO.lean"
       ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art. 8 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40141377",
+      "hash": "sha256:a6c9c2741aa155112455d43c1cff8bf8d6fcb6beeaa8b8d35aaec6e6d961d544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1973Bis1983.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art. 17 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160147",
+      "hash": "sha256:60b28ae7ca547b2a45b8430bb195f744580a460d60b6f8f98f1b1d5f700d7aa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1973Bis1983.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art. 8 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160148",
+      "hash": "sha256:abedf70b555dd4f2555f98193d11a479a8c82549b90edccd221bfc31af1cc4da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1986Und1991.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "34",
+      "dokumentnummer": "NOR12160150",
+      "hash": "sha256:ee94fb6f5a943e11825365efeef453f3d48a9c48129c27c62680261a85cbb6b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1986Und1991.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "41",
+      "dokumentnummer": "NOR12160149",
+      "hash": "sha256:766a6319dd74e39b922c97e2c4094745a091fe128aaa9288f664de214b890f5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1989.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160302",
+      "hash": "sha256:3a2890791e073eefc52804c22b254d43405a1cc31c1dd28dfc3bfe21acdecf90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1994Bis2001.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR12160317",
+      "hash": "sha256:b8301792877defac8f319958911e3bbdd8999da82612b6d24153313e35d1e6da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1994Bis2001.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160347",
+      "hash": "sha256:5360476b739953712830e3f289500b80d6b840e0c2055bfe9873e3677ea418c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1994Bis2001.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "33",
+      "dokumentnummer": "NOR40007726",
+      "hash": "sha256:32db0638eef942cebb1b17c2ea62153982ca90707d07fdf752b8f69c619b44b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1994Bis2001.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "96",
+      "dokumentnummer": "NOR40022206",
+      "hash": "sha256:382eda3ad07dac1135f0eb02b8ae743166a4423de1a547f9791e21b7de4eba48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang1994Bis2001.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40030275",
+      "hash": "sha256:0a456d9b4a54dfe037aee97ff7c34e9c2aabf8af6d1aedbe0fde447c91ceac06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2002Bis2006.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "11",
+      "dokumentnummer": "NOR40030276",
+      "hash": "sha256:e49bcb4c3aa5d90713a6d32e7d84bd55e978e7d04acd9d7b03e19fea0c85c53d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2002Bis2006.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "31",
+      "dokumentnummer": "NOR40046911",
+      "hash": "sha256:3bda366b2b7ba10d38acafc0198df511eabd2fa61b407e19ea2701da5d142ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2002Bis2006.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art. 32 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40047094",
+      "hash": "sha256:eac320c9a2f7b98e1c665100b813682c4677b69b35e8ad2407fcd8ec1c4b019d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2002Bis2006.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "15",
+      "dokumentnummer": "NOR40057970",
+      "hash": "sha256:0c50cdba196ac8980c0afd318daac23b29a9038ecad2c868725b0d34e653101d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2002Bis2006.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "16",
+      "dokumentnummer": "NOR40057971",
+      "hash": "sha256:27c117418b6cf0e4e0269facb54d2cca22d92e2f3e6a3368c5a1c5b2ba6c9b45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2002Bis2006.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40072329",
+      "hash": "sha256:ba4716340e4fd2be30f10c3f14a684c44aebe9c19e547bfb1f04aafaf8836c5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2002Bis2006.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "14",
+      "dokumentnummer": "NOR40105117",
+      "hash": "sha256:fad13375e0f96cf9f9ecf40c2fdceaaa5044fc98944df457f3fd9e6070104fdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2009Bis2018.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "16",
+      "dokumentnummer": "NOR40106077",
+      "hash": "sha256:bce01dbdc80210c631a46da27754092c140dfecf437bbf1d0e87fba2dd45c239",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2009Bis2018.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art. 18 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109625",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2009Bis2018.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art. 18 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40108956",
+      "hash": "sha256:42d4d325a63093abf56dc13aa6557fca5d0007c9fae7f214d2b7fa68945740de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2009Bis2018.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art. 18 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40109626",
+      "hash": "sha256:6811920a290d0ff0d70e00b658357552bda35a5c7bbd28a79c4a782202ee4bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2009Bis2018.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "39",
+      "dokumentnummer": "NOR40125515",
+      "hash": "sha256:37f5f17d88dfe94e43e49315ff05d88fdfab02cdf8f6f54272125eac9f96e4ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2009Bis2018.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "Art.",
+      "nummer": "114",
+      "dokumentnummer": "NOR40203117",
+      "hash": "sha256:ccf08c46abd663446de95a73768c26e308310d343039be95140c10d3a57400d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Uebergang2009Bis2018.lean"
+      ]
     }
   ],
   "judikatur": [
