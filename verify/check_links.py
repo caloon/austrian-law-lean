@@ -11,6 +11,10 @@ Geprüft wird je HTML-Seite (ohne `docs/`, `leanviz/` und `_astro/`, die Astro u
 * Anker (`seite.html#anker`, `#anker`): die Zielseite hat ein Element mit dieser `id` (oder `name`);
 * Ziele in der API-Dokumentation (`docs/<Modul>.html#<Name>`): liegt `docs/` im Verzeichnis (Bau in CI), müssen Datei und
   Anker dort stehen; sonst müssen Modul und Deklaration im Index aus `verify/ApiIndex.lean` (`--api-index`) stehen;
+* Anker der Rechtsprechungstabelle in der API-Dokumentation (`docs/<Modul>.html#rs-RS…`, `#Rechtsprechung`): ohne gebaute `docs/` gegen
+  die Zeilen, die `tools/rechtsprechung_seite.py` aus den Lean-Dateien erzeugt; mit `docs/` steht der Anker in der Datei. Umgekehrt
+  prüft das Skript mit `docs/` die Links der Modulseiten auf `rechtsprechung/…` (Seite und Anker) – Seiten unter `docs/` sind sonst
+  ausgenommen, hier nur die Module mit Tabelle;
 * Ziele in der Deklarationskarte (`leanviz/…`): nur, wenn `leanviz/` im Verzeichnis liegt (sonst gezählt, nicht geprüft).
 
 Links auf fremde Seiten (`https:`, `mailto:` usw.) werden nicht abgerufen. Lädt eine Seite selbst etwas von einem fremden
@@ -58,12 +62,43 @@ def api_index_laden(tsv: Path) -> tuple[set[str], dict[str, str]]:
     return module, dekl
 
 
-def pruefen(wurzel: Path, basis: str, api: tuple[set[str], dict[str, str]] | None) -> tuple[list[str], dict[str, int]]:
+RS_ANKER = re.compile(r"rs-R[A-Z]{1,3}\d{7}(?:-\d+)?|Rechtsprechung")
+RS_LINK = re.compile(r'<a href="([^"]*rechtsprechung/[^"]*)"')
+
+
+def rs_anker_laden() -> dict[str, set[str]]:
+    """Modulname → Anker der Tabelle (aus den Lean-Dateien, wie sie `site/build.py` in die API-Dokumentation setzt)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    import rechtsprechung_seite as rs
+    return rs.modul_anker(rs.lade())
+
+
+def rs_links_der_module(wurzel: Path, seiten_anker, fehler: list[str], zaehler: dict[str, int], rs_quelle=rs_anker_laden) -> None:
+    """Links der Module mit Rechtsprechungstabelle (in `docs/`) auf die Detailseiten: Seite und Anker müssen es geben."""
+    for modul in sorted(rs_quelle()):
+        datei = wurzel / "docs" / (modul.replace(".", "/") + ".html")
+        if not datei.is_file():
+            continue
+        rel = datei.relative_to(wurzel).as_posix()
+        for roh in RS_LINK.findall(datei.read_text(encoding="utf-8", errors="replace")):
+            teile = urlsplit(html.unescape(roh))
+            ziel_rel = posixpath.normpath(posixpath.join(posixpath.dirname(rel), unquote(teile.path)))
+            ziel = wurzel / ziel_rel
+            zaehler["Modul → Rechtsprechung"] += 1
+            if not ziel.is_file():
+                fehler.append(f"{rel}: {roh}: Ziel {ziel_rel} fehlt")
+            elif teile.fragment and unquote(teile.fragment) not in seiten_anker(ziel):
+                fehler.append(f"{rel}: {roh}: Anker #{teile.fragment} fehlt in {ziel_rel}")
+
+
+def pruefen(wurzel: Path, basis: str, api: tuple[set[str], dict[str, str]] | None,
+            rs_quelle=rs_anker_laden) -> tuple[list[str], dict[str, int]]:
     fehler: list[str] = []
     zaehler: dict[str, int] = defaultdict(int)
     cache: dict[Path, set[str]] = {}
     hat_docs = (wurzel / "docs").is_dir()
     hat_leanviz = (wurzel / "leanviz").is_dir()
+    rs_anker: dict[str, set[str]] | None = None
     seiten = [p for p in sorted(wurzel.rglob("*.html")) if p.relative_to(wurzel).parts[0] not in AUSGENOMMEN]
     for seite in seiten:
         rel = seite.relative_to(wurzel).as_posix()
@@ -108,6 +143,11 @@ def pruefen(wurzel: Path, basis: str, api: tuple[set[str], dict[str, str]] | Non
                 modul = m.group(1).replace("/", ".") if m else ""
                 if modul not in module:
                     fehler.append(f"{rel}: {roh}: Modul {modul or ziel_rel} gibt es in der API nicht")
+                elif anker and RS_ANKER.fullmatch(anker):   # Zeile der Rechtsprechungstabelle des Moduls
+                    if rs_anker is None:
+                        rs_anker = rs_quelle()
+                    if anker not in rs_anker.get(modul, set()):
+                        fehler.append(f"{rel}: {roh}: {anker} ist keine Zeile der Rechtsprechungstabelle des Moduls {modul}")
                 elif anker and dekl.get(anker) != modul:
                     fehler.append(f"{rel}: {roh}: {anker} ist keine Deklaration des Moduls {modul}")
                 continue
@@ -125,6 +165,8 @@ def pruefen(wurzel: Path, basis: str, api: tuple[set[str], dict[str, str]] | Non
                 zaehler["mit Anker"] += 1
                 if anker not in anker_von(ziel, cache):
                     fehler.append(f"{rel}: {roh}: Anker #{anker} fehlt in {ziel.relative_to(wurzel).as_posix()}")
+    if hat_docs:
+        rs_links_der_module(wurzel, lambda z: anker_von(z, cache), fehler, zaehler, rs_quelle)
     zaehler["Seiten"] = len(seiten)
     return fehler, zaehler
 
@@ -141,7 +183,7 @@ def main(argv: list[str]) -> int:
     api = api_index_laden(a.api_index) if a.api_index else None
     fehler, z = pruefen(a.verzeichnis, a.basis, api)
     print(f"{z['Seiten']} Seiten geprüft: {z['intern']} Ziele auf der Seite (davon {z['mit Anker']} mit Anker), "
-          f"{z['docs (Index)']} in die API (gegen den Index), {z['fremd']} fremde (nicht abgerufen), "
+          f"{z['docs (Index)']} in die API (gegen den Index), {z['Modul → Rechtsprechung']} von Modulseiten auf Rechtsprechung, {z['fremd']} fremde (nicht abgerufen), "
           f"{z['leanviz (nicht gebaut)']} in die Deklarationskarte (nicht gebaut).")
     if fehler:
         eindeutig = sorted(set(fehler))
