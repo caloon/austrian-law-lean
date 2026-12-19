@@ -181,7 +181,7 @@ VwGH und VfGH sind nicht abgefragt. Materialien sind nicht gelesen.
   * §§ 183, 185, 186, 187, 188, 190 und 191 (`NOR40109304`, `NOR12039587`, `NOR40070156`, `NOR40119926`, `NOR40109309`, `NOR12039590`, `NOR40109312`, für `VereinfachteHerabsetzung59`)
 
   Angelegt sind sie mit `integrieren.stand_mergen`. Die Hashes hat `ris.py stand --hash-nachtragen --gesetz AktG` nachgetragen: 8 neu, 0 Fehler.
-* **Quellen:** `verify/check_sources.sh` endet mit Exit 0. `tools/module_erzeugen.py` und `--pruefen` sind OK (2870 Module).
+* **Quellen:** `verify/check_sources.sh` endet mit Exit 0. `tools/module_erzeugen.py` und `--pruefen` sind OK (2870 Module, nach dem Merge von main 2879).
 * **Richtlinien:** `verify/richtlinien_gate.py` meldet 0 Fehler und 0 Warnungen.
 * **Linkprüfung:** lokal mit `verify/ApiIndex.lean` und `site/build.py --check-only --api-index …`: Exit 0. Die zwei Warnungen betreffen BPGG (Bestand). Eine Warnung zu `Beschlussanfechtung41` war berechtigt: Die Spannung „Schiedsgericht trotz ‚ausschließlich‘“ hatte die `Art` ‚Widerspruch‘, die es als Schlüssel nicht gibt. Sie ist jetzt `Höchstgericht`.
 * **Namen:** Die Satz- und Definitionsnamen sind projektweit eindeutig. Es gibt keine verbotenen Konstrukte (`sorry`, `axiom`, `native_decide`) und keine Zählsätze.
