@@ -172,3 +172,7 @@ Offen aus dem Review: Befund 5 (Modell) ist entschärft, nicht „weggelassen“
 * Gericht fehlt bei 82 Rechtssätzen, Bestimmung bei den meisten VwGH/VfGH-Zeilen (steht dann „—“ bzw. „ohne Angabe“); das Modul nennt sie nicht.
 * Bei Punkten mit zwei Wortlauten in »…« („»A« und »B«“) steht der zweite Teil in der Einordnung (BPGG.Anspruchsberechtigung RS0129314); die Kurz-Einordnung bleibt dort „—“.
 * Die Detailseiten verlinken auf `gesetze/<kürzel>.html` nur für die 40 Gesetze mit eigener Seite.
+
+## Gate (19. Dezember 2026)
+
+Volles Gate auf 7660571a (mit main): alle Spalten grün. Davor zweimal nur `hinweise` rot, beide Male durch neue Einträge im gemeinsamen RIS-Zwischenspeicher in Modulen, die dieser Branch nicht ändert; behoben auf main (bcf244aa) und hier (7660571a: ECLI RS0062380, GlBG-Satz zu RS0017546).
