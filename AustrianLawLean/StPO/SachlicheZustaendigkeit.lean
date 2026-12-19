@@ -996,4 +996,15 @@ theorem wiener_abteilung_proben :
     zustaendigkeitWienerAbteilung .geschworenengericht (mitTatbestand ⟨999, 0, none, none, none⟩) = .ausgeschlossen := by
   decide
 
+/-- Gegenproben zu Zeilen mit Absatz: Bei anderem Absatz trifft die Zeile nicht (die Angabe in der Zeile ist wesentlich, nicht beliebig). -/
+theorem katalog_absatz_gegenproben :
+    katalogTrifft katalogBezirksgerichtAusnahmen ⟨247, 1, some 3, none, none⟩ = .nein ∧ katalogTrifft katalogBezirksgerichtAusnahmen ⟨247, 2, some 3, none, none⟩ = .nein ∧
+    katalogTrifft katalogBezirksgerichtAusnahmen ⟨181, 2, some 4, none, none⟩ = .nein ∧ katalogTrifft katalogBezirksgerichtAusnahmen ⟨247, 1, none, none, none⟩ = .offen ∧
+    katalogTrifft katalogBezirksgerichtAusnahmen ⟨247, 2, none, none, none⟩ = .offen ∧
+    katalogTrifft katalogSchoeffengerichtBetrag ⟨132, 0, some 3, none, some 1⟩ = .nein ∧ katalogTrifft katalogSchoeffengerichtBetrag ⟨148, 1, some 3, none, some 2⟩ = .nein ∧
+    katalogTrifft katalogSchoeffengerichtBetrag ⟨132, 0, none, none, some 1⟩ = .offen ∧ katalogTrifft katalogSchoeffengerichtBetrag ⟨148, 1, none, none, some 2⟩ = .offen ∧
+    katalogTrifft katalogSchoeffengerichtBetrag ⟨133, 0, some 3, none, some 1⟩ = .nein ∧ katalogTrifft katalogSchoeffengerichtBetrag ⟨133, 0, none, none, some 1⟩ = .offen ∧
+    katalogTrifft katalogSchoeffengerichtBetrag ⟨153, 0, none, none, some 1⟩ = .offen := by
+  decide
+
 end AustrianLawLean.StPO.SachlicheZustaendigkeit
