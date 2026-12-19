@@ -51,8 +51,8 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 479 (5 Tr
 * § 479, OGH **RS0041947** (`ECLI:AT:OGH0002:1953:RS0041947`, 1Ob751/53; 1Ob943/54; 7Ob149/55; 2022-03-18): »Auch bei Beschlüssen des Berufungsgerichtes auf Nichtigerklärung ohne Zurückweisung der Klage, die nach § 519 Z 2 ZPO an sich nicht anfechtbar wären, kann ein Rechtskraftvorbehalt angebracht werden, der die Anfechtung dieses Beschlusses beim Obersten Gerichtshof ermöglicht (so bereits SZ 19/305).« Einordnung: Der Rechtskraftvorbehalt kann auch bei einem Beschluss auf Nichtigerklärung ohne Zurückweisung der Klage angebracht werden und macht ihn beim Obersten Gerichtshof anfechtbar; modelliert in `anfechtungMitVorbehalt`.
 * § 479, OGH **RS0041953** (`ECLI:AT:OGH0002:1979:RS0041953`, 8Ob260/79; 6Ob117/05g; 1Ob56/07b; 2014-11-27): »Das Erstgericht, an das eine Rechtssache durch Beschluss des Berufungsgerichtes verwiesen wurde, hat gemäß § 479 ZPO von Amts wegen eine Tagsatzung anzuordnen, falls durch die Zurückweisung überhaupt eine neue Verhandlung erforderlich ist.« Einordnung: Das Erstgericht hat die Tagsatzung nur anzuordnen, wenn überhaupt eine neue Verhandlung erforderlich ist; modelliert in `tagsatzungNachRechtsprechung`.
 * § 479, OGH **RS0117634** (`ECLI:AT:OGH0002:2003:RS0117634`, 1Ob103/03h; 2003-05-27): »Gegen die Verweigerung der Rekurszulassung gemäß §479 Abs1 ZPO ist kein Rechtsmittel zulässig.« Einordnung: Gegen die Verweigerung des Vorbehalts ist kein Rechtsmittel zulässig; modelliert in `rechtsmittelGegenVerweigerung`.
-* § 479, OGH **RS0041955** (`ECLI:AT:OGH0002:1974:RS0041955`, 3Ob88/74; 1974-12-17): »Ein Rechtskraftvorbehalt ist nur in den Fällen der §§ 479 Abs 1, 499 Abs 3 ZPO zulässig und und wirksam; bei anderen Beschlüssen ist die Anbringung eines Rechtskraftvorbehaltes wirkungslos (Fasching IV 412).« Einordnung: Ein Rechtskraftvorbehalt ist nur in den Fällen der §§ 479 Abs 1 und 499 Abs 3 zulässig und wirksam; modelliert in `rechtskraftvorbehaltWirksam`.
-* § 479, OGH **RS0041971** (`ECLI:AT:OGH0002:1925:RS0041971`, 1Ob456/25; 1925-05-26): »Der Vorbehalt der Rechtskraft eines berufungsgerichtlichen Beschlusses kann nicht nach dessen Verkündung nachgetragen werden.« Einordnung: Der Vorbehalt kann nach Verkündung nicht mehr nachgetragen werden; modelliert in `vorbehaltNachtragbar`. Der Rechtssatz stammt aus 1925 (1Ob456/25); ob er in der heutigen Fassung unverändert gilt, wurde nicht geprüft.
+* § 479, OGH **RS0041955** (`ECLI:AT:OGH0002:1974:RS0041955`, 3Ob88/74; 1974-12-17): »Ein Rechtskraftvorbehalt ist nur in den Fällen der §§ 479 Abs 1, 499 Abs 3 ZPO zulässig und und wirksam; bei anderen Beschlüssen ist die Anbringung eines Rechtskraftvorbehaltes wirkungslos (Fasching IV 412).« Einordnung: Ein Rechtskraftvorbehalt ist nur in den Fällen der §§ 479 Abs 1 und 499 Abs 3 zulässig und wirksam (notwendige Bedingung: bei anderen Beschlüssen wirkungslos, in den beiden Fällen allein keine Wirksamkeit); modelliert in `rechtskraftvorbehaltWirksam`. Der Rechtssatz stammt von 1974 (3Ob88/74); ob er mit den heutigen Fassungen von § 479 Abs 1 und § 499 Abs 3 übereinstimmt, wurde nicht geprüft.
+* § 479, OGH **RS0041971** (`ECLI:AT:OGH0002:1925:RS0041971`, 1Ob456/25; 1925-05-26): »Der Vorbehalt der Rechtskraft eines berufungsgerichtlichen Beschlusses kann nicht nach dessen Verkündung nachgetragen werden.« Einordnung: Der Vorbehalt kann nach Verkündung nicht mehr nachgetragen werden; modelliert in `vorbehaltNachtragbar`. Der Rechtssatz stammt aus 1925 (1Ob456/25); ob er in der heutigen Fassung unverändert gilt, wurde nicht geprüft (Eingabe `rechtssatzGiltHeute` ohne Voreinstellung).
 * § 479a, OGH **RS0039856** (`ECLI:AT:OGH0002:1975:RS0039856`, 1Ob218/75; 4Ob658/75; 1Ob642/79; 2017-10-25): »Enthält das Urteil eines Bezirksgerichtes nicht den Beisatz, es entscheide in Ausübung der Gerichtsbarkeit in Handelssachen, und hatte auch keine der Parteien den Antrag gestellt, dies im Urteil anzuführen, hat das Berufungsgericht durch einen mit drei Berufsrichtern besetzten Senat zu entscheiden.« Einordnung: Ohne Beisatz und ohne Antrag entscheidet ein Senat mit drei Berufsrichtern; modelliert in `besetzungNachRechtsprechung`.
 * § 479a, OGH **RS0042263** (`ECLI:AT:OGH0002:1975:RS0042263`, 3Ob32/75; 1Ob218/75; 1Ob654/79; 2015-05-19): »Hat der Einzelrichter ausdrücklich "in Ausübung der besonderen Gerichtsbarkeit in Handelssachen" entschieden, so ist mangels Antrages gemäß § 479 a Abs 1 ZPO die durch nur Berufsrichter erfolgte Berufungsentscheidung nichtig.« Einordnung: Mit ausdrücklichem Beisatz der besonderen Gerichtsbarkeit und ohne Antrag ist eine Berufungsentscheidung nur durch Berufsrichter nichtig; modelliert in `besetzungNachRechtsprechung` und `besetzungsnichtigkeit`; siehe Spannungen.
 * § 479a, OGH **RS0005137** (`ECLI:AT:OGH0002:1987:RS0005137`, 4Ob348/87; 4Ob344/87; 4Ob373/87; 2015-05-19): »Hat über einen Sicherungsantrag iSd § 387 Abs 3 EO in erster Instanz ein Einzelrichter entschieden und nicht ausgesprochen, daß er in Ausübung der besonderen Gerichtsbarkeit in Handelssachen tätig geworden ist, hat in zweiter Instanz ausschließlich der Berufsrichtersenat zu entscheiden; die Beiziehung eines fachmännischen Laienrichters begründet Nichtigkeit.« Einordnung: Im Sicherungsverfahren nach § 387 Abs 3 EO ohne Beisatz entscheidet nur der Berufsrichtersenat, ein beigezogener Laienrichter begründet Nichtigkeit; modelliert in `besetzungsnichtigkeit` (dort verallgemeinert, siehe Annahmen).
@@ -63,10 +63,10 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 479 (5 Tr
 * § 480, OGH **RS0126298** (`ECLI:AT:OGH0002:2010:RS0126298`, 2Ob142/10m; 9Ob76/10g; 8ObA65/11h; 2026-04-27): »Die durch das Budgetbegleitgesetz 2009 herbeigeführte Änderung des § 480 ZPO, mit der die Möglichkeit eines Antrags auf Abhaltung einer Berufungsverhandlung aufgehoben und wonach eine mündliche Berufungsverhandlung nur noch erforderlichenfalls ‑ etwa aufgrund der Komplexität der zu entscheidenden Rechtssache ‑ von Amts wegen anzuberaumen ist, verstößt nicht gegen Art 6 MRK und den Grundsatz des rechtlichen Gehörs.« Einordnung: Die Änderung durch das Budgetbegleitgesetz 2009 verstößt nicht gegen Art 6 MRK; als Rechtssatz zur Verfassungs- und Konventionsmäßigkeit nicht modelliert.
 * § 480, OGH **RS0125957** (`ECLI:AT:OGH0002:2010:RS0125957`, 1Ob41/10a; 1Ob111/10w; 7Ob155/10k; 2024-08-26): »Ist eine abschließende Sacherledigung ohne eine Berufungsverhandlung möglich, stellt es nach § 480 Abs 1 ZPO idF Budgetbegleitgesetz 2009 keinen Verfahrensmangel dar, die Berufung in nichtöffentlicher Sitzung zu erledigen.« Einordnung: Ist eine abschließende Sacherledigung ohne Verhandlung möglich, ist die Entscheidung in nicht öffentlicher Sitzung kein Verfahrensmangel; modelliert in `verfahrensmangelOhneVerhandlung`.
 * § 480, OGH **RS0127242** (`ECLI:AT:OGH0002:2011:RS0127242`, 8ObA65/11h; 8ObA69/11x; 4Ob21/13m; 2023-04-25): »Die Entscheidung, ob eine Berufungsverhandlung im Einzelfall erforderlich ist, steht seit der Änderung des § 480 Abs 1 ZPO und dem Außerkrafttreten des § 492 ZPO durch das Budgetbegleitgesetz 2009, BGBl I 2009/52, generell im Ermessen des Berufungsgerichts (§ 2 Abs 1 ASGG).« Einordnung: Die Erforderlichkeit der Verhandlung steht im Ermessen des Berufungsgerichts; in `mundlicheVerhandlungAnzuberaumen` als Eingabe ‚Senat hält für erforderlich‘ ohne Voreinstellung enthalten, der ASGG-Teil ist nicht modelliert.
-* § 480, OGH **RS0041954** (`ECLI:AT:OGH0002:1961:RS0041954`, 4Ob301/61; 7Ob83/73; 1973-05-09): »Wird der Aufhebungsbeschluß des Berufungsgerichtes vom OGH aufgehoben und dem Berufungsgericht die neuerliche Entscheidung aufgetragen, so kann diese ohne Nichtigkeit auf Grund der Verhandlung gefällt werden, in der die Aufhebung beschlossen wurde.« Einordnung: Nach Aufhebung durch den Obersten Gerichtshof kann das Berufungsgericht auf Grund der Verhandlung entscheiden, in der aufgehoben wurde; modelliert in `neuerlicheEntscheidungAufGrundDerVerhandlung`. Die zitierte Quelle stammt aus 1939, ob das zu § 480 idF 2009 noch gilt, wurde nicht geprüft.
+* § 480, OGH **RS0041954** (`ECLI:AT:OGH0002:1961:RS0041954`, 4Ob301/61; 7Ob83/73; 1973-05-09): »Wird der Aufhebungsbeschluß des Berufungsgerichtes vom OGH aufgehoben und dem Berufungsgericht die neuerliche Entscheidung aufgetragen, so kann diese ohne Nichtigkeit auf Grund der Verhandlung gefällt werden, in der die Aufhebung beschlossen wurde.« Einordnung: Nach Aufhebung durch den Obersten Gerichtshof kann das Berufungsgericht auf Grund der Verhandlung entscheiden, in der aufgehoben wurde; modelliert in `neuerlicheEntscheidungAufGrundDerVerhandlung`. Die zitierte Quelle stammt aus 1939, ob das zu § 480 idF 2009 noch gilt, wurde nicht geprüft (Eingabe `rechtssatzGiltHeute` ohne Voreinstellung).
 * § 480, OGH **RS0036267** (`ECLI:AT:OGH0002:1965:RS0036267`, 8Ob24/65; 1965-04-01): »Sowohl die Ladung, als auch die Entscheidung des Berufungsgerichtes sind dem Beistand einer beschränkt entmündigten Person und nicht dem von ihr (mangels voller Handlungsfähigkeit unwirksam) bevollmächtigten Prozeßvertreter zuzustellen.« Einordnung: Betrifft eine ‚beschränkt entmündigte Person‘ und damit eine Rechtslage vor dem Erwachsenenschutzrecht; nicht geprüft und nicht modelliert.
 * § 482, OGH **RS0016473** (`ECLI:AT:OGH0002:1959:RS0016473`, 6Ob46/59; 3Ob252/51; 6Ob281/63; 2026-10-20): »Eine Änderung der rechtlichen Argumentation einer Partei beziehungsweise die Geltendmachung eines neuen Gesichtspunktes bei der rechtlichen Beurteilung ist auch im Rechtsmittelverfahren zulässig, sofern die hiezu erforderlichen Tatsachen bereits im Verfahren erster Instanz behauptet oder festgestellt wurden und nicht etwa - wie bei der Verjährung (§ 1501 ABGB) - eine ausdrückliche Vorschrift besteht, die den Erstrichter hinderte, ohne diesbezügliche Einwendung der Partei auf diese Rechtsfrage einzugehen.« Einordnung: Eine neue rechtliche Argumentation ist zulässig, wenn die Tatsachen schon in erster Instanz vorgebracht wurden und keine ausdrückliche Vorschrift entgegensteht; modelliert in `neuerungsverbotErfasstNachRechtsprechung`; siehe Spannungen.
-* § 482, OGH **RS0042025** (`ECLI:AT:OGH0002:1960:RS0042025`, 2Ob375/60; 3Ob588/81; 6Ob876/82 (6Ob877/82); 2026-10-19): »Ebenso wie neues Tatsachenvorbringen können auch neue Einreden rechtlicher Natur in der Revisionsinstanz nicht mehr vorgebracht werden, wenn die sie begründenden Tatsachen im Verfahren vor dem Erstgericht nicht erörtert wurden.« Einordnung: Neue Einreden rechtlicher Natur sind nicht mehr zulässig, wenn die Tatsachen im Verfahren vor dem Erstgericht nicht erörtert wurden; modelliert in `neuerungsverbotErfasstNachRechtsprechung`. Der Rechtssatz nennt die Revisionsinstanz, ein Revisionsrecht ist nicht modelliert.
+* § 482, OGH **RS0042025** (`ECLI:AT:OGH0002:1960:RS0042025`, 2Ob375/60; 3Ob588/81; 6Ob876/82 (6Ob877/82); 2026-10-19): »Ebenso wie neues Tatsachenvorbringen können auch neue Einreden rechtlicher Natur in der Revisionsinstanz nicht mehr vorgebracht werden, wenn die sie begründenden Tatsachen im Verfahren vor dem Erstgericht nicht erörtert wurden.« Einordnung: Neue Einreden rechtlicher Natur sind nicht mehr zulässig, wenn die Tatsachen im Verfahren vor dem Erstgericht nicht erörtert wurden; modelliert in `neuerungsverbotErfasstNachRechtsprechung`. Der Rechtssatz nennt die Revisionsinstanz, ein Revisionsrecht ist nicht modelliert; die Übertragung auf die Berufung ist eine Analogie (Eingabe `analogieZurRevision` ohne Voreinstellung).
 * § 482, OGH **RS0074937** (`ECLI:AT:OGH0002:1995:RS0074937`, 2Ob574/95; 2Ob220/19w; 8Ob97/26m; 2026-09-24): »Es verstößt auch die Einrede der Verjährung wegen nicht gehöriger Fortsetzung des Berufungsverfahrens gegen das Neuerungsverbot des § 482 ZPO.« Einordnung: Die Einrede der Verjährung wegen nicht gehöriger Fortsetzung des Berufungsverfahrens verstößt gegen das Neuerungsverbot; modelliert in `neuerungsverbotErfasstNachWortlaut` und `neuerungsverbotErfasstNachRechtsprechung`.
 * § 482, OGH **RS0042091** (`ECLI:AT:OGH0002:1972:RS0042091`, 2Ob292/71 (2Ob293/71); 3Ob613/77; 5Ob687/80; 2026-09-15): »Das Neuerungsverbot gilt auch im Rekursverfahren.« Einordnung: Das Neuerungsverbot gilt auch im Rekursverfahren; modelliert in `neuerungsverbotAnwendbar`.
 * § 482, OGH **RS0042031** (`ECLI:AT:OGH0002:1993:RS0042031`, 1Ob547/93 (1Ob548/93); 9ObA302/93; 10ObS14/94; 2026-07-31): »Die Beantwortung jener Fragen, die vom Rechtsmittelgericht, das die Aufhebung verfügt hat, auf der Grundlage des gegebenen Sachverhalts bereits abschließend entschieden wurden, kann aufgrund neuer Tatsachen nicht mehr in Zweifel gezogen werden.« Einordnung: Die Bindung an eine Aufhebung betrifft das Verfahren nach Aufhebung und gehört zum Verfahren nach der Aufhebung; modelliert in `Berufungsentscheidung490.aufrollenImFortgesetztenVerfahren`, hier nicht wiederholt.
@@ -104,7 +104,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 479 (5 Tr
 
 **Rechtsprechung:** OGH RS0016473: »Eine Änderung der rechtlichen Argumentation einer Partei beziehungsweise die Geltendmachung eines neuen Gesichtspunktes bei der rechtlichen Beurteilung ist auch im Rechtsmittelverfahren zulässig, sofern die hiezu erforderlichen Tatsachen bereits im Verfahren erster Instanz behauptet oder festgestellt wurden«
 
-**Modell:** `neuerungsverbotErfasstNachWortlaut` lässt die Frage, ob ein neues rechtliches Argument eine ‚neue Einrede‘ ist, `offen`; `neuerungsverbotErfasstNachRechtsprechung` beantwortet sie nach den Tatsachen (Eingaben ‚Tatsachen schon in erster Instanz‘ und ‚ausdrückliche Vorschrift hindert den Erstrichter‘, ohne Voreinstellung). Der Satz `neuerung482_wortlaut_und_rechtsprechung` zeigt den Unterschied.
+**Modell:** `neuerungsverbotErfasstNachWortlaut` lässt die Frage, ob ein neues rechtliches Argument eine ‚neue Einrede‘ ist, `offen`; `neuerungsverbotErfasstNachRechtsprechung` beantwortet sie nach den Tatsachen (Eingaben ‚Tatsachen schon in erster Instanz‘ und ‚ausdrückliche Vorschrift hindert den Erstrichter‘, ohne Voreinstellung); der Zweig ‚Tatsachen nicht erörtert‘ stützt sich auf RS0042025 zur Revisionsinstanz und ist eine Analogie (Eingabe `analogieZurRevision`). Der Satz `neuerung482_wortlaut_und_rechtsprechung` zeigt den Unterschied, `neuerung482_analogie_zur_revision` die Lesarten der Analogie.
 
 ### Besetzung des Berufungsgerichts bei ausdrücklichem Beisatz ohne Antrag
 **Art:** Ergänzung
@@ -113,7 +113,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 479 (5 Tr
 
 **Rechtsprechung:** OGH RS0042263: »Hat der Einzelrichter ausdrücklich "in Ausübung der besonderen Gerichtsbarkeit in Handelssachen" entschieden, so ist mangels Antrages gemäß § 479 a Abs 1 ZPO die durch nur Berufsrichter erfolgte Berufungsentscheidung nichtig.«
 
-**Modell:** Der Wortlaut regelt nur, wer über die Besetzung entscheidet (`entscheidungDesBerufungssenats`), nicht die Folge einer unterbliebenen Entscheidung. `besetzungNachRechtsprechung` und `besetzungsnichtigkeit` führen die Rechtssätze als eigene Definitionen. Der Satz `besetzung479a_beispiele` zeigt einen Fall mit ausdrücklichem Beisatz und ohne Antrag, in dem der Handelssenat vorgesehen ist.
+**Modell:** Der Wortlaut regelt nur, wer über die Besetzung entscheidet (`entscheidungDesBerufungssenats`), nicht die Folge einer unterbliebenen Entscheidung. `besetzungNachRechtsprechung` und `besetzungsnichtigkeit` führen die Rechtssätze als eigene Definitionen; `besetzungsnichtigkeit` gibt `besteht` nur in den zwei Fällen der Rechtssätze, die Übertragung auf andere Abweichungen ist eine Lesart. Der Satz `besetzung479a_beispiele` zeigt einen Fall mit ausdrücklichem Beisatz und ohne Antrag, in dem der Handelssenat vorgesehen ist, `besetzungsnichtigkeit_lesarten` den Unterschied der Lesarten.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -130,10 +130,10 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 479 (5 Tr
 
 Das Modul `Berufungsverhandlung479` bildet §§ 479 bis 483 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Tagsatzung und Vorbehalt (`tagsatzung479_beispiele`, `rechtskraftvorbehalt_beispiele`, `vorbehaltsfall_beispiele`, `anordnung479abs2_beispiele`):** Nach Verweisung ist die Tagsatzung anzuberaumen, bei Rechtskraftvorbehalt erst nach Rechtskraft; ein Vorbehalt ist nur in den zwei vom Rechtssatz genannten Fällen wirksam.
-* **Handelsgerichtsbarkeit (`senat479a_beispiele`, `begehren479a_beispiele`, `lesarten_satz3_unterscheiden`, `besetzung479a_beispiele`, `besetzungsnichtigkeit_beispiele`, `unterlassung479a_beispiele`):** Der Antrag führt zur Entscheidung des Berufungssenats, nur bestimmte Parteien dürfen die Begehren stellen, die Besetzung folgt dem Beisatz und dem Antrag.
+* **Tagsatzung und Vorbehalt (`tagsatzung479_beispiele`, `rechtskraftvorbehalt_beispiele`, `vorbehaltsfall_beispiele`, `vorbehalt_notwendige_bedingung`, `alte_rechtssaetze_lesarten`, `anordnung479abs2_beispiele`):** Nach Verweisung ist die Tagsatzung anzuberaumen, bei Rechtskraftvorbehalt erst nach Rechtskraft; bei einem sonstigen Beschluss ist ein Vorbehalt wirkungslos (‚nur‘ in den zwei vom Rechtssatz genannten Fällen, notwendige Bedingung); die alten Rechtssätze RS0041971 und RS0041954 stehen unter der Eingabe `rechtssatzGiltHeute` (`alte_rechtssaetze_lesarten`).
+* **Handelsgerichtsbarkeit (`senat479a_beispiele`, `begehren479a_beispiele`, `lesarten_satz3_unterscheiden`, `besetzung479a_beispiele`, `besetzungsnichtigkeit_beispiele`, `besetzungsnichtigkeit_lesarten`, `unterlassung479a_beispiele`):** Der Antrag führt zur Entscheidung des Berufungssenats, nur bestimmte Parteien dürfen die Begehren stellen, die Besetzung folgt dem Beisatz und dem Antrag.
 * **Verhandlung und Ladung (`verhandlung480_beispiele`, `abstand480_beispiele`, `lesarten_abs2_unterscheiden`, `ladung480_beispiele`, `verfahrensmangel480_beispiele`, `beweisladung481_beispiele`):** Die Verhandlung hängt an der Einschätzung des Senats, der Abstand beträgt etwa 14 Tage und ist bei Dringlichkeit abkürzbar.
-* **Neuerungsverbot (`neuerung482_beispiele`, `neuerung482_wortlaut_und_rechtsprechung`, `verfahrensarten482_beispiele`, `vorbringen482_beispiele`):** Neue Ansprüche und Einreden sind ausgeschlossen, neue Tatsachen nur zu Berufungsgründen und nach vorheriger Mitteilung.
+* **Neuerungsverbot (`neuerung482_beispiele`, `neuerung482_wortlaut_und_rechtsprechung`, `neuerung482_analogie_zur_revision`, `verfahrensarten482_beispiele`, `vorbringen482_beispiele`):** Neue Ansprüche und Einreden sind ausgeschlossen, neue Tatsachen nur zu Berufungsgründen und nach vorheriger Mitteilung.
 * **Änderungen im Berufungsverfahren (`aenderung483_beispiele`, `art483_unerheblich`, `ruhen483_beispiele`, `ruecknahme483_beispiele`, `kosten483_beispiele`, `klagsaenderung_wortlaut_und_rechtsprechung`, `einwilligung_klagsaenderung_unerheblich`):** Anträge und Gründe nur mit Einwilligung, Klagsrücknahme nur mit Zustimmung oder Verzicht, Klagsänderung nie.
 
 **Annahmen:**
@@ -141,12 +141,14 @@ Das Modul `Berufungsverhandlung479` bildet §§ 479 bis 483 in Definitionen und 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). Bei den Verboten der §§ 482 und 483 steht `besteht` für ‚das Verbot greift‘.
 * ‚Nur wenn‘ und ‚nur von dem‘ nennen notwendige Bedingungen: Fehlt sie, greift das Verbot oder die Sperre; ist sie erfüllt, steht die Norm nicht entgegen, ohne dass sie die Zulässigkeit im Übrigen ausspricht.
 * Der Zeitraum nach § 480 Abs 1 Satz 2 wird als Differenz der Tagesnummern gerechnet (Zustellungstag und Tagsatzungstag), nicht über `Fristende`.
-* `besetzungsnichtigkeit` verallgemeinert zwei Rechtssätze auf beide Richtungen (RS0042263: fehlende Laienrichter, RS0005137: zu Unrecht beigezogener Laienrichter, dort im Sicherungsverfahren nach § 387 Abs 3 EO).
+* `besetzungsnichtigkeit` gibt `besteht` nur in den zwei Fällen der Rechtssätze (RS0042263: ausdrücklicher Beisatz der besonderen Gerichtsbarkeit, mangels Antrag, tatsächlich nur Berufsrichter; RS0005137: kein Beisatz, Sicherungsverfahren nach § 387 Abs 3 EO, tatsächlich Handelssenat). Die Übertragung auf andere Abweichungen ist eine Lesart (Eingabe `verallgemeinerung` ohne Voreinstellung); RS0042161 (Entscheidung ohne Antragsentscheidung ist keine Nichtigkeit) spricht gegen eine pauschale Übertragung.
 * Die Auswahl der Rechtssätze zu § 482 und § 483 (je 10 von 114 und 37) ist ein Ausschnitt; das Neuerungsverbot ist nicht anhand der Gesamtrechtsprechung ausgelegt.
 
 ## Mutationstest
 
 `tools/mutiere.py` (-j 2): 129 Mutanten, 125 gültig, 121 getötet, 4 überlebt, 4 ungültig. Sätze ohne brechenden Mutanten (6 von 27): `vorbehaltsfall_beispiele`, `neuerung482_beispiele`, `verfahrensarten482_beispiele`, `art483_unerheblich`, `klagsaenderung_wortlaut_und_rechtsprechung`, `einwilligung_klagsaenderung_unerheblich`. Definitionen ohne Killer: keine. Von den vier Überlebenden vertauschen zwei die Argumente von `Wertung.und` (`neuesVorbringenErfasst`) und `||` (`aenderungVerboten`): gleichwertig, weil beide kommutativ sind. Die zwei anderen ändern in `abstandZulaessig` die Grenze ‚weniger als 14 Tage‘ auf ‚weniger als 15‘ und ‚höchstens 14‘: gleichwertig, weil bei genau 14 Tagen der linke Teil der Verknüpfung schon `ja` ist und die Grenze dort nichts mehr ändert; die Grenze nach unten (13 Tage) binden zwei Sätze in `abstand480_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert, `ausWertung` gegen `befugnis` getauscht, bei Parametern mit Unterstrich der Parameter wirksam gemacht) und von einem Satz des Moduls gebrochen: `rechtskraftvorbehaltWirksam` (`vorbehaltsfall_beispiele`), `beweisladungAnzuordnen` (`beweisladung481_beispiele`), `neuerungsverbotErfasstNachWortlaut` (`neuerung482_beispiele`, `neuerung482_wortlaut_und_rechtsprechung`), `neuerungsverbotAnwendbar` (`verfahrensarten482_beispiele`), `klagsaenderungNachWortlaut` und `klagsaenderungNachRechtsprechung` (`klagsaenderung_wortlaut_und_rechtsprechung`). Die Sätze `art483_unerheblich` und `einwilligung_klagsaenderung_unerheblich` sagen, dass ein Parameter ohne Wirkung ist; sie sind durch Mutanten gebunden, die den Parameter wirksam machen (`aenderungVerboten`, `klagsaenderungNachWortlaut`, `klagsaenderungNachRechtsprechung`).
+
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def rechtskraftvorbehaltWirksam --def vorbehaltNachtragbar --def neuerlicheEntscheidungAufGrundDerVerhandlung --def neuerungsverbotAnwendbar --def besetzungsnichtigkeit --def neuerungsverbotErfasstNachRechtsprechung`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert („nur“ als notwendige Bedingung, Eingaben `rechtssatzGiltHeute`, `betrifftAbs2`, `verallgemeinerung`, `analogieZurRevision`, neue Verfahrensart `sonstigesVerfahren`): 20 Mutanten, 16 gültig, 16 getötet, 0 überlebt, 4 ungültig. Ohne gültigen Mutanten des Werkzeugs blieb `rechtskraftvorbehaltWirksam`; Handmutanten (alle gültig und getötet, sie brechen `vorbehaltsfall_beispiele`): jeder der beiden Fälle auf `besteht`, der Fall der Verweisung auf `ausgeschlossen`, der sonstige Beschluss auf ‚nicht geregelt‘.
 
 ## Nicht modelliert
 
@@ -207,18 +209,23 @@ inductive Vorbehaltsfall where
   | sonstigerBeschluss
   deriving DecidableEq, Repr
 
-/-- Ein Rechtskraftvorbehalt ist nur in den Fällen der §§ 479 Abs 1 und 499 Abs 3 zulässig und wirksam, bei anderen Beschlüssen wirkungslos (OGH RS0041955): `besteht` oder `ausgeschlossen`.
+/-- Ein Rechtskraftvorbehalt ist nur in den Fällen der §§ 479 Abs 1 und 499 Abs 3 zulässig und wirksam, bei anderen Beschlüssen wirkungslos (OGH RS0041955): ‚nur‘ nennt eine notwendige Bedingung. Bei einem sonstigen Beschluss ist der Vorbehalt `ausgeschlossen` (wirkungslos); in den beiden genannten Fällen folgt daraus allein keine Wirksamkeit (‚nicht geregelt‘). Der Rechtssatz stammt von 1974 (3Ob88/74); ob er mit den heutigen Fassungen von § 479 Abs 1 und § 499 Abs 3 übereinstimmt, ist nicht geprüft.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 479 Abs 1. -/
 def rechtskraftvorbehaltWirksam (f : Vorbehaltsfall) : Ausgang :=
   match f with
-  | .verweisungNach479Abs1 => .besteht
-  | .zurueckverweisungNach499Abs3 => .besteht
+  | .verweisungNach479Abs1 => .nichtGeregelt
+  | .zurueckverweisungNach499Abs3 => .nichtGeregelt
   | .sonstigerBeschluss => .ausgeschlossen
 
-/-- Der Vorbehalt kann nach der Verkündung nicht mehr nachgetragen werden (OGH RS0041971): `ausgeschlossen` nach der Verkündung, sonst ‚nicht geregelt‘.
+/-- Der Vorbehalt der Rechtskraft eines berufungsgerichtlichen Beschlusses kann nicht nach dessen Verkündung nachgetragen werden (OGH RS0041971). Der Rechtssatz stammt von 1925 (1Ob456/25); ob er in der heutigen Fassung des § 479 gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: `ja`: nach der Verkündung `ausgeschlossen`; `nein`: ‚nicht geregelt‘; `offen`: `offen`. Vor der Verkündung regelt der Rechtssatz nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 479 Abs 1. -/
-def vorbehaltNachtragbar (nachVerkuendung : Bool) : Ausgang :=
-  if nachVerkuendung then .ausgeschlossen else .nichtGeregelt
+def vorbehaltNachtragbar (nachVerkuendung : Bool) (rechtssatzGiltHeute : Wertung) : Ausgang :=
+  if nachVerkuendung then
+    match rechtssatzGiltHeute with
+    | .ja => .ausgeschlossen
+    | .nein => .nichtGeregelt
+    | .offen => .offen
+  else .nichtGeregelt
 
 /-- Auch bei einem Beschluss auf Nichtigerklärung ohne Zurückweisung der Klage, der nach § 519 Z 2 an sich nicht anfechtbar wäre, ermöglicht ein angebrachter Vorbehalt die Anfechtung beim Obersten Gerichtshof (OGH RS0041947): `besteht`, wenn beides zutrifft, sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 479 Abs 1. -/
@@ -339,10 +346,14 @@ def besetzungNachRechtsprechung (beisatz : Beisatz479a) (antrag : Antrag479a) : 
       | .besondereGerichtsbarkeit => .handelssenat
       | .keiner => .nurBerufsrichter
 
-/-- Eine Entscheidung in der falschen Besetzung ist nichtig (OGH RS0042263: nur Berufsrichter statt Handelssenat; RS0005137: Laienrichter statt nur Berufsrichter): `besteht`, wenn die tatsächliche von der vorgesehenen Besetzung abweicht, sonst ‚nicht geregelt‘.
+/-- Eine Entscheidung in der falschen Besetzung ist nur in den zwei Fällen der Rechtssätze nichtig: Hat der Einzelrichter ausdrücklich ‚in Ausübung der besonderen Gerichtsbarkeit in Handelssachen‘ entschieden und fehlt ein Antrag nach § 479a Abs 1, ist die Entscheidung nur durch Berufsrichter nichtig (OGH RS0042263: Beisatz der besonderen Gerichtsbarkeit, ohne Antrag, tatsächlich nur Berufsrichter); hat über einen Sicherungsantrag nach § 387 Abs 3 EO ein Einzelrichter ohne Ausspruch der besonderen Gerichtsbarkeit entschieden, begründet die Beiziehung eines fachmännischen Laienrichters Nichtigkeit (RS0005137: kein Beisatz, Sicherungsverfahren, tatsächlich Handelssenat). In diesen beiden Fällen `besteht`. Für jede andere Abweichung der tatsächlichen von der vorgesehenen Besetzung (zum Beispiel bei erfolgreichem Antrag, oder ein Handelssenat statt nur Berufsrichter außerhalb des Sicherungsverfahrens) sagen die Rechtssätze nichts: Ob sie auf diese Fälle übertragen werden (Verallgemeinerung, Analogie), führt die Eingabe `verallgemeinerung` ohne Voreinstellung (`ja`: `besteht`, `nein`: ‚nicht geregelt‘, `offen`: `offen`). RS0042161 (Entscheidung ohne vorherige Antragsentscheidung ist keine Nichtigkeit) spricht gegen eine pauschale Übertragung. Stimmen vorgesehene und tatsächliche Besetzung überein, regelt der Rechtssatz nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 479a. -/
-def besetzungsnichtigkeit (vorgesehen tatsaechlich : Besetzung479a) : Ausgang :=
-  if vorgesehen ≠ tatsaechlich then .besteht else .nichtGeregelt
+def besetzungsnichtigkeit (beisatz : Beisatz479a) (antrag : Antrag479a) (tatsaechlich : Besetzung479a)
+    (sicherungsverfahrenNach387Abs3EO : Bool) (verallgemeinerung : Wertung) : Ausgang :=
+  if besetzungNachRechtsprechung beisatz antrag = tatsaechlich then .nichtGeregelt
+  else if beisatz = .besondereGerichtsbarkeit && antrag = .keiner && tatsaechlich = .nurBerufsrichter then .besteht
+  else if beisatz = .keiner && besetzungNachRechtsprechung beisatz antrag = .nurBerufsrichter && sicherungsverfahrenNach387Abs3EO then .besteht
+  else Ausgang.ausWertung verallgemeinerung
 
 /-- Hat das Berufungsgericht entschieden, ohne vorher über einen Antrag nach § 479a Abs 1 zu entscheiden, begründet das einen Verfahrensmangel (OGH RS0042161): `besteht`, wenn ein Antrag gestellt und nicht vorher entschieden wurde, sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 479a Abs 1. -/
@@ -405,10 +416,10 @@ def verhandlungNachVerwerfung (lesart : LesartAbs2)
 def ladungAnRechtsanwaelte (anwaelteNamhaftGemacht : Bool) : Ausgang :=
   if anwaelteNamhaftGemacht then .besteht else .nichtGeregelt
 
-/-- Wird der Aufhebungsbeschluss des Berufungsgerichts vom Obersten Gerichtshof aufgehoben und dem Berufungsgericht die neuerliche Entscheidung aufgetragen, kann diese ohne Nichtigkeit auf Grund der Verhandlung gefällt werden, in der die Aufhebung beschlossen wurde (OGH RS0041954): `besteht`, sonst ‚nicht geregelt‘.
+/-- Wird der Aufhebungsbeschluss des Berufungsgerichts vom Obersten Gerichtshof aufgehoben und dem Berufungsgericht die neuerliche Entscheidung aufgetragen, kann diese ohne Nichtigkeit auf Grund der Verhandlung gefällt werden, in der die Aufhebung beschlossen wurde (OGH RS0041954). Der Rechtssatz stammt aus 1961 und 1973 (4Ob301/61, mit Verweis auf eine Entscheidung des Reichsgerichts von 1939); ob er in der heutigen Fassung des § 480 gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltHeute` führt diese Lesart ohne Voreinstellung: `ja`: `besteht`; `nein`: ‚nicht geregelt‘; `offen`: `offen`. Ohne Aufhebung durch den OGH mit Auftrag regelt der Rechtssatz nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 480. -/
-def neuerlicheEntscheidungAufGrundDerVerhandlung (aufhebungDurchOGHMitAuftrag : Bool) : Ausgang :=
-  if aufhebungDurchOGHMitAuftrag then .besteht else .nichtGeregelt
+def neuerlicheEntscheidungAufGrundDerVerhandlung (aufhebungDurchOGHMitAuftrag : Bool) (rechtssatzGiltHeute : Wertung) : Ausgang :=
+  if aufhebungDurchOGHMitAuftrag then Ausgang.ausWertung rechtssatzGiltHeute else .nichtGeregelt
 
 /-- Die Beweismittel des § 481. -/
 inductive Beweismittel481 where
@@ -475,12 +486,13 @@ def neuerungsverbotErfasstNachWortlaut (v : Vorbringen482) : Ausgang :=
   | .neueRechtlicheArgumentation => .offen
   | .vonAmtsWegenZuBeachtenderUmstand => .nichtGeregelt
 
-/-- Das Verbot nach der Rechtsprechung: Ein neues rechtliches Argument wird vom Verbot nicht erfasst (`ausgeschlossen`), wenn die Tatsachen schon in erster Instanz behauptet oder festgestellt wurden und keine ausdrückliche Vorschrift den Erstrichter hinderte (OGH RS0016473); es wird erfasst (`besteht`), wenn die Tatsachen im Verfahren vor dem Erstgericht nicht erörtert wurden (RS0042025); stehen die Tatsachen fest, aber eine ausdrückliche Vorschrift entgegen, sagt der Rechtssatz zur Erfassung nichts (‚nicht geregelt‘). Von Amts wegen zu beachtende Umstände erfasst das Verbot nicht (RS0108589: `ausgeschlossen`). Für die übrigen Arten gilt der Wortlaut.
+/-- Das Verbot nach der Rechtsprechung: Ein neues rechtliches Argument wird vom Verbot nicht erfasst (`ausgeschlossen`), wenn die Tatsachen schon in erster Instanz behauptet oder festgestellt wurden und keine ausdrückliche Vorschrift den Erstrichter hinderte (OGH RS0016473, zum Rechtsmittelverfahren allgemein); es wird erfasst, wenn die Tatsachen im Verfahren vor dem Erstgericht nicht erörtert wurden. Dieser zweite Zweig ist eine Analogie aus dem Revisionsverfahren: RS0042025 nennt ausdrücklich die Revisionsinstanz (‚in der Revisionsinstanz nicht mehr vorgebracht werden‘), die Übertragung auf die Berufung ist nicht im Rechtssatz gesagt. Die Eingabe `analogieZurRevision` führt sie ohne Voreinstellung (`ja`: `besteht`, `nein`: ‚nicht geregelt‘, `offen`: `offen`). Stehen die Tatsachen fest, aber eine ausdrückliche Vorschrift entgegen, sagt der Rechtssatz zur Erfassung nichts (‚nicht geregelt‘). Von Amts wegen zu beachtende Umstände erfasst das Verbot nicht (RS0108589: `ausgeschlossen`). Für die übrigen Arten gilt der Wortlaut.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 482 Abs 1. -/
-def neuerungsverbotErfasstNachRechtsprechung (v : Vorbringen482) (tatsachenSchonInErsterInstanz ausdruecklicheVorschriftHindertErstrichter : Bool) : Ausgang :=
+def neuerungsverbotErfasstNachRechtsprechung (v : Vorbringen482) (tatsachenSchonInErsterInstanz ausdruecklicheVorschriftHindertErstrichter : Bool)
+    (analogieZurRevision : Wertung) : Ausgang :=
   match v with
   | .neueRechtlicheArgumentation =>
-      if !tatsachenSchonInErsterInstanz then .besteht
+      if !tatsachenSchonInErsterInstanz then Ausgang.ausWertung analogieZurRevision
       else if ausdruecklicheVorschriftHindertErstrichter then .nichtGeregelt
       else .ausgeschlossen
   | .vonAmtsWegenZuBeachtenderUmstand => .ausgeschlossen
@@ -497,18 +509,21 @@ inductive Verfahrensart482 where
   | rekurs
   /-- Das Rechtsmittelverfahren gegen eine einstweilige Verfügung (OGH RS0002445). -/
   | rechtsmittelGegenEinstweiligeVerfuegung
-  /-- Das Rechtsmittelverfahren in Sozialrechtssachen (OGH RS0042049). -/
+  /-- Das Rechtsmittelverfahren in Sozialrechtssachen (OGH RS0042049: § 482 Abs 2). -/
   | sozialrechtssache
+  /-- Ein anderes Verfahren, das weder § 482 noch einer der genannten Rechtssätze nennt. -/
+  | sonstigesVerfahren
   deriving DecidableEq, Repr
 
-/-- Das Neuerungsverbot gilt im Berufungsverfahren und nach der Rechtsprechung im Rekursverfahren, im Rechtsmittelverfahren gegen eine einstweilige Verfügung und in Sozialrechtssachen: jeweils `besteht`.
+/-- Das Neuerungsverbot gilt im Berufungsverfahren (§ 482 unmittelbar) und nach der Rechtsprechung im Rekursverfahren (RS0042091) und im Rechtsmittelverfahren gegen eine einstweilige Verfügung (RS0002445): jeweils `besteht`. In Sozialrechtssachen sagt RS0042049 nur, dass dort ‚ausnahmslos das Neuerungsverbot des § 482 Abs 2 ZPO‘ gilt: `besteht` für Abs 2 (`betrifftAbs2`), sonst ‚nicht geregelt‘. Für ein anderes Verfahren (`sonstigesVerfahren`) regelt weder § 482 noch einer dieser Rechtssätze etwas (‚nicht geregelt‘, kein Umkehrschluss).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 482. -/
-def neuerungsverbotAnwendbar (v : Verfahrensart482) : Ausgang :=
+def neuerungsverbotAnwendbar (v : Verfahrensart482) (betrifftAbs2 : Bool) : Ausgang :=
   match v with
   | .berufung => .besteht
   | .rekurs => .besteht
   | .rechtsmittelGegenEinstweiligeVerfuegung => .besteht
-  | .sozialrechtssache => .besteht
+  | .sozialrechtssache => if betrifftAbs2 then .besteht else .nichtGeregelt
+  | .sonstigesVerfahren => .nichtGeregelt
 
 /-- Der Bezug neuen Vorbringens zu den Berufungsgründen. -/
 inductive Bezug482 where
@@ -635,13 +650,19 @@ theorem rechtskraftvorbehalt_beispiele :
     rechtskraftvorbehaltBefugnis true = .besteht ∧ rechtskraftvorbehaltBefugnis false = .nichtGeregelt ∧
     abgesondertesRechtsmittel true = .ausgeschlossen ∧ abgesondertesRechtsmittel false = .nichtGeregelt ∧
     rechtsmittelGegenVerweigerung true = .ausgeschlossen ∧ rechtsmittelGegenVerweigerung false = .nichtGeregelt ∧
-    vorbehaltNachtragbar true = .ausgeschlossen ∧ vorbehaltNachtragbar false = .nichtGeregelt ∧
+    vorbehaltNachtragbar true .ja = .ausgeschlossen ∧ vorbehaltNachtragbar false .ja = .nichtGeregelt ∧
+    vorbehaltNachtragbar true .nein = .nichtGeregelt ∧ vorbehaltNachtragbar true .offen = .offen ∧
     anfechtungMitVorbehalt true true = .besteht ∧ anfechtungMitVorbehalt true false = .nichtGeregelt ∧
     anfechtungMitVorbehalt false true = .nichtGeregelt := by decide
 
 theorem vorbehaltsfall_beispiele :
-    rechtskraftvorbehaltWirksam .verweisungNach479Abs1 = .besteht ∧ rechtskraftvorbehaltWirksam .zurueckverweisungNach499Abs3 = .besteht ∧
+    rechtskraftvorbehaltWirksam .verweisungNach479Abs1 = .nichtGeregelt ∧ rechtskraftvorbehaltWirksam .zurueckverweisungNach499Abs3 = .nichtGeregelt ∧
     rechtskraftvorbehaltWirksam .sonstigerBeschluss = .ausgeschlossen := by decide
+
+/-- ‚Nur in den Fällen‘ (RS0041955): Ein Rechtskraftvorbehalt ist in keinem Fall allein deshalb wirksam (`besteht`), und bei einem sonstigen Beschluss stets ausgeschlossen. -/
+theorem vorbehalt_notwendige_bedingung (f : Vorbehaltsfall) :
+    rechtskraftvorbehaltWirksam f ≠ .besteht ∧ (rechtskraftvorbehaltWirksam f = .ausgeschlossen ↔ f = .sonstigerBeschluss) := by
+  cases f <;> simp [rechtskraftvorbehaltWirksam]
 
 theorem anordnung479abs2_beispiele :
     anordnungDurchZustaendigesBerufungsgericht true true = .besteht ∧ anordnungDurchZustaendigesBerufungsgericht true false = .ausgeschlossen ∧
@@ -678,10 +699,19 @@ theorem besetzung479a_beispiele :
     besetzungNachRechtsprechung .besondereGerichtsbarkeit .einschreitenAbgelehnt = .nurBerufsrichter := by decide
 
 theorem besetzungsnichtigkeit_beispiele :
-    besetzungsnichtigkeit .handelssenat .nurBerufsrichter = .besteht ∧
-    besetzungsnichtigkeit .nurBerufsrichter .handelssenat = .besteht ∧
-    besetzungsnichtigkeit .handelssenat .handelssenat = .nichtGeregelt ∧
-    besetzungsnichtigkeit (besetzungNachRechtsprechung .besondereGerichtsbarkeit .keiner) .nurBerufsrichter = .besteht := by decide
+    besetzungsnichtigkeit .besondereGerichtsbarkeit .keiner .nurBerufsrichter false .nein = .besteht ∧
+    besetzungsnichtigkeit .keiner .keiner .handelssenat true .nein = .besteht ∧
+    besetzungsnichtigkeit .keiner .keiner .handelssenat false .nein = .nichtGeregelt ∧
+    besetzungsnichtigkeit .besondereGerichtsbarkeit .keiner .handelssenat false .ja = .nichtGeregelt ∧
+    besetzungsnichtigkeit .keiner .keiner .nurBerufsrichter true .ja = .nichtGeregelt := by decide
+
+/-- Die Verallgemeinerung von RS0042263 und RS0005137 ist eine Lesart: Bei einem erfolgreich erwirkten Einschreiten des Handelssenats und tatsächlich nur Berufsrichtern sagen beide Rechtssätze nichts; mit der Lesart `ja` ergibt sich `besteht`, mit `nein` ‚nicht geregelt‘, mit `offen` `offen`. -/
+theorem besetzungsnichtigkeit_lesarten :
+    besetzungsnichtigkeit .keiner .einschreitenErwirkt .nurBerufsrichter false .ja = .besteht ∧
+    besetzungsnichtigkeit .keiner .einschreitenErwirkt .nurBerufsrichter false .nein = .nichtGeregelt ∧
+    besetzungsnichtigkeit .keiner .einschreitenErwirkt .nurBerufsrichter false .offen = .offen ∧
+    besetzungsnichtigkeit .besondereGerichtsbarkeit .einschreitenErwirkt .nurBerufsrichter false .nein ≠
+      besetzungsnichtigkeit .besondereGerichtsbarkeit .keiner .nurBerufsrichter false .nein := by decide
 
 theorem unterlassung479a_beispiele :
     verfahrensmangelNachUnterlassung true false = .besteht ∧ verfahrensmangelNachUnterlassung true true = .nichtGeregelt ∧
@@ -697,7 +727,13 @@ theorem verhandlung480_beispiele :
 
 theorem verfahrensmangel480_beispiele :
     verfahrensmangelOhneVerhandlung true = .ausgeschlossen ∧ verfahrensmangelOhneVerhandlung false = .nichtGeregelt ∧
-    neuerlicheEntscheidungAufGrundDerVerhandlung true = .besteht ∧ neuerlicheEntscheidungAufGrundDerVerhandlung false = .nichtGeregelt := by decide
+    neuerlicheEntscheidungAufGrundDerVerhandlung true .ja = .besteht ∧ neuerlicheEntscheidungAufGrundDerVerhandlung false .ja = .nichtGeregelt ∧
+    neuerlicheEntscheidungAufGrundDerVerhandlung true .nein = .nichtGeregelt ∧ neuerlicheEntscheidungAufGrundDerVerhandlung true .offen = .offen := by decide
+
+/-- Die Lesarten zu den alten Rechtssätzen RS0041971 (1925) und RS0041954 (1961, 1973) unterscheiden sich: Gilt der Rechtssatz heute (`ja`), ist das Nachtragen nach der Verkündung ausgeschlossen und die neuerliche Entscheidung auf Grund der früheren Verhandlung möglich; gilt er nicht (`nein`), sagt keiner etwas. -/
+theorem alte_rechtssaetze_lesarten :
+    vorbehaltNachtragbar true .ja ≠ vorbehaltNachtragbar true .nein ∧
+    neuerlicheEntscheidungAufGrundDerVerhandlung true .ja ≠ neuerlicheEntscheidungAufGrundDerVerhandlung true .nein := by decide
 
 /-- Abstand: 14 Tage sind zulässig; kürzer nur bei dringendem Fall; länger oder kürzer ohne ‚ungefähr‘ nicht. Ladung zugestellt am 1. 12. 2026, Tagsatzung am 15. 12. 2026 (14 Tage), 10. 12. (9 Tage), 16. 12. (15 Tage). -/
 theorem abstand480_beispiele :
@@ -738,19 +774,28 @@ theorem neuerung482_beispiele :
 /-- Das neue rechtliche Argument: Der Wortlaut lässt es offen, die Rechtsprechung unterscheidet nach den Tatsachen (RS0016473, RS0042025); von Amts wegen zu beachtende Umstände erfasst das Verbot nach RS0108589 nicht. -/
 theorem neuerung482_wortlaut_und_rechtsprechung :
     neuerungsverbotErfasstNachWortlaut .neueRechtlicheArgumentation = .offen ∧
-    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation true false = .ausgeschlossen ∧
-    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation false false = .besteht ∧
-    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation false true = .besteht ∧
-    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation true true = .nichtGeregelt ∧
-    neuerungsverbotErfasstNachRechtsprechung .vonAmtsWegenZuBeachtenderUmstand false false = .ausgeschlossen ∧
-    neuerungsverbotErfasstNachRechtsprechung .neuerAnspruch false false = .besteht ∧
-    neuerungsverbotErfasstNachRechtsprechung .neueEinrede true true = .besteht ∧
-    neuerungsverbotErfasstNachRechtsprechung .kostenanspruchDesBerufungsverfahrens false false = .ausgeschlossen ∧
-    neuerungsverbotErfasstNachRechtsprechung .verjaehrungWegenUngehoerigerFortsetzung true false = .besteht := by decide
+    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation true false .nein = .ausgeschlossen ∧
+    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation true false .ja = .ausgeschlossen ∧
+    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation false false .ja = .besteht ∧
+    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation false true .ja = .besteht ∧
+    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation true true .nein = .nichtGeregelt ∧
+    neuerungsverbotErfasstNachRechtsprechung .vonAmtsWegenZuBeachtenderUmstand false false .nein = .ausgeschlossen ∧
+    neuerungsverbotErfasstNachRechtsprechung .neuerAnspruch false false .nein = .besteht ∧
+    neuerungsverbotErfasstNachRechtsprechung .neueEinrede true true .nein = .besteht ∧
+    neuerungsverbotErfasstNachRechtsprechung .kostenanspruchDesBerufungsverfahrens false false .nein = .ausgeschlossen ∧
+    neuerungsverbotErfasstNachRechtsprechung .verjaehrungWegenUngehoerigerFortsetzung true false .nein = .besteht := by decide
+
+/-- Analogie aus dem Revisionsverfahren (RS0042025 nennt die Revisionsinstanz): Erörterte der Erstrichter die Tatsachen nicht, erfasst das Verbot das neue rechtliche Argument in der Berufung nur mit der Lesart `ja` der Analogie (`besteht`), mit `nein` ist nichts geregelt, mit `offen` bleibt es offen. -/
+theorem neuerung482_analogie_zur_revision :
+    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation false false .ja = .besteht ∧
+    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation false false .nein = .nichtGeregelt ∧
+    neuerungsverbotErfasstNachRechtsprechung .neueRechtlicheArgumentation false false .offen = .offen := by decide
 
 theorem verfahrensarten482_beispiele :
-    neuerungsverbotAnwendbar .berufung = .besteht ∧ neuerungsverbotAnwendbar .rekurs = .besteht ∧
-    neuerungsverbotAnwendbar .rechtsmittelGegenEinstweiligeVerfuegung = .besteht ∧ neuerungsverbotAnwendbar .sozialrechtssache = .besteht := by decide
+    neuerungsverbotAnwendbar .berufung false = .besteht ∧ neuerungsverbotAnwendbar .rekurs false = .besteht ∧
+    neuerungsverbotAnwendbar .rechtsmittelGegenEinstweiligeVerfuegung false = .besteht ∧
+    neuerungsverbotAnwendbar .sozialrechtssache true = .besteht ∧ neuerungsverbotAnwendbar .sozialrechtssache false = .nichtGeregelt ∧
+    neuerungsverbotAnwendbar .sonstigesVerfahren true = .nichtGeregelt ∧ neuerungsverbotAnwendbar .sonstigesVerfahren false = .nichtGeregelt := by decide
 
 theorem vorbringen482_beispiele :
     dientBerufungsgruenden .aufBerufungsgrund = .ja ∧ dientBerufungsgruenden .aufAnspruchOderGegenanspruch = .nein ∧

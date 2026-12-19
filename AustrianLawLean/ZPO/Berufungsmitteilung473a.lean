@@ -61,7 +61,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 473a (15 Treffer), § 474 (26 Treffer), § 475 (3 Treffer), § 476 (0 Treffer), § 477 (525 Treffer), § 478 (6 Treffer); je Paragraph höchstens zehn Rechtssätze gelesen, die übrigen Treffer nicht (bei § 477 sind die zehn gelesenen nur ein kleiner Ausschnitt von 525). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut (Kennungen `RS…` sind Rechtssätze des OGH; `RI…` ist ein Rechtssatz zweiter Instanz):
+Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 473a (15 Treffer), § 474 (26 Treffer), § 475 (3 Treffer), § 476 (0 Treffer), § 477 (525 Treffer), § 478 (6 Treffer); je Paragraph höchstens zehn Rechtssätze gelesen, die übrigen Treffer nicht (bei § 477 sind die zehn gelesenen nur ein kleiner Ausschnitt von 525). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut (Kennungen `RS…` sind Rechtssätze des OGH; `RI…` ist ein Rechtssatz des OLG Innsbruck, `RSP…` einer des LG St. Pölten, beide zweite Instanz):
 * § 473a, OGH **RS0119592** (`ECLI:AT:OGH0002:2004:RS0119592`, 3Ob194/04g; 6Ob7/08k; 1Ob52/15a; 2026-10-01): »Einer Berufungsbeantwortung kann, wenn überhaupt, nur eingeschränkt die Funktion eines Rechtsmittels zugebilligt werden.« Einordnung: Die Berufungsbeantwortung hat nur eingeschränkt Rechtsmittelfunktion (siehe § 468); in `Berufungsbeantwortung468.rechtsmittelfunktionDerBeantwortung` modelliert.
 * § 473a, OGH **RS0112020** (`ECLI:AT:OGH0002:1999:RS0112020`, 1Ob41/99g; 3Ob331/98t; 10ObS54/00i; 2026-04-08): »Der Berufungswerber stützt sich bei gesetzmäßiger Ausführung einer Rechtsrüge nur nicht auf solche erstrichterlichen Feststellungen "ausdrücklich" im Sinne des Gesetzes, die nicht in dem den Feststellungen vorbehaltenen Urteilsabschnitt, sondern in anderen Urteilsteilen "verborgen" sind.« Einordnung: Betrifft die gesetzmäßige Ausführung der Rechtsrüge (‚ausdrücklich‘ im Sinn des Gesetzes); gehört zu § 467, nicht modelliert.
 * § 473a, OGH **RS0113473** (`ECLI:AT:OGH0002:2000:RS0113473`, 10ObS54/00i; 7Ob74/00h; 9ObA179/00i; 2023-06-28): »Keine Notwendigkeit für ein Vorgehen des Berufungsgerichts nach § 473a Abs 1 ZPO, wenn die von der beklagten Partei nunmehr bekämpfte Feststellung nicht nur in den Tatsachenfeststellungen des Erstgerichtes enthalten war, sondern auch in der Berufung des Klägers ausdrücklich auf diese Feststellung Bezug genommen wurde, indem die Richtigkeit dieser Feststellung im Rahmen der Tatsachenrüge und Beweisrüge vom Berufungswerber ausdrücklich bekämpft wurde.« Einordnung: Keine Mitteilung nötig, wenn die Berufung die Feststellung ausdrücklich bekämpft: Der Berufungsgegner war dann zur Rüge in der Berufungsbeantwortung gehalten; modelliert in `mitteilungNachRechtsprechung` (Eingabe `zuRuegenGehalten`).
@@ -69,7 +69,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 473a (15 
 * § 473a, OGH **RS0115460** (`ECLI:AT:OGH0002:2001:RS0115460`, 1Ob124/01v; 9Ob63/04m; 5Ob112/04p; 2019-05-21): »Der Anwendungsbereich des § 468 Abs 2 iVm § 473a ZPO bezieht sich nicht auf Feststellungsmängel, sondern bloß auf primäre Verfahrensmängel und unrichtige Tatsachenfeststellungen.« Einordnung: Der Anwendungsbereich umfasst nur primäre Verfahrensmängel und unrichtige Tatsachenfeststellungen, nicht Feststellungsmängel; modelliert in `mitteilungNachRechtsprechung`.
 * § 473a, OGH **RS0130773** (`ECLI:AT:OGH0002:2016:RS0130773`, 3Ob7/16z; 2016-04-27): »Der Gesetzeswortlaut lässt erkennen, dass im Fokus der beiden Bestimmungen die vom Erstgericht ermittelte, bei richtiger rechtlicher Beurteilung für den in erster Instanz Obsiegenden nachteilige Tatsachengrundlage steht, auf deren Basis das Berufungsgericht die (allseitige) rechtliche Beurteilung vorzunehmen hat.« Einordnung: Im Mittelpunkt stehen die vom Erstgericht ermittelten, dem Obsiegenden bei richtiger rechtlicher Beurteilung nachteiligen Tatsachen; als Auslegung des Anwendungsbereichs, nicht eigens modelliert.
 * § 473a, OGH **RS0111841** (`ECLI:AT:OGH0002:1999:RS0111841`, 8Ob261/98k; 10Ob268/99f; 9Ob344/00d; 2016-04-27): »Sinn dieser Bestimmung ist es, dem Berufungsgegner die Möglichkeit zu geben, Feststellungen in einem für ihn günstigen Urteil zu bekämpfen.« Einordnung: Sinn der Bestimmung ist es, dem Berufungsgegner die Bekämpfung von Feststellungen in einem für ihn günstigen Urteil zu ermöglichen, auch von solchen, die das Berufungsgericht nicht mehr prüft; im Wortlaut der Mitteilungspflicht berücksichtigt (alle Feststellungen, die das Erkenntnis trägt), nicht eigens modelliert.
-* § 473a, OGH **RSP0000069** (`ECLI:AT:LG00199:2007:RSP0000069`, 21R230/07t; 2007-10-04): »Bezieht sich der Berufungswerber im Rechtsmittel ausdrücklich auf eine "überschießende Feststellung", d.h. auf entsprechend reduzierte Feststellungen des Erstgerichtes, dann ist der Berufungsgegner gehalten, zu seinen Lasten vorgefallene Verfahrensfehler (so z.B. im Zusammenhang mit den §§ 182, 182a ZPO) schon mit der Berufungsbeantwortung zu rügen.« Einordnung: Zweite Instanz (Rechtssatz RSP…): Bei ausdrücklicher Bezugnahme auf eine ‚überschießende Feststellung‘ ist der Berufungsgegner gehalten, zu seinen Lasten vorgefallene Verfahrensfehler schon in der Beantwortung zu rügen; in `Berufungsbeantwortung468.ruegepflichtNachRechtsprechung` für Verfahrensmängel enthalten.
+* § 473a, LG St. Pölten **RSP0000069** (`ECLI:AT:LG00199:2007:RSP0000069`, 21R230/07t; 2007-10-04): »Bezieht sich der Berufungswerber im Rechtsmittel ausdrücklich auf eine "überschießende Feststellung", d.h. auf entsprechend reduzierte Feststellungen des Erstgerichtes, dann ist der Berufungsgegner gehalten, zu seinen Lasten vorgefallene Verfahrensfehler (so z.B. im Zusammenhang mit den §§ 182, 182a ZPO) schon mit der Berufungsbeantwortung zu rügen.« Einordnung: Zweite Instanz (Landesgericht St. Pölten, Rechtssatz RSP…): Bei ausdrücklicher Bezugnahme auf eine ‚überschießende Feststellung‘ ist der Berufungsgegner gehalten, zu seinen Lasten vorgefallene Verfahrensfehler schon in der Beantwortung zu rügen; in `Berufungsbeantwortung468.ruegepflichtNachRechtsprechung` für Verfahrensmängel enthalten.
 * § 473a, OGH **RS0111366** (`ECLI:AT:OGH0002:1998:RS0111366`, 2Ob322/98m; 8ObA30/02y; 7Ob30/02s; 2006-10-19): »§ 473a ZPO betrifft seinem klaren Wortlaut nach Feststellungen, die das Berufungsgericht nach eigener Beweisaufnahme gemäß § 488 ZPO selbst getroffen hat, nicht.« Einordnung: § 473a betrifft nicht Feststellungen, die das Berufungsgericht nach eigener Beweisaufnahme (§ 488) selbst getroffen hat; modelliert in `mitteilungNachRechtsprechung`.
 * § 473a, OGH **RS0115672** (`ECLI:AT:OGH0002:2001:RS0115672`, 1Ob157/01x; 5Ob112/04p; 2004-12-21): »Hat sich der Berufungswerber auf fehlende Feststellungen des Erstgerichts nicht bezogen, so war auch der Berufungsgegner nach dem zweiten Satz des § 473a Abs 1 ZPO nicht gehalten, den Mangel solcher Feststellungen und die unterbliebene Erörterung des geltend gemachten Rechtsgrundes des Anerkenntnisses durch das Erstgericht zu rügen.« Einordnung: Hat sich der Berufungswerber auf fehlende Feststellungen nicht bezogen, war der Berufungsgegner nicht gehalten, den Mangel solcher Feststellungen zu rügen; modelliert in `mitteilungNachRechtsprechung` (Feststellungsmangel).
 * § 474, OGH **RS0109506** (`ECLI:AT:OGH0002:1998:RS0109506`, 4Ob73/98h; 4Ob91/98f; 4Ob121/98t; 2026-09-29): »Fehlt einem fristgebundenen Schriftsatz ein Inhaltserfordernis im Sinn des § 84 Abs 3 ZPO, dann ist - auch im Verfahren außer Streitsachen - ein Verbesserungsverfahren einzuleiten; das gilt nach § 474 Abs 2 Satz 2 ZPO auch für das Fehlen des Rechtsmittelantrages.« Einordnung: Auch das Fehlen des Rechtsmittelantrags löst nach Abs 2 Satz 2 ein Verbesserungsverfahren aus; modelliert in `verbesserungsfaehig`.
@@ -77,12 +77,12 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 473a (15 
 * § 474, OGH **RS0036173** (`ECLI:AT:OGH0002:1985:RS0036173`, 4Ob521/85; 4Ob111/85; 1Ob545/86; 2026-04-21): »Wohl lassen die §§ 84, 474 Abs 2 und 495 ZPO idF der ZVN 1983 auch eine Verbesserung einer Berufungsschrift zu, in der vorgeschriebenes Vorbringen fehlt.« Einordnung: Inhaltliche Mängel (sachlich unrichtige oder unschlüssige Ausführungen) sind nicht verbesserungsfähig, wohl aber fehlendes vorgeschriebenes Vorbringen; modelliert in `verbesserungsfaehig`.
 * § 474, OGH **RS0109503** (`ECLI:AT:OGH0002:1998:RS0109503`, 4Ob106/98m; 6Ob113/99g; 7Ob223/99s; 2025-06-26): »Stellt der Rechtsmittelwerber keinen Antrag nach § 14a Abs 1 und 2 AußStrG, sondern bringt er einen "außerordentlichen" Revisionsrekurs ein, so hat das Erstgericht das Rechtsmittel (sofort) dem Gericht zweiter Instanz vorzulegen (4 Ob 73/98h).« Einordnung: Betrifft den außerordentlichen Revisionsrekurs im Außerstreitverfahren; nicht modelliert.
 * § 474, OGH **RS0041842** (`ECLI:AT:OGH0002:1949:RS0041842`, 1Ob392/49; 3Ob335/55; 7Ob96/56; 2024-06-26): »Die sachliche Erledigung einer verspäteten oder nach ausdrücklichem Verzicht erhobenen Berufung durch das Berufungsgericht begründet Nichtigkeit, die mit dem Revisionsgrund des § 503 Z 1 ZPO geltend gemacht werden kann.« Einordnung: Siehe § 472: Sachliche Erledigung einer verspäteten oder nach Verzicht erhobenen Berufung begründet Nichtigkeit; in `Berufungsbeantwortung468.nichtigkeitBeiSachentscheidung` modelliert.
-* § 474, OGH **RI0100140** (`ECLI:AT:OLG0819:2023:RI0100140`, 23Rs5/23s; 13Ra30/23v; 2023-11-28): »Die gesetzmäßige (auch sog: rechtsprechungskonforme) Ausführung des Berufungsgrunds der unrichtigen Tatsachenfeststellung aufgrund unrichtiger Beweiswürdigung erfordert es nicht nur deutlich zu machen, welche konkrete Tatsachenfeststellung (dh welche Sätze/welcher Satz) des Urteils der Berufungswerber bekämpft und „ersetzt wissen will“, sondern es muss auch hinreichend klar werden, welche Feststellungen er statt dieser im Detail zu treffen wünscht.« Einordnung: Zweite Instanz (Rechtssatz RI…): Anforderungen an die Beweisrüge; gehört zu § 467, nicht modelliert.
+* § 474, OLG Innsbruck **RI0100140** (`ECLI:AT:OLG0819:2023:RI0100140`, 23Rs5/23s; 13Ra30/23v; 2023-11-28): »Die gesetzmäßige (auch sog: rechtsprechungskonforme) Ausführung des Berufungsgrunds der unrichtigen Tatsachenfeststellung aufgrund unrichtiger Beweiswürdigung erfordert es nicht nur deutlich zu machen, welche konkrete Tatsachenfeststellung (dh welche Sätze/welcher Satz) des Urteils der Berufungswerber bekämpft und „ersetzt wissen will“, sondern es muss auch hinreichend klar werden, welche Feststellungen er statt dieser im Detail zu treffen wünscht.« Einordnung: Zweite Instanz (Rechtssatz RI…): Anforderungen an die Beweisrüge; gehört zu § 467, nicht modelliert.
 * § 474, OGH **RS0041882** (`ECLI:AT:OGH0002:1993:RS0041882`, 8Ob599/92; 3Ob2414/96p; 3Ob108/98y; 2022-11-22): »Auch für Wiederaufnahmsklagen gilt - in Abkehr von SZ 44/145 ua - der allgemeine Grundsatz (§ 474 Abs 1 ZPO), dass das angerufene unzuständige Gericht das in Form einer Klage zuführende Rechtsmittel im weiteren Sinn (=Wiederaufnahmsklage) nicht zurückweisen darf, sondern an das zuständige Gericht amtswegig überweisen muss (so Fasching nunmehr in LuHB 2.Auflage Rz 2076).« Einordnung: Das unzuständige Gericht muss die Wiederaufnahmsklage amtswegig überweisen, nicht zurückweisen; modelliert in `ueberweisungStattZurueckweisung`.
 * § 474, OGH **RS0041886** (`ECLI:AT:OGH0002:1971:RS0041886`, 3Ob139/71; 6Ob190/16h; 2017-01-30): »Die Berufung ist ungeachtet der verba legalia nicht "zu verwerfen", sondern zurückzuweisen.« Einordnung: Die Berufung ist trotz des Wortlauts nicht zu ‚verwerfen‘, sondern zurückzuweisen; siehe Spannungen, modelliert in `berufungZurueckzuweisen474`.
 * § 474, OGH **RS0041826** (`ECLI:AT:OGH0002:1923:RS0041826`, 1Ob407/23; 7Ob111/72; 3Ob17/72; 2011-12-13): »Zurückweisung einer nicht gesetzmäßig (Bekämpfung der Beweiswürdigung, Wiederholung der Berufungsausführungen) ausgeführten Revision.« Einordnung: Zurückweisung einer nicht gesetzmäßig ausgeführten Revision; Revisionsrecht, nicht modelliert.
 * § 474, OGH **RS0124933** (`ECLI:AT:OGH0002:2009:RS0124933`, 2Ob232/08v; 2009-06-25): »In einem Bescheinigungsverfahren über einen behaupteten Mangel der Zustellung einer Aufkündigung ist der kündigenden Partei bei sonstiger Verletzung ihres rechtlichen Gehörs die Möglichkeit zu gewähren, sich zu den Erhebungsergebnissen zu äußern.« Einordnung: Parteiengehör zu Erhebungsergebnissen im Bescheinigungsverfahren über eine behauptete Zustellmängel bei einer Aufkündigung; Sonderfall, nicht modelliert.
-* § 475, OGH **RI0100188** (`ECLI:AT:OLG0819:2023:RI0100188`, 3R89/23x; 2023-10-10): »§ 475 Abs 2 ZPO kann – auch im Rekursverfahren – analog auf alle Fälle angewendet werden, die ein Rechtsschutzbegehren im weiteren Sinn betreffen, wie zum Beispiel einen Verfahrenshilfeantrag.« Einordnung: Zweite Instanz (Rechtssatz RI…): Abs 2 ist analog auf Rechtsschutzbegehren im weiteren Sinn anwendbar, etwa einen Verfahrenshilfeantrag; als Analogie genannt, nicht modelliert.
+* § 475, OLG Innsbruck **RI0100188** (`ECLI:AT:OLG0819:2023:RI0100188`, 3R89/23x; 2023-10-10): »§ 475 Abs 2 ZPO kann – auch im Rekursverfahren – analog auf alle Fälle angewendet werden, die ein Rechtsschutzbegehren im weiteren Sinn betreffen, wie zum Beispiel einen Verfahrenshilfeantrag.« Einordnung: Zweite Instanz (Rechtssatz RI…): Abs 2 ist analog auf Rechtsschutzbegehren im weiteren Sinn anwendbar, etwa einen Verfahrenshilfeantrag; als Analogie genannt, nicht modelliert.
 * § 475, OGH **RS0041890** (`ECLI:AT:OGH0002:1985:RS0041890`, 6Ob521/85; 2Ob533/88; 2Ob560/90; 2022-12-21): »Die Regelung nach § 40a JN macht allgemein deutlich, dass in der Überweisung einer Rechtssache vom streitigen in das außerstreitige Verfahren, wie das in § 235 AußStrG speziell festgelegt ist, ein zweiaktiger Vorgang liegt.« Einordnung: Die Überweisung vom streitigen ins außerstreitige Verfahren ist ein zweiaktiger Vorgang und analog anfechtbar; nicht modelliert.
 * § 475, OGH **RS0040144** (`ECLI:AT:OGH0002:1974:RS0040144`, 4Ob59/74; 1Ob745/78; 6Ob506/81; 1981-05-20): »Ein Antrag auf Überweisung der Sache ist auch im arbeitsgerichtlichen Berufungsverfahren unzulässig.« Einordnung: Ein Antrag auf Überweisung ist auch im arbeitsgerichtlichen Berufungsverfahren unzulässig; ASGG-Sonderfall, nicht modelliert.
 * § 477, OGH **RS0007416** (`ECLI:AT:OGH0002:1975:RS0007416`, 1Ob23/75; 3Ob673/80; 6Ob823/83; 2026-10-28): »Die Überprüfung einer unterinstanzlichen Entscheidung hat nur im Rahmen der Anfechtung stattzufinden.« Einordnung: Die Überprüfung hat nur im Rahmen der Anfechtung stattzufinden; eine Nichtigkeit ohne Einfluss auf die angefochtene Entscheidung wird nicht von Amts wegen wahrgenommen; nicht modelliert.
@@ -94,7 +94,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 473a (15 
 * § 477, OGH **RS0097225** (`ECLI:AT:OGH0002:1996:RS0097225`, 5Ob2008/96x; 3Ob102/98s; 6Ob236/98v; 2026-09-29): »§ 402 Abs 1 EO nimmt nur Sachentscheidungen, nicht jedoch Entscheidungen über Prozesshindernisse von der Unanfechtbarkeit bestätigender Beschlüsse aus.« Einordnung: Betrifft den Rechtsmittelausschluss im Provisorialverfahren (§ 402 EO, § 528 Abs 2 Z 2 ZPO); nicht modelliert.
 * § 477, OGH **RS0121710** (`ECLI:AT:OGH0002:2006:RS0121710`, 3Ob250/06w; 6Ob246/07f; 5Ob187/07x (5Ob188/07v); 2026-09-17): »§ 57 Z 1 AußStrG entspricht im Wesentlichen § 477 Abs 1 Z 9 ZPO.« Einordnung: § 57 Z 1 AußStrG entspricht im Wesentlichen § 477 Abs 1 Z 9 ZPO; Verweis auf das Außerstreitverfahren, nicht modelliert.
 * § 477, OGH **RS0041933** (`ECLI:AT:OGH0002:1970:RS0041933`, 1Ob116/70; 7Ob28/73; Okt15/76; 2026-08-25): »Ablehnung nach Schluss der Verhandlung und nach Urteilsfällung zulässig (mit Kontravotum).« Einordnung: Die Ablehnung eines Richters ist nach Schluss der Verhandlung und nach Urteilsfällung zulässig; zu Z 1, nicht modelliert.
-* § 477, OGH **RS0040259** (`ECLI:AT:OGH0002:1987:RS0040259`, 10ObS19/87; 9ObS25/87; 10ObS87/88; 2026-07-14): »Der in einer unrichtigen Besetzung des Berufungsgerichtes gelegene Nichtigkeitsgrund des § 477 Abs 1 Z 2 ZPO kann nur dann als geheilt angesehen werden, wenn eine mündliche Berufungsverhandlung anberaumt worden ist.« Einordnung: Die unrichtige Besetzung des Berufungsgerichts (Z 2) gilt nur als geheilt, wenn eine mündliche Berufungsverhandlung anberaumt wurde; modelliert in `besetzungsmangelGeheilt`.
+* § 477, OGH **RS0040259** (`ECLI:AT:OGH0002:1987:RS0040259`, 10ObS19/87; 9ObS25/87; 10ObS87/88; 2026-07-14): »Der in einer unrichtigen Besetzung des Berufungsgerichtes gelegene Nichtigkeitsgrund des § 477 Abs 1 Z 2 ZPO kann nur dann als geheilt angesehen werden, wenn eine mündliche Berufungsverhandlung anberaumt worden ist.« Einordnung: Die unrichtige Besetzung des Berufungsgerichts (Z 2) gilt nur als geheilt, wenn eine mündliche Berufungsverhandlung anberaumt wurde (notwendige Bedingung: ohne Verhandlung ausgeschlossen, mit Verhandlung allein keine Heilung); der Rechtssatz stammt aus Sozialrechtssachen (Normen ASGG § 37, ZPO § 260), die Reichweite für das allgemeine Verfahren ist nicht geprüft; modelliert in `besetzungsmangelGeheilt`.
 * § 478, OGH **RS0110979** (`ECLI:AT:OGH0002:1998:RS0110979`, 8ObA2344/96f; 9Ob378/97x; 7Ob126/98z; 2025-07-03): »Wird die beklagte Kapitalgesellschaft während eines anhängigen Prozesses gelöscht, ist das Verfahren auf Begehren des Klägers fortzusetzen.« Einordnung: Betrifft die Löschung einer beklagten Kapitalgesellschaft im anhängigen Prozess; Sonderfall, nicht modelliert.
 * § 478, OGH **RS0041890** (`ECLI:AT:OGH0002:1985:RS0041890`, 6Ob521/85; 2Ob533/88; 2Ob560/90; 2022-12-21): »Die Regelung nach § 40a JN macht allgemein deutlich, dass in der Überweisung einer Rechtssache vom streitigen in das außerstreitige Verfahren, wie das in § 235 AußStrG speziell festgelegt ist, ein zweiaktiger Vorgang liegt.« Einordnung: Siehe § 475; nicht modelliert.
 * § 478, OGH **RS0041916** (`ECLI:AT:OGH0002:1977:RS0041916`, 5Ob19/77; 5Ob13/77; 9ObA2300/96t; 2007-07-13): »Wird von einem Rechtsmittelgericht in amtswegiger Wahrnehmung einer der angefochtenen Entscheidung oder dem ihm vorangegangenen Verfahren anhaftenden Nichtigkeit aus diesem Grunde die angefochtene Entscheidung als nichtig aufgehoben, dann ist es dem Rechtsmittelgericht verwehrt, schon in diesem Verfahrensstadium zur materiellrechtlichen Beurteilung der Sache in irgend einer Weise Stellung zu beziehen und etwa gar Weisungen zu erteilen, weil mit der Beseitigung der nichtigen Entscheidung die funktionelle Zuständigkeit des Rechtsmittelgerichtes erschöpft ist und das Gericht unterer Instanz seine - nun neuerdings erstmalige - Sachentscheidung frei von Rechtsweisungen zu treffen hat.« Einordnung: Hebt das Rechtsmittelgericht die Entscheidung wegen Nichtigkeit auf, darf es zur materiellrechtlichen Beurteilung nicht Stellung nehmen und keine Weisungen erteilen; modelliert in `rechtsweisungBeiNichtigkeit`.
@@ -137,30 +137,33 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 473a (15 
 * **‚Den Umständen angemessen‘ (§ 473a Abs 2):** Die Frist darf vier Wochen nicht überschreiten und muss den Umständen des Falles angemessen sein; das Modell prüft die Höchstdauer (28 Tage) als Tatsache und die Angemessenheit als Wertung der Eingabe (`mitteilungsfristZulaessig`).
 * **Gleichzeitigkeit der Fristbestimmung (§ 473a Abs 2):** Die Frist ist ‚gleichzeitig mit der Mitteilung‘ zu bestimmen; was bei einer späteren Bestimmung gilt, sagt der Text nicht, das Modell regelt es nicht.
 * **‚Sinngemäß‘ Berufungsbeantwortung (§ 473a Abs 3 Satz 2):** ‚Im übrigen sind die Bestimmungen über die Berufungsbeantwortung anzuwenden‘ ist ohne ‚sinngemäß‘ formuliert; welche Bestimmungen im Einzelnen gelten (Frist, Unterschrift, Verständigung des Berufungswerbers), sagt der Text nicht; das Modell nimmt die Erfordernisse des § 468 Abs 3 (`schriftsatzNach473aErfuellt`) auf und lässt anderes aus.
-* **Zahl der Zurückweisungsfälle (§ 475 Abs 1):** Der Satz zählt sieben Fälle der unrichtigen Ablehnung auf (inländische Gerichtsbarkeit, sachliche und örtliche Zuständigkeit, Streitanhängigkeit, Rechtskraft, Rechtsweg); ob das Verhältnis der Fallgruppen zu § 475 Abs 3 abschließend ist, sagt der Text nicht.
+* **Zahl der Zurückweisungsfälle (§ 475 Abs 1):** Der Satz zählt sechs Fälle der unrichtigen Ablehnung oder Annahme auf (inländische Gerichtsbarkeit, sachliche und örtliche Zuständigkeit, Streitanhängigkeit, Rechtskraft, Rechtsweg); ob das Verhältnis der Fallgruppen zu § 475 Abs 3 abschließend ist, sagt der Text nicht.
 * **Verweis auf § 138 (§ 476 Abs 1):** Die neuerliche Verhandlung ist ‚im Sinne des § 138‘ einzuleiten; § 138 regelt das mündliche Vorführen der wesentlichen Ergebnisse der früheren Verhandlung nach einer Erstreckung. Das Modell führt nur, dass die neuerliche Verhandlung auf Grund des Verhandlungsprotokolls und der Akten durchzuführen ist, nicht die Einzelheiten von § 138.
 
 ## Befunde
 
 Das Modul `Berufungsmitteilung473a` bildet §§ 473a bis 478 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Mitteilung (`mitteilung473a_beispiele`, `mitteilung_wortlaut_und_rechtsprechung`, `darf_gruenden_beispiele`, `verfahrensmangel_beispiele`, `mitteilungsfrist473a_beispiele`, `schriftsatz473a_beispiele`, `einordnung473a_beispiele`, `mitteilungsbeschluss_beispiele`):** Die Mitteilung ist Voraussetzung, um die Entscheidung auf Feststellungen des Erstgerichts zu gründen, außer bei Zugeständnis, bereits erfolgter Rüge oder Rügeobliegenheit; nach der Rechtsprechung auch nicht bei Feststellungsmängeln und eigenen Feststellungen; die Frist darf 28 Tage nicht überschreiten.
+* **Mitteilung (`mitteilung473a_beispiele`, `mitteilung_wortlaut_und_rechtsprechung`, `mitteilung_rechtsprechung_ohne_erwaegung`, `darf_gruenden_notwendige_bedingung`, `darf_gruenden_beispiele`, `verfahrensmangel_beispiele`, `mitteilungsfrist473a_beispiele`, `schriftsatz473a_beispiele`, `einordnung473a_beispiele`, `mitteilungsbeschluss_beispiele`):** Die Mitteilung ist Voraussetzung, um die Entscheidung auf Feststellungen des Erstgerichts zu gründen, außer bei Zugeständnis, bereits erfolgter Rüge oder Rügeobliegenheit; nach der Rechtsprechung auch nicht bei Feststellungsmängeln und eigenen Feststellungen; die Frist darf 28 Tage nicht überschreiten. Ohne die Mitteilung darf die Entscheidung nicht auf die Feststellungen gegründet werden (‚nur dann‘, `ausgeschlossen`); mit ihr folgt daraus allein keine Befugnis.
 * **Mängel der Berufung (`folge474_beispiele`, `verbesserungsfaehig_beispiele`, `z4473a_beispiele`, `ueberweisung473a_beispiele`):** Fehlende Zuständigkeit führt zur Verweisung, Unzulässigkeit und Verspätung zur Zurückweisung, ein Mangel nach Z 3 erst nach fruchtlosem Verbesserungsauftrag; ist die Berufung nach Z 4 begründet, wird aufgehoben und zurückverwiesen (je nach Vollendung der Verhandlung).
-* **Folgen unrichtiger Zuständigkeitsannahmen (`auftrag475_beispiele`, `zurueckweisung475_beispiele`, `verhandlung476_beispiele`):** Das Erstgericht muss in der Hauptsache entscheiden oder verhandeln und entscheiden; Streitanhängigkeit und Rechtskraft führen zur Zurückweisung der Klage; Erklärungen bleiben wirksam, Nachholung ist möglich.
-* **Nichtigkeit (`nichtigkeit473a_beispiele`, `senat_statt_einzelrichter`, `genehmigung473a_beispiele`, `besetzungsmangel_geheilt_beispiele`, `teilrechtskraft_nur_nach_rechtssatz`, `aufhebung473a_beispiele`):** Jeder der neun Gründe löst die Aufhebung aus; Genehmigung der Prozessführung und ein Senat statt des Einzelrichters beseitigen Z 5 beziehungsweise Z 2.
-* **Folgen der Aufhebung (`folge478_beispiele`, `folge478_ausschluss`, `verweisung478_beispiele`, `weisung473a_beispiele`):** Zurückweisung der Klage und Zurückverweisung schließen einander aus; bei Z 1 und 2 kann die Sache an ein anderes Gericht verwiesen werden; Weisungen zur Sache sind ausgeschlossen.
+* **Folgen unrichtiger Zuständigkeitsannahmen (`auftrag475_beispiele`, `zurueckweisung475_beispiele`, `verhandlung476_beispiele`):** Das Erstgericht muss in der Hauptsache entscheiden oder verhandeln und entscheiden, wenn der Fall des § 471 Z 6 vorliegt und einer der sechs Fälle der unrichtigen Ablehnung oder Annahme feststeht (je eine eigene Wertung, `UnrichtigeAblehnung475`); Streitanhängigkeit und Rechtskraft führen zur Zurückweisung der Klage; Erklärungen bleiben wirksam, Nachholung ist möglich.
+* **Nichtigkeit (`nichtigkeit473a_beispiele`, `senat_statt_einzelrichter`, `genehmigung473a_beispiele`, `besetzungsmangel_geheilt_beispiele`, `besetzungsmangel_heilung_notwendige_bedingung`, `teilrechtskraft_nur_nach_rechtssatz`, `aufhebung473a_beispiele`):** Jeder der neun Gründe löst die Aufhebung aus; Genehmigung der Prozessführung und ein Senat statt des Einzelrichters beseitigen Z 5 beziehungsweise Z 2.
+* **Folgen der Aufhebung (`folge478_beispiele`, `folge478_ausschluss`, `verweisung478_beispiele`, `weisung473a_beispiele`):** Zurückweisung der Klage und Zurückverweisung schließen einander aus; bei Z 1 und 2 kann die Sache an ein anderes Gericht verwiesen werden; Weisungen zur Sache sind ausgeschlossen; ein nicht aufgegriffener Verweisungsvorschlag begründet nur dann keine Beschwer, wenn es eine bloße Anregung war und die Sache an das Erstgericht zurückverwiesen wird (RS0041943).
 
 **Annahmen:**
 
-* Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss).
+* Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). ‚Nur dann‘ nennt eine notwendige Bedingung: Ist sie verfehlt, ist das Ergebnis `ausgeschlossen`; ist sie erfüllt, folgt daraus allein nichts (‚nicht geregelt‘), so bei `darfAufFeststellungenGruenden` (§ 473a Abs 1 Satz 1) und `besetzungsmangelGeheilt` (RS0040259).
 * Die Frist des § 473a Abs 2 ist eine richterliche Handlungsfrist in Tagen und rechnet nach § 125 Abs 1 und § 126 Abs 2; ihr Beginn ist die Zustellung der Mitteilung.
 * ‚Erwägt‘ in § 473a Abs 1 ist eine Tatsache der Eingabe (das Berufungsgericht erwägt die Abänderung oder formelle Zurückweisung); ob es dazu ‚gründet‘, ist Eingabe `gruendetAufFeststellungen`.
 * Die Nichtigkeitsgründe des § 477 werden als Wertungen der Eingabe geführt (Rechtsfragen nach den Tatsachen); die Rechtsfolge der Aufhebung folgt aus jedem feststehenden Grund (`oder`).
 * Die Auswahl der Rechtssätze zu § 477 (10 von 525) ist ein Ausschnitt; die Nichtigkeitsgründe sind nicht anhand der Gesamtrechtsprechung ausgelegt.
+* RS0040259 (Heilung der unrichtigen Besetzung) stammt aus Sozialrechtssachen (ASGG § 37); dass er im allgemeinen Berufungsverfahren in gleicher Weise gilt, ist angenommen und nicht geprüft.
 
 ## Mutationstest
 
 `tools/mutiere.py` (-j 2): 111 Mutanten, 106 gültig, 102 getötet, 4 überlebt, 5 ungültig. Sätze ohne brechenden Mutanten (2 von 25): `verbesserungsfaehig_beispiele`, `folge478_ausschluss`. Definitionen ohne Killer (1): `mitteilungsfristEnde`. Die vier Überlebenden vertauschen die Argumente von `Wertung.oder` und `Wertung.und` (`klageZurueckzuweisen475`, `z9Nichtigkeit`, `einerDerGruendeVorliegt`) oder von `Bevollmaechtigte34.tagesfristEnde` (`mitteilungsfristEnde`; Ereignistag und Tage werden addiert); alle vier sind gleichwertig, weil die Verknüpfungen kommutativ sind und die Summe gleich bleibt. Der einzige gültige Mutant von `mitteilungsfristEnde` ist dieser gleichwertige, deshalb hat die Definition keinen Killer; ihr Ende prüft `mitteilungsfrist473a_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert, `ausWertung` gegen `befugnis` getauscht, bei Parametern mit Unterstrich der Parameter wirksam gemacht) und von einem Satz des Moduls gebrochen: `verweisungAnZustaendigesGericht` (`folge474_beispiele`), `verbesserungsfaehig` (`verbesserungsfaehig_beispiele`), `aufhebungWegenBestrittenerSaeumnis` (`z4473a_beispiele`), `auftragAnErstgerichtErteilt` und `anordnungenFuerZustaendigesGericht` (`auftrag475_beispiele`), `zurueckverweisungAnErstgericht` (`folge478_beispiele`, `folge478_ausschluss`). Damit sind auch die beiden Sätze ohne brechenden Mutanten gebunden.
+
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def darfAufFeststellungenGruenden --def besetzungsmangelGeheilt --def mitteilungNachRechtsprechung --def auftragAnErstgerichtErteilt --def eineUnrichtigeAblehnung --def beschwerWegenUnterlassenerVerweisung`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Richtung der ‚nur‘-Bedingungen, Prämisse ‚erwägt und gründet‘, sechs Einzelwertungen `UnrichtigeAblehnung475` und Prämisse der Z 6, Anregung gegen Rückverweisung): 32 Mutanten, 31 gültig, 29 getötet, 2 überlebt, 1 ungültig. Die zwei Überlebenden vertauschen die Argumente von `Wertung.oder` (`eineUnrichtigeAblehnung`) und `Wertung.und` (`auftragAnErstgerichtErteilt`): gleichwertig, weil beide kommutativ sind. Handmutanten für diese zwei Definitionen (alle gültig und getötet, sie brechen `auftrag475_beispiele`): letzter Zweig der Kette ausgelassen, erster Zweig durch den letzten ersetzt, `und` durch `oder`, Prämisse der Z 6 weggelassen.
 
 ## Nicht modelliert
 
@@ -193,12 +196,13 @@ def mitteilungNachWortlaut (erwaegtAbaenderungOderFormelleZurueckweisung gruende
   else if zugestandenNach266 || bereitsGeruegt || zuRuegenGehalten then .ausgeschlossen
   else .besteht
 
-/-- Die Mitteilungspflicht nach der Rechtsprechung: wie `mitteilungNachWortlaut`, aber nicht für Feststellungsmängel (OGH RS0115460, RS0115672: ‚ausgeschlossen‘) und nicht für Feststellungen, die das Berufungsgericht nach eigener Beweisaufnahme nach § 488 selbst getroffen hat (RS0111366: ‚ausgeschlossen‘); für die rechtliche Beurteilung regeln die Rechtssätze nichts (‚nicht geregelt‘). Eine ausdrückliche Bekämpfung der Feststellung durch den Berufungswerber löst die Rügeobliegenheit aus (RS0113473: Eingabe `zuRuegenGehalten`).
+/-- Die Mitteilungspflicht nach der Rechtsprechung: wie `mitteilungNachWortlaut`, aber nicht für Feststellungsmängel (OGH RS0115460, RS0115672: ‚ausgeschlossen‘) und nicht für Feststellungen, die das Berufungsgericht nach eigener Beweisaufnahme nach § 488 selbst getroffen hat (RS0111366: ‚ausgeschlossen‘); für die rechtliche Beurteilung regeln die Rechtssätze nichts (‚nicht geregelt‘). Die Rechtssätze engen die Pflicht des § 473a Abs 1 ein; sie setzen deshalb voraus, dass das Berufungsgericht die Abänderung oder formelle Zurückweisung erwägt und auf Feststellungen gründet (sonst ‚nicht geregelt‘, wie beim Wortlaut). Eine ausdrückliche Bekämpfung der Feststellung durch den Berufungswerber löst die Rügeobliegenheit aus (RS0113473: Eingabe `zuRuegenGehalten`, die Rügeobliegenheit nach § 468 Abs 2 Satz 2).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 473a Abs 1. -/
 def mitteilungNachRechtsprechung (erwaegtAbaenderungOderFormelleZurueckweisung gruendetAufFeststellungen : Bool)
     (gegenstand : Gegenstand468) (eigeneFeststellungNachBeweisaufnahme : Bool)
     (zugestandenNach266 bereitsGeruegt zuRuegenGehalten : Bool) : Ausgang :=
-  if eigeneFeststellungNachBeweisaufnahme then .ausgeschlossen
+  if !(erwaegtAbaenderungOderFormelleZurueckweisung && gruendetAufFeststellungen) then .nichtGeregelt
+  else if eigeneFeststellungNachBeweisaufnahme then .ausgeschlossen
   else match gegenstand with
     | .feststellungsmangel => .ausgeschlossen
     | .rechtlicheBeurteilung => .nichtGeregelt
@@ -207,11 +211,11 @@ def mitteilungNachRechtsprechung (erwaegtAbaenderungOderFormelleZurueckweisung g
     | .verfahrensmangel =>
         mitteilungNachWortlaut erwaegtAbaenderungOderFormelleZurueckweisung gruendetAufFeststellungen zugestandenNach266 bereitsGeruegt zuRuegenGehalten
 
-/-- **§ 473a Abs 1 Satz 1 (Rechtsfolge):** Darf das Berufungsgericht die Entscheidung auf Feststellungen des Erstgerichts gründen? Ist die Mitteilung erforderlich (`erforderlich = besteht`), darf es nur, wenn die Mitteilung erfolgt ist (`besteht`), sonst nicht (`ausgeschlossen`); entfällt sie (`ausgeschlossen`) oder ist die Regel nicht anwendbar (‚nicht geregelt‘), regelt § 473a die Befugnis nicht (‚nicht geregelt‘); ist die Erforderlichkeit offen, bleibt es offen.
+/-- **§ 473a Abs 1 Satz 1 (Rechtsfolge):** Darf das Berufungsgericht die Entscheidung auf Feststellungen des Erstgerichts gründen? Der Text sagt, es dürfe dies ‚nur dann‘, wenn es die Mitteilung zuvor gemacht hat: Die Mitteilung ist eine notwendige, keine hinreichende Bedingung. Ist sie erforderlich (`erforderlich = besteht`) und nicht erfolgt, ist das Gründen `ausgeschlossen`; ist sie erfolgt, folgt daraus allein keine Befugnis, die Entscheidung auf die Feststellungen zu gründen (‚nicht geregelt‘: der Text sagt nicht, dass die Mitteilung genügt). Entfällt die Mitteilung (`ausgeschlossen`) oder ist die Regel nicht anwendbar (‚nicht geregelt‘), regelt § 473a die Befugnis nicht (‚nicht geregelt‘); ist die Erforderlichkeit offen, bleibt es offen.
     * @key p473a/abs1/satz1 -/
 def darfAufFeststellungenGruenden (erforderlich : Ausgang) (mitteilungErfolgt : Bool) : Ausgang :=
   match erforderlich with
-  | .besteht => if mitteilungErfolgt then .besteht else .ausgeschlossen
+  | .besteht => if mitteilungErfolgt then .nichtGeregelt else .ausgeschlossen
   | .offen => .offen
   | .ausgeschlossen => .nichtGeregelt
   | .nichtGeregelt => .nichtGeregelt
@@ -364,10 +368,32 @@ inductive Auftrag475 where
   | verhandlungUndUrteilsfaellung
   deriving DecidableEq, Repr
 
-/-- **§ 475 Abs 1 (Voraussetzung):** Hat im Falle des § 471 Z 6 das Erstgericht mit Unrecht das Fehlen der inländischen Gerichtsbarkeit oder der sachlichen oder örtlichen Zuständigkeit ausgesprochen, die Streitanhängigkeit ohne Grund angenommen, eine Entscheidung über den Klagsanspruch mit Unrecht wegen Rechtskraft oder wegen Unzulässigkeit des Rechtsweges abgelehnt, wird ihm vom Berufungsgericht aufgetragen, sich der Urteilsfällung zu unterziehen: `besteht`, wenn eine solche unrichtige Ablehnung feststeht (Wertung der Eingabe), `offen`, wenn offen, sonst ‚nicht geregelt‘.
+/-- Die sechs Fälle der unrichtigen Ablehnung oder Annahme des § 475 Abs 1, je als Wertung der Eingabe (ohne Voreinstellung); der Text nennt jeden Fall für sich, es gibt keine Sammelwertung. -/
+structure UnrichtigeAblehnung475 where
+  /-- Das Fehlen der inländischen Gerichtsbarkeit wurde mit Unrecht ausgesprochen. -/
+  gerichtsbarkeitMitUnrechtVerneint : Wertung
+  /-- Das Fehlen der sachlichen Zuständigkeit wurde mit Unrecht ausgesprochen. -/
+  sachlicheZustaendigkeitMitUnrechtVerneint : Wertung
+  /-- Das Fehlen der örtlichen Zuständigkeit wurde mit Unrecht ausgesprochen. -/
+  oertlicheZustaendigkeitMitUnrechtVerneint : Wertung
+  /-- Die Streitanhängigkeit wurde ohne Grund angenommen. -/
+  streitanhaengigkeitOhneGrundAngenommen : Wertung
+  /-- Die Entscheidung über den Klagsanspruch wurde mit Unrecht wegen bereits rechtskräftiger Entscheidung abgelehnt. -/
+  rechtskraftMitUnrechtAngenommen : Wertung
+  /-- Die Entscheidung über den Klagsanspruch wurde mit Unrecht wegen Unzulässigkeit des Rechtsweges abgelehnt. -/
+  rechtswegMitUnrechtVerneint : Wertung
+
+/-- Eine der sechs Ablehnungen oder Annahmen des § 475 Abs 1 ist mit Unrecht erfolgt (`oder`; ein feststehender Fall schlägt offene).
+    * Keine eigene Stelle; fasst die Fälle des § 475 Abs 1 zusammen. -/
+def eineUnrichtigeAblehnung (u : UnrichtigeAblehnung475) : Wertung :=
+  Wertung.oder u.gerichtsbarkeitMitUnrechtVerneint (Wertung.oder u.sachlicheZustaendigkeitMitUnrechtVerneint
+    (Wertung.oder u.oertlicheZustaendigkeitMitUnrechtVerneint (Wertung.oder u.streitanhaengigkeitOhneGrundAngenommen
+      (Wertung.oder u.rechtskraftMitUnrechtAngenommen u.rechtswegMitUnrechtVerneint))))
+
+/-- **§ 475 Abs 1 (Voraussetzung):** Hat im Falle des § 471 Z 6 das Erstgericht mit Unrecht das Fehlen der inländischen Gerichtsbarkeit oder der sachlichen oder örtlichen Zuständigkeit ausgesprochen, die Streitanhängigkeit ohne Grund angenommen, eine Entscheidung über den Klagsanspruch mit Unrecht wegen Rechtskraft oder wegen Unzulässigkeit des Rechtsweges abgelehnt, wird ihm vom Berufungsgericht aufgetragen, sich der Urteilsfällung zu unterziehen: `besteht`, wenn der Fall des § 471 Z 6 (`fallDesParagraph471Z6`) und eine der sechs unrichtigen Ablehnungen oder Annahmen feststehen (`und` zweier Wertungen), `offen`, wenn das offen ist, sonst ‚nicht geregelt‘. Ohne den Fall der Z 6 regelt Abs 1 nichts.
     * @key p475/abs1 -/
-def auftragAnErstgerichtErteilt (unrichtigAbgelehnt : Wertung) : Ausgang :=
-  Ausgang.ausWertung unrichtigAbgelehnt
+def auftragAnErstgerichtErteilt (fallDesParagraph471Z6 : Wertung) (u : UnrichtigeAblehnung475) : Ausgang :=
+  Ausgang.ausWertung (Wertung.und fallDesParagraph471Z6 (eineUnrichtigeAblehnung u))
 
 /-- **§ 475 Abs 1 (Art des Auftrags):** In der Hauptsache zu entscheiden ist aufzutragen, wenn die erstrichterliche Entscheidung nach durchgeführter Verhandlung zur Hauptsache erging; Verhandlung und Urteilsfällung, wenn sie auf Grund abgesonderter Verhandlung über die Zuständigkeit, Streitanhängigkeit, Rechtskraft oder den Rechtsweg und vor Abschluss der Verhandlung zur Hauptsache erging.
     * @key p475/abs1 -/
@@ -495,10 +521,10 @@ inductive Aufhebung477 where
 def umfangDerAufhebung (grundErgreiftVorangegangenesVerfahren : Bool) : Aufhebung477 :=
   if grundErgreiftVorangegangenesVerfahren then .urteilUndVerfahren else .nurUrteil
 
-/-- Die unrichtige Besetzung des Berufungsgerichts (Z 2) gilt nur dann als geheilt, wenn eine mündliche Berufungsverhandlung anberaumt wurde (OGH RS0040259): `besteht` die Heilung dann, sonst ‚nicht geregelt‘ (der Rechtssatz sagt nichts über andere Heilungsarten).
+/-- Die unrichtige Besetzung des Berufungsgerichts (Z 2) kann nur dann als geheilt angesehen werden, wenn eine mündliche Berufungsverhandlung anberaumt worden ist (OGH RS0040259): Das ist eine notwendige Bedingung. Ohne anberaumte Verhandlung ist die Heilung `ausgeschlossen`; ist eine anberaumt, folgt daraus allein keine Heilung (‚nicht geregelt‘, der Rechtssatz sagt nicht, wann sie dann eintritt). Annahme: RS0040259 (Normen ASGG § 37, ZPO § 260, ZPO § 477 Abs 1 Z 2) stammt aus Sozialrechtssachen; dass er für das allgemeine Berufungsverfahren in gleicher Weise gilt, ist hier angenommen und nicht geprüft.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 477 Abs 1 Z 2. -/
 def besetzungsmangelGeheilt (muendlicheBerufungsverhandlungAnberaumt : Bool) : Ausgang :=
-  if muendlicheBerufungsverhandlungAnberaumt then .besteht else .nichtGeregelt
+  if muendlicheBerufungsverhandlungAnberaumt then .nichtGeregelt else .ausgeschlossen
 
 /-- Ein Verstoß gegen die Teilrechtskraft im Sinn des § 466 begründet einen ungeschriebenen Nichtigkeitsgrund nach § 477 (OGH RS0107779): `besteht` bei einem Verstoß, sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 477. -/
@@ -528,10 +554,10 @@ def zurueckverweisungAnErstgericht (weitereVerhandlungNoetig : Wertung) : Ausgan
 def verweisungAnAnderesGericht (grundIstZ1OderZ2 : Bool) : Ausgang :=
   if grundIstZ1OderZ2 then .besteht else .nichtGeregelt
 
-/-- Greift das Rechtsmittelgericht eine bloße Anregung, die Sache nach Abs 3 an ein anderes Gericht zu verweisen, nicht auf, wird kein Anspruch verletzt, es fehlt die formelle Beschwer (OGH RS0041943): `ausgeschlossen` (kein Rechtsmittel), wenn es nur eine Anregung war; sonst ‚nicht geregelt‘.
+/-- Greift das Gericht zweiter Instanz einen als bloße Anregung zu wertenden Antrag, die Sache nach Abs 3 an ein anderes Gericht zu verweisen, nicht auf und verfügt es die als gesetzlicher Regelfall vorgesehene Rückverweisung an das Prozessgericht erster Instanz, wird kein Anspruch verletzt, es fehlt die formelle Beschwer (OGH RS0041943): `ausgeschlossen` (kein Rechtsmittel), wenn beides zutrifft (bloße Anregung und Rückverweisung an das Erstgericht); sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 478 Abs 3. -/
-def beschwerWegenUnterlassenerVerweisung (nurAnregung : Bool) : Ausgang :=
-  if nurAnregung then .ausgeschlossen else .nichtGeregelt
+def beschwerWegenUnterlassenerVerweisung (nurAnregung rueckverweisungAnErstgericht : Bool) : Ausgang :=
+  if nurAnregung && rueckverweisungAnErstgericht then .ausgeschlossen else .nichtGeregelt
 
 /-- Hebt das Rechtsmittelgericht die Entscheidung wegen Nichtigkeit auf, darf es zur materiellrechtlichen Beurteilung nicht Stellung nehmen und keine Weisungen erteilen (OGH RS0041916): `ausgeschlossen`, wenn die Aufhebung auf Nichtigkeit beruht; sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 478. -/
@@ -558,8 +584,21 @@ theorem mitteilung_wortlaut_und_rechtsprechung :
     mitteilungNachRechtsprechung true true .verfahrensmangel false false false true = .ausgeschlossen ∧
     mitteilungNachRechtsprechung true true .rechtlicheBeurteilung false false false false = .nichtGeregelt := by decide
 
+/-- Ohne Erwägung der Abänderung oder formellen Zurückweisung (oder ohne Gründen auf Feststellungen) regelt § 473a nichts: Auch die Rechtsprechung gibt dann ‚nicht geregelt‘, nicht ‚ausgeschlossen‘ (Feststellungsmangel, eigene Feststellung). -/
+theorem mitteilung_rechtsprechung_ohne_erwaegung :
+    mitteilungNachRechtsprechung false true .feststellungsmangel false false false false = .nichtGeregelt ∧
+    mitteilungNachRechtsprechung true false .feststellungsmangel false false false false = .nichtGeregelt ∧
+    mitteilungNachRechtsprechung false true .tatsachenfeststellung true false false false = .nichtGeregelt ∧
+    mitteilungNachRechtsprechung true true .feststellungsmangel false false false false = .ausgeschlossen := by decide
+
+/-- ‚Nur dann‘ nennt eine notwendige Bedingung: Fehlt die erforderliche Mitteilung, darf die Entscheidung nicht auf die Feststellungen gegründet werden (`ausgeschlossen`); ist sie erfolgt, ist daraus allein keine Befugnis abzuleiten (‚nicht geregelt‘), insbesondere nicht `besteht`. -/
+theorem darf_gruenden_notwendige_bedingung (erfolgt : Bool) :
+    darfAufFeststellungenGruenden .besteht false = .ausgeschlossen ∧
+    darfAufFeststellungenGruenden .besteht erfolgt ≠ .besteht := by
+  cases erfolgt <;> simp [darfAufFeststellungenGruenden]
+
 theorem darf_gruenden_beispiele :
-    darfAufFeststellungenGruenden .besteht true = .besteht ∧ darfAufFeststellungenGruenden .besteht false = .ausgeschlossen ∧
+    darfAufFeststellungenGruenden .besteht true = .nichtGeregelt ∧ darfAufFeststellungenGruenden .besteht false = .ausgeschlossen ∧
     darfAufFeststellungenGruenden .ausgeschlossen false = .nichtGeregelt ∧ darfAufFeststellungenGruenden .nichtGeregelt true = .nichtGeregelt ∧
     darfAufFeststellungenGruenden .offen true = .offen := by decide
 
@@ -606,8 +645,20 @@ theorem z4473a_beispiele :
 theorem ueberweisung473a_beispiele :
     ueberweisungStattZurueckweisung true = .besteht ∧ ueberweisungStattZurueckweisung false = .nichtGeregelt := by decide
 
+def keineAblehnung : UnrichtigeAblehnung475 := ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩
+
 theorem auftrag475_beispiele :
-    auftragAnErstgerichtErteilt .ja = .besteht ∧ auftragAnErstgerichtErteilt .nein = .nichtGeregelt ∧ auftragAnErstgerichtErteilt .offen = .offen ∧
+    auftragAnErstgerichtErteilt .ja { keineAblehnung with gerichtsbarkeitMitUnrechtVerneint := .ja } = .besteht ∧
+    auftragAnErstgerichtErteilt .ja { keineAblehnung with sachlicheZustaendigkeitMitUnrechtVerneint := .ja } = .besteht ∧
+    auftragAnErstgerichtErteilt .ja { keineAblehnung with oertlicheZustaendigkeitMitUnrechtVerneint := .ja } = .besteht ∧
+    auftragAnErstgerichtErteilt .ja { keineAblehnung with streitanhaengigkeitOhneGrundAngenommen := .ja } = .besteht ∧
+    auftragAnErstgerichtErteilt .ja { keineAblehnung with rechtskraftMitUnrechtAngenommen := .ja } = .besteht ∧
+    auftragAnErstgerichtErteilt .ja { keineAblehnung with rechtswegMitUnrechtVerneint := .ja } = .besteht ∧
+    auftragAnErstgerichtErteilt .ja keineAblehnung = .nichtGeregelt ∧
+    auftragAnErstgerichtErteilt .ja { keineAblehnung with rechtswegMitUnrechtVerneint := .offen } = .offen ∧
+    auftragAnErstgerichtErteilt .offen { keineAblehnung with rechtswegMitUnrechtVerneint := .ja } = .offen ∧
+    auftragAnErstgerichtErteilt .nein { keineAblehnung with rechtswegMitUnrechtVerneint := .ja } = .nichtGeregelt ∧
+    auftragAnErstgerichtErteilt .nein { keineAblehnung with gerichtsbarkeitMitUnrechtVerneint := .ja } = .nichtGeregelt ∧
     artDesAuftrags true = .urteilsfaellungInDerHauptsache ∧ artDesAuftrags false = .verhandlungUndUrteilsfaellung ∧
     anordnungenFuerZustaendigesGericht .ja = .besteht ∧ anordnungenFuerZustaendigesGericht .nein = .nichtGeregelt ∧
     anordnungenFuerZustaendigesGericht .offen = .offen := by decide
@@ -658,7 +709,12 @@ theorem genehmigung473a_beispiele :
     prozessfuehrungGenehmigt keinGrund = .nein := by decide
 
 theorem besetzungsmangel_geheilt_beispiele :
-    besetzungsmangelGeheilt true = .besteht ∧ besetzungsmangelGeheilt false = .nichtGeregelt := by decide
+    besetzungsmangelGeheilt true = .nichtGeregelt ∧ besetzungsmangelGeheilt false = .ausgeschlossen := by decide
+
+/-- ‚Nur dann‘ (RS0040259): Eine Heilung der unrichtigen Besetzung ist nie `besteht` aus der anberaumten Verhandlung allein, und ohne Verhandlung nie möglich. -/
+theorem besetzungsmangel_heilung_notwendige_bedingung (b : Bool) :
+    besetzungsmangelGeheilt b ≠ .besteht ∧ (besetzungsmangelGeheilt b = .ausgeschlossen ↔ b = false) := by
+  cases b <;> simp [besetzungsmangelGeheilt]
 
 /-- Ein Verstoß gegen die Teilrechtskraft ist im Wortlaut der Z 1 bis 9 nicht genannt (`nichtigkeitVorliegt` liefert ‚nicht geregelt‘), nach OGH RS0107779 aber ein Nichtigkeitsgrund. -/
 theorem teilrechtskraft_nur_nach_rechtssatz :
@@ -684,7 +740,8 @@ theorem folge478_ausschluss (z : Bool) :
 
 theorem verweisung478_beispiele :
     verweisungAnAnderesGericht true = .besteht ∧ verweisungAnAnderesGericht false = .nichtGeregelt ∧
-    beschwerWegenUnterlassenerVerweisung true = .ausgeschlossen ∧ beschwerWegenUnterlassenerVerweisung false = .nichtGeregelt := by decide
+    beschwerWegenUnterlassenerVerweisung true true = .ausgeschlossen ∧ beschwerWegenUnterlassenerVerweisung false true = .nichtGeregelt ∧
+    beschwerWegenUnterlassenerVerweisung true false = .nichtGeregelt ∧ beschwerWegenUnterlassenerVerweisung false false = .nichtGeregelt := by decide
 
 theorem weisung473a_beispiele :
     rechtsweisungBeiNichtigkeit true = .ausgeschlossen ∧ rechtsweisungBeiNichtigkeit false = .nichtGeregelt := by decide

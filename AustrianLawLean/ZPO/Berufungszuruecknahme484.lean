@@ -47,10 +47,10 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 483a (8 T
 * § 483a, OGH **RS0042004** (`ECLI:AT:OGH0002:1991:RS0042004`, 1Ob553/91; 6Ob216/00h; 2Ob179/02s; 2013-11-21): »Aus § 483 a Abs 1 ZPO ergibt sich, dass im Scheidungsverfahren und Aufhebungsverfahren auch die Partei, die voll obsiegt hat, gegen diese Entscheidung ein Rechtsmittel ergreifen kann, weil sie bis zur Rechtskraft des Urteils die Klage zurücknehmen und so die Ehe aufrechterhalten kann.« Einordnung: Die voll obsiegende Partei kann im Scheidungs- und Aufhebungsverfahren ein Rechtsmittel ergreifen; modelliert in `rechtsmittelDerVollObsiegendenPartei`.
 * § 483a, OGH **RS0042010** (`ECLI:AT:OGH0002:1986:RS0042010`, 6Ob673/86 (6Ob674/86); 7Ob2149/96x; 8Ob14/09f; 2011-08-30): »Gegen den Beschluss des Berufungsgerichtes, mit dem die Unwirksamkeit einer Klagszurücknahmeerklärung in Ehesachen ausgesprochen wurde, ist der Rekurs zulässig.« Einordnung: Gegen den Beschluss, mit dem die Unwirksamkeit einer Klagszurücknahme in Ehesachen ausgesprochen wurde, ist der Rekurs zulässig; modelliert in `rekursGegenUnwirksamkeitsbeschluss`.
 * § 483a, OGH **RS0042005** (`ECLI:AT:OGH0002:1986:RS0042005`, 6Ob697/85; 9Ob2053/96v; 6Ob216/00h; 2011-08-30): »Nur die Rücknahme der Klage unter Zustimmung des Beklagten, nicht jedoch die Rücknahme der Klage unter Anspruchsverzicht ist möglich (kein Raum für Auslegung oder Lückenfüllung).« Einordnung: Nur die Rücknahme mit Zustimmung des Beklagten, nicht mit Anspruchsverzicht ist möglich; modelliert in `klagsruecknahmeEhesacheNachRechtsprechung`. Der Rechtssatz nennt keinen Zeitpunkt; die Lesarten stehen in der Eingabe `LesartVerzicht`.
-* § 483a, OGH **RS0127189** (`ECLI:AT:OGH0002:2011:RS0127189`, 8Ob74/11g; 2011-08-30): »Im Eheverfahren ist nach Schluss der mündlichen Verhandlung erster Instanz eine Zurücknahme der Klage nur mit Zustimmung der beklagten Partei zulässig. Eine Zurücknahme der Klage unter Anspruchsverzicht genügt nicht.« Einordnung: Nach Schluss der mündlichen Verhandlung erster Instanz genügt der Anspruchsverzicht nicht; modelliert in `klagsruecknahmeEhesacheNachRechtsprechung`; siehe Spannungen.
+* § 483a, OGH **RS0127189** (`ECLI:AT:OGH0002:2011:RS0127189`, 8Ob74/11g; 2011-08-30): »Im Eheverfahren ist nach Schluss der mündlichen Verhandlung erster Instanz eine Zurücknahme der Klage nur mit Zustimmung der beklagten Partei zulässig. Eine Zurücknahme der Klage unter Anspruchsverzicht genügt nicht.« Einordnung: Nach Schluss der mündlichen Verhandlung erster Instanz genügt der Anspruchsverzicht nicht (‚nur mit Zustimmung‘ als notwendige Bedingung: ohne Zustimmung ausgeschlossen, mit Zustimmung gilt der Wortlaut); modelliert in `klagsruecknahmeEhesacheNachRechtsprechung`; siehe Spannungen.
 * § 483a, OGH **RS0114148** (`ECLI:AT:OGH0002:2000:RS0114148`, 6Ob216/00h; 2000-08-30): »In Ehescheidungsverfahren kann auch die voll obsiegende Partei gegen die Entscheidung ein Rechtsmittel ergreifen.« Einordnung: Die Ankündigung der Klagsrücknahme in der Berufung ist keine Voraussetzung der Beschwer; modelliert in `ankuendigungDerRuecknahmeAlsBeschwer`.
 * § 483a, OGH **RS0042007** (`ECLI:AT:OGH0002:1986:RS0042007`, 6Ob673/86 (6Ob674/86); 1986-11-27): »Die wirksame Klagszurücknahme hat ex lege die Unwirksamkeit des Ersturteiles im Umfang der darauf gerichteten Parteienerklärung zur Folge.« Einordnung: Die wirksame Klagszurücknahme macht das Ersturteil im Umfang der Erklärung unwirksam; modelliert in `urteilUnwirksamNachRuecknahme`.
-* § 483a, OGH **RS0042018** (`ECLI:AT:OGH0002:1986:RS0042018`, 6Ob673/86 (6Ob674/86); 1986-11-27): »Klagszurücknahme ist nicht mehr möglich, wenn der Ausspruch über das Begehren der Klägerin insoweit in Rechtskraft erwachsen ist, als die Ehe aus einem Verschulden des Widerklägers geschieden wurde (hier: Berufungsantrag des Widerklägers nur auf Scheidung aus gleichteiligem Verschulden gerichtet).« Einordnung: Die Klagszurücknahme ist nicht mehr möglich, soweit der Ausspruch in Rechtskraft erwachsen ist; modelliert in `klagsruecknahmeEhesacheNachRechtsprechung`.
+* § 483a, OGH **RS0042018** (`ECLI:AT:OGH0002:1986:RS0042018`, 6Ob673/86 (6Ob674/86); 1986-11-27): »Klagszurücknahme ist nicht mehr möglich, wenn der Ausspruch über das Begehren der Klägerin insoweit in Rechtskraft erwachsen ist, als die Ehe aus einem Verschulden des Widerklägers geschieden wurde (hier: Berufungsantrag des Widerklägers nur auf Scheidung aus gleichteiligem Verschulden gerichtet).« Einordnung: Die Klagszurücknahme ist nicht mehr möglich, soweit der Ausspruch in Rechtskraft erwachsen ist; modelliert in `klagsruecknahmeEhesacheNachRechtsprechung` für den rechtskräftigen Verschuldensausspruch (Feld `verschuldensausspruchRechtskraeftig`), für andere teilrechtskräftige Aussprüche als Lesart (Eingabe `verallgemeinerung`).
 * § 483a, OGH **RS0042013** (`ECLI:AT:OGH0002:1986:RS0042013`, 6Ob673/86 (6Ob674/86); 1986-11-27): »Anders als nach § 79 Abs 1 1.DVEheG soll aus Gründen der Rechtssicherheit durch eine gerichtliche Entscheidung festgestellt werden, in welchem Umfang das Ersturteil außer Kraft tritt. Demnach hat das Berufungsgericht gegebenenfalls auch festzustellen, daß das angefochtene Urteil durch die Klagszurücknahme nicht (bzw daß dieses) wirkungslos ist.« Einordnung: Das Berufungsgericht hat festzustellen, in welchem Umfang das Ersturteil durch die Zurücknahme außer Kraft tritt; modelliert in `feststellungDesUmfangs`.
 * § 484, OGH **RS0104364** (`ECLI:AT:OGH0002:1996:RS0104364`, 1Ob2155/96k; 8ObA218/99p; 10ObS276/01p; 2026-10-22): »Nach Entscheidung und Abgabe des Aktes an die Kanzlei ist die Zurückziehung des Rechtsmittels nicht mehr zulässig.« Einordnung: Nach Entscheidung und Abgabe des Aktes an die Kanzlei ist die Zurückziehung nicht mehr zulässig; modelliert in `zuruecknahmeNachRechtsprechung`; siehe Spannungen.
 * § 484, OGH **RS0042029** (`ECLI:AT:OGH0002:1954:RS0042029`, 3Ob553/54; 8Ob564/77; 10ObS250/01i; 2026-10-22): »Eine nach Entscheidung des OGH und Hinausgabe der Entscheidung erklärte Rechtsmittelzurückziehung ist gegenstandslos.« Einordnung: Betrifft die Rechtsmittelzurückziehung nach Entscheidung des Obersten Gerichtshofs; Revisionsrecht, nicht modelliert.
@@ -86,7 +86,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 483a (8 T
 * § 488, OGH **RS0112459** (`ECLI:AT:OGH0002:1999:RS0112459`, 1Ob17/99b; 10Ob67/00a; 10Ob274/02w; 2024-06-04): »Entspricht die Belehrung des Berufungsgerichts der Bestimmung des § 488 Abs 4 ZPO, ist es Sache der Parteien, die unmittelbare Aufnahme weiterer Beweise vor dem Berufungsgericht zu beantragen. Der Streitfrage, ob die Parteien auf die unmittelbare Beweisaufnahme durch das Berufungsgericht verzichten können, kommt seit der ZVN 1983 im Hinblick auf § 281a ZPO und - seit der WGN 1989 - auf § 488 Abs 4 ZPO keine Bedeutung mehr zu, weil nach entsprechender Belehrung durch das Gericht mangels Widerspruchs der Parteien das Berufungsgericht die erstinstanzlichen Protokolle verlesen kann.« Einordnung: Entspricht die Belehrung dem Abs 4, ist es Sache der Parteien, die unmittelbare Beweisaufnahme zu beantragen, und das Berufungsgericht kann mangels Widerspruchs verlesen; modelliert in `verlesungZulaessigNachBelehrung`.
 * § 489, OGH **RS0042092** (`ECLI:AT:OGH0002:1957:RS0042092`, 4Ob154/56; 8Ob221/73; 1973-11-13): »Das Berufungsgericht ist nicht verpflichtet, die in erster Instanz beeidete Partei im Falle der Wiederholung der Parteienvernehmung neuerlich eidlich zu vernehmen.« Einordnung: Das Berufungsgericht ist nicht verpflichtet, die in erster Instanz beeidete Partei neuerlich eidlich zu vernehmen; modelliert in `neuerlicheEidlicheVernehmungPflicht`.
 * § 489, OGH **RS0040575** (`ECLI:AT:OGH0002:1955:RS0040575`, 7Ob352/55; 1955-08-31): »Zulässigkeit der Wiederholung der unbeeideten Vernehmung des Gegners der in erster Instanz beeidet vernommenen Partei durch das Berufungsgericht.« Einordnung: Der Rechtssatz besteht nur aus einem Stichwort; nicht modelliert.
-* § 489, OGH **RS0042256** (`ECLI:AT:OGH0002:1925:RS0042256`, 2Ob470/25; 1925-06-23): »Bei Bedenken gegen die Beweiswürdigung des Prozeßgerichtes ist das Berufungsgericht verpflichtet, die Beweisaufnahme durch Parteienvernehmung, und zwar auch dann zu wiederholen, wenn das Prozeßgericht eine der Parteien unter Eid vernommen hat; nur darf das Berufungsgericht nicht die Partei unter Eid vernehmen.« Einordnung: Das Berufungsgericht muss bei Bedenken die Parteienvernehmung wiederholen, darf die Partei aber nicht unter Eid vernehmen; modelliert in `parteienvernehmungWiederholen` und `eidlicheVernehmungNachRechtssatz`. Der Rechtssatz stammt aus einer Entscheidung von 1925 (2Ob470/25); siehe Spannungen.
+* § 489, OGH **RS0042256** (`ECLI:AT:OGH0002:1925:RS0042256`, 2Ob470/25; 1925-06-23): »Bei Bedenken gegen die Beweiswürdigung des Prozeßgerichtes ist das Berufungsgericht verpflichtet, die Beweisaufnahme durch Parteienvernehmung, und zwar auch dann zu wiederholen, wenn das Prozeßgericht eine der Parteien unter Eid vernommen hat; nur darf das Berufungsgericht nicht die Partei unter Eid vernehmen.« Einordnung: Das Berufungsgericht muss bei Bedenken die Parteienvernehmung wiederholen, darf die Partei aber nicht unter Eid vernehmen; modelliert in `parteienvernehmungWiederholen` und `eidlicheVernehmungNachRechtssatz`. Der Rechtssatz stammt aus einer Entscheidung von 1925 (2Ob470/25); ob er heute noch gilt, ist die Eingabe `rechtssatzGiltNoch` (ohne Voreinstellung); siehe Spannungen.
 
 ## Spannungen
 
@@ -97,7 +97,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 483a (8 T
 
 **Rechtsprechung:** OGH RS0127189: »Im Eheverfahren ist nach Schluss der mündlichen Verhandlung erster Instanz eine Zurücknahme der Klage nur mit Zustimmung der beklagten Partei zulässig. Eine Zurücknahme der Klage unter Anspruchsverzicht genügt nicht.«
 
-**Modell:** `klagsruecknahmeEhesacheNachWortlaut` sagt nach dem Schluss zur Rücknahme mit bloßem Verzicht nichts (‚nicht geregelt‘); `klagsruecknahmeEhesacheNachRechtsprechung` schließt sie aus. RS0042005 nennt keinen Zeitpunkt; ob sie auch vor dem Schluss gilt, steht in der Eingabe `LesartVerzicht`. Der Satz `ehesache_wortlaut_und_rechtsprechung` zeigt den Unterschied nach dem Schluss, `lesarten_verzicht_unterscheiden` den vor dem Schluss.
+**Modell:** `klagsruecknahmeEhesacheNachWortlaut` sagt nach dem Schluss zur Rücknahme mit bloßem Verzicht nichts (‚nicht geregelt‘); `klagsruecknahmeEhesacheNachRechtsprechung` schließt sie aus (‚nur mit Zustimmung‘ ist eine notwendige Bedingung: ohne Zustimmung nach dem Schluss `ausgeschlossen`, mit Zustimmung gilt der Wortlaut). RS0042005 nennt keinen Zeitpunkt; ob sie auch vor dem Schluss gilt, steht in der Eingabe `LesartVerzicht`. RS0042018 betrifft den rechtskräftigen Verschuldensausspruch; ob sie auf jeden anderen teilrechtskräftigen Ausspruch übertragen wird, ist eine Verallgemeinerung (Eingabe `verallgemeinerung` ohne Voreinstellung). Der Satz `ehesache_wortlaut_und_rechtsprechung` zeigt den Unterschied nach dem Schluss, `lesarten_verzicht_unterscheiden` den vor dem Schluss, `ehesache_teilrechtskraft_lesarten` die Lesarten zur Teilrechtskraft.
 
 ### Zurücknahme der Berufung nach der Entscheidung
 **Art:** Ergänzung
@@ -124,11 +124,11 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 483a (8 T
 
 **Rechtsprechung:** OGH RS0042256: »Bei Bedenken gegen die Beweiswürdigung des Prozeßgerichtes ist das Berufungsgericht verpflichtet, die Beweisaufnahme durch Parteienvernehmung, und zwar auch dann zu wiederholen, wenn das Prozeßgericht eine der Parteien unter Eid vernommen hat; nur darf das Berufungsgericht nicht die Partei unter Eid vernehmen.«
 
-**Modell:** `eidlicheVernehmungGesperrt` bildet die Bedingungen des Abs 3 ab; `eidlicheVernehmungNachRechtssatz` schließt die eidliche Vernehmung durch das Berufungsgericht nach dem Rechtssatz aus. Der Rechtssatz beruht auf einer Entscheidung von 1925; Abs 1 ist laut Anmerkung des RIS 1983 aufgehoben, ob der Rechtssatz daneben noch gilt, wurde nicht geprüft. Der Satz `eid_wortlaut_und_rechtssatz` zeigt den Unterschied.
+**Modell:** `eidlicheVernehmungGesperrt` bildet die Bedingungen des Abs 3 ab; `eidlicheVernehmungNachRechtssatz` schließt die eidliche Vernehmung durch das Berufungsgericht nach dem Rechtssatz aus. Der Rechtssatz beruht auf einer Entscheidung von 1925; Abs 1 ist laut Anmerkung des RIS 1983 aufgehoben, ob der Rechtssatz daneben noch gilt, wurde nicht geprüft; die Eingabe `rechtssatzGiltNoch` führt das ohne Voreinstellung (`ja`: `ausgeschlossen`, `nein`: ‚nicht geregelt‘, `offen`: `offen`). Die Aufforderung zur Wiederholung der Parteienvernehmung (`parteienvernehmungWiederholen`) folgt derselben Eingabe. Der Satz `eid_wortlaut_und_rechtssatz` zeigt den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Sinngemäß‘ (§ 483a Abs 1):** Wie weit § 483 Abs 3 letzter Satz sinngemäß gilt, sagt der Text nicht im Einzelnen; das Modell übernimmt die Voraussetzungen der Zustimmung oder des Verzichts bis zum Schluss aus `Berufungsverhandlung479.klagsruecknahmeZulaessig`.
+* **‚Sinngemäß‘ (§ 483a Abs 1):** Wie weit § 483 Abs 3 letzter Satz sinngemäß gilt, sagt der Text nicht im Einzelnen; das Modell übernimmt die Voraussetzungen der Zustimmung oder des Verzichts vor dem Schluss der Verhandlung erster Instanz aus § 483 Abs 3 letzter Satz (nicht den Zeitpunkt des Schlusses der Berufungsverhandlung, den `Berufungsverhandlung479.klagsruecknahmeZulaessig` verwendet).
 * **Zeitpunkt ohne mündliche Verhandlung (§ 484 Abs 1 Satz 1):** Siehe Spannungen; das Modell kennt nur den Zeitpunkt nach der Entscheidung (RS0104364).
 * **‚Im ersten Falle‘ (§ 484 Abs 3 Satz 2):** Gemeint ist die Entscheidung durch das Berufungsgericht; das Modell nimmt das so an. Bei der Entscheidung durch den Vorsitzenden als Einzelrichter sagt der Satz nichts (‚nicht geregelt‘).
 * **‚Verständigung durch das Gericht‘ (§ 484 Abs 3 Satz 3):** Ohne Verständigung läuft die Frist nicht an; das Modell sagt dann ‚nicht geregelt‘. Wiedereinsetzung gegen die Notfrist ist nicht modelliert.
@@ -141,10 +141,10 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 483a (8 T
 
 Das Modul `Berufungszuruecknahme484` bildet §§ 483a bis 489 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Ehesachen (`ehesache_wortlaut_und_rechtsprechung`, `lesarten_verzicht_unterscheiden`, `ehesache_folgen_beispiele`, `anwendbarkeit483a_beispiele`):** Die Klagsrücknahme ist bis zur Rechtskraft mit Zustimmung möglich, nach dem Schluss genügt der Verzicht nicht; im Verfahren auf Nichtigerklärung oder Feststellung der Ehe gelten §§ 482 und 483 Abs 1, 2 und 4 nicht.
+* **Ehesachen (`ehesache_wortlaut_und_rechtsprechung`, `lesarten_verzicht_unterscheiden`, `ehesache_teilrechtskraft_lesarten`, `ehesache_folgen_beispiele`, `anwendbarkeit483a_beispiele`):** Die Klagsrücknahme ist bis zur Rechtskraft mit Zustimmung möglich, nach dem Schluss genügt der Verzicht nicht (ohne Zustimmung ausgeschlossen, mit Zustimmung gilt der Wortlaut); der Wortlaut für sich entscheidet die Rücknahme nach dem Schluss mit bloßem Verzicht nicht, die Übertragung auf andere teilrechtskräftige Aussprüche ist eine Lesart; im Verfahren auf Nichtigerklärung oder Feststellung der Ehe gelten §§ 482 und 483 Abs 1, 2 und 4 nicht.
 * **Zurücknahme der Berufung (`zuruecknahme_wortlaut_und_rechtsprechung`, `form484_wortlaut_und_rechtsprechung`, `wirksamkeit484_beispiele`, `abkommen484_beispiele`, `folgen484_beispiele`, `organ484_beispiele`, `kostenantrag484_beispiele`, `kostenantragfrist_beispiele`):** Zulässig bis zum Schluss der Verhandlung, Verlust des Rechtsmittels und Kostenpflicht, Kostenantrag in der Verhandlung oder binnen 28 Tagen.
 * **Aussetzung und Vortrag (`aussetzung485_beispiele`, `ablauf486_beispiele`, `vortrag486_beispiele`, `vorlesung486_beispiele`, `parteienvortrag486_beispiele`):** Aussetzung auf Antrag bis zur Rechtskraft der Ergänzung, fester Ablauf der Verhandlung, kein Meinungsvortrag des Berichterstatters.
-* **Beweisaufnahme und Eid (`beweisaufnahme488_beispiele`, `lesarten_letzterenfalle_unterscheiden`, `sachverstaendige488_beispiele`, `abweichung488_beispiele`, `verlesung488_beispiele`, `eid489_beispiele`, `eid_wortlaut_und_rechtssatz`):** Wiederholung nur bei Notwendigkeit, Verlesung nur nach Hinweis auf Bedenken, eidliche Vernehmung nur unter den Bedingungen des Abs 3.
+* **Beweisaufnahme und Eid (`beweisaufnahme488_beispiele`, `lesarten_letzterenfalle_unterscheiden`, `sachverstaendige488_beispiele`, `abweichung488_beispiele`, `verlesung488_beispiele`, `eid489_beispiele`, `eid_wortlaut_und_rechtssatz`):** Wiederholung nur bei Notwendigkeit, Verlesung nur nach Hinweis auf Bedenken, eidliche Vernehmung nur unter den Bedingungen des Abs 3; ob die alten Rechtssätze zur Wiederholung der Parteienvernehmung und zum Verbot der eidlichen Vernehmung heute noch gelten, ist eine Eingabe (`rechtssatzGiltNoch`).
 
 **Annahmen:**
 
@@ -156,6 +156,8 @@ Das Modul `Berufungszuruecknahme484` bildet §§ 483a bis 489 in Definitionen un
 ## Mutationstest
 
 `tools/mutiere.py` (-j 2): 139 Mutanten, 130 gültig, 128 getötet, 2 überlebt, 9 ungültig. Sätze ohne brechenden Mutanten (4 von 26): `anwendbarkeit483a_beispiele`, `form484_wortlaut_und_rechtsprechung`, `vorlesung486_beispiele`, `beweisaufnahme488_beispiele`. Definitionen ohne Killer: keine. Die zwei Überlebenden vertauschen die Argumente von `Wertung.und` (`eidlicheVernehmungGesperrt`) und von `Bevollmaechtigte34.tagesfristEnde` (`kostenantragFristEnde`; Ereignistag und Tage werden addiert): gleichwertig, weil die Verknüpfung kommutativ ist und die Summe gleich bleibt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert, `ausWertung` gegen `befugnis` getauscht, bei Parametern mit Unterstrich der Parameter wirksam gemacht) und von einem Satz des Moduls gebrochen: `anwendbarkeitInEhesachen` (`anwendbarkeit483a_beispiele`), `formZulaessigNachWortlaut` und `formZulaessigNachRechtsprechung` (`form484_wortlaut_und_rechtsprechung`), `kostenfestsetzungUebertragbar` (`organ484_beispiele`), `vortragsinhaltPflicht` (`vortrag486_beispiele`), `vorzulesen` (`vorlesung486_beispiele`), `beweisaufnahmeBefugt` (`beweisaufnahme488_beispiele`; ein Mutant, der `befugnis` bei der nachträglichen Aufnahme gegen `ausWertung` tauschte, überlebte zunächst, bis der Fall ‚nein‘ zu den Sätzen kam). Damit sind die vier Sätze ohne brechenden Mutanten gebunden.
+
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def klagsruecknahmeEhesacheNachWortlaut --def klagsruecknahmeEhesacheNachRechtsprechung --def parteienvernehmungWiederholen --def eidlicheVernehmungNachRechtssatz`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Lage mit sieben Feldern, kein Rückgriff auf § 483 Abs 3 in Modul 479, Eingaben `verallgemeinerung` und `rechtssatzGiltNoch`): erster Lauf 24 Mutanten, 20 gültig, 19 getötet, 1 überlebt, 4 ungültig. Der Überlebende ersetzte `&&` durch `||` bei ‚Ehesache und sonstiger Ausspruch teilrechtskräftig‘; der Satz `ehesache_teilrechtskraft_lesarten` hat dafür den Fall ‚keine Ehesache‘ bekommen. Zweiter Lauf: 24 Mutanten, 20 gültig, 20 getötet, 0 überlebt, 4 ungültig. Der Handmutant mit `||` ist ebenfalls getötet.
 
 ## Nicht modelliert
 
@@ -191,16 +193,19 @@ structure Lage483a where
   zustimmungDesBeklagten : Bool
   /-- Gleichzeitig wird auf den Anspruch verzichtet. -/
   verzichtGleichzeitig : Bool
-  /-- Der betroffene Ausspruch ist (teil)rechtskräftig. -/
-  betroffenerAusspruchTeilrechtskraeftig : Bool
+  /-- Der Ausspruch, mit dem die Ehe aus Verschulden des Widerklägers geschieden wurde, ist rechtskräftig (der Fall des Rechtssatzes RS0042018). -/
+  verschuldensausspruchRechtskraeftig : Bool
+  /-- Ein anderer Ausspruch ist (teil)rechtskräftig (nicht der Fall des Rechtssatzes RS0042018). -/
+  sonstigerAusspruchTeilrechtskraeftig : Bool
 
-/-- **§ 483a Abs 1 (Wortlaut):** In Ehesachen gilt § 483 Abs 3 letzter Satz sinngemäß mit der Maßgabe, dass der Kläger die Klage auch nach dem Schluss der mündlichen Verhandlung bis zur Rechtskraft des Urteils mit Zustimmung des Beklagten zurücknehmen kann. `besteht`: Rücknahme zulässig (vor dem Schluss mit Zustimmung oder Verzicht nach `Berufungsverhandlung479.klagsruecknahmeZulaessig`, nach dem Schluss mit Zustimmung); ohne Ehesache, nach Rechtskraft, oder nach dem Schluss mit bloßem Verzicht regelt der Text nichts (‚nicht geregelt‘).
+/-- **§ 483a Abs 1 (Wortlaut):** In Ehesachen gilt § 483 Abs 3 letzter Satz sinngemäß mit der Maßgabe, dass der Kläger die Klage auch nach dem Schluss der mündlichen Verhandlung bis zur Rechtskraft des Urteils mit Zustimmung des Beklagten zurücknehmen kann. `besteht`: Rücknahme zulässig (vor dem Schluss der mündlichen Verhandlung erster Instanz mit Zustimmung oder gleichzeitigem Verzicht nach § 483 Abs 3 letzter Satz sinngemäß, nach dem Schluss mit Zustimmung); ohne Ehesache, nach Rechtskraft, oder nach dem Schluss mit bloßem Verzicht regelt der Text nichts (‚nicht geregelt‘). ‚Schluss der mündlichen Verhandlung‘ ist hier der Schluss der Verhandlung erster Instanz, nicht der Schluss der Berufungsverhandlung des § 483 Abs 3 (dort ‚bis zum gleichen Zeitpunkt‘).
     * @key p483a/abs1 -/
 def klagsruecknahmeEhesacheNachWortlaut (l : Lage483a) : Ausgang :=
   if !l.ehesache then .nichtGeregelt
   else if l.rechtskraftEingetreten then .nichtGeregelt
   else if l.schlussDerVerhandlungErreicht then (if l.zustimmungDesBeklagten then .besteht else .nichtGeregelt)
-  else Berufungsverhandlung479.klagsruecknahmeZulaessig false l.zustimmungDesBeklagten l.verzichtGleichzeitig
+  else if l.zustimmungDesBeklagten || l.verzichtGleichzeitig then .besteht
+  else .nichtGeregelt
 
 /-- Die Lesarten für den Zeitpunkt, ab dem der Verzicht nicht genügt (OGH RS0042005 nennt keinen Zeitpunkt, RS0127189 den Schluss der Verhandlung). -/
 inductive LesartVerzicht where
@@ -210,12 +215,18 @@ inductive LesartVerzicht where
   | stets
   deriving DecidableEq, Repr
 
-/-- Die Klagsrücknahme in Ehesachen nach der Rechtsprechung: Ist der betroffene Ausspruch teilrechtskräftig, ist sie nicht mehr möglich (OGH RS0042018: `ausgeschlossen`); die Rücknahme unter bloßem Anspruchsverzicht genügt nicht, nach dem Schluss (RS0127189) oder nach der Lesart `stets` immer (RS0042005): `ausgeschlossen`. Sonst gilt der Wortlaut.
+/-- Die Klagsrücknahme in Ehesachen nach der Rechtsprechung: Ist der Ausspruch, mit dem die Ehe aus Verschulden des Widerklägers geschieden wurde, rechtskräftig, ist die Klagszurücknahme nicht mehr möglich (OGH RS0042018, dort die Entscheidung über das Begehren der Klägerin: `ausgeschlossen`). Nach dem Schluss der Verhandlung erster Instanz ist die Rücknahme ‚nur mit Zustimmung‘ des Beklagten zulässig, eine unter Anspruchsverzicht genügt nicht (RS0127189): ‚nur‘ ist eine notwendige Bedingung, ohne Zustimmung ist die Rücknahme nach dem Schluss `ausgeschlossen`; mit Zustimmung gilt der Wortlaut. Vor dem Schluss nennt RS0042005 (‚nur die Rücknahme unter Zustimmung, nicht jedoch unter Anspruchsverzicht‘) keinen Zeitpunkt: Nach der Lesart `stets` ist die Rücknahme unter bloßem Verzicht ohne Zustimmung auch vor dem Schluss `ausgeschlossen`, nach `nurNachSchluss` nicht. Die Übertragung von RS0042018 auf einen anderen teilrechtskräftigen Ausspruch (`sonstigerAusspruchTeilrechtskraeftig`) ist eine Verallgemeinerung; die Eingabe `verallgemeinerung` führt sie ohne Voreinstellung (`ja`: `ausgeschlossen`, `nein`: der Wortlaut gilt, `offen`: `offen`). Sonst gilt der Wortlaut.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 483a Abs 1. -/
-def klagsruecknahmeEhesacheNachRechtsprechung (lesart : LesartVerzicht) (l : Lage483a) : Ausgang :=
-  if l.ehesache && l.betroffenerAusspruchTeilrechtskraeftig then .ausgeschlossen
+def klagsruecknahmeEhesacheNachRechtsprechung (lesart : LesartVerzicht) (verallgemeinerung : Wertung) (l : Lage483a) : Ausgang :=
+  if l.ehesache && l.verschuldensausspruchRechtskraeftig then .ausgeschlossen
+  else if l.ehesache && !l.rechtskraftEingetreten && l.schlussDerVerhandlungErreicht && !l.zustimmungDesBeklagten then .ausgeschlossen
   else if l.ehesache && !l.rechtskraftEingetreten && !l.zustimmungDesBeklagten && l.verzichtGleichzeitig
-      && (match lesart with | .nurNachSchluss => l.schlussDerVerhandlungErreicht | .stets => true) then .ausgeschlossen
+      && (match lesart with | .nurNachSchluss => false | .stets => true) then .ausgeschlossen
+  else if l.ehesache && l.sonstigerAusspruchTeilrechtskraeftig then
+    (match verallgemeinerung with
+      | .ja => .ausgeschlossen
+      | .nein => klagsruecknahmeEhesacheNachWortlaut l
+      | .offen => .offen)
   else klagsruecknahmeEhesacheNachWortlaut l
 
 /-- Die voll obsiegende Partei kann im Scheidungs- und Aufhebungsverfahren ein Rechtsmittel ergreifen, weil sie bis zur Rechtskraft die Klage zurücknehmen kann (OGH RS0042004): `besteht`, sonst ‚nicht geregelt‘.
@@ -609,19 +620,24 @@ def eidlicheVernehmungGesperrt (inErsterInstanzVerweigert : Bool) (ueberzeugungG
 def neuerlicheEidlicheVernehmungPflicht (inErsterInstanzBeeidet : Bool) : Ausgang :=
   if inErsterInstanzBeeidet then .ausgeschlossen else .nichtGeregelt
 
-/-- Bei Bedenken gegen die Beweiswürdigung ist das Berufungsgericht verpflichtet, die Parteienvernehmung zu wiederholen, auch wenn eine Partei in erster Instanz unter Eid vernommen wurde (OGH RS0042256): `besteht` bei Bedenken, sonst ‚nicht geregelt‘.
+/-- Bei Bedenken gegen die Beweiswürdigung ist das Berufungsgericht verpflichtet, die Parteienvernehmung zu wiederholen, auch wenn eine Partei in erster Instanz unter Eid vernommen wurde (OGH RS0042256). Der Rechtssatz stammt aus einer Entscheidung von 1925 (2Ob470/25), vermutlich auf der Grundlage des 1983 aufgehobenen § 489 Abs 1; ob er neben § 488 Abs 1 (das nur eine Befugnis zur Wiederholung kennt) und § 489 Abs 3 gilt, ist nicht geprüft. Die Eingabe `rechtssatzGiltNoch` führt diese Lesart ohne Voreinstellung: `ja`: bei Bedenken `besteht` (Pflicht); `nein`: ‚nicht geregelt‘; `offen`: `offen`. Ohne Bedenken regelt der Rechtssatz nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 489. -/
-def parteienvernehmungWiederholen (bedenkenGegenBeweiswuerdigung : Bool) : Ausgang :=
-  if bedenkenGegenBeweiswuerdigung then .besteht else .nichtGeregelt
+def parteienvernehmungWiederholen (bedenkenGegenBeweiswuerdigung : Bool) (rechtssatzGiltNoch : Wertung) : Ausgang :=
+  if bedenkenGegenBeweiswuerdigung then Ausgang.ausWertung rechtssatzGiltNoch else .nichtGeregelt
 
-/-- Das Berufungsgericht darf die Partei nicht unter Eid vernehmen (OGH RS0042256; Entscheidung von 1925, Geltung neben § 489 Abs 3 nicht geprüft): `ausgeschlossen` bei einer Wiederholung der Parteienvernehmung, sonst ‚nicht geregelt‘.
+/-- Das Berufungsgericht darf die Partei nicht unter Eid vernehmen (OGH RS0042256, Entscheidung von 1925). § 489 Abs 3 erlaubt die eidliche Vernehmung einer Partei, die in erster Instanz die Vernehmung oder die eidliche Aussage verweigert hat, unter den dort genannten Bedingungen (`eidlicheVernehmungGesperrt`); der Rechtssatz kann dem widersprechen. Geltung neben § 489 Abs 3 nicht geprüft; die Eingabe `rechtssatzGiltNoch` führt die Lesart ohne Voreinstellung: `ja`: bei Wiederholung der Parteienvernehmung `ausgeschlossen`; `nein`: ‚nicht geregelt‘ (der Wortlaut des Abs 3 gilt); `offen`: `offen`. Ohne Wiederholung ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 489. -/
-def eidlicheVernehmungNachRechtssatz (parteienvernehmungWirdWiederholt : Bool) : Ausgang :=
-  if parteienvernehmungWirdWiederholt then .ausgeschlossen else .nichtGeregelt
+def eidlicheVernehmungNachRechtssatz (parteienvernehmungWirdWiederholt : Bool) (rechtssatzGiltNoch : Wertung) : Ausgang :=
+  if parteienvernehmungWirdWiederholt then
+    (match rechtssatzGiltNoch with
+      | .ja => .ausgeschlossen
+      | .nein => .nichtGeregelt
+      | .offen => .offen)
+  else .nichtGeregelt
 
 /-! ## Sätze -/
 
-def ehe : Lage483a := ⟨true, false, false, false, false, false⟩
+def ehe : Lage483a := ⟨true, false, false, false, false, false, false⟩
 
 theorem ehesache483a_beispiele :
     klagsruecknahmeEhesacheNachWortlaut { ehe with zustimmungDesBeklagten := true } = .besteht ∧
@@ -634,18 +650,29 @@ theorem ehesache483a_beispiele :
 /-- Nach dem Schluss der Verhandlung liefert der Wortlaut bei bloßem Verzicht ‚nicht geregelt‘, die Rechtsprechung `ausgeschlossen` (RS0127189); ist der Ausspruch teilrechtskräftig, ist die Rücknahme auch mit Zustimmung ausgeschlossen (RS0042018). -/
 theorem ehesache_wortlaut_und_rechtsprechung :
     klagsruecknahmeEhesacheNachWortlaut { ehe with schlussDerVerhandlungErreicht := true, verzichtGleichzeitig := true } = .nichtGeregelt ∧
-    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss { ehe with schlussDerVerhandlungErreicht := true, verzichtGleichzeitig := true } = .ausgeschlossen ∧
-    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss { ehe with schlussDerVerhandlungErreicht := true, zustimmungDesBeklagten := true, verzichtGleichzeitig := true } = .besteht ∧
-    klagsruecknahmeEhesacheNachWortlaut { ehe with zustimmungDesBeklagten := true, betroffenerAusspruchTeilrechtskraeftig := true } = .besteht ∧
-    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss { ehe with zustimmungDesBeklagten := true, betroffenerAusspruchTeilrechtskraeftig := true } = .ausgeschlossen ∧
-    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss { ehe with ehesache := false, verzichtGleichzeitig := true, schlussDerVerhandlungErreicht := true } = .nichtGeregelt ∧
-    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss { ehe with rechtskraftEingetreten := true, schlussDerVerhandlungErreicht := true, verzichtGleichzeitig := true } = .nichtGeregelt := by decide
+    klagsruecknahmeEhesacheNachWortlaut { ehe with schlussDerVerhandlungErreicht := true } = .nichtGeregelt ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with schlussDerVerhandlungErreicht := true, verzichtGleichzeitig := true } = .ausgeschlossen ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with schlussDerVerhandlungErreicht := true } = .ausgeschlossen ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with schlussDerVerhandlungErreicht := true, zustimmungDesBeklagten := true, verzichtGleichzeitig := true } = .besteht ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with schlussDerVerhandlungErreicht := true, zustimmungDesBeklagten := true } = .besteht ∧
+    klagsruecknahmeEhesacheNachWortlaut { ehe with zustimmungDesBeklagten := true, verschuldensausspruchRechtskraeftig := true } = .besteht ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with zustimmungDesBeklagten := true, verschuldensausspruchRechtskraeftig := true } = .ausgeschlossen ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with ehesache := false, verzichtGleichzeitig := true, schlussDerVerhandlungErreicht := true } = .nichtGeregelt ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with rechtskraftEingetreten := true, schlussDerVerhandlungErreicht := true, verzichtGleichzeitig := true } = .nichtGeregelt := by decide
+
+/-- RS0042018 betrifft den rechtskräftigen Verschuldensausspruch; für einen anderen teilrechtskräftigen Ausspruch ist die Übertragung eine Lesart: `ja` schließt die Rücknahme aus, `nein` lässt es beim Wortlaut (`besteht` mit Zustimmung), `offen` ist `offen`. -/
+theorem ehesache_teilrechtskraft_lesarten :
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .ja { ehe with zustimmungDesBeklagten := true, sonstigerAusspruchTeilrechtskraeftig := true } = .ausgeschlossen ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with zustimmungDesBeklagten := true, sonstigerAusspruchTeilrechtskraeftig := true } = .besteht ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .offen { ehe with zustimmungDesBeklagten := true, sonstigerAusspruchTeilrechtskraeftig := true } = .offen ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with zustimmungDesBeklagten := true, verschuldensausspruchRechtskraeftig := true } = .ausgeschlossen ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .ja { ehe with ehesache := false, zustimmungDesBeklagten := true, sonstigerAusspruchTeilrechtskraeftig := true } = .nichtGeregelt := by decide
 
 /-- Die Lesarten unterscheiden sich vor dem Schluss der Verhandlung bei bloßem Verzicht: Nach `nurNachSchluss` genügt er (der Wortlaut sagt `besteht`), nach `stets` nicht. -/
 theorem lesarten_verzicht_unterscheiden :
-    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss { ehe with verzichtGleichzeitig := true } = .besteht ∧
-    klagsruecknahmeEhesacheNachRechtsprechung .stets { ehe with verzichtGleichzeitig := true } = .ausgeschlossen ∧
-    klagsruecknahmeEhesacheNachRechtsprechung .stets { ehe with verzichtGleichzeitig := true, zustimmungDesBeklagten := true } = .besteht := by decide
+    klagsruecknahmeEhesacheNachRechtsprechung .nurNachSchluss .nein { ehe with verzichtGleichzeitig := true } = .besteht ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .stets .nein { ehe with verzichtGleichzeitig := true } = .ausgeschlossen ∧
+    klagsruecknahmeEhesacheNachRechtsprechung .stets .nein { ehe with verzichtGleichzeitig := true, zustimmungDesBeklagten := true } = .besteht := by decide
 
 theorem ehesache_folgen_beispiele :
     rechtsmittelDerVollObsiegendenPartei true = .besteht ∧ rechtsmittelDerVollObsiegendenPartei false = .nichtGeregelt ∧
@@ -783,10 +810,12 @@ theorem eid489_beispiele :
     eidlicheVernehmungGesperrt true .nein .offen = .besteht ∧ eidlicheVernehmungGesperrt false .ja .ja = .nichtGeregelt ∧
     neuerlicheEidlicheVernehmungPflicht true = .ausgeschlossen ∧ neuerlicheEidlicheVernehmungPflicht false = .nichtGeregelt := by decide
 
-/-- Sind beide Bedingungen des Abs 3 erfüllt, greift die Sperre nicht; nach dem Rechtssatz RS0042256 ist die eidliche Vernehmung bei Wiederholung der Parteienvernehmung dennoch ausgeschlossen. -/
+/-- Sind beide Bedingungen des Abs 3 erfüllt, greift die Sperre nicht (der Wortlaut lässt die eidliche Vernehmung zu); nach dem Rechtssatz RS0042256 ist sie bei Wiederholung der Parteienvernehmung dennoch ausgeschlossen, wenn der Rechtssatz noch gilt (`ja`); gilt er nicht (`nein`), bleibt es beim Wortlaut (‚nicht geregelt‘), bei `offen` ist es `offen`. -/
 theorem eid_wortlaut_und_rechtssatz :
     eidlicheVernehmungGesperrt true .ja .ja = .ausgeschlossen ∧
-    eidlicheVernehmungNachRechtssatz true = .ausgeschlossen ∧ eidlicheVernehmungNachRechtssatz false = .nichtGeregelt ∧
-    parteienvernehmungWiederholen true = .besteht ∧ parteienvernehmungWiederholen false = .nichtGeregelt := by decide
+    eidlicheVernehmungNachRechtssatz true .ja = .ausgeschlossen ∧ eidlicheVernehmungNachRechtssatz true .nein = .nichtGeregelt ∧
+    eidlicheVernehmungNachRechtssatz true .offen = .offen ∧ eidlicheVernehmungNachRechtssatz false .ja = .nichtGeregelt ∧
+    parteienvernehmungWiederholen true .ja = .besteht ∧ parteienvernehmungWiederholen true .nein = .nichtGeregelt ∧
+    parteienvernehmungWiederholen true .offen = .offen ∧ parteienvernehmungWiederholen false .ja = .nichtGeregelt := by decide
 
 end AustrianLawLean.ZPO.Berufungszuruecknahme484

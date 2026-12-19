@@ -47,7 +47,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 468 (32 Treffer), § 469 (5 Treffer), § 470 (1 Treffer), § 471 (39 Treffer), § 472 (35 Treffer), § 473 (15 Treffer); je Paragraph höchstens zehn Rechtssätze gelesen, die übrigen Treffer nicht. Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut (Kennungen `RS…` sind Rechtssätze des OGH; `RW…`, `RI…` und `RSP…` stammen aus Entscheidungen der zweiten Instanz und werden als solche genannt):
-* § 468, OGH **RS0119592** (`ECLI:AT:OGH0002:2004:RS0119592`, 3Ob194/04g; 6Ob7/08k; 1Ob52/15a; 2026-10-01): »Einer Berufungsbeantwortung kann, wenn überhaupt, nur eingeschränkt die Funktion eines Rechtsmittels zugebilligt werden. Der Hauptzweck der Berufungsbeantwortung liegt darin, auf die Berufungsausführungen im Einzelnen zu erwidern und damit Argumente für eine Bestätigung der angefochtenen Entscheidung zu liefern. Lediglich zu den Berufungsgründen der unrichtigen Tatsachenfeststellungen und Beweiswürdigung sowie von Verfahrensmängel erster Instanz kann der Berufungsbeantwortung Rechtsmittelfunktion zugebilligt werden (§ 468 Abs 2 iVm § 473a Abs 1 ZPO).« Einordnung: Die Berufungsbeantwortung hat nur eingeschränkt Rechtsmittelfunktion, und zwar zu Tatsachenfeststellung, Beweiswürdigung und Verfahrensmängeln erster Instanz; rechtliche Gründe kann sie nicht eigenständig bekämpfen; modelliert in `rechtsmittelfunktionDerBeantwortung`.
+* § 468, OGH **RS0119592** (`ECLI:AT:OGH0002:2004:RS0119592`, 3Ob194/04g; 6Ob7/08k; 1Ob52/15a; 2026-10-01): »Einer Berufungsbeantwortung kann, wenn überhaupt, nur eingeschränkt die Funktion eines Rechtsmittels zugebilligt werden. Der Hauptzweck der Berufungsbeantwortung liegt darin, auf die Berufungsausführungen im Einzelnen zu erwidern und damit Argumente für eine Bestätigung der angefochtenen Entscheidung zu liefern. Lediglich zu den Berufungsgründen der unrichtigen Tatsachenfeststellungen und Beweiswürdigung sowie von Verfahrensmängel erster Instanz kann der Berufungsbeantwortung Rechtsmittelfunktion zugebilligt werden (§ 468 Abs 2 iVm § 473a Abs 1 ZPO).« Einordnung: Die Berufungsbeantwortung hat nur eingeschränkt Rechtsmittelfunktion, und zwar zu Tatsachenfeststellung, Beweiswürdigung und Verfahrensmängeln erster Instanz; rechtliche Gründe kann sie nicht eigenständig bekämpfen; der Rechtssatz sagt ‚kann‘ und ‚wenn überhaupt‘ (eine Möglichkeit, keine Anordnung), deshalb hängt das Ergebnis dort von einer Eingabe ab; modelliert in `rechtsmittelfunktionDerBeantwortung`.
 * § 468, OGH **RS0041812** (`ECLI:AT:OGH0002:1954:RS0041812`, 3Ob392/54; 3Ob164/56; 1Ob441/57; 2026-06-30): »Die Vorschrift des § 468 Abs 2 ZPO bezieht sich nur auf jene Umstände und Beweise, die die angegebenen Berufungsgründe widerlegen sollen. Das neue Vorbringen muss sich daher auf die Berufungsgründe selbst beziehen, nicht aber auf die behaupteten Ansprüche und Gegenansprüche als solche.« Einordnung: Neues Vorbringen des Berufungsgegners muss sich auf die Berufungsgründe selbst beziehen, nicht auf die Ansprüche und Gegenansprüche; modelliert in `neuesVorbringenDesBerufungsgegners`.
 * § 468, OGH **RS0006957** (`ECLI:AT:OGH0002:1976:RS0006957`, 7Ob609/76; 6Ob726/76; 6Ob711/78; 2026-06-25): »Der Rechtssatz, dass ein Rechtsmittel bis zur sicheren Widerlegung von Zweifeln die Vermutung der Rechtzeitigkeit für sich habe (EvBl 1974/30 ua), kann nicht auf Fälle angewendet werden, in denen bereits eine öffentliche Urkunde vorliegt (hier: RS; vgl hiezu Fasching III 364), die zunächst vollen Beweis macht. In solchen Fällen muss der Rechtsmittelwerber den Gegenbeweis führen.« Einordnung: Die Vermutung der Rechtzeitigkeit gilt nicht, wenn eine öffentliche Urkunde (Rückschein) vorliegt, die vollen Beweis macht; modelliert in `vermutungDerRechtzeitigkeit`.
 * § 468, OGH **RS0112020** (`ECLI:AT:OGH0002:1999:RS0112020`, 1Ob41/99g; 3Ob331/98t; 10ObS54/00i; 2026-04-08): »Der Berufungswerber stützt sich bei gesetzmäßiger Ausführung einer Rechtsrüge nur nicht auf solche erstrichterlichen Feststellungen "ausdrücklich" im Sinne des Gesetzes, die nicht in dem den Feststellungen vorbehaltenen Urteilsabschnitt, sondern in anderen Urteilsteilen "verborgen" sind.« Einordnung: Ausdrückliche Bezugnahme auf Feststellungen bei der Rechtsrüge; betrifft die Ausführung der Rechtsrüge (§ 467), nicht die Berufungsbeantwortung; nicht modelliert.
@@ -58,23 +58,23 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 468 (32 T
 * § 468, OGH **RS0119339** (`ECLI:AT:OGH0002:2004:RS0119339`, 1Ob259/03z; 2Ob286/05f; 1Ob134/07y; 2023-03-24): »Bezieht sich der Revisionswerber ausdrücklich auf bestimmte Feststellungen, dann ist der Revisionsgegner dazu verhalten, diese ihm nachteiligen Feststellungen beziehungsweise die Nichterledigung seiner Beweisrüge in seiner Berufung in der Revisionsbeantwortung zu rügen; andernfalls ist von den getroffenen Feststellungen auszugehen.« Einordnung: Revisionsgegner muss bei ausdrücklicher Bezugnahme des Revisionswerbers auf Feststellungen diese in der Revisionsbeantwortung rügen; Revisionsrecht, nur als Hinweis auf die Berufung herangezogen (Rügepflicht nach RS0113473 bei § 473a); nicht modelliert.
 * § 468, OGH **RS0041806** (`ECLI:AT:OGH0002:1985:RS0041806`, 4Ob508/85; 8Ob602/86; 2Ob32/90; 2021-06-22): »Wird in der Berufungsbeantwortung eine Beweisrüge erhoben, mit welcher sich das Berufungsgericht nicht, und zwar auch nicht schlüssig, auseinandergesetzt hat, muss der betroffenen Partei das Recht eingeräumt werden, den Mangel des Berufungsverfahrens auch noch mit außerordentlicher Revision zu rügen.« Einordnung: Eine in der Berufungsbeantwortung erhobene Beweisrüge, mit der sich das Berufungsgericht nicht auseinandersetzt, kann mit außerordentlicher Revision gerügt werden; Revisionsrecht, nicht modelliert.
 * § 469, OGH **RS0041846** (`ECLI:AT:OGH0002:1987:RS0041846`, 10ObS7/87; 10ObS28/87; 10ObS165/93; 2025-06-25): »Entzug des Parteiengehörs durch einen ungesetzlichen Vorgang liegt vor, wenn die Berufungsbeantwortung dem Berufungsgericht nicht vorgelegt wurde und die Partei mangels einer Berufungsverhandlung nicht imstande war, ihr Vorbringen vorzutragen.« Einordnung: Nichtvorlage der Berufungsbeantwortung ohne Berufungsverhandlung ist ein Entzug des Parteiengehörs durch ungesetzlichen Vorgang; modelliert in `parteiengehoerEntzogenDurchNichtvorlage`.
-* § 469, OGH **RW0000867** (`ECLI:AT:OLG0009:2016:RW0000867`, 15R179/16b; 2016-11-28): »Die Unanfechtbarkeit des Beschlusses, mit dem das Erstgericht der Berufung nach § 469 Abs 3 ZPO selbst stattgibt, erfasst nicht die darin aufgenommene Kostenentscheidung.« Einordnung: Zweite Instanz (Oberlandesgericht, Rechtssatz RW…): Die Unanfechtbarkeit der Selbststattgabe erfasst nicht die Kostenentscheidung; modelliert in `rechtsmittelGegenSelbststattgabeNachRW`, Spannung zu Abs 3 Satz 2.
+* § 469, OLG Wien **RW0000867** (`ECLI:AT:OLG0009:2016:RW0000867`, 15R179/16b; 2016-11-28): »Die Unanfechtbarkeit des Beschlusses, mit dem das Erstgericht der Berufung nach § 469 Abs 3 ZPO selbst stattgibt, erfasst nicht die darin aufgenommene Kostenentscheidung.« Einordnung: Zweite Instanz (Oberlandesgericht, Rechtssatz RW…): Die Unanfechtbarkeit der Selbststattgabe erfasst nicht die Kostenentscheidung; modelliert in `rechtsmittelGegenSelbststattgabeNachRW`, Spannung zu Abs 3 Satz 2.
 * § 469, OGH **RS0116288** (`ECLI:AT:OGH0002:2002:RS0116288`, 3Ob23/02g; 3Ob11/11f; 2Ob249/12z; 2015-05-20): »Nach dem gemäß § 78 EO auch im Exekutionsverfahren analog anzuwendenden § 469 Abs 1 ZPO hat das Erstgericht im Falle von Formmängeln der Rechtsmittelschrift vor Vorlage eines Rechtsmittels allenfalls erforderliche Verbesserungsversuche vorzunehmen.« Einordnung: Verbesserungsversuche des Erstgerichts vor der Vorlage bei Formmängeln der Rechtsmittelschrift, im Exekutionsverfahren analog über § 78 EO; modelliert in `verbesserungsversuchVorVorlage`.
 * § 469, OGH **RS0105645** (`ECLI:AT:OGH0002:1996:RS0105645`, 1Ob2221/96s; 1996-07-26): »Wenn es die im Verfahren erster Instanz siegreiche Partei unterläßt, für ihren Prozeßstandpunkt nachteilige Feststellungen im Berufungsverfahren konkret zu bekämpfen, kann das in einer außerordentlichen Revision nicht mehr nachgeholt werden.« Einordnung: Die siegreiche Partei kann nachteilige Feststellungen, die sie in der Berufung nicht bekämpft hat, in der außerordentlichen Revision nicht mehr angreifen; steht in Spannung zu RS0042740; Revisionsrecht, nicht modelliert.
 * § 469, OGH **RS0041849** (`ECLI:AT:OGH0002:1960:RS0041849`, 3Ob32/60 (3Ob33/60, 3Ob34/60); 1960-02-09): »Findet das Erstgericht den Antrag des Berufungsgegners, das Rechtsmittel als verspätet zurückzuweisen, als unbegründet, so legt es den Akt, ohne dieses Begehren zu erledigen, der zweiten Instanz vor.« Einordnung: Das Erstgericht legt den Akt vor, ohne den Antrag auf Zurückweisung als verspätet zu erledigen, wenn es ihn für unbegründet hält; modelliert in `vorlageOhneErledigungDesVerspaetungsantrags`.
 * § 470, OGH **RS0041872** (`ECLI:AT:OGH0002:1993:RS0041872`, 1Fs1/93; 1993-05-05): »Die nach einem vorangehenden Aktenstudium vorzunehmende Ausschreibung einer Berufungsverhandlung ist nicht ein bloßer Formalakt und daher auch nicht unter den Begriff "andere Beschlüsse und Zwischenerledigungen" (§ 110 Abs 1 Geo) zu subsumieren.« Einordnung: Die Ausschreibung einer Berufungsverhandlung nach dem Aktenstudium ist kein Formalakt, rund zweieinhalb Monate gelten als erreichbar; eine Geschäftsordnungsfrage ohne Frist im Gesetz, nicht modelliert.
 * § 471, OGH **RS0006451** (`ECLI:AT:OGH0002:1954:RS0006451`, 1Ob715/54; 1Ob802/54; 7Ob2/73; 2026-06-23): »Die Frage der Zulässigkeit des Rechtsmittels ist vor der Frage der Rechtzeitigkeit desselben zu prüfen.« Einordnung: Die Zulässigkeit des Rechtsmittels ist vor der Rechtzeitigkeit zu prüfen; modelliert in `pruefungDesMangels` (Reihenfolge).
 * § 471, OGH **RS0035572** (`ECLI:AT:OGH0002:1955:RS0035572`, Prä290/55; 1Ob156/56; 3Ob443/56 (3Ob444/56); 2026-06-16): »Prozesshindernisse können in höherer Instanz auch von Amts wegen nicht mehr wahrgenommen werden, wenn eine noch bindende Entscheidung über das Prozesshindernis entgegensteht.« Einordnung: Prozesshindernisse können bei bindender Vorentscheidung nicht mehr wahrgenommen werden; Fragen der Bindung, nicht modelliert.
-* § 471, OGH **RS0042235** (`ECLI:AT:OGH0002:1966:RS0042235`, 5Ob264/66; 6Ob39/69; 4Ob517/69; 2024-08-26): »Bei Anwendung des § 471 Z 3 ZPO ist kein allzustrenger Maßstab anzulegen (vgl 5 Ob 278/63). Der Berufungsantrag muss nicht dem Wortlaut des § 467 Z 3 ZPO entsprechen, es genügt, wenn aus der Berufungsschrift eindeutig entnommen werden kann, welche Entscheidung der Berufungswerber anstrebt.« Einordnung: Bei § 471 Z 3 gilt kein allzu strenger Maßstab; der Berufungsantrag muss nicht dem Wortlaut entsprechen, ein fehlender wird nicht ergänzt; modelliert in `z3ErfordernisseErfuellt`.
-* § 471, OGH **RI0100227** (`ECLI:AT:OLG0819:2024:RI0100227`, 3R31/24v; 2024-07-11): »Die weite Formulierung des § 471 Z 4 ZPO umfasst nicht nur die Fälle, in denen ein Versäumungsurteil wegen Nichtigkeit im Sinn des § 477 Abs 1 Z 4 und Z 5 ZPO bekämpft wird, sondern auch jene, in denen die Ursache für die unterstellte Säumnis das Ergebnis eines Verfahrensmangels oder einer unrichtigen rechtlichen Beurteilung ist, zB wenn die materiellen Voraussetzungen für die Fällung eines Versäumungsurteils wegen Säumnis bei Erstattung der Klagebeantwortung nicht vorliegen.« Einordnung: Zweite Instanz (Oberlandesgericht, Rechtssatz RI…): Z 4 erfasst auch Fälle, in denen die unterstellte Säumnis auf einem Verfahrensmangel oder einer unrichtigen rechtlichen Beurteilung beruht; modelliert in `z4NachRechtssatz`, Spannung zum Wortlaut.
-* § 471, OGH **RI0100140** (`ECLI:AT:OLG0819:2023:RI0100140`, 23Rs5/23s; 13Ra30/23v; 2023-11-28): »Die gesetzmäßige (auch sog: rechtsprechungskonforme) Ausführung des Berufungsgrunds der unrichtigen Tatsachenfeststellung aufgrund unrichtiger Beweiswürdigung erfordert es nicht nur deutlich zu machen, welche konkrete Tatsachenfeststellung (dh welche Sätze/welcher Satz) des Urteils der Berufungswerber bekämpft und „ersetzt wissen will“, sondern es muss auch hinreichend klar werden, welche Feststellungen er statt dieser im Detail zu treffen wünscht.« Einordnung: Zweite Instanz (Oberlandesgericht, Rechtssatz RI…): Gesetzmäßige Ausführung der Beweisrüge verlangt Benennung der bekämpften und der begehrten Ersatzfeststellung; betrifft die Berufungsgründe (§ 467 Z 3), nicht modelliert.
-* § 471, OGH **RS0041861** (`ECLI:AT:OGH0002:1992:RS0041861`, 1Ob640/92; 7Ob58/00f; 6Ob53/02s; 2021-10-22): »Eine nur aus unzulässigen Rechtsmittelgründen erhobene Berufung ist einer gesetzlich unzulässigen Berufung gleichzustellen.« Einordnung: Eine nur aus unzulässigen Rechtsmittelgründen erhobene Berufung ist einer gesetzlich unzulässigen gleichzustellen; modelliert in `nurUnzulaessigeGruende`.
-* § 471, OGH **RS0042160** (`ECLI:AT:OGH0002:1965:RS0042160`, 2Ob259/65; 2Ob32/67; 2Ob288/67; 2020-05-27): »Das Rechtsmittel entspricht nur dann den formellen Erfordernissen, wenn sich aus dem Antrag und der Begründung der Umfang der Anfechtung des Urteiles ergibt; andernfalls ist es zu verwerfen.« Einordnung: Das Rechtsmittel entspricht nur dann den formellen Erfordernissen, wenn sich der Umfang der Anfechtung aus Antrag und Begründung ergibt; sonst ist es zu verwerfen; in `z3ErfordernisseErfuellt` über den Umfang berücksichtigt.
+* § 471, OGH **RS0042235** (`ECLI:AT:OGH0002:1966:RS0042235`, 5Ob264/66; 6Ob39/69; 4Ob517/69; 2024-08-26): »Bei Anwendung des § 471 Z 3 ZPO ist kein allzustrenger Maßstab anzulegen (vgl 5 Ob 278/63). Der Berufungsantrag muss nicht dem Wortlaut des § 467 Z 3 ZPO entsprechen, es genügt, wenn aus der Berufungsschrift eindeutig entnommen werden kann, welche Entscheidung der Berufungswerber anstrebt.« Einordnung: Bei § 471 Z 3 gilt kein allzu strenger Maßstab; der Berufungsantrag muss nicht dem Wortlaut entsprechen, ein fehlender wird nicht ergänzt; modelliert in `z3MangelVorhanden`.
+* § 471, OLG Innsbruck **RI0100227** (`ECLI:AT:OLG0819:2024:RI0100227`, 3R31/24v; 2024-07-11): »Die weite Formulierung des § 471 Z 4 ZPO umfasst nicht nur die Fälle, in denen ein Versäumungsurteil wegen Nichtigkeit im Sinn des § 477 Abs 1 Z 4 und Z 5 ZPO bekämpft wird, sondern auch jene, in denen die Ursache für die unterstellte Säumnis das Ergebnis eines Verfahrensmangels oder einer unrichtigen rechtlichen Beurteilung ist, zB wenn die materiellen Voraussetzungen für die Fällung eines Versäumungsurteils wegen Säumnis bei Erstattung der Klagebeantwortung nicht vorliegen.« Einordnung: Zweite Instanz (Oberlandesgericht, Rechtssatz RI…): Z 4 erfasst auch Fälle, in denen die unterstellte Säumnis auf einem Verfahrensmangel oder einer unrichtigen rechtlichen Beurteilung beruht; modelliert in `z4NachRechtssatz`, Spannung zum Wortlaut.
+* § 471, OLG Innsbruck **RI0100140** (`ECLI:AT:OLG0819:2023:RI0100140`, 23Rs5/23s; 13Ra30/23v; 2023-11-28): »Die gesetzmäßige (auch sog: rechtsprechungskonforme) Ausführung des Berufungsgrunds der unrichtigen Tatsachenfeststellung aufgrund unrichtiger Beweiswürdigung erfordert es nicht nur deutlich zu machen, welche konkrete Tatsachenfeststellung (dh welche Sätze/welcher Satz) des Urteils der Berufungswerber bekämpft und „ersetzt wissen will“, sondern es muss auch hinreichend klar werden, welche Feststellungen er statt dieser im Detail zu treffen wünscht.« Einordnung: Zweite Instanz (Oberlandesgericht, Rechtssatz RI…): Gesetzmäßige Ausführung der Beweisrüge verlangt Benennung der bekämpften und der begehrten Ersatzfeststellung; betrifft die Berufungsgründe (§ 467 Z 3), nicht modelliert.
+* § 471, OGH **RS0041861** (`ECLI:AT:OGH0002:1992:RS0041861`, 1Ob640/92; 7Ob58/00f; 6Ob53/02s; 2021-10-22): »Eine nur aus unzulässigen Rechtsmittelgründen erhobene Berufung ist einer gesetzlich unzulässigen Berufung gleichzustellen.« Einordnung: Eine nur aus unzulässigen Rechtsmittelgründen erhobene Berufung ist einer gesetzlich unzulässigen gleichzustellen; modelliert in `nurUnzulaessigeGruende` (Eingabe ‚nur unzulässige Gründe‘, Ausgang `besteht` oder ‚nicht geregelt‘).
+* § 471, OGH **RS0042160** (`ECLI:AT:OGH0002:1965:RS0042160`, 2Ob259/65; 2Ob32/67; 2Ob288/67; 2020-05-27): »Das Rechtsmittel entspricht nur dann den formellen Erfordernissen, wenn sich aus dem Antrag und der Begründung der Umfang der Anfechtung des Urteiles ergibt; andernfalls ist es zu verwerfen.« Einordnung: Das Rechtsmittel entspricht nur dann den formellen Erfordernissen, wenn sich der Umfang der Anfechtung aus Antrag und Begründung ergibt; sonst ist es zu verwerfen; in `z3MangelVorhanden` über den Umfang berücksichtigt.
 * § 471, OGH **RS0041863** (`ECLI:AT:OGH0002:1992:RS0041863`, 1Ob640/92; 3Ob518/93; 2Ob589/94; 2018-06-28): »Berufung nur aus dem auch in dieser Richtung ausgeführten Berufungsgrund der unrichtigen Beweiswürdigung erhoben, ist die Berufung zurückzuweisen.« Einordnung: Rechtssatz zu einer Berufung bei einem Streitgegenstand, der 15 000 Schilling nicht übersteigt; Betrag in Schilling, § 501 gehört nicht zu diesem Paket; nicht modelliert.
 * § 471, OGH **RS0041334** (`ECLI:AT:OGH0002:1975:RS0041334`, 2Ob155/75; 2Ob149/09i; 5Ob120/17h; 2017-08-29): »Die Partei, die einen der selbständigen Rechtskraft fähigen Ausspruch nicht mit Berufung angefochten hat, ist nicht berechtigt, diesen mit Revision zu bekämpfen; diese ist insoweit als unzulässig zurückzuweisen.« Einordnung: Wer einen selbständig rechtskraftfähigen Ausspruch nicht mit Berufung angefochten hat, kann ihn nicht mit Revision bekämpfen; Revisionsrecht, nicht modelliert.
 * § 471, OGH **RS0041052** (`ECLI:AT:OGH0002:1967:RS0041052`, 1Ob22/67; 5Ob167/67 (5Ob181/67); 6Ob303/68; 2016-10-18): »Zur Frage, ob und inwieweit bei Erfolglosigkeit einer Berufung, mit der eine Versäumung bestritten worden war, ein weiterer Rechtszug besteht (unter Verwertung von 1 Ob 592/54 und 2 Ob 503/54, beide JBl 1955,21, sowie der Lehre Novaks und Faschings).« Einordnung: Rechtssatz ohne eigene Aussage zur Frage, ob nach erfolgloser Berufung gegen die Annahme einer Versäumung ein weiterer Rechtszug besteht; nicht modelliert.
-* § 472, OGH **RS0104364** (`ECLI:AT:OGH0002:1996:RS0104364`, 1Ob2155/96k; 8ObA218/99p; 10ObS276/01p; 2026-10-22): »Nach Entscheidung und Abgabe des Aktes an die Kanzlei ist die Zurückziehung des Rechtsmittels nicht mehr zulässig.« Einordnung: Nach Entscheidung und Abgabe des Aktes an die Kanzlei ist die Zurückziehung des Rechtsmittels nicht mehr zulässig; modelliert in `zuruecknahmeNochZulaessig` im Modul `Berufungszuruecknahme484`.
-* § 472, OGH **RS0125569** (`ECLI:AT:OGH0002:2009:RS0125569`, 5Ob184/09h; 3Ob27/14p; 5Ob105/19f; 2025-09-30): »Aus der grundsätzlichen Selbständigkeit und Parallelität der Rechtsstreitigkeiten ergibt sich, dass ein Streitgenosse sich nur durch die Entscheidung gegenüber seinem Gegner, nicht aber gegenüber den anderen Streitgenossen beschwert erachten kann.« Einordnung: Ein Streitgenosse ist nur durch die Entscheidung gegenüber seinem Gegner beschwert; modelliert in `streitgenosseBeschwert`.
+* § 472, OGH **RS0104364** (`ECLI:AT:OGH0002:1996:RS0104364`, 1Ob2155/96k; 8ObA218/99p; 10ObS276/01p; 2026-10-22): »Nach Entscheidung und Abgabe des Aktes an die Kanzlei ist die Zurückziehung des Rechtsmittels nicht mehr zulässig.« Einordnung: Nach Entscheidung und Abgabe des Aktes an die Kanzlei ist die Zurückziehung des Rechtsmittels nicht mehr zulässig; modelliert in `zuruecknahmeNachRechtsprechung` im Modul `Berufungszuruecknahme484`.
+* § 472, OGH **RS0125569** (`ECLI:AT:OGH0002:2009:RS0125569`, 5Ob184/09h; 3Ob27/14p; 5Ob105/19f; 2025-09-30): »Aus der grundsätzlichen Selbständigkeit und Parallelität der Rechtsstreitigkeiten ergibt sich, dass ein Streitgenosse sich nur durch die Entscheidung gegenüber seinem Gegner, nicht aber gegenüber den anderen Streitgenossen beschwert erachten kann.« Einordnung: Ein Streitgenosse ist nur durch die Entscheidung gegenüber seinem Gegner beschwert (notwendige Bedingung: bei Entscheidung gegenüber anderen Streitgenossen ausgeschlossen, sonst allein keine Beschwer); modelliert in `streitgenosseBeschwert`.
 * § 472, OGH **RS0041842** (`ECLI:AT:OGH0002:1949:RS0041842`, 1Ob392/49; 3Ob335/55; 7Ob96/56; 2024-06-26): »Die sachliche Erledigung einer verspäteten oder nach ausdrücklichem Verzicht erhobenen Berufung durch das Berufungsgericht begründet Nichtigkeit, die mit dem Revisionsgrund des § 503 Z 1 ZPO geltend gemacht werden kann.« Einordnung: Die sachliche Erledigung einer verspäteten oder nach ausdrücklichem Verzicht erhobenen Berufung begründet Nichtigkeit; modelliert in `nichtigkeitBeiSachentscheidung`.
 * § 472, OGH **RS0049127** (`ECLI:AT:OGH0002:1950:RS0049127`, 3Ob194/50; 3Ob402/54; 1Ob28/75; 2022-06-22): »Ein Verzicht auf Rechtsmittel kann namens eines Minderjährigen nur vom ehelichen Vater oder Vormund mit Genehmigung des Vormundschaftsgerichtes, vom Armenvertreter mit Genehmigung des ehelichen Vaters oder Vormundes und des Vormundschaftsgerichtes gültig abgegeben werden.« Einordnung: Rechtssatz zum Rechtsmittelverzicht namens eines Minderjährigen mit Begriffen früherer Rechtslage (‚ehelicher Vater‘, ‚Vormundschaftsgericht‘); ob er in dieser Form noch gilt, ist nicht geprüft; nicht modelliert.
 * § 472, OGH **RS0049083** (`ECLI:AT:OGH0002:1965:RS0049083`, 8Ob76/65; 1Ob28/75; 5Ob504/83; 2022-06-22): »Die Unterlassung der Erhebung eines Rechtsmittels und die Außerstreitstellung von Tatsachen in einem Rechtsstreit durch den Beistand der beschränkt entmündigten Partei oder durch den Machthaber des Beistandes bedarf, da es sich nicht um Dispositivhandlungen handelt, nicht der pflegschaftsbehördlichen Genehmigung.« Einordnung: Rechtssatz zum Beistand der ‚beschränkt entmündigten‘ Partei; ob die Rechtsfigur noch gilt, ist nicht geprüft; nicht modelliert.
@@ -144,22 +144,24 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 468 (32 T
 Das Modul `Berufungsbeantwortung468` bildet §§ 468 bis 473 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen (Eingaben der Wertungen ohne Voreinstellung; Ausgänge: `besteht`, `ausgeschlossen`, ‚nicht geregelt‘, `offen`):
 
 * **Zustellung und Zurückweisung (`zustellung468_beispiele`, `zurueckweisung468_beispiele`, `zurueckweisung_und_vorlage_nebeneinander`, `vermutung468_beispiele`):** Die Berufungsschrift wird bei rechtzeitiger Erhebung zugestellt; verspätete oder mangels Anmeldung unzulässige Berufungen sind zurückzuweisen, ein feststehender Grund schlägt eine offene Wertung des anderen.
-* **Berufungsbeantwortung (`beantwortungsfrist468_beispiele`, `beantwortungsfrist_verfahrenshilfe`, `beantwortung_rechtzeitig_beispiele`, `ruege_beispiele`, `vorbringen468_beispiele`, `beantwortungserfordernisse_beispiele`, `verstaendigung468_beispiele`):** Die Frist von vier Wochen (28 Tage) endet am letzten Tag, bei einem Ende auf einem freien Tag am nächsten; die Verfahrenshilfe verschiebt den Beginn; ohne ausdrückliche Bezugnahme des Berufungswerbers besteht keine Rügepflicht; neues Vorbringen ist bei sonstigem Ausschluss in der Beantwortung bekanntzugeben.
-* **Vorlage (`vorlage468_beispiele`, `vorbereitung468_beispiele`, `abschriften_beispiele`, `selbststattgabe_beispiele`, `kostenentscheidung_wortlaut_und_rw`):** Das Erstgericht legt nach Eingang der Beantwortung oder fruchtlosem Fristablauf vor; die Selbststattgabe ist unanfechtbar, nach einem Rechtssatz zweiter Instanz nicht für die Kostenentscheidung.
-* **Vorprüfung (`aktenpruefung_beispiele`, `vorlage471_beispiele`, `pruefungsreihenfolge_beispiele`, `z3468_beispiele`, `z4_wortlaut_und_rechtssatz`, `vorlage471_monoton`):** Ein feststehender Grund des § 471 schlägt offene Wertungen; die Zulässigkeit wird vor der Rechtzeitigkeit geprüft.
-* **Unzulässigkeit (`unzulaessig472_beispiele`, `verzicht468_beispiele`, `kostenzahlung_unerheblich`, `annahme_unerheblich`, `streitgenosse_beispiele`):** Fehlen der Berechtigung oder gültiger Verzicht machen die Berufung unzulässig; die Annahme des Verzichts durch den Gegner und die Zahlung der Kosten sind unerheblich.
+* **Berufungsbeantwortung (`beantwortungsfrist468_beispiele`, `beantwortungsfrist_verfahrenshilfe`, `beantwortung_rechtzeitig_beispiele`, `beantwortung_verfahrenshilfe_rechtzeitig`, `ruege_beispiele`, `rechtsmittelfunktion_nur_moeglich`, `vorbringen468_beispiele`, `beantwortungserfordernisse_beispiele`, `verstaendigung468_beispiele`):** Die Frist von vier Wochen (28 Tage) endet am letzten Tag, bei einem Ende auf einem freien Tag am nächsten; die Verfahrenshilfe verschiebt den Beginn; ohne ausdrückliche Bezugnahme des Berufungswerbers besteht keine Rügepflicht; neues Vorbringen ist bei sonstigem Ausschluss in der Beantwortung bekanntzugeben.
+* **Vorlage (`vorlage468_beispiele`, `vorlage_verfahrenshilfe`, `vorbereitung468_beispiele`, `abschriften_beispiele`, `selbststattgabe_beispiele`, `kostenentscheidung_wortlaut_und_rw`):** Das Erstgericht legt nach Eingang der Beantwortung oder fruchtlosem Fristablauf vor; die Selbststattgabe ist unanfechtbar, nach einem Rechtssatz zweiter Instanz nicht für die Kostenentscheidung.
+* **Vorprüfung (`aktenpruefung_beispiele`, `vorlage471_beispiele`, `pruefungsreihenfolge_beispiele`, `z3468_beispiele`, `z4_wortlaut_und_rechtssatz`, `vorlage471_monoton`):** Ein feststehender Grund des § 471 schlägt offene Wertungen; die Zulässigkeit wird vor der Rechtzeitigkeit geprüft. `z3MangelVorhanden` liefert `ja`, wenn der Mangel der Z 3 (Antrag fehlt) vorhanden ist; `nurUnzulaessigeGruende` liefert einen `Ausgang` (`ja` ⇒ `besteht`, `nein` ⇒ ‚nicht geregelt‘, `offen` ⇒ `offen`).
+* **Unzulässigkeit (`unzulaessig472_beispiele`, `verzicht468_beispiele`, `kostenzahlung_unerheblich`, `annahme_unerheblich`, `streitgenosse_beispiele`, `streitgenosse_notwendige_bedingung`):** Fehlen der Berechtigung oder gültiger Verzicht machen die Berufung unzulässig; die Annahme des Verzichts durch den Gegner ist keine Bedingung seiner Wirksamkeit (`annahmeKeineBedingungDesVerzichts`: sagt nicht, dass der Verzicht schon deshalb wirksam ist) und die Zahlung der Kosten ist unerheblich; ein Streitgenosse ist nur durch die Entscheidung gegenüber seinem Gegner beschwert (notwendige Bedingung).
 * **Entscheidung des Senats (`senat468_beispiele`, `antrag_aendert_nichts`, `erhebungen468_beispiele`):** Bei einem Grund des § 471 entscheidet der Senat ohne Verhandlung, auch bei Antrag auf Verhandlung; die vorgängigen Erhebungen führen nicht zur Umwürdigung unmittelbar aufgenommener Beweise.
 
 **Annahmen:**
 
-* Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss).
-* Die Notfrist des § 468 Abs 2 ist eine Handlungsfrist nach § 125 Abs 1 und § 126 Abs 2: Sie rechnet ab dem Tag nach der Zustellung, vier Wochen sind 28 Tage, ein Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten anderen Tag. Eine Hemmung nach § 222 ZPO ist nicht gerechnet.
+* Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). ‚Nur‘ in einer Rechtsprechungs- oder Gesetzesstelle nennt eine notwendige Bedingung: Fehlt sie, ist das Ergebnis `ausgeschlossen`; ist sie erfüllt, folgt daraus allein nichts (‚nicht geregelt‘), so bei `streitgenosseBeschwert` (RS0125569).
+* Die Notfrist des § 468 Abs 2 ist eine Handlungsfrist nach § 125 Abs 1 und § 126 Abs 2: Sie rechnet ab dem Tag nach der Zustellung, vier Wochen sind 28 Tage, ein Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten anderen Tag. Eine Hemmung nach § 222 ZPO ist nicht gerechnet. Die Verschiebung des Beginns durch einen Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3, nach § 468 Abs 3 sinngemäß) ist in `beantwortungRechtzeitig` und `vorlagePflicht` über `Antrag464` modelliert; ist der Antrag noch nicht entschieden, ist die Rechtzeitigkeit nach dem unverschobenen Fristende `offen`.
 * Das Modell prüft die Berufung nicht auf alle Voraussetzungen; jede Funktion bildet die genannte Stelle ab. ‚Erscheint‘ in § 471 Z 1 bis 3 ist eine Wertung der Eingabe.
 * Der Rechtssatz RS0006957 (Vermutung der Rechtzeitigkeit gilt nicht bei öffentlicher Urkunde) wird als Ausschluss der Vermutung gelesen, nicht als Aussage über das Ergebnis der Prüfung.
 
 ## Mutationstest
 
-`tools/mutiere.py` (-j 2): 141 Mutanten, 128 gültig, 121 getötet, 7 überlebt, 13 ungültig. Sätze ohne brechenden Mutanten (5 von 30): `vorlage471_monoton`, `kostenzahlung_unerheblich`, `annahme_unerheblich`, `senat468_beispiele`, `antrag_aendert_nichts`. Definitionen ohne Killer: keine. Die sieben Überlebenden vertauschen die Argumente von `Wertung.oder` und `Wertung.und` (`zurueckweisungDurchErstgericht`, `einerDerFaelleVorliegt`, `z4NachRechtssatz`, `verzichtLiegtVor`, `berufungUnzulaessig472`) oder von `Bevollmaechtigte34.tagesfristEnde` (`beantwortungsfristEnde`, `beantwortungsfristEndeNachAntrag`; Ereignistag und Tage werden addiert); alle sieben sind gleichwertig, weil die Verknüpfungen kommutativ sind und die Summe von Ereignistag und Tagen gleich bleibt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert, `ausWertung` gegen `befugnis` getauscht, bei Parametern mit Unterstrich der Parameter wirksam gemacht) und von einem Satz des Moduls gebrochen: `vorlageUnzulaessigerBerufungZweckmaessig` (`zurueckweisung_und_vorlage_nebeneinander`), `rechtsmittelfunktionDerBeantwortung` (`ruege_beispiele`), `vorlageAnBerufungssenat` (`vorlage471_beispiele`, `vorlage471_monoton`), `nurUnzulaessigeGruende` (`z4_wortlaut_und_rechtssatz`), `z4NachWortlaut` (`z4_wortlaut_und_rechtssatz`), `senatEntscheidetOhneVerhandlung` (`senat468_beispiele`, `antrag_aendert_nichts`), `erhebungenAnzuordnen` (`erhebungen468_beispiele`). Die Sätze ohne brechenden Mutanten sind damit gebunden: `kostenzahlung_unerheblich` durch einen Mutanten, der die Kostenzahlung in `verzichtLiegtVor` wirksam macht, `annahme_unerheblich` durch einen, der die Annahme in `verzichtWirksamOhneAnnahme` wirksam macht.
+`tools/mutiere.py` (-j 2): 141 Mutanten, 128 gültig, 121 getötet, 7 überlebt, 13 ungültig. Sätze ohne brechenden Mutanten (5 von 30): `vorlage471_monoton`, `kostenzahlung_unerheblich`, `annahme_unerheblich`, `senat468_beispiele`, `antrag_aendert_nichts`. Definitionen ohne Killer: keine. Die sieben Überlebenden vertauschen die Argumente von `Wertung.oder` und `Wertung.und` (`zurueckweisungDurchErstgericht`, `einerDerFaelleVorliegt`, `z4NachRechtssatz`, `verzichtLiegtVor`, `berufungUnzulaessig472`) oder von `Bevollmaechtigte34.tagesfristEnde` (`beantwortungsfristEnde`, `beantwortungsfristEndeNachAntrag`; Ereignistag und Tage werden addiert); alle sieben sind gleichwertig, weil die Verknüpfungen kommutativ sind und die Summe von Ereignistag und Tagen gleich bleibt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert, `ausWertung` gegen `befugnis` getauscht, bei Parametern mit Unterstrich der Parameter wirksam gemacht) und von einem Satz des Moduls gebrochen: `vorlageUnzulaessigerBerufungZweckmaessig` (`zurueckweisung_und_vorlage_nebeneinander`), `rechtsmittelfunktionDerBeantwortung` (`ruege_beispiele`), `vorlageAnBerufungssenat` (`vorlage471_beispiele`, `vorlage471_monoton`), `nurUnzulaessigeGruende` (`z4_wortlaut_und_rechtssatz`), `z4NachWortlaut` (`z4_wortlaut_und_rechtssatz`), `senatEntscheidetOhneVerhandlung` (`senat468_beispiele`, `antrag_aendert_nichts`), `erhebungenAnzuordnen` (`erhebungen468_beispiele`). Die Sätze ohne brechenden Mutanten sind damit gebunden: `kostenzahlung_unerheblich` durch einen Mutanten, der die Kostenzahlung in `verzichtLiegtVor` wirksam macht, `annahme_unerheblich` durch einen, der die Annahme in `annahmeKeineBedingungDesVerzichts` wirksam macht.
+
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def streitgenosseBeschwert --def rechtsmittelfunktionDerBeantwortung --def annahmeKeineBedingungDesVerzichts --def beantwortungRechtzeitig --def vorlagePflicht --def nurUnzulaessigeGruende --def z3MangelVorhanden`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert („nur“ als notwendige Bedingung, Eingabe `zugebilligt`, Verfahrenshilfe über `Antrag464`, `nurUnzulaessigeGruende` mit Ausgang, `z3MangelVorhanden` umbenannt): 25 Mutanten, 19 gültig, 19 getötet, 0 überlebt, 6 ungültig (Fehler in einer Definition; zählen nicht). Ohne gültigen Mutanten des Werkzeugs blieben `rechtsmittelfunktionDerBeantwortung` und `nurUnzulaessigeGruende`; Handmutanten (alle gültig und getötet): `rechtsmittelfunktionDerBeantwortung`: Tatsachen auf ‚nicht geregelt‘, Verfahrensmangel auf `besteht`, Feststellungsmangel auf `ausgeschlossen`, rechtliche Beurteilung auf ‚nicht geregelt‘: brechen `ruege_beispiele`. `nurUnzulaessigeGruende`: Wertung verneint, oder immer `besteht`: bricht `z4_wortlaut_und_rechtssatz`.
 
 ## Nicht modelliert
 
@@ -247,12 +249,13 @@ def beantwortungsfristBeginn (k : Fristkalender) (zustellungDerBerufungsschrift 
 def beantwortungsfristEndeNachAntrag (k : Fristkalender) (zustellungDerBerufungsschrift : Tag) (a : Antrag464) : Option Tag :=
   (beantwortungsfristBeginn k zustellungDerBerufungsschrift a).map fun b => tagesfristEnde k b 28
 
-/-- **§ 468 Abs 2 Satz 1:** Der Berufungsgegner kann binnen der Notfrist eine Berufungsbeantwortung einbringen: `besteht`, wenn sie vom Zustellungstag an bis einschließlich zum Fristende eingebracht wird, `ausgeschlossen` danach; vor der Zustellung regelt Satz 1 nichts (‚nicht geregelt‘).
+/-- **§ 468 Abs 2 Satz 1 (mit § 468 Abs 3 und § 464 Abs 3):** Der Berufungsgegner kann binnen der Notfrist eine Berufungsbeantwortung einbringen: `besteht`, wenn sie vom Zustellungstag an bis einschließlich zum Fristende eingebracht wird, `ausgeschlossen` danach; vor der Zustellung regelt Satz 1 nichts (‚nicht geregelt‘). Das Fristende berücksichtigt die Verschiebung durch einen Antrag auf Beigebung eines Rechtsanwalts (`Antrag464`, `beantwortungsfristEndeNachAntrag`): Ist der Beginn noch nicht bestimmt (Antrag unentschieden), ist eine nach dem unverschobenen Fristende eingebrachte Beantwortung `offen`, eine bis dahin eingebrachte `besteht`.
     * @key p468/abs2/satz1 -/
-def beantwortungRechtzeitig (k : Fristkalender) (zustellungDerBerufungsschrift einbringung : Tag) : Ausgang :=
+def beantwortungRechtzeitig (k : Fristkalender) (zustellungDerBerufungsschrift einbringung : Tag) (a : Antrag464) : Ausgang :=
   if einbringung < zustellungDerBerufungsschrift then .nichtGeregelt
-  else if einbringung ≤ beantwortungsfristEnde k zustellungDerBerufungsschrift then .besteht
-  else .ausgeschlossen
+  else match beantwortungsfristEndeNachAntrag k zustellungDerBerufungsschrift a with
+    | none => if einbringung ≤ beantwortungsfristEnde k zustellungDerBerufungsschrift then .besteht else .offen
+    | some ende => if einbringung ≤ ende then .besteht else .ausgeschlossen
 
 /-! ## Berufungsbeantwortung: Rügeobliegenheit, neues Vorbringen, Erfordernisse (§ 468 Abs 2 Satz 2 und 3, Abs 3 und 4) -/
 
@@ -273,7 +276,7 @@ inductive Gegenstand468 where
 def nichtGehaltenZuRuegen (berufungswerberBeziehtSichAusdruecklich : Bool) : Ausgang :=
   if berufungswerberBeziehtSichAusdruecklich then .nichtGeregelt else .besteht
 
-/-- Die Rügepflicht des Berufungsgegners nach der Rechtsprechung zur Berufung (OGH RS0113473: ausdrückliche Bezugnahme des Berufungswerbers in Tatsachen- und Beweisrüge löst die Rügepflicht in der Berufungsbeantwortung aus) und zum Anwendungsbereich (RS0115460, RS0115672: nur primäre Verfahrensmängel und unrichtige Tatsachenfeststellungen, nicht Feststellungsmängel): `besteht` bei ausdrücklicher Bezugnahme zu Tatsachenfeststellung oder Verfahrensmangel; `ausgeschlossen` bei Feststellungsmangel oder ohne ausdrückliche Bezugnahme; für die rechtliche Beurteilung regeln die Rechtssätze nichts (‚nicht geregelt‘).
+/-- Die Rügepflicht des Berufungsgegners nach der Rechtsprechung zur Berufung (OGH RS0113473: ausdrückliche Bezugnahme des Berufungswerbers in Tatsachen- und Beweisrüge löst die Rügepflicht in der Berufungsbeantwortung aus) und zum Anwendungsbereich (RS0115460, RS0115672: nur primäre Verfahrensmängel und unrichtige Tatsachenfeststellungen, nicht Feststellungsmängel); für Verfahrensmängel stützt sich die Rügepflicht außerdem auf den Rechtssatz zweiter Instanz LG St. Pölten RSP0000069 (bindet das Modell nicht): `besteht` bei ausdrücklicher Bezugnahme zu Tatsachenfeststellung oder Verfahrensmangel; `ausgeschlossen` bei Feststellungsmangel oder ohne ausdrückliche Bezugnahme; für die rechtliche Beurteilung regeln die Rechtssätze nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 468 Abs 2 Satz 2 (mit § 473a). -/
 def ruegepflichtNachRechtsprechung (g : Gegenstand468) (berufungswerberBeziehtSichAusdruecklich : Bool) : Ausgang :=
   match g with
@@ -282,12 +285,12 @@ def ruegepflichtNachRechtsprechung (g : Gegenstand468) (berufungswerberBeziehtSi
   | .tatsachenfeststellung => if berufungswerberBeziehtSichAusdruecklich then .besteht else .ausgeschlossen
   | .verfahrensmangel => if berufungswerberBeziehtSichAusdruecklich then .besteht else .ausgeschlossen
 
-/-- Die Berufungsbeantwortung hat nur eingeschränkt Rechtsmittelfunktion (OGH RS0119592): Zu unrichtigen Tatsachenfeststellungen, Beweiswürdigung und Verfahrensmängeln erster Instanz `besteht` sie, eine eigenständige Bekämpfung rechtlicher Gründe wird nicht eröffnet (`ausgeschlossen`); zum Feststellungsmangel sagt der Rechtssatz nichts (‚nicht geregelt‘).
+/-- Der Berufungsbeantwortung kann, ‚wenn überhaupt, nur eingeschränkt‘ Rechtsmittelfunktion zugebilligt werden, ‚lediglich‘ zu Tatsachenfeststellungen, Beweiswürdigung und Verfahrensmängeln erster Instanz (OGH RS0119592). Der Rechtssatz sagt ‚kann‘ und ‚wenn überhaupt‘: Er räumt die Möglichkeit ein, ordnet aber nicht an, dass die Funktion besteht. Für Tatsachenfeststellung und Verfahrensmangel ist deshalb die Wertung `zugebilligt` (Eingabe, ob und wie weit das Gericht im Einzelfall Rechtsmittelfunktion zubilligt) maßgeblich (`ja`: `besteht`, `nein`: ‚nicht geregelt‘, `offen`: `offen`); eine eigenständige Bekämpfung rechtlicher Gründe wird nicht eröffnet (`ausgeschlossen`, was die Eingabe auch sagt); zum Feststellungsmangel sagt der Rechtssatz nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 468 Abs 2. -/
-def rechtsmittelfunktionDerBeantwortung (g : Gegenstand468) : Ausgang :=
+def rechtsmittelfunktionDerBeantwortung (g : Gegenstand468) (zugebilligt : Wertung) : Ausgang :=
   match g with
-  | .tatsachenfeststellung => .besteht
-  | .verfahrensmangel => .besteht
+  | .tatsachenfeststellung => Ausgang.ausWertung zugebilligt
+  | .verfahrensmangel => Ausgang.ausWertung zugebilligt
   | .feststellungsmangel => .nichtGeregelt
   | .rechtlicheBeurteilung => .ausgeschlossen
 
@@ -311,14 +314,21 @@ def verstaendigungDesBerufungswerbers (beantwortungEingebracht : Bool) : Ausgang
 
 /-! ## Vorlage an das Berufungsgericht (§ 469) -/
 
-/-- **§ 469 Abs 1 Satz 1:** Nach rechtzeitigem Einlangen der Berufungsbeantwortung oder nach fruchtlosem Ablauf der Frist hat das Prozessgericht erster Instanz die Berufungsschrift, die Beantwortung und die Prozessakten samt Zustellnachweisen vorzulegen: `besteht`, wenn die Beantwortung bis einschließlich Fristende eingelangt ist (`eingang`) oder die Frist am Tag `heute` fruchtlos abgelaufen ist (`heute` nach dem Fristende, auch bei verspäteter Beantwortung); sonst regelt Satz 1 nichts (‚nicht geregelt‘: die Frist läuft noch).
+/-- **§ 469 Abs 1 Satz 1:** Nach rechtzeitigem Einlangen der Berufungsbeantwortung oder nach fruchtlosem Ablauf der Frist hat das Prozessgericht erster Instanz die Berufungsschrift, die Beantwortung und die Prozessakten samt Zustellnachweisen vorzulegen: `besteht`, wenn die Beantwortung bis einschließlich Fristende eingelangt ist (`eingang`) oder die Frist am Tag `heute` fruchtlos abgelaufen ist (`heute` nach dem Fristende, auch bei verspäteter Beantwortung); sonst regelt Satz 1 nichts (‚nicht geregelt‘: die Frist läuft noch). Das Fristende berücksichtigt die Verschiebung durch einen Antrag auf Beigebung eines Rechtsanwalts (`Antrag464`, `beantwortungsfristEndeNachAntrag`); ist der Beginn der Frist noch nicht bestimmt (Antrag unentschieden) und `heute` nach dem unverschobenen Fristende, ist die Pflicht `offen`.
     * @key p469/abs1/satz1 -/
-def vorlagePflicht (k : Fristkalender) (zustellungDerBerufungsschrift : Tag) (eingang : Option Tag) (heute : Tag) : Ausgang :=
-  let ende := beantwortungsfristEnde k zustellungDerBerufungsschrift
-  let rechtzeitigEingelangt := match eingang with
-    | some t => decide (t ≤ ende)
-    | none => false
-  if rechtzeitigEingelangt || ende < heute then .besteht else .nichtGeregelt
+def vorlagePflicht (k : Fristkalender) (zustellungDerBerufungsschrift : Tag) (eingang : Option Tag) (heute : Tag) (a : Antrag464) : Ausgang :=
+  match beantwortungsfristEndeNachAntrag k zustellungDerBerufungsschrift a with
+  | some ende =>
+      let rechtzeitigEingelangt := match eingang with
+        | some t => decide (t ≤ ende)
+        | none => false
+      if rechtzeitigEingelangt || ende < heute then .besteht else .nichtGeregelt
+  | none =>
+      let ende0 := beantwortungsfristEnde k zustellungDerBerufungsschrift
+      let rechtzeitigEingelangt := match eingang with
+        | some t => decide (t ≤ ende0)
+        | none => false
+      if rechtzeitigEingelangt then .besteht else if ende0 < heute then .offen else .nichtGeregelt
 
 /-- **§ 469 Abs 1 Satz 2:** Gibt der Inhalt der Berufungsschrift oder der Beantwortung zu einer Erledigung des Prozessgerichts erster Instanz Anlass, ist sie vor der Vorlage zu treffen, und werden Zustellmängel behauptet, sind vorher die notwendigen Erhebungen durchzuführen: `besteht` (Pflicht, vorher zu handeln), wenn einer der beiden Anlässe vorliegt; sonst ‚nicht geregelt‘.
     * @key p469/abs1/satz2 -/
@@ -433,13 +443,14 @@ def pruefungDesMangels (unzulaessig verspaetet : Wertung) : Mangel2 :=
     | .nein => .keiner
     | .offen => .offen)
 
-/-- Eine nur aus unzulässigen Rechtsmittelgründen erhobene Berufung ist einer gesetzlich unzulässigen Berufung gleichzustellen (OGH RS0041861): als Wertung für Z 2 `ja`, wenn nur unzulässige Gründe geltend gemacht sind (Eingabe), sonst ‚nicht geregelt‘ (`nein`).
+/-- Eine nur aus unzulässigen Rechtsmittelgründen erhobene Berufung ist einer gesetzlich unzulässigen Berufung gleichzustellen (OGH RS0041861): `besteht` (Gleichstellung mit der gesetzlich unzulässigen Berufung, Z 2), wenn nur unzulässige Gründe geltend gemacht sind (Wertung der Eingabe `ja`); `nein` heißt, der Rechtssatz sagt nichts (‚nicht geregelt‘, kein Umkehrschluss: ihr Fehlen macht die Berufung nicht zulässig); `offen` bleibt `offen`.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 471 Z 2. -/
-def nurUnzulaessigeGruende (nurUnzulaessigeGruendeGeltendGemacht : Wertung) : Wertung := nurUnzulaessigeGruendeGeltendGemacht
+def nurUnzulaessigeGruende (nurUnzulaessigeGruendeGeltendGemacht : Wertung) : Ausgang :=
+  Ausgang.ausWertung nurUnzulaessigeGruendeGeltendGemacht
 
-/-- Z 3 mit der Rechtsprechung: Kein allzu strenger Maßstab; der Berufungsantrag muss nicht dem Wortlaut entsprechen, es genügt, wenn sich eindeutig entnehmen lässt, welche Entscheidung angestrebt wird (OGH RS0042235); der Umfang der Anfechtung muss sich aus Antrag und Begründung ergeben (RS0042160). Ein fehlender Antrag wird nicht ergänzt. Die Wertung `z3AntragFehlt` entsteht aus der Eingabe, ob der Antrag gestellt ist (`berufungsantragGestellt`) und ob sich der Umfang eindeutig entnehmen lässt (`umfangEindeutigEntnehmbar`): ohne Antrag `ja`, mit Antrag `nein`, wenn der Umfang eindeutig entnehmbar ist (`ja`), sonst `ja` (`nein`) beziehungsweise `offen`.
+/-- Z 3 mit der Rechtsprechung (der Name sagt, was `ja` bedeutet: `ja` heißt, der Mangel der Z 3 ‚Antrag fehlt‘ ist vorhanden, nicht, dass die Erfordernisse erfüllt sind): Kein allzu strenger Maßstab; der Berufungsantrag muss nicht dem Wortlaut entsprechen, es genügt, wenn sich eindeutig entnehmen lässt, welche Entscheidung angestrebt wird (OGH RS0042235); der Umfang der Anfechtung muss sich aus Antrag und Begründung ergeben (RS0042160). Ein fehlender Antrag wird nicht ergänzt. Die Wertung `z3AntragFehlt` entsteht aus der Eingabe, ob der Antrag gestellt ist (`berufungsantragGestellt`) und ob sich der Umfang eindeutig entnehmen lässt (`umfangEindeutigEntnehmbar`): ohne Antrag `ja`, mit Antrag `nein`, wenn der Umfang eindeutig entnehmbar ist (`ja`), sonst `ja` (`nein`) beziehungsweise `offen`.
     * @key p471/z3 -/
-def z3ErfordernisseErfuellt (berufungsantragGestellt : Bool) (umfangEindeutigEntnehmbar : Wertung) : Wertung :=
+def z3MangelVorhanden (berufungsantragGestellt : Bool) (umfangEindeutigEntnehmbar : Wertung) : Wertung :=
   if !berufungsantragGestellt then .ja
   else Wertung.nicht umfangEindeutigEntnehmbar
 
@@ -475,10 +486,10 @@ def verzichtTrotzWillensmangel (willensmangel : Bool) : Ausgang :=
 def berufungUnzulaessig472 (rechtsmittelStehtZu gueltigerVerzicht : Wertung) : Ausgang :=
   Ausgang.ausWertung (Wertung.oder (Wertung.nicht rechtsmittelStehtZu) gueltigerVerzicht)
 
-/-- Ein Streitgenosse kann sich nur durch die Entscheidung gegenüber seinem Gegner beschwert erachten, nicht durch die Entscheidung gegenüber den anderen Streitgenossen (OGH RS0125569): `besteht` für die Entscheidung gegenüber seinem Gegner, sonst `ausgeschlossen`.
+/-- Ein Streitgenosse kann sich nur durch die Entscheidung gegenüber seinem Gegner beschwert erachten, nicht durch die Entscheidung gegenüber den anderen Streitgenossen (OGH RS0125569): ‚nur‘ nennt eine notwendige Bedingung. Betrifft die Entscheidung nicht seinen Gegner, ist die Beschwer `ausgeschlossen`; betrifft sie seinen Gegner, folgt daraus allein keine Beschwer (‚nicht geregelt‘; ob er beschwert ist, hängt davon ab, wie die Entscheidung ihn trifft).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 472 Abs 1. -/
 def streitgenosseBeschwert (entscheidungGegenueberSeinemGegner : Bool) : Ausgang :=
-  if entscheidungGegenueberSeinemGegner then .besteht else .ausgeschlossen
+  if entscheidungGegenueberSeinemGegner then .nichtGeregelt else .ausgeschlossen
 
 /-- Das Rechtsmittel des streitgenössischen Nebenintervenienten ist zurückzuweisen, wenn die Partei nach Ablauf der Rechtsmittelfrist auf das Rechtsmittel verzichtet hat (OGH RS0035560): `besteht` bei beidem (streitgenössische Nebenintervention, Verzicht nach Fristablauf), sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 472 Abs 1. -/
@@ -490,10 +501,10 @@ def nebenintervenientenRechtsmittelZurueckzuweisen (streitgenoessischerNebeninte
 def nichtigkeitBeiSachentscheidung (verspaetetOderNachVerzicht sachlichErledigt : Bool) : Ausgang :=
   if verspaetetOderNachVerzicht && sachlichErledigt then .besteht else .nichtGeregelt
 
-/-- **§ 472 Abs 2:** Die Wirksamkeit eines nach Verkündung oder Zustellung des erstrichterlichen Urteils erklärten Verzichts auf das Recht der Berufung ist nicht davon abhängig, dass der Gegner die Verzichtleistung angenommen hat: Der Verzicht ist wirksam (`besteht`), wenn er nach Verkündung oder Zustellung erklärt wurde, gleichgültig ob der Gegner angenommen hat; sonst regelt Abs 2 nichts (‚nicht geregelt‘).
+/-- **§ 472 Abs 2:** Die Wirksamkeit eines nach Verkündung oder Zustellung des erstrichterlichen Urteils erklärten Verzichts auf das Recht der Berufung ist nicht davon abhängig, dass der Gegner die Verzichtleistung angenommen hat. Der Absatz sagt nur, dass die Annahme keine Bedingung der Wirksamkeit ist, nicht, dass der Verzicht schon deshalb wirksam ist: `besteht` (die Annahme darf fehlen), wenn ein Verzicht nach Verkündung oder Zustellung vorliegt (`verzichtLiegtVor`: `ja`, Wertung, ausdrücklich und unzweifelhaft nach `verzichtLiegtVor`), gleichgültig ob der Gegner angenommen hat; `offen`, wenn offen ist, ob ein Verzicht vorliegt; sonst (kein Verzicht oder keiner nach Verkündung oder Zustellung) regelt Abs 2 nichts (‚nicht geregelt‘). Ob der Verzicht im Übrigen wirksam ist (zum Beispiel Vertretungsbefugnis), sagt Abs 2 nicht.
     * @key p472/abs2 -/
-def verzichtWirksamOhneAnnahme (nachVerkuendungOderZustellung : Bool) (_gegnerHatAngenommen : Bool) : Ausgang :=
-  if nachVerkuendungOderZustellung then .besteht else .nichtGeregelt
+def annahmeKeineBedingungDesVerzichts (verzichtLiegt : Wertung) (nachVerkuendungOderZustellung : Bool) (_gegnerHatAngenommen : Bool) : Ausgang :=
+  if nachVerkuendungOderZustellung then Ausgang.ausWertung verzichtLiegt else .nichtGeregelt
 
 /-! ## Entscheidung des Berufungssenats und vorgängige Erhebungen (§ 473) -/
 
@@ -560,10 +571,20 @@ theorem beantwortungsfrist468_beispiele :
     beantwortungsfristEnde kalender2026 (tagNr 2026 12 2) = tagNr 2026 12 30 := by decide
 
 theorem beantwortung_rechtzeitig_beispiele :
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) = .besteht ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 29) = .ausgeschlossen ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 11 27) = .besteht ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 11 26) = .nichtGeregelt := by decide
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner = .besteht ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 11 27) .keiner = .besteht ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 11 26) .keiner = .nichtGeregelt := by decide
+
+/-- Verfahrenshilfe (§ 468 Abs 3 mit § 464 Abs 3): Eine am 30. 12. 2026 eingebrachte Beantwortung ist ohne Antrag verspätet (Ende 28. 12.), bei einem am 1. 12. gestellten und am 2. 12. rechtskräftig abgewiesenen Antrag rechtzeitig (neuer Beginn 2. 12., Ende 30. 12.); bei unentschiedenem Antrag ist sie `offen`; eine bis zum 28. 12. eingebrachte ist bei jedem Stand des Antrags rechtzeitig. -/
+theorem beantwortung_verfahrenshilfe_rechtzeitig :
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) .keiner = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 31) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 1)) = .offen ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) (.gestelltUnentschieden (tagNr 2026 12 1)) = .besteht ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 29)) = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 31) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 3) (tagNr 2026 12 4)) = .besteht := by decide
 
 /-- Verfahrenshilfe: Ein am letzten Tag der Frist (28. 12.) gestellter Antrag verschiebt den Beginn bei Beigebung auf den späteren Zustellungstag, bei Abweisung auf die Rechtskraft; ein am 29. 12. gestellter Antrag nicht; ein unentschiedener rechtzeitiger Antrag lässt den Beginn offen (`none`). -/
 theorem beantwortungsfrist_verfahrenshilfe :
@@ -587,10 +608,21 @@ theorem ruege_beispiele :
     ruegepflichtNachRechtsprechung .verfahrensmangel false = .ausgeschlossen ∧
     ruegepflichtNachRechtsprechung .feststellungsmangel true = .ausgeschlossen ∧
     ruegepflichtNachRechtsprechung .rechtlicheBeurteilung true = .nichtGeregelt ∧
-    rechtsmittelfunktionDerBeantwortung .tatsachenfeststellung = .besteht ∧
-    rechtsmittelfunktionDerBeantwortung .verfahrensmangel = .besteht ∧
-    rechtsmittelfunktionDerBeantwortung .feststellungsmangel = .nichtGeregelt ∧
-    rechtsmittelfunktionDerBeantwortung .rechtlicheBeurteilung = .ausgeschlossen := by decide
+    rechtsmittelfunktionDerBeantwortung .tatsachenfeststellung .ja = .besteht ∧
+    rechtsmittelfunktionDerBeantwortung .tatsachenfeststellung .nein = .nichtGeregelt ∧
+    rechtsmittelfunktionDerBeantwortung .tatsachenfeststellung .offen = .offen ∧
+    rechtsmittelfunktionDerBeantwortung .verfahrensmangel .ja = .besteht ∧
+    rechtsmittelfunktionDerBeantwortung .verfahrensmangel .nein = .nichtGeregelt ∧
+    rechtsmittelfunktionDerBeantwortung .verfahrensmangel .offen = .offen ∧
+    rechtsmittelfunktionDerBeantwortung .feststellungsmangel .ja = .nichtGeregelt ∧
+    rechtsmittelfunktionDerBeantwortung .rechtlicheBeurteilung .ja = .ausgeschlossen := by decide
+
+/-- ‚Kann‘ und ‚wenn überhaupt‘ (RS0119592): Für Tatsachenfeststellung und Verfahrensmangel ergibt sich `besteht` nur aus der Eingabe, nicht aus dem Gegenstand allein; für die rechtliche Beurteilung gilt `ausgeschlossen` bei jeder Eingabe. Die Eingabe unterscheidet die Lesarten ‚wird zugebilligt‘ und ‚wird nicht zugebilligt‘. -/
+theorem rechtsmittelfunktion_nur_moeglich (w : Wertung) :
+    rechtsmittelfunktionDerBeantwortung .rechtlicheBeurteilung w = .ausgeschlossen ∧
+    rechtsmittelfunktionDerBeantwortung .tatsachenfeststellung .nein ≠ rechtsmittelfunktionDerBeantwortung .tatsachenfeststellung .ja ∧
+    rechtsmittelfunktionDerBeantwortung .verfahrensmangel .nein ≠ rechtsmittelfunktionDerBeantwortung .verfahrensmangel .ja := by
+  refine ⟨rfl, ?_, ?_⟩ <;> decide
 
 theorem vorbringen468_beispiele :
     neuesVorbringenDesBerufungsgegners true .ja = .besteht ∧ neuesVorbringenDesBerufungsgegners false .ja = .ausgeschlossen ∧
@@ -607,12 +639,22 @@ theorem verstaendigung468_beispiele :
 
 /-- Vorlage: Die Frist für die Beantwortung endet am 28. 12. 2026; rechtzeitiges Einlangen löst die Vorlage aus, ebenso der fruchtlose Ablauf (`heute` nach dem Fristende, auch bei einer verspäteten Beantwortung); solange die Frist läuft und nichts eingelangt ist, ist nichts geregelt. -/
 theorem vorlage468_beispiele :
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 10)) (tagNr 2026 12 10) = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 28)) (tagNr 2026 12 28) = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 28) = .nichtGeregelt ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 29)) (tagNr 2026 12 29) = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 29)) (tagNr 2026 12 28) = .nichtGeregelt := by decide
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 10)) (tagNr 2026 12 10) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 28)) (tagNr 2026 12 28) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 28) .keiner = .nichtGeregelt ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 29)) (tagNr 2026 12 29) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 29)) (tagNr 2026 12 28) .keiner = .nichtGeregelt := by decide
+
+/-- Verfahrenshilfe (§ 468 Abs 3 mit § 464 Abs 3): Nach einem am 1. 12. gestellten und am 2. 12. abgewiesenen Antrag läuft die Frist bis 30. 12.; am 29. 12. ist die Vorlage nicht fällig (ohne Antrag am 29. 12. schon), am 31. 12. ja. Bei unentschiedenem Antrag ist die Vorlage nach dem unverschobenen Fristende (28. 12.) `offen`, vorher ‚nicht geregelt‘. -/
+theorem vorlage_verfahrenshilfe :
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .nichtGeregelt ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 31) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) (.gestelltUnentschieden (tagNr 2026 12 1)) = .offen ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 28) (.gestelltUnentschieden (tagNr 2026 12 1)) = .nichtGeregelt ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 28)) (tagNr 2026 12 29) (.gestelltUnentschieden (tagNr 2026 12 1)) = .besteht ∧
+    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 30)) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht := by decide
 
 theorem vorbereitung468_beispiele :
     erledigungVorVorlage true false = .besteht ∧ erledigungVorVorlage false true = .besteht ∧ erledigungVorVorlage false false = .nichtGeregelt ∧
@@ -664,9 +706,9 @@ theorem pruefungsreihenfolge_beispiele :
     pruefungDesMangels .offen .nein = .offen := by decide
 
 theorem z3468_beispiele :
-    z3ErfordernisseErfuellt false .ja = .ja ∧ z3ErfordernisseErfuellt false .nein = .ja ∧
-    z3ErfordernisseErfuellt true .ja = .nein ∧ z3ErfordernisseErfuellt true .nein = .ja ∧
-    z3ErfordernisseErfuellt true .offen = .offen := by decide
+    z3MangelVorhanden false .ja = .ja ∧ z3MangelVorhanden false .nein = .ja ∧
+    z3MangelVorhanden true .ja = .nein ∧ z3MangelVorhanden true .nein = .ja ∧
+    z3MangelVorhanden true .offen = .offen := by decide
 
 /-- Z 4 nach Wortlaut und Rechtssatz: Bestreitet die Berufung die Versäumung nicht, aber die Säumnis beruht auf einem Verfahrensmangel, liefert der Wortlaut ‚nicht geregelt‘, der Rechtssatz `besteht`. -/
 theorem z4_wortlaut_und_rechtssatz :
@@ -674,13 +716,13 @@ theorem z4_wortlaut_und_rechtssatz :
     z4NachWortlaut .ja = .besteht ∧ z4NachRechtssatz .ja .nein = .besteht ∧
     z4NachRechtssatz .nein .nein = .nichtGeregelt ∧ z4NachRechtssatz .nein .offen = .offen ∧
     rekursGegenVerwerfungNachZ4 true = .ausgeschlossen ∧ rekursGegenVerwerfungNachZ4 false = .nichtGeregelt ∧
-    nurUnzulaessigeGruende .ja = .ja := by decide
+    nurUnzulaessigeGruende .ja = .besteht ∧ nurUnzulaessigeGruende .nein = .nichtGeregelt ∧ nurUnzulaessigeGruende .offen = .offen := by decide
 
 theorem unzulaessig472_beispiele :
     berufungUnzulaessig472 .nein .nein = .besteht ∧ berufungUnzulaessig472 .ja .ja = .besteht ∧
     berufungUnzulaessig472 .ja .nein = .nichtGeregelt ∧ berufungUnzulaessig472 .offen .nein = .offen ∧
     berufungUnzulaessig472 .offen .ja = .besteht ∧ berufungUnzulaessig472 .nein .offen = .besteht ∧
-    streitgenosseBeschwert true = .besteht ∧ streitgenosseBeschwert false = .ausgeschlossen ∧
+    streitgenosseBeschwert true = .nichtGeregelt ∧ streitgenosseBeschwert false = .ausgeschlossen ∧
     nebenintervenientenRechtsmittelZurueckzuweisen true true = .besteht ∧ nebenintervenientenRechtsmittelZurueckzuweisen true false = .nichtGeregelt ∧
     nebenintervenientenRechtsmittelZurueckzuweisen false true = .nichtGeregelt ∧
     nichtigkeitBeiSachentscheidung true true = .besteht ∧ nichtigkeitBeiSachentscheidung true false = .nichtGeregelt ∧
@@ -690,16 +732,24 @@ theorem verzicht468_beispiele :
     verzichtLiegtVor true .ja false = .ja ∧ verzichtLiegtVor false .ja false = .nein ∧ verzichtLiegtVor true .nein false = .nein ∧
     verzichtLiegtVor true .offen false = .offen ∧
     verzichtTrotzWillensmangel true = .besteht ∧ verzichtTrotzWillensmangel false = .nichtGeregelt ∧
-    verzichtWirksamOhneAnnahme true true = .besteht ∧ verzichtWirksamOhneAnnahme false true = .nichtGeregelt := by decide
+    annahmeKeineBedingungDesVerzichts .ja true true = .besteht ∧ annahmeKeineBedingungDesVerzichts .ja true false = .besteht ∧
+    annahmeKeineBedingungDesVerzichts .ja false true = .nichtGeregelt ∧
+    annahmeKeineBedingungDesVerzichts .nein true false = .nichtGeregelt ∧ annahmeKeineBedingungDesVerzichts .nein true true = .nichtGeregelt ∧
+    annahmeKeineBedingungDesVerzichts .offen true false = .offen := by decide
 
 /-- Die Zahlung der Prozesskosten ist für die Frage, ob ein Verzicht vorliegt, ohne Bedeutung (OGH RS0037317). -/
 theorem kostenzahlung_unerheblich (a : Bool) (w : Wertung) : verzichtLiegtVor a w true = verzichtLiegtVor a w false := rfl
 
 /-- Ob der Gegner den Verzicht angenommen hat, ist für die Wirksamkeit ohne Bedeutung (§ 472 Abs 2). -/
-theorem annahme_unerheblich (b : Bool) : verzichtWirksamOhneAnnahme b true = verzichtWirksamOhneAnnahme b false := rfl
+theorem annahme_unerheblich (w : Wertung) (b : Bool) : annahmeKeineBedingungDesVerzichts w b true = annahmeKeineBedingungDesVerzichts w b false := rfl
 
 theorem streitgenosse_beispiele :
-    streitgenosseBeschwert true = .besteht := by decide
+    streitgenosseBeschwert true = .nichtGeregelt ∧ streitgenosseBeschwert false = .ausgeschlossen := by decide
+
+/-- ‚Nur durch die Entscheidung gegenüber seinem Gegner‘ (RS0125569) ist eine notwendige Bedingung: Aus ihr allein folgt nie `besteht`, ohne sie ist die Beschwer ausgeschlossen. -/
+theorem streitgenosse_notwendige_bedingung (b : Bool) :
+    streitgenosseBeschwert b ≠ .besteht ∧ (streitgenosseBeschwert b = .ausgeschlossen ↔ b = false) := by
+  cases b <;> simp [streitgenosseBeschwert]
 
 theorem senat468_beispiele :
     senatEntscheidetOhneVerhandlung .besteht false = .besteht ∧ senatEntscheidetOhneVerhandlung .offen false = .offen ∧

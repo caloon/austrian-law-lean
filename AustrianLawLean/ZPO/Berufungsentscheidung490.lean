@@ -37,7 +37,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 490 (5 Treffer), § 491 (2 Treffer), § 493 (0 Treffer), § 494 (2 Treffer), § 495 (7 Treffer), § 496 (168 Treffer); je Paragraph höchstens zehn Rechtssätze gelesen, die übrigen Treffer nicht (bei § 496 sind die zehn gelesenen nur ein kleiner Ausschnitt von 168). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut (Kennungen `RS…` sind Rechtssätze des OGH):
 * § 490, OGH **RS0123583** (`ECLI:AT:OGH0002:2008:RS0123583`, 3Ob44/08d; 2008-05-08): »Die Bestimmung des § 490 ZPO (allenfalls iVm § 513 ZPO) ist im Wege der Analogie auf in außerstreitigen Verfahren ergangene Unterhaltsbeschlüsse anzuwenden.« Einordnung: Betrifft die analoge Anwendung auf Unterhaltsbeschlüsse im Außerstreitverfahren; Außerstreitverfahren, nicht modelliert.
-* § 490, OGH **RS0108748** (`ECLI:AT:OGH0002:1997:RS0108748`, 8Ob342/97w; 1Ob107/98m; 3Ob44/08d; 2008-05-08): »§ 490 ZPO ist nur auf Leistungsurteile anwendbar, was aus dem Hinweis auf die Exekutionsfähigkeit des in Teilrechtskraft erwachsenen Teiles des Urteils hervorgeht.« Einordnung: § 490 gilt nur für Leistungsurteile; modelliert in `anwendbarAufUrteilsart`. Der Rest des Rechtssatzes betrifft die Zuständigkeit für die Bestätigung der Teilrechtskraft eines Scheidungsurteils und ist nicht modelliert.
+* § 490, OGH **RS0108748** (`ECLI:AT:OGH0002:1997:RS0108748`, 8Ob342/97w; 1Ob107/98m; 3Ob44/08d; 2008-05-08): »§ 490 ZPO ist nur auf Leistungsurteile anwendbar, was aus dem Hinweis auf die Exekutionsfähigkeit des in Teilrechtskraft erwachsenen Teiles des Urteils hervorgeht.« Einordnung: § 490 gilt nur für Leistungsurteile (‚nur‘ als notwendige Bedingung: bei anderen Urteilen ausgeschlossen, bei einem Leistungsurteil folgt daraus allein nichts); modelliert in `anwendbarAufUrteilsart` und über die Urteilsart in `ausspruchUeberExekutionsfaehigkeit`. Der Rest des Rechtssatzes betrifft die Zuständigkeit für die Bestätigung der Teilrechtskraft eines Scheidungsurteils und ist nicht modelliert.
 * § 490, OGH **RS0042799** (`ECLI:AT:OGH0002:1998:RS0042799`, 1Ob107/98m; 1998-06-09): »§ 490 ZPO ist auch im Revisionsverfahren anzuwenden.« Einordnung: Betrifft die Anwendung im Revisionsverfahren; Revisionsrecht, nicht modelliert.
 * § 490, OGH **RS0042090** (`ECLI:AT:OGH0002:1964:RS0042090`, 1Ob35/64; 2Ob49/79; 1Ob107/98m; 1998-06-09): »Eine Beschlußfassung des Berufungsgerichtes nach § 490 ZPO bzw des Revisionsgerichtes nach §§ 490, 513 ZPO, inwieweit das Urteil der unteren Instanz als nicht angefochten zur Exekution geeignet ist, setzt voraus, daß das Rechtsmittelverfahren beim Berufungsgericht bzw beim OGH noch abhängig, also noch keine Entscheidung über die Berufung (§ 490 ZPO) bzw über die Revision (§§ 490, 513 ZPO) ergangen ist.« Einordnung: Der Beschluss setzt voraus, dass das Rechtsmittelverfahren noch abhängig ist; modelliert in `ausspruchUeberExekutionsfaehigkeit`. Die Revision ist nicht modelliert.
 * § 490, OGH **RS0006643** (`ECLI:AT:OGH0002:1973:RS0006643`, Rkv1/73; 1973-03-30): »Wird über Antrag des Antragsgegners gem §§ 490 ZPO, 23 Drittes RStG bestätigt, daß das Enderkenntnis der Rückstellungskommission, soweit es über Ansprüche und Leistungsverpflichtungen des Zweitantragstellers abspricht, als nicht angefochten rechtskräftig und zur Exekution geeignet ist, so steht dem Erstantragsteller dagegen mangels Beeinträchtigung seiner Rechtssphäre kein Rechtsmittel zu.« Einordnung: Betrifft die Anfechtung durch einen am Ausspruch nicht beteiligten Antragsteller im Rückstellungsverfahren; nicht modelliert.
@@ -98,7 +98,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 490 (5 Tr
 
 Das Modul `Berufungsentscheidung490` bildet §§ 490 bis 496 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Exekutionsfähigkeit (`exekutionsfaehigkeit490_beispiele`, `urteilsart490_beispiele`, `rechtsmittel490_beispiele`):** Der Ausspruch ergeht auf Antrag und nur bei noch offener Berufung; ein abgesondertes Rechtsmittel ist ausgeschlossen.
+* **Exekutionsfähigkeit (`exekutionsfaehigkeit490_beispiele`, `urteilsart490_beispiele`, `exekutionsfaehigkeit_nur_leistungsurteil`, `rechtsmittel490_beispiele`):** Der Ausspruch ergeht auf Antrag und nur bei noch offener Berufung und nur bei einem Leistungsurteil (bei anderen Urteilen ausgeschlossen); ein abgesondertes Rechtsmittel ist ausgeschlossen.
 * **Ausbleiben und Protokoll (`ausbleiben491_beispiele`, `grundlage491_beispiele`, `vorbringen491_beispiele`, `protokoll493_beispiele`):** Bei Ausbleiben einer Partei wird verhandelt, das schriftliche Vorbringen berücksichtigt und über neues Vorbringen entschieden.
 * **Nichtigkeit und Mängel (`nichtigkeit494_beispiele`, `parteieinfluss494_unerheblich`, `nichtigkeitspruefung496_beispiele`, `zurueckweisung495_beispiele`, `einheit495_beispiele`):** Die Nichtigkeit wird auch ohne Geltendmachung wahrgenommen; Mängel der Z 2 und 3 führen zur Zurückweisung durch Beschluss, die der Z 3 erst nach fruchtlosem Verbesserungsauftrag an den anwesenden Berufungswerber.
 * **Zurückverweisung (`gruende496_beispiele`, `entscheidung496_beispiele`, `abs3_496_ausschluss`, `beschraenkung496_wortlaut_und_rechtsprechung`, `ruege496_beispiele`, `beweiswuerdigung496_beispiele`, `bindung496_beispiele`):** Zurückzuweisen ist bei Z 1 bis 3 ohne Nichtigkeit; die Sachentscheidung nach Abs 3 verdrängt die Zurückweisung, wenn weder Verzögerung noch erheblicher Mehraufwand anzunehmen sind.
@@ -113,6 +113,8 @@ Das Modul `Berufungsentscheidung490` bildet §§ 490 bis 496 in Definitionen und
 ## Mutationstest
 
 `tools/mutiere.py` (-j 2): 55 Mutanten, 51 gültig, 47 getötet, 4 überlebt, 4 ungültig. Sätze ohne brechenden Mutanten (5 von 19): `urteilsart490_beispiele`, `grundlage491_beispiele`, `parteieinfluss494_unerheblich`, `beschraenkung496_wortlaut_und_rechtsprechung`, `beweiswuerdigung496_beispiele`. Definitionen ohne Killer: keine. Die vier Überlebenden vertauschen die Argumente von `Wertung.oder` und `Wertung.und` (`einerDerGruendeVorliegt`, `zurueckzuweisen496`, `zurueckweisungAnErstgericht`, `sachentscheidungStattZurueckweisung`): gleichwertig, weil beide kommutativ sind. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert, `ausWertung` gegen `befugnis` getauscht, bei Parametern mit Unterstrich der Parameter wirksam gemacht) und von einem Satz des Moduls gebrochen: `anwendbarAufUrteilsart` (`urteilsart490_beispiele`), `verhandlungTrotzAusbleiben` und `vorbringenZuBeruecksichtigen` (`ausbleiben491_beispiele`), `grundlageDerEntscheidung` (`grundlage491_beispiele`), `beschraenkungNachWortlaut` und `beschraenkungNachRechtsprechung` (`beschraenkung496_wortlaut_und_rechtsprechung`), `vorgehenBeiFehlenderBeweiswuerdigung` und `erledigungDerBeweisruegeErforderlich` (`beweiswuerdigung496_beispiele`). `parteieinfluss494_unerheblich` sagt, dass der Parameter ‚Nichtigkeit von einer Partei geltend gemacht‘ ohne Wirkung ist; ein Mutant, der ihn in `vorgehenNach477Und478` wirksam macht, bricht den Satz.
+
+**Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def ausspruchUeberExekutionsfaehigkeit --def anwendbarAufUrteilsart`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Urteilsart als Parameter, ‚nur‘ als notwendige Bedingung): 3 Mutanten, 3 gültig, 3 getötet, 0 überlebt, 0 ungültig. Ohne gültigen Mutanten des Werkzeugs blieb `anwendbarAufUrteilsart`; Handmutanten (alle gültig und getötet, sie brechen `urteilsart490_beispiele`): Leistungsurteil auf `besteht`, anderes Urteil auf ‚nicht geregelt‘, beide Zweige vertauscht.
 
 ## Nicht modelliert
 
@@ -134,13 +136,6 @@ open AustrianLawLean.ZPO.Berufungsmitteilung473a (Mangel474 Nichtigkeit477 nicht
 
 /-! ## Exekutionsfähigkeit (§ 490) -/
 
-/-- **§ 490 Satz 1:** Das Berufungsgericht hat auf Antrag noch vor Entscheidung über die Berufung durch Beschluss auszusprechen, inwieweit das Urteil der unteren Instanz als nicht angefochten zur Exekution geeignet ist. `besteht`: Der Ausspruch ist zu treffen (Antrag gestellt, die Entscheidung über die Berufung noch nicht ergangen, OGH RS0042090); `ausgeschlossen`: nicht mehr (die Entscheidung ist ergangen); ohne Antrag ‚nicht geregelt‘.
-    * @key p490/t1/satz1 -/
-def ausspruchUeberExekutionsfaehigkeit (antragGestellt entscheidungUeberBerufungErgangen : Bool) : Ausgang :=
-  if !antragGestellt then .nichtGeregelt
-  else if entscheidungUeberBerufungErgangen then .ausgeschlossen
-  else .besteht
-
 /-- Die Art des Urteils (OGH RS0108748). -/
 inductive Urteilsart490 where
   /-- Ein Leistungsurteil. -/
@@ -149,11 +144,19 @@ inductive Urteilsart490 where
   | anderesUrteil
   deriving DecidableEq, Repr
 
-/-- § 490 ist nur auf Leistungsurteile anwendbar (OGH RS0108748): `besteht` bei einem Leistungsurteil, `ausgeschlossen` bei einem anderen Urteil.
+/-- **§ 490 Satz 1:** Das Berufungsgericht hat auf Antrag noch vor Entscheidung über die Berufung durch Beschluss auszusprechen, inwieweit das Urteil der unteren Instanz als nicht angefochten zur Exekution geeignet ist. `besteht`: Der Ausspruch ist zu treffen (Antrag gestellt, die Entscheidung über die Berufung noch nicht ergangen, OGH RS0042090, bei einem Leistungsurteil); `ausgeschlossen`: nicht mehr (die Entscheidung ist ergangen), und nicht bei einem anderen Urteil als einem Leistungsurteil, weil § 490 nur auf Leistungsurteile anwendbar ist (OGH RS0108748, `anwendbarAufUrteilsart`); ohne Antrag ‚nicht geregelt‘.
+    * @key p490/t1/satz1 -/
+def ausspruchUeberExekutionsfaehigkeit (a : Urteilsart490) (antragGestellt entscheidungUeberBerufungErgangen : Bool) : Ausgang :=
+  if a = .anderesUrteil then .ausgeschlossen
+  else if !antragGestellt then .nichtGeregelt
+  else if entscheidungUeberBerufungErgangen then .ausgeschlossen
+  else .besteht
+
+/-- § 490 ist nur auf Leistungsurteile anwendbar (OGH RS0108748): ‚nur‘ nennt eine notwendige Bedingung. Bei einem anderen Urteil (etwa einem Gestaltungsurteil) ist die Anwendung `ausgeschlossen`; bei einem Leistungsurteil folgt daraus allein nichts (‚nicht geregelt‘: ob der Ausspruch zu treffen ist, regelt `ausspruchUeberExekutionsfaehigkeit`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 490. -/
 def anwendbarAufUrteilsart (a : Urteilsart490) : Ausgang :=
   match a with
-  | .leistungsurteil => .besteht
+  | .leistungsurteil => .nichtGeregelt
   | .anderesUrteil => .ausgeschlossen
 
 /-- **§ 490 Satz 2:** Gegen den Beschluss ist ein abgesondertes Rechtsmittel nicht zulässig: `ausgeschlossen` für diesen Beschluss, sonst ‚nicht geregelt‘.
@@ -384,11 +387,17 @@ def erledigungDerBeweisruegeErforderlich (gleichesRechtlichesErgebnis : Wertung)
 /-! ## Sätze -/
 
 theorem exekutionsfaehigkeit490_beispiele :
-    ausspruchUeberExekutionsfaehigkeit true false = .besteht ∧ ausspruchUeberExekutionsfaehigkeit true true = .ausgeschlossen ∧
-    ausspruchUeberExekutionsfaehigkeit false false = .nichtGeregelt ∧ ausspruchUeberExekutionsfaehigkeit false true = .nichtGeregelt := by decide
+    ausspruchUeberExekutionsfaehigkeit .leistungsurteil true false = .besteht ∧ ausspruchUeberExekutionsfaehigkeit .leistungsurteil true true = .ausgeschlossen ∧
+    ausspruchUeberExekutionsfaehigkeit .leistungsurteil false false = .nichtGeregelt ∧ ausspruchUeberExekutionsfaehigkeit .leistungsurteil false true = .nichtGeregelt := by decide
 
 theorem urteilsart490_beispiele :
-    anwendbarAufUrteilsart .leistungsurteil = .besteht ∧ anwendbarAufUrteilsart .anderesUrteil = .ausgeschlossen := by decide
+    anwendbarAufUrteilsart .leistungsurteil = .nichtGeregelt ∧ anwendbarAufUrteilsart .anderesUrteil = .ausgeschlossen := by decide
+
+/-- § 490 ist nur auf Leistungsurteile anwendbar (RS0108748): Bei einem Gestaltungsurteil (anderes Urteil) ist der Ausspruch auch mit Antrag und vor der Entscheidung über die Berufung ausgeschlossen, bei einem Leistungsurteil besteht er. -/
+theorem exekutionsfaehigkeit_nur_leistungsurteil :
+    ausspruchUeberExekutionsfaehigkeit .anderesUrteil true false = .ausgeschlossen ∧
+    ausspruchUeberExekutionsfaehigkeit .leistungsurteil true false = .besteht ∧
+    ausspruchUeberExekutionsfaehigkeit .anderesUrteil false false = .ausgeschlossen := by decide
 
 theorem rechtsmittel490_beispiele :
     abgesondertesRechtsmittelGegenAusspruch true = .ausgeschlossen ∧ abgesondertesRechtsmittelGegenAusspruch false = .nichtGeregelt := by decide
