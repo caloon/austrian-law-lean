@@ -60,7 +60,10 @@ Keine eigene zitiert.
   `IO.InsolvenzGmbH` und dort `## Spannungen`.
 
 **Annahmen:** Die Disqualifikation endet im Modell nach 36 ganzen Monaten ab Rechtskraft; ob eine
-konkrete Straftat zum Katalog des § 15 Abs 1a gehört, ist ein Parameter. Ob eine Entscheidung auf
+konkrete Straftat zum Katalog des § 15 Abs 1a gehört, ist ein Parameter. Die genauere Fassung von § 15
+steht in `GmbHG.Geschaeftsfuehrer15`; sie weicht am Jahrestag der Rechtskraft (dort `offen`), bei § 15
+Abs 1b (ausländische Verurteilung, dort eine eigene Wertung) und bei der Eignung (dort ‚nicht geregelt‘
+statt `true`) ab (Satz `organe_abgleich15`). Ob eine Entscheidung auf
 „angemessener Information“ beruht, ist ein Parameter (unbestimmter Rechtsbegriff).
 
 ## Nicht modelliert

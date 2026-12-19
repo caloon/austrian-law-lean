@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Anmeldung, vereinfachte Gründung, Einzahlung, Eintragung und Veröffentlichung (§§ 9 bis 12 GmbHG)
 
-Das Modul erfasst die Anmeldung der Gesellschaft mit ihren Beilagen und der Zeichnung (§ 9), die vereinfachte Gründung (§ 9a), die Mindesteinzahlung, den Weg der Einzahlung, die Erklärungen und Nachweise der Anmeldung, die Haftung der Geschäftsführer für falsche Angaben und ihre Verjährung (§ 10), die Differenzhaftung bei Sacheinlagen (§ 10a), den Inhalt der Eintragung (§ 11) und die Veröffentlichung (§ 12). Beträge stehen in Cent. Das Modul `Gruendung` rechnet § 10 Abs 1 und § 9a schon vereinfacht; die Sätze `einzahlung10_wie_gruendung`, `einlage10_wie_gruendung` und `vereinfacht9a_wie_gruendung` vergleichen beide Fassungen für alle Eingaben, `vereinfacht9a_abweichung_gruendung` zeigt die Abweichung. Bausteine: `folgeWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `Regel`, `Ende` und `argKalender` (`Grundlagen.Fristende`), `Datum.plusJahre` (`Grundlagen.Datum`).
+Das Modul erfasst die Anmeldung der Gesellschaft mit ihren Beilagen und der Zeichnung (§ 9), die vereinfachte Gründung (§ 9a), die Mindesteinzahlung, den Weg der Einzahlung, die Erklärungen und Nachweise der Anmeldung, die Haftung der Geschäftsführer für falsche Angaben und ihre Verjährung (§ 10), die Differenzhaftung bei Sacheinlagen (§ 10a), den Inhalt der Eintragung (§ 11) und die Veröffentlichung (§ 12). Beträge stehen in Cent. Das Modul `Gruendung` rechnet § 10 Abs 1 und § 9a schon vereinfacht; die Sätze `einzahlung10_wie_gruendung`, `einlage10_wie_gruendung` und `vereinfacht9a_wie_gruendung` vergleichen beide Fassungen für alle Eingaben, `vereinfacht9a_lesarten_gruendung` zeigt die Abweichung. Bausteine: `folgeWenn` und `notwendigeBedingung` (`Revisionszulaessigkeit502`), `Regel`, `Ende` und `argKalender` (`Grundlagen.Fristende`), `Datum.plusJahre` (`Grundlagen.Datum`).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, GmbHG (Gesetzesnummer `10001720`): § 9 (`NOR40078407`), § 9a (`NOR40258369`), § 10 (`NOR40258370`), § 10a (`NOR12037441`), § 11 (`NOR40161277`), § 12 (`NOR40152067`).
 
@@ -104,7 +104,7 @@ Außerhalb der Abfrage gelesen (für die Verjährung nach § 10 Abs 5 und § 10a
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Sind 5 000 Euro bar einzuzahlen‘ (§ 9a Abs 2):** fester Betrag oder Mindestbetrag? Das Modul `Gruendung` liest genau 5 000 Euro; hier ist die vereinfachte Gründung bei mehr als 5 000 Euro (bis zum Stammkapital) `offen` (`vereinfachtMoeglich9a`, Sätze `vereinfacht9a_grenzen` und `vereinfacht9a_abweichung_gruendung`).
+* **‚Sind 5 000 Euro bar einzuzahlen‘ (§ 9a Abs 2):** fester Betrag oder Mindestbetrag? Hier ist die vereinfachte Gründung bei mehr als 5 000 Euro (bis zum Stammkapital) `offen` (`vereinfachtMoeglich9a`, Sätze `vereinfacht9a_grenzen` und `vereinfacht9a_lesarten_gruendung`). Das Modul `Gruendung` führt die Frage seit dem Review als Lesart `bareinzahlung9a` (Voreinstellung ‚genau‘).
 * **Verschulden (§ 10 Abs 4):** Der Text nennt kein Verschulden; RS0059448 spricht vom ‚schuldhaft‘ verstoßenden Geschäftsführer, ohne es als Voraussetzung auszusprechen. Die Lesart ist eine Wertung ohne Voreinstellung (`haftungDerGeschaeftsfuehrer10`, Satz `haftung10_beispiele`).
 * **Ende der Verjährung am Samstag (§ 10 Abs 5, § 10a Abs 2):** RS0017550 verschiebt das Ende am Sonntag und Feiertag; ob auch ein Samstag verschiebt (Art 5 EuFrÜb), entscheidet weder der Text noch ein gelesener Rechtssatz. `verjaehrungsende10` rechnet beide Rahmen und gibt dazwischen `offen` (Satz `verjaehrung10_samstag`).
 * **Verweis auf § 10b (§ 11 Satz 4):** § 10b ist mit Ablauf des 31. Dezember 2023 außer Kraft getreten (§ 127 Abs 29 Satz 2 GmbHG, im RIS am 19. Dezember 2026 gelesen); nach § 127 Abs 30 ist er auf Gesellschaften weiter anzuwenden, bei denen die Inanspruchnahme der Gründungsprivilegierung am 1. Jänner 2024 im Firmenbuch eingetragen ist. Der Verweis geht daher nicht ins Leere; für eine Eintragung der Gesellschaft ab dem 1. Jänner 2024 sagt der Text aber nicht, was er noch bedeutet. `gruendungsprivilegierungEinzutragen11` gibt dafür `offen` (Satz `privilegierung11_beispiele`). Keine Fehlerseite.
@@ -119,8 +119,8 @@ Das Modul `Anmeldung9` bildet §§ 9 bis 12 in Definitionen und Sätzen ab; alle
 
 * **Anmeldung (`anmeldung9_beispiele`, `anmeldung9_saemtliche`, `zeichnung9_beispiele`, `zeichnung9a_zeitpunkt_unerheblich`):** ‚Nur auf Grund einer Anmeldung‘ (§ 9 Abs 1) ist eine notwendige Bedingung: fehlt eine Unterschrift, ist die Eintragung ausgeschlossen, für alle Anzahlen bewiesen; die Musterzeichnung vor dem Kreditinstitut genügt nur bei der vereinfachten Gründung und dort ohne Rücksicht auf den Zeitpunkt.
 * **Vereinfachte Gründung (`vereinfacht9a_beispiele`, `vereinfacht9a_grenzen`, `form9a_beispiele`):** Jede Voraussetzung des Abs 1 und jede Leistung des Kreditinstituts ist nötig; Grenzen auf den Cent bei 10 000 Euro, 5 000 Euro und 500 Euro.
-* **Übereinstimmung mit dem Modul `Gruendung` (`betraege_wie_gruendung9`, `einlage10_wie_gruendung`, `einzahlung10_wie_gruendung`, `vereinfacht9a_wie_gruendung`):** § 10 Abs 1 rechnet hier (aufgerundetes Viertel) für alle Einlagen und alle Listen gleich wie `Gruendung.einzahlungOk` (Kreuzmultiplikation). § 9a stimmt mit `Gruendung.vereinfachtMoeglich` für alle Eingaben mit höchstens 5 000 Euro Bareinzahlung überein.
-* **Abweichung von `Gruendung` (`vereinfacht9a_abweichung_gruendung`):** Bei mehr als 5 000 Euro Bareinzahlung ist die vereinfachte Gründung hier `offen`, dort `false`; das Modul `Gruendung` entscheidet die Wortlautfrage zu § 9a Abs 2 stillschweigend für den festen Betrag.
+* **Übereinstimmung mit dem Modul `Gruendung` (`betraege_wie_gruendung9`, `einlage10_wie_gruendung`, `einzahlung10_wie_gruendung`, `vereinfacht9a_wie_gruendung`):** § 10 Abs 1 rechnet hier (aufgerundetes Viertel) für alle Einlagen und alle Listen gleich wie `Gruendung.einzahlungOk` (Kreuzmultiplikation). § 9a stimmt mit `Gruendung.vereinfachtMoeglich` für alle möglichen Eingaben überein: `besteht` hier genau in der Lesart ‚genau 5 000 Euro‘, `besteht` oder `offen` genau in der Lesart ‚mindestens 5 000 Euro‘.
+* **§ 9a Abs 2 in `Gruendung` (`vereinfacht9a_lesarten_gruendung`):** Im ersten Stand dieses Pakets entschied `Gruendung` die Wortlautfrage stillschweigend für den festen Betrag (mehr als 5 000 Euro: dort `false`, hier `offen`). Nach dem Review führt `Gruendung` sie als Lesart `bareinzahlung9a`; die Voreinstellung ‚genau‘ erhält die bisherigen Ergebnisse der Prüfungen, die beide Lesarten zusammen ergeben das `offen` dieses Moduls.
 * **Mindesteinzahlung (`einzahlung10_grenzen`, `einzahlung10_insgesamt_grenzen`, `mindesteinzahlung10_allgemein`):** Grenzen auf den Cent bei 70 Euro, beim Viertel (280 Euro und 400,01 Euro) und bei 5 000 Euro insgesamt, mit und ohne die Ausnahme nach § 6a Abs 2 bis 4.
 * **Einzahlung und Anmeldung (`einzahlungsweg10_beispiele`, `anmeldeunterlagen10_beispiele`):** Jeder andere Weg als die Gutschrift nach Abs 2 ist ausgeschlossen; jede Erklärung und jeder Nachweis nach Abs 3 fehlt für sich.
 * **Haftung (`haftung10_beispiele`, `haftung10_allgemein`, `verzicht10_beispiele`):** Zur ungeteilten Hand leisten die Geschäftsführer zusammen nie mehr als den Schaden; ohne Verschulden gehen die Lesarten auseinander.
@@ -142,6 +142,8 @@ Das Modul `Anmeldung9` bildet §§ 9 bis 12 in Definitionen und Sätzen ab; alle
 `tools/mutiere.py` (ohne Musterlagen, `-j 1`, Verzeichnis `~/scratch/mut/gmbhg/Anmeldung9/`): 180 Mutanten, 157 gültig, 155 getötet, 2 überlebt, 23 ungültig. Beide Überlebenden sind gleichwertig: Operandentausch in der kommutativen `Wertung.und` (`haftungDerGeschaeftsfuehrer10`, mit und ohne Verschulden). Der Satz `differenzhaftung10a_nur_anmeldetag` bricht keinen Mutanten (die Beispiele binden `einlageInGeld10a`).
 
 Definitionen ohne gültigen Werkzeug-Mutanten (`giltAlsOriginalurkunde9a`, `Einlage10.zuGruendung`, `forderungGiltAlsForderungDerGesellschaft10`, `haftungFuerDieBestaetigung10`, `klageVorVerjaehrung10`, `differenzhaftungAnwendbar10a`, `veroeffentlichung12`): 15 Handmutanten (Ausgänge vertauscht, Fälle verschoben, `folgeWenn` gegen `notwendigeBedingung` getauscht, Tag der Klage verschoben, Felder der Umwandlung vertauscht), alle gültig und getötet.
+
+**Nachlauf nach dem Review** (`--def` auf `zuruecknahmeDerAnmeldung9`, `vereinfachtMoeglich9a`, `restschuld10`, `mindestersatz10`, `-j 2`, `~/scratch/mut/gmbhg/fix1/anm9`): 36 Mutanten, 23 gültig, 23 getötet, 0 überlebt, 13 ungültig.
 
 ## Nicht modelliert
 
@@ -171,12 +173,13 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingun
 def eintragungAufGrundDerAnmeldung9 (anzahlGeschaeftsfuehrer unterzeichnende : Nat) : Ausgang :=
   if 0 < anzahlGeschaeftsfuehrer ∧ anzahlGeschaeftsfuehrer ≤ unterzeichnende then .nichtGeregelt else .ausgeschlossen
 
-/-- Die nach dem Gesetz von sämtlichen Geschäftsführern zu unterzeichnende Anmeldung kann nicht von einem Geschäftsführer zurückgenommen werden (OGH RS0059344, Entscheidungen von 1970 und 2003): `ausgeschlossen` ist die Zurücknahme durch einen einzelnen von mehreren Geschäftsführern; nehmen alle zurück (oder niemand), sagt der Rechtssatz nichts (‚nicht geregelt‘); nehmen mehrere, aber nicht alle zurück, nennt der Rechtssatz den Fall nicht (‚von einem Geschäftsführer‘): `offen` (eine Übertragung wäre Analogie).
+/-- Die nach dem Gesetz von sämtlichen Geschäftsführern zu unterzeichnende Anmeldung kann nicht von einem Geschäftsführer zurückgenommen werden (OGH RS0059344, Entscheidungen von 1970 und 2003): `ausgeschlossen` ist die Zurücknahme durch einen einzelnen von mehreren Geschäftsführern; nehmen alle zurück (oder niemand), sagt der Rechtssatz nichts (‚nicht geregelt‘); nehmen mehrere, aber nicht alle zurück, nennt der Rechtssatz den Fall nicht (‚von einem Geschäftsführer‘): `offen` (eine Übertragung wäre Analogie). Mehr Zurücknehmende als Geschäftsführer ist eine unmögliche Eingabe: `none`.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 9 Abs 1. -/
-def zuruecknahmeDerAnmeldung9 (anzahlGeschaeftsfuehrer zuruecknehmende : Nat) : Ausgang :=
-  if zuruecknehmende = 0 ∨ anzahlGeschaeftsfuehrer ≤ zuruecknehmende then .nichtGeregelt
-  else if zuruecknehmende = 1 then .ausgeschlossen
-  else .offen
+def zuruecknahmeDerAnmeldung9 (anzahlGeschaeftsfuehrer zuruecknehmende : Nat) : Option Ausgang :=
+  if anzahlGeschaeftsfuehrer < zuruecknehmende then none
+  else some (if zuruecknehmende = 0 ∨ anzahlGeschaeftsfuehrer ≤ zuruecknehmende then .nichtGeregelt
+    else if zuruecknehmende = 1 then .ausgeschlossen
+    else .offen)
 
 /-- Eine Beilage der Anmeldung nach § 9 Abs 2. -/
 inductive Beilage9 where
@@ -286,17 +289,17 @@ def stammkapital9a : Nat := 1000000
 /-- **§ 9a Abs 2:** Der bar einzuzahlende Betrag der vereinfachten Gründung, 5 000 Euro in Cent. -/
 def bareinzahlung9a : Nat := 500000
 
-/-- **§ 9a Abs 1 und 2:** Eine Gesellschaft kann nach Maßgabe der Abs 2 bis 8 vereinfacht gegründet werden, wenn sie durch eine Person errichtet wird (§ 3 Abs 2), deren einziger Gesellschafter eine natürliche Person und zugleich einziger Geschäftsführer ist, und wenn ein Kreditinstitut die in Abs 6 und 7 genannten Leistungen erbringt (Abs 1); das Stammkapital beträgt 10 000 Euro, darauf sind 5 000 Euro bar einzuzahlen (Abs 2). `besteht` die Möglichkeit, wenn alle Voraussetzungen des Abs 1 vorliegen, das Stammkapital genau 10 000 Euro beträgt und genau 5 000 Euro bar eingezahlt sind. Fehlt eine Voraussetzung, regelt § 9a nichts (‚nicht geregelt‘; es gelten die allgemeinen Regeln der Gründung, kein Umkehrschluss); ebenso bei weniger als 5 000 Euro. Sind mehr als 5 000 Euro (bis zum Stammkapital) bar eingezahlt, ist offen, ob ‚sind 5 000 Euro bar einzuzahlen‘ einen festen Betrag oder einen Mindestbetrag meint (Wortlautfrage ohne Rechtssatz): `offen`. Abs 3 bis 8 (Inhalt, Form, Kreditinstitut, Urkunden) stehen in eigenen Funktionen.
+/-- **§ 9a Abs 1 und 2:** Eine Gesellschaft kann nach Maßgabe der Abs 2 bis 8 vereinfacht gegründet werden, wenn sie durch eine Person errichtet wird (§ 3 Abs 2), deren einziger Gesellschafter eine natürliche Person und zugleich einziger Geschäftsführer ist, und wenn ein Kreditinstitut die in Abs 6 und 7 genannten Leistungen erbringt (Abs 1); das Stammkapital beträgt 10 000 Euro, darauf sind 5 000 Euro bar einzuzahlen (Abs 2). `besteht` die Möglichkeit, wenn alle Voraussetzungen des Abs 1 vorliegen, das Stammkapital genau 10 000 Euro beträgt und genau 5 000 Euro bar eingezahlt sind. Fehlt eine Voraussetzung, regelt § 9a nichts (‚nicht geregelt‘; es gelten die allgemeinen Regeln der Gründung, kein Umkehrschluss); ebenso bei weniger als 5 000 Euro. Sind mehr als 5 000 Euro (bis zum Stammkapital) bar eingezahlt, ist offen, ob ‚sind 5 000 Euro bar einzuzahlen‘ einen festen Betrag oder einen Mindestbetrag meint (Wortlautfrage ohne Rechtssatz): `offen`. Mehr bar eingezahlt als das Stammkapital ist eine unmögliche Eingabe: `none`. Abs 3 bis 8 (Inhalt, Form, Kreditinstitut, Urkunden) stehen in eigenen Funktionen.
     * @key p9a/abs1
     * @key p9a/abs2 -/
-def vereinfachtMoeglich9a (g : Gruendung9a) : Ausgang :=
-  if g.errichtungDurchEinePerson && g.einzigerGesellschafterNatuerlichePerson && g.zugleichEinzigerGeschaeftsfuehrer &&
+def vereinfachtMoeglich9a (g : Gruendung9a) : Option Ausgang :=
+  if g.stammkapital < g.barEingezahlt then none
+  else some (if g.errichtungDurchEinePerson && g.einzigerGesellschafterNatuerlichePerson && g.zugleichEinzigerGeschaeftsfuehrer &&
       leistungenErbracht9a g.leistungen && g.stammkapital == stammkapital9a then
     if g.barEingezahlt < bareinzahlung9a then .nichtGeregelt
     else if g.barEingezahlt = bareinzahlung9a then .besteht
-    else if g.barEingezahlt ≤ g.stammkapital then .offen
-    else .nichtGeregelt
-  else .nichtGeregelt
+    else .offen
+  else .nichtGeregelt)
 
 /-- Regelung über die Verteilung des Bilanzgewinns in der Errichtungserklärung (§ 9a Abs 3). -/
 inductive Bilanzgewinnregelung9a where
@@ -543,15 +546,16 @@ def haftungDerGeschaeftsfuehrer10 (a : Anspruchsteller10) (falscheAngaben schade
     | .offen => if mitVerschulden = ohneVerschulden then mitVerschulden else .offen
   | .gesellschafter | .glaeubiger => .nichtGeregelt
 
-/-- **§ 10 Abs 4 (‚zur ungeteilten Hand‘):** Was die Gesellschaft von jedem haftenden Geschäftsführer noch verlangen kann: den Schaden abzüglich dessen, was die Geschäftsführer zusammen schon geleistet haben. Jeder haftet für das Ganze, aber zusammen nie mehr als den Schaden (Annahme nach dem Begriff der Haftung zur ungeteilten Hand; die Bestimmungen des ABGB darüber sind nicht zitiert).
+/-- **§ 10 Abs 4 (‚zur ungeteilten Hand‘):** Was die Gesellschaft von jedem haftenden Geschäftsführer noch verlangen kann: den Schaden abzüglich dessen, was die Geschäftsführer zusammen schon geleistet haben. Jeder haftet für das Ganze, aber zusammen nie mehr als den Schaden (Annahme nach dem Begriff der Haftung zur ungeteilten Hand; die Bestimmungen des ABGB darüber sind nicht zitiert). Haben sie zusammen mehr als den Schaden geleistet, regelt § 10 Abs 4 das nicht (Rückforderung): `none`.
     * @key p10/abs4 -/
-def restschuld10 (schaden : Nat) (geleistet : List Nat) : Nat :=
-  schaden - geleistet.foldr (· + ·) 0
+def restschuld10 (schaden : Nat) (geleistet : List Nat) : Option Nat :=
+  let summe := geleistet.foldr (· + ·) 0
+  if schaden < summe then none else some (schaden - summe)
 
-/-- Die Geschäftsführer haben als Ersatz jedenfalls den auf den nach § 10 Abs 1 einzuzahlenden Teil fehlenden Betrag zu leisten; es ist zu fingieren, dass die Gesellschaft ohne die falschen Angaben ordnungsgemäß dotiert und eingetragen worden wäre (OGH RS0059448, Entscheidungen von 1991 bis 2025): der Mindestbetrag des Ersatzes je Einlage, die Mindesteinzahlung (`mindesteinzahlung10`) abzüglich der tatsächlichen Einzahlung. Der Rechtssatz nennt auch die ganze Stammeinlage (‚beziehungsweise‘); das Modell rechnet den kleineren Betrag als Untergrenze (‚jedenfalls‘).
+/-- Die Geschäftsführer haben als Ersatz jedenfalls den auf den nach § 10 Abs 1 einzuzahlenden Teil fehlenden Betrag zu leisten; es ist zu fingieren, dass die Gesellschaft ohne die falschen Angaben ordnungsgemäß dotiert und eingetragen worden wäre (OGH RS0059448, Entscheidungen von 1991 bis 2025): der Mindestbetrag des Ersatzes je Einlage, die Mindesteinzahlung (`mindesteinzahlung10`) abzüglich der tatsächlichen Einzahlung. Der Rechtssatz nennt auch die ganze Stammeinlage (‚beziehungsweise‘); das Modell rechnet den kleineren Betrag als Untergrenze (‚jedenfalls‘). Ist mindestens die Mindesteinzahlung geleistet, ist der Mindestersatz null; mehr eingezahlt als die Bareinlage ist eine unmögliche Eingabe: `none`.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 10 Abs 3 und 4. -/
-def mindestersatz10 (e : Einlage10) : Nat :=
-  mindesteinzahlung10 e.bar - e.eingezahlt
+def mindestersatz10 (e : Einlage10) : Option Nat :=
+  if e.bar < e.eingezahlt then none else some (mindesteinzahlung10 e.bar - e.eingezahlt)
 
 /-- **§ 10 Abs 5 und § 10a Abs 2 (Ende der Frist, ein Rahmen):** Fünf Jahre von der Eintragung der Gesellschaft an: Das rechnerische Ende ist der Tag, der der Zahl nach dem Eintragungstag entspricht, fünf Jahre später (`Datum.plusJahre` mit Klemmregel: vom 29. Februar auf den 28. Februar; Annahme). Fällt er auf einen freien Tag, verschiebt ihn der Rahmen `r`.
     * Keine Stelle des Gesetzes; Baustein für § 10 Abs 5 und § 10a Abs 2. -/
@@ -742,14 +746,15 @@ def fehlendeBestimmungen12 (v : Veroeffentlichungsinhalt12) : List Bestimmung12 
 
 /-! ### § 9 -/
 
-/-- § 9 Abs 1: Bei drei Geschäftsführern genügen zwei Unterschriften nicht, drei schon (dann folgt die Eintragung aber nicht schon daraus). Zurücknahme: einer von drei `ausgeschlossen` (RS0059344), zwei von drei `offen`, alle ‚nicht geregelt‘. Beilagen: die Bestellung des Aufsichtsrats nur, wenn einer bestellt ist. -/
+/-- § 9 Abs 1: Bei drei Geschäftsführern genügen zwei Unterschriften nicht, drei schon (dann folgt die Eintragung aber nicht schon daraus). Zurücknahme: einer von drei `ausgeschlossen` (RS0059344), zwei von drei `offen`, alle ‚nicht geregelt‘, mehr Zurücknehmende als Geschäftsführer `none` (unmögliche Eingabe). Beilagen: die Bestellung des Aufsichtsrats nur, wenn einer bestellt ist. -/
 theorem anmeldung9_beispiele :
     eintragungAufGrundDerAnmeldung9 3 3 = .nichtGeregelt ∧ eintragungAufGrundDerAnmeldung9 3 2 = .ausgeschlossen ∧
     eintragungAufGrundDerAnmeldung9 1 1 = .nichtGeregelt ∧ eintragungAufGrundDerAnmeldung9 1 0 = .ausgeschlossen ∧
     eintragungAufGrundDerAnmeldung9 0 0 = .ausgeschlossen ∧
-    zuruecknahmeDerAnmeldung9 3 1 = .ausgeschlossen ∧ zuruecknahmeDerAnmeldung9 3 2 = .offen ∧
-    zuruecknahmeDerAnmeldung9 3 3 = .nichtGeregelt ∧ zuruecknahmeDerAnmeldung9 1 1 = .nichtGeregelt ∧
-    zuruecknahmeDerAnmeldung9 2 1 = .ausgeschlossen ∧ zuruecknahmeDerAnmeldung9 3 0 = .nichtGeregelt ∧
+    zuruecknahmeDerAnmeldung9 3 1 = some .ausgeschlossen ∧ zuruecknahmeDerAnmeldung9 3 2 = some .offen ∧
+    zuruecknahmeDerAnmeldung9 3 3 = some .nichtGeregelt ∧ zuruecknahmeDerAnmeldung9 1 1 = some .nichtGeregelt ∧
+    zuruecknahmeDerAnmeldung9 2 1 = some .ausgeschlossen ∧ zuruecknahmeDerAnmeldung9 3 0 = some .nichtGeregelt ∧
+    zuruecknahmeDerAnmeldung9 2 3 = none ∧ zuruecknahmeDerAnmeldung9 0 1 = none ∧
     fehlendeBeilagen9 ⟨true, true, false, false⟩ = [] ∧
     fehlendeBeilagen9 ⟨true, true, true, false⟩ = [.bestellungDesAufsichtsratsBeglaubigt] ∧
     fehlendeBeilagen9 ⟨true, true, true, true⟩ = [] ∧
@@ -788,10 +793,10 @@ def musterGruendung9a : Gruendung9a := ⟨true, true, true, musterLeistungen9a, 
 
 /-- § 9a Abs 1, Abs 6 und 7: Jede Voraussetzung des Abs 1 und jede Leistung des Kreditinstituts ist nötig; fehlt eine, regelt § 9a nichts. -/
 theorem vereinfacht9a_beispiele :
-    vereinfachtMoeglich9a musterGruendung9a = .besteht ∧
-    vereinfachtMoeglich9a { musterGruendung9a with errichtungDurchEinePerson := false } = .nichtGeregelt ∧
-    vereinfachtMoeglich9a { musterGruendung9a with einzigerGesellschafterNatuerlichePerson := false } = .nichtGeregelt ∧
-    vereinfachtMoeglich9a { musterGruendung9a with zugleichEinzigerGeschaeftsfuehrer := false } = .nichtGeregelt ∧
+    vereinfachtMoeglich9a musterGruendung9a = some .besteht ∧
+    vereinfachtMoeglich9a { musterGruendung9a with errichtungDurchEinePerson := false } = some .nichtGeregelt ∧
+    vereinfachtMoeglich9a { musterGruendung9a with einzigerGesellschafterNatuerlichePerson := false } = some .nichtGeregelt ∧
+    vereinfachtMoeglich9a { musterGruendung9a with zugleichEinzigerGeschaeftsfuehrer := false } = some .nichtGeregelt ∧
     leistungenErbracht9a musterLeistungen9a = true ∧
     leistungenErbracht9a { musterLeistungen9a with einzahlungAufNeuEroeffnetesKonto := false } = false ∧
     leistungenErbracht9a { musterLeistungen9a with identitaetDurchPersoenlicheVorlageFestgestellt := false } = false ∧
@@ -801,18 +806,18 @@ theorem vereinfacht9a_beispiele :
     leistungenErbracht9a { musterLeistungen9a with kopieDesLichtbildausweisesUebermittelt := false } = false ∧
     leistungenErbracht9a { musterLeistungen9a with musterzeichnungUebermittelt := false } = false ∧
     leistungenErbracht9a { musterLeistungen9a with elektronischDirektAnDasFirmenbuch := false } = false ∧
-    vereinfachtMoeglich9a { musterGruendung9a with leistungen := { musterLeistungen9a with bankbestaetigungUebermittelt := false } } = .nichtGeregelt ∧
+    vereinfachtMoeglich9a { musterGruendung9a with leistungen := { musterLeistungen9a with bankbestaetigungUebermittelt := false } } = some .nichtGeregelt ∧
     identitaetspruefungGeboten9a true true = .besteht ∧ identitaetspruefungGeboten9a true false = .nichtGeregelt ∧
     identitaetspruefungGeboten9a false true = .nichtGeregelt := by decide
 
-/-- § 9a Abs 2 und 3, Grenzen auf den Cent: Stammkapital genau 10 000 Euro (999 999 und 1 000 001 Cent nicht); bar eingezahlt 4 999,99 Euro zu wenig, genau 5 000 Euro `besteht`, ab 5 000,01 Euro bis zum Stammkapital `offen` (fester Betrag oder Mindestbetrag), darüber ‚nicht geregelt‘. Gründungskosten bis 500 Euro, 500,01 Euro nicht mehr. -/
+/-- § 9a Abs 2 und 3, Grenzen auf den Cent: Stammkapital genau 10 000 Euro (999 999 und 1 000 001 Cent nicht); bar eingezahlt 4 999,99 Euro zu wenig, genau 5 000 Euro `besteht`, ab 5 000,01 Euro bis zum Stammkapital `offen` (fester Betrag oder Mindestbetrag), darüber `none` (unmögliche Eingabe). Gründungskosten bis 500 Euro, 500,01 Euro nicht mehr. -/
 theorem vereinfacht9a_grenzen :
-    vereinfachtMoeglich9a { musterGruendung9a with stammkapital := 999999 } = .nichtGeregelt ∧
-    vereinfachtMoeglich9a { musterGruendung9a with stammkapital := 1000001 } = .nichtGeregelt ∧
-    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 499999 } = .nichtGeregelt ∧
-    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 500001 } = .offen ∧
-    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 1000000 } = .offen ∧
-    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 1000001 } = .nichtGeregelt ∧
+    vereinfachtMoeglich9a { musterGruendung9a with stammkapital := 999999 } = some .nichtGeregelt ∧
+    vereinfachtMoeglich9a { musterGruendung9a with stammkapital := 1000001 } = some .nichtGeregelt ∧
+    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 499999 } = some .nichtGeregelt ∧
+    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 500001 } = some .offen ∧
+    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 1000000 } = some .offen ∧
+    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 1000001 } = none ∧
     inhaltInDenGrenzen9a ⟨some 50000, .keine, false⟩ = true ∧ inhaltInDenGrenzen9a ⟨some 50001, .keine, false⟩ = false ∧
     inhaltInDenGrenzen9a ⟨none, .vorbehaltDerBeschlussfassungVonJahrZuJahr, false⟩ = true ∧
     inhaltInDenGrenzen9a ⟨none, .andere, false⟩ = false ∧ inhaltInDenGrenzen9a ⟨none, .keine, true⟩ = false := by decide
@@ -831,27 +836,35 @@ theorem betraege_wie_gruendung9 :
     siebzigEuro10 = Gruendung.mindestStammeinlage ∧ mindestensInsgesamt10 = Gruendung.mindestEinzahlungGesamt ∧
     stammkapital9a = Gruendung.mindestStammkapital := by decide
 
-/-- § 9a Abs 1 und 2 gegen `Gruendung.vereinfachtMoeglich`, für alle Eingaben mit höchstens 5 000 Euro Bareinzahlung: Hat der Vertrag genau eine Einlage und fasst seine Voraussetzung die des Abs 1 zusammen, dann `besteht` die vereinfachte Gründung hier genau dann, wenn `Gruendung.vereinfachtMoeglich` `true` ergibt. -/
+/-- § 9a Abs 1 und 2 gegen `Gruendung.vereinfachtMoeglich`, für alle möglichen Eingaben (Bareinzahlung höchstens das Stammkapital): Hat der Vertrag
+    genau eine Einlage und fasst seine Voraussetzung die des Abs 1 zusammen, dann `besteht` die vereinfachte Gründung hier genau dann, wenn
+    `Gruendung.vereinfachtMoeglich` in der Lesart ‚genau 5 000 Euro‘ `true` ergibt, und sie `besteht` oder ist `offen` genau dann, wenn es in der
+    Lesart ‚mindestens 5 000 Euro‘ `true` ergibt. `offen` ist sie hier also genau dort, wo die beiden Lesarten in `Gruendung` auseinandergehen. -/
 theorem vereinfacht9a_wie_gruendung (v : Gruendung.Vertrag) (e : Gruendung.Einlage) (g : Gruendung9a)
     (hv : v.einlagen = [e])
     (hvor : v.vereinfachtVoraussetzungen = (g.errichtungDurchEinePerson && g.einzigerGesellschafterNatuerlichePerson &&
       g.zugleichEinzigerGeschaeftsfuehrer && leistungenErbracht9a g.leistungen))
-    (hk : g.stammkapital = e.bar + e.sach) (hb : g.barEingezahlt = e.eingezahlt) (h5 : e.eingezahlt ≤ bareinzahlung9a) :
-    vereinfachtMoeglich9a g = .besteht ↔ Gruendung.vereinfachtMoeglich v = true := by
+    (hk : g.stammkapital = e.bar + e.sach) (hb : g.barEingezahlt = e.eingezahlt) (hmax : e.eingezahlt ≤ e.bar + e.sach) :
+    (vereinfachtMoeglich9a g = some .besteht ↔
+      Gruendung.vereinfachtMoeglich { v with bareinzahlung9a := .genau } = true) ∧
+    ((vereinfachtMoeglich9a g = some .besteht ∨ vereinfachtMoeglich9a g = some .offen) ↔
+      Gruendung.vereinfachtMoeglich { v with bareinzahlung9a := .mindestens } = true) := by
   unfold vereinfachtMoeglich9a Gruendung.vereinfachtMoeglich
-  rw [hv, hvor, hk, hb]
+  simp only [hv, hvor, hk, hb]
   simp only [Gruendung.stammkapital, Gruendung.summe, Gruendung.Einlage.stammeinlage, Gruendung.mindestStammkapital,
-    stammkapital9a, bareinzahlung9a] at *
+    stammkapital9a, bareinzahlung9a]
   generalize (g.errichtungDurchEinePerson && g.einzigerGesellschafterNatuerlichePerson && g.zugleichEinzigerGeschaeftsfuehrer &&
       leistungenErbracht9a g.leistungen) = c
+  have hn : ¬ e.bar + e.sach < e.eingezahlt := by omega
   by_cases hs : e.bar + e.sach = 1000000 <;> by_cases hz : e.eingezahlt = 500000 <;>
-    by_cases hl : e.eingezahlt < 500000 <;> cases c <;> simp [hs, hz, hl] <;> omega
+    by_cases hl : e.eingezahlt < 500000 <;> cases c <;> simp [hn, hs, hz, hl] <;> omega
 
-/-- Wo § 9a Abs 2 vom Modul `Gruendung` abweicht: Bei 6 000 Euro Bareinzahlung ist die vereinfachte Gründung hier `offen` (fester Betrag oder Mindestbetrag), in `Gruendung.vereinfachtMoeglich` `false` (dort genau 5 000 Euro). -/
-theorem vereinfacht9a_abweichung_gruendung :
-    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 600000 } = .offen ∧
-    Gruendung.vereinfachtMoeglich { Gruendung.beispielVertrag with
-      einlagen := [Gruendung.bareinlage 1000000 600000], vereinfachtVoraussetzungen := true } = false := by decide
+/-- § 9a Abs 2 am Beispiel, in beiden Modulen: Bei 6 000 Euro Bareinzahlung ist die vereinfachte Gründung hier `offen` (fester Betrag oder
+    Mindestbetrag); in `Gruendung.vereinfachtMoeglich` ist sie in der Lesart ‚genau‘ (Voreinstellung) `false`, in der Lesart ‚mindestens‘ `true`. -/
+theorem vereinfacht9a_lesarten_gruendung :
+    vereinfachtMoeglich9a { musterGruendung9a with barEingezahlt := 600000 } = some .offen ∧
+    Gruendung.vereinfachtMoeglich { Gruendung.beispielVertrag with einlagen := [Gruendung.bareinlage 1000000 600000], vereinfachtVoraussetzungen := true } = false ∧
+    Gruendung.vereinfachtMoeglich { Gruendung.beispielVertrag with einlagen := [Gruendung.bareinlage 1000000 600000], vereinfachtVoraussetzungen := true, bareinzahlung9a := .mindestens } = true := by decide
 
 /-! ### § 10 -/
 
@@ -982,19 +995,28 @@ theorem haftung10_beispiele :
     haftungDerGeschaeftsfuehrer10 .gesellschaft .offen .ja .ja .nein = .offen ∧
     haftungDerGeschaeftsfuehrer10 .gesellschafter .ja .ja .ja .ja = .nichtGeregelt ∧
     haftungDerGeschaeftsfuehrer10 .glaeubiger .ja .ja .ja .ja = .nichtGeregelt ∧
-    restschuld10 100000 [] = 100000 ∧ restschuld10 100000 [30000, 20000] = 50000 ∧ restschuld10 100000 [60000, 50000] = 0 ∧
-    mindestersatz10 ⟨1000000, 0, 200000, false⟩ = 50000 ∧ mindestersatz10 ⟨1000000, 0, 300000, false⟩ = 0 ∧
-    mindestersatz10 ⟨6000, 0, 1000, false⟩ = 5000 := by decide
+    restschuld10 100000 [] = some 100000 ∧ restschuld10 100000 [30000, 20000] = some 50000 ∧
+    restschuld10 100000 [60000, 40000] = some 0 ∧ restschuld10 100000 [60000, 50000] = none ∧
+    mindestersatz10 ⟨1000000, 0, 200000, false⟩ = some 50000 ∧ mindestersatz10 ⟨1000000, 0, 300000, false⟩ = some 0 ∧
+    mindestersatz10 ⟨6000, 0, 1000, false⟩ = some 5000 ∧ mindestersatz10 ⟨6000, 0, 6001, false⟩ = none := by decide
 
-/-- § 10 Abs 4 für alle Eingaben: Zusammen leisten die Geschäftsführer nie mehr als den Schaden; solange sie zusammen nicht mehr geleistet haben, ergeben Restschuld und Geleistetes genau den Schaden. RS0059448: Der Mindestersatz ist genau dann null, wenn die Mindesteinzahlung nach § 10 Abs 1 Satz 1 geleistet ist. -/
+/-- § 10 Abs 4 für alle Eingaben: Die Restschuld ist genau dann `none`, wenn die Geschäftsführer zusammen mehr als den Schaden geleistet haben; sonst ist sie nie größer als der Schaden, und Restschuld und Geleistetes ergeben genau den Schaden. RS0059448: Bei möglicher Eingabe ist der Mindestersatz genau dann null, wenn die Mindesteinzahlung nach § 10 Abs 1 Satz 1 geleistet ist; `none` genau dann, wenn mehr als die Bareinlage eingezahlt ist. -/
 theorem haftung10_allgemein (schaden : Nat) (geleistet : List Nat) (e : Einlage10) :
-    restschuld10 schaden geleistet ≤ schaden ∧
-    (geleistet.foldr (· + ·) 0 ≤ schaden → restschuld10 schaden geleistet + geleistet.foldr (· + ·) 0 = schaden) ∧
-    (mindestersatz10 e = 0 ↔ bareinzahlungGenuegt10 e = true) := by
+    (restschuld10 schaden geleistet = none ↔ schaden < geleistet.foldr (· + ·) 0) ∧
+    (∀ r, restschuld10 schaden geleistet = some r → r ≤ schaden ∧ r + geleistet.foldr (· + ·) 0 = schaden) ∧
+    (e.eingezahlt ≤ e.bar → (mindestersatz10 e = some 0 ↔ bareinzahlungGenuegt10 e = true)) ∧
+    (mindestersatz10 e = none ↔ e.bar < e.eingezahlt) := by
   unfold restschuld10 mindestersatz10 bareinzahlungGenuegt10
-  refine ⟨by omega, fun h => by omega, ?_⟩
-  simp
-  omega
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · by_cases h : schaden < geleistet.foldr (· + ·) 0 <;> simp [h]
+  · intro r hr
+    by_cases h : schaden < geleistet.foldr (· + ·) 0 <;> simp [h] at hr
+    omega
+  · intro hle
+    have : ¬ e.bar < e.eingezahlt := by omega
+    simp [this]
+    omega
+  · by_cases h : e.bar < e.eingezahlt <;> simp [h]
 
 /-- § 10 Abs 5 und § 10a Abs 2: Eintragung am Dienstag, 29. 2. 2028: rechnerisches Ende am Montag, 28. 2. 2033 (Klemmregel), Klage an diesem Tag rechtzeitig, am 1. 3. 2033 nicht mehr. Eintragung am Dienstag, 8. 12. 2026: Ende am Feiertag, Montag, 8. 12. 2031, beide Rahmen verschieben auf Dienstag, 9. 12. 2031. Eintragung am Montag, 15. 6. 2026: Ende am Sonntag, 15. 6. 2031, beide Rahmen verschieben auf Montag, 16. 6. 2031. -/
 theorem verjaehrung10_beispiele :
