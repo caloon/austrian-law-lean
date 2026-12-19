@@ -144,7 +144,9 @@ def index() -> dict[str, dict]:
                 for r in e.get("rs", []):
                     if e.get("dokumenttyp") == "Rechtssatz" or r not in _INDEX:
                         _INDEX[r] = e
-                if e.get("ecli"):
+                # Ein Rechtssatz, dessen ECLI auf eine andere RS-Nummer zeigt (Fehler im RIS), belegt die ECLI nicht.
+                if e.get("ecli") and (e.get("dokumenttyp") != "Rechtssatz" or not e.get("rs")
+                                      or e["ecli"].rsplit(":", 1)[-1] in e["rs"]):
                     _INDEX[e["ecli"]] = e
                 if e.get("id"):
                     _INDEX[e["id"]] = e
