@@ -1268,6 +1268,16 @@
       "dateien": [
         "AustrianLawLean/StPO/AusschliessungBefangenheit.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "47a",
+      "dokumentnummer": "NOR40270826",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechtsschutzbeauftragter.lean"
+      ]
     }
   ],
   "judikatur": [
