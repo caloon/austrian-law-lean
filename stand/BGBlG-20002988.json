@@ -15,9 +15,14 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
+        "AustrianLawLean/Gruppen/Embleme.lean",
         "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean"
       ],
-      "notiz": "Abs 1 Z 2"
+      "notiz": "Abs 1 Z 2; Abs 2 (sonstige Kundmachungen der Bundesminister im Bundesgesetzblatt II, Gruppe embleme): erste Fassung NOR40045907 (1. 1. 2004 bis 31. 1. 2012) und letzte erfasste Fassung NOR40140121 (1. 7. 2012 bis 30. 6. 2013) als Normgeschichte zitiert, die zwei mittleren Fassungen NOR40135073 (1. 2. 2012 bis 5. 6. 2012) und NOR40140122 (6. 6. 2012 bis 30. 6. 2012) stehen nur als Dokumentnummern in den erzeugten Daten; die Altfassungen sind im RIS nur mit --datum abrufbar",
+      "historisch": [
+        "NOR40045907",
+        "NOR40140121"
+      ]
     },
     {
       "kurz": "BGBlG",
@@ -30,6 +35,7 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/Gruppen/AdrKundmachungen.lean",
+        "AustrianLawLean/Gruppen/Embleme.lean",
         "AustrianLawLean/Gruppen/Kaufkraftzulagen.lean",
         "AustrianLawLean/Gruppen/Notarstellen.lean",
         "AustrianLawLean/Gruppen/SectionControl.lean",

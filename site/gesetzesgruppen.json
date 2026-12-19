@@ -124,10 +124,10 @@
    "name": "Schutz von Namen und Emblemen internationaler Organisationen",
    "menuename": "Namen und Embleme",
    "einheit": ["Kundmachung", "Kundmachungen"],
-   "beschreibung": "Kundmachungen, mit denen Name, Abkürzung und Emblem einer internationalen Organisation oder eines Übereinkommens mitgeteilt werden.",
+   "beschreibung": "Kundmachungen der Bundesminister im Bundesgesetzblatt II (1998 bis 2012), mit denen Name, Abkürzung und Emblem einer internationalen Organisation (oder einer Einrichtung) nach dem Markenschutzgesetz 1970 kundgemacht und damit von der Registrierung als Marke ausgeschlossen werden. Das ist nur der Teil des konsolidierten Bundesrechts, dessen Kurztitel mit „Name, Abkürzung“ beginnt; viele gleichartige Kundmachungen tragen einen anderen Kurztitel („Emblem – …“, „Name und Emblem …“, „Wappen …“) oder stehen nur im Bundesgesetzblatt (BGBl. authentisch) und gehören nicht dazu.",
    "regel": {"titel": "^Name, Abkürzung", "typ": ["K"], "kreis": ["Bund"]},
-   "regel_text": "Typ K im Bundesrecht, Kurztitel beginnt mit „Name, Abkürzung“.",
-   "rechtsgrundlagen": [],
+   "regel_text": "Typ K im Bundesrecht, Kurztitel beginnt mit „Name, Abkürzung“. Kundmachungen mit anderem Kurztitel („Emblem – …“, „Name und Emblem …“, „Wappen …“, „Fahne …“; rund hundert im Bundesgesetzblatt II 1997 bis 2013) und solche, die das RIS nur im Bundesgesetzblatt (BGBl. authentisch) führt, gehören nicht dazu.",
+   "rechtsgrundlagen": [["Bund", "10002180"], ["Bund", "10002271"], ["Bund", "10001415"], ["Bund", "20002988"]],
    "karte": null
   },
   {

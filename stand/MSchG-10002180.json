@@ -44,9 +44,32 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/Gruppen/Embleme.lean",
         "AustrianLawLean/MarkSchG/Schutz.lean"
       ],
-      "notiz": "Markenschutzgesetz 1970; Abs 1 Auszug und Abs 2 zitiert"
+      "notiz": "Markenschutzgesetz 1970; Abs 1 Auszug und Abs 2 zitiert; Z 1 lit c (Zeichen internationaler Organisationen, Kundmachung im Bundesgesetzblatt) von der Gruppe embleme in den drei Fassungen zitiert: NOR12041053 (1. 1. 1996 bis 22. 7. 1999), NOR12041054 (23. 7. 1999 bis 13. 1. 2019), NOR40209563 (ab 14. 1. 2019, lit c verlangt die Eignung zur Verbindung); die Altfassungen sind im RIS nur mit --datum abrufbar",
+      "historisch": [
+        "NOR12041053",
+        "NOR12041054"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40024986",
+      "hash": "sha256:92a34937af382cfa2915066e05124bb8e6cdb60ed5a050e8c627ae935baa2b77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Embleme.lean"
+      ],
+      "historisch": [
+        "NOR12028526",
+        "NOR12041055"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 (Verbot der Benutzung der in § 4 Abs 1 Z 1 lit c genannten Zeichen) und Abs 2 (Kundmachung im Bundesgesetzblatt, Darstellung oder Ort der Einsicht) von der Gruppe embleme zitiert; Fassung ab 1. 1. 2002, die Altfassungen NOR12028526 (1. 8. 1977 bis 22. 7. 1999) und NOR12041055 (23. 7. 1999 bis 31. 12. 2001) sind im RIS nur mit --datum abrufbar"
     },
     {
       "kurz": "MSchG",

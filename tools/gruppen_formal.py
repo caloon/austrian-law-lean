@@ -4492,6 +4492,308 @@ def adr_lean(q: Quelle, offen: list[str]) -> str:
     return "".join(z)
 
 
+# --- Gruppe 12: Name, Abkürzung und Emblem internationaler Organisationen (Kundmachungen nach § 4 Abs 1 Z 1 lit c Markenschutzgesetz 1970) -----------------------
+
+EMB_GUETER = {"Name": ("name", False), "Namen": ("name", True), "Abkürzung": ("abkuerzung", False), "Abkürzungen": ("abkuerzung", True),
+              "Emblem": ("emblem", False), "Emblems": ("emblem", False), "Embleme": ("emblem", True), "Fahne": ("fahne", False), "Flagge": ("flagge", False)}
+EMB_SPRACHEN = ("Arabisch", "Chinesisch", "Dänisch", "Deutsch", "Englisch", "Finnisch", "Französisch", "Isländisch", "Japanisch", "Norwegisch", "Portugiesisch",
+                "Russisch", "Schwedisch", "Spanisch")
+_EMB_SPR = "(?:" + "|".join(EMB_SPRACHEN) + ")"
+_EMB_SPRLISTE = rf"{_EMB_SPR}(?:(?:, | und ){_EMB_SPR})*"
+# Ein Gut: ‚der Name‘, ‚die Abkürzungen (in Englisch und Französisch)‘, ‚das neue Emblem‘, ‚des Emblems‘, ‚das Emblem in Spanisch und Portugiesisch‘.
+EMB_GUT = re.compile(rf"(?:(?:der|die|das|den|des|dem) )?(?P<neu>neue[sn]? )?(?P<g>Namen|Name|Abkürzungen|Abkürzung|Embleme|Emblems|Emblem|Fahne|Flagge)\b"
+                     rf"(?: \((?:jeweils )?in (?P<s1>{_EMB_SPRLISTE})\)| in (?P<s2>{_EMB_SPRLISTE})\b| \((?:sowohl in Farbe als auch in schwarzweiß)\))?")
+EMB_VERBINDER = re.compile(r"(?:, sowie|,| und| sowie)? ?")
+EMB_GRENZE = re.compile(r"(?:, | und | sowie )(?=(?:der|die|den) Namen?\b)")
+EMB_ABK = re.compile(r"\s*\(([A-ZÄÖÜ]{2,}[A-Za-zÄÖÜ0-9-]{0,9})\)$")
+EMB_FUSSNOTE = re.compile(r"\s+\d\s?\)$")
+EMB_EINGANG = re.compile(r"^Auf Grund des § (?P<p>\d+) Abs\. (?P<a>\d+)(?: Z (?P<z>\d+))?(?: lit\. ?(?P<l>[a-z]))? des Markenschutzgesetzes 1970, BGBl\. Nr\. 260, "
+                         r"zuletzt geändert durch (?P<idf>.+?), wird im Einvernehmen mit (?P<ev>.+?) kundgemacht, (?:daß|dass) (?P<rest>.+)$")
+EMB_ORT = "im Markenregister des Österreichischen Patentamtes für jedermann zur Einsicht aufliegen"
+EMB_STELLE = re.compile(r"^Kundmachung (?:des|der) (?P<amt>Bundesminister(?:s|in)?) für (?P<r>.+?) betreffend (?P<geg>.+)$")
+EMB_EV = re.compile(r"^(?:dem|der) Bundesminister(?:in)? für (?P<r>.+)$")
+
+
+@dataclass
+class EmbEinzel:
+    gut: str
+    mehrere: bool
+    neu: bool
+
+
+@dataclass
+class EmbGegenstand:
+    organisation: str
+    abkuerzung: str | None
+    gueter: list[EmbEinzel]
+    sprachen: list[str]
+
+
+@dataclass
+class Emb:
+    gesetzesnummer: str
+    nor: str
+    nor1: str | None
+    titel: str
+    fund: tuple[str, int, int]
+    inkraft: str
+    ausgabe: str | None
+    ausgabe_beleg: str | None
+    stelle: str | None = None
+    einvernehmen: str | None = None
+    eingang: tuple[int, int, int | None, str | None] | None = None
+    wirkung: str | None = None                       # "ausschluss" (Registrierung ausgeschlossen) | "verbot" (§ 6 Abs 1 MSchG ist anzuwenden)
+    geaendert_durch: list[tuple[str, int, int]] = field(default_factory=list)
+    einsicht: str | None = None
+    gegenstaende: list[EmbGegenstand] = field(default_factory=list)
+    langtitel: list[EmbGegenstand] = field(default_factory=list)
+    kurztitel_gueter: list[str] = field(default_factory=list)
+    fussnote: list[tuple[str, int, int]] = field(default_factory=list)
+
+
+def emb_gegenstaende(s: str) -> list[EmbGegenstand] | None:
+    """Die Gegenstände einer Aufzählung ‚der Name, die Abkürzung und das Emblem der Organisation X sowie der Name … der Y‘ (auch im Akkusativ des Langtitels und im Genitiv
+    ‚der Namen, der Abkürzungen, des Emblems und der Fahne des X‘): je Organisation die Güter in der Reihenfolge des Wortlauts, die Sprachen und die Abkürzung in Klammern am
+    Ende des Namens; `None`, wo der Text nicht ganz so gebaut ist (es wird nie geraten)."""
+    s = re.sub(r"\s+", " ", s).strip().rstrip(",")
+    aus: list[EmbGegenstand] = []
+    pos = 0
+    while pos < len(s):
+        gueter: list[EmbEinzel] = []
+        sprachen: list[str] = []
+        while True:
+            m = EMB_GUT.match(s, pos)
+            if not m:
+                break
+            g, mehr = EMB_GUETER[m.group("g")]
+            if m.group("g") == "Namen" and s[pos:m.start("g")].strip() == "den":      # ‚den Namen‘ ist der Akkusativ des Singulars (Langtitel, ‚Anwendung findet auf den Namen‘)
+                mehr = False
+            gueter.append(EmbEinzel(g, mehr, bool(m.group("neu"))))
+            for sp in (m.group("s1"), m.group("s2")):
+                if sp:
+                    sprachen += [x for x in re.split(r", | und ", sp) if x not in sprachen]
+            pos = m.end()
+            v = EMB_VERBINDER.match(s, pos)
+            nach = v.end() if v else pos
+            if EMB_GUT.match(s, nach):
+                pos = nach
+            else:
+                break
+        if not gueter:
+            return None
+        r = re.match(r" ?(?:des|der|dem|den) (?P<o>.+)$", s[pos:])
+        if not r:
+            return None
+        rest = r.group("o")
+        g = EMB_GRENZE.search(rest)
+        org = rest[:g.start()] if g else rest
+        pos = len(s) if not g else pos + r.start("o") + g.end()
+        org = EMB_FUSSNOTE.sub("", org.strip())
+        a = EMB_ABK.search(org)
+        aus.append(EmbGegenstand(org, a.group(1) if a else None, gueter, sprachen))
+    return aus
+
+
+def emb_kurztitel_gueter(kurz: str) -> list[str]:
+    """Die Güter, die der Kurztitel nennt (‚Name, Abkürzung und Emblem - …‘, ‚Name, Abkürzung, Fahne und Emblem der …‘), in der Reihenfolge."""
+    aus: list[str] = []
+    pos = 0
+    while True:
+        m = EMB_GUT.match(kurz, pos)
+        if not m:
+            break
+        aus.append(EMB_GUETER[m.group("g")][0])
+        v = EMB_VERBINDER.match(kurz, m.end())
+        pos = v.end() if v else m.end()
+    return aus
+
+
+def emb_wortlaut(q: "Quelle", k0: dict, a1: dict | None) -> str | None:
+    """Der Wortlaut der Kundmachung: Art. 1 (bei 27 Kundmachungen) oder der Text des Kopfes hinter ‚StF: BGBl. II Nr. …‘ (bei den 16 anderen)."""
+    if a1 is not None:
+        return vf_koerper(q.text(a1["nor"]), "Art. 1")
+    kopf = re.sub(r"\s+", " ", q.text(k0["nor"]))
+    m = re.search(r"StF: BGBl\. II Nr\. \d+/\d{4} (?P<t>Auf Grund .+)$", kopf)
+    return m.group("t").strip() if m else None
+
+
+def emb(q: Quelle, e: Eintrag, offen: list[str]) -> Emb:
+    docs = q.bestimmungen(e.gesetzesnummer, e.land)
+    felder = [doc_felder(d) for d in docs]
+    p0 = [f for f in felder if f["bezeichnung"] == "§ 0"]
+    a1 = [f for f in felder if f["bezeichnung"] == "Art. 1"]
+    if len(p0) != 1 or len(a1) > 1 or len(felder) != 1 + len(a1):
+        raise ValueError(f"{e.gesetzesnummer}: nicht § 0 und höchstens Art. 1")
+    k0 = p0[0]
+    org, geaendert = vf_organ(k0["organ"])
+    if org is None or org[0] != "II" or k0["inkraft"] is None:
+        raise ValueError(f"{e.gesetzesnummer}: keine Fundstelle im BGBl. II ({k0['organ']!r})")
+    x = Emb(gesetzesnummer=e.gesetzesnummer, nor=k0["nor"], nor1=a1[0]["nor"] if a1 else None, titel=vf_titel_norm(k0["kurztitel"]), fund=(org[0], org[1], org[2]),
+            inkraft=k0["inkraft"], ausgabe=None, ausgabe_beleg=None)
+    name = f"{e.gesetzesnummer} ({x.titel[:50]})"
+    # Tag der Kundmachung: BGBl authentisch (ab 2004), davor der Kopf des Stücks (RIS ‚BgblPdf‘: ‚Ausgegeben am …‘)
+    if org[2] >= 2004:
+        b = q.bgbl_auth(str(org[1]), org[2], "II")
+        x.ausgabe = b["Ausgabedatum"] if b is not None and b.get("Ausgabedatum") else None
+        x.ausgabe_beleg = "bgblAuth" if x.ausgabe else None
+    else:
+        text = q.bgbl_stueck_oder_nichts(org[1], org[2], "II")
+        x.ausgabe = adr_ausgabe_text(text) if text else None
+        x.ausgabe_beleg = "bgblPdf" if x.ausgabe else None
+    if x.ausgabe is None:
+        offen.append(f"{name}: Ausgabetag von BGBl. II Nr. {org[1]}/{org[2]} nicht gelesen")
+    lang = re.sub(r"\s+", " ", k0["titel"].replace("\xa0", " ").replace("<br/>", " ")).strip()
+    lang = re.sub(r"\s*StF: BGBl.*$", "", lang)
+    m = EMB_STELLE.match(lang)
+    if m:
+        x.stelle = m.group("r") if "betreffend" not in m.group("r") else None
+        x.langtitel = emb_gegenstaende(re.sub(r"^Unterschutzstellung ", "", m.group("geg"))) or []
+    if x.stelle is None:
+        offen.append(f"{name}: kundmachende Stelle nicht aus dem Langtitel gelesen")
+    if not x.langtitel:
+        offen.append(f"{name}: Gegenstände des Langtitels nicht gelesen")
+    x.kurztitel_gueter = emb_kurztitel_gueter(x.titel)
+    wort = emb_wortlaut(q, k0, a1[0] if a1 else None)
+    if wort is None:
+        offen.append(f"{name}: Wortlaut nicht gelesen")
+        return x
+    fn = re.search(r"_{5,}\s*\d\s?\)\s*(?P<t>.+)$", wort)
+    haupt = wort[:fn.start()] if fn else wort
+    if fn:
+        x.fussnote = [adr_fund(f) for f in ADR_FUND.finditer(fn.group("t"))]
+    m = EMB_EINGANG.match(haupt.strip())
+    if not m:
+        offen.append(f"{name}: Wortlaut ohne das Muster ‚Auf Grund des § … des Markenschutzgesetzes 1970 … wird … kundgemacht, dass …‘ (nicht gelesen)")
+        return x
+    x.eingang = (int(m.group("p")), int(m.group("a")), int(m.group("z")) if m.group("z") else None, m.group("l"))
+    x.geaendert_durch = [adr_fund(f) for f in ADR_FUND.finditer(m.group("idf"))]
+    ev = EMB_EV.match(m.group("ev"))
+    x.einvernehmen = None
+    if ev and re.fullmatch(r"(?:dem|der) Bundesminister(?:in)? für .+", m.group("ev")):
+        x.einvernehmen = ev.group("r")
+    else:
+        offen.append(f"{name}: Einvernehmen nicht gelesen ({m.group('ev')!r})")
+    rest = m.group("rest")
+    if x.eingang[0] == 4 and rest.endswith(f", welche {EMB_ORT}, von der Registrierung nach dem Markenschutzgesetz ausgeschlossen sind."):
+        x.wirkung = "ausschluss"
+        geg = rest[: -len(f", welche {EMB_ORT}, von der Registrierung nach dem Markenschutzgesetz ausgeschlossen sind.")]
+        x.einsicht = EMB_ORT
+    elif x.eingang[0] == 4 and rest.endswith(f", welche {EMB_ORT}, von der Registrierung nach dem Markenschutzgesetz ausgeschlossen ist."):
+        x.wirkung = "ausschluss"
+        geg = rest[: -len(f", welche {EMB_ORT}, von der Registrierung nach dem Markenschutzgesetz ausgeschlossen ist.")]
+        x.einsicht = EMB_ORT
+    else:
+        v = re.match(rf"§ 6 Abs\. 1 des Markenschutzgesetzes 1970 auf (?P<g>.+?) Anwendung findet, welche {EMB_ORT}\.$", rest)
+        if x.eingang[:2] == (6, 2) and v:
+            x.wirkung = "verbot"
+            geg = v.group("g")
+            x.einsicht = EMB_ORT
+        else:
+            offen.append(f"{name}: Rechtsfolge des Wortlauts nicht gelesen")
+            return x
+    # ‚der Name … des Rahmenübereinkommens … (New York, 1992) 1 )‘: die Fußnotenmarke gehört nicht zum Namen
+    g = emb_gegenstaende(geg)
+    if g is None:
+        offen.append(f"{name}: Gegenstände des Wortlauts nicht gelesen")
+        return x
+    x.gegenstaende = g
+    return x
+
+
+# (Rechtsgrundlagen und Lean-Ausgabe der Gruppe ‚embleme‘)
+EMB_ERSTER_TAG = "1997-01-01"
+EMB_LETZTER_TAG_KUNDMACHUNG = "2013-06-30"      # letzte Fassung von § 4 BGBlG 2004, die für Kundmachungen bis 2012 gilt (die Kette endet hier, nicht heute)
+EMB_GUT_LEAN = {"name": "name", "abkuerzung": "abkuerzung", "emblem": "emblem", "fahne": "fahne", "flagge": "flagge"}
+EMB_NOVELLEN_AB = 1993
+
+
+def emb_aenderungen(q: Quelle, offen: list[str]) -> list[tuple[tuple[str, int, int], str]]:
+    """Die Änderungen des Markenschutzgesetzes 1970 durch Bundesgesetze (Kopf ‚§ 0‘ des RIS) von 1993 bis 2012 mit dem Ausgabetag des Stücks (BGBl. authentisch ab 2004, davor das gedruckte Stück);
+    die Kundmachung BGBl. Nr. 917/1993 (‚K über Idat‘) ist kein Bundesgesetz und steht nicht in der Liste."""
+    p0 = next(f for f in (doc_felder(d) for d in q.bestimmungen("10002180", None)) if f["bezeichnung"] == "§ 0")
+    aus: list[tuple[tuple[str, int, int], str]] = []
+    for zeile in (p0["aenderung"] or "").replace("\r", "").split("\n"):
+        m = re.match(r"BGBl\. (I )?Nr\. (\d+)/(\d{4})(?! \(K)", zeile)
+        if not m or "(K " in zeile:
+            continue
+        teil, nr, jahr = ("I" if m.group(1) else ""), int(m.group(2)), int(m.group(3))
+        if not EMB_NOVELLEN_AB <= jahr <= 2012:
+            continue
+        if jahr >= 2004:
+            b = q.bgbl_auth(str(nr), jahr, teil)
+            tag = b["Ausgabedatum"] if b is not None and b.get("Ausgabedatum") else None
+        else:
+            text = q.bgbl_stueck_oder_nichts(nr, jahr, teil)
+            tag = adr_ausgabe_text(text) if text else None
+        if tag is None:
+            offen.append(f"MSchG-Änderung BGBl. {teil + ' ' if teil else ''}Nr. {nr}/{jahr}: Ausgabetag nicht gelesen")
+            continue
+        aus.append(((teil, nr, jahr), tag))
+    return aus
+
+
+def emb_rechtsgrundlagen(q: Quelle, offen: list[str]) -> dict:
+    """Die Fassungen der Vorschriften, nach denen die Kundmachungen zu messen sind: Teil des Bundesgesetzblatts (§ 2 des Bundesgesetzblattes 1996 bis 2003, § 4 BGBlG 2004), Beginn der Rechtsverbindlichkeit (§ 4 bzw. § 11),
+    Markenschutzgesetz 1970 § 4 und § 6, und die Änderungen des Markenschutzgesetzes."""
+    kund = adr_bgblg_kette(q, offen, "10001415", "2", EMB_ERSTER_TAG, "2003-12-31") + adr_bgblg_kette(q, offen, "20002988", "4", "2004-01-01", EMB_LETZTER_TAG_KUNDMACHUNG)
+    beginn = adr_bgblg_kette(q, offen, "10001415", "4", EMB_ERSTER_TAG, "2003-12-31") + adr_bgblg_kette(q, offen, "20002988", "11", "2004-01-01", None)
+    m4 = adr_bgblg_kette(q, offen, "10002180", "4", EMB_ERSTER_TAG, None)
+    m6 = adr_bgblg_kette(q, offen, "10002180", "6", EMB_ERSTER_TAG, None)
+    for f in m4:
+        if "c) aus Zeichen internationaler Organisationen" not in re.sub(r"\s+", " ", q.text(f[0])):
+            offen.append(f"MSchG § 4 {f[0]}: Z 1 lit c (Zeichen internationaler Organisationen) nicht im Text")
+    verbindung = [f for f in m4 if "beim Publikum den Eindruck einer Verbindung zu der betreffenden Organisation" in re.sub(r"\s+", " ", q.text(f[0]))]
+    if not verbindung:
+        offen.append("MSchG § 4: keine Fassung mit dem Merkmal ‚Eindruck einer Verbindung‘")
+    for name, kette in (("Kundmachung", kund), ("Beginn", beginn), ("MSchG § 4", m4), ("MSchG § 6", m6)):
+        for a, b in zip(kette, kette[1:]):
+            if a[2] is None or (datetime.date.fromisoformat(a[2]) + datetime.timedelta(days=1)).isoformat() != b[1]:
+                offen.append(f"{name}: {a[0]} endet {a[2]}, {b[0]} beginnt {b[1]}: nicht lückenlos")
+    return {"kund": kund, "beginn": beginn, "m4": m4, "m6": m6, "verbindung_seit": verbindung[0][1] if verbindung else "9999-01-01", "aenderungen": emb_aenderungen(q, offen)}
+
+
+def lean_emb_gegenstand(g: EmbGegenstand) -> str:
+    gueter = ", ".join(f"⟨.{EMB_GUT_LEAN[e.gut]}, {'true' if e.mehrere else 'false'}, {'true' if e.neu else 'false'}⟩" for e in g.gueter)
+    return f"⟨{lean_string(g.organisation)}, {lean_option_string(g.abkuerzung)}, [{gueter}], [{', '.join(lean_string(s) for s in g.sprachen)}]⟩"
+
+
+def emb_lean(q: Quelle, offen: list[str]) -> str:
+    liste = [emb(q, e, offen) for e in eintraege("embleme")]
+    liste.sort(key=lambda x: (x.fund[2], x.fund[1], x.gesetzesnummer))
+    r = emb_rechtsgrundlagen(q, offen)
+    nummern = [x.gesetzesnummer for x in liste]
+    if len(set(nummern)) != len(nummern):
+        offen.append("Gesetzesnummern doppelt")
+
+    def kette(f: list[tuple[str, str, str | None]]) -> str:
+        return ",\n".join(f"    ⟨{lean_string(nor)}, {lean_datum_pflicht(von)}, {lean_datum(bis)}⟩" for nor, von, bis in f)
+
+    z = [KOPF, "import AustrianLawLean.Gruppen.Embleme\n\nnamespace AustrianLawLean.Gruppen.Embleme\n\n",
+         "/-- Die Fassungen der Vorschriften, nach denen die Kundmachungen zu messen sind (Dokumentnummer, Beginn, Ende): `kundmachung` ist § 2 des Bundesgesetzblattes 1996 (1. 1. 1997 bis 31. 12. 2003; im RIS ‚Bundesgesetzblatt 1996‘) und § 4 BGBlG 2004\n"
+         "(ab 1. 1. 2004; bis zum 30. 6. 2013, dem Ende der Fassung, die für die letzte Kundmachung 2012 gilt), `beginn` ist § 4 Abs 1 des Bundesgesetzblattes 1996 und § 11 Abs 1 BGBlG 2004, `mschg4` und `mschg6` sind § 4 und § 6 des Markenschutzgesetzes 1970\n"
+         "(ab 1. 1. 1997, jede Kette bis heute; die erste Fassung von § 6 beginnt am 1. 8. 1977). `verbindungSeit` ist der Beginn der Fassung von § 4, deren Z 1 lit c die Eignung zur Verbindung verlangt; `aenderungen` sind die Änderungen des Markenschutzgesetzes 1970 durch Bundesgesetze von 1993 bis 2012 mit dem Tag der Ausgabe.\n"
+         "Erzeugt aus dem RIS (Abfrage mit der Fassung zum jeweiligen Beginn). -/\n",
+         "def rechtsgrundlagen : Rechtsgrundlagen where\n  kundmachung := [\n", kette(r["kund"]), "\n  ]\n  beginn := [\n", kette(r["beginn"]), "\n  ]\n  mschg4 := [\n", kette(r["m4"]), "\n  ]\n  mschg6 := [\n", kette(r["m6"]),
+         f"\n  ]\n  verbindungSeit := {lean_datum_pflicht(r['verbindung_seit'])}\n  aenderungen := [\n",
+         ",\n".join(f"    ⟨{lean_adr_fund(f)}, {lean_datum_pflicht(t)}⟩" for f, t in r["aenderungen"]), "\n  ]\n\n"]
+    z.append(f"/-- Alle {len(liste)} Kundmachungen im RIS-Bestand der Gruppe `embleme` (Bund, Typ K, Kurztitel ‚Name, Abkürzung …‘ am Anfang, Kundmachungsorgan BGBl. II), nach Jahr und Nummer geordnet. -/\n"
+             "def daten : List Kundmachung := [\n")
+    for i, x in enumerate(liste):
+        eingang = "none" if x.eingang is None else f"some ⟨{x.eingang[0]}, {x.eingang[1]}, {lean_option_nat(x.eingang[2])}, {lean_option_string(x.eingang[3])}⟩"
+        z.append(f"  {{ titel := {lean_string(x.titel)}, fundstelle := {lean_adr_fund(x.fund)},\n"
+                 f"    gesetzesnummer := {lean_string(x.gesetzesnummer)}, nor := {lean_string(x.nor)}, nor1 := {lean_option_string(x.nor1)},\n"
+                 f"    ausgabe := {lean_datum(x.ausgabe)}, ausgabeBeleg := {'none' if x.ausgabe_beleg is None else 'some .' + x.ausgabe_beleg}, inkraft := {lean_datum_pflicht(x.inkraft)},\n"
+                 f"    stelle := {lean_option_string(x.stelle)}, einvernehmen := {lean_option_string(x.einvernehmen)}, eingang := {eingang},\n"
+                 f"    wirkung := {'none' if x.wirkung is None else 'some .' + x.wirkung}, geaendertDurch := [{', '.join(lean_adr_fund(f) for f in x.geaendert_durch)}],\n"
+                 f"    einsicht := {lean_option_string(x.einsicht)},\n"
+                 f"    gegenstaende := [{', '.join(lean_emb_gegenstand(g) for g in x.gegenstaende)}],\n"
+                 f"    langtitel := [{', '.join(lean_emb_gegenstand(g) for g in x.langtitel)}],\n"
+                 f"    kurztitelGueter := [{', '.join('.' + EMB_GUT_LEAN[g] for g in x.kurztitel_gueter)}], fussnote := [{', '.join(lean_adr_fund(f) for f in x.fussnote)}] }}"
+                 f"{',' if i + 1 < len(liste) else ''}\n")
+    z.append("]\n\nend AustrianLawLean.Gruppen.Embleme\n")
+    return "".join(z)
+
+
 GRUPPEN = {
     "bundesrechnungsabschluesse": ("AustrianLawLean/Gruppen/RechnungsabschluesseDaten.lean", rechnungsabschluesse_lean),
     "akademische-grade": ("AustrianLawLean/Gruppen/AkademischeGradeDaten.lean", grade_lean),
@@ -4504,6 +4806,7 @@ GRUPPEN = {
     "gemeindewappen-noe": ("AustrianLawLean/Gruppen/GemeindewappenDaten.lean", gemeindewappen_lean),
     "strassenverlauf": ("AustrianLawLean/Gruppen/StrassenverlaufDaten.lean", strassenverlauf_lean),
     "adr-kundmachungen": ("AustrianLawLean/Gruppen/AdrKundmachungenDaten.lean", adr_lean),
+    "embleme": ("AustrianLawLean/Gruppen/EmblemeDaten.lean", emb_lean),
 }
 
 
