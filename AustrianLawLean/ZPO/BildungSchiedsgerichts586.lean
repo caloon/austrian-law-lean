@@ -116,14 +116,14 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 586 (3 Tr
 
 * **‚nicht zurück oder stimmt nicht zu‘ (§ 589 Abs 2 Satz 2):** Der Text sagt nicht, ob das Schiedsgericht entscheidet, wenn nur eines von beiden ausbleibt, oder erst, wenn beides ausbleibt; `entscheidungUeberAblehnungDurchSchiedsgericht589` rechnet beide Lesarten (`Lesart589`, Satz `lesarten589_gehen_auseinander`).
 * **‚oder‘ in § 587 Abs 3 Z 1 bis 3 und § 590 Abs 2 Z 1 bis 3:** Die Ziffern sind als Alternativen gelesen (ein Anlass genügt); der Text sagt es nicht ausdrücklich (Annahme).
-* **‚sofern das vereinbarte Verfahren nichts anderes vorsieht‘ (§ 587 Abs 3):** Ob das Verfahren etwas anderes vorsieht, ist eine Auslegung der Vereinbarung und Eingabe ‚vereinbartes Verfahren sieht anderes vor‘.
+* **‚sofern das vereinbarte Verfahren nichts anderes vorsieht‘ (§ 587 Abs 3 und Abs 5):** Ob das Verfahren etwas anderes vorsieht, ist eine Auslegung der Vereinbarung und Eingabe ‚vereinbartes Verfahren sieht anderes vor‘. In Abs 5 setzt die Bestimmung ein vereinbartes Verfahren nicht voraus (`gerichtlicheBestellungMehrereParteien587`), ebenso Abs 6 (`gerichtlicheBestellungAusAnderenGruenden587`; ‚oder auch‘ als Alternative gelesen, Annahme).
 
 ## Befunde
 
 Das Modul `BildungSchiedsgerichts586` bildet §§ 586 bis 591 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
 * **Anzahl (`anzahl586_beispiele`):** Die vereinbarte Zahl, sonst drei; bei gerader vereinbarter Zahl ist eine weitere Person als Vorsitzender zu bestellen (`anzahlSchiedsrichter586`, `weitererVorsitzenderZuBestellen586`).
-* **Bestellung (`bestellung587_beispiele`, `bestellung587_vierwochen_beispiele`, `bindung587_beispiele`, `dritter587_beispiele`, `bestellung587_vereinbart_beispiele`, `sonstiges587_beispiele`):** Der Weg ohne Vereinbarung nach Anzahl und Rolle (`weg587`, `schiedsrichterJeParteiBestellt587`), der Antrag bei Gericht nach vier Wochen (`gerichtlicheBestellungNachVierWochen587`, Fristende über `schiedsfristEnde`), die Bindung ab Empfang der Mitteilung, der Antrag bei vereinbartem Verfahren (`gerichtlicheBestellungBeiVereinbartemVerfahren587`, mit Drei-Monats-Frist des Dritten in `dritterErfuelltAufgabeNicht587`), der Inhalt der Aufforderung, die Abweisung bei nachgewiesener Bestellung, die Voraussetzungen der gerichtlichen Bestellung und der Rechtsmittelausschluss (`rechtsmittelGegenEntscheidung586`).
+* **Bestellung (`bestellung587_beispiele`, `bestellung587_vierwochen_beispiele`, `bestellung587_abs5_abs6_beispiele`, `bindung587_beispiele`, `dritter587_beispiele`, `bestellung587_vereinbart_beispiele`, `sonstiges587_beispiele`):** Der Weg ohne Vereinbarung nach Anzahl und Rolle (`weg587`, `schiedsrichterJeParteiBestellt587`), der Antrag bei Gericht nach vier Wochen (`gerichtlicheBestellungNachVierWochen587`, Fristende über `schiedsfristEnde`), bei mehreren Parteien mit Vorbehalt des vereinbarten Verfahrens (`gerichtlicheBestellungMehrereParteien587`, Abs 5) und aus anderen Gründen oder bei Verfahren ohne Bestellung in angemessener Zeit (`gerichtlicheBestellungAusAnderenGruenden587`, Abs 6), die Bindung ab Empfang der Mitteilung, der Antrag bei vereinbartem Verfahren (`gerichtlicheBestellungBeiVereinbartemVerfahren587`, mit Drei-Monats-Frist des Dritten in `dritterErfuelltAufgabeNicht587`), der Inhalt der Aufforderung, die Abweisung bei nachgewiesener Bestellung, die Voraussetzungen der gerichtlichen Bestellung und der Rechtsmittelausschluss (`rechtsmittelGegenEntscheidung586`).
 * **Offenlegung und Ablehnungsgründe (`offenlegung588_beispiele`, `ablehnung588_beispiele`):** Offenlegung vor der Übernahme und nach der Bestellung; Ablehnung nur bei berechtigten Zweifeln oder nicht erfüllten Voraussetzungen, bei eigener Bestellung nur aus nachträglich bekannten Gründen (notwendige Bedingungen).
 * **Ablehnungsverfahren (`ablehnung589_beispiele`, `lesarten589_gehen_auseinander`, `antrag589_beispiele`):** Vier Wochen für die Darlegung, Entscheidung des Schiedsgerichts, Antrag bei Gericht binnen vier Wochen, Fortsetzung des Verfahrens während des Antrags; die Vereinbarungsbefugnis (`verfahrenFreiVereinbar586`).
 * **Amt und Ersatz (`amt590_beispiele`, `ersatz591_beispiele`):** Ende des Amts durch Vereinbarung oder Rücktritt, Antrag auf Beendigung bei Gericht, keine Anerkennung der Gründe durch Rücktritt oder Zustimmung, Ersatzschiedsrichter nach den Regeln für den Ersetzten, Fortsetzung mit den bisherigen Ergebnissen.
@@ -134,7 +134,7 @@ Das Modul `BildungSchiedsgerichts586` bildet §§ 586 bis 591 in Definitionen un
 * Die Vierwochenfristen (§ 587 Abs 2 Z 1, 4, Abs 5 und 6, § 589 Abs 2 und 3) beginnen mit dem Empfang (nach § 580 als empfangen geltender Tag) und enden nach `schiedsfristEnde` (Rahmen der Verschiebung offen: `Regel.keine`, `Regel.abgb903`, `Regel.zpo126`, dazwischen `offen`); die Dreimonatsfrist des Dritten rechnet `schiedsMonatsfristEnde`.
 * § 586 Abs 1 Satz 2: Eine vereinbarte Zahl null ist keine gerade Zahl im Sinn des Satzes (Annahme).
 * § 587 Abs 2 Z 2 und 3: Bei drei oder mehr vorgesehenen Schiedsrichtern bestellt jede Partei die Hälfte (abgerundet), der Vorsitzende kommt dazu; für zwei vorgesehene Schiedsrichter nennen Z 1 bis 3 keinen Weg (`none`).
-* § 587 Abs 2 Z 1 und Abs 6: Der Antrag kann nach Ablauf der Frist gestellt werden, wenn die Handlung (Einigung, Bestellung, Mitteilung) nicht rechtzeitig erfolgt ist; erfolgt sie nach Fristablauf, aber vor dem Antrag, regelt der Text nichts (Annahme: Der Antrag am Tag nach dem Fristende ist zulässig).
+* § 587 Abs 2 Z 1, Abs 5 und Abs 6 (erste Alternative): Der Antrag kann nach Ablauf der Frist gestellt werden, wenn die Handlung (Einigung, Bestellung, Mitteilung) nicht rechtzeitig erfolgt ist; erfolgt sie nach Fristablauf, aber vor dem Antrag, regelt der Text nichts (Annahme: Der Antrag am Tag nach dem Fristende ist zulässig).
 * § 590 Abs 2: Der Grund (außer Stande oder nicht in angemessener Frist) und die Anlässe Z 1 bis 3 sind Wertungen und Eingaben; ‚in angemessener Frist‘ ist eine Wertung.
 * § 591 Abs 1 Satz 2: Die Regeln für die Bestellung des zu ersetzenden Schiedsrichters sind der Weg, den `weg587` für dessen Rolle ergab (`Weg587` als Eingabe), nicht neu berechnet.
 * Absatznummer und Gliederung in Rechtssätzen: RS0117675, RS0045059 und RS0102372 nennen Bestimmungen, die im geltenden Text anders gegliedert sind (§§ 586, 588, 591); RS0117675, RS0045059 und RS0102372 sind in der Einordnung als Rechtssätze zu früherer Gliederung gekennzeichnet, gestützt auf den Unterschied zum geltenden Wortlaut (die Fassungsgeschichte wurde nicht geprüft); RS0045061 und RS0045051 nennen keine Bestimmung, ihre Zuordnung im RIS zu § 590 passt nicht zum geltenden Text.
@@ -142,6 +142,8 @@ Das Modul `BildungSchiedsgerichts586` bildet §§ 586 bis 591 in Definitionen un
 ## Mutationstest
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 2`): 117 Mutanten, 101 gültig, 91 getötet, 10 überlebt, 16 ungültig (Fehler in einer Definition).
+
+* **Nach dem Review-Fix (19. Dezember 2026, `-j 2`, `~/scratch/mut/z16-fix/`; die Zahlen oben sind der Stand davor):** geänderte und neue Definitionen `gerichtlicheBestellungNachVierWochen587`, `gerichtlicheBestellungMehrereParteien587`, `gerichtlicheBestellungAusAnderenGruenden587`: 17 Mutanten, 17 gültig, 13 getötet, 4 überlebt; alle gleichwertig (`schiedsfristEnde k fristbeginn 28` gegen `schiedsfristEnde k 28 fristbeginn`: `beginn + tage` ist vertauschbar, zweimal; Operanden von `Wertung.und` vertauscht, zweimal). Keine Definition ohne Killer.
 
 * **Sätze ohne brechenden Mutanten (0/15):** keine.
 * **Definitionen ohne Killer:** keine.
@@ -155,7 +157,7 @@ Nicht abgebildet sind das Kosten- und Verfahrensrecht der gerichtlichen Bestellu
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 586 bis 591 ZPO, OGH RS0133230, RS0133231, RS0117675, RS0134131, RS0153238, RS0153239, RS0143690, RS0143689, RS0143688, RS0134887, RS0135328, RS0132156, RS0142733, RS0132687, RS0128994, RS0129687, RS0129685, RS0115263, RS0045059, RS0153240, RS0126434, RS0129786, RS0129686, RS0045061, RS0045051, RS0102372 | `anzahl586_beispiele`, `bestellung587_beispiele`, `bestellung587_vierwochen_beispiele`, `bindung587_beispiele`, `dritter587_beispiele`, `bestellung587_vereinbart_beispiele`, `sonstiges587_beispiele`, `offenlegung588_beispiele`, `ablehnung588_beispiele`, `ablehnung589_beispiele`, `lesarten586_gehen_auseinander`, `lesarten589_gehen_auseinander`, `antrag589_beispiele`, `amt590_beispiele`, `ersatz591_beispiele`
+-- Modultabelle: §§ 586 bis 591 ZPO, OGH RS0133230, RS0133231, RS0117675, RS0134131, RS0153238, RS0153239, RS0143690, RS0143689, RS0143688, RS0134887, RS0135328, RS0132156, RS0142733, RS0132687, RS0128994, RS0129687, RS0129685, RS0115263, RS0045059, RS0153240, RS0126434, RS0129786, RS0129686, RS0045061, RS0045051, RS0102372 | `anzahl586_beispiele`, `bestellung587_beispiele`, `bestellung587_vierwochen_beispiele`, `bestellung587_abs5_abs6_beispiele`, `bindung587_beispiele`, `dritter587_beispiele`, `bestellung587_vereinbart_beispiele`, `sonstiges587_beispiele`, `offenlegung588_beispiele`, `ablehnung588_beispiele`, `ablehnung589_beispiele`, `lesarten586_gehen_auseinander`, `lesarten589_gehen_auseinander`, `antrag589_beispiele`, `amt590_beispiele`, `ersatz591_beispiele`
 
 namespace AustrianLawLean.ZPO.BildungSchiedsgerichts586
 
@@ -236,15 +238,32 @@ def bestellungNachFristablauf587 (fristEnde : Ende) (handlungAm : Option Tag) (a
     | some t => fristEnde.rechtzeitig t
   Wertung.und (Wertung.nicht (fristEnde.rechtzeitig antragAm)) (Wertung.nicht handlungRechtzeitig)
 
-/-- **§ 587 Abs 2 Z 1 und Z 4, Abs 5 und Abs 6 (vier Wochen):** Fehlt eine Vereinbarung über das Verfahren zur Bestellung, wird der Schiedsrichter auf Antrag einer Partei durch das Gericht bestellt, wenn die Parteien sich über die Bestellung nicht binnen vier Wochen nach Empfang der schriftlichen Aufforderung einigen (Z 1), wenn eine Partei den Schiedsrichter nicht binnen vier Wochen nach Empfang der Aufforderung bestellt oder die Parteien nicht binnen vier Wochen nach der Bestellung die Mitteilung über den zu bestellenden Schiedsrichter empfangen (Z 4), wenn sich mehrere Parteien, die gemeinsam zu bestellen haben, nicht innerhalb von vier Wochen nach Empfang der Mitteilung einigen (Abs 5, sofern das vereinbarte Verfahren nichts anderes vorsieht) oder wenn die Bestellung aus anderen Gründen nicht innerhalb von vier Wochen nach Empfang der schriftlichen Mitteilung erfolgen kann (Abs 6). Die Frist beginnt mit dem Empfang (`fristbeginn`, nach § 580 als empfangen geltender Tag); ihr Ende steht nach `schiedsfristEnde` (Verschiebung offen, `offen` dazwischen). Der Antrag kann gestellt werden (`besteht`), wenn die Frist abgelaufen und die Handlung nicht rechtzeitig erfolgt ist; sonst regelt die Bestimmung nichts (‚nicht geregelt‘). Ist ein Verfahren vereinbart, gilt Abs 2 nicht (‚nicht geregelt‘; dann Abs 3).
+/-- **§ 587 Abs 2 Z 1 und Z 4 (vier Wochen):** Fehlt eine Vereinbarung über das Verfahren zur Bestellung, wird der Schiedsrichter auf Antrag einer Partei durch das Gericht bestellt, wenn die Parteien sich über die Bestellung nicht binnen vier Wochen nach Empfang der schriftlichen Aufforderung einigen (Z 1) oder wenn eine Partei den Schiedsrichter nicht binnen vier Wochen nach Empfang der Aufforderung bestellt oder die Parteien nicht binnen vier Wochen nach der Bestellung die Mitteilung über den zu bestellenden Schiedsrichter empfangen (Z 4). Die Frist beginnt mit dem Empfang (`fristbeginn`, nach § 580 als empfangen geltender Tag); ihr Ende steht nach `schiedsfristEnde` (Verschiebung offen, `offen` dazwischen). Der Antrag kann gestellt werden (`besteht`), wenn die Frist abgelaufen und die Handlung nicht rechtzeitig erfolgt ist; sonst regelt die Bestimmung nichts (‚nicht geregelt‘). Ist ein Verfahren vereinbart, gilt Abs 2 nicht (‚nicht geregelt‘; dann Abs 3, bei mehreren Parteien Abs 5, sonst Abs 6).
     * @key p587/abs2/z1
-    * @key p587/abs2/z4
-    * @key p587/abs5
-    * @key p587/abs6 -/
+    * @key p587/abs2/z4 -/
 def gerichtlicheBestellungNachVierWochen587 (k : Fristkalender) (bestellungsverfahrenVereinbart : Bool) (fristbeginn : Tag)
     (handlungAm : Option Tag) (antragAm : Tag) : Ausgang :=
   if bestellungsverfahrenVereinbart then .nichtGeregelt
   else folgeWenn (bestellungNachFristablauf587 (schiedsfristEnde k fristbeginn 28) handlungAm antragAm)
+
+/-- **§ 587 Abs 5 (mehrere Parteien):** Können sich mehrere Parteien, die gemeinsam einen oder mehrere Schiedsrichter zu bestellen haben, darüber nicht innerhalb von vier Wochen nach Empfang einer entsprechenden schriftlichen Mitteilung einigen, so ist auf Antrag einer Partei vom Gericht zu bestellen, sofern das vereinbarte Bestellungsverfahren zur Sicherung der Bestellung nichts anderes vorsieht. Anders als Abs 2 setzt die Bestimmung ein vereinbartes Verfahren nicht voraus: Der Vorbehalt gilt nur, soweit ein Verfahren vereinbart ist und etwas anderes vorsieht (Eingabe `vereinbartesVerfahrenSiehtAnderesVor`, Auslegung der Vereinbarung). `besteht`, wenn mehrere Parteien gemeinsam zu bestellen haben, die Frist abgelaufen und die Einigung nicht rechtzeitig erfolgt ist und das Verfahren nichts anderes vorsieht; `ausgeschlossen`, wenn das vereinbarte Verfahren feststehend etwas anderes vorsieht (und der Auslöser nicht feststehend fehlt); sonst ‚nicht geregelt‘ oder `offen`. Fristbeginn und Fristende wie in `gerichtlicheBestellungNachVierWochen587`.
+    * @key p587/abs5 -/
+def gerichtlicheBestellungMehrereParteien587 (k : Fristkalender) (mehrereParteienBestellenGemeinsam : Bool)
+    (vereinbartesVerfahrenSiehtAnderesVor : Wertung) (fristbeginn : Tag) (einigungAm : Option Tag) (antragAm : Tag) : Ausgang :=
+  if !mehrereParteienBestellenGemeinsam then .nichtGeregelt
+  else
+    let ausloeser := bestellungNachFristablauf587 (schiedsfristEnde k fristbeginn 28) einigungAm antragAm
+    if ausloeser = .nein then .nichtGeregelt
+    else if vereinbartesVerfahrenSiehtAnderesVor = .ja then .ausgeschlossen
+    else folgeWenn (Wertung.und ausloeser (Wertung.nicht vereinbartesVerfahrenSiehtAnderesVor))
+
+/-- **§ 587 Abs 6 (andere Gründe, angemessene Zeit):** Der Schiedsrichter ist auf Antrag einer Partei vom Gericht auch zu bestellen, wenn die Bestellung aus anderen, in den vorhergehenden Absätzen nicht geregelten Gründen nicht innerhalb von vier Wochen nach Empfang der schriftlichen Mitteilung erfolgen kann, ‚oder auch‘ wenn das Bestellungsverfahren zur Sicherung der Bestellung nicht binnen angemessener Zeit zur Bestellung führt. Die zweite Alternative setzt ein (vereinbartes) Bestellungsverfahren voraus und hängt nicht an den vier Wochen; ‚angemessene Zeit‘ ist eine Wertung (Eingabe `bestellungsverfahrenFuehrtNichtInAngemessenerZeit`). Die erste Alternative verlangt andere als die in den Absätzen 2 bis 5 geregelten Gründe (Eingabe `andereGruendeNichtInVorigenAbsaetzenGeregelt`) und den Ablauf der vier Wochen ohne rechtzeitige Bestellung (`schiedsfristEnde`). Eine Alternative genügt (‚oder‘, Annahme; feststehend schlägt offen); `besteht`, wenn eine zutrifft, sonst ‚nicht geregelt‘ oder `offen`.
+    * @key p587/abs6 -/
+def gerichtlicheBestellungAusAnderenGruenden587 (k : Fristkalender) (andereGruendeNichtInVorigenAbsaetzenGeregelt : Wertung)
+    (bestellungsverfahrenFuehrtNichtInAngemessenerZeit : Wertung) (fristbeginn : Tag) (bestellungAm : Option Tag) (antragAm : Tag) : Ausgang :=
+  folgeWenn (Wertung.oder
+    (Wertung.und andereGruendeNichtInVorigenAbsaetzenGeregelt (bestellungNachFristablauf587 (schiedsfristEnde k fristbeginn 28) bestellungAm antragAm))
+    bestellungsverfahrenFuehrtNichtInAngemessenerZeit)
 
 /-- **§ 587 Abs 2 Z 5:** Eine Partei ist an die durch sie erfolgte Bestellung eines Schiedsrichters gebunden, sobald die andere Partei die schriftliche Mitteilung über die Bestellung empfangen hat: `besteht` die Bindung ab dem Tag des Empfangs; vorher regelt der Satz nichts (‚nicht geregelt‘).
     * @key p587/abs2/z5 -/
@@ -455,6 +474,25 @@ theorem bestellung587_vierwochen_beispiele :
     gerichtlicheBestellungNachVierWochen587 kalender2026 false (tagNr 2026 11 7) none (tagNr 2026 12 5) = .nichtGeregelt ∧
     gerichtlicheBestellungNachVierWochen587 kalender2026 false (tagNr 2026 11 7) none (tagNr 2026 12 7) = .offen ∧
     gerichtlicheBestellungNachVierWochen587 kalender2026 false (tagNr 2026 11 7) none (tagNr 2026 12 8) = .besteht := by decide
+
+/-- § 587 Abs 5 und 6 gelten auch bei vereinbartem Bestellungsverfahren (anders als Abs 2): Empfang der Mitteilung am 4. 3. 2026, Frist bis 1. 4. 2026.
+    **Abs 5:** mehrere Parteien, keine Einigung, Antrag am 2. 4. `besteht`, wenn das Verfahren nichts anderes vorsieht; sieht es feststehend anderes vor, `ausgeschlossen`; ist das offen, `offen`; am 1. 4. (Frist läuft) und bei einer Einigung am 1. 4. ‚nicht geregelt‘; ohne gemeinsame Bestellung mehrerer Parteien ‚nicht geregelt‘.
+    **Abs 6:** Die Alternative ‚angemessene Zeit‘ trägt allein, auch während die Vierwochenfrist läuft (Antrag am 1. 4.): `besteht`; andere Gründe tragen nur mit Fristablauf (Antrag am 1. 4. ‚nicht geregelt‘, am 2. 4. `besteht`); beides feststehend nicht gegeben: ‚nicht geregelt‘; ist nur die Wertung ‚angemessene Zeit‘ offen und die andere Alternative nicht erfüllt, `offen`; trifft die andere zu, schlägt das Feststehende das Offene. -/
+theorem bestellung587_abs5_abs6_beispiele :
+    gerichtlicheBestellungMehrereParteien587 kalender2026 true .nein (tagNr 2026 3 4) none (tagNr 2026 4 2) = .besteht ∧
+    gerichtlicheBestellungMehrereParteien587 kalender2026 true .ja (tagNr 2026 3 4) none (tagNr 2026 4 2) = .ausgeschlossen ∧
+    gerichtlicheBestellungMehrereParteien587 kalender2026 true .offen (tagNr 2026 3 4) none (tagNr 2026 4 2) = .offen ∧
+    gerichtlicheBestellungMehrereParteien587 kalender2026 true .nein (tagNr 2026 3 4) none (tagNr 2026 4 1) = .nichtGeregelt ∧
+    gerichtlicheBestellungMehrereParteien587 kalender2026 true .ja (tagNr 2026 3 4) none (tagNr 2026 4 1) = .nichtGeregelt ∧
+    gerichtlicheBestellungMehrereParteien587 kalender2026 true .nein (tagNr 2026 3 4) (some (tagNr 2026 4 1)) (tagNr 2026 4 2) = .nichtGeregelt ∧
+    gerichtlicheBestellungMehrereParteien587 kalender2026 false .nein (tagNr 2026 3 4) none (tagNr 2026 4 2) = .nichtGeregelt ∧
+    gerichtlicheBestellungAusAnderenGruenden587 kalender2026 .nein .ja (tagNr 2026 3 4) none (tagNr 2026 4 1) = .besteht ∧
+    gerichtlicheBestellungAusAnderenGruenden587 kalender2026 .ja .nein (tagNr 2026 3 4) none (tagNr 2026 4 1) = .nichtGeregelt ∧
+    gerichtlicheBestellungAusAnderenGruenden587 kalender2026 .ja .nein (tagNr 2026 3 4) none (tagNr 2026 4 2) = .besteht ∧
+    gerichtlicheBestellungAusAnderenGruenden587 kalender2026 .ja .nein (tagNr 2026 3 4) (some (tagNr 2026 4 1)) (tagNr 2026 4 2) = .nichtGeregelt ∧
+    gerichtlicheBestellungAusAnderenGruenden587 kalender2026 .nein .nein (tagNr 2026 3 4) none (tagNr 2026 4 2) = .nichtGeregelt ∧
+    gerichtlicheBestellungAusAnderenGruenden587 kalender2026 .nein .offen (tagNr 2026 3 4) none (tagNr 2026 4 2) = .offen ∧
+    gerichtlicheBestellungAusAnderenGruenden587 kalender2026 .ja .offen (tagNr 2026 3 4) none (tagNr 2026 4 2) = .besteht := by decide
 
 theorem bindung587_beispiele :
     bindungAnBestellung587 (some (tagNr 2026 3 4)) (tagNr 2026 3 4) = .besteht ∧

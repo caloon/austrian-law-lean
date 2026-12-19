@@ -63,13 +63,15 @@ Das Modul `VersaeumungSchiedsverfahren600` bildet §§ 600 bis 602 in Definition
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss); ‚wenn die Parteien nichts anderes vereinbart haben‘ ist eine Bedingung (ist anderes vereinbart, regelt die Norm nichts).
 * § 600: Die für die Versäumung maßgebliche Frist ist die vereinbarte, sonst die vom Schiedsgericht bestimmte (`massgeblicheFrist597`); ohne Handlung gilt der Stichtag als Zeitpunkt der Beurteilung.
 * § 600 Abs 2 Satz 4: Die Nachholung ist bei Versäumung der Stellungnahme oder einer anderen Verfahrenshandlung möglich, nicht bei der Klage (Abs 1); der Satz sagt nicht ‚nur‘.
-* § 601 Abs 3: Die entsprechende Anwendung der §§ 588 und 589 Abs 1 und 2 wird über deren Bausteine abgebildet (`offenlegungspflicht588`, `ablehnungMoeglich588`, `ablehnungsfristEnde589`).
+* § 601 Abs 3: Die entsprechende Anwendung der §§ 588 und 589 Abs 1 und 2 wird über deren Bausteine abgebildet (`offenlegungspflicht588`, `ablehnungMoeglich588`, `ablehnungsfristEnde589`, `entscheidungUeberAblehnungDurchSchiedsgericht589` mit der Lesart `Lesart589` als Eingabe); § 589 Abs 1 (freie Vereinbarung des Ablehnungsverfahrens) steht als `verfahrenFreiVereinbar586` im Modul `BildungSchiedsgerichts586` und ist hier nicht noch einmal gerechnet.
 * § 601 Abs 4 Satz 2: ‚Entsprechend‘ wird als gleicher Umfang gelesen (Annahme).
 * § 602 Satz 1: ‚Beantragen‘ ist eine Befugnis der drei Genannten, wenn das Schiedsgericht zur Handlung nicht befugt ist; ob das Schiedsgericht befugt ist, ist Eingabe (`schiedsgerichtNichtBefugt`).
 
 ## Mutationstest
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 2`): 43 Mutanten, 26 gültig, 26 getötet, 0 überlebt, 17 ungültig (Fehler in einer Definition).
+
+* **Nach dem Review-Fix (19. Dezember 2026, `-j 2`, `~/scratch/mut/z16-fix/`; die Zahlen oben sind der Stand davor):** geänderte und neue Definitionen `versaeumt600`, `entscheidungUeberAblehnungDesSachverstaendigen601`: 6 Mutanten, 6 gültig, 5 getötet, 1 überlebt (die beiden Bool-Eingaben von `entscheidungUeberAblehnungDurchSchiedsgericht589` vertauscht: die Definition ist in beiden Lesarten symmetrisch in ihnen, gleichwertig). Keine Definition ohne Killer.
 
 * **Sätze ohne brechenden Mutanten (1/6):** `wahrheitsvermutung600_beispiele`; `vorbringenAlleinWegenVersaeumungWahr600` hat keinen gültigen Werkzeug-Mutanten, ein Handmutant (Wahrheitsvermutung nicht ausgeschlossen) bricht den Satz.
 * **Definitionen ohne Killer:** keine.
@@ -95,7 +97,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn folgeWenn notwendigeBedingung kombiniere)
 open AustrianLawLean.ZPO.Schiedsverfahren577 (schiedsfristEnde)
-open AustrianLawLean.ZPO.BildungSchiedsgerichts586 (Zeitpunkt588 offenlegungspflicht588 ablehnungMoeglich588 ablehnungsfristEnde589)
+open AustrianLawLean.ZPO.BildungSchiedsgerichts586 (Zeitpunkt588 offenlegungspflicht588 ablehnungMoeglich588 ablehnungsfristEnde589 Lesart589 entscheidungUeberAblehnungDurchSchiedsgericht589)
 open AustrianLawLean.ZPO.DurchfuehrungSchiedsverfahren594 (massgeblicheFrist597)
 open AustrianLawLean.ZPO.BeweisaufnahmeAkten286 (zugegenSein fragerecht Befragter Fragenweg)
 
@@ -118,12 +120,16 @@ inductive Folge600 where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- Ob die Handlung versäumt ist: `ja`, wenn die maßgebliche Frist (die vereinbarte, sonst die vom Schiedsgericht bestimmte, § 597 Abs 1) besteht und die Handlung nicht spätestens an ihrem Ende vorgenommen wurde (am Tag `handlungAm`; ohne Handlung gilt der Stichtag); `nein`, wenn rechtzeitig oder keine Frist besteht; `offen`, wenn das Fristende offen ist.
+/-- Ob die Handlung versäumt ist: `ja`, wenn die maßgebliche Frist (die vereinbarte, sonst die vom Schiedsgericht bestimmte, § 597 Abs 1) besteht und die Handlung nicht spätestens an ihrem Ende vorgenommen wurde (am Tag `handlungAm`; ohne Handlung gilt der Stichtag); `nein`, wenn rechtzeitig; `offen`, wenn das Fristende offen ist. Besteht keine Frist, ist die Klage oder Stellungnahme (Abs 1, Abs 2 Satz 1: ‚binnen der Frist‘) nicht versäumt (`nein`); bei einer anderen Verfahrenshandlung (Abs 2 Satz 2) kann die Versäumung auch ohne Frist liegen (etwa ein Termin), der Text sagt dazu nichts: `offen`.
     * @key p600/abs1
-    * @key p600/abs2/satz1 -/
-def versaeumt600 (vereinbarteFrist fristDesSchiedsgerichts : Option Ende) (handlungAm : Option Tag) (stichtag : Tag) : Wertung :=
+    * @key p600/abs2/satz1
+    * @key p600/abs2/satz2 -/
+def versaeumt600 (v : Versaeumnis600) (vereinbarteFrist fristDesSchiedsgerichts : Option Ende) (handlungAm : Option Tag) (stichtag : Tag) : Wertung :=
   match massgeblicheFrist597 vereinbarteFrist fristDesSchiedsgerichts with
-  | none => .nein
+  | none =>
+    match v with
+    | .andereVerfahrenshandlung => .offen
+    | .klageNachParagraph597Abs1 | .stellungnahmeDesBeklagten => .nein
   | some e =>
     match handlungAm with
     | some t => Wertung.nicht (e.rechtzeitig t)
@@ -203,10 +209,15 @@ def offenlegungDesSachverstaendigen601 (z : Zeitpunkt588) (umstandKannZweifelWec
 def ablehnungDesSachverstaendigen601 (berechtigteZweifel vereinbarteVoraussetzungenNichtErfuellt : Wertung) (parteiHatBestelltOderMitgewirkt : Bool) (grundErstNachBestellungBekannt : Wertung) : Ausgang :=
   ablehnungMoeglich588 berechtigteZweifel vereinbarteVoraussetzungenNichtErfuellt parteiHatBestelltOderMitgewirkt grundErstNachBestellungBekannt
 
-/-- **§ 601 Abs 3 (§ 589 Abs 1 und 2):** Die Parteien können das Ablehnungsverfahren frei vereinbaren (§ 589 Abs 1, dazu `verfahrenFreiVereinbar586` mit `Verfahrensgegenstand586.ablehnung`); haben sie nichts vereinbart, hat die ablehnende Partei die Gründe binnen vier Wochen nach Kenntnis darzulegen (§ 589 Abs 2 Satz 1, `ablehnungsfristEnde589`). Das Ende der Frist.
+/-- **§ 601 Abs 3 (§ 589 Abs 1 und Abs 2 Satz 1):** Die Parteien können das Ablehnungsverfahren frei vereinbaren (§ 589 Abs 1, dazu `verfahrenFreiVereinbar586` mit `Verfahrensgegenstand586.ablehnung`); haben sie nichts vereinbart, hat die ablehnende Partei die Gründe binnen vier Wochen nach Kenntnis darzulegen (§ 589 Abs 2 Satz 1, `ablehnungsfristEnde589`). Das Ende der Frist.
     * @key p601/abs3 -/
 def ablehnungsfristDesSachverstaendigen601 (k : Fristkalender) (bekanntwerdenAm : Tag) : Ende :=
   ablehnungsfristEnde589 k bekanntwerdenAm
+
+/-- **§ 601 Abs 3 (§ 589 Abs 2 Satz 2):** Tritt der abgelehnte Sachverständige von seinem Amt nicht zurück oder stimmt die andere Partei der Ablehnung nicht zu, so entscheidet das Schiedsgericht über die Ablehnung: entsprechend `entscheidungUeberAblehnungDurchSchiedsgericht589` (Lesart `Lesart589` als Eingabe, siehe dort). Der Zusatz ‚einschließlich des abgelehnten Schiedsrichters‘ passt auf einen Sachverständigen nicht (er ist kein Mitglied des Schiedsgerichts) und ist nicht übertragen (Annahme zu ‚entsprechend‘).
+    * @key p601/abs3 -/
+def entscheidungUeberAblehnungDesSachverstaendigen601 (l : Lesart589) (sachverstaendigerTrittZurueck andereParteiStimmtZu : Bool) : Ausgang :=
+  entscheidungUeberAblehnungDurchSchiedsgericht589 l sachverstaendigerTrittZurueck andereParteiStimmtZu
 
 /-- **§ 601 Abs 4 Satz 1:** Haben die Parteien nichts anderes vereinbart, so hat jede Partei das Recht, Gutachten eigener Sachverständiger vorzulegen: `besteht` das Recht, wenn nichts anderes vereinbart ist; sonst ‚nicht geregelt‘.
     * @key p601/abs4 -/
@@ -266,18 +277,24 @@ def fragerechtBeiGerichtlicherBeweisaufnahme602 (t : Beteiligter602) (befragter 
 
 /-! ## Sätze -/
 
-/-- § 600: Frist der Parteien bis Dienstag, 14. 4. 2026. Handlung am 14. 4. rechtzeitig (nicht versäumt), am 15. 4. versäumt; ohne Handlung am Stichtag 14. 4. noch nicht, am 15. 4. versäumt; ohne Frist nie. Fristende offen (Samstag, 11. 4. oder Montag, 13. 4.): offen am Sonntag, 12. 4., und versäumt am 14. 4. Sind eine vereinbarte Frist (14. 4.) und eine des Schiedsgerichts (20. 4.) vorhanden, gilt die vereinbarte: Handlung am 16. 4. ist versäumt. -/
+/-- § 600: Frist der Parteien bis Dienstag, 14. 4. 2026 (Beispiele für die Stellungnahme; bei der Klage und einer anderen Verfahrenshandlung gilt dasselbe, solange eine Frist besteht). Handlung am 14. 4. rechtzeitig (nicht versäumt), am 15. 4. versäumt; ohne Handlung am Stichtag 14. 4. noch nicht, am 15. 4. versäumt; ohne Frist bei Stellungnahme und Klage nie, bei einer anderen Verfahrenshandlung `offen` (Termin oder andere Bestimmung der Versäumung, der Text sagt nichts). Fristende offen (Samstag, 11. 4. oder Montag, 13. 4.): offen am Sonntag, 12. 4., und versäumt am 14. 4. Sind eine vereinbarte Frist (14. 4.) und eine des Schiedsgerichts (20. 4.) vorhanden, gilt die vereinbarte: Handlung am 16. 4. ist versäumt. -/
 theorem versaeumt600_beispiele :
-    versaeumt600 (some (.am (tagNr 2026 4 14))) none (some (tagNr 2026 4 14)) (tagNr 2026 4 20) = .nein ∧
-    versaeumt600 (some (.am (tagNr 2026 4 14))) none (some (tagNr 2026 4 15)) (tagNr 2026 4 20) = .ja ∧
-    versaeumt600 (some (.am (tagNr 2026 4 14))) none none (tagNr 2026 4 14) = .nein ∧
-    versaeumt600 (some (.am (tagNr 2026 4 14))) none none (tagNr 2026 4 15) = .ja ∧
-    versaeumt600 none (some (.am (tagNr 2026 4 17))) none (tagNr 2026 4 18) = .ja ∧
-    versaeumt600 none (some (.am (tagNr 2026 4 17))) none (tagNr 2026 4 17) = .nein ∧
-    versaeumt600 none none none (tagNr 2026 4 18) = .nein ∧
-    versaeumt600 (some (.offen (tagNr 2026 4 11) (tagNr 2026 4 13))) none (some (tagNr 2026 4 12)) (tagNr 2026 4 20) = .offen ∧
-    versaeumt600 (some (.offen (tagNr 2026 4 11) (tagNr 2026 4 13))) none (some (tagNr 2026 4 14)) (tagNr 2026 4 20) = .ja ∧
-    versaeumt600 (some (.am (tagNr 2026 4 14))) (some (.am (tagNr 2026 4 20))) (some (tagNr 2026 4 16)) (tagNr 2026 4 21) = .ja := by decide
+    versaeumt600 .stellungnahmeDesBeklagten (some (.am (tagNr 2026 4 14))) none (some (tagNr 2026 4 14)) (tagNr 2026 4 20) = .nein ∧
+    versaeumt600 .stellungnahmeDesBeklagten (some (.am (tagNr 2026 4 14))) none (some (tagNr 2026 4 15)) (tagNr 2026 4 20) = .ja ∧
+    versaeumt600 .stellungnahmeDesBeklagten (some (.am (tagNr 2026 4 14))) none none (tagNr 2026 4 14) = .nein ∧
+    versaeumt600 .stellungnahmeDesBeklagten (some (.am (tagNr 2026 4 14))) none none (tagNr 2026 4 15) = .ja ∧
+    versaeumt600 .stellungnahmeDesBeklagten none (some (.am (tagNr 2026 4 17))) none (tagNr 2026 4 18) = .ja ∧
+    versaeumt600 .stellungnahmeDesBeklagten none (some (.am (tagNr 2026 4 17))) none (tagNr 2026 4 17) = .nein ∧
+    versaeumt600 .stellungnahmeDesBeklagten none none none (tagNr 2026 4 18) = .nein ∧
+    versaeumt600 .stellungnahmeDesBeklagten (some (.offen (tagNr 2026 4 11) (tagNr 2026 4 13))) none (some (tagNr 2026 4 12)) (tagNr 2026 4 20) = .offen ∧
+    versaeumt600 .stellungnahmeDesBeklagten (some (.offen (tagNr 2026 4 11) (tagNr 2026 4 13))) none (some (tagNr 2026 4 14)) (tagNr 2026 4 20) = .ja ∧
+    versaeumt600 .stellungnahmeDesBeklagten (some (.am (tagNr 2026 4 14))) (some (.am (tagNr 2026 4 20))) (some (tagNr 2026 4 16)) (tagNr 2026 4 21) = .ja ∧
+    versaeumt600 .andereVerfahrenshandlung (some (.am (tagNr 2026 4 14))) none (some (tagNr 2026 4 15)) (tagNr 2026 4 20) = .ja ∧
+    versaeumt600 .andereVerfahrenshandlung (some (.am (tagNr 2026 4 14))) none (some (tagNr 2026 4 14)) (tagNr 2026 4 20) = .nein ∧
+    versaeumt600 .andereVerfahrenshandlung none none none (tagNr 2026 4 18) = .offen ∧
+    versaeumt600 .andereVerfahrenshandlung none none (some (tagNr 2026 4 10)) (tagNr 2026 4 18) = .offen ∧
+    versaeumt600 .klageNachParagraph597Abs1 none none none (tagNr 2026 4 18) = .nein ∧
+    versaeumt600 .klageNachParagraph597Abs1 (some (.am (tagNr 2026 4 14))) none none (tagNr 2026 4 15) = .ja := by decide
 
 theorem folge600_beispiele :
     folgeDerVersaeumung600 .klageNachParagraph597Abs1 false = .verfahrenBeenden ∧
@@ -313,7 +330,11 @@ theorem sachverstaendige601_abs3_beispiele :
     ablehnungDesSachverstaendigen601 .ja .nein false .nein = .nichtGeregelt ∧
     ablehnungDesSachverstaendigen601 .nein .nein false .nein = .ausgeschlossen ∧
     ablehnungDesSachverstaendigen601 .ja .nein true .nein = .ausgeschlossen ∧
-    ablehnungsfristDesSachverstaendigen601 kalender2026 (tagNr 2026 3 5) = .am (tagNr 2026 4 2) := by decide
+    ablehnungsfristDesSachverstaendigen601 kalender2026 (tagNr 2026 3 5) = .am (tagNr 2026 4 2) ∧
+    entscheidungUeberAblehnungDesSachverstaendigen601 .entscheidetWennBeidesAusbleibt false false = .besteht ∧
+    entscheidungUeberAblehnungDesSachverstaendigen601 .entscheidetWennBeidesAusbleibt true false = .nichtGeregelt ∧
+    entscheidungUeberAblehnungDesSachverstaendigen601 .entscheidetWennEinesAusbleibt true false = .besteht ∧
+    entscheidungUeberAblehnungDesSachverstaendigen601 .entscheidetWennEinesAusbleibt true true = .nichtGeregelt := by decide
 
 theorem rechtshilfe602_beispiele :
     rechtshilfeAntragsbefugt602 .schiedsgericht true = .besteht ∧

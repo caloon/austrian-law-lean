@@ -68,7 +68,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 592 (9 Tr
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Sobald‘ in § 592 Abs 2 Satz 3:** Der Text nennt keinen Zeitpunkt für die Einrede, eine Angelegenheit überschreite die Befugnisse des Schiedsgerichts, außer ‚sobald diese zum Gegenstand eines Sachantrags erhoben wird‘; das Modell nimmt als spätesten Schritt den Schritt der Sachantragstellung an (Annahme in `spaetesterSchritt592`).
-* **‚Sofern‘ in § 593 Abs 6 Z 3:** Ob die Einschränkung (kein Umstand, der bereits vor dem Schiedsgericht erfolglos geltend gemacht wurde, und keine Anerkennungshindernisse) den Fall nach § 399 Abs 1 Z 1 bis 4 EO ganz ausschließt, sagt der Text nicht; das Modell liest sie als Ausnahme (Annahme in `aufhebungDerVollziehung593`).
+* **‚Sofern‘ in § 593 Abs 6 Z 3:** Ob die Einschränkung (kein Umstand, der bereits vor dem Schiedsgericht erfolglos geltend gemacht wurde, und keine Anerkennungshindernisse) den Fall nach § 399 Abs 1 Z 1 bis 4 EO ganz ausschließt, sagt der Text nicht; das Modell rechnet beide Lesarten (Ausnahme oder beide Voraussetzungen, `Lesart593Z3` als Eingabe in `aufhebungDerVollziehung593`); der Satz `lesarten593z3_gehen_auseinander` zeigt, wo sie sich unterscheiden (Anerkennungshindernisse liegen vor).
 * **‚Kann auf Antrag‘ in § 593 Abs 3 Satz 2 und 3:** Der Text sagt nicht ‚nur‘, die Befugnis des Gerichts ist keine notwendige Bedingung; das Modell rechnet sie als hinreichende Folge.
 
 ## Befunde
@@ -87,12 +87,14 @@ Das Modul `ZustaendigkeitSchiedsgericht592` bildet §§ 592 und 593 in Definitio
 * § 592 Abs 2 Satz 3: ‚Sobald diese zum Gegenstand eines Sachantrags erhoben wird‘ ist spätestens der Schritt der Sachantragstellung (Annahme).
 * § 593 Abs 1 Satz 1: Die Voraussetzungen (Antrag, Anhörung, Erforderlichkeit wegen einer der beiden Gefahren) sind Wertungen ohne Voreinstellung; ‚weil sonst die Durchsetzung vereitelt oder erheblich erschwert werden würde oder ein unwiederbringlicher Schaden droht‘ ist eine Alternative (‚oder‘).
 * § 593 Abs 4: Die Ablehnungsgründe sind Alternativen; Z 1 und Z 2 unterscheiden nach dem Sitz des Schiedsgerichts; der Verweis auf die Aufhebungs- und Versagungsgründe (§§ 611, 617, 618) wird als Eingabe `mangelWaereAufhebungsgrund` bzw. `mangelWaereVersagungsgrund` übernommen, nicht gerechnet.
-* § 593 Abs 6 Z 3: ‚Sofern‘ wird als Ausnahme gelesen: Der Fall entfällt, wenn der Umstand bereits vor dem Schiedsgericht erfolglos geltend gemacht wurde und der Entscheidung des Schiedsgerichts keine Anerkennungshindernisse entgegenstehen (Annahme).
+* § 593 Abs 6 Z 3: ‚Sofern‘ ist offen und als Eingabe `Lesart593Z3` geführt (Ausnahme oder beide Voraussetzungen); keine Lesart ist im Code entschieden.
 * Die Rechtssätze zu §§ 592 und 593 betreffen bis auf RS0143692 und RS0135431 nicht den geltenden Text: RS0118799 nennt eine frühere Gliederung („§ 595“ als Aufhebung), RS0045064, RS0004485, RS0045022, RS0045020 und RS0045070 nennen keine Bestimmung und betreffen den Schiedsspruch oder seine Hinterlegung. Sie sind in der Einordnung so gekennzeichnet; die Fassungsgeschichte wurde nicht geprüft.
 
 ## Mutationstest
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 2`): 73 Mutanten, 69 gültig, 60 getötet, 9 überlebt, 4 ungültig (Fehler in einer Definition).
+
+* **Nach dem Review-Fix (19. Dezember 2026, `-j 2`, `~/scratch/mut/z16-fix/`; die Zahlen oben sind der Stand davor):** geänderte Definitionen `unterfertigungGenuegt593`, `vollziehungDurchGericht593`, `aufhebungDerVollziehung593`: 34 Mutanten, 33 gültig, 30 getötet, 3 überlebt, 1 ungültig; die drei Überlebenden sind gleichwertig (Operanden von `Wertung.und` und `Wertung.oder` vertauscht oder umgeklammert in beiden Lesarten von Z 3). Keine Definition ohne Killer.
 
 * **Sätze ohne brechenden Mutanten (1/8):** `entscheidung592_beispiele`; `entscheidetUeberEigeneZustaendigkeit592` hat keinen gültigen Werkzeug-Mutanten, zwei Handmutanten (je eine der beiden Formen auf ‚nicht geregelt‘) brechen den Satz.
 * **Definitionen ohne Killer:** keine.
@@ -107,7 +109,7 @@ Nicht abgebildet sind die Beweiswürdigung bei der Zuständigkeitsprüfung (RS01
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 592, 593 ZPO, OGH RS0143692, RS0135431, RS0118799, RS0123531, RS0035739, RS0045064, RS0004485, RS0045022, RS0045020, RS0045070 | `entscheidung592_beispiele`, `einrede592_beispiele`, `massnahme593_abs1_beispiele`, `form593_beispiele`, `vollzug593_beispiele`, `ablehnung593_beispiele`, `verfahren593_beispiele`, `aufhebung593_beispiele`
+-- Modultabelle: §§ 592, 593 ZPO, OGH RS0143692, RS0135431, RS0118799, RS0123531, RS0035739, RS0045064, RS0004485, RS0045022, RS0045020, RS0045070 | `entscheidung592_beispiele`, `einrede592_beispiele`, `massnahme593_abs1_beispiele`, `form593_beispiele`, `vollzug593_beispiele`, `ablehnung593_beispiele`, `verfahren593_beispiele`, `aufhebung593_beispiele`, `lesarten593z3_gehen_auseinander`
 
 namespace AustrianLawLean.ZPO.ZustaendigkeitSchiedsgericht592
 
@@ -224,12 +226,12 @@ inductive Unterzeichner593 where
   | andererSchiedsrichter
   deriving DecidableEq, Repr
 
-/-- **§ 593 Abs 2 Satz 2:** In Schiedsverfahren mit mehr als einem Schiedsrichter genügt die Unterschrift des Vorsitzenden oder im Falle seiner Verhinderung eines anderen Schiedsrichters, sofern dieser auf der Anordnung vermerkt, welches Hindernis der Unterfertigung entgegensteht: `besteht` (die Unterfertigung genügt) bei mehr als einem Schiedsrichter und Unterschrift des Vorsitzenden, oder eines anderen bei Verhinderung des Vorsitzenden mit Vermerk; sonst ‚nicht geregelt‘ (bei einem Einzelschiedsrichter gilt der Satz nicht).
+/-- **§ 593 Abs 2 Satz 2:** In Schiedsverfahren mit mehr als einem Schiedsrichter genügt die Unterschrift des Vorsitzenden oder im Falle seiner Verhinderung eines anderen Schiedsrichters, sofern der Vorsitzende oder der andere Schiedsrichter auf der Anordnung vermerkt, welches Hindernis der Unterfertigung entgegensteht: Der Vermerk wird vom jeweils Unterzeichnenden verlangt, also in beiden Fällen (Vorsitzender: Hindernis für die Unterschriften der übrigen Schiedsrichter; anderer Schiedsrichter: Verhinderung des Vorsitzenden, `vorsitzenderVerhindert`). `besteht` (die Unterfertigung genügt) bei mehr als einem Schiedsrichter und Unterschrift des Vorsitzenden mit Vermerk, oder eines anderen bei Verhinderung des Vorsitzenden mit Vermerk; ohne Vermerk oder, beim anderen Schiedsrichter, ohne Verhinderung des Vorsitzenden ‚nicht geregelt‘ (‚sofern‘ ist hinreichend, der Text sagt nicht ‚nur‘); bei einem Einzelschiedsrichter gilt der Satz nicht.
     * @key p593/abs2/satz2 -/
 def unterfertigungGenuegt593 (anzahlSchiedsrichter : Nat) (u : Unterzeichner593) (vorsitzenderVerhindert vermerkDesHindernisses : Bool) : Ausgang :=
   if 1 < anzahlSchiedsrichter then
     match u with
-    | .vorsitzender => .besteht
+    | .vorsitzender => if vermerkDesHindernisses then .besteht else .nichtGeregelt
     | .andererSchiedsrichter => if vorsitzenderVerhindert && vermerkDesHindernisses then .besteht else .nichtGeregelt
   else .nichtGeregelt
 
@@ -266,10 +268,10 @@ def ablehnungDerVollziehung593 (sitzImInland : Bool) (mangelWaereAufhebungsgrund
   let z4 := Wertung.und sicherungsmittelUnbekannt (Wertung.nicht geeignetesInlaendischesMittelBeantragt)
   folgeWenn (Wertung.oder z1 (Wertung.oder z2 (Wertung.oder unvereinbarMitGerichtlicherMassnahme z4)))
 
-/-- **§ 593 Abs 3 Satz 1 mit Abs 4:** Das Gericht hat auf Antrag die Maßnahme zu vollziehen, sofern keine Ablehnungsgründe nach Abs 4 vorliegen: `besteht` die Pflicht bei Antrag ohne Ablehnungspflicht (`ablehnung` ist ‚nicht geregelt‘, also kein Grund feststellbar), `ausgeschlossen`, wenn die Ablehnung besteht, `offen`, wenn offen. Fehlt der Antrag, regelt Satz 1 nichts (‚nicht geregelt‘).
+/-- **§ 593 Abs 3 Satz 1 mit Abs 4:** Das Gericht hat auf Antrag die Maßnahme zu vollziehen, sofern keine Ablehnungsgründe nach Abs 4 vorliegen. Voraussetzungen des Satzes sind außer dem Antrag, dass eine Maßnahme des Schiedsgerichts vorliegt (`massnahmeAngeordnet`) und das angerufene Bezirksgericht nach Satz 1 zuständig ist (`zustaendigesBezirksgerichtAngerufen`, siehe `zustaendigesBezirksgericht593`); fehlt eine dieser Voraussetzungen, regelt Satz 1 nichts (‚nicht geregelt‘). `besteht` die Pflicht bei allen Voraussetzungen ohne Ablehnungspflicht; `ablehnung` ist das Ergebnis von `ablehnungDerVollziehung593`, und ‚nicht geregelt‘ heißt dort: alle vier Ablehnungsgründe stehen als nicht gegeben fest (kein Grund feststellbar). `ausgeschlossen`, wenn die Ablehnung besteht, `offen`, wenn offen.
     * @key p593/abs3/satz1 -/
-def vollziehungDurchGericht593 (antrag : Bool) (ablehnung : Ausgang) : Ausgang :=
-  if !antrag then .nichtGeregelt
+def vollziehungDurchGericht593 (antrag massnahmeAngeordnet zustaendigesBezirksgerichtAngerufen : Bool) (ablehnung : Ausgang) : Ausgang :=
+  if !antrag || !massnahmeAngeordnet || !zustaendigesBezirksgerichtAngerufen then .nichtGeregelt
   else match ablehnung with
     | .besteht => .ausgeschlossen
     | .offen => .offen
@@ -305,18 +307,27 @@ def geltungsdauerAbgelaufen593 (letzterTagDerGeltungsdauer : Option Tag) (sticht
   | some t => t < stichtag
   | none => false
 
-/-- **§ 593 Abs 6:** Das Gericht hat die Vollziehung auf Antrag aufzuheben, wenn (Z 1) die vom Schiedsgericht bestimmte Geltungsdauer abgelaufen ist, (Z 2) das Schiedsgericht die Maßnahme eingeschränkt oder aufgehoben hat, (Z 3) ein Fall von § 399 Abs 1 Z 1 bis 4 EO vorliegt, sofern ein solcher Umstand nicht bereits vor dem Schiedsgericht erfolglos geltend gemacht wurde und der diesbezüglichen Entscheidung des Schiedsgerichts keine Anerkennungshindernisse (Abs 4) entgegenstehen, oder (Z 4) eine Sicherheit nach Abs 1 geleistet wurde, welche die Vollziehung entbehrlich macht: `besteht` die Pflicht bei Antrag und einer der vier Ziffern (Alternativen); ohne Antrag oder ohne Ziffer regelt die Bestimmung nichts (‚nicht geregelt‘); `offen`, wo ein Merkmal offen ist. In Z 3 gilt der Fall nicht, wenn der Umstand schon vor dem Schiedsgericht erfolglos geltend gemacht wurde und dessen Entscheidung keine Anerkennungshindernisse entgegenstehen (Annahme, siehe Befunde).
+/-- Lesarten des ‚sofern‘-Satzes in § 593 Abs 6 Z 3 (Wortlautfrage ohne Rechtsprechung): ‚Ausnahme‘ liest ihn als Ausnahme (der Fall entfällt nur, wenn der Umstand bereits vor dem Schiedsgericht erfolglos geltend gemacht wurde und keine Anerkennungshindernisse entgegenstehen), ‚beide Voraussetzungen‘ verlangt beides (der Fall besteht nur, wenn der Umstand nicht bereits erfolglos geltend gemacht wurde und keine Anerkennungshindernisse entgegenstehen). -/
+inductive Lesart593Z3 where
+  | ausnahme
+  | beideVoraussetzungen
+  deriving DecidableEq, Repr
+
+/-- **§ 593 Abs 6:** Das Gericht hat die Vollziehung auf Antrag aufzuheben, wenn (Z 1) die vom Schiedsgericht bestimmte Geltungsdauer abgelaufen ist, (Z 2) das Schiedsgericht die Maßnahme eingeschränkt oder aufgehoben hat, (Z 3) ein Fall von § 399 Abs 1 Z 1 bis 4 EO vorliegt, sofern ein solcher Umstand nicht bereits vor dem Schiedsgericht erfolglos geltend gemacht wurde und der diesbezüglichen Entscheidung des Schiedsgerichts keine Anerkennungshindernisse (Abs 4) entgegenstehen, oder (Z 4) eine Sicherheit nach Abs 1 geleistet wurde, welche die Vollziehung entbehrlich macht: `besteht` die Pflicht bei Antrag und einer der vier Ziffern (Alternativen); ohne Antrag oder ohne Ziffer regelt die Bestimmung nichts (‚nicht geregelt‘); `offen`, wo ein Merkmal offen ist. Z 3 hat zwei Lesarten (`Lesart593Z3`, Eingabe ohne Voreinstellung): als Ausnahme gelesen entfällt der Fall nur bei bereits erfolglos geltend gemachtem Umstand ohne Anerkennungshindernisse (`besteht` also auch bei Anerkennungshindernissen der Entscheidung des Schiedsgerichts), nach der zweiten Lesart besteht der Fall nur, wenn der Umstand nicht bereits erfolglos geltend gemacht wurde und keine Anerkennungshindernisse entgegenstehen. Beide Lesarten gehen auseinander, wo Anerkennungshindernisse vorliegen (Satz `lesarten593z3_gehen_auseinander`).
     * @key p593/abs6/satz1
     * @key p593/abs6/z1
     * @key p593/abs6/z2
     * @key p593/abs6/z3
     * @key p593/abs6/z4 -/
-def aufhebungDerVollziehung593 (antrag : Bool) (geltungsdauerAbgelaufen schiedsgerichtHatMassnahmeEingeschraenktOderAufgehoben : Bool)
+def aufhebungDerVollziehung593 (l : Lesart593Z3) (antrag : Bool) (geltungsdauerAbgelaufen schiedsgerichtHatMassnahmeEingeschraenktOderAufgehoben : Bool)
     (fallNach399Abs1Z1bis4EO bereitsVorSchiedsgerichtErfolglosGeltendGemacht anerkennungshindernisseStehenEntgegen sicherheitMachtVollziehungEntbehrlich : Wertung) : Ausgang :=
   if !antrag then .nichtGeregelt
   else
-    let z3 := Wertung.und fallNach399Abs1Z1bis4EO
-      (Wertung.nicht (Wertung.und bereitsVorSchiedsgerichtErfolglosGeltendGemacht (Wertung.nicht anerkennungshindernisseStehenEntgegen)))
+    let z3 := match l with
+      | .ausnahme => Wertung.und fallNach399Abs1Z1bis4EO
+          (Wertung.nicht (Wertung.und bereitsVorSchiedsgerichtErfolglosGeltendGemacht (Wertung.nicht anerkennungshindernisseStehenEntgegen)))
+      | .beideVoraussetzungen => Wertung.und fallNach399Abs1Z1bis4EO
+          (Wertung.und (Wertung.nicht bereitsVorSchiedsgerichtErfolglosGeltendGemacht) (Wertung.nicht anerkennungshindernisseStehenEntgegen))
     let z1 : Wertung := if geltungsdauerAbgelaufen then .ja else .nein
     let z2 : Wertung := if schiedsgerichtHatMassnahmeEingeschraenktOderAufgehoben then .ja else .nein
     folgeWenn (Wertung.oder z1 (Wertung.oder z2 (Wertung.oder z3 sicherheitMachtVollziehungEntbehrlich)))
@@ -373,12 +384,15 @@ theorem form593_beispiele :
     anordnungFormgerecht593 .ja .ja = .besteht ∧ anordnungFormgerecht593 .nein .ja = .nichtGeregelt ∧
     anordnungFormgerecht593 .ja .nein = .nichtGeregelt ∧ anordnungFormgerecht593 .offen .ja = .offen ∧
     anordnungFormgerecht593 .nein .offen = .nichtGeregelt ∧
-    unterfertigungGenuegt593 3 .vorsitzender false false = .besteht ∧
+    unterfertigungGenuegt593 3 .vorsitzender false true = .besteht ∧
+    unterfertigungGenuegt593 3 .vorsitzender false false = .nichtGeregelt ∧
     unterfertigungGenuegt593 3 .andererSchiedsrichter true true = .besteht ∧
     unterfertigungGenuegt593 3 .andererSchiedsrichter true false = .nichtGeregelt ∧
     unterfertigungGenuegt593 3 .andererSchiedsrichter false true = .nichtGeregelt ∧
     unterfertigungGenuegt593 1 .vorsitzender false false = .nichtGeregelt ∧
-    unterfertigungGenuegt593 2 .vorsitzender false false = .besteht ∧
+    unterfertigungGenuegt593 2 .vorsitzender false true = .besteht ∧
+    unterfertigungGenuegt593 2 .vorsitzender false false = .nichtGeregelt ∧
+    unterfertigungGenuegt593 1 .vorsitzender false true = .nichtGeregelt ∧
     unterfertigungGenuegt593 2 .andererSchiedsrichter true true = .besteht := by decide
 
 /-- § 593 Abs 3: Gerichte stehen als Nummern (hier 1 = Gericht am Inlandsaufenthalt des Gegners, 2 = Gericht des Vollzugsorts). -/
@@ -405,9 +419,12 @@ theorem ablehnung593_beispiele :
     ablehnungDerVollziehung593 true .offen .nein .nein .nein .nein = .offen ∧
     ablehnungDerVollziehung593 false .offen .nein .nein .nein .nein = .nichtGeregelt ∧
     ablehnungDerVollziehung593 true .nein .nein .nein .ja .offen = .offen ∧
-    vollziehungDurchGericht593 true .nichtGeregelt = .besteht ∧ vollziehungDurchGericht593 true .besteht = .ausgeschlossen ∧
-    vollziehungDurchGericht593 true .offen = .offen ∧ vollziehungDurchGericht593 false .nichtGeregelt = .nichtGeregelt ∧
-    vollziehungDurchGericht593 false .besteht = .nichtGeregelt := by decide
+    vollziehungDurchGericht593 true true true .nichtGeregelt = .besteht ∧ vollziehungDurchGericht593 true true true .besteht = .ausgeschlossen ∧
+    vollziehungDurchGericht593 true true true .offen = .offen ∧ vollziehungDurchGericht593 false true true .nichtGeregelt = .nichtGeregelt ∧
+    vollziehungDurchGericht593 false true true .besteht = .nichtGeregelt ∧
+    vollziehungDurchGericht593 true false true .nichtGeregelt = .nichtGeregelt ∧
+    vollziehungDurchGericht593 true true false .nichtGeregelt = .nichtGeregelt ∧
+    vollziehungDurchGericht593 true false false .besteht = .nichtGeregelt := by decide
 
 theorem verfahren593_beispiele :
     widerspruchGegenBewilligung593 false true = .besteht ∧ widerspruchGegenBewilligung593 true true = .nichtGeregelt ∧
@@ -423,17 +440,32 @@ theorem aufhebung593_beispiele :
     geltungsdauerAbgelaufen593 (some (tagNr 2026 3 31)) (tagNr 2026 4 1) = true ∧
     geltungsdauerAbgelaufen593 (some (tagNr 2026 3 31)) (tagNr 2026 3 30) = false ∧
     geltungsdauerAbgelaufen593 none (tagNr 2026 4 1) = false ∧
-    aufhebungDerVollziehung593 true true false .nein .nein .nein .nein = .besteht ∧
-    aufhebungDerVollziehung593 true false true .nein .nein .nein .nein = .besteht ∧
-    aufhebungDerVollziehung593 true false false .ja .nein .nein .nein = .besteht ∧
-    aufhebungDerVollziehung593 true false false .nein .nein .nein .ja = .besteht ∧
-    aufhebungDerVollziehung593 true false false .ja .ja .nein .nein = .nichtGeregelt ∧
-    aufhebungDerVollziehung593 true false false .ja .ja .ja .nein = .besteht ∧
-    aufhebungDerVollziehung593 true false false .ja .nein .ja .nein = .besteht ∧
-    aufhebungDerVollziehung593 true false false .nein .nein .nein .nein = .nichtGeregelt ∧
-    aufhebungDerVollziehung593 false true true .ja .nein .nein .ja = .nichtGeregelt ∧
-    aufhebungDerVollziehung593 true false false .offen .nein .nein .nein = .offen ∧
-    aufhebungDerVollziehung593 true false false .ja .offen .nein .nein = .offen ∧
-    aufhebungDerVollziehung593 true false false .nein .nein .nein .offen = .offen := by decide
+    aufhebungDerVollziehung593 .ausnahme true true false .nein .nein .nein .nein = .besteht ∧
+    aufhebungDerVollziehung593 .ausnahme true false true .nein .nein .nein .nein = .besteht ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .nein .nein .nein = .besteht ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .nein .nein .nein .ja = .besteht ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .ja .nein .nein = .nichtGeregelt ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .ja .ja .nein = .besteht ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .nein .ja .nein = .besteht ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .nein .nein .nein .nein = .nichtGeregelt ∧
+    aufhebungDerVollziehung593 .ausnahme false true true .ja .nein .nein .ja = .nichtGeregelt ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .offen .nein .nein .nein = .offen ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .offen .nein .nein = .offen ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .nein .nein .nein .offen = .offen := by decide
+
+/-- § 593 Abs 6 Z 3: Die beiden Lesarten des ‚sofern‘-Satzes gehen auseinander, wo Anerkennungshindernisse vorliegen: Umstand nach § 399 EO, nicht bereits vor dem Schiedsgericht geltend gemacht, aber ‚Anerkennungshindernis‘ gegeben (Fall: bereits = nein, Hindernis = ja): als Ausnahme gelesen `besteht` die Aufhebungspflicht, nach der Lesart ‚beide Voraussetzungen‘ ‚nicht geregelt‘; ebenso, wenn der Umstand bereits erfolglos geltend gemacht wurde und Anerkennungshindernisse vorliegen (bereits = ja, Hindernis = ja). Wo kein Anerkennungshindernis besteht, stimmen beide überein (bereits = nein: `besteht`; bereits = ja: ‚nicht geregelt‘). -/
+theorem lesarten593z3_gehen_auseinander :
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .nein .ja .nein = .besteht ∧
+    aufhebungDerVollziehung593 .beideVoraussetzungen true false false .ja .nein .ja .nein = .nichtGeregelt ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .ja .ja .nein = .besteht ∧
+    aufhebungDerVollziehung593 .beideVoraussetzungen true false false .ja .ja .ja .nein = .nichtGeregelt ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .nein .nein .nein = .besteht ∧
+    aufhebungDerVollziehung593 .beideVoraussetzungen true false false .ja .nein .nein .nein = .besteht ∧
+    aufhebungDerVollziehung593 .ausnahme true false false .ja .ja .nein .nein = .nichtGeregelt ∧
+    aufhebungDerVollziehung593 .beideVoraussetzungen true false false .ja .ja .nein .nein = .nichtGeregelt ∧
+    aufhebungDerVollziehung593 .beideVoraussetzungen true false false .nein .nein .nein .nein = .nichtGeregelt ∧
+    aufhebungDerVollziehung593 .beideVoraussetzungen true false false .ja .offen .nein .nein = .offen ∧
+    aufhebungDerVollziehung593 .beideVoraussetzungen true false false .ja .nein .offen .nein = .offen ∧
+    aufhebungDerVollziehung593 .beideVoraussetzungen true false false .ja .nein .ja .ja = .besteht := by decide
 
 end AustrianLawLean.ZPO.ZustaendigkeitSchiedsgericht592

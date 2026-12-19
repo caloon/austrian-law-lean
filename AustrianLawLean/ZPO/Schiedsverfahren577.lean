@@ -63,7 +63,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 577 (197 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚oder‘ in § 579:** ‚unverzüglich ab Kenntnis oder innerhalb der dafür vorgesehenen Frist‘ ist als Alternative gelesen (Annahme, siehe Annahmen); der Text sagt nicht, welche Rüge maßgebend ist, wenn beide Wege zu verschiedenen Ergebnissen führen (`ruegeRechtzeitig579`).
+* **‚oder‘ in § 579:** ‚unverzüglich ab Kenntnis oder innerhalb der dafür vorgesehenen Frist‘ ist nicht entschieden; der Text sagt nicht, ob bei vorgesehener Frist eine unverzügliche Rüge nach Fristende noch genügt; `ruegeRechtzeitig579` rechnet beide Lesarten (`Lesart579` als Eingabe, Satz `lesarten579_gehen_auseinander`).
 * **Fristende im Schiedsverfahren (§ 580 und folgende):** Die Bestimmungen nennen Tage und Monate, aber nicht, ob ein Fristende auf einem Samstag, Sonntag oder Feiertag verschoben wird (`schiedsfristEnde`, `schiedsMonatsfristEnde`, Rahmen offen).
 
 ## Befunde
@@ -73,14 +73,14 @@ Das Modul `Schiedsverfahren577` bildet §§ 577 bis 580 in Definitionen und Sät
 * **Anwendungsbereich (`abs2_genannt577_beispiele`, `anwendung577_beispiele`):** Die Bestimmungen gelten bei Sitz in Österreich (Abs 1), bei Sitz im Ausland oder offenem Sitz nur die in Abs 2 genannten (bei § 593 nur Abs 3 bis 6), nicht für Einrichtungen nach dem Vereinsgesetz (Abs 4: `bestimmungAnzuwenden577`, `inAbsatz2Genannt577`).
 * **Gerichtsbarkeit vor der Sitzbestimmung (`gerichtsbarkeit577_lesarten`):** `inlaendischeGerichtsbarkeit577` mit den Lesarten des Wortlauts und der Rechtsprechung (siehe Spannungen).
 * **Tätigkeit des Gerichts (`taetigkeit578_beispiele`):** Notwendige Bedingung: Ist die Tätigkeit im Abschnitt nicht vorgesehen, ist sie ausgeschlossen (`gerichtlicheTaetigkeit578`).
-* **Rüge (`ruege579_beispiele`):** Der Mangel kann später nicht mehr geltend gemacht werden, wenn er nicht unverzüglich ab Kenntnis oder innerhalb der Frist gerügt wurde (`ruegeRechtzeitig579`, `spaetereGeltendmachung579`).
+* **Rüge (`ruege579_beispiele`, `lesarten579_gehen_auseinander`):** Der Mangel kann später nicht mehr geltend gemacht werden, wenn er nicht unverzüglich ab Kenntnis oder innerhalb der Frist gerügt wurde (`ruegeRechtzeitig579`, `spaetereGeltendmachung579`).
 * **Empfang (`empfang580_beispiele`):** Der Tag, an dem eine schriftliche Mitteilung als empfangen gilt (`empfangstag580`; Abs 3: nicht für Mitteilungen in gerichtlichen Verfahren).
 * **Fristende (`schiedsfrist_beispiele`, `schiedsMonatsfrist_beispiele`):** Die Hilfsdefinitionen `schiedsfristEnde` und `schiedsMonatsfristEnde` rechnen die Fristen der Module des Abschnitts über `Ende` und `Regel`; sie sind keine Stelle des Gesetzes.
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). ‚Nur‘ (§ 578) ist eine notwendige Bedingung.
-* § 579: Das ‚oder‘ zwischen ‚unverzüglich ab Kenntnis‘ und ‚innerhalb der dafür vorgesehenen Frist‘ ist als Alternative gelesen: Die Rüge ist rechtzeitig, wenn eine der beiden Voraussetzungen erfüllt ist; ‚unverzüglich‘ ist eine Wertung (der Text nennt keine Tage).
+* § 579: Das ‚oder‘ zwischen ‚unverzüglich ab Kenntnis‘ und ‚innerhalb der dafür vorgesehenen Frist‘ ist offen und als Eingabe `Lesart579` geführt (Alternative oder Fristvorrang); ‚unverzüglich‘ ist eine Wertung (der Text nennt keine Tage).
 * Die Rahmen der Verschiebung eines Fristendes (`Regel.keine`, `Regel.abgb903`, `Regel.zpo126`) sind für die Module des Abschnitts offen: Der Text sagt nichts. Die Monate zählen nach `Datum.plusMonate` (gleicher Tag des Zielmonats, sonst dessen letzter Tag; Annahme).
 * Absatznummer in den Rechtssätzen: RS0017284, RS0120876 und RS0121457 nennen „§ 577 Abs 3“ als Formvorschrift; im geltenden Text steht die Form in § 583 Abs 1, § 577 Abs 3 regelt die inländische Gerichtsbarkeit. Die Einordnung als Rechtssatz zu früherer Gliederung stützt sich auf diesen Unterschied im Wortlaut (die Fassungsgeschichte wurde nicht geprüft). RS0042204 nennt die Aufhebungsklage als „§ 596“, im geltenden Text ist § 596 die Sprache; gleiche Einordnung.
 * Die Einrichtungen nach dem Vereinsgesetz (Abs 4) sind eine Eingabe (`einrichtungNachVereinsgesetzZurSchlichtung`), nicht abgeleitet; ob eine Vereinsstatut-Einrichtung unter Abs 4 fällt, beurteilt RS0121457 im Einzelfall.
@@ -88,6 +88,8 @@ Das Modul `Schiedsverfahren577` bildet §§ 577 bis 580 in Definitionen und Sät
 ## Mutationstest
 
 `python3 tools/mutiere.py` (Lauf am 19. Dezember 2026, `-j 2`): 96 Mutanten, 73 gültig, 71 getötet, 2 überlebt, 23 ungültig (Fehler in einer Definition).
+
+* **Nach dem Review-Fix (19. Dezember 2026, `-j 2`, `~/scratch/mut/z16-fix/`; die Zahlen oben sind der Stand davor):** geänderte Definitionen `ruegeRechtzeitig579`, `spaetereGeltendmachung579`: 6 Mutanten, 5 gültig, 4 getötet, 1 überlebt (`Wertung.oder` mit vertauschten Operanden in der Lesart ‚alternativ‘: `Wertung.oder` ist kommutativ, gleichwertig), 1 ungültig. Keine Definition ohne Killer.
 
 * **Sätze ohne brechenden Mutanten (1/8):** `taetigkeit578_beispiele`; `gerichtlicheTaetigkeit578` hat keinen gültigen Werkzeug-Mutanten, der Handmutant (`notwendigeBedingung` durch `folgeWenn` ersetzt) bricht den Satz.
 * **Definitionen ohne Killer:** keine.
@@ -102,7 +104,7 @@ Nicht abgebildet sind die Auslegung von Schiedsvereinbarungen und Prozesshandlun
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 577 bis 580 ZPO, OGH RS0097531, RS0017284, RS0120876, RS0121457, RS0045045, RS0018023, RS0123940, RS0044997, RS0143707, RS0143706, RS0134131, RS0134867, RS0042204, RS0024482, RS0045018, RS0045022, RS0045020, RS0045023, RS0110029, RS0045403, RS0123531, RS0045316, RS0045136, RS0045024 | `abs2_genannt577_beispiele`, `anwendung577_beispiele`, `gerichtsbarkeit577_lesarten`, `taetigkeit578_beispiele`, `ruege579_beispiele`, `empfang580_beispiele`, `schiedsfrist_beispiele`, `schiedsMonatsfrist_beispiele`
+-- Modultabelle: §§ 577 bis 580 ZPO, OGH RS0097531, RS0017284, RS0120876, RS0121457, RS0045045, RS0018023, RS0123940, RS0044997, RS0143707, RS0143706, RS0134131, RS0134867, RS0042204, RS0024482, RS0045018, RS0045022, RS0045020, RS0045023, RS0110029, RS0045403, RS0123531, RS0045316, RS0045136, RS0045024 | `abs2_genannt577_beispiele`, `anwendung577_beispiele`, `gerichtsbarkeit577_lesarten`, `taetigkeit578_beispiele`, `ruege579_beispiele`, `lesarten579_gehen_auseinander`, `empfang580_beispiele`, `schiedsfrist_beispiele`, `schiedsMonatsfrist_beispiele`
 
 namespace AustrianLawLean.ZPO.Schiedsverfahren577
 
@@ -169,23 +171,31 @@ def gerichtlicheTaetigkeit578 (imAbschnittVorgesehen : Wertung) : Ausgang :=
 /-- Die Frist zur Rüge, wenn für sie eine vorgesehen ist (Vereinbarung oder Abschnitt): Ende der Frist; ohne vorgesehene Frist gilt nur ‚unverzüglich‘. -/
 abbrev Ruegefrist579 := Option Ende
 
-/-- **§ 579 (Rüge):** Ob der Mangel rechtzeitig gerügt wurde: ‚unverzüglich ab Kenntnis‘ (eine Wertung, der Text nennt keine Tage) **oder** innerhalb der dafür vorgesehenen Frist (Ende der Frist, `Ende.rechtzeitig`). Ohne Rüge (`ruegeAm = none`) gilt der Mangel als nicht gerügt (`nein`); ist keine Frist vorgesehen, trägt nur ‚unverzüglich‘. Das ‚oder‘ ist als Alternative gelesen (Annahme).
+/-- Lesarten des ‚oder‘ in § 579 („unverzüglich ab Kenntnis oder innerhalb der dafür vorgesehenen Frist“; Wortlautfrage ohne Rechtsprechung): ‚alternativ‘ liest es als Alternative (die Rüge ist rechtzeitig, wenn eine der beiden Voraussetzungen erfüllt ist), ‚fristVorrang‘ lässt, wo eine Frist vorgesehen ist, nur diese gelten (‚unverzüglich‘ genügt nur ohne vorgesehene Frist). -/
+inductive Lesart579 where
+  | alternativ
+  | fristVorrang
+  deriving DecidableEq, Repr
+
+/-- **§ 579 (Rüge):** Ob der Mangel rechtzeitig gerügt wurde: ‚unverzüglich ab Kenntnis‘ (eine Wertung, der Text nennt keine Tage) ‚oder‘ innerhalb der dafür vorgesehenen Frist (Ende der Frist, `Ende.rechtzeitig`). Ohne Rüge (`ruegeAm = none`) gilt der Mangel als nicht gerügt (`nein`). Ist keine Frist vorgesehen, trägt nur ‚unverzüglich‘. Ist eine Frist vorgesehen, sagt der Text nicht, ob eine unverzügliche Rüge nach Fristende noch genügt: Lesart `Lesart579.alternativ` (eine der beiden Voraussetzungen genügt) und `Lesart579.fristVorrang` (nur die vorgesehene Frist; die Rüge nach Fristende ist verspätet, auch wenn sie unverzüglich war). Eingabe `l` ohne Voreinstellung; der Satz `lesarten579_gehen_auseinander` zeigt den Unterschied.
     * @key p579/t1 -/
-def ruegeRechtzeitig579 (ruegeAm : Option Tag) (unverzueglichAbKenntnis : Wertung) (frist : Ruegefrist579) : Wertung :=
+def ruegeRechtzeitig579 (l : Lesart579) (ruegeAm : Option Tag) (unverzueglichAbKenntnis : Wertung) (frist : Ruegefrist579) : Wertung :=
   match ruegeAm with
   | none => .nein
   | some t =>
-    Wertung.oder unverzueglichAbKenntnis
-      (match frist with
-        | none => .nein
-        | some e => e.rechtzeitig t)
+    match frist with
+    | none => unverzueglichAbKenntnis
+    | some e =>
+      match l with
+      | .alternativ => Wertung.oder unverzueglichAbKenntnis (e.rechtzeitig t)
+      | .fristVorrang => e.rechtzeitig t
 
-/-- **§ 579:** Hat das Schiedsgericht einer Verfahrensbestimmung dieses Abschnitts, von der die Parteien abweichen können, oder einem vereinbarten Verfahrenserfordernis nicht entsprochen, so kann eine Partei den Mangel später nicht mehr geltend machen, wenn sie ihn nicht rechtzeitig gerügt hat: die spätere Geltendmachung ist `ausgeschlossen` bei nicht rechtzeitiger Rüge, `offen`, wenn die Rechtzeitigkeit offen ist; wurde rechtzeitig gerügt oder betrifft der Mangel keine solche Bestimmung (zwingende Vorschrift), regelt § 579 nichts (‚nicht geregelt‘).
+/-- **§ 579:** Hat das Schiedsgericht einer Verfahrensbestimmung dieses Abschnitts, von der die Parteien abweichen können, oder einem vereinbarten Verfahrenserfordernis nicht entsprochen, so kann eine Partei den Mangel später nicht mehr geltend machen, wenn sie ihn nicht rechtzeitig gerügt hat: die spätere Geltendmachung ist `ausgeschlossen` bei nicht rechtzeitiger Rüge, `offen`, wenn die Rechtzeitigkeit offen ist; wurde rechtzeitig gerügt oder betrifft der Mangel keine solche Bestimmung (zwingende Vorschrift), regelt § 579 nichts (‚nicht geregelt‘). Lesart des ‚oder‘ als Eingabe `l` (siehe `ruegeRechtzeitig579`).
     * @key p579/t1 -/
-def spaetereGeltendmachung579 (mangelBetrifftNachgiebigeBestimmungOderVereinbartesErfordernis : Bool)
+def spaetereGeltendmachung579 (l : Lesart579) (mangelBetrifftNachgiebigeBestimmungOderVereinbartesErfordernis : Bool)
     (ruegeAm : Option Tag) (unverzueglichAbKenntnis : Wertung) (frist : Ruegefrist579) : Ausgang :=
   if mangelBetrifftNachgiebigeBestimmungOderVereinbartesErfordernis then
-    ausschlussWenn (Wertung.nicht (ruegeRechtzeitig579 ruegeAm unverzueglichAbKenntnis frist))
+    ausschlussWenn (Wertung.nicht (ruegeRechtzeitig579 l ruegeAm unverzueglichAbKenntnis frist))
   else .nichtGeregelt
 
 /-! ## Empfang schriftlicher Mitteilungen (§ 580) -/
@@ -296,19 +306,32 @@ theorem taetigkeit578_beispiele :
     gerichtlicheTaetigkeit578 .offen = .offen := by decide
 
 theorem ruege579_beispiele :
-    ruegeRechtzeitig579 none .ja none = .nein ∧
-    ruegeRechtzeitig579 (some (tagNr 2026 5 4)) .ja none = .ja ∧
-    ruegeRechtzeitig579 (some (tagNr 2026 5 4)) .nein none = .nein ∧
-    ruegeRechtzeitig579 (some (tagNr 2026 5 4)) .nein (some (.am (tagNr 2026 5 4))) = .ja ∧
-    ruegeRechtzeitig579 (some (tagNr 2026 5 5)) .nein (some (.am (tagNr 2026 5 4))) = .nein ∧
-    ruegeRechtzeitig579 (some (tagNr 2026 5 5)) .offen (some (.am (tagNr 2026 5 4))) = .offen ∧
-    ruegeRechtzeitig579 (some (tagNr 2026 5 5)) .ja (some (.am (tagNr 2026 5 4))) = .ja ∧
-    spaetereGeltendmachung579 true none .nein none = .ausgeschlossen ∧
-    spaetereGeltendmachung579 true (some (tagNr 2026 5 4)) .ja none = .nichtGeregelt ∧
-    spaetereGeltendmachung579 true (some (tagNr 2026 5 5)) .nein (some (.am (tagNr 2026 5 4))) = .ausgeschlossen ∧
-    spaetereGeltendmachung579 true (some (tagNr 2026 5 4)) .nein (some (.am (tagNr 2026 5 4))) = .nichtGeregelt ∧
-    spaetereGeltendmachung579 true (some (tagNr 2026 5 5)) .offen (some (.am (tagNr 2026 5 4))) = .offen ∧
-    spaetereGeltendmachung579 false none .nein none = .nichtGeregelt := by decide
+    ruegeRechtzeitig579 .alternativ none .ja none = .nein ∧
+    ruegeRechtzeitig579 .alternativ (some (tagNr 2026 5 4)) .ja none = .ja ∧
+    ruegeRechtzeitig579 .alternativ (some (tagNr 2026 5 4)) .nein none = .nein ∧
+    ruegeRechtzeitig579 .alternativ (some (tagNr 2026 5 4)) .nein (some (.am (tagNr 2026 5 4))) = .ja ∧
+    ruegeRechtzeitig579 .alternativ (some (tagNr 2026 5 5)) .nein (some (.am (tagNr 2026 5 4))) = .nein ∧
+    ruegeRechtzeitig579 .alternativ (some (tagNr 2026 5 5)) .offen (some (.am (tagNr 2026 5 4))) = .offen ∧
+    ruegeRechtzeitig579 .alternativ (some (tagNr 2026 5 5)) .ja (some (.am (tagNr 2026 5 4))) = .ja ∧
+    spaetereGeltendmachung579 .alternativ true none .nein none = .ausgeschlossen ∧
+    spaetereGeltendmachung579 .alternativ true (some (tagNr 2026 5 4)) .ja none = .nichtGeregelt ∧
+    spaetereGeltendmachung579 .alternativ true (some (tagNr 2026 5 5)) .nein (some (.am (tagNr 2026 5 4))) = .ausgeschlossen ∧
+    spaetereGeltendmachung579 .alternativ true (some (tagNr 2026 5 4)) .nein (some (.am (tagNr 2026 5 4))) = .nichtGeregelt ∧
+    spaetereGeltendmachung579 .alternativ true (some (tagNr 2026 5 5)) .offen (some (.am (tagNr 2026 5 4))) = .offen ∧
+    spaetereGeltendmachung579 .alternativ false none .nein none = .nichtGeregelt := by decide
+
+/-- § 579: Die Lesarten des ‚oder‘ gehen auseinander, wenn eine Frist vorgesehen ist (Ende am 4. 5. 2026) und die Rüge am 5. 5. nach Fristende, aber unverzüglich ab Kenntnis erfolgt: ‚alternativ‘ rechtzeitig (`ja`, die spätere Geltendmachung nicht ausgeschlossen), ‚Fristvorrang‘ verspätet (`nein`, ausgeschlossen). Ohne vorgesehene Frist und bei Rüge innerhalb der Frist stimmen beide überein; ist die Wertung ‚unverzüglich‘ offen, bleibt das Ergebnis nach Fristende nur bei ‚alternativ‘ offen. -/
+theorem lesarten579_gehen_auseinander :
+    ruegeRechtzeitig579 .alternativ (some (tagNr 2026 5 5)) .ja (some (.am (tagNr 2026 5 4))) = .ja ∧
+    ruegeRechtzeitig579 .fristVorrang (some (tagNr 2026 5 5)) .ja (some (.am (tagNr 2026 5 4))) = .nein ∧
+    spaetereGeltendmachung579 .alternativ true (some (tagNr 2026 5 5)) .ja (some (.am (tagNr 2026 5 4))) = .nichtGeregelt ∧
+    spaetereGeltendmachung579 .fristVorrang true (some (tagNr 2026 5 5)) .ja (some (.am (tagNr 2026 5 4))) = .ausgeschlossen ∧
+    ruegeRechtzeitig579 .fristVorrang (some (tagNr 2026 5 4)) .nein (some (.am (tagNr 2026 5 4))) = .ja ∧
+    ruegeRechtzeitig579 .fristVorrang (some (tagNr 2026 5 5)) .offen (some (.am (tagNr 2026 5 4))) = .nein ∧
+    ruegeRechtzeitig579 .alternativ (some (tagNr 2026 5 5)) .offen (some (.am (tagNr 2026 5 4))) = .offen ∧
+    ruegeRechtzeitig579 .fristVorrang (some (tagNr 2026 5 4)) .ja none = .ja ∧
+    ruegeRechtzeitig579 .fristVorrang (some (tagNr 2026 5 4)) .nein none = .nein ∧
+    ruegeRechtzeitig579 .fristVorrang none .ja (some (.am (tagNr 2026 5 4))) = .nein := by decide
 
 /-- Ein Zugang für die Beispiele (keine Voreinstellung der Eingabe): nichts vereinbart, nichts zugegangen. -/
 def zugangMuster : Zugang580 :=
