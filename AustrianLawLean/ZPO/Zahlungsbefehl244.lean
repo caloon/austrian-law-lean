@@ -1,9 +1,11 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.ZPO.Verfahrensgang
+import AustrianLawLean.ZPO.Mahnverfahren245
 
 /-!
 # Zahlungsbefehl im Mahnverfahren und Einspruch (§ 244 und § 248 Abs 1 ZPO)
 
-Das Modul prüft die Voraussetzungen und Hindernisse des Zahlungsbefehls (§ 244 Abs 1: ausschließlich Zahlung eines Geldbetrags bis 75 000 Euro, Erlassung ohne vorhergehende mündliche Verhandlung und ohne Vernehmung des Beklagten, durch die Unterlassung des Einspruchs bedingt, Vorrang des Zahlungsauftrags; Abs 2 Z 1 bis 4: die vier Fälle, in denen er nicht erlassen werden darf) und den Einspruch (§ 248 Abs 1: Berechtigung des Beklagten, Inhalt einer Klagebeantwortung). Die älteren Definitionen in `Verfahrensgang` (`mahnverfahren`) bleiben bestehen; dieses Modul unterscheidet die vier Gründe der Z 2 einzeln und trennt Tatsachen von Wertungen. Die Frist des Einspruchs steht in `Notfristen464`.
+Das Modul prüft die Voraussetzungen und Hindernisse des Zahlungsbefehls (§ 244 Abs 1: ausschließlich Zahlung eines Geldbetrags bis 75 000 Euro, Erlassung ohne vorhergehende mündliche Verhandlung und ohne Vernehmung des Beklagten, durch die Unterlassung des Einspruchs bedingt, Vorrang des Zahlungsauftrags; Abs 2 Z 1 bis 4: die vier Fälle, in denen er nicht erlassen werden darf) und den Einspruch (§ 248 Abs 1: Berechtigung des Beklagten, Inhalt einer Klagebeantwortung). Die älteren Definitionen in `Verfahrensgang` (`mahnverfahren`) bleiben bestehen; dieses Modul unterscheidet die vier Gründe der Z 2 einzeln und trennt Tatsachen von Wertungen; der Satz `mahnausgang244_wie_mahnverfahren` beweist, dass beide für jede `Verfahrensgang.Mahnklage` denselben Ausgang liefern. Der Einspruch und seine Wirkung folgen `Mahnverfahren245` (§ 249): `bedingung244_wie_paragraph_249` und `lesart_leerer_einspruch_wie_paragraph_249` verbinden die Sätze. Die Frist des Einspruchs steht in `Notfristen464` und `Mahnverfahren245`.
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 244 (`NOR40106062`), § 248 (`NOR40030230`).
 
@@ -43,7 +45,7 @@ Abfragen `ris.py judikatur "ZPO §244"` (10 Rechtssätze, gelesen) und `"ZPO §2
 
 **Rechtsprechung:** OLG Wien RW0000502: »Auch ein Einspruch, der nur die Information enthält, dass Einspruch erhoben werde („leerer Einspruch“), setzt den bedingten Zahlungsbefehl außer Kraft.«
 
-**Modell:** `wirkungEinspruch` gibt nach dem Wortlaut für einen Einspruch ohne den Inhalt einer Klagebeantwortung keine Rechtsfolge an (‚nicht geregelt‘: Satz 2 sagt nicht, was geschieht), nach dem Rechtssatz einer Instanz tritt die Wirkung auch beim leeren Einspruch ein (`besteht`). Der Satz `leerer_einspruch_wortlaut_und_rechtssatz` zeigt den Unterschied; eine Wertung über die höchstgerichtliche Linie ist nicht gelesen.
+**Modell:** `wirkungEinspruch` gibt nach dem Wortlaut für einen Einspruch ohne den Inhalt einer Klagebeantwortung keine Rechtsfolge an (‚nicht geregelt‘: Satz 2 sagt nicht, was geschieht), nach dem Rechtssatz einer Instanz tritt die Wirkung auch beim leeren Einspruch ein (`besteht`). Der Satz `leerer_einspruch_wortlaut_und_rechtssatz` zeigt den Unterschied; eine Wertung über die höchstgerichtliche Linie ist nicht gelesen. `Mahnverfahren245.betragAusserKraft` folgt dem Rechtssatz (der leere Einspruch setzt den ganzen Zahlungsbefehl außer Kraft); dieses Modul führt beide Lesarten, damit der Unterschied sichtbar bleibt, und der Satz `lesart_leerer_einspruch_wie_paragraph_249` zeigt, dass die Lesart `rechtssatzLeererEinspruch` die von § 249 ist.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -58,7 +60,8 @@ Abfragen `ris.py judikatur "ZPO §244"` (10 Rechtssätze, gelesen) und `"ZPO §2
 * **Hindernisse (`kein_zahlungsbefehl_bei_jedem_hindernis`, `hindernis_schlaegt_offen`):** Jedes feststehende Hindernis der Z 1 bis 4 schließt den Zahlungsbefehl aus, auch wenn eine andere Wertung offen ist; sind alle Wertungen entschieden und keine ein Hindernis, ergeht er.
 * **Zahlungsauftrag (`zahlungsauftrag_vor_zahlungsbefehl`):** Ist ein Zahlungsauftrag zu erlassen, ergeht dieser statt des Zahlungsbefehls (Abs 1 „sofern nicht“), aber nur wenn die Klage die Voraussetzungen des Abs 1 erfüllt.
 * **Ohne Verhandlung (`verhandlung_vor_zahlungsbefehl`):** Eine mündliche Verhandlung oder Vernehmung des Beklagten vor der Erlassung ist ausgeschlossen, wenn der Zahlungsbefehl ergeht; sonst regelt Abs 1 dazu nichts.
-* **Bedingt durch Unterlassung des Einspruchs (`bedingung244_beispiele`):** Wird rechtzeitig Einspruch erhoben, verliert der Zahlungsbefehl seine Wirkung; nach Ablauf der Frist ohne Einspruch bleibt er bestehen.
+* **Bedingt durch Unterlassung des Einspruchs (`bedingung244_beispiele`, `bedingung244_wie_paragraph_249`):** Wird rechtzeitig Einspruch erhoben, verliert der Zahlungsbefehl seine Wirkung; nach Ablauf der Frist ohne Einspruch bleibt er bestehen; ein verspäteter Einspruch ist zurückzuweisen (§ 249 Abs 1 Satz 2) und lässt nichts außer Kraft treten, der Zahlungsbefehl bleibt also bestehen (nicht mehr `offen`).
+* **Brücken zu anderen Modulen (`mahnausgang244_wie_mahnverfahren`, `grenze_wie_verfahrensgang`, `lesart_leerer_einspruch_wie_paragraph_249`):** Mit entschiedenen Wertungen stimmt `mahnausgang244` mit `Verfahrensgang.mahnverfahren` überein (die Gründe der Z 2 sind dort ein Hindernis); die Grenze ist dieselbe; die Lesart `rechtssatzLeererEinspruch` ist die Regel von `Mahnverfahren245.betragAusserKraft` (RW0000502), die Lesart `wortlaut` ist die Gegenlesart dieses Moduls.
 * **Einspruch (`einspruchsberechtigt_beispiele`, `leerer_einspruch_wortlaut_und_rechtssatz`):** Der Beklagte hat den Einspruch, ebenso der Nebenintervenient (RS0120149); der Inhalt einer Klagebeantwortung ist nach dem Wortlaut verlangt, die Folge eines leeren Einspruchs offen.
 
 **Annahmen:** Beträge in Cent. Die vier Gründe der Z 2 sind Eingaben der Tatsachen oder Wertungen nach den Angaben in der Klage; ihre Feststellung ist nicht Sache des Modells. Die Frage, ob ein Zahlungsauftrag zu erlassen ist (§§ 555 bis 559), ist eine Tatsache der Eingabe, ihre Voraussetzungen sind nicht modelliert.
@@ -66,6 +69,8 @@ Abfragen `ris.py judikatur "ZPO §244"` (10 Rechtssätze, gelesen) und `"ZPO §2
 ## Mutationstest
 
 `tools/mutiere.py`: 59 Mutanten, 53 gültig, 53 getötet, 0 überlebt, 6 ungültig (nach Ergänzung der Sätze `ersteHindernis_beispiele` und `hindernisOffen_beispiele`, die im ersten Lauf 17 Überlebende töten, und nach Entfernung der doppelten Prüfung des Abs 1 aus `ersteHindernis`). Sätze ohne brechenden Mutanten (2 von 11): `bedingung244_beispiele`, `einspruchsberechtigt_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `verhandlungVorErlass`, `zahlungsbefehlBleibt`, `einspruchsberechtigt`.
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def zahlungsbefehlBleibt`, `-j 2`):** Die Definition hatte keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (alle gültig und getötet): `.verspaetetErhoben` auf `.offen` (gebrochen von `bedingung244_beispiele`), `.fristLaeuft` auf `.besteht`, `.unterlassen` auf `.ausgeschlossen`. Die Brücken `ausMahnklage`, `Hindernis244.grob` und `Mahnausgang244.grob` (neu) von Hand mutiert (alle gültig und von `mahnausgang244_wie_mahnverfahren` getötet): `nichtKlagbar` immer `nein`, Betrag plus 1, `nichtKlagbar` auf `.ausland`, `zahlungsauftrag` auf `zahlungsbefehl`.
 
 ## Nicht modelliert
 
@@ -82,6 +87,7 @@ namespace AustrianLawLean.ZPO.Zahlungsbefehl244
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.ZPO.Verfahrensgang (Mahnklage)
 
 /-- Die Grenze des Mahnverfahrens: 75 000 Euro in Cent (§ 244 Abs 1). -/
 def grenzeZahlungsbefehl : Nat := 7500000
@@ -275,19 +281,33 @@ inductive Einspruchsstand where
 
 /-- Der Zahlungsbefehl ist durch die Unterlassung des Einspruchs bedingt: Er bleibt bestehen (`besteht`), wenn die Frist ohne Einspruch abgelaufen
     ist; ein rechtzeitiger Einspruch lässt die Bedingung nicht eintreten (`ausgeschlossen`); läuft die Frist noch, ist er nicht entschieden (‚nicht
-    geregelt‘); ob ein verspäteter Einspruch eine ‚Unterlassung‘ im Sinn des Abs 1 ist, sagt der Text nicht (`offen`).
+    geregelt‘). Ein verspäteter Einspruch ist zurückzuweisen (§ 249 Abs 1 Satz 2, siehe `Mahnverfahren245.einspruchZurueckzuweisen`) und lässt nichts
+    außer Kraft treten (`Mahnverfahren245.betragAusserKraft`); der Zahlungsbefehl bleibt also bestehen (`besteht`). Das ist keine Auslegung des Wortes
+    ‚Unterlassung‘ in Abs 1, sondern folgt aus der Zurückweisung nach § 249 Abs 1 Satz 2.
     * @key p244/abs1 -/
 def zahlungsbefehlBleibt (e : Einspruchsstand) : Ausgang :=
   match e with
   | .unterlassen => .besteht
   | .rechtzeitigErhoben => .ausgeschlossen
   | .fristLaeuft => .nichtGeregelt
-  | .verspaetetErhoben => .offen
+  | .verspaetetErhoben => .besteht
 
 theorem bedingung244_beispiele :
     zahlungsbefehlBleibt .unterlassen = .besteht ∧ zahlungsbefehlBleibt .rechtzeitigErhoben = .ausgeschlossen ∧
-    zahlungsbefehlBleibt .fristLaeuft = .nichtGeregelt ∧ zahlungsbefehlBleibt .verspaetetErhoben = .offen := by
+    zahlungsbefehlBleibt .fristLaeuft = .nichtGeregelt ∧ zahlungsbefehlBleibt .verspaetetErhoben = .besteht := by
   decide
+
+/-- Brücke zu `Mahnverfahren245`: Beim verspäteten Einspruch bleibt der Zahlungsbefehl bestehen, der Einspruch ist zurückzuweisen, und es tritt kein
+    Betrag außer Kraft; beim rechtzeitigen Einspruch wird er nicht zurückgewiesen und der ganze Betrag tritt außer Kraft (ohne ausdrückliche
+    Beschränkung auf einen Teil). -/
+theorem bedingung244_wie_paragraph_249 (klagebegehren teil : Nat) :
+    zahlungsbefehlBleibt .verspaetetErhoben = .besteht ∧
+    Mahnverfahren245.einspruchZurueckzuweisen false = .besteht ∧
+    Mahnverfahren245.betragAusserKraft false false klagebegehren teil = 0 ∧
+    zahlungsbefehlBleibt .rechtzeitigErhoben = .ausgeschlossen ∧
+    Mahnverfahren245.einspruchZurueckzuweisen true = .nichtGeregelt ∧
+    Mahnverfahren245.betragAusserKraft true false klagebegehren teil = klagebegehren := by
+  simp [zahlungsbefehlBleibt, Mahnverfahren245.einspruchZurueckzuweisen, Mahnverfahren245.betragAusserKraft]
 
 /-- Wer erhebt den Einspruch? -/
 inductive Einspruchswerber where
@@ -328,9 +348,63 @@ def wirkungEinspruch (l : Lesart248) (inhaltKlagebeantwortung : Bool) : Ausgang 
     | .wortlaut => .nichtGeregelt
     | .rechtssatzLeererEinspruch => .besteht
 
+/-- Brücke zu `Mahnverfahren245`: Die Lesart `rechtssatzLeererEinspruch` ist die, die `Mahnverfahren245.betragAusserKraft` anwendet (der leere Einspruch
+    ohne Beschränkung setzt den ganzen Zahlungsbefehl außer Kraft, RW0000502); `wortlaut` ist die Gegenlesart, die dieses Modul zusätzlich führt, um den
+    Unterschied sichtbar zu machen. -/
+theorem lesart_leerer_einspruch_wie_paragraph_249 (klagebegehren teil : Nat) :
+    wirkungEinspruch .rechtssatzLeererEinspruch false = .besteht ∧
+    Mahnverfahren245.betragAusserKraft true false klagebegehren teil = klagebegehren ∧
+    wirkungEinspruch .wortlaut false = .nichtGeregelt := by
+  simp [wirkungEinspruch, Mahnverfahren245.betragAusserKraft]
+
 theorem leerer_einspruch_wortlaut_und_rechtssatz :
     wirkungEinspruch .wortlaut false = .nichtGeregelt ∧ wirkungEinspruch .rechtssatzLeererEinspruch false = .besteht ∧
     wirkungEinspruch .wortlaut true = .besteht ∧ wirkungEinspruch .rechtssatzLeererEinspruch true = .besteht := by
   decide
+
+/-- Die Grenze ist dieselbe wie in `Verfahrensgang` (75 000 Euro in Cent). -/
+theorem grenze_wie_verfahrensgang : grenzeZahlungsbefehl = Verfahrensgang.grenzeMahnverfahren := rfl
+
+/-- Die Eingabe dieses Moduls aus der gröberen `Verfahrensgang.Mahnklage`: Wahrheitswerte werden zu entschiedenen Wertungen (`ja`/`nein`); die
+    Z 2 der Mahnklage (`nichtZahlbar`) steht für den Grund ‚nicht klagbar‘, die anderen Gründe der Z 2 sind dort nicht abgebildet (hier `nein`/`false`). -/
+def Klageangaben244.ausMahnklage (m : Mahnklage) : Klageangaben244 where
+  nurGeldzahlung := m.nurZahlung
+  betrag := m.betrag
+  zahlungsauftragZuErlassen := m.zahlungsauftragVorrang
+  zurueckzuweisen := Wertung.ofBool m.zurueckzuweisen
+  nichtKlagbar := Wertung.ofBool m.nichtZahlbar
+  nochNichtFaellig := .nein
+  vonGegenleistungAbhaengig := .nein
+  aufenthaltUnbekannt := false
+  auslandsbezug := m.ausland
+  unschluessig := Wertung.ofBool m.unschluessig
+
+/-- Die gröbere Hindernisliste von `Verfahrensgang`: die drei Gründe der Z 2 mit Wertung und der unbekannte Aufenthalt sind dort ein Hindernis. -/
+def Hindernis244.grob : Hindernis244 → Verfahrensgang.Hindernis
+  | .nichtNurZahlung => .nichtNurZahlung
+  | .ueberGrenze => .ueberGrenze
+  | .klageZurueckzuweisen => .klageZurueckzuweisen
+  | .nichtKlagbar => .forderungNichtZahlbar
+  | .nochNichtFaellig => .forderungNichtZahlbar
+  | .vonGegenleistungAbhaengig => .forderungNichtZahlbar
+  | .aufenthaltUnbekannt => .forderungNichtZahlbar
+  | .ausland => .ausland
+  | .unschluessig => .unschluessig
+
+/-- Der Ausgang in der gröberen Form von `Verfahrensgang`; `offen` hat dort keine Entsprechung (`none`). -/
+def Mahnausgang244.grob : Mahnausgang244 → Option Verfahrensgang.Mahnausgang
+  | .zahlungsbefehl => some .zahlungsbefehl
+  | .zahlungsauftrag => some .zahlungsauftrag
+  | .keinZahlungsbefehl h => some (.keinZahlungsbefehl h.grob)
+  | .offen => none
+
+/-- Brücke zu `Verfahrensgang.mahnverfahren`: Für jede Mahnklage liefert dieses Modul, mit entschiedenen Wertungen, denselben Ausgang wie die gröbere
+    ältere Definition (`mahnausgang244` ist nie `offen`, wenn alle Wertungen entschieden sind). -/
+theorem mahnausgang244_wie_mahnverfahren (m : Mahnklage) :
+    (mahnausgang244 (Klageangaben244.ausMahnklage m)).grob = some (Verfahrensgang.mahnverfahren m) := by
+  obtain ⟨b, nz, zw, nzb, au, un, za⟩ := m
+  unfold mahnausgang244 Verfahrensgang.mahnverfahren grenzeZahlungsbefehl Verfahrensgang.grenzeMahnverfahren
+  cases nz <;> cases za <;> cases zw <;> cases nzb <;> cases au <;> cases un <;> by_cases h : 7500000 < b <;>
+    simp [Klageangaben244.ausMahnklage, ersteHindernis, hindernisOffen, Mahnausgang244.grob, Hindernis244.grob, Wertung.ofBool, h]
 
 end AustrianLawLean.ZPO.Zahlungsbefehl244

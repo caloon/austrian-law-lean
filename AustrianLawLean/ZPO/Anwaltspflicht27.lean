@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.ZPO.Verfahrenshilfe
 
 /-!
 # Absolute Anwaltspflicht: Ausnahmen und Vertreter (§ 27 ZPO)
@@ -38,12 +39,15 @@ Abfrage `ris.py judikatur "ZPO §27"` (Justiz, 19. Dezember 2026: 46 Treffer, di
 * **Der Vorbehalt (`vorbehalt29_beispiele`):** Beruht die Ausnahme auf Abs 2 erste oder zweite Gruppe, bleibt die relative Anwaltspflicht möglich; bei der Gerichtskanzlei und bei Abs 3 ist kein Vorbehalt genannt.
 * **Finanzprokuratur (`finanzprokuratur_beispiele`):** Die Finanzprokuratur genügt der Pflicht, wenn sie nach ihren Vorschriften zur Vertretung befugt ist; die Pflicht ändert daran nichts (`finanzprokuratur_unabhaengig_von_pflicht`).
 * **Höhere Gerichte und Kanzlei (`abs1_wie_verfahrensgang`):** Der Wert nach § 27 stimmt mit `Verfahrensgang.absoluteAnwaltspflicht` überein, wenn die Handlung vor dem Gericht selbst stattfindet.
+* **Brücke zur Verfahrenshilfe (`anwaltBeigebbar27_wie_verfahrenshilfe`, `anwaltBeigebbar27_beispiele`):** Die Beigabe eines Rechtsanwalts nach § 64 Abs 1 Z 3 (`Verfahrenshilfe.anwaltBeigebbar`) hängt an der gesetzlich gebotenen Vertretung; `anwaltBeigebbar27` bindet sie an die Wertung `absolut27` (keine Stelle des Gesetzes, nur die Verbindung der Module): vor dem Gericht selbst stimmt der Wert mit `Verfahrenshilfe.anwaltBeigebbar` überein, bei offener Pflicht bleibt er offen, wenn die Lage des Falles die Beigabe nicht ohnehin begründet.
 
 **Annahmen:** Wer Vertreter ist und ob die Finanzprokuratur zur Vertretung befugt ist, sind Eingaben. Das ‚Gericht selbst‘ ist der Fall, in dem keines der in Abs 2 genannten Organe handelt.
 
 ## Mutationstest
 
 `tools/mutiere.py`: 14 Mutanten, 13 gültig, 13 getötet, 0 überlebt, 1 ungültig. Alle Sätze haben einen brechenden Mutanten; alle Definitionen einen Killer.
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def anwaltBeigebbar27`, `-j 2`):** 3 Mutanten, 3 gültig, 2 getötet, 1 überlebt, 0 ungültig; der Überlebende vertauscht die Argumente der kommutativen `Wertung.oder` und ist gleichwertig. Die Mutanten der Wertung bricht `anwaltBeigebbar27_beispiele`.
 
 ## Nicht modelliert
 
@@ -147,6 +151,30 @@ theorem vorbehalt29_beispiele :
 theorem abs1_wie_verfahrensgang (e : Ebene) (h : Handlung) (a : Wertung) :
     absolut27 e h .gericht a = if absoluteAnwaltspflicht e h then .ja else .nein := by
   simp [absolut27]
+
+/-- Brücke zur Verfahrenshilfe (§ 64 Abs 1 Z 3 ZPO, `Verfahrenshilfe.anwaltBeigebbar`): Ein Rechtsanwalt kann beigegeben werden, wenn die Vertretung
+    gesetzlich geboten ist (hier die Wertung `absolut27`) oder nach der Lage des Falles erforderlich erscheint (Eingabe). Das ist keine Stelle des
+    Gesetzes, sondern die Verbindung der beiden Module; die Ist die Pflicht `offen`, bleibt es bei `offen`,
+    solange die Lage des Falles die Beigabe nicht ohnehin begründet.
+    * Keine eigene Stelle des Gesetzes -/
+def anwaltBeigebbar27 (e : Ebene) (h : Handlung) (o : Organ) (anderesBestimmt : Wertung) (erforderlichNachLage : Bool) : Wertung :=
+  Wertung.oder (absolut27 e h o anderesBestimmt) (Wertung.ofBool erforderlichNachLage)
+
+/-- Bei der Handlung vor dem Gericht selbst (die ‚andere Bestimmung‘ spielt dort keine Rolle) stimmt die Wertung mit `Verfahrenshilfe.anwaltBeigebbar`
+    überein. -/
+theorem anwaltBeigebbar27_wie_verfahrenshilfe (e : Ebene) (h : Handlung) (a : Wertung) (erf : Bool) :
+    anwaltBeigebbar27 e h .gericht a erf = Wertung.ofBool (Verfahrenshilfe.anwaltBeigebbar (absoluteAnwaltspflicht e h) erf) := by
+  have := abs1_wie_verfahrensgang e h a
+  unfold anwaltBeigebbar27
+  rw [this]
+  cases hp : absoluteAnwaltspflicht e h <;> cases erf <;> simp [Verfahrenshilfe.anwaltBeigebbar, Wertung.oder, Wertung.ofBool]
+
+theorem anwaltBeigebbar27_beispiele :
+    anwaltBeigebbar27 .hoehereGerichte beispielHandlung .gericht .nein false = .ja ∧
+    anwaltBeigebbar27 .bezirksgericht { beispielHandlung with streitwert := 500000 } .gericht .ja false = .nein ∧
+    anwaltBeigebbar27 .bezirksgericht { beispielHandlung with streitwert := 500000 } .gericht .ja true = .ja ∧
+    anwaltBeigebbar27 .bezirksgericht beispielHandlung .senatsvorsitzender .offen false = .offen := by
+  decide
 
 theorem finanzprokuratur_unabhaengig_von_pflicht (b : Bool) :
     ordnungsgemaessVertreten .ja (.finanzprokuratur b) = (if b then .ja else .nein) ∧

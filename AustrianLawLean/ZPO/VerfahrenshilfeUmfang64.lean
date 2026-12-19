@@ -52,7 +52,7 @@ Die übrigen gelesenen Rechtssätze betreffen die Fristen und Vollmachten im Rec
 ## Befunde
 
 * **Geltungsbereich (`geltungsbereich_beispiele`):** Die Begünstigungen gelten für den bestimmten Rechtsstreit und das nach dessen Abschluss eingeleitete Vollstreckungsverfahren; für ein anderes Verfahren sagt Abs 1 nichts.
-* **Kosten der Befreiung (`z1_beispiele`):** Ist die Begünstigung gewährt, sind die Kosten einstweilen befreit; die übrigen Kosten (lit b bis f) werden vorläufig aus Amtsgeldern berichtigt; für lit a nennt der Text das nicht; ohne die Begünstigung gibt es keine Befreiung (`kostenbefreiung`).
+* **Kosten der Befreiung (`z1_beispiele`, `z1_teilweise_gewaehrt`, `befreiung_umfang_wie_ausspruch`):** Ist die Begünstigung gewährt, sind die Kosten einstweilen befreit, in dem Umfang, in dem der Beschluss sie gewährt (zur Gänze oder zum Teil); die übrigen Kosten (lit b bis f) werden vorläufig aus Amtsgeldern berichtigt; für lit a nennt der Text das nicht; ohne die Begünstigung gibt es keine Befreiung (`kostenbefreiung`). Die Sicherheitsleistung folgt demselben Umfang (`sicherheitsbefreiung`).
 * **Reisekosten (`reisekosten_beispiele`):** Der Ersatz setzt voraus, dass das Gericht die persönliche Anwesenheit anordnet; sie werden vorläufig aus Amtsgeldern ersetzt; ohne Anordnung ist die Z 5 nicht anwendbar.
 * **Beigegebener Rechtsanwalt (`taetigkeit_beispiele`, `zustimmung_beispiele`):** Die Beigebung erstreckt sich auch auf eine vorprozessuale Beratung zur außergerichtlichen Streitbeilegung; für Anerkenntnis, Verzicht und Vergleich braucht er die Zustimmung der Partei, nicht aber eine Prozessvollmacht.
 * **Hilfspersonen (`hilfsperson_beispiele`):** Der beigegebene Anwalt darf die Vollmacht für einzelne Akte an einen anderen Rechtsanwalt übertragen und sich im Zwangsvollstreckungsverfahren durch einen vertretungsbefugten Kanzleibeamten vertreten lassen.
@@ -60,11 +60,13 @@ Die übrigen gelesenen Rechtssätze betreffen die Fristen und Vollmachten im Rec
 * **Ausspruch (`ausspruch_beispiele`):** Der Beschluss muss aussprechen, welche Begünstigungen und in welchem Umfang gewährt werden; die Beigebung des Anwalts darf nur zur Gänze gewährt werden.
 * **Wirkung (`wirkung_beispiele`, `befreiung_nach_antrag_wirkt_nicht_frueher`):** Die bewilligten Befreiungen treten mit dem Antragstag ein; die Befreiung von den Kosten der lit b bis e kann bis zu deren Entrichtung beantragt werden.
 
-**Annahmen:** Zeitpunkte sind Tage seit einem beliebigen Bezugstag. Dass die Kosten ‚entrichtet‘ sind, ist Eingabe. Dass das Gericht die Anwesenheit der Partei anordnet, ist Eingabe. Die Reisekosten richten sich nach den Bestimmungen des GebAG 1975 für Zeugen; deren Höhe ist nicht modelliert.
+**Annahmen:** Welcher Teil bei einer nur teilweise gewährten Befreiung befreit ist (welche Kostenarten oder welcher Betrag), sagt der Text nicht und bestimmt der Beschluss; das Modell führt nur ‚teilweise‘. Eine Begünstigung, die im Ausspruch fehlt, gilt als nicht gewährt (der Ausspruch ist dann unvollständig). Zeitpunkte sind Tage seit einem beliebigen Bezugstag. Dass die Kosten ‚entrichtet‘ sind, ist Eingabe. Dass das Gericht die Anwesenheit der Partei anordnet, ist Eingabe. Die Reisekosten richten sich nach den Bestimmungen des GebAG 1975 für Zeugen; deren Höhe ist nicht modelliert.
 
 ## Mutationstest
 
-`tools/mutiere.py`: 28 Mutanten, 23 gültig, 23 getötet, 0 überlebt, 5 ungültig (nach Ergänzung der Sätze `ausspruch_jede_beguenstigung_noetig`, `voller_ausspruch_inhalt` und `ausspruch_zulaessig_je_beguenstigung`, die im ersten Lauf überlebende Mutanten der Definitionen `ausspruchVollstaendig` und `vollerAusspruch` töten). Sätze ohne brechenden Mutanten (4 von 13): `geltungsbereich_beispiele`, `reisekosten_beispiele`, `taetigkeit_beispiele`, `zustimmung_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `geltungsbereich`, `befreitVonSicherheit`, `beigabeErstrecktSichAuf`, `zustimmungNoetig`, `reisekostenErsatz`.
+`tools/mutiere.py`: 28 Mutanten, 23 gültig, 23 getötet, 0 überlebt, 5 ungültig (nach Ergänzung der Sätze `ausspruch_jede_beguenstigung_noetig`, `voller_ausspruch_inhalt` und `ausspruch_zulaessig_je_beguenstigung`, die im ersten Lauf überlebende Mutanten der Definitionen `ausspruchVollstaendig` und `vollerAusspruch` töten). Sätze ohne brechenden Mutanten (4 von 13): `geltungsbereich_beispiele`, `reisekosten_beispiele`, `taetigkeit_beispiele`, `zustimmung_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `geltungsbereich`, `sicherheitsbefreiung`, `beigabeErstrecktSichAuf`, `zustimmungNoetig`, `reisekostenErsatz`.
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def gewaehrterUmfang --def kostenbefreiung --def sicherheitsbefreiung`, `-j 2`):** 2 Mutanten, 2 gültig, 2 getötet, 0 überlebt. `gewaehrterUmfang` und `sicherheitsbefreiung` hatten keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (alle gültig und getötet, jeweils von einem Satz des Moduls gebrochen, so von `z1_beispiele` und `befreiung_umfang_wie_ausspruch`): `gewaehrterUmfang` mit `≠` statt `=` bei der Suche und mit dem festen Umfang `gaenzlich`, `kostenbefreiung` mit der Begünstigung der Sicherheitsleistung und mit dem Ausgang ‚aus Amtsgeldern‘ für die Gerichtsgebühren, `sicherheitsbefreiung` mit der Begünstigung der Gebührenbefreiung, `Befreiung.umfang` mit `none` bei `einstweilenBefreit`.
 
 ## Nicht modelliert
 
@@ -117,18 +119,40 @@ inductive Kostenart where
   | barauslagenVertreter
   deriving DecidableEq, Repr
 
+/-- Eine einzelne Gewährung im Beschluss. -/
+structure Gewaehrung where
+  beguenstigung : Beguenstigung
+  /-- `none`: nicht gewährt. -/
+  umfang : Option Umfang
+  deriving DecidableEq, Repr
+
+/-- Der Umfang, in dem der Beschluss die Begünstigung `b` gewährt: `none`, wenn sie nicht gewährt wird oder im Ausspruch fehlt (ein Ausspruch ohne
+    jede Begünstigung ist unvollständig, `ausspruchVollstaendig`); kommt sie mehrmals vor, gilt die erste Angabe.
+    * @key p64/abs2/satz1 -/
+def gewaehrterUmfang (ausspruch : List Gewaehrung) (b : Beguenstigung) : Option Umfang :=
+  (ausspruch.find? (·.beguenstigung = b)).bind (·.umfang)
+
 /-- Die Wirkung der Befreiung nach Z 1 auf eine Kostenart. -/
 inductive Befreiung where
   /-- Die Begünstigung ist nicht gewährt: keine Befreiung. -/
   | keine
-  /-- Einstweilen befreit (lit a: Gerichtsgebühren; für sie nennt der Text keine Berichtigung aus Amtsgeldern). -/
-  | einstweilenBefreit
-  /-- Einstweilen befreit und vorläufig aus Amtsgeldern berichtigt (lit b bis f). -/
-  | einstweilenBefreitAusAmtsgeldern
+  /-- Einstweilen befreit im Umfang `umfang` (lit a: Gerichtsgebühren; für sie nennt der Text keine Berichtigung aus Amtsgeldern). `teilweise` heißt: nur in dem
+      Teil, den der Beschluss bestimmt; welcher Teil das ist, sagt der Text nicht. -/
+  | einstweilenBefreit (umfang : Umfang)
+  /-- Einstweilen befreit im Umfang `umfang` und vorläufig aus Amtsgeldern berichtigt (lit b bis f). -/
+  | einstweilenBefreitAusAmtsgeldern (umfang : Umfang)
   deriving DecidableEq, Repr
 
-/-- § 64 Abs 1 Z 1: Ist die Begünstigung gewährt, ist die Partei von der Entrichtung der Kosten der lit a bis f einstweilen befreit; die unter lit b
-    bis e und lit f genannten Kosten, Gebühren und Auslagen werden vorläufig aus Amtsgeldern berichtigt.
+/-- Der Umfang, in dem eine Befreiung wirkt (`none`: keine Befreiung). -/
+def Befreiung.umfang : Befreiung → Option Umfang
+  | .keine => none
+  | .einstweilenBefreit u => some u
+  | .einstweilenBefreitAusAmtsgeldern u => some u
+
+/-- § 64 Abs 1 Z 1: Ist die Begünstigung gewährt, ist die Partei von der Entrichtung der Kosten der lit a bis f einstweilen befreit, und zwar in dem Umfang, in
+    dem der Beschluss sie gewährt (Abs 2: „zur Gänze oder zum Teil“); die unter lit b bis e und lit f genannten Kosten, Gebühren und Auslagen werden vorläufig
+    aus Amtsgeldern berichtigt. Wird sie nur zum Teil gewährt, ist auch die Befreiung nur teilweise (`einstweilenBefreit .teilweise`); ohne Gewährung gibt es
+    keine Befreiung.
     * @key p64/abs1/z1/satz1
     * @key p64/abs1/z1/lita
     * @key p64/abs1/z1/litb
@@ -136,16 +160,17 @@ inductive Befreiung where
     * @key p64/abs1/z1/litd
     * @key p64/abs1/z1/lite
     * @key p64/abs1/z1/litf -/
-def kostenbefreiung (gewaehrt : List Beguenstigung) (k : Kostenart) : Befreiung :=
-  if gewaehrt.contains .gebuehrenbefreiung then
+def kostenbefreiung (ausspruch : List Gewaehrung) (k : Kostenart) : Befreiung :=
+  match gewaehrterUmfang ausspruch .gebuehrenbefreiung with
+  | none => .keine
+  | some u =>
     match k with
-    | .gerichtsgebuehren => .einstweilenBefreit
-    | _ => .einstweilenBefreitAusAmtsgeldern
-  else .keine
+    | .gerichtsgebuehren => .einstweilenBefreit u
+    | _ => .einstweilenBefreitAusAmtsgeldern u
 
-/-- § 64 Abs 1 Z 2: Befreiung von der Sicherheitsleistung für die Prozesskosten, soweit diese Begünstigung gewährt ist.
+/-- § 64 Abs 1 Z 2: Befreiung von der Sicherheitsleistung für die Prozesskosten in dem Umfang, in dem der Beschluss sie gewährt (`none`: nicht gewährt).
     * @key p64/abs1/z2 -/
-def befreitVonSicherheit (gewaehrt : List Beguenstigung) : Bool := gewaehrt.contains .sicherheitsleistung
+def sicherheitsbefreiung (ausspruch : List Gewaehrung) : Option Umfang := gewaehrterUmfang ausspruch .sicherheitsleistung
 
 /-- Die Tätigkeit des beigegebenen Rechtsanwalts. -/
 inductive Taetigkeit where
@@ -217,13 +242,6 @@ def reisekostenErsatz (anwesenheitAngeordnet : Wertung) : Ausgang := Ausgang.aus
 def zustellungAnVerfahrenshelfer (erklaerungUeberUmfangAbgegeben : Bool) : Wertung :=
   if erklaerungUeberUmfangAbgegeben then .offen else .ja
 
-/-- Eine einzelne Gewährung im Beschluss. -/
-structure Gewaehrung where
-  beguenstigung : Beguenstigung
-  /-- `none`: nicht gewährt. -/
-  umfang : Option Umfang
-  deriving DecidableEq, Repr
-
 /-- § 64 Abs 2 Satz 1: Der Beschluss spricht für jede der fünf Begünstigungen aus, ob und in welchem Umfang sie gewährt wird (`none` = nicht
     gewährt). Der Ausspruch ist vollständig, wenn jede Begünstigung genau einmal vorkommt.
     * @key p64/abs2/satz1 -/
@@ -258,13 +276,31 @@ theorem geltungsbereich_beispiele :
   decide
 
 theorem z1_beispiele :
-    kostenbefreiung [.gebuehrenbefreiung] .gerichtsgebuehren = .einstweilenBefreit ∧
-    kostenbefreiung [.gebuehrenbefreiung] .amtshandlungAusserhalb = .einstweilenBefreitAusAmtsgeldern ∧
-    kostenbefreiung [.gebuehrenbefreiung] .kurator = .einstweilenBefreitAusAmtsgeldern ∧
-    kostenbefreiung [.gebuehrenbefreiung, .rechtsanwalt] .barauslagenVertreter = .einstweilenBefreitAusAmtsgeldern ∧
-    kostenbefreiung [.rechtsanwalt] .gerichtsgebuehren = .keine ∧
-    befreitVonSicherheit [.sicherheitsleistung, .rechtsanwalt] = true ∧ befreitVonSicherheit [.rechtsanwalt] = false := by
+    kostenbefreiung [⟨.gebuehrenbefreiung, some .gaenzlich⟩] .gerichtsgebuehren = .einstweilenBefreit .gaenzlich ∧
+    kostenbefreiung [⟨.gebuehrenbefreiung, some .gaenzlich⟩] .amtshandlungAusserhalb = .einstweilenBefreitAusAmtsgeldern .gaenzlich ∧
+    kostenbefreiung [⟨.gebuehrenbefreiung, some .gaenzlich⟩] .kurator = .einstweilenBefreitAusAmtsgeldern .gaenzlich ∧
+    kostenbefreiung [⟨.gebuehrenbefreiung, some .gaenzlich⟩, ⟨.rechtsanwalt, some .gaenzlich⟩] .barauslagenVertreter =
+      .einstweilenBefreitAusAmtsgeldern .gaenzlich ∧
+    kostenbefreiung [⟨.rechtsanwalt, some .gaenzlich⟩] .gerichtsgebuehren = .keine ∧
+    kostenbefreiung [⟨.gebuehrenbefreiung, none⟩] .gerichtsgebuehren = .keine ∧
+    kostenbefreiung [] .gerichtsgebuehren = .keine ∧
+    sicherheitsbefreiung [⟨.sicherheitsleistung, some .gaenzlich⟩, ⟨.rechtsanwalt, some .gaenzlich⟩] = some .gaenzlich ∧
+    sicherheitsbefreiung [⟨.sicherheitsleistung, some .teilweise⟩] = some .teilweise ∧
+    sicherheitsbefreiung [⟨.sicherheitsleistung, none⟩] = none ∧ sicherheitsbefreiung [⟨.rechtsanwalt, some .gaenzlich⟩] = none := by
   decide
+
+/-- Wird die Gebührenbefreiung nur zum Teil gewährt, ist auch die Befreiung nur teilweise, für jede Kostenart (nicht „zur Gänze“ wie bei voller Gewährung). -/
+theorem z1_teilweise_gewaehrt :
+    kostenbefreiung [⟨.gebuehrenbefreiung, some .teilweise⟩] .gerichtsgebuehren = .einstweilenBefreit .teilweise ∧
+    kostenbefreiung [⟨.gebuehrenbefreiung, some .teilweise⟩] .zeugenSachverstaendigeGebuehren = .einstweilenBefreitAusAmtsgeldern .teilweise ∧
+    kostenbefreiung [⟨.gebuehrenbefreiung, some .teilweise⟩] .gerichtsgebuehren ≠ kostenbefreiung [⟨.gebuehrenbefreiung, some .gaenzlich⟩] .gerichtsgebuehren := by
+  decide
+
+/-- Der Umfang der Befreiung ist für jede Kostenart der Umfang, in dem der Beschluss die Begünstigung der Z 1 gewährt. -/
+theorem befreiung_umfang_wie_ausspruch (a : List Gewaehrung) (k : Kostenart) :
+    (kostenbefreiung a k).umfang = gewaehrterUmfang a .gebuehrenbefreiung := by
+  unfold kostenbefreiung
+  cases h : gewaehrterUmfang a .gebuehrenbefreiung <;> cases k <;> simp [Befreiung.umfang]
 
 theorem zustellung_beispiele :
     zustellungAnVerfahrenshelfer false = .ja ∧ zustellungAnVerfahrenshelfer true = .offen := by

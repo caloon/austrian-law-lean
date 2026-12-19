@@ -193,7 +193,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 508 (42 T
 
 Das Modul `Revisionsverfahren508` bildet §§ 508 bis 513 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Antrag (`antrag508_beispiele`, `antragsschriftsatz508_beispiele`, `antragsfrist508_beispiele`, `antragsfrist_wie_revisionsfrist`, `antrag_verlaengerung_unerheblich`, `antrag_protokoll_wie_revision`, `antrag508_grenze_abs4`, `antrag508_lesarten_abs5`):** Der Antrag ist in Streitigkeiten über 5 000 und bis 30 000 Euro und in familienrechtlichen Streitigkeiten des § 502 Abs 4 bis 30 000 Euro nach einem Ausspruch ‚nicht zulässig‘ möglich; für die Abs-5-Streitigkeiten hängt es an der Lesart des Verweises (Eingabe `verweisSchliesstAbs5Aus`); die Frist beträgt 28 Tage wie bei der Revision, ist nicht verlängerbar (bewiesen) und rückt bei freien Tagen (Feiertags-Beispiel 2026).
+* **Antrag (`antrag508_beispiele`, `antragsschriftsatz508_beispiele`, `antragsfrist508_beispiele`, `antragsfrist508_hemmung222`, `antragsfrist_wie_revisionsfrist`, `antrag_verlaengerung_unerheblich`, `antrag_protokoll_wie_revision`, `antrag508_grenze_abs4`, `antrag508_lesarten_abs5`):** Der Antrag ist in Streitigkeiten über 5 000 und bis 30 000 Euro und in familienrechtlichen Streitigkeiten des § 502 Abs 4 bis 30 000 Euro nach einem Ausspruch ‚nicht zulässig‘ möglich; für die Abs-5-Streitigkeiten hängt es an der Lesart des Verweises (Eingabe `verweisSchliesstAbs5Aus`); die Frist beträgt 28 Tage wie bei der Revision, ist nicht verlängerbar (bewiesen) und rückt bei freien Tagen (Feiertags-Beispiel 2026).
 * **Entscheidung des Berufungsgerichts (`beschluss508_beispiele`, `abs3_abs4_schliessen_sich_aus`, `zurueckweisung_unzulaessig508_beispiele`, `rechtsmittel508_lesarten`, `mitteilung508_beispiele`):** Stichhältig: Abänderung mit kurzer Begründung; nicht stichhältig: Zurückweisung ohne Begründung; Rechtsmittel nach dem Wortlaut nie, nach der Rechtsprechung nicht bei Zurückweisung wegen der Wertgrenze; die Mitteilung an den Revisionsgegner und die Verständigung des Erstgerichts folgen der Abänderung.
 * **Revisionsgericht (`bindung508a_beispiele`, `mitteilung508a_beispiele`, `beantwortung508a_lesarten`, `verstaendigung508a_beispiele`):** Das Revisionsgericht ist an den Ausspruch nicht gebunden, wohl an die Bewertung; bei der außerordentlichen Revision folgt die Mitteilung, wenn nicht schon bei der ersten Prüfung zurückzuweisen ist.
 * **Verfahren (`verfahren509_beispiele`, `verhandlung509_beispiele`, `erhebung509_beispiele`):** Regel ist die nicht öffentliche Sitzung ohne Verhandlung; die Verhandlung ist bei Erforderlichkeit möglich; Erhebungen zu den Gründen des § 503 Z 1 und 2 führt ein ersuchter Richter unter Zuziehung der Parteien.
@@ -204,7 +204,7 @@ Das Modul `Revisionsverfahren508` bildet §§ 508 bis 513 in Definitionen und S�
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). ‚Nur‘ nennt eine notwendige Bedingung: Fehlt sie, ist die Folge `ausgeschlossen`; ist sie erfüllt, folgt daraus allein nichts.
-* Die Frist des Antrags nach § 508 Abs 2 ist eine Notfrist; sie rechnet wie die Revisionsfrist (`Bevollmaechtigte34.tagesfristEnde`, vier Wochen = 28 Tage, Verfahrenshilfe nach § 464 Abs 3); die Hemmung der Notfristen nach § 222 ist nicht eingerechnet.
+* Die Frist des Antrags nach § 508 Abs 2 ist eine Notfrist; sie rechnet wie die Revisionsfrist (`Revisionserhebung505.revisionsfristEnde`, vier Wochen = 28 Tage, Verfahrenshilfe nach § 464 Abs 3); die Hemmung der Notfristen im Revisionsverfahren nach § 222 ist eingerechnet (`Fristberechnung125.notfristEndeTag`), mit den Ausnahmen des Abs 2 über die Lage `Notfristlage` (Eingabe ohne Voreinstellung).
 * Beträge in Cent (`Nat`): 5 000 Euro sind 500 000 Cent (`Verfahrensgang.grenzeRevision`), 30 000 Euro 3 000 000 Cent (`Revisionszulaessigkeit502.grenzeRevisionZulassung`).
 * Wertungen (‚stichhältig‘, ‚offenbar‘, ‚eingehende Berechnungen‘, ‚mutwillig‘, ‚maßgebend für die Aufhebung‘) sind Eingaben; Voreinstellungen gibt es nicht.
 * **Verweis auf § 502 Abs 3 in § 508 Abs 1 Satz 1:** Ob der Verweis die Streitigkeiten des § 502 Abs 5 (dessen Abs 5 sagt nur: ‚Die Abs 2 und 3 gelten nicht‘) vom Antrag ausnimmt, sagt der Text nicht. Das Modell führt es als Lesart (Eingabe `verweisSchliesstAbs5Aus` von `antragNach508Moeglich`, ohne Voreinstellung; `ja`: für Streitigkeiten des Abs 5 gibt es in der Gruppe des Abs 3 keinen Antrag, `nein`: der Antrag hängt nur am Betrag, `offen`: offen); der Satz `antrag508_lesarten_abs5` zeigt den Unterschied.
@@ -218,6 +218,8 @@ Im ersten Lauf überlebten echte Lücken: die Grenze 30 000 Euro beim Antrag in 
 
 Sätze ohne brechenden Mutanten (antrag_verlaengerung_unerheblich, beschluss508_beispiele, abs3_abs4_schliessen_sich_aus, zurueckweisung_unzulaessig508_beispiele, rechtsmittel508_lesarten, bindung511_lesarten, kosten513_beispiele, berufungsvorschriften513_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: abaenderungDesAusspruchs, zurueckweisungDesAntrags, begruendungspflicht508, zurueckweisungUnzulaessigenAntrags508, rechtsmittelGegenBeschluss508, verhandlungAnordenbar509, erhebungDurchErsuchtenRichter509, mutwillensstrafeBetragZulaessig, berufungsvorschriftenAnwendbar513, kostenersatzNachZurueckziehung. Dafür 26 Handmutanten (Ausgang-Literale, Hilfsfunktionen, bei `mutwillensstrafeBetragZulaessig` der Betrag, bei `kostenersatzNachZurueckziehung` die Bedingung): alle gültig und getötet.
 **Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def antragNach508Moeglich --def zurueckverweisungBeiNichtigkeit510 --def parteiantragAufMutwillensstrafe --def zurueckziehungDerRevision`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Lesart `verweisSchliesstAbs5Aus`, Eingabe `rechtssatzGiltHeute` bei RS0035572 und RS0043756, Altersvermerk bei `zurueckziehungDerRevision`): 21 Mutanten, 20 gültig, 18 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig (vertauschte Operanden der kommutativen `Wertung.und`). Handmutanten (alle gültig und getötet): `antragNach508Moeglich` mit `ausnahmeAbs5 s` oder `verweisSchliesstAbs5Aus` allein und mit `Wertung.oder` statt `Wertung.und` (der Satz `antrag508_lesarten_abs5` tötet sie); `zurueckverweisungBeiNichtigkeit510` mit jedem der drei Fälle der Eingabe `rechtssatzGiltHeute` einzeln geändert und mit `.ausgeschlossen` statt Wortlaut ohne bindende Entscheidung; `parteiantragAufMutwillensstrafe` mit `Ausgang.ausWertung`, mit immer ‚nicht geregelt‘ und mit vertauschter Bedingung.
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def antragsfristEnde508 --def antragRechtzeitig508`, `-j 2`):** 3 Mutanten, 1 gültig, 1 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition). `antragsfristEnde508` hat keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (Zustellung plus 1: gültig, von `antragsfrist508_hemmung222` gebrochen).
 
 ## Nicht modelliert
 
@@ -234,7 +236,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.ZPO.Fristberechnung125 (Notfristlage)
 open AustrianLawLean.ZPO.Berufungsbeantwortung468 (Antrag464)
 open AustrianLawLean.ZPO.Verfahrensgang (grenzeRevision)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (Streitigkeit502 ausnahmeAbs4 ausnahmeAbs5 keineAusnahme grenzeRevisionZulassung ausschlussWenn)
@@ -266,18 +268,18 @@ def antragNach508Moeglich (ausspruchNichtZulaessig : Bool) (entscheidungsgegenst
 def antragsschriftsatzErfuellt (gruendeAngefuehrt revisionAusgefuehrt : Wertung) : Ausgang :=
   befugnis (Wertung.und gruendeAngefuehrt revisionAusgefuehrt)
 
-/-- Das Ende der Frist für den Antrag verbunden mit der ordentlichen Revision: vier Wochen (28 Tage) nach der Zustellung des Berufungserkenntnisses (`Bevollmaechtigte34.tagesfristEnde`).
+/-- Das Ende der Frist für den Antrag verbunden mit der ordentlichen Revision: vier Wochen (28 Tage) nach der Zustellung des Berufungserkenntnisses, wie die Revisionsfrist (`Revisionserhebung505.revisionsfristEnde`) mit der Hemmung nach § 222 (Lage `l`).
     * @key p508/abs2/satz1 -/
-def antragsfristEnde508 (k : Fristkalender) (zustellungDesBerufungserkenntnisses : Tag) : Tag :=
-  tagesfristEnde k zustellungDesBerufungserkenntnisses 28
+def antragsfristEnde508 (k : Fristkalender) (l : Notfristlage) (zustellungDesBerufungserkenntnisses : Tag) : Tag :=
+  revisionsfristEnde k l zustellungDesBerufungserkenntnisses
 
 /-- **§ 508 Abs 2 Satz 1 und 2 (mit § 464 Abs 3):** Der Antrag ist beim Prozessgericht erster Instanz binnen vier Wochen einzubringen, die Frist beginnt mit der Zustellung des Berufungserkenntnisses, sie kann nicht verlängert werden; § 464 Abs 3 (Verfahrenshilfe) gilt sinngemäß: Die Rechtzeitigkeit rechnet wie die der Revision (`Revisionserhebung505.revisionRechtzeitig`) und setzt die Einbringung beim Prozessgericht erster Instanz voraus; sonst ‚nicht geregelt‘ (Postlauf und Einlangen beim unzuständigen Gericht sind nicht modelliert). Eine gewährte Verlängerung (`_verlaengerungGewaehrt`) ist unerheblich (Satz `antrag_verlaengerung_unerheblich`).
     * @key p508/abs2/satz1
     * @key p508/abs2/satz2 -/
-def antragRechtzeitig508 (k : Fristkalender) (zustellungDesBerufungserkenntnisses einbringung : Tag) (a : Antrag464)
+def antragRechtzeitig508 (k : Fristkalender) (l : Notfristlage) (zustellungDesBerufungserkenntnisses einbringung : Tag) (a : Antrag464)
     (_verlaengerungGewaehrt : Bool) (beimProzessgerichtErsterInstanz : Bool) : Ausgang :=
   if beimProzessgerichtErsterInstanz then
-    revisionRechtzeitig k zustellungDesBerufungserkenntnisses einbringung a _verlaengerungGewaehrt
+    revisionRechtzeitig k l zustellungDesBerufungserkenntnisses einbringung a _verlaengerungGewaehrt
   else .nichtGeregelt
 
 /-- **§ 508 Abs 2 Satz 2 (mit § 507 Abs 6):** Die Überreichung des Antrags kann nicht durch Erklärungen zu gerichtlichem Protokoll ersetzt werden: wie bei der Revision (`Revisionserhebung505.ersatzDurchProtokollErklaerung`).
@@ -644,20 +646,29 @@ theorem antragsschriftsatz508_beispiele :
 
 /-- Zustellung des Berufungserkenntnisses am 27. 11. 2026: vier Wochen enden am Freitag, 25. 12. (Feiertag); der 26. 12. ist Feiertag und Samstag, der 27. 12. ein Sonntag: Die Frist endet am Montag, 28. 12. 2026. Mit Verfahrenshilfe (abgewiesener Antrag am 1. 12., Beschluss rechtskräftig am 2. 12.) endet sie am 30. 12.; außerhalb des Prozessgerichts erster Instanz ist die Rechtzeitigkeit nicht geregelt. -/
 theorem antragsfrist508_beispiele :
-    antragsfristEnde508 kalender2026 (tagNr 2026 11 27) = tagNr 2026 12 28 ∧
-    antragRechtzeitig508 kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner false true = .besteht ∧
-    antragRechtzeitig508 kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner false true = .ausgeschlossen ∧
-    antragRechtzeitig508 kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner false false = .nichtGeregelt ∧
-    antragRechtzeitig508 kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false true = .besteht ∧
-    antragRechtzeitig508 kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 1)) false true = .offen := by decide
+    antragsfristEnde508 kalender2026 .ohneHemmung (tagNr 2026 11 27) = tagNr 2026 12 28 ∧
+    antragRechtzeitig508 kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner false true = .besteht ∧
+    antragRechtzeitig508 kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner false true = .ausgeschlossen ∧
+    antragRechtzeitig508 kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner false false = .nichtGeregelt ∧
+    antragRechtzeitig508 kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false true = .besteht ∧
+    antragRechtzeitig508 kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 1)) false true = .offen := by decide
+
+/-- Hemmung nach § 222 (Revisionsverfahren): Zustellung des Berufungserkenntnisses am 1. Juli 2026: im gewöhnlichen Verfahren Ende 1. September 2026,
+    gegen ein Versäumungs- oder Anerkenntnisurteil 29. Juli; Zustellung am 27. November 2026: Ende 8. Jänner 2027. -/
+theorem antragsfrist508_hemmung222 :
+    antragsfristEnde508 kalender2026 .gewoehnlich (tagNr 2026 7 1) = tagNr 2026 9 1 ∧
+    antragsfristEnde508 kalender2026 ⟨.sonstige, true⟩ (tagNr 2026 7 1) = tagNr 2026 7 29 ∧
+    antragRechtzeitig508 kalender2026 .gewoehnlich (tagNr 2026 11 27) (tagNr 2027 1 8) .keiner false true = .besteht ∧
+    antragRechtzeitig508 kalender2026 .gewoehnlich (tagNr 2026 11 27) (tagNr 2027 1 9) .keiner false true = .ausgeschlossen := by
+  decide
 
 /-- Die Frist des Antrags rechnet wie die Revisionsfrist (beide vier Wochen). -/
-theorem antragsfrist_wie_revisionsfrist (k : Fristkalender) (z : Tag) :
-    antragsfristEnde508 k z = revisionsfristEnde k z := rfl
+theorem antragsfrist_wie_revisionsfrist (k : Fristkalender) (l : Notfristlage) (z : Tag) :
+    antragsfristEnde508 k l z = revisionsfristEnde k l z := rfl
 
 /-- Die Frist kann nicht verlängert werden: Eine gewährte Verlängerung ändert das Ergebnis nicht. -/
-theorem antrag_verlaengerung_unerheblich (k : Fristkalender) (z e : Tag) (a : Antrag464) (o : Bool) :
-    antragRechtzeitig508 k z e a true o = antragRechtzeitig508 k z e a false o := rfl
+theorem antrag_verlaengerung_unerheblich (k : Fristkalender) (l : Notfristlage) (z e : Tag) (a : Antrag464) (o : Bool) :
+    antragRechtzeitig508 k l z e a true o = antragRechtzeitig508 k l z e a false o := rfl
 
 /-- Der Antrag kann wie die Revision nicht durch eine Protokollerklärung ersetzt werden. -/
 theorem antrag_protokoll_wie_revision (b : Bool) :

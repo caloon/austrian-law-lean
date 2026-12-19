@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Berufung461
 import AustrianLawLean.ZPO.FristenFestsetzung
+import AustrianLawLean.ZPO.Fristberechnung125
 
 /-!
 # Berufungsbeantwortung, Vorlage und Vorprüfung der Berufung (§§ 468 bis 473 ZPO)
@@ -144,7 +145,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 468 (32 T
 Das Modul `Berufungsbeantwortung468` bildet §§ 468 bis 473 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen (Eingaben der Wertungen ohne Voreinstellung; Ausgänge: `besteht`, `ausgeschlossen`, ‚nicht geregelt‘, `offen`):
 
 * **Zustellung und Zurückweisung (`zustellung468_beispiele`, `zurueckweisung468_beispiele`, `zurueckweisung_und_vorlage_nebeneinander`, `vermutung468_beispiele`):** Die Berufungsschrift wird bei rechtzeitiger Erhebung zugestellt; verspätete oder mangels Anmeldung unzulässige Berufungen sind zurückzuweisen, ein feststehender Grund schlägt eine offene Wertung des anderen.
-* **Berufungsbeantwortung (`beantwortungsfrist468_beispiele`, `beantwortungsfrist_verfahrenshilfe`, `beantwortung_rechtzeitig_beispiele`, `beantwortung_verfahrenshilfe_rechtzeitig`, `ruege_beispiele`, `rechtsmittelfunktion_nur_moeglich`, `vorbringen468_beispiele`, `beantwortungserfordernisse_beispiele`, `verstaendigung468_beispiele`):** Die Frist von vier Wochen (28 Tage) endet am letzten Tag, bei einem Ende auf einem freien Tag am nächsten; die Verfahrenshilfe verschiebt den Beginn; ohne ausdrückliche Bezugnahme des Berufungswerbers besteht keine Rügepflicht; neues Vorbringen ist bei sonstigem Ausschluss in der Beantwortung bekanntzugeben.
+* **Berufungsbeantwortung (`beantwortungsfrist468_beispiele`, `beantwortungsfrist_verfahrenshilfe`, `beantwortungsfrist468_hemmung222`, `beantwortungsfristEnde_wie_notfrist`, `beantwortung_rechtzeitig_beispiele`, `beantwortung_verfahrenshilfe_rechtzeitig`, `ruege_beispiele`, `rechtsmittelfunktion_nur_moeglich`, `vorbringen468_beispiele`, `beantwortungserfordernisse_beispiele`, `verstaendigung468_beispiele`):** Die Frist von vier Wochen (28 Tage) endet am letzten Tag, bei einem Ende auf einem freien Tag am nächsten; die Verfahrenshilfe verschiebt den Beginn; ohne ausdrückliche Bezugnahme des Berufungswerbers besteht keine Rügepflicht; neues Vorbringen ist bei sonstigem Ausschluss in der Beantwortung bekanntzugeben.
 * **Vorlage (`vorlage468_beispiele`, `vorlage_verfahrenshilfe`, `vorbereitung468_beispiele`, `abschriften_beispiele`, `selbststattgabe_beispiele`, `kostenentscheidung_wortlaut_und_rw`):** Das Erstgericht legt nach Eingang der Beantwortung oder fruchtlosem Fristablauf vor; die Selbststattgabe ist unanfechtbar, nach einem Rechtssatz zweiter Instanz nicht für die Kostenentscheidung.
 * **Vorprüfung (`aktenpruefung_beispiele`, `vorlage471_beispiele`, `pruefungsreihenfolge_beispiele`, `z3468_beispiele`, `z4_wortlaut_und_rechtssatz`, `vorlage471_monoton`):** Ein feststehender Grund des § 471 schlägt offene Wertungen; die Zulässigkeit wird vor der Rechtzeitigkeit geprüft. `z3MangelVorhanden` liefert `ja`, wenn der Mangel der Z 3 (Antrag fehlt) vorhanden ist; `nurUnzulaessigeGruende` liefert einen `Ausgang` (`ja` ⇒ `besteht`, `nein` ⇒ ‚nicht geregelt‘, `offen` ⇒ `offen`).
 * **Unzulässigkeit (`unzulaessig472_beispiele`, `verzicht468_beispiele`, `kostenzahlung_unerheblich`, `annahme_unerheblich`, `streitgenosse_beispiele`, `streitgenosse_notwendige_bedingung`):** Fehlen der Berechtigung oder gültiger Verzicht machen die Berufung unzulässig; die Annahme des Verzichts durch den Gegner ist keine Bedingung seiner Wirksamkeit (`annahmeKeineBedingungDesVerzichts`: sagt nicht, dass der Verzicht schon deshalb wirksam ist) und die Zahlung der Kosten ist unerheblich; ein Streitgenosse ist nur durch die Entscheidung gegenüber seinem Gegner beschwert (notwendige Bedingung).
@@ -153,7 +154,7 @@ Das Modul `Berufungsbeantwortung468` bildet §§ 468 bis 473 in Definitionen und
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). ‚Nur‘ in einer Rechtsprechungs- oder Gesetzesstelle nennt eine notwendige Bedingung: Fehlt sie, ist das Ergebnis `ausgeschlossen`; ist sie erfüllt, folgt daraus allein nichts (‚nicht geregelt‘), so bei `streitgenosseBeschwert` (RS0125569).
-* Die Notfrist des § 468 Abs 2 ist eine Handlungsfrist nach § 125 Abs 1 und § 126 Abs 2: Sie rechnet ab dem Tag nach der Zustellung, vier Wochen sind 28 Tage, ein Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten anderen Tag. Eine Hemmung nach § 222 ZPO ist nicht gerechnet. Die Verschiebung des Beginns durch einen Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3, nach § 468 Abs 3 sinngemäß) ist in `beantwortungRechtzeitig` und `vorlagePflicht` über `Antrag464` modelliert; ist der Antrag noch nicht entschieden, ist die Rechtzeitigkeit nach dem unverschobenen Fristende `offen`.
+* Die Notfrist des § 468 Abs 2 ist eine Handlungsfrist nach § 125 Abs 1 und § 126 Abs 2: Sie rechnet ab dem Tag nach der Zustellung, vier Wochen sind 28 Tage, ein Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten anderen Tag. Die Notfrist wird nach § 222 ZPO gehemmt (Berufungsverfahren, `Fristberechnung125.notfristEndeTag`): Die Lage (`Notfristlage`: Verfahrensart der Z 1 bis 10 und Berufung gegen ein Versäumungs- oder Anerkenntnisurteil) ist Eingabe, ohne Voreinstellung. Die Verschiebung des Beginns durch einen Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3, nach § 468 Abs 3 sinngemäß) ist in `beantwortungRechtzeitig` und `vorlagePflicht` über `Antrag464` modelliert; ist der Antrag noch nicht entschieden, ist die Rechtzeitigkeit nach dem unverschobenen Fristende `offen`.
 * Das Modell prüft die Berufung nicht auf alle Voraussetzungen; jede Funktion bildet die genannte Stelle ab. ‚Erscheint‘ in § 471 Z 1 bis 3 ist eine Wertung der Eingabe.
 * Der Rechtssatz RS0006957 (Vermutung der Rechtzeitigkeit gilt nicht bei öffentlicher Urkunde) wird als Ausschluss der Vermutung gelesen, nicht als Aussage über das Ergebnis der Prüfung.
 
@@ -162,6 +163,8 @@ Das Modul `Berufungsbeantwortung468` bildet §§ 468 bis 473 in Definitionen und
 `tools/mutiere.py` (-j 2): 141 Mutanten, 128 gültig, 121 getötet, 7 überlebt, 13 ungültig. Sätze ohne brechenden Mutanten (5 von 30): `vorlage471_monoton`, `kostenzahlung_unerheblich`, `annahme_unerheblich`, `senat468_beispiele`, `antrag_aendert_nichts`. Definitionen ohne Killer: keine. Die sieben Überlebenden vertauschen die Argumente von `Wertung.oder` und `Wertung.und` (`zurueckweisungDurchErstgericht`, `einerDerFaelleVorliegt`, `z4NachRechtssatz`, `verzichtLiegtVor`, `berufungUnzulaessig472`) oder von `Bevollmaechtigte34.tagesfristEnde` (`beantwortungsfristEnde`, `beantwortungsfristEndeNachAntrag`; Ereignistag und Tage werden addiert); alle sieben sind gleichwertig, weil die Verknüpfungen kommutativ sind und die Summe von Ereignistag und Tagen gleich bleibt. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert, `ausWertung` gegen `befugnis` getauscht, bei Parametern mit Unterstrich der Parameter wirksam gemacht) und von einem Satz des Moduls gebrochen: `vorlageUnzulaessigerBerufungZweckmaessig` (`zurueckweisung_und_vorlage_nebeneinander`), `rechtsmittelfunktionDerBeantwortung` (`ruege_beispiele`), `vorlageAnBerufungssenat` (`vorlage471_beispiele`, `vorlage471_monoton`), `nurUnzulaessigeGruende` (`z4_wortlaut_und_rechtssatz`), `z4NachWortlaut` (`z4_wortlaut_und_rechtssatz`), `senatEntscheidetOhneVerhandlung` (`senat468_beispiele`, `antrag_aendert_nichts`), `erhebungenAnzuordnen` (`erhebungen468_beispiele`). Die Sätze ohne brechenden Mutanten sind damit gebunden: `kostenzahlung_unerheblich` durch einen Mutanten, der die Kostenzahlung in `verzichtLiegtVor` wirksam macht, `annahme_unerheblich` durch einen, der die Annahme in `annahmeKeineBedingungDesVerzichts` wirksam macht.
 
 **Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def streitgenosseBeschwert --def rechtsmittelfunktionDerBeantwortung --def annahmeKeineBedingungDesVerzichts --def beantwortungRechtzeitig --def vorlagePflicht --def nurUnzulaessigeGruende --def z3MangelVorhanden`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert („nur“ als notwendige Bedingung, Eingabe `zugebilligt`, Verfahrenshilfe über `Antrag464`, `nurUnzulaessigeGruende` mit Ausgang, `z3MangelVorhanden` umbenannt): 25 Mutanten, 19 gültig, 19 getötet, 0 überlebt, 6 ungültig (Fehler in einer Definition; zählen nicht). Ohne gültigen Mutanten des Werkzeugs blieben `rechtsmittelfunktionDerBeantwortung` und `nurUnzulaessigeGruende`; Handmutanten (alle gültig und getötet): `rechtsmittelfunktionDerBeantwortung`: Tatsachen auf ‚nicht geregelt‘, Verfahrensmangel auf `besteht`, Feststellungsmangel auf `ausgeschlossen`, rechtliche Beurteilung auf ‚nicht geregelt‘: brechen `ruege_beispiele`. `nurUnzulaessigeGruende`: Wertung verneint, oder immer `besteht`: bricht `z4_wortlaut_und_rechtssatz`.
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def beantwortungsfristEnde --def beantwortungsfristBeginn --def beantwortungsfristEndeNachAntrag --def beantwortungRechtzeitig --def vorlagePflicht`, `-j 2`):** Die Fristen rechnen seitdem über `Fristberechnung125.notfristEndeTag` (Hemmung nach § 222 mit der Lage `l`): 41 Mutanten, 29 gültig, 29 getötet, 0 überlebt, 12 ungültig (Fehler in einer Definition). Die früheren gleichwertigen Überlebenden (vertauschte Summanden von `tagesfristEnde` in `beantwortungsfristEnde` und `beantwortungsfristEndeNachAntrag`) gibt es nicht mehr. Die Mutanten der Hemmung bricht `beantwortungsfrist468_hemmung222`.
 
 ## Nicht modelliert
 
@@ -179,7 +182,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.ZPO.Fristberechnung125 (Notfristlage notfristEndeTag)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 
 /-! ## Zustellung der Berufungsschrift und Zurückweisung (§ 468 Abs 1) -/
@@ -216,10 +219,10 @@ def vermutungDerRechtzeitigkeit (oeffentlicheUrkundeLiegtVor verspaetungEindeuti
 
 /-! ## Berufungsbeantwortung: Frist und Beginn (§ 468 Abs 2 Satz 1, Abs 3 iVm § 464 Abs 3) -/
 
-/-- Das Ende der Notfrist für die Berufungsbeantwortung: vier Wochen (28 Tage) nach der Zustellung der Berufungsschrift (der Zustellungstag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag; `Bevollmaechtigte34.tagesfristEnde`).
+/-- Das Ende der Notfrist für die Berufungsbeantwortung: vier Wochen (28 Tage) nach der Zustellung der Berufungsschrift (der Zustellungstag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag), mit der Hemmung nach § 222 in den Fällen des Abs 1 und ohne sie in den Ausnahmen des Abs 2 (`Fristberechnung125.notfristEndeTag` mit der Lage `l`).
     * @key p468/abs2/satz1 -/
-def beantwortungsfristEnde (k : Fristkalender) (zustellungDerBerufungsschrift : Tag) : Tag :=
-  tagesfristEnde k zustellungDerBerufungsschrift 28
+def beantwortungsfristEnde (k : Fristkalender) (l : Notfristlage) (zustellungDerBerufungsschrift : Tag) : Tag :=
+  notfristEndeTag k .berufung l zustellungDerBerufungsschrift 28
 
 /-- Der Stand eines Antrags auf Beigebung eines Rechtsanwalts, der innerhalb der Frist gestellt wurde (§ 464 Abs 3, nach § 468 Abs 3 sinngemäß). -/
 inductive Antrag464 where
@@ -235,26 +238,26 @@ inductive Antrag464 where
 
 /-- **§ 468 Abs 3 mit § 464 Abs 3:** Beginn der Notfrist nach Verfahrenshilfe-Antrag, sinngemäß für die Berufungsbeantwortung. Ein innerhalb der Frist (`beantwortungsfristEnde`) gestellter Antrag verschiebt den Beginn: bei Beigebung auf die Zustellung des Bescheids und der Berufungsschrift an den Rechtsanwalt (der spätere der beiden Tage), bei Abweisung auf die Rechtskraft des abweisenden Beschlusses; solange nicht entschieden ist, steht der Beginn nicht fest (`none`). Ohne Antrag oder bei verspätetem Antrag bleibt es bei der Zustellung der Berufungsschrift (§ 468 Abs 2 Satz 1).
     * @key p468/abs3 -/
-def beantwortungsfristBeginn (k : Fristkalender) (zustellungDerBerufungsschrift : Tag) : Antrag464 → Option Tag
+def beantwortungsfristBeginn (k : Fristkalender) (l : Notfristlage) (zustellungDerBerufungsschrift : Tag) : Antrag464 → Option Tag
   | .keiner => some zustellungDerBerufungsschrift
   | .gestelltUnentschieden t =>
-      if t ≤ beantwortungsfristEnde k zustellungDerBerufungsschrift then none else some zustellungDerBerufungsschrift
+      if t ≤ beantwortungsfristEnde k l zustellungDerBerufungsschrift then none else some zustellungDerBerufungsschrift
   | .gestelltBeigegeben t bescheid anwalt =>
-      if t ≤ beantwortungsfristEnde k zustellungDerBerufungsschrift then some (max bescheid anwalt) else some zustellungDerBerufungsschrift
+      if t ≤ beantwortungsfristEnde k l zustellungDerBerufungsschrift then some (max bescheid anwalt) else some zustellungDerBerufungsschrift
   | .gestelltAbgewiesen t rechtskraft =>
-      if t ≤ beantwortungsfristEnde k zustellungDerBerufungsschrift then some rechtskraft else some zustellungDerBerufungsschrift
+      if t ≤ beantwortungsfristEnde k l zustellungDerBerufungsschrift then some rechtskraft else some zustellungDerBerufungsschrift
 
 /-- Das Ende der Notfrist für die Berufungsbeantwortung unter Berücksichtigung der Verfahrenshilfe (`beantwortungsfristBeginn`); `none`, solange der Beginn nicht feststeht.
     * @key p468/abs2/satz1 -/
-def beantwortungsfristEndeNachAntrag (k : Fristkalender) (zustellungDerBerufungsschrift : Tag) (a : Antrag464) : Option Tag :=
-  (beantwortungsfristBeginn k zustellungDerBerufungsschrift a).map fun b => tagesfristEnde k b 28
+def beantwortungsfristEndeNachAntrag (k : Fristkalender) (l : Notfristlage) (zustellungDerBerufungsschrift : Tag) (a : Antrag464) : Option Tag :=
+  (beantwortungsfristBeginn k l zustellungDerBerufungsschrift a).map fun b => notfristEndeTag k .berufung l b 28
 
 /-- **§ 468 Abs 2 Satz 1 (mit § 468 Abs 3 und § 464 Abs 3):** Der Berufungsgegner kann binnen der Notfrist eine Berufungsbeantwortung einbringen: `besteht`, wenn sie vom Zustellungstag an bis einschließlich zum Fristende eingebracht wird, `ausgeschlossen` danach; vor der Zustellung regelt Satz 1 nichts (‚nicht geregelt‘). Das Fristende berücksichtigt die Verschiebung durch einen Antrag auf Beigebung eines Rechtsanwalts (`Antrag464`, `beantwortungsfristEndeNachAntrag`): Ist der Beginn noch nicht bestimmt (Antrag unentschieden), ist eine nach dem unverschobenen Fristende eingebrachte Beantwortung `offen`, eine bis dahin eingebrachte `besteht`.
     * @key p468/abs2/satz1 -/
-def beantwortungRechtzeitig (k : Fristkalender) (zustellungDerBerufungsschrift einbringung : Tag) (a : Antrag464) : Ausgang :=
+def beantwortungRechtzeitig (k : Fristkalender) (l : Notfristlage) (zustellungDerBerufungsschrift einbringung : Tag) (a : Antrag464) : Ausgang :=
   if einbringung < zustellungDerBerufungsschrift then .nichtGeregelt
-  else match beantwortungsfristEndeNachAntrag k zustellungDerBerufungsschrift a with
-    | none => if einbringung ≤ beantwortungsfristEnde k zustellungDerBerufungsschrift then .besteht else .offen
+  else match beantwortungsfristEndeNachAntrag k l zustellungDerBerufungsschrift a with
+    | none => if einbringung ≤ beantwortungsfristEnde k l zustellungDerBerufungsschrift then .besteht else .offen
     | some ende => if einbringung ≤ ende then .besteht else .ausgeschlossen
 
 /-! ## Berufungsbeantwortung: Rügeobliegenheit, neues Vorbringen, Erfordernisse (§ 468 Abs 2 Satz 2 und 3, Abs 3 und 4) -/
@@ -316,15 +319,15 @@ def verstaendigungDesBerufungswerbers (beantwortungEingebracht : Bool) : Ausgang
 
 /-- **§ 469 Abs 1 Satz 1:** Nach rechtzeitigem Einlangen der Berufungsbeantwortung oder nach fruchtlosem Ablauf der Frist hat das Prozessgericht erster Instanz die Berufungsschrift, die Beantwortung und die Prozessakten samt Zustellnachweisen vorzulegen: `besteht`, wenn die Beantwortung bis einschließlich Fristende eingelangt ist (`eingang`) oder die Frist am Tag `heute` fruchtlos abgelaufen ist (`heute` nach dem Fristende, auch bei verspäteter Beantwortung); sonst regelt Satz 1 nichts (‚nicht geregelt‘: die Frist läuft noch). Das Fristende berücksichtigt die Verschiebung durch einen Antrag auf Beigebung eines Rechtsanwalts (`Antrag464`, `beantwortungsfristEndeNachAntrag`); ist der Beginn der Frist noch nicht bestimmt (Antrag unentschieden) und `heute` nach dem unverschobenen Fristende, ist die Pflicht `offen`.
     * @key p469/abs1/satz1 -/
-def vorlagePflicht (k : Fristkalender) (zustellungDerBerufungsschrift : Tag) (eingang : Option Tag) (heute : Tag) (a : Antrag464) : Ausgang :=
-  match beantwortungsfristEndeNachAntrag k zustellungDerBerufungsschrift a with
+def vorlagePflicht (k : Fristkalender) (l : Notfristlage) (zustellungDerBerufungsschrift : Tag) (eingang : Option Tag) (heute : Tag) (a : Antrag464) : Ausgang :=
+  match beantwortungsfristEndeNachAntrag k l zustellungDerBerufungsschrift a with
   | some ende =>
       let rechtzeitigEingelangt := match eingang with
         | some t => decide (t ≤ ende)
         | none => false
       if rechtzeitigEingelangt || ende < heute then .besteht else .nichtGeregelt
   | none =>
-      let ende0 := beantwortungsfristEnde k zustellungDerBerufungsschrift
+      let ende0 := beantwortungsfristEnde k l zustellungDerBerufungsschrift
       let rechtzeitigEingelangt := match eingang with
         | some t => decide (t ≤ ende0)
         | none => false
@@ -566,39 +569,63 @@ theorem vermutung468_beispiele :
 
 /-- Zustellung der Berufungsschrift am 27. 11. 2026: vier Wochen enden am Freitag, 25. 12. (Feiertag); der 26. 12. ist ein Samstag (Feiertag), der 27. 12. ein Sonntag; die Frist endet am Montag, 28. 12. 2026. Zustellung am 3. 12.: Ende am 31. 12. -/
 theorem beantwortungsfrist468_beispiele :
-    beantwortungsfristEnde kalender2026 (tagNr 2026 11 27) = tagNr 2026 12 28 ∧
-    beantwortungsfristEnde kalender2026 (tagNr 2026 12 3) = tagNr 2026 12 31 ∧
-    beantwortungsfristEnde kalender2026 (tagNr 2026 12 2) = tagNr 2026 12 30 := by decide
+    beantwortungsfristEnde kalender2026 .ohneHemmung (tagNr 2026 11 27) = tagNr 2026 12 28 ∧
+    beantwortungsfristEnde kalender2026 .ohneHemmung (tagNr 2026 12 3) = tagNr 2026 12 31 ∧
+    beantwortungsfristEnde kalender2026 .ohneHemmung (tagNr 2026 12 2) = tagNr 2026 12 30 := by decide
 
 theorem beantwortung_rechtzeitig_beispiele :
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner = .besteht ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner = .ausgeschlossen ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 11 27) .keiner = .besteht ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 11 26) .keiner = .nichtGeregelt := by decide
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner = .besteht ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 11 27) .keiner = .besteht ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 11 26) .keiner = .nichtGeregelt := by decide
 
 /-- Verfahrenshilfe (§ 468 Abs 3 mit § 464 Abs 3): Eine am 30. 12. 2026 eingebrachte Beantwortung ist ohne Antrag verspätet (Ende 28. 12.), bei einem am 1. 12. gestellten und am 2. 12. rechtskräftig abgewiesenen Antrag rechtzeitig (neuer Beginn 2. 12., Ende 30. 12.); bei unentschiedenem Antrag ist sie `offen`; eine bis zum 28. 12. eingebrachte ist bei jedem Stand des Antrags rechtzeitig. -/
 theorem beantwortung_verfahrenshilfe_rechtzeitig :
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) .keiner = .ausgeschlossen ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 31) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .ausgeschlossen ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 1)) = .offen ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) (.gestelltUnentschieden (tagNr 2026 12 1)) = .besteht ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 29)) = .ausgeschlossen ∧
-    beantwortungRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 31) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 3) (tagNr 2026 12 4)) = .besteht := by decide
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) .keiner = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 31) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 1)) = .offen ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 28) (.gestelltUnentschieden (tagNr 2026 12 1)) = .besteht ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 29)) = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 31) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 3) (tagNr 2026 12 4)) = .besteht := by decide
 
 /-- Verfahrenshilfe: Ein am letzten Tag der Frist (28. 12.) gestellter Antrag verschiebt den Beginn bei Beigebung auf den späteren Zustellungstag, bei Abweisung auf die Rechtskraft; ein am 29. 12. gestellter Antrag nicht; ein unentschiedener rechtzeitiger Antrag lässt den Beginn offen (`none`). -/
 theorem beantwortungsfrist_verfahrenshilfe :
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) .keiner = some (tagNr 2026 11 27) ∧
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 28)) = none ∧
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 29)) = some (tagNr 2026 11 27) ∧
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 14)) = some (tagNr 2026 12 14) ∧
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 29) (tagNr 2026 12 30) (tagNr 2026 12 31)) = some (tagNr 2026 11 27) ∧
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 15)) = some (tagNr 2026 12 15) ∧
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 28) (tagNr 2026 12 30) (tagNr 2026 12 31)) = some (tagNr 2026 12 31) ∧
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 28) (tagNr 2026 12 30)) = some (tagNr 2026 12 30) ∧
-    beantwortungsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 29) (tagNr 2026 12 30)) = some (tagNr 2026 11 27) ∧
-    beantwortungsfristEndeNachAntrag kalender2026 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = some (tagNr 2026 12 30) ∧
-    beantwortungsfristEndeNachAntrag kalender2026 (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 1)) = none := by decide
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) .keiner = some (tagNr 2026 11 27) ∧
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 28)) = none ∧
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 29)) = some (tagNr 2026 11 27) ∧
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 14)) = some (tagNr 2026 12 14) ∧
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 29) (tagNr 2026 12 30) (tagNr 2026 12 31)) = some (tagNr 2026 11 27) ∧
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 15)) = some (tagNr 2026 12 15) ∧
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 28) (tagNr 2026 12 30) (tagNr 2026 12 31)) = some (tagNr 2026 12 31) ∧
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 28) (tagNr 2026 12 30)) = some (tagNr 2026 12 30) ∧
+    beantwortungsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 29) (tagNr 2026 12 30)) = some (tagNr 2026 11 27) ∧
+    beantwortungsfristEndeNachAntrag kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = some (tagNr 2026 12 30) ∧
+    beantwortungsfristEndeNachAntrag kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 1)) = none := by decide
+
+/-- Hemmung nach § 222 (Berufungsverfahren): Zustellung der Berufungsschrift am Mittwoch, 1. Juli 2026: vier Wochen enden rechnerisch am 29. Juli, im
+    gewöhnlichen Verfahren verlängert die Notfrist um 34 Tage auf den 1. September; gegen ein Versäumungs- oder Anerkenntnisurteil bleibt es beim 29. Juli.
+    Winter: Zustellung am 27. November 2026, im gewöhnlichen Verfahren Ende Freitag, 8. Jänner 2027 (rechnerisch 25. Dezember, plus 14 Tage Hemmung). Eine Beantwortung am 1. September ist im gewöhnlichen Verfahren rechtzeitig, am 2. September nicht. -/
+theorem beantwortungsfrist468_hemmung222 :
+    beantwortungsfristEnde kalender2026 .gewoehnlich (tagNr 2026 7 1) = tagNr 2026 9 1 ∧
+    beantwortungsfristEnde kalender2026 ⟨.sonstige, true⟩ (tagNr 2026 7 1) = tagNr 2026 7 29 ∧
+    beantwortungsfristEnde kalender2026 .gewoehnlich (tagNr 2026 11 27) = tagNr 2027 1 8 ∧
+    beantwortungRechtzeitig kalender2026 .gewoehnlich (tagNr 2026 7 1) (tagNr 2026 9 1) .keiner = .besteht ∧
+    beantwortungRechtzeitig kalender2026 .gewoehnlich (tagNr 2026 7 1) (tagNr 2026 9 2) .keiner = .ausgeschlossen ∧
+    beantwortungRechtzeitig kalender2026 ⟨.sonstige, true⟩ (tagNr 2026 7 1) (tagNr 2026 7 30) .keiner = .ausgeschlossen ∧
+    beantwortungsfristEndeNachAntrag kalender2026 .gewoehnlich (tagNr 2026 7 1) (.gestelltAbgewiesen (tagNr 2026 8 10) (tagNr 2026 8 25)) =
+      some (tagNr 2026 9 22) ∧
+    vorlagePflicht kalender2026 .gewoehnlich (tagNr 2026 7 1) none (tagNr 2026 9 1) .keiner = .nichtGeregelt ∧
+    vorlagePflicht kalender2026 .gewoehnlich (tagNr 2026 7 1) none (tagNr 2026 9 2) .keiner = .besteht := by
+  decide
+
+/-- Brücke zu `Fristberechnung125`: Das Ende der Beantwortungsfrist ist das Ende, das `notfristEndeImVerfahren` für das Berufungsverfahren liefert;
+    ohne Hemmung ist es die Tagesfrist (`Bevollmaechtigte34.tagesfristEnde`), mit der Lage `Notfristlage.ohneHemmung` immer. -/
+theorem beantwortungsfristEnde_wie_notfrist (k : Fristkalender) (l : Notfristlage) (z : Tag) :
+    Fristberechnung125.notfristEndeImVerfahren k .berufung l.art l.gegenVersaeumnisOderAnerkenntnisurteil z 28 = .am (beantwortungsfristEnde k l z) ∧
+    beantwortungsfristEnde k .ohneHemmung z = Bevollmaechtigte34.tagesfristEnde k z 28 :=
+  ⟨Fristberechnung125.notfristEndeTag_wie_im_verfahren k .berufung l z 28,
+   Fristberechnung125.notfristEndeTag_ohne_hemmung k .berufung .ohneHemmung z 28 (by decide)⟩
 
 theorem ruege_beispiele :
     nichtGehaltenZuRuegen false = .besteht ∧ nichtGehaltenZuRuegen true = .nichtGeregelt ∧
@@ -639,22 +666,22 @@ theorem verstaendigung468_beispiele :
 
 /-- Vorlage: Die Frist für die Beantwortung endet am 28. 12. 2026; rechtzeitiges Einlangen löst die Vorlage aus, ebenso der fruchtlose Ablauf (`heute` nach dem Fristende, auch bei einer verspäteten Beantwortung); solange die Frist läuft und nichts eingelangt ist, ist nichts geregelt. -/
 theorem vorlage468_beispiele :
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 10)) (tagNr 2026 12 10) .keiner = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 28)) (tagNr 2026 12 28) .keiner = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 28) .keiner = .nichtGeregelt ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) .keiner = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 29)) (tagNr 2026 12 29) .keiner = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 29)) (tagNr 2026 12 28) .keiner = .nichtGeregelt := by decide
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) (some (tagNr 2026 12 10)) (tagNr 2026 12 10) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) (some (tagNr 2026 12 28)) (tagNr 2026 12 28) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) none (tagNr 2026 12 28) .keiner = .nichtGeregelt ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) none (tagNr 2026 12 29) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) (some (tagNr 2026 12 29)) (tagNr 2026 12 29) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) (some (tagNr 2026 12 29)) (tagNr 2026 12 28) .keiner = .nichtGeregelt := by decide
 
 /-- Verfahrenshilfe (§ 468 Abs 3 mit § 464 Abs 3): Nach einem am 1. 12. gestellten und am 2. 12. abgewiesenen Antrag läuft die Frist bis 30. 12.; am 29. 12. ist die Vorlage nicht fällig (ohne Antrag am 29. 12. schon), am 31. 12. ja. Bei unentschiedenem Antrag ist die Vorlage nach dem unverschobenen Fristende (28. 12.) `offen`, vorher ‚nicht geregelt‘. -/
 theorem vorlage_verfahrenshilfe :
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) .keiner = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .nichtGeregelt ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 31) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 29) (.gestelltUnentschieden (tagNr 2026 12 1)) = .offen ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) none (tagNr 2026 12 28) (.gestelltUnentschieden (tagNr 2026 12 1)) = .nichtGeregelt ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 28)) (tagNr 2026 12 29) (.gestelltUnentschieden (tagNr 2026 12 1)) = .besteht ∧
-    vorlagePflicht kalender2026 (tagNr 2026 11 27) (some (tagNr 2026 12 30)) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht := by decide
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) none (tagNr 2026 12 29) .keiner = .besteht ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) none (tagNr 2026 12 29) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .nichtGeregelt ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) none (tagNr 2026 12 31) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) none (tagNr 2026 12 29) (.gestelltUnentschieden (tagNr 2026 12 1)) = .offen ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) none (tagNr 2026 12 28) (.gestelltUnentschieden (tagNr 2026 12 1)) = .nichtGeregelt ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) (some (tagNr 2026 12 28)) (tagNr 2026 12 29) (.gestelltUnentschieden (tagNr 2026 12 1)) = .besteht ∧
+    vorlagePflicht kalender2026 .ohneHemmung (tagNr 2026 11 27) (some (tagNr 2026 12 30)) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = .besteht := by decide
 
 theorem vorbereitung468_beispiele :
     erledigungVorVorlage true false = .besteht ∧ erledigungVorVorlage false true = .besteht ∧ erledigungVorVorlage false false = .nichtGeregelt ∧

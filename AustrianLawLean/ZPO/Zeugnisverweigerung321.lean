@@ -55,14 +55,16 @@ Abfrage `ris.py judikatur "ZPO §321"` (Justiz, 19. Dezember 2026: 37 Treffer, d
 * **Personenkreis (`seitenlinie_nur_bis_zweiten_grad`, `person321_beispiele`):** Verwandte und Verschwägerte in gerader Linie sind erfasst, in der Seitenlinie nur bis zum zweiten Grad; ebenso Verwandte des Lebensgefährten; der Vorsorgebevollmächtigte erst nach Wirksamwerden.
 * **Z 1 und Z 2 (`z1_beispiele`, `z2_ausnahme_322`):** Schande oder Gefahr strafgerichtlicher Verfolgung für den Zeugen oder eine erfasste Person begründen das Recht; fehlt es an beiden, ist es nicht geregelt; steht eine Wertung offen, ist der Ausgang offen. Bei Z 2 schließt § 322 das Recht für bestimmte Gegenstände aus.
 * **Z 3 bis 6 (`z3_z4_wie_rao`, `z4a_beispiele`, `z5_z6_beispiele`):** Z 3 und Z 4 folgen `RAO.Verschwiegenheit.aussagerecht`; Z 4a verlangt die Eigenschaft, die Arbeits- oder Sozialrechtssache und das Anvertraute; Z 5 hängt an einer Wertung, Z 6 an der gesetzlichen Geheimhaltung der Ausübung.
-* **Nach dem Ende des Naheverhältnisses (`abs2_naheverhaeltnis_beendet`):** Das Recht nach Z 1 und Z 2 besteht für die bezeichneten Personen auch fort, wenn das Naheverhältnis nicht mehr besteht.
+* **Nach dem Ende des Naheverhältnisses (`abs2_naheverhaeltnis_beendet`, `abs2_nur_z1_und_z2`, `abs2_naheverhaeltnis_im_gesamtergebnis`):** Das Recht nach Z 1 und Z 2 besteht für die bezeichneten Personen auch fort, wenn das Naheverhältnis nicht mehr besteht: `fortbestandNoetig` ist nur für Z 1 und Z 2 `ausgeschlossen` (für die übrigen Ziffern ‚nicht geregelt‘, `abs2_nur_z1_und_z2`), und `naheverhaeltnisGenuegt` wertet das aus; für eine Ziffer, bei der Abs 2 den Fortbestand nicht ausschließt, genügt ein beendetes Naheverhältnis nicht.
 * **Gesamtergebnis (`weigerungsrecht_besteht_bei_jedem_grund`):** Besteht ein Grund, besteht das Recht, gleich wie die übrigen Gründe stehen.
 
 **Annahmen:** Die Tatsachen und Wertungen der Gründe sind Eingaben; ob Schande, Gefahr oder Nachteil vorliegen, entscheidet das Modell nicht. Als Rechtsfolge gilt: Besteht ein Grund, `besteht` das Recht; fehlen alle Gründe, ist es nach dem Wortlaut ‚nicht geregelt‘; steht kein Grund fest und ist ein Grund offen, `offen`.
 
 ## Mutationstest
 
-`tools/mutiere.py`: 49 Mutanten, 44 gültig, 42 getötet, 2 überlebt, 5 ungültig (nach Ergänzung der Sätze `person321_beispiele` für alle Personen, `ohneGrund_felder` und `jeder_grund_fuer_sich`, die im ersten Lauf 23 Überlebende töten). Die beiden Überlebenden vertauschen in `gruende` die Argumente von `grundZ4a` und `grundZ6`; beide verknüpfen mit `&&`, das kommutativ ist; die Mutanten sind gleichwertig (daher `gruende` ohne Killer). Sätze ohne brechenden Mutanten (3 von 14): `z3_z4_wie_rao`, `abs2_naheverhaeltnis_beendet`, `abs2_naheverhaeltnis_im_gesamtergebnis` (die beiden letzten sagen, dass ein Parameter ohne Wirkung ist; kein Mutant des Werkzeugs setzt ihn ein). Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `grundZ3Z4` (`z3_z4_wie_rao`), `grundZ5`, `weigerungsrecht321` (Zweige `offen` und `besteht`).
+`tools/mutiere.py`: 49 Mutanten, 44 gültig, 42 getötet, 2 überlebt, 5 ungültig (nach Ergänzung der Sätze `person321_beispiele` für alle Personen, `ohneGrund_felder` und `jeder_grund_fuer_sich`, die im ersten Lauf 23 Überlebende töten). Die beiden Überlebenden vertauschen in `gruende` die Argumente von `grundZ4a` und `grundZ6`; beide verknüpfen mit `&&`, das kommutativ ist; die Mutanten sind gleichwertig (daher `gruende` ohne Killer). Sätze ohne brechenden Mutanten (3 von 14): `z3_z4_wie_rao`, `abs2_naheverhaeltnis_beendet`, `abs2_naheverhaeltnis_im_gesamtergebnis` (zu ihnen siehe den Nachlauf nach dem Fix: Sie hängen seitdem an `fortbestandNoetig`). Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `grundZ3Z4` (`z3_z4_wie_rao`), `grundZ5`, `weigerungsrecht321` (Zweige `offen` und `besteht`).
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def fortbestandNoetig --def naheverhaeltnisGenuegt --def grundZ1 --def grundZ2`, `-j 2`):** 11 Mutanten, 11 gültig, 8 getötet, 3 überlebt, 0 ungültig. Die drei Überlebenden sind gleichwertig und folgen aus dem Inhalt von Abs 2: Sie negieren in `grundZ1` und `grundZ2` die Eingabe `naheverhaeltnisBesteht` oder ersetzen `.z1` durch `.z2`; für Z 1 und Z 2 ist der Fortbestand nach Abs 2 ausgeschlossen, das Ergebnis hängt von der Eingabe nicht ab (Satz `abs2_naheverhaeltnis_beendet`). Abs 2 selbst bindet `fortbestandNoetig`: Von Hand mutiert (alle gültig und getötet): `z1` und `z2` auf ‚nicht geregelt‘ (gebrochen von `jeder_grund_fuer_sich`, `abs2_nur_z1_und_z2`), `z3` auf `ausgeschlossen` (gebrochen von `abs2_nur_z1_und_z2`) und `||` durch `&&` in `naheverhaeltnisGenuegt` (gebrochen von `jeder_grund_fuer_sich`). Die Sätze `abs2_naheverhaeltnis_beendet` und `abs2_naheverhaeltnis_im_gesamtergebnis` sind damit keine Sätze über ungenutzte Parameter mehr: Sie hängen an `fortbestandNoetig`.
 
 ## Nicht modelliert
 
@@ -152,23 +154,48 @@ theorem person321_beispiele :
     personErfasst (.verwandterDesLebensgefaehrten (.seitenlinie 3)) = false ∧ personErfasst .andere = false := by
   decide
 
+/-- Die Ziffern des Abs 1, auf die sich Abs 2 beziehen kann. -/
+inductive Ziffer321 where
+  | z1
+  | z2
+  | z3
+  | z4
+  | z4a
+  | z5
+  | z6
+  deriving DecidableEq, Repr
+
+/-- § 321 Abs 2: Muss das Naheverhältnis zum Zeugen fortbestehen? Für die Fälle der Z 1 und Z 2 `ausgeschlossen` (die Aussage kann „auch dann“ verweigert
+    werden, wenn das Naheverhältnis nicht mehr besteht); für die übrigen Ziffern regelt Abs 2 nichts (‚nicht geregelt‘: sie knüpfen nicht an ein Naheverhältnis).
+    * @key p321/abs2 -/
+def fortbestandNoetig : Ziffer321 → Ausgang
+  | .z1 => .ausgeschlossen
+  | .z2 => .ausgeschlossen
+  | _ => .nichtGeregelt
+
+/-- Gilt die Voraussetzung ‚Naheverhältnis zum Zeugen‘ für die Ziffer als erfüllt? Wenn es besteht, oder wenn Abs 2 seinen Fortbestand für die Ziffer
+    ausschließt. Sonst sagt der Text nichts. -/
+def naheverhaeltnisGenuegt (z : Ziffer321) (naheverhaeltnisBesteht : Bool) : Bool :=
+  naheverhaeltnisBesteht || decide (fortbestandNoetig z = .ausgeschlossen)
+
 /-- Z 1: Das Recht besteht, wenn die Beantwortung der Frage der betroffenen Person (dem Zeugen oder einer erfassten Person) zur Schande gereicht
     oder die Gefahr strafgerichtlicher Verfolgung zuzieht (eine verwaltungs-, finanz- oder disziplinarbehördliche Verfolgung ist keine, RS0130443:
     Eingabe `nein`). Ist die Person nicht erfasst, regelt Z 1 nichts (‚nicht geregelt‘). Ein feststehendes `ja` einer der beiden Wertungen
-    schlägt ein offenes `nein`; sind beide `nein`, ist der Grund nicht gegeben. Ob das Naheverhältnis zum Zeugen noch besteht, ändert nichts
-    (Abs 2, daher der Parameter ohne Wirkung).
+    schlägt ein offenes `nein`; sind beide `nein`, ist der Grund nicht gegeben. Ob das Naheverhältnis zum Zeugen noch besteht, ändert nichts, weil Abs 2
+    seinen Fortbestand für Z 1 ausschließt (`naheverhaeltnisGenuegt`, Satz `abs2_naheverhaeltnis_beendet`).
     * @key p321/abs1/z1
     * @key p321/abs2 -/
-def grundZ1 (p : Person321) (schande gefahrStrafgerichtlicheVerfolgung : Wertung) (_naheverhaeltnisBesteht : Bool) : Ausgang :=
-  if personErfasst p then Ausgang.ausWertung (Wertung.oder schande gefahrStrafgerichtlicheVerfolgung) else .nichtGeregelt
+def grundZ1 (p : Person321) (schande gefahrStrafgerichtlicheVerfolgung : Wertung) (naheverhaeltnisBesteht : Bool) : Ausgang :=
+  if personErfasst p && naheverhaeltnisGenuegt .z1 naheverhaeltnisBesteht then Ausgang.ausWertung (Wertung.oder schande gefahrStrafgerichtlicheVerfolgung) else .nichtGeregelt
 
 /-- Z 2: Das Recht besteht, wenn die Beantwortung dem Zeugen oder einer in Z 1 bezeichneten Person einen unmittelbaren vermögensrechtlichen Nachteil
     zuzieht, außer über die Gegenstände des § 322 (dort `ausgeschlossen`, siehe `ZeugnisVerweigerung320.weigerungWegenNachteil`); ist die Person
-    nicht erfasst, regelt Z 2 nichts. Ob das Naheverhältnis zum Zeugen noch besteht, ändert nichts (Abs 2, daher der Parameter ohne Wirkung).
+    nicht erfasst, regelt Z 2 nichts. Ob das Naheverhältnis zum Zeugen noch besteht, ändert nichts, weil Abs 2 seinen Fortbestand für Z 2 ausschließt
+    (`naheverhaeltnisGenuegt`).
     * @key p321/abs1/z2
     * @key p321/abs2 -/
-def grundZ2 (p : Person321) (g : Gegenstand) (unmittelbarerNachteil : Wertung) (_naheverhaeltnisBesteht : Bool) : Ausgang :=
-  if !personErfasst p then .nichtGeregelt
+def grundZ2 (p : Person321) (g : Gegenstand) (unmittelbarerNachteil : Wertung) (naheverhaeltnisBesteht : Bool) : Ausgang :=
+  if !(personErfasst p && naheverhaeltnisGenuegt .z2 naheverhaeltnisBesteht) then .nichtGeregelt
   else match weigerungWegenNachteil g .vermoegensrechtlicherNachteil with
     | .ausgeschlossen => .ausgeschlossen
     | _ => Ausgang.ausWertung unmittelbarerNachteil
@@ -313,14 +340,25 @@ theorem z5_z6_beispiele :
     grundZ6 true true = .besteht ∧ grundZ6 true false = .nichtGeregelt ∧ grundZ6 false true = .nichtGeregelt := by
   decide
 
-/-- Nach Abs 2 spielt das Fortbestehen des Naheverhältnisses für Z 1 und Z 2 keine Rolle: Das Ergebnis ist dasselbe, ob es besteht oder nicht. -/
+/-- Nach Abs 2 spielt das Fortbestehen des Naheverhältnisses für Z 1 und Z 2 keine Rolle: Das Ergebnis ist dasselbe, ob es besteht oder nicht. Der Satz hängt
+    an `fortbestandNoetig`: Ein Fortbestand, den Abs 2 nicht ausschließt, würde die Gründe bei beendetem Naheverhältnis ausfallen lassen. -/
 theorem abs2_naheverhaeltnis_beendet (p : Person321) (a b : Wertung) (g : Gegenstand) (n n' : Bool) :
     grundZ1 p a b n = grundZ1 p a b n' ∧ grundZ2 p g a n = grundZ2 p g a n' := by
-  constructor <;> rfl
+  constructor <;> simp [grundZ1, grundZ2, naheverhaeltnisGenuegt, fortbestandNoetig]
 
 theorem abs2_naheverhaeltnis_im_gesamtergebnis (l : Lesart321) (s : Sachlage321) (b : Bool) :
     weigerungsrecht321 l { s with naheverhaeltnisBesteht := b } = weigerungsrecht321 l s := by
-  rfl
+  unfold weigerungsrecht321 gruende
+  simp [grundZ1, grundZ2, naheverhaeltnisGenuegt, fortbestandNoetig]
+
+/-- Abs 2 betrifft nur Z 1 und Z 2: Für die übrigen Ziffern sagt er nichts. -/
+theorem abs2_nur_z1_und_z2 :
+    fortbestandNoetig .z1 = .ausgeschlossen ∧ fortbestandNoetig .z2 = .ausgeschlossen ∧ fortbestandNoetig .z3 = .nichtGeregelt ∧
+    fortbestandNoetig .z4 = .nichtGeregelt ∧ fortbestandNoetig .z4a = .nichtGeregelt ∧ fortbestandNoetig .z5 = .nichtGeregelt ∧
+    fortbestandNoetig .z6 = .nichtGeregelt ∧
+    naheverhaeltnisGenuegt .z1 false = true ∧ naheverhaeltnisGenuegt .z2 false = true ∧ naheverhaeltnisGenuegt .z3 false = false ∧
+    naheverhaeltnisGenuegt .z3 true = true := by
+  decide
 
 theorem abs2_beispiel :
     weigerungsrecht321 .wortlaut { ohneGrund with person := .ehegatte, schande := .ja, naheverhaeltnisBesteht := false } = .besteht ∧

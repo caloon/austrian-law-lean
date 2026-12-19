@@ -4,7 +4,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 /-!
 # Wer Kosten ersetzt und was ersetzt wird: Ergänzungen zu §§ 41, 43, 45 ZPO
 
-Das Modul ergänzt `Kosten` um die Stellen, die dort fehlen: die Ersatzberechtigten (Gegner und der ihm beigetretene Nebenintervenient) und die Voraussetzungen für ersatzfähige Kosten (§ 41 Abs 1 Satz 1), die Feststellung nach Tarifen (§ 41 Abs 2), den auswärtigen Rechtsanwalt (§ 41 Abs 3 Satz 1), die ziffermäßige oder verhältnismäßige Bestimmung des zu ersetzenden Teils (§ 43 Abs 1 Satz 2) und die Kosten des Beklagten beim sofortigen Anerkenntnis (§ 45 Satz 2).
+Das Modul ergänzt `Kosten` um die Stellen, die dort fehlen: die Ersatzberechtigten (Gegner und der ihm beigetretene Nebenintervenient) und die Voraussetzungen für ersatzfähige Kosten (§ 41 Abs 1 Satz 1), die Bestimmung der notwendigen Kosten ohne Beweisverfahren (§ 41 Abs 1 Satz 2), die Feststellung nach Tarifen (§ 41 Abs 2), den auswärtigen Rechtsanwalt (§ 41 Abs 3 Satz 1), die ziffermäßige oder verhältnismäßige Bestimmung des zu ersetzenden Teils (§ 43 Abs 1 Satz 2) und die Kosten des Beklagten beim sofortigen Anerkenntnis (§ 45 Satz 2).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 41 (`NOR12020172`), § 43 (`NOR12020174`), § 45 (`NOR40030163`).
 
@@ -44,7 +44,9 @@ Gelesen: die Rechtssätze, die in `Kosten` und im Vorbereitungsbericht stehen (A
 * **Posten (`posten_beispiele`):** Ersetzt werden die durch die Prozessführung verursachten und notwendigen Kosten; fehlt eines von beiden, ist der Ersatz nach § 41 nicht geregelt; steht die Notwendigkeit offen, ist der Ausgang offen.
 * **Tarife (`tarif_geht_vor`):** Soweit ein Tarif das Maß regelt, gilt der Tarifbetrag; sonst bestimmt das Gericht den Betrag nach Ermessen (Eingabe).
 * **Auswärtiger Anwalt (`auswaertiger_anwalt_beispiele`):** Die Mehrkosten sind nur zu ersetzen, wenn die Partei nicht am Gerichtsort wohnt oder besondere Gründe bestehen, und auch dann nur, wenn sie notwendig sind.
-* **Bestimmung des Teils (`teil_beispiele`):** Der zu ersetzende Teil kann als Betrag oder als Bruchteil der Gesamtkosten bestimmt werden; der Bruchteil rechnet wie `Kosten.anteil` (`bruchteil_wie_anteil`).
+* **Bestimmung des Teils (`teil_beispiele`, `teil_hoechstens_gesamt`, `bruchteil_wie_anteil`):** Der zu ersetzende Teil kann als Betrag oder als Bruchteil der Gesamtkosten bestimmt werden; der Bruchteil rechnet wie `Kosten.anteil`. Ein ziffernmäßiger Betrag über den Gesamtkosten und ein Bruchteil mit Nenner 0 oder Zähler über dem Nenner sind unmögliche Eingaben (`teilBetrag` gibt `none`), nie ein Betrag über den Gesamtkosten.
+* **Beweisverfahren (`notwendigkeitsbestimmung_beispiele`):** Bei der Feststellung des Kostenbetrags ist ein Beweisverfahren ausgeschlossen, die Notwendigkeit der Kosten bestimmt das Gericht nach Ermessen (Satz 2); sonst regelt Satz 2 nichts.
+* **Brücken (`anerkenntnis_wie_kosten`, `anspruch41_wie_kostenfolge`, `verlierer_beispiele`):** `anerkenntnisfolge` (§ 45 Satz 1 und 2) rechnet wie `Kosten.anerkenntnisKostenKlaeger`; der Anspruch nach § 41 Abs 1 Satz 1 ist `Kosten.kostenfolge`, angewendet auf den vollständig Unterliegenden (`verlierer`).
 * **Anerkenntnis (`anerkenntnis_beispiele`):** Bei Anerkenntnis ohne Veranlassung trägt der Kläger die Prozesskosten und ersetzt dem Beklagten dessen Verfahrenskosten.
 
 **Annahmen:** Ob Kosten ‚notwendig‘ und ‚zweckentsprechend‘ sind, ist eine Wertung (Eingabe). Wer ‚vollständig unterliegt‘, ist Eingabe. Den Betrag nach Ermessen setzt das Gericht (Eingabe). Beim Anerkenntnis sind ‚Veranlassung‘ und ‚sofort bei erster Gelegenheit‘ Wertungen.
@@ -53,9 +55,11 @@ Gelesen: die Rechtssätze, die in `Kosten` und im Vorbereitungsbericht stehen (A
 
 `tools/mutiere.py`: 22 Mutanten, 16 gültig, 14 getötet, 2 überlebt, 6 ungültig. Sätze ohne brechenden Mutanten (1 von 7): `tarif_geht_vor`. Die beiden Überlebenden vertauschen die Argumente von `Wertung.und` (`postenErsatz`, `anerkenntnisfolge`); die Verknüpfung ist kommutativ (`Grundlagen.Wertung`), die Mutanten sind gleichwertig. `kostenbetrag` und `Berechtigter.seite` hatten keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (ein Zweig geändert) und von Sätzen des Moduls gebrochen (`tarif_geht_vor`, `anspruch41_beispiele`).
 
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def notwendigkeitsbestimmung --def teilBetrag --def verlierer`, `-j 2`):** 22 Mutanten, 16 gültig, 16 getötet, 0 überlebt, 6 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten unter diesen Definitionen: `anspruch41_beispiele`, `posten_beispiele`, `tarif_geht_vor`, `auswaertiger_anwalt_beispiele`, `anerkenntnis_beispiele`, `anerkenntnis_wie_kosten` (sie prüfen Definitionen, die dieser Lauf nicht mutiert hat, oder sind Beweise über alle Eingaben); `teil_hoechstens_gesamt`, `teil_beispiele`, `notwendigkeitsbestimmung_beispiele` und `verlierer_beispiele` brechen Mutanten.
+
 ## Nicht modelliert
 
-* @nicht-modelliert 10001699/p41/abs1/satz2: Das Gericht bestimmt, welche Kosten notwendig sind, nach Ermessen und ohne Beweisverfahren; das Ermessen ist die Eingabe `notwendig`, das Verfahren der Würdigung ist keine Rechenregel (Ermessen ohne Voraussetzung, Frist oder Ausnahme).
+* Das Ermessen selbst, mit dem das Gericht die Notwendigkeit der Kosten bestimmt (‚sorgfältige Würdigung aller Umstände‘), ist die Eingabe `notwendig`; modelliert ist der Ausschluss des Beweisverfahrens (`notwendigkeitsbestimmung`).
 * Die Höhe der Tarife (RATG, AHK) und der Kostenbetrag selbst.
 
 Keine Rechtsauskunft. Siehe README.
@@ -95,6 +99,15 @@ def anspruch41 (verlierer : Option Seite) (b : Berechtigter) : Ausgang :=
   | none => .nichtGeregelt
   | some v => if b.seite = v then .nichtGeregelt else .besteht
 
+/-- Die vollständig unterliegende Seite nach dem Ausgang des Streits (§ 41 Abs 1 Satz 1), wie `Kosten.kostenfolge` sie unterscheidet: der Beklagte, wenn der
+    Kläger mit dem ganzen Klagebetrag durchdringt (`klagebetrag ≤ zugesprochen`), der Kläger, wenn nichts zugesprochen wird; bei teilweisem Erfolg keine
+    (`none`: dann gilt § 43).
+    * @key p41/abs1/satz1 -/
+def verlierer (klagebetrag zugesprochen : Nat) : Option Seite :=
+  if klagebetrag ≤ zugesprochen then some .beklagter
+  else if zugesprochen = 0 then some .klaeger
+  else none
+
 /-- Ein Kostenposten. -/
 structure Posten where
   betrag : Nat
@@ -112,6 +125,22 @@ def postenErsatz (p : Posten) : Ausgang :=
   | .ja => .besteht
   | .nein => .nichtGeregelt
   | .offen => .offen
+
+/-- Die Bestimmung der notwendigen Kosten durch das Gericht (§ 41 Abs 1 Satz 2). -/
+structure Notwendigkeitsbestimmung where
+  /-- Ein Beweisverfahren über die Notwendigkeit der Kosten: `ausgeschlossen` bei der Feststellung des Kostenbetrages. -/
+  beweisverfahren : Ausgang
+  /-- Das Gericht bestimmt die notwendigen Kosten nach seinem von sorgfältiger Würdigung aller Umstände geleiteten Ermessen. -/
+  nachErmessen : Ausgang
+  deriving DecidableEq, Repr
+
+/-- § 41 Abs 1 Satz 2: Welche Kosten als notwendig anzusehen sind, bestimmt das Gericht **bei Feststellung des Kostenbetrages** ohne Zulassung eines
+    Beweisverfahrens nach seinem Ermessen: Das Beweisverfahren ist dann `ausgeschlossen`, die Bestimmung nach Ermessen `besteht`. Wird kein Kostenbetrag
+    festgestellt (`beiFeststellungDesKostenbetrags` falsch), sagt der Satz nichts (‚nicht geregelt‘). Das Ermessen selbst ist die Eingabe `Posten.notwendig`.
+    * @key p41/abs1/satz2 -/
+def notwendigkeitsbestimmung (beiFeststellungDesKostenbetrags : Bool) : Notwendigkeitsbestimmung :=
+  if beiFeststellungDesKostenbetrags then { beweisverfahren := .ausgeschlossen, nachErmessen := .besteht }
+  else { beweisverfahren := .nichtGeregelt, nachErmessen := .nichtGeregelt }
 
 /-- § 41 Abs 2: Soweit ein Tarif das Maß der Entlohnung oder die Höhe der Kosten regelt, gilt der Tarifbetrag; sonst der vom Gericht nach Ermessen
     bestimmte Betrag (Eingabe).
@@ -135,11 +164,12 @@ inductive Teil where
   | verhaeltnis (zaehler nenner : Nat)
   deriving DecidableEq, Repr
 
-/-- Der zu ersetzende Betrag bei gegebenen Gesamtkosten (der Bruchteil abgerundet, wie bei `Kosten.anteil`). Ein Nenner 0 ist unmöglich und gibt 0.
+/-- Der zu ersetzende Betrag bei gegebenen Gesamtkosten (der Bruchteil abgerundet, wie bei `Kosten.anteil`). Ein unmöglicher Teil gibt `none`: ein Nenner 0,
+    ein Zähler über dem Nenner (mehr als das Ganze) und ein ziffermäßiger Betrag über den Gesamtkosten; die Eingabe wird abgefangen, nicht still gedeckelt.
     * @key p43/abs1/satz2 -/
-def teilBetrag (gesamt : Nat) : Teil → Nat
-  | .ziffermaessig b => b
-  | .verhaeltnis z n => if n = 0 then 0 else gesamt * z / n
+def teilBetrag (gesamt : Nat) : Teil → Option Nat
+  | .ziffermaessig b => if b ≤ gesamt then some b else none
+  | .verhaeltnis z n => if n = 0 ∨ n < z then none else some (gesamt * z / n)
 
 /-- § 45 Satz 1 und 2: Die Folge eines sofortigen Anerkenntnisses ohne Veranlassung: Die Prozesskosten fallen dem Kläger zur Last, und er ersetzt
     dem Beklagten dessen durch das eingeleitete Verfahren verursachte Kosten. -/
@@ -152,7 +182,9 @@ structure Anerkenntnisfolge where
 
 /-- § 45: Hat der Beklagte keine Veranlassung zur Klage gegeben und sofort bei erster Gelegenheit anerkannt, trägt der Kläger die Prozesskosten
     (Satz 1) und ersetzt dem Beklagten dessen Verfahrenskosten (Satz 2). Fehlt eine Voraussetzung feststehend, regelt § 45 nichts (‚nicht geregelt‘);
-    ist eine offen und keine fehlt, ist der Ausgang offen (der Betrag dann `none`, ebenso wenn § 45 nichts regelt).
+    ist eine offen und keine fehlt, ist der Ausgang offen (der Betrag dann `none`, ebenso wenn § 45 nichts regelt). Die Folge nach Satz 1 rechnet
+    dasselbe wie `Kosten.anerkenntnisKostenKlaeger` (Satz `anerkenntnis_wie_kosten`, für Tatsachen als Wahrheitswerte).
+    * @key p45/t1/satz1
     * @key p45/t1/satz2 -/
 def anerkenntnisfolge (keineVeranlassung sofortAnerkannt : Wertung) (beklagtenkosten : Nat) : Anerkenntnisfolge :=
   match Wertung.und keineVeranlassung sofortAnerkannt with
@@ -184,19 +216,76 @@ theorem auswaertiger_anwalt_beispiele :
   decide
 
 theorem teil_beispiele :
-    teilBetrag 1000 (.ziffermaessig 300) = 300 ∧ teilBetrag 1000 (.verhaeltnis 1 4) = 250 ∧
-    teilBetrag 1000 (.verhaeltnis 1 3) = 333 ∧ teilBetrag 1000 (.verhaeltnis 1 0) = 0 := by
+    teilBetrag 1000 (.ziffermaessig 300) = some 300 ∧ teilBetrag 1000 (.verhaeltnis 1 4) = some 250 ∧
+    teilBetrag 1000 (.verhaeltnis 1 3) = some 333 ∧ teilBetrag 1000 (.verhaeltnis 1 0) = none ∧
+    teilBetrag 1000 (.ziffermaessig 1000) = some 1000 ∧ teilBetrag 1000 (.ziffermaessig 1001) = none ∧
+    teilBetrag 1000 (.verhaeltnis 4 4) = some 1000 ∧ teilBetrag 1000 (.verhaeltnis 5 4) = none ∧
+    teilBetrag 1000 (.verhaeltnis 0 4) = some 0 := by
   decide
 
-theorem bruchteil_wie_anteil (g z n : Nat) (hn : n ≠ 0) :
-    teilBetrag g (.verhaeltnis z n) = AustrianLawLean.ZPO.Kosten.anteil g z n := by
-  simp [teilBetrag, AustrianLawLean.ZPO.Kosten.anteil, hn]
+theorem bruchteil_wie_anteil (g z n : Nat) (hn : n ≠ 0) (hz : z ≤ n) :
+    teilBetrag g (.verhaeltnis z n) = some (AustrianLawLean.ZPO.Kosten.anteil g z n) := by
+  have h : ¬ (n = 0 ∨ n < z) := by omega
+  simp [teilBetrag, AustrianLawLean.ZPO.Kosten.anteil, h]
+
+/-- Ein zu ersetzender Teil ist nie größer als die Gesamtkosten. -/
+theorem teil_hoechstens_gesamt (g : Nat) (t : Teil) (x : Nat) (h : teilBetrag g t = some x) : x ≤ g := by
+  cases t with
+  | ziffermaessig b =>
+    simp only [teilBetrag] at h
+    split at h
+    · cases h; assumption
+    · cases h
+  | verhaeltnis z n =>
+    simp only [teilBetrag] at h
+    split at h
+    · cases h
+    · rename_i hc
+      cases h
+      have hzn : z ≤ n := by omega
+      exact Nat.div_le_of_le_mul (by rw [Nat.mul_comm n g]; exact Nat.mul_le_mul_left g hzn)
 
 theorem anerkenntnis_beispiele :
     anerkenntnisfolge .ja .ja 500 = { folge := .besteht, ersatzAnBeklagten := some 500 } ∧
     anerkenntnisfolge .nein .ja 500 = { folge := .nichtGeregelt, ersatzAnBeklagten := none } ∧
     anerkenntnisfolge .ja .offen 500 = { folge := .offen, ersatzAnBeklagten := none } ∧
     anerkenntnisfolge .nein .offen 500 = { folge := .nichtGeregelt, ersatzAnBeklagten := none } := by
+  decide
+
+theorem notwendigkeitsbestimmung_beispiele :
+    notwendigkeitsbestimmung true = { beweisverfahren := .ausgeschlossen, nachErmessen := .besteht } ∧
+    notwendigkeitsbestimmung false = { beweisverfahren := .nichtGeregelt, nachErmessen := .nichtGeregelt } := by
+  decide
+
+/-- Brücke zu `Kosten.anerkenntnisKostenKlaeger`: Für Tatsachen als Wahrheitswerte (keine Veranlassung, sofort anerkannt) besteht die Folge des § 45 genau
+    dann, wenn der Kläger nach `Kosten.anerkenntnisKostenKlaeger` die Kosten trägt. -/
+theorem anerkenntnis_wie_kosten (veranlassung sofort : Bool) (kosten : Nat) :
+    (anerkenntnisfolge (Wertung.ofBool !veranlassung) (Wertung.ofBool sofort) kosten).folge = .besteht ↔
+      AustrianLawLean.ZPO.Kosten.anerkenntnisKostenKlaeger veranlassung sofort = true := by
+  cases veranlassung <;> cases sofort <;>
+    simp [anerkenntnisfolge, AustrianLawLean.ZPO.Kosten.anerkenntnisKostenKlaeger, Wertung.ofBool, Wertung.und]
+
+/-- Brücke zu `Kosten.kostenfolge`: Dringt der Kläger voll durch, ersetzt der Beklagte alles, und der Gegner (der Kläger) hat den Anspruch nach § 41; wird
+    nichts zugesprochen, ersetzt der Kläger alles, und der Beklagte hat den Anspruch. -/
+theorem anspruch41_wie_kostenfolge (k z : Nat) (e : AustrianLawLean.ZPO.Kosten.Ermessen) :
+    (k ≤ z → AustrianLawLean.ZPO.Kosten.kostenfolge k z e = .beklagterErsetztAlles ∧
+      anspruch41 (verlierer k z) (.partei .klaeger) = .besteht) ∧
+    (z < k → z = 0 → AustrianLawLean.ZPO.Kosten.kostenfolge k z e = .klaegerErsetztAlles ∧
+      anspruch41 (verlierer k z) (.partei .beklagter) = .besteht) ∧
+    (0 < z → z < k → verlierer k z = none ∧ ∀ b, anspruch41 (verlierer k z) b = .nichtGeregelt) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro h
+    simp [AustrianLawLean.ZPO.Kosten.kostenfolge, verlierer, anspruch41, Berechtigter.seite, h]
+  · intro h h0
+    have hk : k ≠ 0 := by omega
+    simp [AustrianLawLean.ZPO.Kosten.kostenfolge, verlierer, anspruch41, Berechtigter.seite, h0, hk]
+  · intro h0 h
+    have h' : ¬ k ≤ z := by omega
+    have h0' : z ≠ 0 := by omega
+    simp [verlierer, anspruch41, h', h0']
+
+theorem verlierer_beispiele :
+    verlierer 1000 1000 = some .beklagter ∧ verlierer 1000 0 = some .klaeger ∧ verlierer 1000 400 = none := by
   decide
 
 end AustrianLawLean.ZPO.Kostenersatz41

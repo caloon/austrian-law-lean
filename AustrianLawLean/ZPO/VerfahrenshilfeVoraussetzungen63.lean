@@ -36,7 +36,7 @@ Die übrigen gelesenen Rechtssätze betreffen die Anfechtbarkeit der Entscheidun
 
 ## Befunde
 
-* **Notwendiger Unterhalt (`unterhalt_beispiel`, `unterhalt_nur_unterhaltspflichtige`):** Zum Unterhalt der Partei kommt der Bedarf der Familienmitglieder, für deren Unterhalt sie zu sorgen hat; andere Angehörige bleiben außer Betracht.
+* **Notwendiger Unterhalt (`unterhalt_beispiel`, `unterhalt_nur_unterhaltspflichtige`, `partei_aus_familie_beispiel`, `unterhaltspflicht_mindert_tragbar`):** Zum Unterhalt der Partei kommt der Bedarf der Familienmitglieder, für deren Unterhalt sie zu sorgen hat; andere Angehörige bleiben außer Betracht. Die Brücke `natuerlichePartei` setzt den Betrag in die `Verfahrenshilfe.Partei` ein: Je mehr Unterhaltspflichten, desto geringer der tragbare Betrag und desto eher wird die Verfahrenshilfe bewilligt.
 * **Mutwilligkeit (`mutwillig_beispiele`):** Die Rechtsverfolgung ist ‚besonders‘ mutwillig, wenn eine Partei ohne Verfahrenshilfe von der Führung abgesehen oder nur einen Teil geltend gemacht hätte; das ist ein Beispielsfall, kein Ausschluss anderer Fälle.
 * **Juristische Personen und Vermögensmassen (`abs2_beispiele`):** Die Verfahrenshilfe ist zu bewilligen, wenn die Mittel der Person (oder der Masse) und der Beteiligten die Kosten nicht decken und die Rechtsverfolgung nicht offenbar mutwillig oder aussichtslos erscheint.
 * **Wirtschaftlich Beteiligte (`wirtschaftlich_beteiligt_beispiele`):** Bei einer GmbH sind die Gesellschafter jedenfalls die wirtschaftlich Beteiligten; für andere Personen ist es offen.
@@ -48,6 +48,8 @@ Die übrigen gelesenen Rechtssätze betreffen die Anfechtbarkeit der Entscheidun
 ## Mutationstest
 
 `tools/mutiere.py`: 9 Mutanten, 9 gültig, 7 getötet, 2 überlebt, 0 ungültig. Sätze ohne brechenden Mutanten (3 von 8): `unterhalt_nur_unterhaltspflichtige`, `abs2_natuerliche_person`, `abs4_beispiele`. Die beiden Überlebenden vertauschen die Argumente von `Wertung.oder` (`mutwilligNachSatz3`) und `Wertung.und` (`bewilligungAbs2`); beide sind kommutativ, die Mutanten sind gleichwertig. `verfahrenshilfeGilt` hatte keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (ein Zweig geändert) und von `abs4_beispiele` gebrochen.
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def natuerlichePartei`, `-j 2`):** Die Definition hatte keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (beide gültig und getötet, vom Satz `partei_aus_familie_beispiel`): der Bedarf ohne die Familie (`notwendigerUnterhalt` weggelassen) und die vertauschten Argumente von `Partei.natuerlich`.
 
 ## Nicht modelliert
 
@@ -63,7 +65,7 @@ namespace AustrianLawLean.ZPO.VerfahrenshilfeVoraussetzungen63
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Verfahrenshilfe (Partei tragbar)
+open AustrianLawLean.ZPO.Verfahrenshilfe (Partei tragbar bewilligung Bewilligung)
 
 /-- Ein Familienmitglied der Partei. -/
 structure Angehoeriger where
@@ -78,6 +80,13 @@ structure Angehoeriger where
     * @key p63/abs1/satz2 -/
 def notwendigerUnterhalt (eigenerBedarf : Nat) (familie : List Angehoeriger) : Nat :=
   eigenerBedarf + ((familie.filter (·.unterhaltspflichtig)).map (·.bedarf)).sum
+
+/-- Die natürliche Partei mit ihren Mitteln (Cent), ihrem eigenen Bedarf und den Angehörigen, für die sie unterhaltspflichtig sein kann: Der notwendige
+    Unterhalt nach § 63 Abs 1 Satz 2 ist der Unterhalt der Partei im Sinn von `Verfahrenshilfe.Partei.natuerlich`, aus dem `Verfahrenshilfe.bewilligung`
+    den tragbaren Teil der Kosten rechnet.
+    * @key p63/abs1/satz2 -/
+def natuerlichePartei (mittel eigenerBedarf : Nat) (familie : List Angehoeriger) : Partei :=
+  .natuerlich mittel (notwendigerUnterhalt eigenerBedarf familie)
 
 /-- § 63 Abs 1 Satz 3: Die Rechtsverfolgung ist besonders mutwillig, wenn eine Partei, die keine Verfahrenshilfe beansprucht, bei verständiger
     Würdigung aller Umstände von der Führung des Verfahrens absehen oder nur einen Teil des Anspruchs geltend machen würde. Das ist ein
@@ -143,6 +152,28 @@ theorem unterhalt_beispiel :
 theorem unterhalt_nur_unterhaltspflichtige (e : Nat) (a : Angehoeriger) (f : List Angehoeriger) (h : a.unterhaltspflichtig = false) :
     notwendigerUnterhalt e (a :: f) = notwendigerUnterhalt e f := by
   simp [notwendigerUnterhalt, h]
+
+theorem partei_aus_familie_beispiel :
+    -- Mittel 2 000 Euro, eigener Bedarf 900 Euro, Unterhaltspflicht für zwei Angehörige (400 und 250 Euro), einer ohne Pflicht (300 Euro): tragbar 450 Euro
+    notwendigerUnterhalt 90000 [⟨40000, true⟩, ⟨30000, false⟩, ⟨25000, true⟩] = 155000 ∧
+    tragbar (natuerlichePartei 200000 90000 [⟨40000, true⟩, ⟨30000, false⟩, ⟨25000, true⟩]) = 45000 ∧
+    bewilligung (natuerlichePartei 200000 90000 [⟨40000, true⟩, ⟨30000, false⟩, ⟨25000, true⟩]) 150000 false = Bewilligung.teilweise 105000 ∧
+    bewilligung (natuerlichePartei 200000 90000 []) 150000 false = Bewilligung.teilweise 40000 := by
+  decide
+
+/-- Der notwendige Unterhalt geht in die Entscheidung ein: Ein Angehöriger, für den die Partei unterhaltspflichtig ist, mindert den tragbaren Teil nie; einer,
+    für den sie es nicht ist, ändert die Partei nicht. -/
+theorem unterhaltspflicht_mindert_tragbar (m e : Nat) (a : Angehoeriger) (f : List Angehoeriger) :
+    tragbar (natuerlichePartei m e (a :: f)) ≤ tragbar (natuerlichePartei m e f) ∧
+    (a.unterhaltspflichtig = false → natuerlichePartei m e (a :: f) = natuerlichePartei m e f) := by
+  refine ⟨?_, ?_⟩
+  · by_cases h : a.unterhaltspflichtig = true
+    · simp [natuerlichePartei, tragbar, notwendigerUnterhalt, h]
+      omega
+    · simp at h
+      simp [natuerlichePartei, tragbar, notwendigerUnterhalt, h]
+  · intro h
+    simp [natuerlichePartei, notwendigerUnterhalt, h]
 
 theorem mutwillig_beispiele :
     mutwilligNachSatz3 .ja .nein = .besteht ∧ mutwilligNachSatz3 .nein .ja = .besteht ∧ mutwilligNachSatz3 .nein .nein = .nichtGeregelt ∧

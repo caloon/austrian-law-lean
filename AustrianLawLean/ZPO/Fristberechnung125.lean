@@ -4,7 +4,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 /-!
 # Fristberechnung, Fristlauf und Hemmung der Notfristen (§§ 125, 126, 222 ZPO)
 
-Das Modul erfasst die Berechnung nach Tagen, Wochen, Monaten und Jahren samt dem Kalendertag als Fristende (§ 125), den ungehinderten Lauf der gesetzlichen und richterlichen Fristen und das Fristende an einem Samstag, Sonntag, Feiertag oder Karfreitag (§ 126) und die Hemmung der Notfristen im Rechtsmittelverfahren zwischen 15. Juli und 17. August sowie 24. Dezember und 6. Jänner samt ihren Ausnahmen (§ 222). Bausteine aus `Bevollmaechtigte34` (`tagesfristEnde`) und `Grundlagen.Fristende` (`Regel`, `Ende`, `Ende.aus`) werden verwendet, nicht neu gebaut; der Rahmen der Verschiebung ist ein Parameter (Issue #1176).
+Das Modul erfasst die Berechnung nach Tagen, Wochen, Monaten und Jahren samt dem Kalendertag als Fristende (§ 125), den ungehinderten Lauf der gesetzlichen und richterlichen Fristen und das Fristende an einem Samstag, Sonntag, Feiertag oder Karfreitag (§ 126) und die Hemmung der Notfristen im Rechtsmittelverfahren zwischen 15. Juli und 17. August sowie 24. Dezember und 6. Jänner samt ihren Ausnahmen (§ 222). Bausteine aus `Bevollmaechtigte34` (`tagesfristEnde`) und `Grundlagen.Fristende` (`Regel`, `Ende`, `Ende.aus`) werden verwendet, nicht neu gebaut. Die Notfristen rechnen fest nach `Regel.zpo126` (RS0036589); einen offenen Parameter für den Rahmen der Verschiebung gibt es nicht mehr (früher Issue #1176). Die Module mit Notfristen im Rechtsmittelverfahren (`Berufungsbeantwortung468`, `Revisionserhebung505`, `Revisionsverfahren508`, `Rekursverfahren521`, `Notfristen464`) rechnen ihre Fristen mit `notfristEndeTag` über die Lage nach § 222 (`Notfristlage`).
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 125 (`NOR12020258`), § 126 (`NOR40138482`), § 222 (`NOR40124564`).
 
@@ -33,7 +33,7 @@ Abfragen `ris.py judikatur "ZPO §125"`, `"ZPO §126"` und `"ZPO §222"` (Justiz
 * **OGH RS0108338** (`ECLI:AT:OGH0002:1997:RS0108338`): »Die Vorschrift des § 125 Abs 2 ZPO geht von dem Normalfall aus, daß der Tag, in welchen das Ereignis fällt, das den Fristenlauf auslöst, der betreffenden Partei nicht mehr ganz zur Verfügung steht und daher analog der Vorschrift des § 125 Abs 1 ZPO über die Berechnung einer nach Tagen bestimmten Frist nicht mitzurechnen ist (vgl SZ 57/65).« Das Modell rechnet Wochen-, Monats- und Jahresfristen deshalb vom Tag des auslösenden Ereignisses (Beginntag) aus, ohne diesen Tag mitzuzählen.
 * **OGH RS0036530** (`ECLI:AT:OGH0002:1984:RS0036530`): »§ 125 ZPO enthält für nach Wochen, Monaten oder Jahren bestimmte Fristen keine Regelung über den Beginn, sondern nur über den Ablauf der Frist und sagt nichts darüber aus, ob der Tag, mit dem die Frist beginnt, mitzuzählen ist. Für den Beginn der Berufungsfrist ist die Aussage aber im § 464 Abs 2 ZPO enthalten: Sie beginnt am Tag der Zustellung der schriftlichen Ausfertigung des Urteils und endet an einem gleich bezeichneten Tag.«
 * **OGH RS0036589** (`ECLI:AT:OGH0002:1981:RS0036589`): »§ 126 Abs 2 ZPO gilt auch für die Frist des § 534 Abs 1 ZPO.« Das gilt für eine Notfrist (Klagefrist der Nichtigkeitsklage); das Modell wendet § 126 Abs 2 deshalb auch auf die Notfristen des § 222 an.
-* **OGH RS0036576** (`ECLI:AT:OGH0002:1979:RS0036576`): »Die Bestimmung des § 126 Abs 2 ZPO, wonach dann, wenn das Ende einer Frist auf einen Sonntag oder Feiertag fällt, der nächste Werktag als letzter Tag der Frist anzusehen ist, findet in Grundbuchssachen keine Anwendung.« Grundbuchssachen sind nicht modelliert; der Rechtssatz zeigt, dass der Anwendungsbereich von § 126 Abs 2 nach dem Verfahren gefragt wird (Parameter `anwendbar`).
+* **OGH RS0036576** (`ECLI:AT:OGH0002:1979:RS0036576`): »Die Bestimmung des § 126 Abs 2 ZPO, wonach dann, wenn das Ende einer Frist auf einen Sonntag oder Feiertag fällt, der nächste Werktag als letzter Tag der Frist anzusehen ist, findet in Grundbuchssachen keine Anwendung.« Grundbuchssachen sind nicht modelliert; der Rechtssatz zeigt, dass der Anwendungsbereich von § 126 Abs 2 nach dem Verfahren gefragt wird. Für die Fristen dieses Pakets (Notfristen, § 464 Abs 1, § 248 Abs 2, § 505 Abs 2 und andere gesetzliche Fristen der ZPO) gilt § 126 Abs 2 ohne Frage (RS0036589); ein Parameter dafür ist nicht nötig.
 * **OGH RS0127140** (`ECLI:AT:OGH0002:2011:RS0127140`): »Die Verwendung der Präposition "zwischen" in § 222 Abs 1 ZPO (idF Budgetbegleitgesetz 2011) schließt ein Verständnis dahin, dass von dieser Formulierung auch der Anfangs- und Endtermin umfasst ist, keineswegs aus. Der 15. Juli und der 17. August sind daher jeweils mitzuzählen.« Das gilt für den 15. Juli und den 17. August; dass der 24. Dezember und der 6. Jänner ebenso mitzählen, ist eine **Analogie** (gleicher Satz, gleiche Präposition).
 * **OGH RS0036272** (`ECLI:AT:OGH0002:1993:RS0036272`): »Die Frist wird in ihrem Ablauf gehemmt, die Zustellung gilt aber sehr wohl als in den Gerichtsferien vollzogen. Es besteht keinerlei Grundlage dafür, erst den ersten Tag nach den Gerichtsferien, als den Tag der Zustellung zu behandeln, von dem an (§ 464 Abs 2 ZPO) die Frist nach § 125 ZPO zu berechnen ist.« Der Rechtssatz erging zur früheren Fassung („Gerichtsferien“); das Modell übernimmt daraus nur, dass der Beginntag der Zustellungstag bleibt.
 * **OGH RS0108288** (`ECLI:AT:OGH0002:1997:RS0108288`): »Da gemäß § 224 Abs 1 Z 6 ZPO Angelegenheiten im Zusammenhang mit einstweiligen Verfügungen Ferialsachen kraft Gesetzes sind, tritt durch den Beginn der Sommergerichtsferien am 15. Juli 1997 gemäß § 222 ZPO keine Verlängerung der Rechtsmittelfrist ein.« Der Rechtssatz zählt nach früherem Stand (§ 224); die heutige Ausnahme steht in § 222 Abs 2 Satz 2 Z 6.
@@ -44,7 +44,7 @@ Abfragen `ris.py judikatur "ZPO §125"`, `"ZPO §126"` und `"ZPO §222"` (Justiz
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Beginntag bei Wochen-, Monats- und Jahresfristen (§ 125 Abs 2):** Der Text knüpft das Ende an den Tag, ‚an welchem die Frist begonnen hat‘, und sagt nicht, ob der Beginntag mitzählt; der Oberste Gerichtshof rechnet vom Tag des auslösenden Ereignisses aus, ohne ihn mitzuzählen (RS0108338, RS0036530). Das Modell folgt dem; ein Beginntag, der mitzählte, ergäbe ein um einen Tag früheres Ende.
-* **Rahmen von § 126 Abs 2:** Ob § 126 Abs 2 für jede Frist gilt, die ein Modul rechnet, ist nicht für alle Fristen entschieden (Issue #1176; Grundbuchssachen: RS0036576). Das Modell führt den Anwendungsbereich als Eingabe (`endeNachAbs2`) mit `offen` als Ausgang zwischen beiden Enden.
+* **Rahmen von § 126 Abs 2:** § 126 Abs 2 gilt für die gesetzlichen Fristen der ZPO, auch die Notfristen (RS0036589); Ausnahmen wie die Grundbuchssachen (RS0036576) sind nicht modelliert. Die Module rechnen deshalb fest nach `Regel.zpo126` und führen keinen offenen Parameter für den Rahmen (der frühere Baustein `endeNachAbs2` wurde entfernt, weil ihn kein Modul benutzte).
 * **24. Dezember und 6. Jänner in § 222 Abs 1:** Der Rechtssatz zu „zwischen“ nennt nur den 15. Juli und den 17. August (RS0127140); die Übertragung auf den zweiten Zeitraum ist eine Analogie.
 * **‚Anfang dieses Zeitraums‘ bei einem zweiten Zeitraum (§ 222 Abs 1 Satz 2):** Ob der Anfang des Winterzeitraums „in den Lauf“ einer schon um den Sommerzeitraum verlängerten Frist fällt, sagt der Text nicht; das Modell rechnet die Zeiträume nacheinander mit dem jeweils verlängerten Ende (Lesart).
 * **Erstreckungsgrund in § 222 Abs 3:** Verwirklicht ist der Grund nach dem Wortlaut „wenn“ Urlaub und rechtzeitiger Antrag vorliegen; ob das Gericht darüber hinaus nach § 134 Z 1 erstrecken darf, regelt Abs 3 nicht (‚nicht geregelt‘).
@@ -55,16 +55,19 @@ Abfragen `ris.py judikatur "ZPO §125"`, `"ZPO §126"` und `"ZPO §222"` (Justiz
 * **Wochen, Monate, Jahre (`wochenfrist_gleiche_benennung`, `monatsfrist_klemmt`, `monatsfrist_beispiele`):** Das Ende fällt auf den gleich benannten Wochentag, bei Monaten und Jahren auf den Tag gleicher Zahl, fehlt er, auf den letzten Tag des Monats.
 * **Kalendertag als Ende (`bestimmter_tag_unabhaengig_vom_ereignis`):** Wird das Ende durch einen Kalendertag bezeichnet, ist es unabhängig vom Ereignis.
 * **Lauf (`lauf126_unabhaengig_vom_freien_tag`):** Samstage, Sonntage, Feiertage und der Karfreitag verlängern gesetzliche und richterliche Fristen nicht; für andere Fristen regelt Abs 1 nichts.
-* **Fristende (`samstag_zpo126_gegen_abgb903`, `endeNachAbs2_beispiele`):** Fällt das rechnerische Ende auf Samstag, den 28. November 2026, endet die Frist unter § 126 Abs 2 am Montag, den 30. November; bei offenem Anwendungsbereich ist das Ende `offen` zwischen beiden Tagen.
+* **Fristende (`samstag_zpo126_gegen_abgb903`):** Fällt das rechnerische Ende auf Samstag, den 28. November 2026, endet die Frist unter § 126 Abs 2 am Montag, den 30. November; nach § 903 Satz 3 ABGB bliebe es beim Samstag.
 * **Hemmung (`hemmung222_sommer_beispiele`, `hemmung222_beginn_im_zeitraum`, `hemmung222_ohne_beruehrung`):** Fällt der Anfang eines Zeitraums in den Lauf, verlängert sich die Notfrist um die ganze Dauer (34 Tage im Sommer, 14 Tage im Winter); beginnt sie im Zeitraum, nur um den übrigen Teil; sonst bleibt sie gleich.
+* **Lage und Fristende (`notfristEndeTag_beispiele`, `notfristEndeTag_wie_im_verfahren`, `notfristEndeTag_ohne_hemmung`):** Die Module mit Notfristen im Rechtsmittelverfahren (`Berufungsbeantwortung468`, `Revisionserhebung505`, `Revisionsverfahren508`, `Rekursverfahren521`, `Notfristen464`) rechnen mit `notfristEndeTag` und der `Notfristlage` (Verfahrensart, Versäumungs- oder Anerkenntnisurteil): gehemmt (Zustellung 1. Juli 2026: Ende 1. September), außer in den Ausnahmen des Abs 2 (Ende 29. Juli); der Satz `notfristEndeTag_wie_im_verfahren` zeigt, dass der Tag das Ende von `notfristEndeImVerfahren` ist.
 * **Anwendungsbereich (`hemmung222_notfrist_nur_im_rechtsmittelverfahren`, `hemmung222_ausnahmen`):** Nur Notfristen im Berufungs-, Revisions-, Rekurs- und Revisionsrekursverfahren werden gehemmt, nicht gegen Versäumungs- und Anerkenntnisurteile (Berufung, Revision) und nicht in den Verfahren der Z 1 bis 10.
 * **Erstreckung (`erstreckung222_beispiele`):** Urlaub und ein Antrag binnen einer Woche verwirklichen den Grund, soweit er unverzüglich gestellt wird (Wertung).
 
-**Annahmen:** Zeiten sind ganze Tage (`Tag`: Tageszahl, 0 ist der 1. Jänner 2000). Das Ende einer Frist ist der letzte Tag; die Tage der Hemmung zählen nicht mit. Das Fristende nach der Hemmung rückt nach dem Rahmen `Regel.zpo126`, wenn der Aufrufer ihn wählt. Die Verschiebung des Beginns durch einen Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3, § 73 Abs 2) steht in `Notfristen464`.
+**Annahmen:** Zeiten sind ganze Tage (`Tag`: Tageszahl, 0 ist der 1. Jänner 2000). Das Ende einer Frist ist der letzte Tag; die Tage der Hemmung zählen nicht mit. Das Fristende nach der Hemmung rückt nach `Regel.zpo126`. Die Verschiebung des Beginns durch einen Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3, § 73 Abs 2) steht in `Notfristen464`.
 
 ## Mutationstest
 
-`tools/mutiere.py`: 114 Mutanten, 98 gültig, 93 getötet, 5 überlebt, 16 ungültig (nach Ergänzung der Sätze `hemmung222_grenzen`, `hemmung222_mehrere_zeitraeume`, `zeitraeume_beispiele` und `letzterTag_beispiele`, die im ersten Lauf 16 Überlebende töten). Die fünf Überlebenden sind gleichwertig: (1) `winter`: Monat 0 statt 1 gibt denselben Tag (`tagNr 2027 0 6 = tagNr 2027 1 6`, `Datum.toTag` behandelt Monat 0 wie Jänner); (2) und (3) `zeitraeume`: Ein anderer oder fehlender Sommer des Vorjahres ändert nichts, weil ein Zeitraum vor dem Jahr des Beginns weder den Beginn einschließt noch nach ihm anfängt; (4) `verlaengertUm`: `b < z.2` statt `b ≤ z.2` gibt am letzten Tag des Zeitraums ebenfalls `e` (der übrige Teil ist 0); (5) `b ≤ z.1` statt `b < z.1` in der zweiten Bedingung ändert nichts, weil bei `b = z.1` schon die erste greift. Sätze ohne brechenden Mutanten (4 von 25): `lauf126_unabhaengig_vom_freien_tag`, `lauf126_arten`, `endeNachAbs2_beispiele`, `endeNachAbs2_werktag`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `behindertDurchFreienTag` (drei Zweige), `hemmungsende` (Anfangswert und Jahr), `endeNachAbs2` (Zweige `ja` und `nein`).
+`tools/mutiere.py`: 114 Mutanten, 98 gültig, 93 getötet, 5 überlebt, 16 ungültig (nach Ergänzung der Sätze `hemmung222_grenzen`, `hemmung222_mehrere_zeitraeume`, `zeitraeume_beispiele` und `letzterTag_beispiele`, die im ersten Lauf 16 Überlebende töten). Die fünf Überlebenden sind gleichwertig: (1) `winter`: Monat 0 statt 1 gibt denselben Tag (`tagNr 2027 0 6 = tagNr 2027 1 6`, `Datum.toTag` behandelt Monat 0 wie Jänner); (2) und (3) `zeitraeume`: Ein anderer oder fehlender Sommer des Vorjahres ändert nichts, weil ein Zeitraum vor dem Jahr des Beginns weder den Beginn einschließt noch nach ihm anfängt; (4) `verlaengertUm`: `b < z.2` statt `b ≤ z.2` gibt am letzten Tag des Zeitraums ebenfalls `e` (der übrige Teil ist 0); (5) `b ≤ z.1` statt `b < z.1` in der zweiten Bedingung ändert nichts, weil bei `b = z.1` schon die erste greift. Sätze ohne brechenden Mutanten (2 von 25): `lauf126_unabhaengig_vom_freien_tag`, `lauf126_arten`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `behindertDurchFreienTag` (drei Zweige), `hemmungsende` (Anfangswert und Jahr).
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def notfristEnde --def notfristEndeImVerfahren --def notfristEndeTag`, `-j 2`):** 12 Mutanten, 11 gültig, 11 getötet, 0 überlebt, 1 ungültig (Fehler in einer Definition). `notfristEndeTag_beispiele` und `notfristEndeImVerfahren_beispiele` brechen die Mutanten der Hemmung und der Ausnahmen.
 
 ## Nicht modelliert
 
@@ -122,8 +125,8 @@ def monatsfristEnde (beginn : Kalendertag) (monate : Nat) : Option Datum :=
 def jahresfristEnde (beginn : Kalendertag) (jahre : Nat) : Option Datum :=
   if jahre = 0 then none else some (Datum.plusJahre beginn.1 jahre)
 
-/-- Wie das Ende einer Frist bezeichnet wird (§ 125 Abs 2 und 3): nach Tagen, nach Wochen, nach Monaten oder durch einen bestimmten
-    Kalendertag. -/
+/-- Wie das Ende einer Frist bezeichnet wird (§ 125 Abs 1 bis 3): nach Tagen, nach Wochen oder durch einen bestimmten Kalendertag. Die Fristen
+    nach Monaten und Jahren (Abs 2) hängen vom Beginn als Kalendertag ab und stehen als `monatsfristEnde` und `jahresfristEnde` für sich. -/
 inductive Fristbestimmung where
   /-- Nach Tagen ab dem Ereignistag (Abs 1). -/
   | tage (ereignis : Tag) (n : Nat)
@@ -211,35 +214,12 @@ theorem lauf126_arten :
     behindertDurchFreienTag .andere true true = .nichtGeregelt := by
   decide
 
-/-- Das Ende der Frist nach Abs 2 bei einem rechnerischen Ende `t`, wenn der Anwendungsbereich von § 126 Abs 2 für die Frist eine
-    Wertung ist (Issue #1176): `ja`: das Ende rückt nach `Regel.zpo126`; `nein`: nach der Regel `sonst` des Aufrufers (etwa
-    `Regel.abgb903` oder `Regel.keine`); `offen`: `Ende.aus` des Endes unter `sonst` und des Endes unter § 126 Abs 2.
-    * @key p126/abs2 -/
-def endeNachAbs2 (k : Fristkalender) (anwendbar : Wertung) (sonst : Regel) (t : Tag) : Ende :=
-  match anwendbar with
-  | .ja => Regel.zpo126.ende k t
-  | .nein => sonst.ende k t
-  | .offen => Ende.aus (min (sonst.ende k t).frueh (Regel.zpo126.ende k t).frueh) (max (sonst.ende k t).spaet (Regel.zpo126.ende k t).spaet)
-
 /-- Samstag, der 28. November 2026: Unter § 126 Abs 2 endet die Frist am Montag, den 30. November; nach § 903 Satz 3 ABGB (der Samstag
-    ist kein Feiertag) bliebe es beim Samstag; ist offen, welche Regel gilt, ist das Ende `offen` zwischen beiden Tagen. -/
+    ist kein Feiertag) bliebe es beim Samstag. -/
 theorem samstag_zpo126_gegen_abgb903 :
     Regel.zpo126.ende kalender2026 (tagNr 2026 11 28) = .am (tagNr 2026 11 30) ∧
-    Regel.abgb903.ende kalender2026 (tagNr 2026 11 28) = .am (tagNr 2026 11 28) ∧
-    endeNachAbs2 kalender2026 .offen .abgb903 (tagNr 2026 11 28) = .offen (tagNr 2026 11 28) (tagNr 2026 11 30) := by
+    Regel.abgb903.ende kalender2026 (tagNr 2026 11 28) = .am (tagNr 2026 11 28) := by
   decide
-
-/-- Die drei Ausgänge des Anwendungsbereichs und ein Werktag als rechnerisches Ende (Dienstag, 24. November 2026: kein Unterschied). -/
-theorem endeNachAbs2_beispiele :
-    endeNachAbs2 kalender2026 .ja .abgb903 (tagNr 2026 11 28) = .am (tagNr 2026 11 30) ∧
-    endeNachAbs2 kalender2026 .nein .abgb903 (tagNr 2026 11 28) = .am (tagNr 2026 11 28) ∧
-    endeNachAbs2 kalender2026 .offen .abgb903 (tagNr 2026 11 24) = .am (tagNr 2026 11 24) := by
-  decide
-
-/-- Ein Fristende an einem Werktag bleibt unter jedem Anwendungsbereich dasselbe (feststehend schlägt offen). -/
-theorem endeNachAbs2_werktag (w : Wertung) :
-    endeNachAbs2 kalender2026 w .abgb903 (tagNr 2026 11 24) = .am (tagNr 2026 11 24) := by
-  cases w <;> decide
 
 /-! ## § 222: Hemmung der Notfristen -/
 
@@ -346,11 +326,11 @@ theorem hemmungsende_nie_frueher (b e : Tag) : e ≤ hemmungsende b e := by
   exact h _ e
 
 /-- Das Ende einer Notfrist in einem Rechtsmittelverfahren, die am Tag `b` begonnen hat und `tage` Tage dauert, mit Hemmung (§ 222 Abs 1) und
-    Verschiebung nach dem Rahmen `r` (im Regelfall `Regel.zpo126`, RS0036589).
+    Verschiebung nach § 126 Abs 2 (`Regel.zpo126`, RS0036589).
     * @key p222/abs1/satz2
     * @key p126/abs2 -/
-def notfristEnde (k : Fristkalender) (r : Regel) (b tage : Tag) : Ende :=
-  r.ende k (hemmungsende b (b + tage))
+def notfristEnde (k : Fristkalender) (b tage : Tag) : Ende :=
+  Regel.zpo126.ende k (hemmungsende b (b + tage))
 
 /-- Das Rechtsmittelverfahren, in dem die Notfrist läuft (Abs 1 Satz 1). -/
 inductive Rechtsmittelverfahren where
@@ -423,22 +403,80 @@ theorem hemmung222_versaeumnisurteil :
   decide
 
 /-- Das Ende einer Notfrist unter Beachtung der Ausnahmen des Abs 2: Wird sie nach `hemmung222` gehemmt (`besteht`), gilt `notfristEnde`; sonst
-    (ausgeschlossen oder nicht geregelt) bleibt das rechnerische Ende, das nach dem Rahmen `r` verschoben wird.
+    (ausgeschlossen oder nicht geregelt) bleibt das rechnerische Ende, das nach § 126 Abs 2 verschoben wird.
     * @key p222/abs1/satz2
     * @key p222/abs2/satz1
     * @key p222/abs2/satz2 -/
-def notfristEndeImVerfahren (k : Fristkalender) (r : Regel) (v : Rechtsmittelverfahren) (art : Verfahrensart222)
+def notfristEndeImVerfahren (k : Fristkalender) (v : Rechtsmittelverfahren) (art : Verfahrensart222)
     (gegenVersaeumnisOderAnerkenntnisurteil : Bool) (b tage : Tag) : Ende :=
   match hemmung222 v art gegenVersaeumnisOderAnerkenntnisurteil true with
-  | .besteht => notfristEnde k r b tage
-  | _ => r.ende k (b + tage)
+  | .besteht => notfristEnde k b tage
+  | _ => Regel.zpo126.ende k (b + tage)
 
 /-- Berufung gegen ein Versäumungsurteil: keine Hemmung (Zustellung 1. Juli 2026, Ende 29. Juli 2026, ein Mittwoch); gegen ein anderes
     Urteil: Hemmung bis 1. September 2026. -/
 theorem notfristEndeImVerfahren_beispiele :
-    notfristEndeImVerfahren kalender2026 .zpo126 .berufung .sonstige true (tagNr 2026 7 1) 28 = .am (tagNr 2026 7 29) ∧
-    notfristEndeImVerfahren kalender2026 .zpo126 .berufung .sonstige false (tagNr 2026 7 1) 28 = .am (tagNr 2026 9 1) ∧
-    notfristEndeImVerfahren kalender2026 .zpo126 .berufung .besitzstoerung false (tagNr 2026 7 1) 28 = .am (tagNr 2026 7 29) := by
+    notfristEndeImVerfahren kalender2026 .berufung .sonstige true (tagNr 2026 7 1) 28 = .am (tagNr 2026 7 29) ∧
+    notfristEndeImVerfahren kalender2026 .berufung .sonstige false (tagNr 2026 7 1) 28 = .am (tagNr 2026 9 1) ∧
+    notfristEndeImVerfahren kalender2026 .berufung .besitzstoerung false (tagNr 2026 7 1) 28 = .am (tagNr 2026 7 29) := by
+  decide
+
+/-- Die Lage einer Notfrist im Rechtsmittelverfahren, soweit § 222 sie unterscheidet: die Verfahrensart (Abs 2 Satz 2 Z 1 bis 10 oder jede andere)
+    und ob das Rechtsmittel sich gegen ein Versäumungs- oder Anerkenntnisurteil richtet (Abs 2 Satz 1). Die Module mit Notfristen fragen sie als
+    Eingabe, weil die Hemmung davon abhängt; das Verfahren (`Rechtsmittelverfahren`) steht im Modul fest. Ohne Voreinstellung. -/
+structure Notfristlage where
+  art : Verfahrensart222
+  gegenVersaeumnisOderAnerkenntnisurteil : Bool
+  deriving DecidableEq, Repr
+
+/-- Eine Lage ohne Hemmung: ein Verfahren über eine einstweilige Verfügung (Abs 2 Satz 2 Z 6), in dem die Notfristen im Berufungs-, Revisions-,
+    Rekurs- und Revisionsrekursverfahren nicht gehemmt werden. Sie dient den Beispielen, die den reinen Fristlauf prüfen (Beispiel, keine Voreinstellung). -/
+def Notfristlage.ohneHemmung : Notfristlage := ⟨.einstweiligeVerfuegung, false⟩
+
+/-- Eine Lage mit Hemmung: ein gewöhnliches Verfahren (keine Ausnahme der Z 1 bis 10), nicht gegen ein Versäumungs- oder Anerkenntnisurteil
+    (Beispiel, keine Voreinstellung). -/
+def Notfristlage.gewoehnlich : Notfristlage := ⟨.sonstige, false⟩
+
+/-- Der letzte Tag einer Notfrist von `tage` Tagen ab dem Beginntag `b` im Verfahren `v` unter Beachtung der Hemmung nach § 222 (Abs 1 und Abs 2):
+    wird sie gehemmt (`hemmung222` ist `besteht`), gilt das Ende nach der Verlängerung (`hemmungsende`), verschoben nach § 126 Abs 2; sonst das
+    rechnerische Ende, verschoben nach § 126 Abs 2 (`tagesfristEnde`). Der Wert ist ein Tag, weil `Regel.zpo126` nie ein offenes Ende liefert.
+    * @key p222/abs1/satz2
+    * @key p222/abs2/satz1
+    * @key p222/abs2/satz2
+    * @key p126/abs2 -/
+def notfristEndeTag (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (b tage : Tag) : Tag :=
+  match hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true with
+  | .besteht => Regel.zpo126.verschiebe k false (hemmungsende b (b + tage))
+  | _ => tagesfristEnde k b tage
+
+/-- `notfristEndeTag` ist das Ende von `notfristEndeImVerfahren`. -/
+theorem notfristEndeTag_wie_im_verfahren (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (b tage : Tag) :
+    notfristEndeImVerfahren k v l.art l.gegenVersaeumnisOderAnerkenntnisurteil b tage = .am (notfristEndeTag k v l b tage) := by
+  have h : ∀ t, Regel.zpo126.ende k t = .am (Regel.zpo126.verschiebe k false t) := fun t => by
+    have := Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k t 0
+    simpa [tagesfristEnde] using this
+  unfold notfristEndeImVerfahren notfristEndeTag notfristEnde
+  cases hh : hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true <;> simp [h, tagesfristEnde]
+
+/-- Ohne Hemmung (Ausnahme des Abs 2, anderes Verfahren oder keine Notfrist) ist das Ende das der Tagesfrist (`tagesfristEnde`). -/
+theorem notfristEndeTag_ohne_hemmung (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (b tage : Tag)
+    (h : hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true ≠ .besteht) :
+    notfristEndeTag k v l b tage = tagesfristEnde k b tage := by
+  unfold notfristEndeTag
+  cases hh : hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true <;> simp_all
+
+/-- Ein Beispiel für jede Seite: Zustellung am Mittwoch, 1. Juli 2026, vier Wochen: gewöhnliches Verfahren mit Hemmung (Ende 1. September 2026),
+    Verfahren ohne Hemmung (Ende 29. Juli 2026) und Berufung gegen ein Versäumungsurteil (Ende 29. Juli 2026); der Rekurs wird
+    gegen ein Versäumungsurteil trotzdem gehemmt; Winter: Zustellung 27. November 2026 (Ende 25. Dezember, Weihnachtstag, also bis 28. Dezember
+    ohne Hemmung, mit Hemmung bis 8. Jänner 2027). -/
+theorem notfristEndeTag_beispiele :
+    notfristEndeTag kalender2026 .berufung .gewoehnlich (tagNr 2026 7 1) 28 = tagNr 2026 9 1 ∧
+    notfristEndeTag kalender2026 .berufung .ohneHemmung (tagNr 2026 7 1) 28 = tagNr 2026 7 29 ∧
+    notfristEndeTag kalender2026 .berufung ⟨.sonstige, true⟩ (tagNr 2026 7 1) 28 = tagNr 2026 7 29 ∧
+    notfristEndeTag kalender2026 .rekurs ⟨.sonstige, true⟩ (tagNr 2026 7 1) 28 = tagNr 2026 9 1 ∧
+    notfristEndeTag kalender2026 .anderes .gewoehnlich (tagNr 2026 7 1) 28 = tagNr 2026 7 29 ∧
+    notfristEndeTag kalender2026 .revision .ohneHemmung (tagNr 2026 11 27) 28 = tagNr 2026 12 28 ∧
+    notfristEndeTag kalender2026 .revision .gewoehnlich (tagNr 2026 11 27) 28 = tagNr 2027 1 8 := by
   decide
 
 /-- Der Erstreckungsgrund nach § 134 Z 1 für eine Tagsatzung im Zeitraum des Abs 1: `besteht`, wenn die unvertretene Partei oder der Vertreter
