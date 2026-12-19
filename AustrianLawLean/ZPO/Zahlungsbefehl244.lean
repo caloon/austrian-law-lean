@@ -63,6 +63,10 @@ Abfragen `ris.py judikatur "ZPO §244"` (10 Rechtssätze, gelesen) und `"ZPO §2
 
 **Annahmen:** Beträge in Cent. Die vier Gründe der Z 2 sind Eingaben der Tatsachen oder Wertungen nach den Angaben in der Klage; ihre Feststellung ist nicht Sache des Modells. Die Frage, ob ein Zahlungsauftrag zu erlassen ist (§§ 555 bis 559), ist eine Tatsache der Eingabe, ihre Voraussetzungen sind nicht modelliert.
 
+## Mutationstest
+
+`tools/mutiere.py`: 59 Mutanten, 53 gültig, 53 getötet, 0 überlebt, 6 ungültig (nach Ergänzung der Sätze `ersteHindernis_beispiele` und `hindernisOffen_beispiele`, die im ersten Lauf 17 Überlebende töten, und nach Entfernung der doppelten Prüfung des Abs 1 aus `ersteHindernis`). Sätze ohne brechenden Mutanten (2 von 11): `bedingung244_beispiele`, `einspruchsberechtigt_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `verhandlungVorErlass`, `zahlungsbefehlBleibt`, `einspruchsberechtigt`.
+
 ## Nicht modelliert
 
 * Die Voraussetzungen des Zahlungsauftrags (§§ 555 bis 559) und der Mutwillensstrafe bei Erschleichen des Zahlungsbefehls (§ 245): siehe `Mahnverfahren245`, `Wechselmandat555`.

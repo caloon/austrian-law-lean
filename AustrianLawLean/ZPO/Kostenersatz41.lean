@@ -49,6 +49,10 @@ Gelesen: die Rechtssätze, die in `Kosten` und im Vorbereitungsbericht stehen (A
 
 **Annahmen:** Ob Kosten ‚notwendig‘ und ‚zweckentsprechend‘ sind, ist eine Wertung (Eingabe). Wer ‚vollständig unterliegt‘, ist Eingabe. Den Betrag nach Ermessen setzt das Gericht (Eingabe). Beim Anerkenntnis sind ‚Veranlassung‘ und ‚sofort bei erster Gelegenheit‘ Wertungen.
 
+## Mutationstest
+
+`tools/mutiere.py`: 22 Mutanten, 16 gültig, 14 getötet, 2 überlebt, 6 ungültig. Sätze ohne brechenden Mutanten (1 von 7): `tarif_geht_vor`. Die beiden Überlebenden vertauschen die Argumente von `Wertung.und` (`postenErsatz`, `anerkenntnisfolge`); die Verknüpfung ist kommutativ (`Grundlagen.Wertung`), die Mutanten sind gleichwertig. `kostenbetrag` und `Berechtigter.seite` hatten keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (ein Zweig geändert) und von Sätzen des Moduls gebrochen (`tarif_geht_vor`, `anspruch41_beispiele`).
+
 ## Nicht modelliert
 
 * @nicht-modelliert 10001699/p41/abs1/satz2: Das Gericht bestimmt, welche Kosten notwendig sind, nach Ermessen und ohne Beweisverfahren; das Ermessen ist die Eingabe `notwendig`, das Verfahren der Würdigung ist keine Rechenregel (Ermessen ohne Voraussetzung, Frist oder Ausnahme).

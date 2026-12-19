@@ -30,7 +30,7 @@ Abfrage `ris.py judikatur "ZPO §27"` (Justiz, 19. Dezember 2026: 46 Treffer, di
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Vorbehalt des § 29 Abs 1:** § 27 Abs 2 stellt die Nichtanwendung des Abs 1 „vorbehaltlich des § 29 Abs. 1“ (relative Anwaltspflicht). Ob die Klammer nur die erste oder beide Gruppen erfasst, sagt der Text nicht; das Modell bezieht den Vorbehalt auf beide (`vorbehalt29Feststehend`) und schließt die Gerichtskanzlei (der Satzteil nach dem Strichpunkt) und Abs 3 aus. Was § 29 Abs 1 verlangt, ist nicht modelliert.
-* **‚Soweit dieses Gesetz nicht etwas anderes bestimmt‘:** Welche andere Bestimmung der ZPO gemeint ist, nennt der Text nicht. Das Modell nimmt sie als Eingabe (`anderesBestimmt`, eine Wertung): ‚ja‘ lässt Abs 1 gelten, ‚nein‘ nimmt die Handlung aus, ‚offen‘ lässt die Frage offen.
+* **‚Soweit dieses Gesetz nicht etwas anderes bestimmt‘:** Welche andere Bestimmung der ZPO gemeint ist, nennt der Text nicht. Das Modell nimmt sie als Eingabe (‚anderesBestimmt‘, eine Wertung): ‚ja‘ lässt Abs 1 gelten, ‚nein‘ nimmt die Handlung aus, ‚offen‘ lässt die Frage offen.
 
 ## Befunde
 
@@ -40,6 +40,10 @@ Abfrage `ris.py judikatur "ZPO §27"` (Justiz, 19. Dezember 2026: 46 Treffer, di
 * **Höhere Gerichte und Kanzlei (`abs1_wie_verfahrensgang`):** Der Wert nach § 27 stimmt mit `Verfahrensgang.absoluteAnwaltspflicht` überein, wenn die Handlung vor dem Gericht selbst stattfindet.
 
 **Annahmen:** Wer Vertreter ist und ob die Finanzprokuratur zur Vertretung befugt ist, sind Eingaben. Das ‚Gericht selbst‘ ist der Fall, in dem keines der in Abs 2 genannten Organe handelt.
+
+## Mutationstest
+
+`tools/mutiere.py`: 14 Mutanten, 13 gültig, 13 getötet, 0 überlebt, 1 ungültig. Alle Sätze haben einen brechenden Mutanten; alle Definitionen einen Killer.
 
 ## Nicht modelliert
 
@@ -78,7 +82,7 @@ inductive Vertreter where
 /-- § 27 Abs 1 bis 3: Besteht absolute Anwaltspflicht für die Prozesshandlung vor dem Organ? Die Grundregel samt den Ausnahmen für wertunabhängige
     Bezirksgerichtssachen, die Gerichtskanzlei, Erweiterung und Vergleich rechnet `Verfahrensgang.absoluteAnwaltspflicht`; gilt danach Abs 1, nimmt
     Abs 2 die Handlung aus, wenn sie vor dem ersuchten oder beauftragten Richter, dem Gerichtsvorsteher oder dem Senatsvorsitzenden stattfindet,
-    außer ein anderes Gesetz bestimmt etwas anderes (`anderesBestimmt`: `ja` lässt die Pflicht bestehen, `nein` nimmt aus, `offen` bleibt offen).
+    außer ein anderes Gesetz bestimmt etwas anderes (‚anderesBestimmt‘: `ja` lässt die Pflicht bestehen, `nein` nimmt aus, `offen` bleibt offen).
     * @key p27/abs1
     * @key p27/abs2
     * @key p27/abs3 -/

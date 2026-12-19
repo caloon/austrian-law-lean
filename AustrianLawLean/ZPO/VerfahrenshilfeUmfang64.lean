@@ -62,6 +62,10 @@ Die übrigen gelesenen Rechtssätze betreffen die Fristen und Vollmachten im Rec
 
 **Annahmen:** Zeitpunkte sind Tage seit einem beliebigen Bezugstag. Dass die Kosten ‚entrichtet‘ sind, ist Eingabe. Dass das Gericht die Anwesenheit der Partei anordnet, ist Eingabe. Die Reisekosten richten sich nach den Bestimmungen des GebAG 1975 für Zeugen; deren Höhe ist nicht modelliert.
 
+## Mutationstest
+
+`tools/mutiere.py`: 28 Mutanten, 23 gültig, 23 getötet, 0 überlebt, 5 ungültig (nach Ergänzung der Sätze `ausspruch_jede_beguenstigung_noetig`, `voller_ausspruch_inhalt` und `ausspruch_zulaessig_je_beguenstigung`, die im ersten Lauf überlebende Mutanten der Definitionen `ausspruchVollstaendig` und `vollerAusspruch` töten). Sätze ohne brechenden Mutanten (4 von 13): `geltungsbereich_beispiele`, `reisekosten_beispiele`, `taetigkeit_beispiele`, `zustimmung_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `geltungsbereich`, `befreitVonSicherheit`, `beigabeErstrecktSichAuf`, `zustimmungNoetig`, `reisekostenErsatz`.
+
 ## Nicht modelliert
 
 * Die Höhe der Reisekosten nach dem GebAG 1975, die Höhe der Gebühren und die Berichtigung aus Amtsgeldern selbst.

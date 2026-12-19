@@ -45,6 +45,10 @@ Die übrigen gelesenen Rechtssätze betreffen die Anfechtbarkeit der Entscheidun
 
 **Annahmen:** Die Mittel und der Bedarf sind Beträge in Cent. Die Wertungen ‚offenbar mutwillig oder aussichtslos‘ und das Absehenwürden einer Partei ohne Verfahrenshilfe sind Eingaben. Wer wirtschaftlich beteiligt ist, entscheidet der Aufrufer.
 
+## Mutationstest
+
+`tools/mutiere.py`: 9 Mutanten, 9 gültig, 7 getötet, 2 überlebt, 0 ungültig. Sätze ohne brechenden Mutanten (3 von 8): `unterhalt_nur_unterhaltspflichtige`, `abs2_natuerliche_person`, `abs4_beispiele`. Die beiden Überlebenden vertauschen die Argumente von `Wertung.oder` (`mutwilligNachSatz3`) und `Wertung.und` (`bewilligungAbs2`); beide sind kommutativ, die Mutanten sind gleichwertig. `verfahrenshilfeGilt` hatte keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (ein Zweig geändert) und von `abs4_beispiele` gebrochen.
+
 ## Nicht modelliert
 
 * @nicht-modelliert 10001699/p63/abs2/satz2: Der Text ist eine Anmerkung des RIS (‚Abs. 3 aufgehoben durch BGBl. Nr. 135/1983‘) ohne eigene Rechtsfolge.

@@ -60,6 +60,10 @@ Abfragen `ris.py judikatur "ZPO §66"` (Justiz, 19. Dezember 2026: 30 Treffer) u
 
 **Annahmen:** Die Zugehörigkeit der Angaben zu den Mängeln ist Eingabe (jede Angabe ist ein Wahrheitswert). Ein Bekenntnis ist ‚formgerecht‘, wenn es nicht älter als 28 Tage ist, alle drei Angaben enthält und das Formblatt verwendet. Wer das Bekenntnis abgibt (die Partei, der gesetzliche Vertreter, die wirtschaftlich Beteiligten), ist nicht dargestellt.
 
+## Mutationstest
+
+`tools/mutiere.py`: 16 Mutanten, 15 gültig, 15 getötet, 0 überlebt, 1 ungültig. Sätze ohne brechenden Mutanten (4 von 8): `belege_beispiele`, `frist_auch_ohne_urspruengliche_frist`, `ueberpruefung_beispiele`, `gebuehren_beispiele`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `belegePflicht`, `folgeVonMangel`, `ueberpruefung`, `hoeheFestzulegen` (Zweig Anwalt), `einwendungenImRekursverfahren`.
+
 ## Nicht modelliert
 
 * @nicht-modelliert 10001699/p66/abs2/satz3: Befugnis des Gerichts („kann“), die Partei zur Ergänzung des Bekenntnisses und zu weiteren Belegen aufzufordern; Ermessen ohne eigene Voraussetzung, die Frist ist ‚angemessen‘ und keine Rechenregel.

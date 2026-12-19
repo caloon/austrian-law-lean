@@ -62,6 +62,10 @@ Abfragen `ris.py judikatur "ZPO §125"`, `"ZPO §126"` und `"ZPO §222"` (Justiz
 
 **Annahmen:** Zeiten sind ganze Tage (`Tag`: Tageszahl, 0 ist der 1. Jänner 2000). Das Ende einer Frist ist der letzte Tag; die Tage der Hemmung zählen nicht mit. Das Fristende nach der Hemmung rückt nach dem Rahmen `Regel.zpo126`, wenn der Aufrufer ihn wählt. Die Verschiebung des Beginns durch einen Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3, § 73 Abs 2) steht in `Notfristen464`.
 
+## Mutationstest
+
+`tools/mutiere.py`: 114 Mutanten, 98 gültig, 93 getötet, 5 überlebt, 16 ungültig (nach Ergänzung der Sätze `hemmung222_grenzen`, `hemmung222_mehrere_zeitraeume`, `zeitraeume_beispiele` und `letzterTag_beispiele`, die im ersten Lauf 16 Überlebende töten). Die fünf Überlebenden sind gleichwertig: (1) `winter`: Monat 0 statt 1 gibt denselben Tag (`tagNr 2027 0 6 = tagNr 2027 1 6`, `Datum.toTag` behandelt Monat 0 wie Jänner); (2) und (3) `zeitraeume`: Ein anderer oder fehlender Sommer des Vorjahres ändert nichts, weil ein Zeitraum vor dem Jahr des Beginns weder den Beginn einschließt noch nach ihm anfängt; (4) `verlaengertUm`: `b < z.2` statt `b ≤ z.2` gibt am letzten Tag des Zeitraums ebenfalls `e` (der übrige Teil ist 0); (5) `b ≤ z.1` statt `b < z.1` in der zweiten Bedingung ändert nichts, weil bei `b = z.1` schon die erste greift. Sätze ohne brechenden Mutanten (4 von 25): `lauf126_unabhaengig_vom_freien_tag`, `lauf126_arten`, `endeNachAbs2_beispiele`, `endeNachAbs2_werktag`. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `behindertDurchFreienTag` (drei Zweige), `hemmungsende` (Anfangswert und Jahr), `endeNachAbs2` (Zweige `ja` und `nein`).
+
 ## Nicht modelliert
 
 * Die Länge anderer Fristen (§ 128 Abs 1: Verlängerung), die Tagsatzungsfristen der §§ 130 ff. und die Erstreckung der Tagsatzung selbst (§ 134, `TagsatzungErstreckung`).

@@ -60,6 +60,10 @@ Abfrage `ris.py judikatur "ZPO §321"` (Justiz, 19. Dezember 2026: 37 Treffer, d
 
 **Annahmen:** Die Tatsachen und Wertungen der Gründe sind Eingaben; ob Schande, Gefahr oder Nachteil vorliegen, entscheidet das Modell nicht. Als Rechtsfolge gilt: Besteht ein Grund, `besteht` das Recht; fehlen alle Gründe, ist es nach dem Wortlaut ‚nicht geregelt‘; steht kein Grund fest und ist ein Grund offen, `offen`.
 
+## Mutationstest
+
+`tools/mutiere.py`: 49 Mutanten, 44 gültig, 42 getötet, 2 überlebt, 5 ungültig (nach Ergänzung der Sätze `person321_beispiele` für alle Personen, `ohneGrund_felder` und `jeder_grund_fuer_sich`, die im ersten Lauf 23 Überlebende töten). Die beiden Überlebenden vertauschen in `gruende` die Argumente von `grundZ4a` und `grundZ6`; beide verknüpfen mit `&&`, das kommutativ ist; die Mutanten sind gleichwertig (daher `gruende` ohne Killer). Sätze ohne brechenden Mutanten (3 von 14): `z3_z4_wie_rao`, `abs2_naheverhaeltnis_beendet`, `abs2_naheverhaeltnis_im_gesamtergebnis` (die beiden letzten sagen, dass ein Parameter ohne Wirkung ist; kein Mutant des Werkzeugs setzt ihn ein). Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig oder eine Negation geändert) und von einem Satz des Moduls gebrochen: `grundZ3Z4` (`z3_z4_wie_rao`), `grundZ5`, `weigerungsrecht321` (Zweige `offen` und `besteht`).
+
 ## Nicht modelliert
 
 * Die Rechtmäßigkeit der Weigerung im Einzelfall, ihre Angabe und die Entscheidung darüber (§§ 323 bis 326): siehe `ZeugnisVerweigerung320`.

@@ -49,6 +49,10 @@ Abfragen `ris.py judikatur "ZPO §248"` (6 Rechtssätze, gelesen) und `"ZPO §46
 
 **Annahmen:** Die Frist beginnt am Zustellungstag und zählt ihn nicht mit (RS0036530). Die Zustellungstage der Parteien sind Eingaben (kein Postlauf). Als Rahmen der Verschiebung eines Endes auf einem freien Tag dient `Regel.zpo126` in den Beispielen, der Aufrufer wählt die Regel (Issue #1176). Die Verschiebung des Beginns der Einspruchsfrist durch einen Verfahrenshilfeantrag (§ 73 Abs 2) ist nicht eingerechnet.
 
+## Mutationstest
+
+`tools/mutiere.py`: 59 Mutanten, 33 gültig, 32 getötet, 1 überlebt, 26 ungültig (nach Ergänzung der Sätze `berufung464_zweige`, `beginn464_zweige`, `ende_nach_antrag464_beispiel` und `neuerlicherAntrag464_hemmung`, die im ersten Lauf 15 Überlebende töten; `einspruchsfristRechnerisch` hat keinen unerreichbaren Standardwert mehr). Der Überlebende negiert ‚bescheidDurchGericht‘ in `berufungsfristBeginnNachNeuerlichemAntrag`; das ist gleichwertig, weil die Regel nur für `gestelltAbgewiesen` gilt und dort das Merkmal nicht gelesen wird. Sätze ohne brechenden Mutanten (2 von 13): `einspruch248_verlaengerung_unerheblich`, `berufung464_verlaengerung_unerheblich` (Parameter ohne Wirkung). Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `rechtzeitigAls`, `einspruchsfristEnde`.
+
 ## Nicht modelliert
 
 * Der Inhalt des Einspruchs (§ 248 Abs 1 Satz 2) und die Wirkung eines leeren Einspruchs: siehe `Zahlungsbefehl244`.
@@ -142,7 +146,7 @@ inductive Urteilsart where
 /-- Beginn der Berufungsfrist nach Abs 2 und 3: Ohne Antrag auf Beigebung eines Rechtsanwalts die Zustellung der Ausfertigung (`none`, wenn sie
     noch nicht zugestellt ist). Ein rechtzeitiger Antrag (bis zum Ende der Frist, Satz 1 „innerhalb dieser Frist“) verschiebt den Beginn: bei
     Beigebung auf die spätere der Zustellungen von Bescheid und Urteilsausfertigung an den Rechtsanwalt, wenn das Gericht den Bescheid zugestellt hat
-    (`bescheidDurchGericht`), bei Abweisung auf die Rechtskraft des abweisenden Beschlusses (Satz 2); ein verspäteter Antrag ändert nichts; ist über
+    (‚bescheidDurchGericht‘), bei Abweisung auf die Rechtskraft des abweisenden Beschlusses (Satz 2); ein verspäteter Antrag ändert nichts; ist über
     einen rechtzeitigen Antrag noch nicht entschieden oder die Rechtzeitigkeit offen, steht der Beginn nicht fest (`none`).
     * @key p464/abs2
     * @key p464/abs3/satz1
@@ -321,6 +325,13 @@ theorem beginn464_zweige :
     berufungsfristBeginn464 kalender2026 .art5 .sonstige false (some (tagNr 2026 3 6))
       (.gestelltBeigegeben (tagNr 2026 4 4) (tagNr 2026 4 10) (tagNr 2026 4 11)) true = none ∧
     berufungsfristBeginn464 kalender2026 .art5 .sonstige false (some (tagNr 2026 3 6)) (.gestelltAbgewiesen (tagNr 2026 4 4) (tagNr 2026 4 10)) true = none := by
+  decide
+
+/-- Das Ende nach einem Antrag folgt dem Beginn, den die Hemmung bestimmt: Antrag am 10. August 2026 (bei Zustellung am 1. Juli noch rechtzeitig,
+    die Hemmung verlängert bis 1. September), Abweisung rechtskräftig am 25. August: Beginn am 25. August, Ende 22. September 2026. -/
+theorem ende_nach_antrag464_beispiel :
+    berufungsfristEndeNachAntrag464 kalender2026 .zpo126 .sonstige false (some (tagNr 2026 7 1))
+      (.gestelltAbgewiesen (tagNr 2026 8 10) (tagNr 2026 8 25)) true = some (.am (tagNr 2026 9 22)) := by
   decide
 
 theorem neuerlicherAntrag464_hemmung :
