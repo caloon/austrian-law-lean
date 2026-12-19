@@ -343,3 +343,7 @@ Nicht geändert (Befunde 10 und 12 des Reviews): `ZPO/Urteilsfaellung412` (die W
 **Prüfung nach dem Fix:** `python3 tools/hinweise.py --nur-fehler`: 0 Fehler (6 090 Rechtssatz-Zitate geprüft, vorher 6 067); `python3 verify/zitate_gate.py`: 1 581
 Fehlzitate in 445 Dateien (Bestand 1 599, `verify/zitate_bestand.json` gesenkt); `python3 verify/test_rechtsprechung.py`: 66 Tests OK; `python3 verify/test_hinweise.py`: OK
 (mit neuem Test für `[sic]` und `[…]`-Einfügungen); `python3 tools/module_erzeugen.py --pruefen`: OK; `lake build --wfail` der 52 geänderten Module: erfolgreich, 0 Warnungen.
+
+## Gate (19. Dezember 2026)
+
+Volles Gate auf dem Stand nach dem Review-Fix (6343d38d, mit main vor dem Merge von GmbHG Paket 1): alle Spalten grün. Danach main mit GmbHG Paket 1 konfliktfrei hineingemergt; die GmbHG-Module sind dabei unverändert wie auf main, `module_erzeugen --pruefen`, `zitate_gate`, `hinweise --nur-fehler` (0 Fehler, 6 250 Zitate geprüft), `kernlogik` und `lake build --wfail` der zusammengeführten GmbHG-Module grün.
