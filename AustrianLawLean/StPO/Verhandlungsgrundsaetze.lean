@@ -39,14 +39,14 @@ Gelesen und nicht übernommen, weil sie zur früheren Fassung vor dem Strafproze
 
 * **OGH RS0128658** (`ECLI:AT:OGH0002:2013:RS0128658`): »Dass das Ermittlungsverfahren nach § 12 Abs 1 zweiter Satz StPO „nicht öffentlich“ ist, bedeutet keineswegs, dass es „geheim“ abzulaufen hätte.« Nicht öffentlich ist keine Geheimhaltung; die Information durch Medienstellen der Justiz bleibt möglich. Das Modell rechnet nur die Öffentlichkeit der Verhandlung (`oeffentlichkeit`).
 * **OLG Linz RL0000199** (`ECLI:AT:OLG0459:2019:RL0000199`, Gericht zweiter Instanz, nicht OGH): »Die Veröffentlichung des Vor- und Familiennamens des in Untersuchungshaft angehaltenen Beschuldigten ist in §169 Abs 1a StPO nicht vorgesehen.« Eine entsprechende Anordnung der Staatsanwaltschaft verletze nach dem Rechtssatz das subjektive Recht auf nichtöffentliche Führung des Ermittlungsverfahrens (§§ 12 Abs 1 zweiter Satz, 169 Abs 1a StPO). Nicht modelliert (Haft und Öffentlichkeitsfahndung stehen in `StPO.Haft`).
-* **OGH RS0132076** (`ECLI:AT:OGH0002:2018:RS0132076`): »Der Zweifelsgrundsatz gilt auch hinsichtlich der Feststellung für die Strafbemessung maßgebender entscheidender Tatsachen.« Das Modell setzt Milderungsgründe als begünstigende Tatsachen an (`feststellungImZweifel`, Satz `milderungsgrund_im_zweifel_angenommen`).
+* **OGH RS0132076** (`ECLI:AT:OGH0002:2018:RS0132076`): »Der Zweifelsgrundsatz gilt auch hinsichtlich der Feststellung für die Strafbemessung maßgebender entscheidender Tatsachen.« Das Modell setzt Milderungsgründe als begünstigende Tatsachen an (`feststellungImZweifel` mit `Wirkung.beguenstigend`, Satz `zweifel_beguenstigend`).
 * **OGH RS0131758** (`ECLI:AT:OGH0002:2017:RS0131758`): »Ist die Tatzeit im rechtlich relevanten Umfang (vgl RIS-Justiz RS0098557 [insbesondere T10, T11; T14; T16]) nicht exakt feststellbar, ist auf der Feststellungsebene der Tatzeitraum einzugrenzen und der Entscheidung sodann jener Zeitpunkt zugrunde zu legen, der für den Angeklagten in concreto am günstigsten ist.« Nicht modelliert (die Tatzeit ist eine Datumsfrage mit eigenem Verfahrensstand).
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Öffentlich‘ in § 12 Abs 1 Satz 1 und die Ausschlussgründe:** Der Satz sagt, die Verhandlungen im Haupt- und Rechtsmittelverfahren würden mündlich und öffentlich durchgeführt, und nennt keine Ausschlussgründe; die Ausschließung der Öffentlichkeit steht in anderen Vorschriften (nicht Teil dieses Pakets). Das Modell rechnet den Grundsatz; ob im Einzelfall die Öffentlichkeit ausgeschlossen ist, ist eine Eingabe (`oeffentlichkeit`).
+* **‚Öffentlich‘ in § 12 Abs 1 Satz 1 und die Ausschlussgründe:** Der Satz sagt, die Verhandlungen im Haupt- und Rechtsmittelverfahren würden mündlich und öffentlich durchgeführt, und nennt keine Ausschlussgründe; die Ausschließung der Öffentlichkeit steht in anderen Vorschriften (nicht Teil dieses Pakets). Das Modell rechnet nur den Grundsatz je Abschnitt (`oeffentlichkeit`); ein Ausschluss im Einzelfall ist nicht modelliert und wird nicht als Eingabe geführt.
 * **‚Soweit … unmittelbar aufgenommen werden kann‘ (§ 13 Abs 3 Satz 1):** Der Text knüpft das Verbot der Ersetzung an die Möglichkeit der unmittelbaren Aufnahme; wann sie möglich ist, entscheidet sich nach den Vorschriften der Beweisaufnahme (nicht Teil dieses Pakets) und ist hier Eingabe.
 * **‚in absehbarer Zeit‘ (§ 15 Satz 2):** Der Text nennt keine Dauer; ob mit der Entscheidung in absehbarer Zeit zu rechnen ist, ist eine Wertung (`vorfrage`).
 
@@ -54,16 +54,16 @@ Gelesen und nicht übernommen, weil sie zur früheren Fassung vor dem Strafproze
 
 * **Öffentlichkeit (`oeffentlichkeit_je_abschnitt`):** Haupt- und Rechtsmittelverfahren sind Verhandlungen öffentlich, das Ermittlungsverfahren nicht öffentlich.
 * **Beweisaufnahme (`urteilsgrundlage_notwendig`, `ermittlungsbeweis_beispiele`, `unmittelbarkeit_ersetzung`):** Beweise im Ermittlungsverfahren sind aufzunehmen, wenn sie für die Anklage unerlässlich oder in der Hauptverhandlung voraussichtlich nicht möglich sind; ein unmittelbarer Beweis darf, soweit er aufnehmbar ist, nicht ersetzt werden.
-* **Zweifel (`zweifel_belastend`, `zweifel_beguenstigend`, `milderungsgrund_im_zweifel_angenommen`):** Im Zweifel gilt eine belastende Tatsache als nicht erwiesen, eine begünstigende als erwiesen.
+* **Zweifel (`zweifel_belastend`, `zweifel_beguenstigend`):** Im Zweifel gilt eine belastende Tatsache als nicht erwiesen, eine begünstigende als erwiesen.
 * **Vorfragen (`vorfrage_beispiele`, `vorfrage_bindung_schlaegt_offen`):** Eine rechtsgestaltende Entscheidung bindet; sonst wird selbständig beurteilt, und das Abwarten hängt an der absehbaren Entscheidung.
 
 **Annahmen:** Die Zweifelsregel gilt je Tatsache; ob eine Tatsache belastend oder begünstigend wirkt, ist Eingabe. Eine Entscheidung ist ‚rechtsgestaltend‘, wenn sie die Rechtslage ändert (Eingabe).
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01b/`): 21 Mutanten, 21 gültig, 21 getötet, 0 überlebt, 0 ungültig.
+`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01x/`, Stand nach dem Fix vom 19. Dezember 2026): 21 Mutanten, 21 gültig, 21 getötet, 0 überlebt, 0 ungültig.
 
-Satz ohne brechenden Mutanten: `ueberzeugung_unabhaengig_von_wirkung` (Unabhängigkeitssatz; der Handmutant, der die Überzeugung von der Wirkung abhängig macht, wird von `ueberzeugung_ergebnis` getötet).
+Satz ohne brechenden Mutanten: `ueberzeugung_unabhaengig_von_wirkung` (Unabhängigkeitssatz; die Wirkung ist ein Parameter, der im Zweifelsfall wirkt; der Handmutant, der die Überzeugung von der Wirkung abhängig macht, wird von `ueberzeugung_ergebnis` getötet). Der Duplikatsatz ‚milderungsgrund_im_zweifel_angenommen‘ ist gestrichen.
 
 ## Nicht modelliert
 
@@ -80,6 +80,7 @@ namespace AustrianLawLean.StPO.Verhandlungsgrundsaetze
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 12: Mündlichkeit und Öffentlichkeit -/
 
@@ -197,13 +198,11 @@ def feststellungImZweifel (w : Wirkung) (u : Ueberzeugung) : Feststellung :=
 /-- Im Zweifel gilt eine belastende Tatsache als nicht erwiesen. -/
 theorem zweifel_belastend : feststellungImZweifel .belastend .zweifel = .nichtErwiesen := rfl
 
-/-- Im Zweifel gilt eine begünstigende Tatsache als erwiesen. -/
-theorem zweifel_beguenstigend : feststellungImZweifel .beguenstigend .zweifel = .erwiesen := rfl
-
-/-- RS0132076: Der Zweifelsgrundsatz gilt auch für Tatsachen der Strafbemessung; kann das Gericht nicht feststellen, ob alle Merkmale eines Milderungsgrundes
-    erfüllt sind, geht es von ihnen aus (ein Milderungsgrund ist eine begünstigende Tatsache).
+/-- Im Zweifel gilt eine begünstigende Tatsache als erwiesen (entfaltet die Definition). Nach RS0132076 gilt der Zweifelsgrundsatz auch für Tatsachen der
+    Strafbemessung; ein Milderungsgrund ist eine begünstigende Tatsache, ob alle seine Merkmale erfüllt sind, wird im Zweifel angenommen. Das Modell hat dafür
+    keinen eigenen Satz: Der Milderungsgrund ist ein Anwendungsfall von `Wirkung.beguenstigend`.
     * Rechtsprechung zu § 14; geht über den Wortlaut („Tatsachen“, ‚Angeklagten oder sonst in seinen Rechten Betroffenen‘) nur durch die Anwendung auf die Strafbemessung hinaus. -/
-theorem milderungsgrund_im_zweifel_angenommen : feststellungImZweifel .beguenstigend .zweifel = .erwiesen := rfl
+theorem zweifel_beguenstigend : feststellungImZweifel .beguenstigend .zweifel = .erwiesen := rfl
 
 /-- Steht die Überzeugung fest, entscheidet sie: Wer von der Tatsache überzeugt ist, hält sie für erwiesen, wer vom Gegenteil überzeugt ist, nicht. -/
 theorem ueberzeugung_ergebnis (w : Wirkung) :
@@ -234,7 +233,7 @@ structure Vorgehen where
     * @key p15/t1/satz3 -/
 def vorfrage (rechtsgestaltendeEntscheidungLiegtVor : Bool) (entscheidungInAbsehbarerZeit : Wertung) : Vorgehen :=
   { bindung := if rechtsgestaltendeEntscheidungLiegtVor then .besteht else .nichtGeregelt
-    abwarten := Ausgang.vonWertungAusloesend entscheidungInAbsehbarerZeit }
+    abwarten := vonWertungAusloesend entscheidungInAbsehbarerZeit }
 
 /-- Beispiele zu § 15: gebunden, abwarten möglich, abwarten ausgeschlossen, offen. -/
 theorem vorfrage_beispiele :

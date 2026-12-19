@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
 # Stellen, Verfahrensabschnitte und Verfahrensschritte der StPO (gemeinsame Typen, keine Norm)
@@ -9,8 +10,13 @@ Dieses Modul gibt den Verfahrensregeln der StPO ihre Bausteine: wer handelt (`St
 diesen Typen, nie mit Zeichenketten; spätere Ablauf-Diagramme (wie bei der ZPO) können an `Stelle` und `Verfahrensschritt` anknüpfen.
 Das Modul enthält keine Norm und beansprucht keine Stelle des Gesetzes.
 
-Der Ergebnistyp `Ausgang` ist der der ZPO-Module (besteht, ausgeschlossen, nicht geregelt, offen), hier für die StPO neu: Schweigt der
-Text zu einem Fall, ist das Ergebnis `nichtGeregelt`, nie ‚ausgeschlossen‘ und nie ‚besteht‘.
+Der Ergebnistyp ist `ZPO.Prozessfaehigkeit.Ausgang` (besteht, ausgeschlossen, nicht geregelt, offen), derselbe wie in den ZPO- und GmbHG-Modulen; die StPO
+definiert keinen eigenen. Schweigt der Text zu einem Fall, ist das Ergebnis ‚nicht geregelt‘, nie ‚ausgeschlossen‘ und nie ‚besteht‘. Die drei Bausteine
+`vonWertungAusloesend`, `vonWertungNotwendig` und `vonWertungHinreichend` übersetzen eine `Wertung` in diesen Ausgang.
+
+Abgrenzung zu `StPO.Beendigung`: Dort bezeichnen `Beendigung.Ausgang` den Ausgang des Ermittlungsverfahrens (Einstellung, Diversion, Weiterverfolgung) und
+`Beendigung.Gericht` den Spruchkörper des Landesgerichts oder das Bezirksgericht (für Rechtsmittelfristen); beide sind andere Begriffe als `Gerichtsstufe` und
+`Verfahrensschritt` hier. Die Brücke steht in `StPO.Staatsanwaltschaft` (`beendigungsSchritt`, `gerichtsstufeVon`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -19,6 +25,7 @@ namespace AustrianLawLean.StPO.Verfahrensstellen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- Die Stellen, die im Strafverfahren handeln oder zuständig sind. -/
 inductive Stelle where
@@ -45,10 +52,13 @@ inductive Gerichtsstufe where
   | bezirksgericht
   | landesgericht
   | oberlandesgericht
-  | oberstergerichtshof
+  | obersterGerichtshof
   deriving DecidableEq, Repr
 
-/-- Die Schritte, für die die Module der §§ 1 bis 28a eine Zuständigkeit oder Pflicht rechnen. -/
+/-- Die Schritte, für die die Module der §§ 1 bis 28a eine Zuständigkeit oder Pflicht rechnen: Leitung und Anklage, Rücktritt und Einstellung (§ 20),
+    Rechtshilfe, Aufsicht, Beteiligung und Übernahme (§§ 20, 21), die dringenden Anordnungen und die Abtretung (§ 25a). Die Schritte der Abnahme,
+    des An-sich-Ziehens und der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes sind eigene Funktionen der Module `StPO.Wirtschaftsstaatsanwaltschaft`,
+    `StPO.ZustaendigkeitStaatsanwaltschaft` und `StPO.Wahrung`, keine Schritte dieses Typs. -/
 inductive Verfahrensschritt where
   | ermittlungsverfahrenLeiten
   | anklageErheben
@@ -60,41 +70,25 @@ inductive Verfahrensschritt where
   | aufgabenUebernehmen
   | dringendeAnordnungenTreffen
   | abtreten
-  | anzeigeWeiterleiten
-  | verfahrenAbnehmenUndUebertragen
-  | verfahrenAnSichZiehen
-  | nichtigkeitsbeschwerdeWahrungGesetzes
   deriving DecidableEq, Repr
-
-/-- Der Ergebnistyp der Zuständigkeits- und Pflichtprüfungen: Der Text ordnet die Rechtsfolge an (`besteht`), schließt sie aus
-    (`ausgeschlossen`), regelt den Fall nicht (`nichtGeregelt`, kein Umkehrschluss) oder hängt von einer offenen Wertung ab (`offen`). -/
-inductive Ausgang where
-  | besteht
-  | ausgeschlossen
-  | nichtGeregelt
-  | offen
-  deriving DecidableEq, Repr
-
-/-- `Ausgang` als flacher Ergebnistyp mit dem Offen-Ausgang `Ausgang.offen`. -/
-instance : Verfeinerbar Ausgang := Verfeinerbar.flach Ausgang.offen
 
 /-- Eine Wertung, die eine Rechtsfolge **voraussetzt und auslöst** (Befugnis, Pflicht): `ja` ist `besteht`, `nein` ist `ausgeschlossen`,
     `offen` ist `offen`. -/
-def Ausgang.vonWertungAusloesend : Wertung → Ausgang
+def vonWertungAusloesend : Wertung → Ausgang
   | .ja => .besteht
   | .nein => .ausgeschlossen
   | .offen => .offen
 
 /-- Eine Wertung als **notwendige** Bedingung („nur wenn“, „soweit“): `nein` ist `ausgeschlossen`, `ja` und `offen` entscheiden allein nichts
     (`nichtGeregelt` bzw. `offen`). -/
-def Ausgang.vonWertungNotwendig : Wertung → Ausgang
+def vonWertungNotwendig : Wertung → Ausgang
   | .ja => .nichtGeregelt
   | .nein => .ausgeschlossen
   | .offen => .offen
 
 /-- Eine Wertung als **hinreichende** Voraussetzung einer Pflicht oder Befugnis: `ja` ist `besteht`, `nein` entscheidet nichts (`nichtGeregelt`, kein
     Umkehrschluss), `offen` ist `offen`. -/
-def Ausgang.vonWertungHinreichend : Wertung → Ausgang
+def vonWertungHinreichend : Wertung → Ausgang
   | .ja => .besteht
   | .nein => .nichtGeregelt
   | .offen => .offen

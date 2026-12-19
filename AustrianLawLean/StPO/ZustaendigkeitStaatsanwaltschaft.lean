@@ -52,7 +52,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph 
 Gelesen und nicht übernommen, weil sie das Verfahren vor dem Hauptverfahren nicht berühren, zur früheren Fassung ergingen oder keine Rechenregel enthalten: § 25 RS0109116 (gewöhnlicher Aufenthalt nach dem Jugendgerichtsgesetz), RS0046711 (Wohnsitz im Zivilrecht), RS0096338 (verdeckte Fahndung), RS0089787, RS0119618, RS0105613, RS0096289 (Lockspitzel und Tatprovokation), RS0116456 (Verstöße gegen § 25 bewirken kein Verfolgungshindernis) und RS0096341 (kein Nichtigkeitsgrund; beide sagen, dass eine Rechtsfolge fehlt); § 26 RS0096370, RS0118122, RS0096367, RS0111322, RS0110276, RS0096234, RS0096363, RS0053084, RS0096376 (Delegierung und Rechtshilfe nach früherem Recht, Amtshilfe und Kosten); § 27 RS0133815 und RS0131855 (Trennung und Verbindung der Hauptverfahren nach Konnexität gemäß § 37, nicht Teil dieses Pakets), RS0096408, RS0073006, RS0049841, RS0096397, RS0092615, RS0096402 (frühere Fassung oder andere Gegenstände).
 
 * **OGH RS0130107** (`ECLI:AT:OGH0002:2015:RS0130107`): »Erstreckt sich die den gesetzlichen Tatbestand erfüllende Verhaltensweise über mehrere Orte, gibt jener den Ausschlag, an dem die die deliktische Handlung beendende Tätigkeit, also idR die letzte Ausführungshandlung, stattgefunden hat.« (`ausfuehrungsort`). Der Rechtssatz stammt aus Zuständigkeitsentscheidungen nach der Strafprozessordnung und wird hier für den Ausführungsort des § 25 Abs 1 verwendet.
-* **OGH RS0123445** (`ECLI:AT:OGH0002:2008:RS0123445`): »Nur wenn beide Verfahren sich entweder im Stadium des Ermittlungs- oder des Hauptverfahrens befinden, kommt eine Abtretung des einen zur Verbindung mit dem anderen in Frage.« Im Ermittlungsverfahren entscheidet bei verschiedenen Oberstaatsanwaltschaften die Generalprokuratur (§ 28), im Hauptverfahren das gemeinsam übergeordnete Gericht (`abtretungZurVerbindung`, `konfliktEntscheider`).
+* **OGH RS0123445** (`ECLI:AT:OGH0002:2008:RS0123445`): »Nur wenn beide Verfahren sich entweder im Stadium des Ermittlungs- oder des Hauptverfahrens befinden, kommt eine Abtretung des einen zur Verbindung mit dem anderen in Frage.« Im Ermittlungsverfahren entscheidet bei verschiedenen Oberstaatsanwaltschaften die Generalprokuratur (§ 28), im Hauptverfahren das gemeinsam übergeordnete Gericht (§ 38 letzter Satz), der Oberste Gerichtshof bei Gerichten in verschiedenen Oberlandesgerichtssprengeln (`abtretungZurVerbindung`, `konfliktEntscheider`).
 * **OGH RS0132990** (`ECLI:AT:OGH0002:2020:RS0132990`): Die Abtretung an eine andere Staatsanwaltschaft hat keine Auswirkung auf die Zuständigkeit des Gerichts, über im Zeitpunkt der Abtretung offene Anträge, Einsprüche und Beschwerden zu entscheiden (§ 36 Abs 2); das gilt analog bei der Entscheidung eines Zuständigkeitskonflikts, nicht aber bei der Delegierung nach § 28 Satz 1, die auf die gerichtliche Zuständigkeit durchschlägt (`gerichtBleibtFuerOffeneAntraege`).
 * **OGH RS0130189** (`ECLI:AT:OGH0002:2015:RS0130189`): Führt die Entscheidung eines Zuständigkeitskonflikts durch eine staatsanwaltschaftliche Behörde zu einem Wechsel der Zuständigkeit, ist § 36 Abs 2 analog anzuwenden; das vorher zuständige Gericht entscheidet offene Anträge (`gerichtBleibtFuerOffeneAntraege`).
 
@@ -62,6 +62,7 @@ Gelesen und nicht übernommen, weil sie das Verfahren vor dem Hauptverfahren nic
 
 * **‚Wohnsitz oder Aufenthalt‘ im Ausland (§ 25 Abs 2):** Der Text sagt nicht, ob ein Wohnsitz oder Aufenthalt im Ausland ‚ein solcher Ort‘ ist. Das Modell liest ‚fehlt es an einem solchen Ort‘ so, dass nur ein Ort im Sprengel einer Staatsanwaltschaft zählt, und geht bei Wohnsitz im Ausland zum Betretungsort (`ortNachAbs2`).
 * **Der Erfolgsort bei nicht feststellbarem Ausführungsort (§ 25 Abs 1 Satz 2):** Der Text nennt den Erfolgsort nur für den Fall, dass der Ausführungsort im Ausland liegt oder nicht festgestellt werden kann; ein im Ausland liegender Erfolgsort begründet keine Zuständigkeit (`ortNachAbs1`).
+* **Rangfolge der Kriterien (§ 26 Abs 2 Satz 1 und 2):** Der Text nennt vier Kriterien (besondere Vorschriften, Gericht höherer Ordnung, unmittelbarer Täter, Zuvorkommen), sagt aber nicht ausdrücklich, dass die besondere Vorschrift auch der höheren Ordnung vorgeht. Das Modell liest Satz 1 vor Satz 2 und ‚des Weiteren‘, ‚im Übrigen‘ und ‚wenn jedoch keiner dieser Fälle vorliegt‘ als Rangfolge; eine andere Lesart (Satz 1 als bloßen Hinweis) ist denkbar. Der Satz `rangfolge_lesart_beispiel` zeigt die Lesart, `rangfolge_zustaendigkeit` die Rangfolge für alle Eingaben (`massgeblichesKriterium`).
 * **Gemeinsame Führung und Trennung (§§ 26, 27):** Der Text sagt nicht, ob die Anordnung der Trennung die Pflicht zur gemeinsamen Führung beendet. Das Modell lässt die Pflicht des § 26 Abs 1 dann nicht mehr bestehen (`gemeinsamFuehren`).
 * **‚kann auch dann vorliegen‘ (§ 28 Abs 1 Satz 2):** Der Text nennt Fallgruppen, in denen ein wichtiger Grund vorliegen kann, aber nicht muss. Das Modell macht aus einem verneinten Grund bei einer solchen Fallgruppe einen offenen (`wichtigerGrund28`).
 * **‚kommt diese Befugnis der Generalprokuratur zu‘ (§ 28 Abs 1 Satz 3):** Das Modell liest es so, dass die Oberstaatsanwaltschaft die Befugnis bei verschiedenen Oberstaatsanwaltschaften nicht hat (ausgeschlossen); der Text sagt es nicht ausdrücklich.
@@ -71,16 +72,16 @@ Gelesen und nicht übernommen, weil sie das Verfahren vor dem Hauptverfahren nic
 
 * **Ermittlungszuständigkeit (`ausfuehrungsort_geht_vor`, `erfolgsort_bei_ausland_oder_unbekannt`, `wohnsitz_vor_betretung`, `zuvorkommen_vorlaeufig`, `generalprokuratur_bestimmt`):** Ausführungsort vor Erfolgsort vor Wohnsitz oder Aufenthalt vor Betretungsort vor Zuvorkommen; ergibt sich nichts, bestimmt die Generalprokuratur.
 * **Unzuständigkeit (`unzustaendig_reihenfolge`, `weiterleitung_unzustaendig`):** Erst die keinen Aufschub duldenden Anordnungen, dann die Abtretung.
-* **Zusammenhang (`zusammenhang_beispiele`, `rangfolge_zustaendigkeit_beispiele`):** Gemeinsame Führung bei mehreren Taten oder Beteiligten oder engem Zusammenhang; für die Zuständigkeit gilt die Rangfolge besondere Vorschrift, höhere Ordnung, unmittelbarer Täter, Zuvorkommen.
+* **Zusammenhang (`zusammenhang_beispiele`, `rangfolge_zustaendigkeit`, `rangfolge_lesart_beispiel`):** Gemeinsame Führung bei mehreren Taten oder Beteiligten oder engem Zusammenhang; für die Zuständigkeit gilt die Rangfolge besondere Vorschrift, höhere Ordnung, unmittelbarer Täter, Zuvorkommen.
 * **Delegierung (`abnahme_28_beispiele`, `entscheidende_stelle_beispiele`, `abtretung_zur_verbindung_beispiele`, `gericht_bleibt_beispiele`):** Die Oberstaatsanwaltschaft entscheidet im eigenen Sprengel, die Generalprokuratur bei verschiedenen Oberstaatsanwaltschaften und bei Beteiligung der WKStA.
 
 **Annahmen:** Die Zuständigkeit wird durch die Nummer des Sprengels der Staatsanwaltschaft dargestellt; die Landesgrenzen und Sprengeleinteilung sind nicht modelliert.
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01c/`, nach allen Zusatzsätzen): 97 Mutanten, 85 gültig, 79 getötet, 6 überlebt, 12 ungültig. Alle sechs Überlebenden sind gleichwertig: Operandentausch in der kommutativen `Wertung.oder` und `Wertung.und` (`weiterleitungAnzeigeEu`, zweimal `gemeinsamFuehren`) und Argumenttausch in der symmetrischen `entscheidendeStelle` (`abnahmeUndUebertragung`, `entscheidetKonflikt`, `konfliktEntscheider`); der Satz `entscheidende_stelle_symmetrisch` hält die Symmetrie fest.
+`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01x/`, Stand nach dem Fix vom 19. Dezember 2026): 96 Mutanten, 82 gültig, 76 getötet, 6 überlebt, 14 ungültig. Alle sechs Überlebenden sind gleichwertig: Operandentausch in der kommutativen `Wertung.oder` und `Wertung.und` (`weiterleitungAnzeigeEu`, zweimal `gemeinsamFuehren`) und Argumenttausch in der symmetrischen `entscheidendeStelle` (`abnahmeUndUebertragung`, `entscheidetKonflikt`, `konfliktEntscheider`); der Satz `entscheidende_stelle_symmetrisch` hält die Symmetrie fest.
 
-Sätze ohne brechenden Mutanten im Werkzeuglauf (4 von 23): `trennung_antrag_und_grund_egal`, `trennung_recht_verweist_auf_27`, `abnahme_anlass_egal`, `gericht_bleibt_beispiele`. Definitionen ohne gültigen Werkzeug-Mutanten: `trennungAnordnen`, `gerichtBleibtFuerOffeneAntraege`. Dafür sieben Handmutanten (`trennungAnordnen` ohne die WKStA, mit allen anderen Stellen und mit wirksamem Antrag oder Grund, beide Zweige von `gerichtBleibtFuerOffeneAntraege`, `abnahmeUndUebertragung` mit wirksamem Anlass), alle gültig und getötet, durch genau diese Sätze.
+Sätze ohne brechenden Mutanten im Werkzeuglauf (2 von 28): `trennung_recht_verweist_auf_27`, `gericht_bleibt_beispiele`. Definitionen ohne gültigen Werkzeug-Mutanten: `trennungAnordnen`, `gerichtBleibtFuerOffeneAntraege`. Dafür vier Handmutanten (`trennungAnordnen` ohne die WKStA und mit allen anderen Stellen, beide Zweige von `gerichtBleibtFuerOffeneAntraege`), alle gültig und getötet, durch genau diese Sätze. Die Sätze über Antrag, Grund und Anlass (‚trennung_antrag_und_grund_egal‘, ‚abnahme_anlass_egal‘) gibt es nicht mehr; die Parameter sind gestrichen.
 
 ## Nicht modelliert
 
@@ -91,12 +92,13 @@ Sätze ohne brechenden Mutanten im Werkzeuglauf (4 von 23): `trennung_antrag_und
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25 bis 28a StPO, OGH RS0130107, RS0123445, RS0132990 | `ausfuehrungsort_geht_vor`, `wohnsitz_vor_betretung`, `zuvorkommen_vorlaeufig`, `rangfolge_zustaendigkeit_beispiele`, `abnahme_28_beispiele`
+-- Modultabelle: §§ 25 bis 28a StPO, OGH RS0130107, RS0123445, RS0132990 | `ausfuehrungsort_geht_vor`, `wohnsitz_vor_betretung`, `zuvorkommen_vorlaeufig`, `rangfolge_zustaendigkeit`, `abnahme_28_beispiele`
 
 namespace AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- Ergebnis ‚besteht‘ bei erfüllter Voraussetzung, sonst ‚nicht geregelt‘. -/
 def hinreichend (b : Bool) : Ausgang := if b then .besteht else .nichtGeregelt
@@ -187,32 +189,68 @@ def ermittlungszustaendigkeit (a : Anknuepfung) (inlaendischeGerichtsbarkeit : B
       | some z => if inlaendischeGerichtsbarkeit then ⟨some z, .zuvorkommen, true⟩ else ⟨none, .generalprokuratur, false⟩
       | none => ⟨none, .generalprokuratur, false⟩
 
-/-- Der Ausführungsort geht dem Erfolgsort vor. -/
-theorem ausfuehrungsort_geht_vor :
+/-- Der Ausführungsort geht jedem anderen Anknüpfungsort vor: Liegt er im Sprengel einer Staatsanwaltschaft, ist sie zuständig, gleich wie die übrigen Orte liegen
+    und ob die Gerichtsbarkeit oder ein Zuvorkommen vorliegt. -/
+theorem ausfuehrungsort_geht_vor (a : Anknuepfung) (s : Nat) (g : Bool) (z : Option Nat) (h : a.ausfuehrungsort = .imSprengel s) :
+    ermittlungszustaendigkeit a g z = ⟨some s, .ausfuehrungsort, false⟩ := by
+  simp [ermittlungszustaendigkeit, ortNachAbs1, h]
+
+/-- Beispiel zum Vorrang des Ausführungsorts. -/
+theorem ausfuehrungsort_geht_vor_beispiel :
     ermittlungszustaendigkeit ⟨.imSprengel 1, .imSprengel 2, .imSprengel 3, .imSprengel 4⟩ true (some 5) = ⟨some 1, .ausfuehrungsort, false⟩ := by
   decide
 
-/-- Liegt der Ausführungsort im Ausland oder ist er nicht feststellbar, entscheidet der Erfolgsort; liegt auch der im Ausland, geht es weiter. -/
-theorem erfolgsort_bei_ausland_oder_unbekannt :
+/-- Liegt der Ausführungsort im Ausland oder ist er nicht feststellbar und liegt der Erfolgsort im Sprengel, entscheidet der Erfolgsort. -/
+theorem erfolgsort_bei_ausland_oder_unbekannt (a : Anknuepfung) (s : Nat) (g : Bool) (z : Option Nat)
+    (h : a.ausfuehrungsort = .imAusland ∨ a.ausfuehrungsort = .nichtFeststellbar) (he : a.erfolgsort = .imSprengel s) :
+    ermittlungszustaendigkeit a g z = ⟨some s, .erfolgsort, false⟩ := by
+  rcases h with h | h <;> simp [ermittlungszustaendigkeit, ortNachAbs1, h, he]
+
+/-- Beispiele: Ausführungsort im Ausland oder nicht feststellbar, Erfolgsort im Sprengel; liegt auch der Erfolgsort im Ausland, geht es weiter. -/
+theorem erfolgsort_beispiele :
     ermittlungszustaendigkeit ⟨.imAusland, .imSprengel 2, .imSprengel 3, .imSprengel 4⟩ true none = ⟨some 2, .erfolgsort, false⟩ ∧
     ermittlungszustaendigkeit ⟨.nichtFeststellbar, .imSprengel 2, .imSprengel 3, .imSprengel 4⟩ true none = ⟨some 2, .erfolgsort, false⟩ ∧
     ermittlungszustaendigkeit ⟨.imAusland, .imAusland, .imSprengel 3, .imSprengel 4⟩ true none = ⟨some 3, .wohnsitzOderAufenthalt, false⟩ := by
   decide
 
-/-- Wohnsitz oder Aufenthalt gehen dem Betretungsort vor; fehlt er (auch im Ausland), entscheidet der Betretungsort. -/
-theorem wohnsitz_vor_betretung :
+/-- Wohnsitz oder Aufenthalt gehen dem Betretungsort vor: Ist nach Abs 1 nichts feststellbar und liegt der Wohnsitz im Sprengel, ist er maßgebend. -/
+theorem wohnsitz_vor_betretung (a : Anknuepfung) (s : Nat) (g : Bool) (z : Option Nat) (h1 : ortNachAbs1 a = none)
+    (hw : a.wohnsitzOderAufenthalt = .imSprengel s) :
+    ermittlungszustaendigkeit a g z = ⟨some s, .wohnsitzOderAufenthalt, false⟩ := by
+  simp [ermittlungszustaendigkeit, h1, ortNachAbs2, hw]
+
+/-- Fehlt ein Wohnsitz oder Aufenthalt im Sprengel (auch im Ausland), entscheidet der Betretungsort. -/
+theorem betretungsort_ohne_wohnsitz (a : Anknuepfung) (s : Nat) (g : Bool) (z : Option Nat) (h1 : ortNachAbs1 a = none)
+    (hw : a.wohnsitzOderAufenthalt = .imAusland ∨ a.wohnsitzOderAufenthalt = .nichtFeststellbar) (hb : a.betretungsort = .imSprengel s) :
+    ermittlungszustaendigkeit a g z = ⟨some s, .betretungsort, false⟩ := by
+  rcases hw with hw | hw <;> simp [ermittlungszustaendigkeit, h1, ortNachAbs2, hw, hb]
+
+/-- Beispiele zu Wohnsitz und Betretungsort. -/
+theorem wohnsitz_betretung_beispiele :
     ermittlungszustaendigkeit ⟨.imAusland, .imAusland, .imSprengel 3, .imSprengel 4⟩ true none = ⟨some 3, .wohnsitzOderAufenthalt, false⟩ ∧
     ermittlungszustaendigkeit ⟨.imAusland, .imAusland, .imAusland, .imSprengel 4⟩ true none = ⟨some 4, .betretungsort, false⟩ := by
   decide
 
-/-- Ergibt sich nichts nach Abs 1 und 2, führt die zuerst unterrichtete Staatsanwaltschaft das Verfahren vorläufig, aber nur bei inländischer Gerichtsbarkeit. -/
-theorem zuvorkommen_vorlaeufig :
+/-- Ergibt sich nichts nach Abs 1 und 2, führt die zuerst unterrichtete Staatsanwaltschaft das Verfahren vorläufig, aber nur bei inländischer Gerichtsbarkeit;
+    sonst bestimmt die Generalprokuratur. -/
+theorem zuvorkommen_vorlaeufig (a : Anknuepfung) (z : Nat) (h1 : ortNachAbs1 a = none) (h2 : ortNachAbs2 a = none) :
+    ermittlungszustaendigkeit a true (some z) = ⟨some z, .zuvorkommen, true⟩ ∧
+    ermittlungszustaendigkeit a false (some z) = ⟨none, .generalprokuratur, false⟩ := by
+  simp [ermittlungszustaendigkeit, h1, h2]
+
+/-- Beispiel zum vorläufigen Zuvorkommen. -/
+theorem zuvorkommen_beispiele :
     ermittlungszustaendigkeit ⟨.imAusland, .imAusland, .imAusland, .imAusland⟩ true (some 7) = ⟨some 7, .zuvorkommen, true⟩ ∧
     ermittlungszustaendigkeit ⟨.imAusland, .imAusland, .imAusland, .imAusland⟩ false (some 7) = ⟨none, .generalprokuratur, false⟩ := by
   decide
 
-/-- Ohne Zuständigkeit nach Abs 1 bis 3 bestimmt die Generalprokuratur. -/
-theorem generalprokuratur_bestimmt :
+/-- Ohne Zuständigkeit nach Abs 1 bis 3 (nichts nach Abs 1 und 2, niemand unterrichtet) bestimmt die Generalprokuratur. -/
+theorem generalprokuratur_bestimmt (a : Anknuepfung) (g : Bool) (h1 : ortNachAbs1 a = none) (h2 : ortNachAbs2 a = none) :
+    ermittlungszustaendigkeit a g none = ⟨none, .generalprokuratur, false⟩ := by
+  simp [ermittlungszustaendigkeit, h1, h2]
+
+/-- Beispiel zur Bestimmung durch die Generalprokuratur. -/
+theorem generalprokuratur_beispiel :
     ermittlungszustaendigkeit ⟨.imAusland, .imAusland, .imAusland, .imAusland⟩ true none = ⟨none, .generalprokuratur, false⟩ := by
   decide
 
@@ -243,7 +281,7 @@ def weiterleitungAnzeigeEu (ortInAnderemMitgliedstaat opferWohnsitzInland inlaen
   { pflicht := hinreichend (ortInAnderemMitgliedstaat && opferWohnsitzInland && !inlaendischeGerichtsbarkeit)
     absehen :=
       if ortInAnderemMitgliedstaat && opferWohnsitzInland && !inlaendischeGerichtsbarkeit then
-        Ausgang.vonWertungHinreichend
+        vonWertungHinreichend
           (Wertung.oder (Wertung.ofBool tatDerAuslandsbehoerdeBekannt) (Wertung.und (Wertung.ofBool anzeigeImAuslandMoeglich) (Wertung.nicht schwereFolgen)))
       else .nichtGeregelt }
 
@@ -308,7 +346,7 @@ def gemeinsamFuehren (mehrereTaten mehrerePersonenBeteiligt : Bool) (engerSachli
   if vorlaeufigerRuecktritt || getrenntNachParagraph27 then .nichtGeregelt
   else
     let zusammenhang := Wertung.oder (Wertung.ofBool mehrereTaten) (Wertung.oder (Wertung.ofBool mehrerePersonenBeteiligt) engerSachlicherZusammenhang)
-    Ausgang.vonWertungHinreichend
+    vonWertungHinreichend
       (if verhaeltnisZurWksta then Wertung.und zusammenhang (Wertung.nicht untergeordneteBedeutung) else zusammenhang)
 
 /-- Beispiele zu § 26 Abs 1, Abs 2 Satz 3 und Abs 3. -/
@@ -335,61 +373,62 @@ inductive Rang where
 
 /-- § 26 Abs 2 Satz 1 und 2: Bei der Bestimmung der Zuständigkeit sind besondere Vorschriften anderer Gesetze zu beachten (Satz 1). Des Weiteren zieht die
     Staatsanwaltschaft, die für eine Straftat zuständig ist, für die im Hauptverfahren ein Gericht höherer Ordnung zuständig wäre, das Verfahren wegen anderer
-    Straftaten an sich; im Übrigen entscheidet die Zuständigkeit für den unmittelbaren Täter, sonst das Zuvorkommen (Satz 2). Die Reihenfolge ist: besondere Vorschrift,
-    höhere Ordnung, unmittelbarer Täter, Zuvorkommen.
+    Straftaten an sich; im Übrigen entscheidet die Zuständigkeit für den unmittelbaren Täter, wenn jedoch keiner dieser Fälle vorliegt, das Zuvorkommen (Satz 2).
+    **Lesart (siehe Spannungen):** Der Text nennt die vier Kriterien in dieser Reihenfolge, sagt aber nicht ausdrücklich, dass die besondere Vorschrift auch der höheren
+    Ordnung vorgeht; das Modell liest Satz 1 vor Satz 2 und ‚des Weiteren‘, ‚im Übrigen‘ und ‚wenn jedoch keiner dieser Fälle‘ als Rangfolge (Satz
+    `rangfolge_lesart_beispiel`). Das Ergebnis ist die zuständige Staatsanwaltschaft (Nummer des Sprengels) mit dem Kriterium, auf dem sie beruht. Die Eingaben sind
+    die Staatsanwaltschaften, die nach dem jeweiligen Kriterium in Frage kommen (`none`: das Kriterium greift nicht); `zuvorgekommen` ist die zuerst befasste.
     * @key p26/abs2/satz1
     * @key p26/abs2/satz2 -/
-def massgeblichesKriterium (besondereVorschriftAnwendbar gerichtHoehererOrdnung unmittelbarerTaeterZustaendig : Bool) : Rang :=
-  if besondereVorschriftAnwendbar then .besondereVorschrift
-  else if gerichtHoehererOrdnung then .hoehereOrdnung
-  else if unmittelbarerTaeterZustaendig then .unmittelbarerTaeter
-  else .zuvorkommen
+def massgeblichesKriterium (besondereVorschrift hoehereOrdnung unmittelbarerTaeter : Option Nat) (zuvorgekommen : Nat) : Nat × Rang :=
+  match besondereVorschrift with
+  | some n => (n, .besondereVorschrift)
+  | none =>
+    match hoehereOrdnung with
+    | some n => (n, .hoehereOrdnung)
+    | none =>
+      match unmittelbarerTaeter with
+      | some n => (n, .unmittelbarerTaeter)
+      | none => (zuvorgekommen, .zuvorkommen)
 
-/-- Die Rangfolge der Kriterien. -/
-theorem rangfolge_zustaendigkeit_beispiele :
-    massgeblichesKriterium true true true = .besondereVorschrift ∧ massgeblichesKriterium false true true = .hoehereOrdnung ∧
-    massgeblichesKriterium false false true = .unmittelbarerTaeter ∧ massgeblichesKriterium false false false = .zuvorkommen := by
+/-- Die Rangfolge der Kriterien nach der Lesart: Jedes höhere Kriterium, das greift, setzt sich gegen alle niedrigeren durch; greift keines, entscheidet das Zuvorkommen. -/
+theorem rangfolge_zustaendigkeit (b h u : Option Nat) (z : Nat) :
+    (∀ n, b = some n → massgeblichesKriterium b h u z = (n, .besondereVorschrift)) ∧
+    (∀ n, b = none → h = some n → massgeblichesKriterium b h u z = (n, .hoehereOrdnung)) ∧
+    (∀ n, b = none → h = none → u = some n → massgeblichesKriterium b h u z = (n, .unmittelbarerTaeter)) ∧
+    (b = none → h = none → u = none → massgeblichesKriterium b h u z = (z, .zuvorkommen)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> simp_all [massgeblichesKriterium]
+
+/-- Die Lesart an einem Beispiel: Greifen mehrere Kriterien, setzt sich die besondere Vorschrift durch (Staatsanwaltschaft 1), nicht die höhere Ordnung (2) und nicht der
+    unmittelbare Täter (3); die Lesart ‚höhere Ordnung vor besonderer Vorschrift‘ gäbe Staatsanwaltschaft 2. Ohne besondere Vorschrift gewinnt die höhere Ordnung,
+    ohne beides der unmittelbare Täter, sonst das Zuvorkommen. -/
+theorem rangfolge_lesart_beispiel :
+    massgeblichesKriterium (some 1) (some 2) (some 3) 4 = (1, .besondereVorschrift) ∧
+    massgeblichesKriterium none (some 2) (some 3) 4 = (2, .hoehereOrdnung) ∧
+    massgeblichesKriterium none none (some 3) 4 = (3, .unmittelbarerTaeter) ∧
+    massgeblichesKriterium none none none 4 = (4, .zuvorkommen) := by
   decide
 
 /-! ## § 27: Trennung -/
 
-/-- Die Gründe der Trennung, die § 27 nennt (‚insbesondere‘, also nicht abschließend), und sonstige. -/
-inductive Trennungsgrund where
-  | verzoegerungenVermeiden
-  | geheimhaltungsinteresseWahren
-  | haftVerkuerzen
-  | sonstiger
-  deriving DecidableEq, Repr
-
 /-- § 27: Die Staatsanwaltschaft kann auf Antrag des Beschuldigten oder von Amts wegen anordnen, dass das Ermittlungsverfahren wegen einzelner Straftaten oder gegen
     einzelne Beschuldigte getrennt zu führen ist, insbesondere um Verzögerungen zu vermeiden, schutzwürdige Geheimhaltungsinteressen zu wahren oder die Haft zu
-    verkürzen. Die Befugnis hat die Staatsanwaltschaft (auch die WKStA); ob ein Antrag vorliegt und welcher Grund besteht, ändert nichts (Antrag oder von Amts wegen;
-    ‚insbesondere‘ nicht abschließend). Für andere Stellen sagt § 27 nichts (nicht geregelt).
+    verkürzen. Die Befugnis hat die Staatsanwaltschaft (auch die WKStA). Ob ein Antrag des Beschuldigten vorliegt und aus welchem Grund getrennt wird (die
+    genannten Gründe sind nur Beispiele: ‚insbesondere‘), ändert nichts; beides ist deshalb kein Parameter. Für andere Stellen sagt § 27 nichts (nicht geregelt).
     * @key p27/t1 -/
-def trennungAnordnen (s : Stelle) (_antragDesBeschuldigten : Bool) (_grund : Trennungsgrund) : Ausgang :=
+def trennungAnordnen (s : Stelle) : Ausgang :=
   match s with
   | .staatsanwaltschaft | .wksta => .besteht
   | _ => .nichtGeregelt
 
-/-- Antrag und Grund ändern nichts: Die Befugnis besteht von Amts wegen und gleich aus welchem Grund. -/
-theorem trennung_antrag_und_grund_egal (s : Stelle) (g g' : Trennungsgrund) :
-    trennungAnordnen s true g = trennungAnordnen s false g' := by
-  cases s <;> rfl
-
 /-- Brücke zu den Rechten des Beschuldigten: Das Recht auf Verfahrenstrennung (§ 49 Abs 1 Z 13) verweist auf § 27, und die Staatsanwaltschaft hat die Befugnis. -/
 theorem trennung_recht_verweist_auf_27 :
-    Rechte.Beschuldigtenrecht.verweis .verfahrenstrennung = [27] ∧ trennungAnordnen .staatsanwaltschaft true .haftVerkuerzen = .besteht ∧
-    trennungAnordnen .kriminalpolizei true .sonstiger = .nichtGeregelt ∧
-    trennungAnordnen .wksta false .geheimhaltungsinteresseWahren = .besteht ∧ trennungAnordnen .gericht true .sonstiger = .nichtGeregelt := by
+    Rechte.Beschuldigtenrecht.verweis .verfahrenstrennung = [27] ∧ trennungAnordnen .staatsanwaltschaft = .besteht ∧
+    trennungAnordnen .kriminalpolizei = .nichtGeregelt ∧
+    trennungAnordnen .wksta = .besteht ∧ trennungAnordnen .gericht = .nichtGeregelt := by
   decide
 
 /-! ## §§ 28, 28a: Abnahme, Übertragung und Zuständigkeitskonflikte -/
-
-/-- Anlass der Prüfung: ein Ermittlungsverfahren oder die Prüfung, von der Einleitung abzusehen (§ 197a). -/
-inductive Anlass where
-  | ermittlungsverfahren
-  | absehenVonEinleitung
-  deriving DecidableEq, Repr
 
 /-- Die Fälle des § 28 Abs 1 Satz 2, in denen ein wichtiger Grund vorliegen kann. -/
 inductive Befangenheitsfall where
@@ -437,30 +476,28 @@ theorem entscheidende_stelle_beispiele :
     der Einleitung eines Ermittlungsverfahrens zu prüfen ist (Abs 2). Die entscheidende Stelle (siehe `entscheidendeStelle`) hat die Befugnis, wenn ein wichtiger Grund
     vorliegt (ja: besteht, nein: ausgeschlossen); die Oberstaatsanwaltschaft nur, wenn sie innerhalb ihres Sprengels überträgt. Bei verschiedenen Oberstaatsanwaltschaften hat
     die Oberstaatsanwaltschaft die Befugnis nicht (Lesart, siehe Spannungen); die Generalprokuratur ohne einen Fall nach Satz 3, Satz 4 oder § 28a nichts (nicht geregelt).
+    Abs 2 („auch vorzugehen“, wenn das Absehen von der Einleitung eines Ermittlungsverfahrens nach § 197a zu prüfen ist) ändert nichts an dieser Rechnung: Der Anlass ist
+    deshalb kein Parameter, Abs 2 ist hier ohne eigene Rechenregel (der Satz gilt für beide Anlässe gleich).
     * @key p28/abs1/satz1
     * @key p28/abs2 -/
 def abnahmeUndUebertragung (s : Stelle) (verschiedeneOberstaatsanwaltschaften wkstaBeteiligt : Bool) (wichtigerGrundWertung : Wertung)
-    (_anlass : Anlass) (zielInnerhalbSprengel : Bool) : Ausgang :=
+    (zielInnerhalbSprengel : Bool) : Ausgang :=
   if s = entscheidendeStelle verschiedeneOberstaatsanwaltschaften wkstaBeteiligt then
-    (if s = .oberstaatsanwaltschaft && !zielInnerhalbSprengel then .ausgeschlossen else Ausgang.vonWertungAusloesend wichtigerGrundWertung)
+    (if s = .oberstaatsanwaltschaft && !zielInnerhalbSprengel then .ausgeschlossen else vonWertungAusloesend wichtigerGrundWertung)
   else if s = .oberstaatsanwaltschaft then .ausgeschlossen
   else .nichtGeregelt
 
 /-- Beispiele zur Abnahme. -/
 theorem abnahme_28_beispiele :
-    abnahmeUndUebertragung .oberstaatsanwaltschaft false false .ja .ermittlungsverfahren true = .besteht ∧
-    abnahmeUndUebertragung .oberstaatsanwaltschaft false false .nein .ermittlungsverfahren true = .ausgeschlossen ∧
-    abnahmeUndUebertragung .oberstaatsanwaltschaft false false .ja .ermittlungsverfahren false = .ausgeschlossen ∧
-    abnahmeUndUebertragung .oberstaatsanwaltschaft true false .ja .ermittlungsverfahren true = .ausgeschlossen ∧
-    abnahmeUndUebertragung .generalprokuratur true false .ja .ermittlungsverfahren false = .besteht ∧
-    abnahmeUndUebertragung .generalprokuratur false false .ja .ermittlungsverfahren true = .nichtGeregelt ∧
-    abnahmeUndUebertragung .staatsanwaltschaft false false .ja .ermittlungsverfahren true = .nichtGeregelt ∧
-    abnahmeUndUebertragung .oberstaatsanwaltschaft false false .offen .ermittlungsverfahren true = .offen := by
+    abnahmeUndUebertragung .oberstaatsanwaltschaft false false .ja true = .besteht ∧
+    abnahmeUndUebertragung .oberstaatsanwaltschaft false false .nein true = .ausgeschlossen ∧
+    abnahmeUndUebertragung .oberstaatsanwaltschaft false false .ja false = .ausgeschlossen ∧
+    abnahmeUndUebertragung .oberstaatsanwaltschaft true false .ja true = .ausgeschlossen ∧
+    abnahmeUndUebertragung .generalprokuratur true false .ja false = .besteht ∧
+    abnahmeUndUebertragung .generalprokuratur false false .ja true = .nichtGeregelt ∧
+    abnahmeUndUebertragung .staatsanwaltschaft false false .ja true = .nichtGeregelt ∧
+    abnahmeUndUebertragung .oberstaatsanwaltschaft false false .offen true = .offen := by
   decide
-
-/-- Die Prüfung der Absehung von der Einleitung (§ 197a) gilt gleich wie das Ermittlungsverfahren (Abs 2): Der Anlass ändert nichts. -/
-theorem abnahme_anlass_egal (s : Stelle) (v w : Bool) (g : Wertung) (z : Bool) :
-    abnahmeUndUebertragung s v w g .ermittlungsverfahren z = abnahmeUndUebertragung s v w g .absehenVonEinleitung z := rfl
 
 /-- § 28 Abs 1 Satz 4 und § 28a: Wer einen Zuständigkeitskonflikt entscheidet: die entscheidende Stelle; für andere Stellen sagt der Text nichts (nicht geregelt). -/
 def entscheidetKonflikt (s : Stelle) (verschiedeneOberstaatsanwaltschaften wkstaBeteiligt : Bool) : Ausgang :=
@@ -478,12 +515,25 @@ theorem konflikt_beispiele :
 def abtretungZurVerbindung (a b : Verfahrensabschnitt) : Ausgang :=
   if a = b && a ≠ .rechtsmittelverfahren then .nichtGeregelt else .ausgeschlossen
 
-/-- Wer den Konflikt im jeweiligen Stadium entscheidet (RS0123445): im Ermittlungsverfahren die entscheidende Stelle des § 28, im Hauptverfahren das gemeinsam
-    übergeordnete Gericht, sonst niemand. -/
-def konfliktEntscheider (ab : Verfahrensabschnitt) (verschiedeneOberstaatsanwaltschaften wkstaBeteiligt : Bool) : Option Stelle :=
+/-- Wer einen Zuständigkeitskonflikt entscheidet: eine staatsanwaltliche Stelle (Oberstaatsanwaltschaft, Generalprokuratur) oder ein Gericht. -/
+inductive Entscheider where
+  /-- Eine staatsanwaltliche Stelle nach § 28 oder § 28a. -/
+  | staatsanwaltlich (stelle : Stelle)
+  /-- Der Oberste Gerichtshof, wenn die beteiligten Gerichte in verschiedenen Oberlandesgerichtssprengeln liegen. -/
+  | gericht (stufe : Gerichtsstufe)
+  /-- Das gemeinsam übergeordnete Gericht innerhalb eines Oberlandesgerichtssprengels (§ 38 letzter Satz); der Rechtssatz nennt dessen Stufe nicht. -/
+  | gemeinsamUebergeordnetesGericht
+  deriving DecidableEq, Repr
+
+/-- Wer den Konflikt im jeweiligen Stadium entscheidet (RS0123445): im Ermittlungsverfahren die entscheidende Stelle des § 28 (Generalprokuratur bei verschiedenen
+    Oberstaatsanwaltschaften), im Hauptverfahren das gemeinsam übergeordnete Gericht, und zwar der Oberste Gerichtshof, wenn die beteiligten Gerichte in verschiedenen
+    Oberlandesgerichtssprengeln liegen (`gerichteInVerschiedenenSprengeln`), sonst das gemeinsam übergeordnete Gericht ohne Angabe der Stufe; im Rechtsmittelverfahren niemand
+    (keine Abtretung zur Verbindung, `abtretungZurVerbindung`).
+    * Rechtsprechung zu § 28. -/
+def konfliktEntscheider (ab : Verfahrensabschnitt) (verschiedeneOberstaatsanwaltschaften wkstaBeteiligt gerichteInVerschiedenenSprengeln : Bool) : Option Entscheider :=
   match ab with
-  | .ermittlungsverfahren => some (entscheidendeStelle verschiedeneOberstaatsanwaltschaften wkstaBeteiligt)
-  | .hauptverfahren => some .gericht
+  | .ermittlungsverfahren => some (.staatsanwaltlich (entscheidendeStelle verschiedeneOberstaatsanwaltschaften wkstaBeteiligt))
+  | .hauptverfahren => some (if gerichteInVerschiedenenSprengeln then .gericht .obersterGerichtshof else .gemeinsamUebergeordnetesGericht)
   | .rechtsmittelverfahren => none
 
 /-- Beispiele zu RS0123445. -/
@@ -492,11 +542,12 @@ theorem abtretung_zur_verbindung_beispiele :
     abtretungZurVerbindung .hauptverfahren .hauptverfahren = .nichtGeregelt ∧
     abtretungZurVerbindung .ermittlungsverfahren .hauptverfahren = .ausgeschlossen ∧
     abtretungZurVerbindung .rechtsmittelverfahren .rechtsmittelverfahren = .ausgeschlossen ∧
-    konfliktEntscheider .ermittlungsverfahren true false = some .generalprokuratur ∧
-    konfliktEntscheider .hauptverfahren true false = some .gericht ∧
-    konfliktEntscheider .rechtsmittelverfahren true false = none ∧
-    konfliktEntscheider .ermittlungsverfahren false false = some .oberstaatsanwaltschaft ∧
-    konfliktEntscheider .ermittlungsverfahren false true = some .generalprokuratur := by
+    konfliktEntscheider .ermittlungsverfahren true false false = some (.staatsanwaltlich .generalprokuratur) ∧
+    konfliktEntscheider .hauptverfahren true false true = some (.gericht .obersterGerichtshof) ∧
+    konfliktEntscheider .hauptverfahren true false false = some .gemeinsamUebergeordnetesGericht ∧
+    konfliktEntscheider .rechtsmittelverfahren true false true = none ∧
+    konfliktEntscheider .ermittlungsverfahren false false false = some (.staatsanwaltlich .oberstaatsanwaltschaft) ∧
+    konfliktEntscheider .ermittlungsverfahren false true false = some (.staatsanwaltlich .generalprokuratur) := by
   decide
 
 /-- Wie ein Wechsel der Zuständigkeit zustande kommt. -/

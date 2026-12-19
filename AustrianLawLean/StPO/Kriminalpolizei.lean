@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 19. Dezember 2026, Justiz, mit Text, 4 Treffer, alle gelesen. Nicht abgefragt: VwGH und VfGH.
 Gelesen und nicht übernommen, weil sie die Geschäftsverteilung der Gerichte vor der Strafprozessreform betreffen (Untersuchungsrichter, Ersatzbeisitzer, Personalsenat; der Gerichtsteil des früheren § 18 gehört nicht zum geltenden Text): RS0053588, RS0053552, RS0053555.
 
-* **OGH RS0133111** (`ECLI:AT:OGH0002:2020:RS0133111`): Ein Polizeibeamter des Einsatzkommandos Cobra, der von den Ermittlungsbeamten der Kriminalpolizei bei der Aufklärung des Sachverhalts zur Unterstützung beigezogen wurde, hat (auch) kriminalpolizeilichen Exekutivdienst versehen und war im Verfahren Organ der Kriminalpolizei. Das Modell rechnet die Zuordnung (`cobra_beamter_ist_kriminalpolizei`); die Befangenheit als Sachverständiger in der Hauptverhandlung steht in den §§ 126, 47 (nicht Teil dieses Pakets).
+* **OGH RS0133111** (`ECLI:AT:OGH0002:2020:RS0133111`): Ein Polizeibeamter des Einsatzkommandos Cobra, der von den Ermittlungsbeamten der Kriminalpolizei bei der Aufklärung des Sachverhalts zur Unterstützung beigezogen wurde, hat (auch) kriminalpolizeilichen Exekutivdienst versehen und war im Verfahren Organ der Kriminalpolizei. Das Modell bildet das als Anwendungsfall von `exekutivdienstVersehen` ab (Organ des Sicherheitsdienstes, Tätigkeit der Aufklärung), ohne eigenen Satz zum Einsatzkommando; die Befangenheit als Sachverständiger in der Hauptverhandlung steht in den §§ 126, 47 (nicht Teil dieses Pakets).
 
 ## Spannungen
 
@@ -38,7 +38,7 @@ Gelesen und nicht übernommen, weil sie die Geschäftsverteilung der Gerichte vo
 
 ## Befunde
 
-* **Exekutivdienst (`exekutivdienst_beispiele`, `cobra_beamter_ist_kriminalpolizei`):** Organe des öffentlichen Sicherheitsdienstes, die Straftaten aufklären oder verfolgen, versehen den kriminalpolizeilichen Exekutivdienst.
+* **Exekutivdienst (`exekutivdienst_beispiele`):** Organe des öffentlichen Sicherheitsdienstes, die Straftaten aufklären oder verfolgen, versehen den kriminalpolizeilichen Exekutivdienst.
 * **Unterstellung (`unterstellung_notwendige_bedingungen`):** Antrag der Gemeinde, Zustimmung der Bezirksverwaltungsbehörde, Verordnung des Landespolizeidirektors und vorherige Anhörung der Oberstaatsanwaltschaft sind alle notwendig.
 * **Aufhebung (`aufhebung_unterstellung_beispiele`, `aufhebung_gemeinde_ohne_feststellung`):** Auf Antrag der Gemeinde ist aufzuheben, auf Antrag der Bezirksverwaltungsbehörde oder der Oberstaatsanwaltschaft nur bei festgestellter Nichterfüllung.
 
@@ -46,9 +46,9 @@ Gelesen und nicht übernommen, weil sie die Geschäftsverteilung der Gerichte vo
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01/`): 12 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 0 ungültig.
+`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01x/`, Stand nach dem Fix vom 19. Dezember 2026): 12 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 0 ungültig.
 
-Satz ohne brechenden Mutanten: `aufhebung_gemeinde_ohne_feststellung` (Wirkungslosigkeit eines Parameters; ein Handmutant, der die Feststellung im Gemeindefall wirksam macht, wird durch `aufhebung_unterstellung_beispiele` getötet).
+Satz ohne brechenden Mutanten: `aufhebung_gemeinde_ohne_feststellung` (der Parameter wirkt bei anderen Antragstellern; ein Handmutant, der die Feststellung im Gemeindefall wirksam macht, wird durch `aufhebung_unterstellung_beispiele` getötet). ‚cobra_beamter_ist_kriminalpolizei‘ ist gestrichen (Anwendungsfall im Docstring von `exekutivdienstVersehen`).
 
 ## Nicht modelliert
 
@@ -58,11 +58,12 @@ Satz ohne brechenden Mutanten: `aufhebung_gemeinde_ohne_feststellung` (Wirkungsl
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 StPO, OGH RS0133111 | `exekutivdienst_beispiele`, `cobra_beamter_ist_kriminalpolizei`, `unterstellung_notwendige_bedingungen`, `aufhebung_unterstellung_beispiele`
+-- Modultabelle: § 18 StPO, OGH RS0133111 | `exekutivdienst_beispiele`, `unterstellung_notwendige_bedingungen`, `aufhebung_unterstellung_beispiele`
 
 namespace AustrianLawLean.StPO.Kriminalpolizei
 
 open AustrianLawLean.StPO.Verfahrensstellen
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- Die Tätigkeit eines Organs im Verfahren. -/
 inductive Taetigkeit where
@@ -73,7 +74,9 @@ inductive Taetigkeit where
 
 /-- § 18 Abs 3: Die Organe des öffentlichen Sicherheitsdienstes versehen den kriminalpolizeilichen Exekutivdienst, der in der Aufklärung und Verfolgung von
     Straftaten nach den Bestimmungen dieses Gesetzes besteht. Ein Organ des Sicherheitsdienstes, das Straftaten aufklärt oder verfolgt, versieht ihn
-    (besteht); sonst sagt Abs 3 nichts (nicht geregelt).
+    (besteht); sonst sagt Abs 3 nichts (nicht geregelt). RS0133111 ist ein Anwendungsfall: Ein zur Aufklärung beigezogener Polizeibeamter des Einsatzkommandos
+    Cobra ist Organ des Sicherheitsdienstes und klärt eine Straftat auf; das Modell hat dafür keinen eigenen Satz (die Eingaben sind `true` und
+    `Taetigkeit.aufklaerungStraftat`).
     * @key p18/abs3 -/
 def exekutivdienstVersehen (organDesSicherheitsdienstes : Bool) (t : Taetigkeit) : Ausgang :=
   match t with
@@ -84,11 +87,6 @@ def exekutivdienstVersehen (organDesSicherheitsdienstes : Bool) (t : Taetigkeit)
 theorem exekutivdienst_beispiele :
     exekutivdienstVersehen true .aufklaerungStraftat = .besteht ∧ exekutivdienstVersehen true .verfolgungStraftat = .besteht ∧
     exekutivdienstVersehen true .sonstige = .nichtGeregelt ∧ exekutivdienstVersehen false .aufklaerungStraftat = .nichtGeregelt := by
-  decide
-
-/-- RS0133111: Ein zur Aufklärung beigezogener Polizeibeamter des Einsatzkommandos Cobra versieht kriminalpolizeilichen Exekutivdienst. -/
-theorem cobra_beamter_ist_kriminalpolizei :
-    exekutivdienstVersehen true .aufklaerungStraftat = .besteht := by
   decide
 
 /-- Wer den Antrag stellt. -/

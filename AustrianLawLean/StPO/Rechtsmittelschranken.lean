@@ -46,9 +46,9 @@ Gelesen und nicht übernommen, weil sie zur früheren Fassung (OGH als Rechtsmit
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01b/`, nach dem Zusatz der Beispiele): 20 Mutanten, 18 gültig, 17 getötet, 1 überlebt, 2 ungültig. Der Überlebende ist gleichwertig: Operandentausch in der kommutativen `Wertung.und` in `neuerlicheVerfolgung`.
+`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01x/`, Stand nach dem Fix vom 19. Dezember 2026): 21 Mutanten, 19 gültig, 18 getötet, 1 überlebt, 2 ungültig. Der Überlebende ist gleichwertig: Operandentausch in der kommutativen `Wertung.und` in `neuerlicheVerfolgung`.
 
-Sätze ohne brechenden Mutanten im Werkzeuglauf: `rechtliche_beurteilung_nicht_erfasst` und `ausnahmeverfahren_beruehrt`. Zwei Handmutanten (rechtliche Beurteilung in die Schlechterstellung einbezogen, das Ausnahmeverfahren wirksam gemacht) sind gültig und getötet.
+Satz ohne brechenden Mutanten im Werkzeuglauf (1 von 10): `rechtliche_beurteilung_nicht_erfasst`. Ein Handmutant (rechtliche Beurteilung in die Schlechterstellung einbezogen) ist gültig und getötet. `ausnahmeverfahren_beruehrt` bricht jetzt einen Mutanten: Das Ausnahmeverfahren ist Parameter von `neuerlicheVerfolgung` und wirkt.
 
 ## Nicht modelliert
 
@@ -61,6 +61,7 @@ namespace AustrianLawLean.StPO.Rechtsmittelschranken
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 16: Verschlechterungsverbot -/
 
@@ -159,64 +160,53 @@ def rechtswirksamBeendet : Ende → Wertung
   | .einstellungDiversion => .offen
   | .schuldspruchAufgehoben => .nein
 
-/-- Die Ausnahmeverfahren des Abs 2, in denen ein Verfahren trotz Beendigung weitergeführt werden kann. -/
-inductive Ausnahmeverfahren where
-  | fortsetzung
-  | fortfuehrung
-  | wiederaufnahme
-  | erneuerung
-  /-- Die Nichtigkeitsbeschwerde zur Wahrung des Gesetzes. -/
-  | nichtigkeitsbeschwerdeWahrungGesetzes
-  deriving DecidableEq, Repr
-
 /-- § 17: Nach rechtswirksamer Beendigung eines Strafverfahrens ist die neuerliche Verfolgung desselben Verdächtigen wegen derselben Tat unzulässig (Abs 1).
     Sind alle drei Merkmale erfüllt, ist die Verfolgung ausgeschlossen; fehlt eines, sagt Abs 1 nichts (nicht geregelt). Die Bestimmungen über Fortsetzung,
     Fortführung, Wiederaufnahme, Erneuerung und die Nichtigkeitsbeschwerde zur Wahrung des Gesetzes bleiben unberührt (Abs 2): Wird in einem dieser Verfahren
-    verfolgt, entscheiden deren Vorschriften (nicht geregelt).
+    verfolgt (`imAusnahmeverfahren`), entscheiden deren Vorschriften (nicht geregelt); welches der fünf Verfahren es ist, ändert daran nichts und ist deshalb kein Parameter.
     * @key p17/abs1
     * @key p17/abs2 -/
-def neuerlicheVerfolgung (ende : Ende) (selberVerdaechtiger : Bool) (selbeTat : Wertung) (imAusnahmeverfahren : Option Ausnahmeverfahren) : Ausgang :=
-  match imAusnahmeverfahren with
-  | some _ => .nichtGeregelt
-  | none =>
-    if selberVerdaechtiger then
-      match Wertung.und (rechtswirksamBeendet ende) selbeTat with
-      | .ja => .ausgeschlossen
-      | .nein => .nichtGeregelt
-      | .offen => .offen
-    else .nichtGeregelt
+def neuerlicheVerfolgung (ende : Ende) (selberVerdaechtiger : Bool) (selbeTat : Wertung) (imAusnahmeverfahren : Bool) : Ausgang :=
+  if imAusnahmeverfahren then .nichtGeregelt
+  else if selberVerdaechtiger then
+    match Wertung.und (rechtswirksamBeendet ende) selbeTat with
+    | .ja => .ausgeschlossen
+    | .nein => .nichtGeregelt
+    | .offen => .offen
+  else .nichtGeregelt
 
 /-- Eine rechtskräftige Verurteilung sperrt die neuerliche Verfolgung derselben Person wegen derselben Tat (RS0124619). -/
 theorem verurteilung_sperrt :
-    neuerlicheVerfolgung .verurteilung true .ja none = .ausgeschlossen ∧
-    neuerlicheVerfolgung .freispruch true .ja none = .ausgeschlossen := by
+    neuerlicheVerfolgung .verurteilung true .ja false = .ausgeschlossen ∧
+    neuerlicheVerfolgung .freispruch true .ja false = .ausgeschlossen := by
   decide
 
 /-- Die endgültige Einstellung nach § 190 sperrt (RS0129011); die noch fortführbare lässt die Frage offen. -/
 theorem einstellung_sperrt :
-    neuerlicheVerfolgung .einstellungEndgueltig true .ja none = .ausgeschlossen ∧
-    neuerlicheVerfolgung .einstellungFortfuehrbar true .ja none = .offen := by
+    neuerlicheVerfolgung .einstellungEndgueltig true .ja false = .ausgeschlossen ∧
+    neuerlicheVerfolgung .einstellungFortfuehrbar true .ja false = .offen := by
   decide
 
 /-- Der Fall der Diversion nach §§ 198 ff bleibt offen (RS0132560 betrifft das Zusatzprotokoll, nicht § 17). -/
 theorem einstellung_diversion_offen :
-    neuerlicheVerfolgung .einstellungDiversion true .ja none = .offen := by
+    neuerlicheVerfolgung .einstellungDiversion true .ja false = .offen := by
   decide
 
 /-- Ein aufgehobener, nicht rechtskräftiger Schuldspruch beendet nichts (RS0127863); ein laufendes Verfahren auch nicht. -/
 theorem aufgehobener_schuldspruch_sperrt_nicht :
-    neuerlicheVerfolgung .schuldspruchAufgehoben true .ja none = .nichtGeregelt ∧
-    neuerlicheVerfolgung .nochLaufend true .ja none = .nichtGeregelt := by
+    neuerlicheVerfolgung .schuldspruchAufgehoben true .ja false = .nichtGeregelt ∧
+    neuerlicheVerfolgung .nochLaufend true .ja false = .nichtGeregelt := by
   decide
 
 /-- Eine andere Person oder eine andere Tat sperrt nicht. -/
 theorem andere_person_oder_tat_sperrt_nicht :
-    neuerlicheVerfolgung .verurteilung false .ja none = .nichtGeregelt ∧
-    neuerlicheVerfolgung .verurteilung true .nein none = .nichtGeregelt := by
+    neuerlicheVerfolgung .verurteilung false .ja false = .nichtGeregelt ∧
+    neuerlicheVerfolgung .verurteilung true .nein false = .nichtGeregelt := by
   decide
 
-/-- In einem Ausnahmeverfahren entscheidet Abs 2, gleich wie Abs 1 ausfiele (Abs 1 ändert nichts mehr). -/
-theorem ausnahmeverfahren_beruehrt (e : Ende) (b : Bool) (t : Wertung) (a : Ausnahmeverfahren) :
-    neuerlicheVerfolgung e b t (some a) = .nichtGeregelt := rfl
+/-- In einem Ausnahmeverfahren (Abs 2) entscheiden dessen Vorschriften, gleich wie Abs 1 ausfiele; Abs 1 sagt dort nichts mehr. Wer nicht im
+    Ausnahmeverfahren verfolgt wird, den sperrt dieselbe Beendigung (Gegenprobe zum Parameter). Der erste Teil entfaltet die Definition. -/
+theorem ausnahmeverfahren_beruehrt (e : Ende) (b : Bool) (t : Wertung) :
+    neuerlicheVerfolgung e b t true = .nichtGeregelt ∧ neuerlicheVerfolgung .verurteilung true .ja false = .ausgeschlossen := ⟨rfl, rfl⟩
 
 end AustrianLawLean.StPO.Rechtsmittelschranken

@@ -22,7 +22,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 von 23 Treffern gelesen. Nicht abgefragt: VwGH und VfGH. Die übrigen 13 Treffer sind nicht gelesen.
 Gelesen und nicht übernommen, weil sie andere Gegenstände betreffen (Probezeit nach einer Beschwerde, Beurkundungsmängel nach der Geschäftsordnung, Erneuerungsanträge nach dem Grundrechtsschutz, Entscheidungen über Zuständigkeitsfragen): RS0092039, RS0102164, RS0124740, RS0124838, RS0126648, RS0126458.
 
-* **OGH RS0125225** (`ECLI:AT:OGH0002:2009:RS0125225`): »Gegenstand der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes sind Urteile, Beschlüsse oder sonstige Vorgänge eines Strafgerichts, welche auf einer Verletzung oder unrichtigen Anwendung des Gesetzes beruhen« Objektiv unrichtige Tatumstände begründen für sich keine Gesetzwidrigkeit, solange das Verfahren und die Begründung rechtlich nicht zu beanstanden sind (`gesetzwidrig`, `objektive_unrichtigkeit_allein_nicht`).
+* **OGH RS0125225** (`ECLI:AT:OGH0002:2009:RS0125225`): »Gegenstand der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes sind Urteile, Beschlüsse oder sonstige Vorgänge eines Strafgerichts, welche auf einer Verletzung oder unrichtigen Anwendung des Gesetzes beruhen« Objektiv unrichtige Tatumstände begründen für sich keine Gesetzwidrigkeit, solange das Verfahren und die Begründung rechtlich nicht zu beanstanden sind (`gesetzwidrig`, `keine_gesetzwidrigkeit_ohne_fehler`; die Unrichtigkeit ist deshalb kein Parameter).
 * **OGH RS0132725** (`ECLI:AT:OGH0002:2019:RS0132725`): »Die Tatsachenannahmen eines Beschlusses verletzen das Gesetz, wenn sie ein Begründungsdefizit iSd § 281 Abs 1 Z 5 StPO aufweisen und demnach willkürlich getroffen wurden« Das Modell führt das als Begründungsmangel unter den Gründen der Gesetzwidrigkeit.
 * **OGH RS0130723** (`ECLI:AT:OGH0002:2016:RS0130723`): »Eine Abweichung des verkündeten Urteils von der Beschlussfassung des Schöffengerichts kann (nur) mit Nichtigkeitsbeschwerde zur Wahrung des Gesetzes bekämpft werden.« (`abweichungVonBeschlussfassung`).
 * **OGH RS0134051** (`ECLI:AT:OGH0002:2022:RS0134051`): Entscheidungen über die Höhe von Geldbeträgen nach § 115 Abs 5 StPO und § 207a Abs 2 FinStrG sind richterliche Ermessensentscheidungen. Sie sind nur anfechtbar, soweit Ermessensschranken überschritten oder das Ermessen willkürlich gebraucht wurde (`ermessensentscheidungAnfechtbar`).
@@ -37,17 +37,17 @@ Gelesen und nicht übernommen, weil sie andere Gegenstände betreffen (Probezeit
 
 ## Befunde
 
-* **Gegenstand und Auslöser (`befugnis_wahrung_beispiele`, `nach_rechtskraft_egal`, `anregung_noetig_bei_zwangsmassnahmen`):** Gegen Urteile, Beschlüsse und Vorgänge eines Strafgerichts besteht die Befugnis von Amts wegen oder im Auftrag des Bundesministers, auch nach Rechtskraft; gegen Zwangsmaßnahmen der Kriminalpolizei und Entscheidungen der Staatsanwaltschaft nur auf Anregung des Rechtsschutzbeauftragten, wenn Berechtigte keinen Rechtsbehelf einbrachten.
-* **Gesetzwidrigkeit (`objektive_unrichtigkeit_allein_nicht`):** Objektiv unrichtige Tatumstände allein reichen nicht.
+* **Gegenstand und Auslöser (`befugnis_wahrung_beispiele`, `anregung_noetig_bei_zwangsmassnahmen`, `ohne_stelle_keine_befugnis`):** Gegen Urteile, Beschlüsse und Vorgänge eines Strafgerichts besteht die Befugnis von Amts wegen oder im Auftrag des Bundesministers, auch nach Rechtskraft; gegen Zwangsmaßnahmen der Kriminalpolizei und Entscheidungen der Staatsanwaltschaft nur auf Anregung des Rechtsschutzbeauftragten, wenn Berechtigte keinen Rechtsbehelf einbrachten.
+* **Gesetzwidrigkeit (`keine_gesetzwidrigkeit_ohne_fehler`):** Ohne Rechtsanwendungsfehler, Verfahrens- oder Begründungsmangel liegt keine Gesetzwidrigkeit vor; objektiv unrichtige Tatumstände allein reichen nicht und sind deshalb kein Parameter von `gesetzwidrig`. Rechtskraft ändert die Befugnis nicht und ist deshalb kein Parameter von `befugnisGeneralprokuratur`.
 * **Vorlage (`vorlage_wahrung_beispiele`):** Hält die Staatsanwaltschaft eine Beschwerde für erforderlich, hat sie die Sache von Amts wegen der Oberstaatsanwaltschaft vorzulegen; diese entscheidet über die Weiterleitung.
 
 **Annahmen:** Die Gesetzwidrigkeit ergibt sich aus einer Verletzung bei der Rechtsanwendung (Wertung), einem mangelhaften Verfahren oder einem Begründungsmangel.
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01/`): 12 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 0 ungültig.
+`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01x/`, Stand nach dem Fix vom 19. Dezember 2026): 17 Mutanten, 15 gültig, 15 getötet, 0 überlebt, 2 ungültig.
 
-Sätze ohne brechenden Mutanten im Werkzeuglauf (3 von 8): `objektive_unrichtigkeit_allein_nicht`, `nach_rechtskraft_egal`, `abweichung_nur_wahrung_gesetzes`. Definitionen ohne gültigen Werkzeug-Mutanten: `abweichungVonBeschlussfassung`, `entscheidetUeberWeiterleitung`. Dafür sechs Handmutanten (beide Zweige der beiden Definitionen, `gesetzwidrig` mit wirksamer Unrichtigkeit, `befugnisGeneralprokuratur` mit wirksamer Rechtskraft), alle gültig und getötet (`abweichung_nur_wahrung_gesetzes`, `vorlage_wahrung_beispiele`, `befugnis_wahrung_beispiele`; der Mutant zu `gesetzwidrig` bricht `objektive_unrichtigkeit_allein_nicht`, geprüft mit `lake env lean`; die Werkzeugläufe führen ihn als ungültig, weil der Fehler im Satz steht).
+Satz ohne brechenden Mutanten im Werkzeuglauf (1 von 8): `abweichung_nur_wahrung_gesetzes`. Definitionen ohne gültigen Werkzeug-Mutanten: `abweichungVonBeschlussfassung`, `entscheidetUeberWeiterleitung`. Dafür vier Handmutanten (beide Zweige der beiden Definitionen), alle gültig und getötet, durch `abweichung_nur_wahrung_gesetzes` und `vorlage_wahrung_beispiele`. Die Sätze über wirkungslose Parameter (‚objektive_unrichtigkeit_allein_nicht‘, ‚nach_rechtskraft_egal‘) gibt es nicht mehr; die Parameter sind gestrichen.
 
 ## Nicht modelliert
 
@@ -56,12 +56,13 @@ Sätze ohne brechenden Mutanten im Werkzeuglauf (3 von 8): `objektive_unrichtigk
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 23 StPO, OGH RS0125225, RS0130723 | `befugnis_wahrung_beispiele`, `nach_rechtskraft_egal`, `objektive_unrichtigkeit_allein_nicht`, `vorlage_wahrung_beispiele`
+-- Modultabelle: § 23 StPO, OGH RS0125225, RS0130723 | `befugnis_wahrung_beispiele`, `keine_gesetzwidrigkeit_ohne_fehler`, `ohne_stelle_keine_befugnis`, `vorlage_wahrung_beispiele`
 
 namespace AustrianLawLean.StPO.Wahrung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- Was mit der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes angefochten werden soll. -/
 inductive Angefochten where
@@ -86,20 +87,25 @@ inductive Ausloeser where
   | anregungSonstiger
   deriving DecidableEq, Repr
 
+/-- Die Stelle (`Verfahrensstellen.Stelle`), die den Auslöser setzt: die Generalprokuratur selbst von Amts wegen, der Bundesminister für Justiz im Auftrag, der
+    Rechtsschutzbeauftragte mit der Anregung. Eine Anregung durch Sonstige (jedermann, Abs 2 Satz 2) ist keine Stelle des Verfahrens (`none`). -/
+def Ausloeser.stelle : Ausloeser → Option Stelle
+  | .vonAmtsWegen => some .generalprokuratur
+  | .imAuftragBundesminister => some .bundesministerJustiz
+  | .anregungRechtsschutzbeauftragter => some .rechtsschutzbeauftragter
+  | .anregungSonstiger => none
+
 /-- Ob eine Entscheidung auf einer Verletzung oder unrichtigen Anwendung des Gesetzes beruht (RS0125225, RS0132725): Die Ableitung der Rechtsfolge verletzt das
     Gesetz (Wertung), das Verfahren ist rechtlich mangelhaft oder die Begründung weist einen Mangel auf. Dass der Sachverhalt objektiv unrichtig war, ändert
-    für sich nichts. -/
-def gesetzwidrig (ableitungVerletztGesetz : Wertung) (verfahrenMangelhaft begruendungsmangel : Bool) (_sachverhaltObjektivUnrichtig : Bool) : Wertung :=
+    für sich nichts und ist deshalb kein Parameter. -/
+def gesetzwidrig (ableitungVerletztGesetz : Wertung) (verfahrenMangelhaft begruendungsmangel : Bool) : Wertung :=
   Wertung.oder ableitungVerletztGesetz (Wertung.ofBool (verfahrenMangelhaft || begruendungsmangel))
 
-/-- Objektive Unrichtigkeit des Sachverhalts allein macht eine Entscheidung nicht gesetzwidrig (RS0125225). -/
-theorem objektive_unrichtigkeit_allein_nicht (a : Wertung) (v b : Bool) :
-    gesetzwidrig a v b true = gesetzwidrig a v b false := rfl
-
-/-- Ohne Rechtsanwendungsfehler, Verfahrensmangel und Begründungsmangel liegt keine Gesetzwidrigkeit vor, auch wenn der Sachverhalt unrichtig war. -/
+/-- Ohne Rechtsanwendungsfehler, Verfahrensmangel und Begründungsmangel liegt keine Gesetzwidrigkeit vor, auch wenn der Sachverhalt objektiv unrichtig war (RS0125225:
+    die Unrichtigkeit allein ist kein Parameter); jeder der beiden Mängel genügt, ein offener Rechtsanwendungsfehler lässt es offen. -/
 theorem keine_gesetzwidrigkeit_ohne_fehler :
-    gesetzwidrig .nein false false true = .nein ∧ gesetzwidrig .nein true false false = .ja ∧ gesetzwidrig .nein false true false = .ja ∧
-    gesetzwidrig .offen false false false = .offen := by
+    gesetzwidrig .nein false false = .nein ∧ gesetzwidrig .nein true false = .ja ∧ gesetzwidrig .nein false true = .ja ∧
+    gesetzwidrig .offen false false = .offen := by
   decide
 
 /-- § 23 Abs 1 und 1a: Die Generalprokuratur kann von Amts wegen oder im Auftrag des Bundesministers für Justiz gegen gesetzwidrige Urteile, Beschlüsse und
@@ -107,42 +113,49 @@ theorem keine_gesetzwidrigkeit_ohne_fehler :
     einem Rechtsmittel gemacht haben (Abs 1). Auf Anregung des Rechtsschutzbeauftragten kann sie gegen gesetzwidrige Durchführung oder Anordnung einer
     Zwangsmaßnahme und Entscheidungen der Staatsanwaltschaft über die Beendigung des Ermittlungsverfahrens erheben, sofern Berechtigte keinen Rechtsbehelf eingebracht
     haben oder nicht ermittelt werden konnten (Abs 1a). Ist die Entscheidung gesetzwidrig, besteht die Befugnis; ist sie es nicht, ist sie ausgeschlossen; fehlt
-    der Auslöser oder die Bedingung des Abs 1a, sagt die Norm nichts (nicht geregelt). Der Zeitpunkt (nach Rechtskraft) ändert nichts.
+    der Auslöser oder die Bedingung des Abs 1a, sagt die Norm nichts (nicht geregelt). Der Zeitpunkt (auch nach Rechtskraft) ändert nichts und ist deshalb kein Parameter.
     * @key p23/abs1
     * @key p23/abs1a -/
-def befugnisGeneralprokuratur (g : Angefochten) (a : Ausloeser) (gesetzwidrigWertung : Wertung) (_nachRechtskraft : Bool)
+def befugnisGeneralprokuratur (g : Angefochten) (a : Ausloeser) (gesetzwidrigWertung : Wertung)
     (berechtigteOhneRechtsbehelf : Bool) : Ausgang :=
   match g with
   | .urteilStrafgericht | .beschlussStrafgericht | .vorgangStrafgericht =>
       match a with
-      | .vonAmtsWegen | .imAuftragBundesminister => Ausgang.vonWertungAusloesend gesetzwidrigWertung
+      | .vonAmtsWegen | .imAuftragBundesminister => vonWertungAusloesend gesetzwidrigWertung
       | _ => .nichtGeregelt
   | .durchfuehrungZwangsmassnahme | .anordnungZwangsmassnahme | .beendigungsentscheidungStaatsanwaltschaft =>
       match a with
       | .anregungRechtsschutzbeauftragter =>
-          if berechtigteOhneRechtsbehelf then Ausgang.vonWertungAusloesend gesetzwidrigWertung else .nichtGeregelt
+          if berechtigteOhneRechtsbehelf then vonWertungAusloesend gesetzwidrigWertung else .nichtGeregelt
       | _ => .nichtGeregelt
   | .sonstiges => .nichtGeregelt
 
 /-- Beispiele zu Abs 1 und 1a. -/
 theorem befugnis_wahrung_beispiele :
-    befugnisGeneralprokuratur .urteilStrafgericht .vonAmtsWegen .ja false false = .besteht ∧
-    befugnisGeneralprokuratur .beschlussStrafgericht .imAuftragBundesminister .ja false false = .besteht ∧
-    befugnisGeneralprokuratur .urteilStrafgericht .vonAmtsWegen .nein false false = .ausgeschlossen ∧
-    befugnisGeneralprokuratur .vorgangStrafgericht .vonAmtsWegen .offen false false = .offen ∧
-    befugnisGeneralprokuratur .anordnungZwangsmassnahme .anregungRechtsschutzbeauftragter .ja false true = .besteht ∧
-    befugnisGeneralprokuratur .beendigungsentscheidungStaatsanwaltschaft .anregungRechtsschutzbeauftragter .ja false true = .besteht := by
+    befugnisGeneralprokuratur .urteilStrafgericht .vonAmtsWegen .ja false = .besteht ∧
+    befugnisGeneralprokuratur .beschlussStrafgericht .imAuftragBundesminister .ja false = .besteht ∧
+    befugnisGeneralprokuratur .urteilStrafgericht .vonAmtsWegen .nein false = .ausgeschlossen ∧
+    befugnisGeneralprokuratur .vorgangStrafgericht .vonAmtsWegen .offen false = .offen ∧
+    befugnisGeneralprokuratur .anordnungZwangsmassnahme .anregungRechtsschutzbeauftragter .ja true = .besteht ∧
+    befugnisGeneralprokuratur .beendigungsentscheidungStaatsanwaltschaft .anregungRechtsschutzbeauftragter .ja true = .besteht := by
   decide
 
-/-- Die Befugnis besteht auch nach Rechtskraft: Der Zeitpunkt ändert das Ergebnis nicht. -/
-theorem nach_rechtskraft_egal (g : Angefochten) (a : Ausloeser) (w : Wertung) (b : Bool) :
-    befugnisGeneralprokuratur g a w true b = befugnisGeneralprokuratur g a w false b := rfl
+/-- Brücke zu `Verfahrensstellen.Stelle`: Wo der Auslöser keine Stelle des Verfahrens ist (Anregung durch Sonstige), besteht keine Befugnis; das Ergebnis ist für
+    jeden Gegenstand ‚nicht geregelt‘. -/
+theorem ohne_stelle_keine_befugnis (g : Angefochten) (a : Ausloeser) (w : Wertung) (b : Bool) (h : a.stelle = none) :
+    befugnisGeneralprokuratur g a w b = .nichtGeregelt := by
+  cases a <;> simp [Ausloeser.stelle] at h <;> cases g <;> simp [befugnisGeneralprokuratur]
+
+/-- Brücke zu `Verfahrensstellen.Stelle`: Die Auslöser mit eigener Stelle sind die Generalprokuratur, der Bundesminister für Justiz und der Rechtsschutzbeauftragte. -/
+theorem ausloeser_stellen :
+    Ausloeser.vonAmtsWegen.stelle = some .generalprokuratur ∧ Ausloeser.imAuftragBundesminister.stelle = some .bundesministerJustiz ∧
+    Ausloeser.anregungRechtsschutzbeauftragter.stelle = some .rechtsschutzbeauftragter := ⟨rfl, rfl, rfl⟩
 
 /-- Gegen Zwangsmaßnahmen und Beendigungsentscheidungen ist ohne Anregung des Rechtsschutzbeauftragten oder bei eingebrachtem Rechtsbehelf nichts geregelt. -/
-theorem anregung_noetig_bei_zwangsmassnahmen (g : Angefochten) (w : Wertung) (n : Bool)
+theorem anregung_noetig_bei_zwangsmassnahmen (g : Angefochten) (w : Wertung)
     (h : g = .durchfuehrungZwangsmassnahme ∨ g = .anordnungZwangsmassnahme ∨ g = .beendigungsentscheidungStaatsanwaltschaft) :
-    befugnisGeneralprokuratur g .vonAmtsWegen w n true = .nichtGeregelt ∧
-    befugnisGeneralprokuratur g .anregungRechtsschutzbeauftragter w n false = .nichtGeregelt := by
+    befugnisGeneralprokuratur g .vonAmtsWegen w true = .nichtGeregelt ∧
+    befugnisGeneralprokuratur g .anregungRechtsschutzbeauftragter w false = .nichtGeregelt := by
   rcases h with rfl | rfl | rfl <;> exact ⟨rfl, rfl⟩
 
 /-- Die Rechtsbehelfe, mit denen eine Entscheidung angefochten werden kann. -/

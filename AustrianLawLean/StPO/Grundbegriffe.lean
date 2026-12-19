@@ -52,9 +52,9 @@ Gelesen und nicht übernommen (anderer Gegenstand: Medien, Amtshaftung, Prozessf
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`, Verzeichnis `~/scratch/mut/s01/`): 13 Mutanten, 11 gültig, 11 getötet, 0 überlebt, 2 ungültig.
+`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01x/`, Stand nach dem Fix vom 19. Dezember 2026): 13 Mutanten, 11 gültig, 11 getötet, 0 überlebt, 2 ungültig.
 
-Sätze ohne brechenden Mutanten im Werkzeuglauf (5 von 10): `straftat_bundes_landesgesetz`, `beende_ohne_verfahren_bleibt`, `aufklaerungspflicht_offizialdelikt`, `aufklaerungspflicht_beide_organe`, `aufklaerungspflicht_kein_umkehrschluss`. Definitionen ohne gültigen Werkzeug-Mutanten: `straftat`, `aufklaerungspflicht`. Dafür sieben Handmutanten (jeder Zweig von `straftat` und `beende` auf ‚nicht geregelt‘ oder ‚beendet‘ gesetzt, `aufklaerungspflicht` mit auslösend statt hinreichend, ‚auf Verlangen besteht‘ und wirksamem Organ), alle gültig und getötet, darunter durch die Sätze `straftat_bundes_landesgesetz`, `beende_ohne_verfahren_bleibt`, `aufklaerungspflicht_kein_umkehrschluss` und `aufklaerungspflicht_beide_organe`. `aufklaerungspflicht_offizialdelikt` bleibt ohne brechenden Mutanten (Beispielsatz; die Fälle der Definition decken die anderen Sätze ab).
+Sätze ohne brechenden Mutanten im Werkzeuglauf (4 von 9): `straftat_bundes_landesgesetz`, `beende_ohne_verfahren_bleibt`, `aufklaerungspflicht_offizialdelikt`, `aufklaerungspflicht_kein_umkehrschluss`. Definitionen ohne gültigen Werkzeug-Mutanten: `straftat`, `aufklaerungspflicht`. Dafür vier Handmutanten (beide Zweige von `straftat` auf ‚nicht geregelt‘, `aufklaerungspflicht` mit auslösend statt hinreichend und mit ‚auf Verlangen besteht‘), alle gültig und getötet, durch `straftat_bundes_landesgesetz` und `aufklaerungspflicht_kein_umkehrschluss`. `aufklaerungspflicht_offizialdelikt` und `beende_ohne_verfahren_bleibt` bleiben ohne brechenden Mutanten (Beispielsätze; die Fälle decken andere Sätze ab). Die Parameter ohne Wirkung (Beendigungsart, Ermittlungsorgan) und ihre Sätze gibt es nicht mehr, deshalb auch keine Mutanten dazu.
 
 ## Nicht modelliert
 
@@ -70,6 +70,7 @@ namespace AustrianLawLean.StPO.Grundbegriffe
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 1 Abs 1 Satz 2: Straftat -/
 
@@ -103,13 +104,6 @@ theorem straftat_bundes_landesgesetz :
   decide
 
 /-! ## § 1 Abs 2 und 3: Beginn und Ende -/
-
-/-- Wie die Beendigung des Strafverfahrens eintritt (§ 1 Abs 2 Satz 2). -/
-inductive Beendigungsart where
-  | einstellungDurchStaatsanwaltschaft
-  | ruecktrittDurchStaatsanwaltschaft
-  | gerichtlicheEntscheidung
-  deriving DecidableEq, Repr
 
 /-- Die Lage des Strafverfahrens nach § 1 Abs 2. -/
 inductive Verfahrenslage where
@@ -155,11 +149,12 @@ def verfahrenslage (ermittelt : Bool) (anfangsverdachtJa : Wertung) (konkretVerd
       | .nein => .ermittlungOhneBeschuldigten
       | .offen => .offen
 
-/-- Das Verfahren endet durch Einstellung oder Rücktritt von der Verfolgung durch die Staatsanwaltschaft oder durch gerichtliche Entscheidung
-    (`Beendigungsart`): Aus einem laufenden Verfahren wird ein beendetes; wo kein Verfahren läuft, gibt es nichts zu beenden (die Lage bleibt),
-    ebenso bei einem beendeten oder offenen.
+/-- Das Verfahren endet durch Einstellung oder Rücktritt von der Verfolgung durch die Staatsanwaltschaft oder durch gerichtliche Entscheidung: Aus einem
+    laufenden Verfahren wird ein beendetes; wo kein Verfahren läuft, gibt es nichts zu beenden (die Lage bleibt), ebenso bei einem beendeten oder offenen.
+    Die Art der Beendigung (Einstellung, Rücktritt, gerichtliche Entscheidung) ändert das Ergebnis nicht; sie ist deshalb kein Parameter. Welche Beendigung
+    eintritt, rechnen `StPO.Beendigung` und `StPO.Diversion`.
     * @key p1/abs2/satz2 -/
-def beende (l : Verfahrenslage) (_art : Beendigungsart) : Verfahrenslage :=
+def beende (l : Verfahrenslage) : Verfahrenslage :=
   match l with
   | .ermittlungOhneBeschuldigten => .beendet
   | .ermittlungGegenBeschuldigten => .beendet
@@ -177,21 +172,15 @@ theorem verfahrenslage_beispiele :
 theorem verfahrenslage_ohne_anfangsverdacht (k : Wertung) : verfahrenslage true .nein k = .keinVerfahren := by
   cases k <;> rfl
 
-/-- Aus einem laufenden Verfahren wird durch jede der drei Beendigungsarten ein beendetes. -/
-theorem beende_von_laufendem_verfahren (a : Beendigungsart) :
-    beende .ermittlungOhneBeschuldigten a = .beendet ∧ beende .ermittlungGegenBeschuldigten a = .beendet := ⟨rfl, rfl⟩
+/-- Aus einem laufenden Verfahren (mit oder ohne Beschuldigten) wird ein beendetes. -/
+theorem beende_von_laufendem_verfahren :
+    beende .ermittlungOhneBeschuldigten = .beendet ∧ beende .ermittlungGegenBeschuldigten = .beendet := ⟨rfl, rfl⟩
 
 /-- Wo kein Verfahren läuft, bleibt die Lage unverändert. -/
-theorem beende_ohne_verfahren_bleibt (a : Beendigungsart) :
-    beende .keinVerfahren a = .keinVerfahren ∧ beende .beendet a = .beendet ∧ beende .offen a = .offen := ⟨rfl, rfl, rfl⟩
+theorem beende_ohne_verfahren_bleibt :
+    beende .keinVerfahren = .keinVerfahren ∧ beende .beendet = .beendet ∧ beende .offen = .offen := ⟨rfl, rfl, rfl⟩
 
 /-! ## § 2: Amtswegigkeit -/
-
-/-- Die Organe, die nach § 2 Abs 1 aufklären müssen. -/
-inductive Ermittlungsorgan where
-  | kriminalpolizei
-  | staatsanwaltschaft
-  deriving DecidableEq, Repr
 
 /-- Wie die Straftat zu verfolgen ist. -/
 inductive Verfolgungsart where
@@ -204,27 +193,23 @@ inductive Verfolgungsart where
 /-- § 2 Abs 1: Kriminalpolizei und Staatsanwaltschaft sind im Rahmen ihrer Aufgaben verpflichtet, jeden ihnen zur Kenntnis gelangten Anfangsverdacht einer
     Straftat, die nicht bloß auf Verlangen einer hiezu berechtigten Person zu verfolgen ist, von Amts wegen aufzuklären. Bei einer Straftat, die nur auf
     Verlangen zu verfolgen ist, und bei fehlendem Anfangsverdacht sagt § 2 Abs 1 nichts (nicht geregelt, kein Umkehrschluss auf ‚keine Pflicht‘).
-    Das Organ ändert das Ergebnis nicht (Satz `aufklaerungspflicht_beide_organe`); die Pflicht gilt ‚im Rahmen ihrer Aufgaben‘ (Annahme: die Aufgabe ist gegeben).
+    Kriminalpolizei und Staatsanwaltschaft sind gleich verpflichtet; das Organ ist deshalb kein Parameter. Die Pflicht gilt ‚im Rahmen ihrer Aufgaben‘
+    (Annahme: die Aufgabe ist gegeben).
     * @key p2/abs1 -/
-def aufklaerungspflicht (_organ : Ermittlungsorgan) (anfangsverdachtJa : Wertung) (art : Verfolgungsart) : Ausgang :=
+def aufklaerungspflicht (anfangsverdachtJa : Wertung) (art : Verfolgungsart) : Ausgang :=
   match art with
   | .aufVerlangen => .nichtGeregelt
-  | .vonAmtsWegen => Ausgang.vonWertungHinreichend anfangsverdachtJa
+  | .vonAmtsWegen => vonWertungHinreichend anfangsverdachtJa
 
-/-- Bei Anfangsverdacht und Verfolgung von Amts wegen besteht die Pflicht, gleich bei welchem Organ. -/
-theorem aufklaerungspflicht_offizialdelikt (o : Ermittlungsorgan) :
-    aufklaerungspflicht o .ja .vonAmtsWegen = .besteht ∧ aufklaerungspflicht o .offen .vonAmtsWegen = .offen := by
-  cases o <;> decide
-
-/-- Kriminalpolizei und Staatsanwaltschaft sind gleich verpflichtet. -/
-theorem aufklaerungspflicht_beide_organe (a : Wertung) (v : Verfolgungsart) :
-    aufklaerungspflicht .kriminalpolizei a v = aufklaerungspflicht .staatsanwaltschaft a v := by
-  rfl
+/-- Bei Anfangsverdacht und Verfolgung von Amts wegen besteht die Pflicht; ist der Anfangsverdacht offen, bleibt es offen. -/
+theorem aufklaerungspflicht_offizialdelikt :
+    aufklaerungspflicht .ja .vonAmtsWegen = .besteht ∧ aufklaerungspflicht .offen .vonAmtsWegen = .offen := by
+  decide
 
 /-- Kein Umkehrschluss: Ohne Anfangsverdacht oder bei einer Straftat, die nur auf Verlangen zu verfolgen ist, ist das Ergebnis ‚nicht geregelt‘,
     nie ‚ausgeschlossen‘. -/
-theorem aufklaerungspflicht_kein_umkehrschluss (o : Ermittlungsorgan) (a : Wertung) :
-    aufklaerungspflicht o .nein .vonAmtsWegen = .nichtGeregelt ∧ aufklaerungspflicht o a .aufVerlangen = .nichtGeregelt := by
-  cases o <;> simp [aufklaerungspflicht, Ausgang.vonWertungHinreichend]
+theorem aufklaerungspflicht_kein_umkehrschluss (a : Wertung) :
+    aufklaerungspflicht .nein .vonAmtsWegen = .nichtGeregelt ∧ aufklaerungspflicht a .aufVerlangen = .nichtGeregelt := by
+  cases a <;> decide
 
 end AustrianLawLean.StPO.Grundbegriffe

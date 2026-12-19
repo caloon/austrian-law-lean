@@ -1,4 +1,5 @@
 import AustrianLawLean.StPO.Verfahrensstellen
+import AustrianLawLean.StPO.Beendigung
 
 /-!
 # Staatsanwaltschaften, Oberstaatsanwaltschaft und Generalprokuratur (§§ 19 bis 22, 24 StPO)
@@ -51,19 +52,20 @@ Rechtssätze zur früheren Fassung (vor dem Strafprozessreformgesetz 2008, Geric
 
 ## Befunde
 
-* **Anklage (`anklage_nur_staatsanwaltschaft`, `oberstaatsanwaltschaft_anklage_offen`):** Nur die Staatsanwaltschaft und die WKStA erheben die Anklage; Kriminalpolizei, Gericht und die übrigen Stellen schließt der Text aus („allein“); bei der Oberstaatsanwaltschaft ist es offen.
-* **Leitung (`leitung_nur_im_ermittlungsverfahren`):** Die Staatsanwaltschaft leitet das Ermittlungsverfahren, nach der Anklage nicht mehr (RS0126851); für andere Stellen sagt § 20 nichts.
+* **Anklage (`anklage_nur_staatsanwaltschaft`, `oberstaatsanwaltschaft_anklage_offen`):** Nur die Staatsanwaltschaft und die WKStA (soweit sie nach § 20a zuständig ist, `wksta_befugnis_nur_soweit_zustaendig`) erheben die Anklage; Kriminalpolizei, Gericht und die übrigen Stellen schließt der Text aus („allein“); bei der Oberstaatsanwaltschaft ist es offen. Im Rechtsmittelverfahren wird keine Anklage mehr erhoben: dort sagt § 20 für die Staatsanwaltschaft nichts (nicht geregelt).
+* **Leitung (`leitung_nur_im_ermittlungsverfahren`):** Die Staatsanwaltschaft leitet das Ermittlungsverfahren genau im Ermittlungsverfahren und in keinem anderen Abschnitt (RS0126851); die WKStA nur soweit sie zuständig ist; für andere Stellen sagt § 20 nichts.
 * **Generalprokuratur (`generalprokuratur_keine_anklage`, `mitwirkung_ostA_olg`, `mitwirkung_gp_ogh`):** Sie wirkt an den Strafverfahren des OGH mit und ist keine Anklagebehörde.
-* **Rechtshilfe (`rechtshilfe_herkunft_egal`):** Ob das Ersuchen aus dem Inland oder Ausland kommt, ändert die Zuständigkeit nicht.
+* **Rechtshilfe (`rechtshilfe_staatsanwaltschaft_beispiele`):** Die Staatsanwaltschaft ist für Ersuchen in- und ausländischer Justizbehörden zuständig, soweit nichts anderes bestimmt ist; die Herkunft des Ersuchens ist kein Parameter.
+* **Brücke zu `StPO.Beendigung` (`beendigung_zuordnung_beispiele`, `beendigung_schritt_staatsanwaltschaft`):** Die Einstellungen und die Diversion aus `Beendigung.Ausgang` sind die Schritte ‚einstellen‘ und ‚Rücktritt von der Verfolgung‘ dieses Moduls, und diese hat die Staatsanwaltschaft nach § 20 Abs 1 Satz 2; die Spruchkörper aus `Beendigung.Gericht` sind Gerichtsstufen (`gerichtsstufeVon`). `Verfahrensstellen.Verfahrensschritt` und `Beendigung.Ausgang` bleiben getrennte Typen: Der eine ordnet Zuständigkeiten, der andere ordnet den Ausgang eines Verfahrens.
 * **Stellungnahme (`stellungnahme_zustellung_gegner`):** Die Zustellung an den Gegner unterbleibt nicht, wenn sie nicht nur zu seinen Gunsten ausfällt.
 
-**Annahmen:** ‚Stelle‘ ist die Behörde, nicht die einzelne Person (Staatsanwalt, Bezirksanwalt). Die WKStA gilt für § 20 als Staatsanwaltschaft (§ 19 Abs 1 Z 3 nennt sie so, § 20a Abs 1 weist ihr Leitung und Anklage zu). „Maßgabe des Staatsanwaltschaftsgesetzes“ (§ 20 Abs 2) ist eine Eingabe (Wertung); das StAG ist nicht Teil des Modells.
+**Annahmen:** ‚Stelle‘ ist die Behörde, nicht die einzelne Person (Staatsanwalt, Bezirksanwalt). Die WKStA gilt für § 20 als Staatsanwaltschaft (§ 19 Abs 1 Z 3 nennt sie so, § 20a Abs 1 weist ihr Leitung und Anklage zu), aber nur soweit sie nach § 20a zuständig ist; das Ergebnis dieser Zuständigkeit ist die Eingabe ‚zustaendigkeitWksta‘ von `befugnis20`. „Maßgabe des Staatsanwaltschaftsgesetzes“ (§ 20 Abs 2) ist eine Eingabe (Wertung); das StAG ist nicht Teil des Modells.
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01/`): 24 Mutanten, 21 gültig, 21 getötet, 0 überlebt, 3 ungültig.
+`tools/mutiere.py` (`-j 2`, `~/scratch/mut/s01x/`, Stand nach dem Fix vom 19. Dezember 2026): 31 Mutanten, 26 gültig, 26 getötet, 0 überlebt, 5 ungültig.
 
-Sätze ohne brechenden Mutanten im Werkzeuglauf (6 von 14): `anklage_nur_staatsanwaltschaft`, `oberstaatsanwaltschaft_anklage_offen`, `entscheidung_staatsanwaltschaft_20`, `rechtshilfe_herkunft_egal`, `mitwirkung_ostA_olg`, `mitwirkung_gp_ogh`. Definition ohne gültigen Werkzeug-Mutanten: `wirktMit`. Dafür neun Handmutanten (Zweige von `befugnis20` auf ‚besteht‘ oder ‚nicht geregelt‘, Ausgänge von `rechtshilfeZustaendig` vertauscht oder von der Herkunft abhängig gemacht, beide Zweige von `wirktMit`), alle gültig und getötet, unter anderem durch `anklage_nur_staatsanwaltschaft`, `entscheidung_staatsanwaltschaft_20`, `rechtshilfe_herkunft_egal`, `mitwirkung_ostA_olg` und `mitwirkung_gp_ogh`. `oberstaatsanwaltschaft_anklage_offen` bleibt ohne brechenden Mutanten (Beispielsatz zum Zweig der Oberstaatsanwaltschaft; der Handmutant ‚besteht‘ statt ‚offen‘ wird von `anklage_nur_staatsanwaltschaft` getötet).
+Sätze ohne brechenden Mutanten im Werkzeuglauf (5 von 16): `oberstaatsanwaltschaft_anklage_offen`, `entscheidung_staatsanwaltschaft_20`, `mitwirkung_ostA_olg`, `mitwirkung_gp_ogh`, `beendigung_schritt_staatsanwaltschaft`. Definitionen ohne gültigen Werkzeug-Mutanten: `beiWkstaNurSoweitZustaendig`, `wirktMit`, `gerichtsstufeVon`. Dafür fünf Handmutanten (`beiWkstaNurSoweitZustaendig` ohne Zuständigkeit, beide Zweige von `wirktMit`, beide Zweige von `gerichtsstufeVon`), alle gültig und getötet, durch `leitung_nur_im_ermittlungsverfahren`, `wksta_befugnis_nur_soweit_zustaendig`, `mitwirkung_ostA_olg`, `mitwirkung_gp_ogh` und `beendigung_zuordnung_beispiele`. Die übrigen Sätze ohne Mutanten sind Beispielsätze zu Zweigen, die andere Sätze mit abdecken (`oberstaatsanwaltschaft_anklage_offen`, `entscheidung_staatsanwaltschaft_20`) oder Brücken, deren Mutanten in den Zielmodulen sterben (`beendigung_schritt_staatsanwaltschaft`). Die Sätze über die Herkunft des Rechtshilfeersuchens (‚rechtshilfe_herkunft_egal‘) gibt es nicht mehr.
 
 ## Nicht modelliert
 
@@ -81,6 +83,7 @@ namespace AustrianLawLean.StPO.Staatsanwaltschaft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 19: Die Staatsanwaltschaften -/
 
@@ -122,88 +125,110 @@ theorem sitz_nur_bei_staatsanwaltschaften (s : Stelle) (g : Gerichtsstufe) (h : 
 
 /-! ## § 20: Die Staatsanwaltschaft -/
 
-/-- Wer darf den Schritt `a` im Verfahrensabschnitt `ab` vornehmen (§ 20 Abs 1)?
+/-- Die WKStA hat die Befugnisse des § 20 nur soweit sie nach § 20a zuständig ist (§ 19 Abs 1 Z 3, § 20a Abs 1): `zustaendig` ist das Ergebnis der
+    Zuständigkeit nach § 20a (`Wirtschaftsstaatsanwaltschaft.zustaendigAbs1`). Nur eine Befugnis (`besteht`) hängt daran: Sie besteht, wenn die Zuständigkeit besteht,
+    ist offen, wenn sie offen ist, und ist nicht geregelt (`nichtGeregelt`), wenn § 20a zur Zuständigkeit schweigt; was § 20 selbst ausschließt oder offen
+    lässt, bleibt es unabhängig von der Zuständigkeit (feststehend schlägt offen). -/
+def beiWkstaNurSoweitZustaendig (zustaendig : Ausgang) (befugnis : Ausgang) : Ausgang :=
+  match befugnis with
+  | .besteht => zustaendig
+  | andere => andere
+
+/-- Wer darf den Schritt `a` im Verfahrensabschnitt `ab` vornehmen (§ 20 Abs 1)? `zustaendigkeitWksta` ist das Ergebnis der Zuständigkeit der WKStA nach
+    § 20a; es wirkt nur bei `.wksta` (für alle anderen Stellen ist es ohne Bedeutung).
     * Die Staatsanwaltschaft (und für ihre Fälle die WKStA, § 20a) leitet das Ermittlungsverfahren; nach der Anklage nicht mehr (RS0126851:
       sie verliert die verfahrensführende Rolle an das Gericht). Für andere Stellen sagt Satz 1 nichts (nicht geregelt).
     * Die Anklage steht der Staatsanwaltschaft „allein“ zu: andere Stellen sind ausgeschlossen; die Oberstaatsanwaltschaft bleibt offen (siehe
-      Spannungen: § 21 Abs 2 Satz 2).
+      Spannungen: § 21 Abs 2 Satz 2). Im Rechtsmittelverfahren wird keine Anklage mehr erhoben; dort sagt § 20 für die Staatsanwaltschaft nichts
+      (nicht geregelt), die anderen Stellen bleiben als Anklagende ausgeschlossen.
     * Die Staatsanwaltschaft entscheidet, ob Anklage eingebracht, vom Verfolgen zurückgetreten oder das Verfahren eingestellt wird (Satz 2);
       für andere Stellen sagt Satz 2 nichts.
     * Alle anderen Schritte regelt § 20 Abs 1 nicht.
     * @key p20/abs1/satz1
     * @key p20/abs1/satz2 -/
-def befugnis20 (s : Stelle) (ab : Verfahrensabschnitt) (a : Verfahrensschritt) : Ausgang :=
+def befugnis20 (s : Stelle) (ab : Verfahrensabschnitt) (a : Verfahrensschritt) (zustaendigkeitWksta : Ausgang) : Ausgang :=
   match a with
   | .ermittlungsverfahrenLeiten =>
       match s with
-      | .staatsanwaltschaft | .wksta =>
-          if ab = .ermittlungsverfahren then .besteht else .ausgeschlossen
+      | .staatsanwaltschaft => if ab = .ermittlungsverfahren then .besteht else .ausgeschlossen
+      | .wksta => beiWkstaNurSoweitZustaendig zustaendigkeitWksta (if ab = .ermittlungsverfahren then .besteht else .ausgeschlossen)
       | _ => .nichtGeregelt
   | .anklageErheben =>
       match s with
-      | .staatsanwaltschaft | .wksta => .besteht
+      | .staatsanwaltschaft => if ab = .rechtsmittelverfahren then .nichtGeregelt else .besteht
+      | .wksta => beiWkstaNurSoweitZustaendig zustaendigkeitWksta (if ab = .rechtsmittelverfahren then .nichtGeregelt else .besteht)
       | .oberstaatsanwaltschaft => .offen
       | _ => .ausgeschlossen
   | .ruecktrittVonVerfolgung | .einstellen =>
       match s with
-      | .staatsanwaltschaft | .wksta => .besteht
+      | .staatsanwaltschaft => .besteht
+      | .wksta => beiWkstaNurSoweitZustaendig zustaendigkeitWksta .besteht
       | _ => .nichtGeregelt
   | _ => .nichtGeregelt
 
-/-- Die Anklage erheben nur Staatsanwaltschaft und WKStA; Kriminalpolizei, Gericht, Generalprokuratur und die übrigen Stellen sind ausgeschlossen
-    („allein“), in jedem Abschnitt des Verfahrens. -/
-theorem anklage_nur_staatsanwaltschaft (s : Stelle) (ab : Verfahrensabschnitt) :
-    (befugnis20 s ab .anklageErheben = .besteht ↔ (s = .staatsanwaltschaft ∨ s = .wksta)) ∧
-    (befugnis20 .kriminalpolizei ab .anklageErheben = .ausgeschlossen) ∧
-    (befugnis20 .gericht ab .anklageErheben = .ausgeschlossen) := by
+/-- Die Anklage erheben nur Staatsanwaltschaft und WKStA (im Ermittlungs- und im Hauptverfahren, die WKStA soweit sie zuständig ist); Kriminalpolizei, Gericht,
+    Generalprokuratur und die übrigen Stellen sind ausgeschlossen („allein“), in jedem Abschnitt des Verfahrens. -/
+theorem anklage_nur_staatsanwaltschaft (s : Stelle) (ab : Verfahrensabschnitt) (z : Ausgang) :
+    (ab ≠ .rechtsmittelverfahren → (befugnis20 s ab .anklageErheben .besteht = .besteht ↔ (s = .staatsanwaltschaft ∨ s = .wksta))) ∧
+    (befugnis20 .kriminalpolizei ab .anklageErheben z = .ausgeschlossen) ∧
+    (befugnis20 .gericht ab .anklageErheben z = .ausgeschlossen) := by
   refine ⟨?_, rfl, rfl⟩
-  cases s <;> simp [befugnis20]
+  intro h
+  cases s <;> cases ab <;> simp_all [befugnis20, beiWkstaNurSoweitZustaendig]
 
 /-- Die Oberstaatsanwaltschaft: ob sie die Anklage erheben darf, ist offen (Wortlautfrage, siehe Spannungen). -/
-theorem oberstaatsanwaltschaft_anklage_offen (ab : Verfahrensabschnitt) :
-    befugnis20 .oberstaatsanwaltschaft ab .anklageErheben = .offen := rfl
+theorem oberstaatsanwaltschaft_anklage_offen (ab : Verfahrensabschnitt) (z : Ausgang) :
+    befugnis20 .oberstaatsanwaltschaft ab .anklageErheben z = .offen := rfl
 
-/-- Die Leitung des Ermittlungsverfahrens hat die Staatsanwaltschaft nur im Ermittlungsverfahren; nach der Anklage ist sie ausgeschlossen
-    (RS0126851), für andere Stellen ist es nicht geregelt. -/
-theorem leitung_nur_im_ermittlungsverfahren :
-    befugnis20 .staatsanwaltschaft .ermittlungsverfahren .ermittlungsverfahrenLeiten = .besteht ∧
-    befugnis20 .staatsanwaltschaft .hauptverfahren .ermittlungsverfahrenLeiten = .ausgeschlossen ∧
-    befugnis20 .wksta .ermittlungsverfahren .ermittlungsverfahrenLeiten = .besteht ∧
-    befugnis20 .kriminalpolizei .ermittlungsverfahren .ermittlungsverfahrenLeiten = .nichtGeregelt := by
+/-- Die Leitung des Ermittlungsverfahrens hat die Staatsanwaltschaft genau im Ermittlungsverfahren; in jedem anderen Abschnitt (Hauptverfahren, Rechtsmittelverfahren)
+    ist sie ausgeschlossen (RS0126851). Für die WKStA gilt dasselbe nur soweit sie zuständig ist; alle anderen Stellen sind nicht geregelt. -/
+theorem leitung_nur_im_ermittlungsverfahren (s : Stelle) (ab : Verfahrensabschnitt) (z : Ausgang) :
+    (befugnis20 .staatsanwaltschaft ab .ermittlungsverfahrenLeiten z = .besteht ↔ ab = .ermittlungsverfahren) ∧
+    (ab ≠ .ermittlungsverfahren → befugnis20 .staatsanwaltschaft ab .ermittlungsverfahrenLeiten z = .ausgeschlossen) ∧
+    (ab ≠ .ermittlungsverfahren → befugnis20 .wksta ab .ermittlungsverfahrenLeiten z = .ausgeschlossen) ∧
+    (befugnis20 .wksta .ermittlungsverfahren .ermittlungsverfahrenLeiten z = z) ∧
+    (s ≠ .staatsanwaltschaft → s ≠ .wksta → befugnis20 s ab .ermittlungsverfahrenLeiten z = .nichtGeregelt) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · cases ab <;> simp [befugnis20]
+  · intro h; cases ab <;> simp_all [befugnis20]
+  · intro h; cases ab <;> simp_all [befugnis20, beiWkstaNurSoweitZustaendig]
+  · simp [befugnis20, beiWkstaNurSoweitZustaendig]
+  · intro h1 h2; cases s <;> simp_all [befugnis20]
+
+/-- Die WKStA hat die Befugnisse des § 20 nur soweit sie nach § 20a zuständig ist: Besteht ihre Zuständigkeit nicht (nicht geregelt), besteht keine der Befugnisse
+    (Beispiele; die Verbindung zu § 20a rechnet `Wirtschaftsstaatsanwaltschaft.wkstaObliegt`). -/
+theorem wksta_befugnis_nur_soweit_zustaendig :
+    befugnis20 .wksta .ermittlungsverfahren .ermittlungsverfahrenLeiten .nichtGeregelt = .nichtGeregelt ∧
+    befugnis20 .wksta .ermittlungsverfahren .einstellen .nichtGeregelt = .nichtGeregelt ∧
+    befugnis20 .wksta .ermittlungsverfahren .anklageErheben .nichtGeregelt = .nichtGeregelt ∧
+    befugnis20 .wksta .ermittlungsverfahren .anklageErheben .offen = .offen ∧
+    befugnis20 .wksta .ermittlungsverfahren .anklageErheben .besteht = .besteht ∧
+    befugnis20 .wksta .rechtsmittelverfahren .anklageErheben .besteht = .nichtGeregelt ∧
+    befugnis20 .wksta .rechtsmittelverfahren .anklageErheben .offen = .nichtGeregelt ∧
+    befugnis20 .wksta .hauptverfahren .ermittlungsverfahrenLeiten .nichtGeregelt = .ausgeschlossen := by
   decide
 
 /-- Rücktritt von der Verfolgung und Einstellung entscheidet die Staatsanwaltschaft (Satz 2); für das Gericht sagt Satz 2 nichts. -/
 theorem entscheidung_staatsanwaltschaft_20 :
-    befugnis20 .staatsanwaltschaft .ermittlungsverfahren .einstellen = .besteht ∧
-    befugnis20 .staatsanwaltschaft .ermittlungsverfahren .ruecktrittVonVerfolgung = .besteht ∧
-    befugnis20 .gericht .ermittlungsverfahren .einstellen = .nichtGeregelt := by
+    befugnis20 .staatsanwaltschaft .ermittlungsverfahren .einstellen .nichtGeregelt = .besteht ∧
+    befugnis20 .staatsanwaltschaft .ermittlungsverfahren .ruecktrittVonVerfolgung .nichtGeregelt = .besteht ∧
+    befugnis20 .gericht .ermittlungsverfahren .einstellen .nichtGeregelt = .nichtGeregelt := by
   decide
 
-/-- Woher ein Rechtshilfeersuchen kommt. -/
-inductive Herkunft where
-  | inland
-  | ausland
-  deriving DecidableEq, Repr
-
 /-- § 20 Abs 3: Die Staatsanwaltschaft ist auch für die Erledigung von Rechtshilfeersuchen in- und ausländischer Justizbehörden zuständig, soweit im
-    Einzelnen nichts anderes bestimmt wird. Die Herkunft des Ersuchens ändert nichts (Satz `rechtshilfe_herkunft_egal`); bestimmt etwas anderes
-    eine Sondervorschrift, sagt § 20 Abs 3 nichts mehr (nicht geregelt).
+    Einzelnen nichts anderes bestimmt wird. Ob das Ersuchen aus dem In- oder Ausland kommt, ändert nichts („in- und ausländischer
+    Justizbehörden“) und ist deshalb kein Parameter; bestimmt etwas anderes eine Sondervorschrift, sagt § 20 Abs 3 nichts mehr (nicht geregelt).
     * @key p20/abs3 -/
-def rechtshilfeZustaendig (s : Stelle) (_herkunft : Herkunft) (andersBestimmt : Bool) : Ausgang :=
+def rechtshilfeZustaendig (s : Stelle) (andersBestimmt : Bool) : Ausgang :=
   match s with
   | .staatsanwaltschaft | .wksta => if andersBestimmt then .nichtGeregelt else .besteht
   | _ => .nichtGeregelt
 
-/-- Das Ersuchen aus dem Inland und das aus dem Ausland werden gleich behandelt. -/
-theorem rechtshilfe_herkunft_egal (s : Stelle) (b : Bool) :
-    rechtshilfeZustaendig s .inland b = rechtshilfeZustaendig s .ausland b := by
-  cases s <;> rfl
-
 /-- Beispiele: ohne Sondervorschrift ist die Staatsanwaltschaft zuständig, mit Sondervorschrift sagt Abs 3 nichts. -/
 theorem rechtshilfe_staatsanwaltschaft_beispiele :
-    rechtshilfeZustaendig .staatsanwaltschaft .ausland false = .besteht ∧
-    rechtshilfeZustaendig .staatsanwaltschaft .ausland true = .nichtGeregelt ∧
-    rechtshilfeZustaendig .gericht .inland false = .nichtGeregelt := by
+    rechtshilfeZustaendig .staatsanwaltschaft false = .besteht ∧
+    rechtshilfeZustaendig .staatsanwaltschaft true = .nichtGeregelt ∧
+    rechtshilfeZustaendig .gericht false = .nichtGeregelt := by
   decide
 
 /-- § 20 Abs 2: Ermittlungen, Anordnungen und andere Verfahrenshandlungen in Verfahren wegen Straftaten, für die im Hauptverfahren das
@@ -212,7 +237,7 @@ theorem rechtshilfe_staatsanwaltschaft_beispiele :
     des StAG (Wertung, hier nicht Teil des Modells).
     * @key p20/abs2 -/
 def bezirksanwaltUebertragbar (hauptverfahrenBeimBezirksgericht : Bool) (massgabeStAG : Wertung) : Ausgang :=
-  if hauptverfahrenBeimBezirksgericht then Ausgang.vonWertungAusloesend massgabeStAG else .nichtGeregelt
+  if hauptverfahrenBeimBezirksgericht then vonWertungAusloesend massgabeStAG else .nichtGeregelt
 
 /-- Die Übertragung auf Bezirksanwälte hängt an beidem: am Bezirksgericht und an der Maßgabe des StAG; fehlt das Bezirksgericht, bleibt die Maßgabe
     ohne Wirkung. -/
@@ -232,7 +257,7 @@ theorem bezirksanwalt_beispiele :
 def wirktMit (s : Stelle) (g : Gerichtsstufe) : Ausgang :=
   match s, g with
   | .oberstaatsanwaltschaft, .oberlandesgericht => .besteht
-  | .generalprokuratur, .oberstergerichtshof => .besteht
+  | .generalprokuratur, .obersterGerichtshof => .besteht
   | _, _ => .nichtGeregelt
 
 /-- Mitwirkung der Oberstaatsanwaltschaft am Oberlandesgericht. -/
@@ -242,14 +267,14 @@ theorem mitwirkung_ostA_olg :
 
 /-- Mitwirkung der Generalprokuratur am Obersten Gerichtshof. -/
 theorem mitwirkung_gp_ogh :
-    wirktMit .generalprokuratur .oberstergerichtshof = .besteht ∧ wirktMit .generalprokuratur .oberlandesgericht = .nichtGeregelt := by
+    wirktMit .generalprokuratur .obersterGerichtshof = .besteht ∧ wirktMit .generalprokuratur .oberlandesgericht = .nichtGeregelt := by
   decide
 
 /-- Die Generalprokuratur schreitet nicht als Anklagebehörde ein: Die Anklage steht der Staatsanwaltschaft „allein“ zu, die Generalprokuratur ist
     keine der drei Staatsanwaltschaften des § 19 Abs 1.
     * @key p22/t1/satz2 -/
-theorem generalprokuratur_keine_anklage (ab : Verfahrensabschnitt) :
-    befugnis20 .generalprokuratur ab .anklageErheben = .ausgeschlossen ∧ istStaatsanwaltschaft .generalprokuratur = false := ⟨rfl, rfl⟩
+theorem generalprokuratur_keine_anklage (ab : Verfahrensabschnitt) (z : Ausgang) :
+    befugnis20 .generalprokuratur ab .anklageErheben z = .ausgeschlossen ∧ istStaatsanwaltschaft .generalprokuratur = false := ⟨rfl, rfl⟩
 
 /-- § 21 Abs 2: Die Oberstaatsanwaltschaft führt die Aufsicht über die ihr unterstellten Staatsanwaltschaften und darf sich an jedem Verfahren in ihrem
     Zuständigkeitsbereich unmittelbar beteiligen (Satz 1); im Einzelfall kann sie die Aufgaben und Befugnisse einer Staatsanwaltschaft übernehmen
@@ -290,5 +315,37 @@ def stellungnahmeZustellung (nurZuGunstenDesGegners : Bool) : Zustellung :=
 theorem stellungnahme_zustellung_gegner :
     stellungnahmeZustellung false = .geboten ∧ stellungnahmeZustellung true = .kannUnterbleiben := by
   decide
+
+/-! ## Brücke zu `StPO.Beendigung` -/
+
+/-- Brücke zu `Beendigung.Ausgang` (Ausgang des Ermittlungsverfahrens nach §§ 190, 191, 198): Die drei Einstellungen sind der Schritt ‚einstellen‘, die Diversion der
+    Rücktritt von der Verfolgung (§ 20 Abs 1 Satz 2); bei Weiterverfolgung steht kein Schritt dieses Moduls fest (`none`: die Anklage ist hier nicht
+    Ergebnis der Beendigungsprüfung). -/
+def beendigungsSchritt : Beendigung.Ausgang → Option Verfahrensschritt
+  | .einstellung190 | .einstellung191 | .einstellung192 => some .einstellen
+  | .diversion => some .ruecktrittVonVerfolgung
+  | .weiterVerfolgung => none
+
+/-- Brücke zu `Beendigung.Gericht` (Spruchkörper): Landesgericht (Einzelrichter oder Kollegialgericht) und Bezirksgericht sind Gerichtsstufen dieses Moduls. -/
+def gerichtsstufeVon : Beendigung.Gericht → Gerichtsstufe
+  | .landesgerichtEinzelrichter | .landesgerichtKollegial => .landesgericht
+  | .bezirksgericht => .bezirksgericht
+
+/-- Die Zuordnung der Ausgänge (Beispiele): Einstellungen sind ‚einstellen‘, die Diversion ist der Rücktritt von der Verfolgung, bei Weiterverfolgung steht kein Schritt
+    fest; Landesgericht (Einzelrichter oder Kollegialgericht) und Bezirksgericht sind Gerichtsstufen. -/
+theorem beendigung_zuordnung_beispiele :
+    beendigungsSchritt .einstellung190 = some .einstellen ∧ beendigungsSchritt .einstellung191 = some .einstellen ∧
+    beendigungsSchritt .einstellung192 = some .einstellen ∧ beendigungsSchritt .diversion = some .ruecktrittVonVerfolgung ∧
+    beendigungsSchritt .weiterVerfolgung = none ∧
+    gerichtsstufeVon .landesgerichtEinzelrichter = .landesgericht ∧ gerichtsstufeVon .landesgerichtKollegial = .landesgericht ∧
+    gerichtsstufeVon .bezirksgericht = .bezirksgericht := by
+  decide
+
+/-- Jeder Ausgang des Ermittlungsverfahrens mit Schritt (`Beendigung.Ausgang`) ist der Staatsanwaltschaft nach § 20 Abs 1 Satz 2 zugewiesen: Einstellung und Rücktritt von
+    der Verfolgung entscheidet sie; die Befugnis besteht (die WKStA, soweit sie nach § 20a zuständig ist). -/
+theorem beendigung_schritt_staatsanwaltschaft (a : Beendigung.Ausgang) (v : Verfahrensschritt) (ab : Verfahrensabschnitt) (z : Ausgang)
+    (h : beendigungsSchritt a = some v) :
+    befugnis20 .staatsanwaltschaft ab v z = .besteht ∧ befugnis20 .wksta ab v .besteht = .besteht := by
+  cases a <;> simp [beendigungsSchritt] at h <;> subst h <;> simp [befugnis20, beiWkstaNurSoweitZustaendig]
 
 end AustrianLawLean.StPO.Staatsanwaltschaft
