@@ -204,7 +204,7 @@ theorem zahlungsauftrag_vor_zahlungsbefehl :
 
 /-- Mehrere Beklagte nach der Lesart des LG für ZRS Wien (RWN0000029, zweite Instanz): Fehlen die Voraussetzungen des Mahnverfahrens nur für einen
     Beklagten, ist es für alle nicht anzuwenden; der Zahlungsbefehl ergeht nur, wenn er für jeden Beklagten zu erlassen ist.
-    * @key p244/abs1 -/
+    * Rechtsprechungs-Lesart, keine eigene Stelle des Gesetzes. -/
 def ausgangMehrereBeklagte (ausgaenge : List Mahnausgang244) : Mahnausgang244 :=
   if ausgaenge.all (· = .zahlungsbefehl) then .zahlungsbefehl
   else match ausgaenge.find? (fun a => match a with | .keinZahlungsbefehl _ => true | _ => false) with
