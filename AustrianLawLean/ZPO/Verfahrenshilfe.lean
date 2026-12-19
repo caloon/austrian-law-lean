@@ -139,7 +139,9 @@ def tragbar : Partei → Nat
     Bei teilweiser Bewilligung (so weit außerstande) entspricht der befreite Betrag den Kosten abzüglich
     des tragbaren Teils. Für juristische Personen kennt Abs 2 nur Bewilligung oder Versagung: reichen
     die Mittel nicht, ist zu bewilligen; das Modell gibt dann ebenfalls den Teil an, der über den Mitteln
-    liegt (Annahme). -/
+    liegt (Annahme).
+    * @key 10001699/p63/abs1/satz1
+    * @key 10001699/p63/abs2/satz1 -/
 def bewilligung (p : Partei) (kosten : Nat) (offenbarMutwilligOderAussichtslos : Bool) : Bewilligung :=
   if offenbarMutwilligOderAussichtslos then .versagt .mutwilligOderAussichtslos
   else if kosten ≤ tragbar p then .versagt .nichtBeduerftig
@@ -173,26 +175,31 @@ inductive Umfang where
   deriving DecidableEq, Repr
 
 /-- § 64 Abs 2 Satz 2: Die Begünstigung nach Z 3 (Rechtsanwalt) darf nur in vollem Ausmaß gewährt
-    werden. -/
+    werden.
+    * @key 10001699/p64/abs2/satz2 -/
 def umfangZulaessig : Beguenstigung → Umfang → Bool
   | .rechtsanwalt, .teilweise => false
   | _, _ => true
 
 /-- § 64 Abs 1 Z 3: Ein Rechtsanwalt kann beigegeben werden, wenn die Vertretung gesetzlich geboten
-    ist (§ 27 ZPO) oder nach der Lage des Falles erforderlich erscheint (Parameter). -/
+    ist (§ 27 ZPO) oder nach der Lage des Falles erforderlich erscheint (Parameter).
+    * @key 10001699/p64/abs1/z3/satz1 -/
 def anwaltBeigebbar (geboten erforderlichNachLage : Bool) : Bool := geboten || erforderlichNachLage
 
 /-- § 64 Abs 1 Z 4: Klage zu Protokoll beim Bezirksgericht des Aufenthalts: Die Vertretung durch einen
     Rechtsanwalt ist gesetzlich nicht geboten, es wird kein Rechtsanwalt beigegeben, und die Klage soll
-    bei einem Gericht außerhalb des Aufenthaltssprengels angebracht werden. -/
+    bei einem Gericht außerhalb des Aufenthaltssprengels angebracht werden.
+    * @key 10001699/p64/abs1/z4 -/
 def klageZuProtokollMoeglich (geboten anwaltBeigegeben anderesGerichtssprengel : Bool) : Bool :=
   !geboten && !anwaltBeigegeben && anderesGerichtssprengel
 
 /-- § 64 Abs 4: Ein Vorschuss auf die Barauslagen des Vertreters ist zu gewähren, wenn sie voraussichtlich
-    100 Euro (10 000 Cent) übersteigen. -/
+    100 Euro (10 000 Cent) übersteigen.
+    * @key 10001699/p64/abs4 -/
 def vorschussBarauslagen (voraussichtlich : Nat) : Bool := decide (10000 < voraussichtlich)
 
-/-- § 66 Abs 1 Satz 2: Das Vermögensbekenntnis darf nicht mehr als vier Wochen (28 Tage) alt sein. -/
+/-- § 66 Abs 1 Satz 2: Das Vermögensbekenntnis darf nicht mehr als vier Wochen (28 Tage) alt sein.
+    * @key 10001699/p66/abs1/satz2 -/
 def bekenntnisAktuell (alterTage : Nat) : Bool := decide (alterTage ≤ 28)
 
 /-- § 71 Abs 2: Die Posten einer Nachzahlung in der Reihenfolge des Beschlusses. -/
@@ -207,7 +214,9 @@ inductive Posten where
 
 /-- § 71 Abs 1 und 2: Aufteilung des Betrags, den die Partei ohne Beeinträchtigung des notwendigen
     Unterhalts leisten kann (`verfuegbar`), auf die Posten in der Reihenfolge des Gesetzes. Gibt die
-    nachgezahlten Beträge für Barauslagen, Anwalt und Gebühren. -/
+    nachgezahlten Beträge für Barauslagen, Anwalt und Gebühren.
+    * @key 10001699/p71/abs1/satz1
+    * @key 10001699/p71/abs2/satz1 -/
 def nachzahlung (verfuegbar barauslagen anwalt gebuehren : Nat) : Nat × Nat × Nat :=
   let b := min verfuegbar barauslagen
   let a := min (verfuegbar - b) anwalt
@@ -215,7 +224,8 @@ def nachzahlung (verfuegbar barauslagen anwalt gebuehren : Nat) : Nat × Nat × 
   (b, a, g)
 
 /-- § 71 Abs 1 Satz 2: Nach Ablauf von drei Jahren nach Abschluss des Verfahrens kann die Nachzahlung
-    nicht mehr auferlegt werden (`dreiJahreAbgelaufen`: Parameter, Fristberechnung nicht modelliert). -/
+    nicht mehr auferlegt werden (`dreiJahreAbgelaufen`: Parameter, Fristberechnung nicht modelliert).
+    * @key 10001699/p71/abs1/satz2 -/
 def nachzahlungAuferlegbar (dreiJahreAbgelaufen leistungsfaehig : Bool) : Bool :=
   !dreiJahreAbgelaufen && leistungsfaehig
 

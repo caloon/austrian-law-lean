@@ -158,7 +158,10 @@ structure Ermessen where
 
 /-- §§ 41 Abs 1, 43 ZPO: Kostenfolge nach dem Ausgang. `klagebetrag` ist der eingeklagte Betrag,
     `zugesprochen` der zugesprochene Betrag in Cent. Voller Erfolg: § 41; voller Misserfolg: § 41
-    (umgekehrt); teilweiser Erfolg: § 43. -/
+    (umgekehrt); teilweiser Erfolg: § 43.
+    * @key 10001699/p41/abs1/satz1
+    * @key 10001699/p43/abs1/satz1
+    * @key 10001699/p43/abs2 -/
 def kostenfolge (klagebetrag zugesprochen : Nat) (e : Ermessen) : Kostenfolge :=
   if klagebetrag ≤ zugesprochen then .beklagterErsetztAlles
   else if zugesprochen = 0 then .klaegerErsetztAlles
@@ -171,7 +174,8 @@ def kostenfolge (klagebetrag zugesprochen : Nat) (e : Ermessen) : Kostenfolge :=
   else .geteilt zugesprochen klagebetrag
 
 /-- § 43 Abs 1 Satz 3: Gerichtsgebühren und die dort genannten Kosten, die die Partei getragen hat,
-    werden ihr mit dem Teil zugesprochen, der dem Ausmaß ihres Obsiegens entspricht (abgerundet). -/
+    werden ihr mit dem Teil zugesprochen, der dem Ausmaß ihres Obsiegens entspricht (abgerundet).
+    * @key 10001699/p43/abs1/satz3 -/
 def anteil (kosten obsiegen gesamt : Nat) : Nat := kosten * obsiegen / gesamt
 
 /-- § 43 Abs 1 Satz 1 und 2 ZPO, Quotenkompensation nach OGH 6 Ob 78/25a: Die Partei, die mit
@@ -194,12 +198,14 @@ def netto (anwaltKlaeger anwaltBeklagter gebuehrKlaeger gebuehrBeklagter klagebe
 
 /-- § 45 ZPO: Die Prozesskosten fallen dem Kläger zur Last, wenn der Beklagte keine Veranlassung zur
     Klage gegeben und sofort bei erster Gelegenheit anerkannt hat. „Veranlassung“ ist ein unbestimmter
-    Begriff (Parameter). -/
+    Begriff (Parameter).
+    * @key 10001699/p45/t1/satz1 -/
 def anerkenntnisKostenKlaeger (veranlassung sofortAnerkannt : Bool) : Bool :=
   !veranlassung && sofortAnerkannt
 
 /-- § 41 Abs 3 Satz 2: Ersatzfähige Kosten, wenn für dieselbe Partei mehrere Rechtsanwälte beigezogen
-    wurden. `gesamt` sind die Kosten aller, `einAnwalt` die Kosten der Beiziehung eines Anwalts. -/
+    wurden. `gesamt` sind die Kosten aller, `einAnwalt` die Kosten der Beiziehung eines Anwalts.
+    * @key 10001699/p41/abs3/satz2 -/
 def ersatzMehrereAnwaelte (gesamt einAnwalt : Nat) (wechselNotwendig : Bool) : Nat :=
   if wechselNotwendig then gesamt else min gesamt einAnwalt
 

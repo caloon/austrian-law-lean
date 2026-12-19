@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Rekurs514
+import AustrianLawLean.ZPO.Fristberechnung125
 
 /-!
 # Rekursverfahren: Frist, Beantwortung, Vorlage, Zurückweisung, aufschiebende Wirkung (§§ 521 bis 525 ZPO)
@@ -137,7 +138,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 521 (54 T
 
 Das Modul `Rekursverfahren521` bildet §§ 521 bis 525 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Rekursfrist (`rekursfrist521_beispiele`, `rekursfrist521_verfahrenshilfe`, `rekursfrist_verlaengerung_unerheblich`, `mehrere521_lesarten`, `antrag521_beispiele`, `fristBeginn_wie_beantwortung`):** Die Frist beträgt 14 Tage (andere Beschlüsse) oder vier Wochen (Endbeschluss und Aufhebungsbeschluss nach § 519 Abs 1 Z 2), beginnt mit der Zustellung der schriftlichen Ausfertigung, rückt bei freien Tagen und kann nicht verlängert werden (bewiesen); ein innerhalb der Frist gestellter Verfahrenshilfeantrag verschiebt den Beginn wie in § 464 Abs 3, ein neuerlicher Antrag unterbricht nicht.
+* **Rekursfrist (`rekursfrist521_beispiele`, `rekursfrist521_verfahrenshilfe`, `rekursfrist_hemmung222`, `rekursfrist_wie_notfristEndeImVerfahren`, `rekursfrist_verlaengerung_unerheblich`, `mehrere521_lesarten`, `antrag521_beispiele`, `fristBeginn_wie_beantwortung`):** Die Frist beträgt 14 Tage (andere Beschlüsse) oder vier Wochen (Endbeschluss und Aufhebungsbeschluss nach § 519 Abs 1 Z 2), beginnt mit der Zustellung der schriftlichen Ausfertigung, rückt bei freien Tagen und kann nicht verlängert werden (bewiesen); ein innerhalb der Frist gestellter Verfahrenshilfeantrag verschiebt den Beginn wie in § 464 Abs 3, ein neuerlicher Antrag unterbricht nicht.
 * **Beantwortung (`zustellung521a_beispiele`, `beantwortungsfrist521a_beispiele`, `anwalt521a_beispiele`, `beantwortung521a_lesarten`, `kosten521a_beispiele`, `verweisung521a_beispiele`):** Das Prozessgericht stellt die Rekursschrift nach Streitanhängigkeit bei nicht bloß verfahrensleitenden Beschlüssen zu, wenn es nicht zurückweist; der Rekursgegner hat dieselbe Frist wie der Rekurswerber, ab Zustellung der Rekursschrift; die Beantwortung braucht die Unterschrift eines Rechtsanwalts.
 * **Vorentscheidung und Vorlage (`rekursvorentscheidung522_beispiele`, `vorlage522_beispiele`, `berichtigung522_lesarten`):** Bei den Beschlüssen des Abs 1 kann das Gericht dem Rekurs selbst stattgeben; sonst und bei Nichtstattgabe ist der Rekurs dem Rekursgericht vorzulegen, bei zweiseitigem Rekurs erst nach der Beantwortung oder dem Ablauf der Frist.
 * **Zurückweisung (`zurueckweisung523_beispiele`, `zurueckweisung523_lesarten`, `rekursgericht523_beispiele`):** Unzulässige und verspätete Rekurse sind von Amts wegen zurückzuweisen, nicht bei zweitinstanzlichen Entscheidungen, die nur wegen Fehlens einer erheblichen Rechtsfrage unzulässig sind; das Recht der zweiten Instanz bleibt, wenn das Erstgericht nicht zurückgewiesen hat.
@@ -147,7 +148,7 @@ Das Modul `Rekursverfahren521` bildet §§ 521 bis 525 in Definitionen und Sätz
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). ‚Nur‘ nennt eine notwendige Bedingung: Fehlt sie, ist die Folge `ausgeschlossen`; ist sie erfüllt, folgt daraus allein nichts.
-* Die Rekursfrist und die Frist der Rekursbeantwortung rechnen ab dem Tag nach der Zustellung (Handlungsfrist nach § 126 Abs 2, Notfrist nach § 521a), 14 Tage und vier Wochen = 28 Tage, ein Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten anderen Tag (`Bevollmaechtigte34.tagesfristEnde`); die Hemmung der Notfristen nach § 222 ist nicht eingerechnet.
+* Die Rekursfrist und die Frist der Rekursbeantwortung rechnen ab dem Tag nach der Zustellung (Handlungsfrist nach § 126 Abs 2, Notfrist nach § 521a), 14 Tage und vier Wochen = 28 Tage, ein Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten anderen Tag ; die Notfristen im Rekursverfahren werden nach § 222 gehemmt (`Fristberechnung125.notfristEndeTag`), außer in den Verfahren des Abs 2 Satz 2 Z 1 bis 10 (die Lage `Notfristlage` ist Eingabe, ohne Voreinstellung; Versäumungs- und Anerkenntnisurteile betreffen den Rekurs nicht, Abs 2 Satz 1 nennt nur Berufung und Revision).
 * Die Verfahrenshilfe verschiebt den Fristbeginn nur bei einem innerhalb der Frist gestellten Antrag (§ 464 Abs 3 sinngemäß); `Berufungsbeantwortung468.beantwortungsfristBeginn` rechnet mit 28 Tagen, deshalb bildet `fristBeginnNachAntrag` dieselbe Regel für beliebig lange Fristen; der Satz `fristBeginn_wie_beantwortung` beweist, dass beide bei 28 Tagen übereinstimmen.
 * Wertungen (‚bloß verfahrensleitend‘, ‚unverhältnismäßiger Nachteil‘, ‚Zweck vereitelt‘, ‚offenbar unrichtig‘, ‚uneinsichtig‘) sind Eingaben; Voreinstellungen gibt es nicht.
 * Die Hemmungsbefugnis nach Abs 3 kommt dem Vorsteher, dem Vorsitzenden des Senats, dem beauftragten oder ersuchten Richter bei Rekursen gegen deren Beschlüsse zu; für das Rekursgericht selbst regelt § 524 nichts (OGH RS0121085: stets das Gericht erster Instanz).
@@ -163,6 +164,8 @@ Sätze ohne brechenden Mutanten (rekursfrist_verlaengerung_unerheblich, beantwor
 Definitionen ohne Killer: `rekursfristEnde`: Der einzige Mutant vertauscht die Summanden in `Bevollmaechtigte34.tagesfristEnde` (Zustellungstag und Fristlänge, `ereignis + tage`), das ist gleichwertig; die Fristlänge selbst prüfen `rekursfrist521_beispiele` und die Handmutanten bei `rekursRechtzeitig521`.
 **Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def zurueckweisungDurchRekursgericht523`, `-j 2`):** Die Definition wurde nach dem Review geändert (Eingabe `rechtssatzGiltHeute` bei RS0044025, Entscheidungen von 1951 bis 1955): 3 Mutanten, 3 gültig, 3 getötet, 0 überlebt. Handmutanten (alle gültig und getötet): ohne die Eingabe (`grund` allein, `rechtssatzGiltHeute` allein, `Wertung.oder` statt `Wertung.und`) und mit `.ausgeschlossen` statt ‚nicht geregelt‘ nach Zurückweisung durch das Erstgericht. Der neue Satz `fristBeginn_wie_beantwortung` (Fristbeginn nach Verfahrenshilfe bei 28 Tagen wie `Berufungsbeantwortung468.beantwortungsfristBeginn`) ist ein Beweis über alle Eingaben (`cases`, `rfl`).
 
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def rekursfristEnde --def fristBeginnNachAntrag --def rechtzeitigNachFrist --def rekursRechtzeitig521 --def rekursbeantwortungRechtzeitig521a`, `-j 2`):** Die Fristen rechnen seitdem mit der Hemmung nach § 222 (`Notfristlage`, Verfahren `rekurs`): 30 Mutanten, 24 gültig, 24 getötet, 0 überlebt, 6 ungültig. Im ersten Lauf überlebte ein Mutant (vertauschte Argumente von `notfristEndeTag` im Zweig ‚unentschiedener Antrag‘ von `rechtzeitigNachFrist`, ohne Hemmung gleich); der Satz `rekursfrist_hemmung222` (unentschiedener Antrag bei Zustellung am 1. Juli) tötet ihn. `rekursRechtzeitig521` und `rekursbeantwortungRechtzeitig521a` haben keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (alle gültig und getötet): falsche Fristlänge (28 beziehungsweise 14 Tage) und ein anderes Verfahren (`anderes`, ohne Hemmung).
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Rekurse im Exekutions-, Insolvenz- und Außerstreitverfahren (RS0118686, RS0116129, RS0116198, RS0044016), die Kostenfolgen (RS0035976), das rechtliche Gehör als Verfahrensgrundsatz (RS0074920), das Rechtsschutzinteresse an der Hemmung (RS0043849, RS0004527), die Sicherheitsleistung (RS0005581), die Fälle des § 397a (RS0040948, RS0040885), die Verfahrensart bei der Klagsänderung (RS0102058), die Zuständigkeit des Obersten Gerichtshofs beim außerordentlichen Rekurs und bei der Beschränkung des § 528 (RS0043972, RS0044054, RS0044005, RS0126264, RS0123439, im Modul `Revisionsrekurs526` behandelt) und das Ermessen nach § 525.
@@ -177,7 +180,7 @@ open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.ZPO.Fristberechnung125 (Notfristlage Rechtsmittelverfahren notfristEndeTag)
 open AustrianLawLean.ZPO.Berufungsbeantwortung468 (Antrag464)
 open AustrianLawLean.ZPO.Revisionsverfahren508 (Lesart)
 
@@ -201,35 +204,35 @@ def rekursfristTage : Beschlussart521 → Nat
   | .aufhebungsbeschlussNach519Abs1Z2 => 28
   | .anderer => 14
 
-/-- **§ 521 Abs 2 (Fristende):** Die Frist beginnt mit der Zustellung der schriftlichen Ausfertigung des anzufechtenden Beschlusses oder der Rekursentscheidung (der Zustellungstag zählt nicht mit); fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag (`Bevollmaechtigte34.tagesfristEnde`).
+/-- **§ 521 Abs 2 (Fristende):** Die Frist beginnt mit der Zustellung der schriftlichen Ausfertigung des anzufechtenden Beschlusses oder der Rekursentscheidung (der Zustellungstag zählt nicht mit); fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag; sie wird nach § 222 gehemmt, soweit die Lage `l` keine Ausnahme des Abs 2 Satz 2 begründet (`Fristberechnung125.notfristEndeTag`).
     * @key p521/abs2 -/
-def rekursfristEnde (k : Fristkalender) (art : Beschlussart521) (zustellungDerAusfertigung : Tag) : Tag :=
-  tagesfristEnde k zustellungDerAusfertigung (rekursfristTage art)
+def rekursfristEnde (k : Fristkalender) (l : Notfristlage) (art : Beschlussart521) (zustellungDerAusfertigung : Tag) : Tag :=
+  notfristEndeTag k .rekurs l zustellungDerAusfertigung (rekursfristTage art)
 
 /-- Der Beginn einer Frist von `tage` Tagen nach einem Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3 sinngemäß, wie `Berufungsbeantwortung468.beantwortungsfristBeginn`, aber für beliebig lange Fristen): Ein innerhalb der Frist gestellter Antrag verschiebt den Beginn bei Beigebung auf die Zustellung des Bescheids und der Ausfertigung an den Anwalt, bei Abweisung auf die Rechtskraft des Beschlusses; ein unentschiedener rechtzeitiger Antrag lässt den Beginn offen (`none`).
     * @key p521/abs3 -/
-def fristBeginnNachAntrag (k : Fristkalender) (tage : Nat) (zustellung : Tag) : Antrag464 → Option Tag
+def fristBeginnNachAntrag (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (tage : Nat) (zustellung : Tag) : Antrag464 → Option Tag
   | .keiner => some zustellung
-  | .gestelltUnentschieden t => if t ≤ tagesfristEnde k zustellung tage then none else some zustellung
+  | .gestelltUnentschieden t => if t ≤ notfristEndeTag k v l zustellung tage then none else some zustellung
   | .gestelltBeigegeben t bescheid anwalt =>
-      if t ≤ tagesfristEnde k zustellung tage then some (max bescheid anwalt) else some zustellung
-  | .gestelltAbgewiesen t rechtskraft => if t ≤ tagesfristEnde k zustellung tage then some rechtskraft else some zustellung
+      if t ≤ notfristEndeTag k v l zustellung tage then some (max bescheid anwalt) else some zustellung
+  | .gestelltAbgewiesen t rechtskraft => if t ≤ notfristEndeTag k v l zustellung tage then some rechtskraft else some zustellung
 
 /-- Die Rechtzeitigkeit nach einer Frist von `tage` Tagen mit Verfahrenshilfe (`fristBeginnNachAntrag`): `besteht`, wenn die Einbringung vom Zustellungstag an bis einschließlich zum Fristende erfolgt; später `ausgeschlossen`; vor der Zustellung ‚nicht geregelt‘; hängt der Beginn an einem unentschiedenen Antrag, `offen` (innerhalb der Frist ohne Antrag `besteht`).
     * Keine eigene Stelle; Hilfsfunktion für `rekursRechtzeitig521` und `rekursbeantwortungRechtzeitig521a`. -/
-def rechtzeitigNachFrist (k : Fristkalender) (tage : Nat) (zustellung einbringung : Tag) (a : Antrag464) : Ausgang :=
+def rechtzeitigNachFrist (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (tage : Nat) (zustellung einbringung : Tag) (a : Antrag464) : Ausgang :=
   if einbringung < zustellung then .nichtGeregelt
-  else match fristBeginnNachAntrag k tage zustellung a with
-    | none => if einbringung ≤ tagesfristEnde k zustellung tage then .besteht else .offen
-    | some beginn => if einbringung ≤ tagesfristEnde k beginn tage then .besteht else .ausgeschlossen
+  else match fristBeginnNachAntrag k v l tage zustellung a with
+    | none => if einbringung ≤ notfristEndeTag k v l zustellung tage then .besteht else .offen
+    | some beginn => if einbringung ≤ notfristEndeTag k v l beginn tage then .besteht else .ausgeschlossen
 
 /-- **§ 521 Abs 1 Satz 3 und Abs 2, 3:** Die Rekursfrist kann nicht verlängert werden (eine gewährte Verlängerung `_verlaengerungGewaehrt` ist unerheblich, Satz `rekursfrist_verlaengerung_unerheblich`); § 464 Abs 3 gilt sinngemäß: Der Rekurs ist rechtzeitig, wenn er vom Zustellungstag der Ausfertigung an bis einschließlich zum Fristende (nach Verfahrenshilfe) eingebracht wird.
     * @key p521/abs1/satz3
     * @key p521/abs2
     * @key p521/abs3 -/
-def rekursRechtzeitig521 (k : Fristkalender) (art : Beschlussart521) (zustellungDerAusfertigung einbringung : Tag) (a : Antrag464)
+def rekursRechtzeitig521 (k : Fristkalender) (l : Notfristlage) (art : Beschlussart521) (zustellungDerAusfertigung einbringung : Tag) (a : Antrag464)
     (_verlaengerungGewaehrt : Bool) : Ausgang :=
-  rechtzeitigNachFrist k (rekursfristTage art) zustellungDerAusfertigung einbringung a
+  rechtzeitigNachFrist k .rekurs l (rekursfristTage art) zustellungDerAusfertigung einbringung a
 
 /-- Die Frist bei mehreren Entscheidungen in einem Beschluss: Nach dem Wortlaut sagt § 521 dazu nichts (`none`); nach der Rechtsprechung (OGH RS0002105, RS0041696, RS0041670) gilt die längere Frist (`some`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 521 Abs 1. -/
@@ -257,8 +260,8 @@ def beantwortungsfristTage521a (art : Beschlussart521) : Nat := rekursfristTage 
 /-- **§ 521a Abs 1 Satz 2 und 3 (mit § 464 Abs 3):** Der Rekursgegner kann binnen der Notfrist ab der Zustellung der Rekursschrift bei dem Prozessgericht erster Instanz eine Rekursbeantwortung anbringen, mit Verfahrenshilfe sinngemäß: `besteht`, wenn sie vom Zustellungstag an bis einschließlich zum Fristende eingebracht wird; später `ausgeschlossen`; vor der Zustellung ‚nicht geregelt‘; bei unentschiedenem Antrag `offen`.
     * @key p521a/abs1/satz2
     * @key p521a/abs1/satz3 -/
-def rekursbeantwortungRechtzeitig521a (k : Fristkalender) (art : Beschlussart521) (zustellungDerRekursschrift einbringung : Tag) (a : Antrag464) : Ausgang :=
-  rechtzeitigNachFrist k (beantwortungsfristTage521a art) zustellungDerRekursschrift einbringung a
+def rekursbeantwortungRechtzeitig521a (k : Fristkalender) (l : Notfristlage) (art : Beschlussart521) (zustellungDerRekursschrift einbringung : Tag) (a : Antrag464) : Ausgang :=
+  rechtzeitigNachFrist k .rekurs l (beantwortungsfristTage521a art) zustellungDerRekursschrift einbringung a
 
 /-- **§ 521a Abs 1 Satz 3 (mit § 520 Abs 1 letzter Satz):** Die Rekursbeantwortung muss mit der Unterschrift eines Rechtsanwalts versehen sein (‚müssen‘: notwendige Bedingung): Fehlt sie, ist die Beantwortung mangelhaft (`ausgeschlossen`); sonst folgt daraus allein nichts (‚nicht geregelt‘).
     * @key p521a/abs1/satz3 -/
@@ -414,27 +417,27 @@ def ermessenUeberFortdauer525 (vonVollstreckungDesEndbeschlussesNichtBeruehrt : 
 /-- Zustellung der Ausfertigung am 27. 11. 2026: Die Frist von 14 Tagen endet am Freitag, 11. 12. 2026, die von vier Wochen (Endbeschluss) am Montag, 28. 12. 2026 (25., 26. 12. Feiertage, 27. 12. Sonntag); bei Zustellung am 3. 12. enden sie am 17. 12. und am 31. 12. -/
 theorem rekursfrist521_beispiele :
     rekursfristTage .anderer = 14 ∧ rekursfristTage .endbeschluss = 28 ∧ rekursfristTage .aufhebungsbeschlussNach519Abs1Z2 = 28 ∧
-    rekursfristEnde kalender2026 .anderer (tagNr 2026 11 27) = tagNr 2026 12 11 ∧
-    rekursfristEnde kalender2026 .endbeschluss (tagNr 2026 11 27) = tagNr 2026 12 28 ∧
-    rekursfristEnde kalender2026 .anderer (tagNr 2026 12 3) = tagNr 2026 12 17 ∧
-    rekursfristEnde kalender2026 .aufhebungsbeschlussNach519Abs1Z2 (tagNr 2026 12 3) = tagNr 2026 12 31 ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 11) .keiner false = .besteht ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 12) .keiner false = .ausgeschlossen ∧
-    rekursRechtzeitig521 kalender2026 .endbeschluss (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner false = .besteht ∧
-    rekursRechtzeitig521 kalender2026 .endbeschluss (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner false = .ausgeschlossen ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 11 26) .keiner false = .nichtGeregelt := by decide
+    rekursfristEnde kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) = tagNr 2026 12 11 ∧
+    rekursfristEnde kalender2026 .ohneHemmung .endbeschluss (tagNr 2026 11 27) = tagNr 2026 12 28 ∧
+    rekursfristEnde kalender2026 .ohneHemmung .anderer (tagNr 2026 12 3) = tagNr 2026 12 17 ∧
+    rekursfristEnde kalender2026 .ohneHemmung .aufhebungsbeschlussNach519Abs1Z2 (tagNr 2026 12 3) = tagNr 2026 12 31 ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 11) .keiner false = .besteht ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 12) .keiner false = .ausgeschlossen ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .endbeschluss (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner false = .besteht ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .endbeschluss (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner false = .ausgeschlossen ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 11 26) .keiner false = .nichtGeregelt := by decide
 
 /-- Verfahrenshilfe: Ein am 1. 12. gestellter, am 2. 12. rechtskräftig abgewiesener Antrag verschiebt den Beginn der 14-tägigen Frist auf den 2. 12. (Ende 16. 12.); ein erst nach Fristende gestellter Antrag ändert nichts; ein unentschiedener rechtzeitiger Antrag lässt es offen. -/
 theorem rekursfrist521_verfahrenshilfe :
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 16) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false = .besteht ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 17) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false = .ausgeschlossen ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 16) (.gestelltAbgewiesen (tagNr 2026 12 14) (tagNr 2026 12 15)) false = .ausgeschlossen ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 20) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen ∧
-    fristBeginnNachAntrag kalender2026 14 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 14)) = some (tagNr 2026 12 14) := by decide
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 16) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false = .besteht ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 17) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false = .ausgeschlossen ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 16) (.gestelltAbgewiesen (tagNr 2026 12 14) (tagNr 2026 12 15)) false = .ausgeschlossen ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 20) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen ∧
+    fristBeginnNachAntrag kalender2026 .rekurs .ohneHemmung 14 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 14)) = some (tagNr 2026 12 14) := by decide
 
 /-- Die Frist kann nicht verlängert werden: Eine gewährte Verlängerung ändert das Ergebnis nicht. -/
-theorem rekursfrist_verlaengerung_unerheblich (k : Fristkalender) (art : Beschlussart521) (z e : Tag) (a : Antrag464) :
-    rekursRechtzeitig521 k art z e a true = rekursRechtzeitig521 k art z e a false := rfl
+theorem rekursfrist_verlaengerung_unerheblich (k : Fristkalender) (l : Notfristlage) (art : Beschlussart521) (z e : Tag) (a : Antrag464) :
+    rekursRechtzeitig521 k l art z e a true = rekursRechtzeitig521 k l art z e a false := rfl
 
 /-- Wortlaut und Rechtsprechung: Bei mehreren Entscheidungen in einem Beschluss sagt der Wortlaut nichts, die Rechtsprechung nimmt die längere Frist. -/
 theorem mehrere521_lesarten :
@@ -456,10 +459,10 @@ theorem zustellung521a_beispiele :
 /-- Die Frist der Beantwortung ist die des Rekurses; Zustellung der Rekursschrift am 27. 11. 2026: 14 Tage bis 11. 12., vier Wochen bis 28. 12. -/
 theorem beantwortungsfrist521a_beispiele :
     beantwortungsfristTage521a .anderer = 14 ∧ beantwortungsfristTage521a .endbeschluss = 28 ∧
-    rekursbeantwortungRechtzeitig521a kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 11) .keiner = .besteht ∧
-    rekursbeantwortungRechtzeitig521a kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 12) .keiner = .ausgeschlossen ∧
-    rekursbeantwortungRechtzeitig521a kalender2026 .aufhebungsbeschlussNach519Abs1Z2 (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner = .besteht ∧
-    rekursbeantwortungRechtzeitig521a kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 11 20) .keiner = .nichtGeregelt := by decide
+    rekursbeantwortungRechtzeitig521a kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 11) .keiner = .besteht ∧
+    rekursbeantwortungRechtzeitig521a kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 12) .keiner = .ausgeschlossen ∧
+    rekursbeantwortungRechtzeitig521a kalender2026 .ohneHemmung .aufhebungsbeschlussNach519Abs1Z2 (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner = .besteht ∧
+    rekursbeantwortungRechtzeitig521a kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 11 20) .keiner = .nichtGeregelt := by decide
 
 theorem beantwortungsfrist_wie_rekursfrist (art : Beschlussart521) : beantwortungsfristTage521a art = rekursfristTage art := rfl
 
@@ -525,9 +528,33 @@ theorem rekursgericht523_beispiele :
     zurueckweisungDurchRekursgericht523 .nein true .offen = .nichtGeregelt ∧ zurueckweisungDurchRekursgericht523 .offen true .nein = .nichtGeregelt := by decide
 
 /-- Die Frist von 28 Tagen nach § 521 Abs 1 Satz 2 rechnet wie die Frist der Berufungsbeantwortung: Der Fristbeginn nach Verfahrenshilfe stimmt für 28 Tage überein. -/
-theorem fristBeginn_wie_beantwortung (k : Fristkalender) (z : Tag) (a : Antrag464) :
-    fristBeginnNachAntrag k 28 z a = Berufungsbeantwortung468.beantwortungsfristBeginn k z a := by
+theorem fristBeginn_wie_beantwortung (k : Fristkalender) (l : Notfristlage) (z : Tag) (a : Antrag464) :
+    fristBeginnNachAntrag k .berufung l 28 z a = Berufungsbeantwortung468.beantwortungsfristBeginn k l z a := by
   cases a <;> rfl
+
+/-- Hemmung nach § 222 (Rekursverfahren): Zustellung am Mittwoch, 1. Juli 2026: Die Frist für einen Rekurs gegen einen anderen Beschluss (14 Tage, rechnerisch
+    15. Juli) wird gehemmt, weil der Anfang des Zeitraums (15. Juli) in ihren Lauf fällt: Sie verlängert sich um 34 Tage auf den 18. August 2026; der Rekurs gegen einen Endbeschluss (28 Tage, 29. Juli) endet am 1. September 2026. In einer
+    einstweiligen Verfügung (Abs 2 Satz 2 Z 6) bleibt es beim rechnerischen Ende. Gegen ein Versäumungsurteil gibt es den Rekurs nicht, die Ausnahme des
+    Abs 2 Satz 1 trifft ihn nicht (Eingabe `gegenVersaeumnisOderAnerkenntnisurteil` ohne Wirkung). -/
+theorem rekursfrist_hemmung222 :
+    rekursfristEnde kalender2026 .gewoehnlich .anderer (tagNr 2026 7 1) = tagNr 2026 8 18 ∧
+    rekursfristEnde kalender2026 .gewoehnlich .endbeschluss (tagNr 2026 7 1) = tagNr 2026 9 1 ∧
+    rekursfristEnde kalender2026 .ohneHemmung .anderer (tagNr 2026 7 1) = tagNr 2026 7 15 ∧
+    rekursfristEnde kalender2026 ⟨.sonstige, true⟩ .anderer (tagNr 2026 7 1) = tagNr 2026 8 18 ∧
+    rekursRechtzeitig521 kalender2026 .gewoehnlich .anderer (tagNr 2026 7 1) (tagNr 2026 8 18) .keiner false = .besteht ∧
+    rekursRechtzeitig521 kalender2026 .gewoehnlich .anderer (tagNr 2026 7 1) (tagNr 2026 8 19) .keiner false = .ausgeschlossen ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 7 1) (tagNr 2026 7 16) .keiner false = .ausgeschlossen ∧
+    rekursbeantwortungRechtzeitig521a kalender2026 .gewoehnlich .anderer (tagNr 2026 7 1) (tagNr 2026 8 18) .keiner = .besteht ∧
+    -- unentschiedener Antrag am 10. Juli: bis zum unverschobenen Ende (mit Hemmung 18. August) `besteht`, danach `offen`
+    rekursRechtzeitig521 kalender2026 .gewoehnlich .anderer (tagNr 2026 7 1) (tagNr 2026 8 18) (.gestelltUnentschieden (tagNr 2026 7 10)) false = .besteht ∧
+    rekursRechtzeitig521 kalender2026 .gewoehnlich .anderer (tagNr 2026 7 1) (tagNr 2026 8 19) (.gestelltUnentschieden (tagNr 2026 7 10)) false = .offen := by
+  decide
+
+/-- Brücke zu `Fristberechnung125`: Die Rekursfrist ist das Ende, das `notfristEndeImVerfahren` für das Rekursverfahren liefert. -/
+theorem rekursfrist_wie_notfristEndeImVerfahren (k : Fristkalender) (l : Notfristlage) (art : Beschlussart521) (z : Tag) :
+    Fristberechnung125.notfristEndeImVerfahren k .rekurs l.art l.gegenVersaeumnisOderAnerkenntnisurteil z (rekursfristTage art) =
+      .am (rekursfristEnde k l art z) :=
+  Fristberechnung125.notfristEndeTag_wie_im_verfahren k .rekurs l z (rekursfristTage art)
 
 theorem wirkung524_beispiele :
     aufschiebendeWirkung524 false false = .ausgeschlossen ∧ aufschiebendeWirkung524 true false = .besteht ∧
@@ -561,14 +588,14 @@ theorem vorkehrungen525_beispiele :
 
 /-- Grenzfälle der Verfahrenshilfe: Ein Antrag am letzten Tag der Frist (11. 12.) zählt noch, am 14. 12. nicht mehr; die Einbringung am Zustellungstag ist rechtzeitig; bei unentschiedenem Antrag ist das Fristende rechtzeitig, der Tag danach offen. -/
 theorem grenzfaelle521_beispiele :
-    fristBeginnNachAntrag kalender2026 14 (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 11)) = none ∧
-    fristBeginnNachAntrag kalender2026 14 (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 14)) = some (tagNr 2026 11 27) ∧
-    fristBeginnNachAntrag kalender2026 14 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 11) (tagNr 2026 12 15) (tagNr 2026 12 16)) = some (tagNr 2026 12 16) ∧
-    fristBeginnNachAntrag kalender2026 14 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 14) (tagNr 2026 12 15) (tagNr 2026 12 16)) = some (tagNr 2026 11 27) ∧
-    fristBeginnNachAntrag kalender2026 14 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 11) (tagNr 2026 12 15)) = some (tagNr 2026 12 15) ∧
-    fristBeginnNachAntrag kalender2026 14 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 14) (tagNr 2026 12 15)) = some (tagNr 2026 11 27) ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 11 27) .keiner false = .besteht ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 11) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .besteht ∧
-    rekursRechtzeitig521 kalender2026 .anderer (tagNr 2026 11 27) (tagNr 2026 12 12) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen := by decide
+    fristBeginnNachAntrag kalender2026 .rekurs .ohneHemmung 14 (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 11)) = none ∧
+    fristBeginnNachAntrag kalender2026 .rekurs .ohneHemmung 14 (tagNr 2026 11 27) (.gestelltUnentschieden (tagNr 2026 12 14)) = some (tagNr 2026 11 27) ∧
+    fristBeginnNachAntrag kalender2026 .rekurs .ohneHemmung 14 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 11) (tagNr 2026 12 15) (tagNr 2026 12 16)) = some (tagNr 2026 12 16) ∧
+    fristBeginnNachAntrag kalender2026 .rekurs .ohneHemmung 14 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 14) (tagNr 2026 12 15) (tagNr 2026 12 16)) = some (tagNr 2026 11 27) ∧
+    fristBeginnNachAntrag kalender2026 .rekurs .ohneHemmung 14 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 11) (tagNr 2026 12 15)) = some (tagNr 2026 12 15) ∧
+    fristBeginnNachAntrag kalender2026 .rekurs .ohneHemmung 14 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 14) (tagNr 2026 12 15)) = some (tagNr 2026 11 27) ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 11 27) .keiner false = .besteht ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 11) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .besteht ∧
+    rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 12) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen := by decide
 
 end AustrianLawLean.ZPO.Rekursverfahren521

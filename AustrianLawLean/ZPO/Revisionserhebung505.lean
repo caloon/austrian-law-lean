@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
+import AustrianLawLean.ZPO.Fristberechnung125
 
 /-!
 # Revision: Erhebung, Frist, Revisionsschrift, Vorprüfung, Beantwortung und Vorlage (§§ 505 bis 507b ZPO)
@@ -129,7 +130,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 505 (56 T
 
 Das Modul `Revisionserhebung505` bildet §§ 505 bis 507b in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
-* **Erhebung und Frist (`erhebung505_beispiele`, `anmeldung505_beispiele`, `revisionsfrist505_beispiele`, `revisionsfrist_verfahrenshilfe`, `revisionsfrist_verlaengerung_unerheblich`, `revisionsfrist_wie_beantwortungsfrist`):** Die Revision wird durch Schriftsatz beim Erstgericht erhoben, eine Anmeldung braucht es nicht; die Frist beträgt 28 Tage, fällt das Ende auf einen freien Tag, rückt es (Feiertags-Beispiele 2026), eine Verlängerung ist unerheblich (bewiesen), ein Verfahrenshilfeantrag verschiebt den Beginn wie in § 464 Abs 3.
+* **Erhebung und Frist (`erhebung505_beispiele`, `anmeldung505_beispiele`, `revisionsfrist505_beispiele`, `revisionsfrist_verfahrenshilfe`, `revisionsfrist_hemmung222`, `revisionsfrist_wie_notfristEndeImVerfahren`, `revisionsfrist_verlaengerung_unerheblich`, `revisionsfrist_wie_beantwortungsfrist`):** Die Revision wird durch Schriftsatz beim Erstgericht erhoben, eine Anmeldung braucht es nicht; die Frist beträgt 28 Tage, fällt das Ende auf einen freien Tag, rückt es (Feiertags-Beispiele 2026), eine Verlängerung ist unerheblich (bewiesen), ein Verfahrenshilfeantrag verschiebt den Beginn wie in § 464 Abs 3.
 * **Hemmung und außerordentliche Revision (`hemmung505_beispiele`, `hemmung_wortlaut_und_rechtsprechung`, `aoRevision505_beispiele`, `aoRevision_nur_mit_ausnahme`):** Die rechtzeitige ordentliche Revision hemmt Rechtskraft und Vollstreckbarkeit, die außerordentliche nur die Rechtskraft (die Vollstreckbarkeit hemmt sie auch bei verspäteter Erhebung nicht, `ao_vollstreckbarkeit_unabhaengig_von_rechtzeitigkeit`); eine außerordentliche Revision ist nur bei Ausspruch ‚nicht zulässig‘ vorgesehen und nur in Streitigkeiten des § 502 Abs 5 oder über 30 000 Euro.
 * **Revisionsschrift (`revisionsschrift506_beispiele`, `revisionsschrift_fehlende_unterschrift`, `rechtsruege506_beispiele`, `zulassungsbeschwerde506_beispiele`):** Fehlt die Unterschrift eines Rechtsanwalts, ist die Schrift mangelhaft, auch wenn alles Übrige `offen` ist; die Zulassungsgründe sind nur bei der außerordentlichen Revision gefordert.
 * **Vorprüfung und Beantwortung (`zurueckweisung507_beispiele`, `aoRevision_wortlaut_und_landesgericht`, `zustellung507_beispiele`, `einwendung507_beispiele`, `beantwortung507_beispiele`, `neuesVorbringen507_beispiele`, `verstaendigung507_beispiele`, `protokoll507_beispiele`):** Das Erstgericht weist verspätete und aus anderem Grund als § 502 Abs 1 unzulässige Revisionen zurück; Einwendungen gehören in die Beantwortung; neue Tatsachen des Revisionsgegners zählen nur, wenn sie in der Beantwortung stehen.
@@ -139,7 +140,7 @@ Das Modul `Revisionserhebung505` bildet §§ 505 bis 507b in Definitionen und S�
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). ‚Nur‘ nennt eine notwendige Bedingung: Fehlt sie, ist die Folge `ausgeschlossen`; ist sie erfüllt, folgt daraus allein nichts.
-* Die Revisionsfrist und die Beantwortungsfrist sind Notfristen und Handlungsfristen nach § 125 Abs 1 und § 126 Abs 2: Sie rechnen ab dem Tag nach der Zustellung, vier Wochen sind 28 Tage, ein Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten anderen Tag (`Bevollmaechtigte34.tagesfristEnde`). Die Hemmung der Notfristen vom 24. Dezember bis 6. Jänner nach § 222 ist nicht eingerechnet.
+* Die Revisionsfrist und die Beantwortungsfrist sind Notfristen und Handlungsfristen nach § 125 Abs 1 und § 126 Abs 2: Sie rechnen ab dem Tag nach der Zustellung, vier Wochen sind 28 Tage, ein Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten anderen Tag; die Notfristen im Revisionsverfahren werden nach § 222 gehemmt (15. Juli bis 17. August, 24. Dezember bis 6. Jänner), außer gegen Versäumungs- und Anerkenntnisurteile und in den Verfahren des Abs 2 Satz 2 (`Fristberechnung125.notfristEndeTag` mit der Lage `Notfristlage`, eine Eingabe ohne Voreinstellung; die Beispiele rechnen mit `Notfristlage.ohneHemmung`, wenn sie nur den Fristlauf prüfen).
 * Das Modell prüft nicht die Zulässigkeit nach § 502; es setzt sie voraus (Eingaben `zulaessig`, `art`).
 * Die Revisionsschrift wird auf Inhaltserfordernisse geprüft; das Erfordernis Z 3 (Vorbringen zu den Gründen des § 503 Z 1 und 2) gilt nur, wenn solche Gründe geltend gemacht werden, Z 5 nur bei der außerordentlichen Revision (Annahme des Modells, der Text sagt es für Z 3 nicht eigens).
 
@@ -151,6 +152,8 @@ Im ersten Lauf überlebten vier echte Lücken: die Grenze der Einbringung bei un
 
 Sätze ohne brechenden Mutanten (anmeldung505_beispiele, revisionsfrist_verlaengerung_unerheblich, revisionsschrift_fehlende_unterschrift, rechtsruege506_beispiele, zustellung507_beispiele, einwendung507_beispiele): Sie prüfen die Zweige von Definitionen, für die das Werkzeug keinen gültigen Mutanten fand (reine Wertetabellen, Weiterleitungen, konstante Werte), oder die Unerheblichkeit einer Eingabe (`rfl`). Definitionen ohne gültigen Mutanten: anmeldungErforderlich, revisionsfristBeginn, rechtsruegeDargelegt, zustellungDerRevisionsschriftZuVerfuegen, einwendungMoeglich, beginntMitAnlass. Dafür 11 Handmutanten (Ausgang-Literale und Hilfsfunktionen wie bei § 502, bei `revisionsfristBeginn`, `beginntMitAnlass` und `Revisionserhebung505.rechtsruegeDargelegt` die Weiterleitung ersetzt): alle gültig und getötet.
 **Nachlauf nach dem Review (19. Dezember 2026, `tools/mutiere.py --def hemmungNachWortlaut --def ausserordentlicheRevisionErhebbar --def zurueckweisungDurchErstgericht507`, `-j 2`):** Diese Definitionen wurden nach dem Review geändert (Vollstreckbarkeit bei außerordentlicher Revision unabhängig von der Rechtzeitigkeit `ausgeschlossen`, `grenzeRevisionZulassung` statt des Literals, Satz zur Unerheblichkeit des Gegenstands): 14 Mutanten, 13 gültig, 11 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig (vertauschte Operanden der kommutativen `Wertung.oder`). Handmutanten (alle gültig und getötet): `hemmungNachWortlaut` mit `.nichtGeregelt` statt `.ausgeschlossen` bei der Vollstreckbarkeit, mit immer `.besteht` bei der Rechtskraft und mit der früheren Fassung (Vollstreckbarkeit nur bei Rechtzeitigkeit); `ausserordentlicheRevisionErhebbar` mit `≤` statt `<` und mit `Ausgang.ausWertung` statt `notwendigeBedingung`; `zurueckweisungDurchErstgericht507` mit einem Parameter `_g`, der das Ergebnis ändert (bricht `zurueckweisung507_gegenstand_unerheblich`).
+
+**Nachlauf nach dem Fix zum Review (19. Dezember 2026, `tools/mutiere.py --def revisionsfristEnde --def revisionsfristBeginn --def revisionsfristEndeNachAntrag --def revisionRechtzeitig --def beantwortungsfristEnde507a --def beantwortungRechtzeitig507a`, `-j 2`):** Die Fristen rechnen seitdem mit der Hemmung nach § 222 (`Notfristlage`): 31 Mutanten, 20 gültig, 20 getötet, 0 überlebt, 11 ungültig. `revisionsfristBeginn` hat keinen gültigen Mutanten des Werkzeugs; von Hand mutiert (immer die Zustellung als Beginn: gültig, von `revisionsfrist_verfahrenshilfe` gebrochen).
 
 ## Nicht modelliert
 
@@ -166,7 +169,7 @@ open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.ZPO.Fristberechnung125 (Notfristlage notfristEndeTag)
 open AustrianLawLean.ZPO.Berufungsbeantwortung468 (Antrag464 beantwortungsfristBeginn)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (Streitigkeit502 ausnahmeAbs5 notwendigeBedingung keineAusnahme grenzeRevisionZulassung)
 
@@ -200,30 +203,30 @@ def anmeldungErforderlich : Rechtsmittel505 → Ausgang
 
 /-! ## Revisionsfrist (§ 505 Abs 2) -/
 
-/-- Das Ende der Revisionsfrist: vier Wochen (28 Tage) nach der Zustellung des Berufungserkenntnisses; der Zustellungstag zählt nicht mit, fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag (`Bevollmaechtigte34.tagesfristEnde`).
+/-- Das Ende der Revisionsfrist: vier Wochen (28 Tage) nach der Zustellung des Berufungserkenntnisses; der Zustellungstag zählt nicht mit, fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag; sie wird nach § 222 gehemmt, soweit die Lage `l` keine Ausnahme des Abs 2 begründet (`Fristberechnung125.notfristEndeTag`).
     * @key p505/abs2/satz1 -/
-def revisionsfristEnde (k : Fristkalender) (zustellungDesBerufungserkenntnisses : Tag) : Tag :=
-  tagesfristEnde k zustellungDesBerufungserkenntnisses 28
+def revisionsfristEnde (k : Fristkalender) (l : Notfristlage) (zustellungDesBerufungserkenntnisses : Tag) : Tag :=
+  notfristEndeTag k .revision l zustellungDesBerufungserkenntnisses 28
 
 /-- **§ 505 Abs 2 Satz 2 (mit § 464 Abs 3):** Beginn der Revisionsfrist nach einem Verfahrenshilfeantrag (Beigebung eines Rechtsanwalts), sinngemäß wie bei der Berufungsbeantwortung (`Berufungsbeantwortung468.beantwortungsfristBeginn`: vier Wochen = 28 Tage): ein innerhalb der Frist gestellter Antrag verschiebt den Beginn auf die Zustellung des Bescheids und der Urteilsausfertigung an den beigegebenen Anwalt oder bei Abweisung auf die Rechtskraft des Beschlusses (OGH RS0117835); `none`, solange der Beginn nicht feststeht.
     * @key p505/abs2/satz2 -/
-def revisionsfristBeginn (k : Fristkalender) (zustellungDesBerufungserkenntnisses : Tag) (a : Antrag464) : Option Tag :=
-  beantwortungsfristBeginn k zustellungDesBerufungserkenntnisses a
+def revisionsfristBeginn (k : Fristkalender) (l : Notfristlage) (zustellungDesBerufungserkenntnisses : Tag) (a : Antrag464) : Option Tag :=
+  beantwortungsfristBeginn k l zustellungDesBerufungserkenntnisses a
 
 /-- Das Ende der Revisionsfrist unter Berücksichtigung der Verfahrenshilfe (`revisionsfristBeginn`); `none`, solange der Beginn nicht feststeht.
     * @key p505/abs2/satz1
     * @key p505/abs2/satz2 -/
-def revisionsfristEndeNachAntrag (k : Fristkalender) (zustellungDesBerufungserkenntnisses : Tag) (a : Antrag464) : Option Tag :=
-  (revisionsfristBeginn k zustellungDesBerufungserkenntnisses a).map fun b => tagesfristEnde k b 28
+def revisionsfristEndeNachAntrag (k : Fristkalender) (l : Notfristlage) (zustellungDesBerufungserkenntnisses : Tag) (a : Antrag464) : Option Tag :=
+  (revisionsfristBeginn k l zustellungDesBerufungserkenntnisses a).map fun b => notfristEndeTag k .revision l b 28
 
 /-- **§ 505 Abs 2 (Rechtzeitigkeit und Verlängerung):** Die Revision ist rechtzeitig, wenn sie vom Zustellungstag an bis einschließlich zum Fristende (nach Verfahrenshilfe) eingebracht wird: `besteht`; später `ausgeschlossen`; vor der Zustellung ‚nicht geregelt‘; hängt der Beginn an einem unentschiedenen Antrag, `offen` (innerhalb der Frist ohne Antrag `besteht`). Die Frist ‚kann nicht verlängert werden‘: Eine gewährte Verlängerung (`_verlaengerungGewaehrt`) ist unerheblich (Satz `revisionsfrist_verlaengerung_unerheblich`).
     * @key p505/abs2/satz1
     * @key p505/abs2/satz2 -/
-def revisionRechtzeitig (k : Fristkalender) (zustellungDesBerufungserkenntnisses einbringung : Tag) (a : Antrag464)
+def revisionRechtzeitig (k : Fristkalender) (l : Notfristlage) (zustellungDesBerufungserkenntnisses einbringung : Tag) (a : Antrag464)
     (_verlaengerungGewaehrt : Bool) : Ausgang :=
   if einbringung < zustellungDesBerufungserkenntnisses then .nichtGeregelt
-  else match revisionsfristEndeNachAntrag k zustellungDesBerufungserkenntnisses a with
-    | none => if einbringung ≤ revisionsfristEnde k zustellungDesBerufungserkenntnisses then .besteht else .offen
+  else match revisionsfristEndeNachAntrag k l zustellungDesBerufungserkenntnisses a with
+    | none => if einbringung ≤ revisionsfristEnde k l zustellungDesBerufungserkenntnisses then .besteht else .offen
     | some ende => if einbringung ≤ ende then .besteht else .ausgeschlossen
 
 /-! ## Hemmung und außerordentliche Revision (§ 505 Abs 3 und 4) -/
@@ -419,13 +422,13 @@ def fristbeginn507a : Revisionsart505 → Beginnanlass507a → Option Tag
 /-- **§ 507a Abs 1 und Abs 5 (mit § 464 Abs 3):** Das Ende der Notfrist von vier Wochen (28 Tage) für die Revisionsbeantwortung ab dem Anlass nach Abs 2, mit Verfahrenshilfe wie bei der Berufungsbeantwortung; `none`, solange der Beginn nicht feststeht.
     * @key p507a/abs1
     * @key p507a/abs5 -/
-def beantwortungsfristEnde507a (k : Fristkalender) (art : Revisionsart505) (anlass : Beginnanlass507a) (a : Antrag464) : Option Tag :=
-  (fristbeginn507a art anlass).bind fun b => (beantwortungsfristBeginn k b a).map fun s => tagesfristEnde k s 28
+def beantwortungsfristEnde507a (k : Fristkalender) (l : Notfristlage) (art : Revisionsart505) (anlass : Beginnanlass507a) (a : Antrag464) : Option Tag :=
+  (fristbeginn507a art anlass).bind fun b => (beantwortungsfristBeginn k l b a).map fun s => notfristEndeTag k .revision l s 28
 
 /-- **§ 507a Abs 1:** Dem Revisionsgegner steht es frei, binnen der Notfrist von vier Wochen eine Revisionsbeantwortung zu überreichen: `besteht`, wenn sie ab dem Beginn bis einschließlich zum Fristende eingebracht wird; später `ausgeschlossen`; vor dem Beginn oder bei unbekanntem Beginn ‚nicht geregelt‘ (vor der Freistellung eingebrachte Beantwortungen: § 508 Abs 5 Satz 2).
     * @key p507a/abs1 -/
-def beantwortungRechtzeitig507a (k : Fristkalender) (art : Revisionsart505) (anlass : Beginnanlass507a) (a : Antrag464) (einbringung : Tag) : Ausgang :=
-  match fristbeginn507a art anlass, beantwortungsfristEnde507a k art anlass a with
+def beantwortungRechtzeitig507a (k : Fristkalender) (l : Notfristlage) (art : Revisionsart505) (anlass : Beginnanlass507a) (a : Antrag464) (einbringung : Tag) : Ausgang :=
+  match fristbeginn507a art anlass, beantwortungsfristEnde507a k l art anlass a with
   | some b, some ende => if einbringung < b then .nichtGeregelt else if einbringung ≤ ende then .besteht else .ausgeschlossen
   | some _, none => .offen
   | none, _ => .nichtGeregelt
@@ -505,29 +508,50 @@ theorem anmeldung505_beispiele :
 
 /-- Zustellung des Berufungserkenntnisses am 27. 11. 2026: vier Wochen enden am Freitag, 25. 12. (Feiertag); der 26. 12. ist Feiertag und Samstag, der 27. 12. ein Sonntag: Die Frist endet am Montag, 28. 12. 2026. Zustellung am 3. 12.: Ende am 31. 12. -/
 theorem revisionsfrist505_beispiele :
-    revisionsfristEnde kalender2026 (tagNr 2026 11 27) = tagNr 2026 12 28 ∧
-    revisionsfristEnde kalender2026 (tagNr 2026 12 3) = tagNr 2026 12 31 ∧
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner false = .besteht ∧
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner false = .ausgeschlossen ∧
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 11 27) .keiner false = .besteht ∧
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 11 26) .keiner false = .nichtGeregelt := by decide
+    revisionsfristEnde kalender2026 .ohneHemmung (tagNr 2026 11 27) = tagNr 2026 12 28 ∧
+    revisionsfristEnde kalender2026 .ohneHemmung (tagNr 2026 12 3) = tagNr 2026 12 31 ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 28) .keiner false = .besteht ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner false = .ausgeschlossen ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 11 27) .keiner false = .besteht ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 11 26) .keiner false = .nichtGeregelt := by decide
 
 /-- Verfahrenshilfe (§ 505 Abs 2 mit § 464 Abs 3): Eine am 30. 12. 2026 eingebrachte Revision ist ohne Antrag verspätet, bei einem am 1. 12. gestellten und am 2. 12. rechtskräftig abgewiesenen Antrag rechtzeitig (neuer Beginn 2. 12., Ende 30. 12.); ein unentschiedener rechtzeitiger Antrag lässt es offen. -/
 theorem revisionsfrist_verfahrenshilfe :
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) .keiner false = .ausgeschlossen ∧
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false = .besteht ∧
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 31) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false = .ausgeschlossen ∧
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen ∧
-    revisionsfristBeginn kalender2026 (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 14)) = some (tagNr 2026 12 14) ∧
-    revisionsfristEndeNachAntrag kalender2026 (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = some (tagNr 2026 12 30) := by decide
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) .keiner false = .ausgeschlossen ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false = .besteht ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 31) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) false = .ausgeschlossen ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 30) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen ∧
+    revisionsfristBeginn kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltBeigegeben (tagNr 2026 12 1) (tagNr 2026 12 10) (tagNr 2026 12 14)) = some (tagNr 2026 12 14) ∧
+    revisionsfristEndeNachAntrag kalender2026 .ohneHemmung (tagNr 2026 11 27) (.gestelltAbgewiesen (tagNr 2026 12 1) (tagNr 2026 12 2)) = some (tagNr 2026 12 30) := by decide
 
 /-- Die Frist kann nicht verlängert werden: Eine gewährte Verlängerung ändert das Ergebnis nicht. -/
-theorem revisionsfrist_verlaengerung_unerheblich (k : Fristkalender) (z e : Tag) (a : Antrag464) :
-    revisionRechtzeitig k z e a true = revisionRechtzeitig k z e a false := rfl
+theorem revisionsfrist_verlaengerung_unerheblich (k : Fristkalender) (l : Notfristlage) (z e : Tag) (a : Antrag464) :
+    revisionRechtzeitig k l z e a true = revisionRechtzeitig k l z e a false := rfl
 
 /-- Die Revisionsfrist rechnet wie die Frist der Berufungsbeantwortung (beide vier Wochen). -/
-theorem revisionsfrist_wie_beantwortungsfrist (k : Fristkalender) (z : Tag) :
-    revisionsfristEnde k z = AustrianLawLean.ZPO.Berufungsbeantwortung468.beantwortungsfristEnde k z := rfl
+theorem revisionsfrist_wie_beantwortungsfrist (k : Fristkalender) (l : Notfristlage) (z : Tag) :
+    revisionsfristEnde k l z = AustrianLawLean.ZPO.Berufungsbeantwortung468.beantwortungsfristEnde k l z := rfl
+
+/-- Hemmung nach § 222 (Revisionsverfahren): Zustellung des Berufungserkenntnisses am 1. Juli 2026: im gewöhnlichen Verfahren Ende 1. September 2026,
+    gegen ein Versäumungs- oder Anerkenntnisurteil 29. Juli; Zustellung am 27. November 2026: Ende 8. Jänner 2027. Die Beantwortung nach § 507a
+    rechnet mit derselben Lage. -/
+theorem revisionsfrist_hemmung222 :
+    revisionsfristEnde kalender2026 .gewoehnlich (tagNr 2026 7 1) = tagNr 2026 9 1 ∧
+    revisionsfristEnde kalender2026 ⟨.sonstige, true⟩ (tagNr 2026 7 1) = tagNr 2026 7 29 ∧
+    revisionsfristEnde kalender2026 .gewoehnlich (tagNr 2026 11 27) = tagNr 2027 1 8 ∧
+    revisionRechtzeitig kalender2026 .gewoehnlich (tagNr 2026 11 27) (tagNr 2027 1 8) .keiner false = .besteht ∧
+    revisionRechtzeitig kalender2026 .gewoehnlich (tagNr 2026 11 27) (tagNr 2027 1 9) .keiner false = .ausgeschlossen ∧
+    revisionRechtzeitig kalender2026 ⟨.sonstige, true⟩ (tagNr 2026 11 27) (tagNr 2026 12 29) .keiner false = .ausgeschlossen ∧
+    beantwortungsfristEnde507a kalender2026 .gewoehnlich .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner =
+      some (tagNr 2027 1 8) ∧
+    beantwortungRechtzeitig507a kalender2026 .gewoehnlich .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 12 29) =
+      .besteht := by
+  decide
+
+/-- Brücke zu `Fristberechnung125`: Die Revisionsfrist ist das Ende, das `notfristEndeImVerfahren` für das Revisionsverfahren liefert. -/
+theorem revisionsfrist_wie_notfristEndeImVerfahren (k : Fristkalender) (l : Notfristlage) (z : Tag) :
+    Fristberechnung125.notfristEndeImVerfahren k .revision l.art l.gegenVersaeumnisOderAnerkenntnisurteil z 28 = .am (revisionsfristEnde k l z) :=
+  Fristberechnung125.notfristEndeTag_wie_im_verfahren k .revision l z 28
 
 theorem hemmung505_beispiele :
     hemmungNachWortlaut .ordentlich true = ⟨.besteht, .besteht⟩ ∧
@@ -643,10 +667,10 @@ theorem protokoll507_beispiele :
 
 /-- Beantwortungsfrist: Zustellung der Revisionsschrift am 27. 11. 2026: Ende Montag, 28. 12. 2026. -/
 theorem beantwortungsfrist507a_beispiele :
-    beantwortungsfristEnde507a kalender2026 .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner = some (tagNr 2026 12 28) ∧
-    beantwortungsfristEnde507a kalender2026 .ordentlichMitAntrag508 (.mitteilungDesBerufungsgerichts (tagNr 2026 12 3)) .keiner = some (tagNr 2026 12 31) ∧
-    beantwortungsfristEnde507a kalender2026 .ausserordentlich (.mitteilungDesRevisionsgerichts (tagNr 2026 12 3)) .keiner = some (tagNr 2026 12 31) ∧
-    beantwortungsfristEnde507a kalender2026 .ordentlich (.mitteilungDesRevisionsgerichts (tagNr 2026 12 3)) .keiner = none := by decide
+    beantwortungsfristEnde507a kalender2026 .ohneHemmung .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner = some (tagNr 2026 12 28) ∧
+    beantwortungsfristEnde507a kalender2026 .ohneHemmung .ordentlichMitAntrag508 (.mitteilungDesBerufungsgerichts (tagNr 2026 12 3)) .keiner = some (tagNr 2026 12 31) ∧
+    beantwortungsfristEnde507a kalender2026 .ohneHemmung .ausserordentlich (.mitteilungDesRevisionsgerichts (tagNr 2026 12 3)) .keiner = some (tagNr 2026 12 31) ∧
+    beantwortungsfristEnde507a kalender2026 .ohneHemmung .ordentlich (.mitteilungDesRevisionsgerichts (tagNr 2026 12 3)) .keiner = none := by decide
 
 theorem beginn507a_beispiele :
     fristbeginn507a .ordentlich (.zustellungDerRevisionsschrift 10) = some 10 ∧
@@ -659,11 +683,11 @@ theorem beginn507a_beispiele :
     beginntMitAnlass .ordentlich (.mitteilungDesRevisionsgerichts 10) = false := by decide
 
 theorem beantwortung507a_beispiele :
-    beantwortungRechtzeitig507a kalender2026 .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 12 28) = .besteht ∧
-    beantwortungRechtzeitig507a kalender2026 .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 12 29) = .ausgeschlossen ∧
-    beantwortungRechtzeitig507a kalender2026 .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 11 26) = .nichtGeregelt ∧
-    beantwortungRechtzeitig507a kalender2026 .ausserordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 12 1) = .nichtGeregelt ∧
-    beantwortungRechtzeitig507a kalender2026 .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) (.gestelltUnentschieden (tagNr 2026 12 1)) (tagNr 2026 12 30) = .offen := by decide
+    beantwortungRechtzeitig507a kalender2026 .ohneHemmung .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 12 28) = .besteht ∧
+    beantwortungRechtzeitig507a kalender2026 .ohneHemmung .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 12 29) = .ausgeschlossen ∧
+    beantwortungRechtzeitig507a kalender2026 .ohneHemmung .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 11 26) = .nichtGeregelt ∧
+    beantwortungRechtzeitig507a kalender2026 .ohneHemmung .ausserordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 12 1) = .nichtGeregelt ∧
+    beantwortungRechtzeitig507a kalender2026 .ohneHemmung .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) (.gestelltUnentschieden (tagNr 2026 12 1)) (tagNr 2026 12 30) = .offen := by decide
 
 theorem beantwortung507a_verspaetet_beispiele :
     verspaeteteBeantwortungBeachtlich .ausgeschlossen = .ausgeschlossen ∧ verspaeteteBeantwortungBeachtlich .besteht = .nichtGeregelt ∧
@@ -697,9 +721,9 @@ theorem zurueckweisung507b_beispiele :
 
 /-- Grenzfälle: Bei unentschiedenem Antrag ist die Einbringung am Fristende rechtzeitig, danach offen; die Beantwortung am Tag der Zustellung ist rechtzeitig; die Vorlage nach der Rechtsprechung folgt sonst der Art der Revision; die vollständige Revisionsschrift erfüllt auch bei außerordentlicher Revision mit Z 3 und Abs 2 alle Erfordernisse. -/
 theorem grenzfaelle505_beispiele :
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 28) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .besteht ∧
-    revisionRechtzeitig kalender2026 (tagNr 2026 11 27) (tagNr 2026 12 29) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen ∧
-    beantwortungRechtzeitig507a kalender2026 .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 11 27) = .besteht ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 28) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .besteht ∧
+    revisionRechtzeitig kalender2026 .ohneHemmung (tagNr 2026 11 27) (tagNr 2026 12 29) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen ∧
+    beantwortungRechtzeitig507a kalender2026 .ohneHemmung .ordentlich (.zustellungDerRevisionsschrift (tagNr 2026 11 27)) .keiner (tagNr 2026 11 27) = .besteht ∧
     vorlageNachRechtsprechung507b .ordentlich false true = .anBerufungsgericht ∧
     vorlageNachRechtsprechung507b .ordentlich false false = .nochNichtVorzulegen ∧
     revisionsschriftErfuellt .ausserordentlich true true vollstaendigeRevisionsschrift = .besteht := by decide
