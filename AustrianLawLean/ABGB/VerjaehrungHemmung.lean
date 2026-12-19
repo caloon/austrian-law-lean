@@ -90,7 +90,7 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   Rechtsprechung herausgebildeten besonderen Fall einer Ablaufshemmung (§§ 7, 863, 914, 1494 ff ABGB).«
   **RS0034501**: »Werden Vergleichsverhandlungen bis zum Ablauf der Verjährungszeit weitergeführt, dann kann dies,
   wenn das Gegenteil nicht klar zum Ausdruck gebracht wird, nur bedeuten, dass der Verpflichtete von seinem
-  Recht, im zukünftigen Prozess Verjährung einzuwenden, keinen Gebrauch machen wolle. […]« **RS0034472**: Wer »von Anfang an die Forderungen des Gläubigers ab[…]«, führt keine die Verjährung hemmenden
+  Recht, im zukünftigen Prozess Verjährung einzuwenden, keinen Gebrauch machen wolle. […]« **RS0034472**: Wer »von Anfang an die Forderungen des Gläubigers ab[lehnt]«, führt keine die Verjährung hemmenden
   Vergleichsverhandlungen. Die Rechtsprechung ist also eine Linie: keine Fortlaufshemmung (RS0034636, nächster
   Punkt), aber eine Ablaufhemmung, wenn die Verhandlungen bis zum Fristende geführt wurden und die Klage in
   angemessener Frist nach dem Abbruch folgt (RS0034942).
@@ -98,7 +98,7 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   Vergleichsverhandlungen nicht, wie bei der Hemmung der Verjährung, in die Verjährungsfrist eingerechnet wird
   (RIS-Justiz RS0034636 ).« Beisatz in **OGH 3 Ob 222/12m, 23. Jänner 2013** (`ECLI:AT:OGH0002:2013:0030OB00222.12M.0123.000`): »Vergleichsverhandlungen haben
   keineswegs die Unterbrechung der Verjährung zur Folge, ja nicht einmal eine Fortlaufshemmung der
-  Verjährungsfrist während ihrer Dauer.« **RS0034942** (Entscheidung **OGH 2 Ob 375/64, 29. April 1965**, zuletzt **7 Ob 219/04p, 22. Dezember 2004**): »Werden in einem Schadensfall (Verkehrsunfall)
+  Verjährungsfrist während ihrer Dauer«. **RS0034942** (Entscheidung **OGH 2 Ob 375/64, 29. April 1965**, zuletzt **7 Ob 219/04p, 22. Dezember 2004**): »Werden in einem Schadensfall (Verkehrsunfall)
   Vergleichsverhandlungen zwischen dem Legalzessionar des Geschädigten und dem Haftpflichtversicherer des
   Schädigers geführt und wird die Schadenersatzklage innerhalb angemessener Frist nach Abbruch der
   Verhandlung eingebracht, dann kann bezüglich aller Ansprüche des Geschädigten der Einwand der Verjährung
@@ -135,7 +135,7 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   (`grundVorgebrachtUndBewiesen`, ein Pflichtfeld).
 * **Judikatsschuld:** **RS0085090**: »Durch jede rechtskräftige Exekutionsbewilligung wird die Verjährung
   unterbrochen. Sie beginnt mit dem letzten Exekutionsschritt beziehungsweise mit der Beendigung der
-  Exekution neu zu laufen.« Entscheidungstext **OGH 3 Ob 107/95, 11. Oktober 1995**: „Der dreijährigen Verjährung des § 1480 ABGB unterliegen auch die im Urteil für die Zukunft zugesprochenen Zinsen […]. Die Verjährung der Judikatsschuld wird durch Exekutionsführung unterbrochen“. Dass die Judikatsschuld selbst in dreißig Jahren verjährt, steht in den gelesenen Gründen dieser Entscheidung nicht ausdrücklich; das Erstgericht hatte »die 30-jährige Verjährungsfrist« für die im Urteil für die Vergangenheit zugesprochenen
+  Exekution neu zu laufen.« Entscheidungstext **OGH 3 Ob 107/95, 11. Oktober 1995**: „Der dreijährigen Verjährung des § 1480 ABGB unterliegen auch die im Urteil für die Zukunft zugesprochenen Zinsen […]. Die Verjährung der Judikatsschuld wird durch Exekutionsführung unterbrochen“. Dass die Judikatsschuld selbst in dreißig Jahren verjährt, steht in den gelesenen Gründen dieser Entscheidung nicht ausdrücklich; das Erstgericht hatte, so die Darstellung der Entscheidung (ihr Text liegt nicht im Zwischenspeicher, die Wendung ist daher nicht als Wortlaut geprüft), ‚die 30-jährige Verjährungsfrist‘ für die im Urteil für die Vergangenheit zugesprochenen
   Zinsen angenommen und der OGH die Revision nicht für berechtigt erklärt. Das Modell setzt für die
   Judikatsschuld die dreißig Jahre des § 1478 an (**Anwendung**). Für den Beginn ab Rechtskraft spricht
   OGH 2 Ob 116/16x (dort zum Feststellungsurteil, Randzahl 2.1: dreißig Jahre ab Rechtskraft); RS0034474 nennt

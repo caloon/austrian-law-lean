@@ -53,8 +53,8 @@ Gesetz in der Normenkette als „WerbeabgabeG 2000“.
   selbst verbreitet, löst keine Abgabe aus (`unentgeltlich_nicht_steuerbar`).
 * VwGH 2010/17/0104 vom 28. 6. 2011, `ECLI:AT:VWGH:2011:2010170104.X01`, und VwGH 2013/17/0093 vom 26. 3. 2015
   (`ECLI:AT:VWGH:2015:2013170093.X02` und `.X03`): Bemessungsgrundlage ist bei § 1 Abs 2 Z 1 das »für die Veröffentlichung
-  dem Werbeinteressenten (Auftraggeber) in Rechnung gestellte Entgelt«, „nicht aber sonstige mit der Erstellung
-  aufgelaufene und in Rechnung gestellte Kosten“. Ebenso VwGH 2003/17/0090 vom 25. 11. 2003 (`ECLI:AT:VWGH:2003:2003170090.X01`), nach dem unter „Entgelt“ nicht das für »die Produktion des Werbespots« verlangte fällt. Das Modell trennt deshalb
+  dem Werbeinteressenten (Auftraggeber) in Rechnung gestellte Entgelt«, »nicht aber sonstige mit der Erstellung
+  aufgelaufene und in Rechnung gestellte Kosten«. Ebenso VwGH 2003/17/0090 vom 25. 11. 2003 (`ECLI:AT:VWGH:2003:2003170090.X01`), nach dem unter „Entgelt“ nicht das für »die Produktion des Werbespots« verlangte fällt. Das Modell trennt deshalb
   `Rechnung.veroeffentlichung` von `Rechnung.herstellung` (`herstellung_aendert_nichts`).
 * VwGH 2013/17/0076 vom 26. 3. 2015, `ECLI:AT:VWGH:2015:2013170076.X01`: Die umsatzsteuerliche Organschaft gilt für
   das Werbeabgabegesetz nicht; auch Leistungen zwischen Organgesellschaften sind daher abgabepflichtig. Im Modell ist

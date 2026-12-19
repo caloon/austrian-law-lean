@@ -95,7 +95,7 @@ Abfrage `ris.py judikatur "VersVG §39" --gericht Justiz` (75 Treffer, die erste
   die Bedeutung einer stillschweigenden Rücktrittserklärung im Sinne des § 863 ABGB beigemessen wird.«
   Die Fiktion ist damit ein gesetzlich angeordneter stillschweigender Rücktritt.
 * **RS0080545** (OGH, 7 Ob 1/84, 7 Ob 6/07v; zu § 38; Abfrage 9. Dezember 2026): § 38 regle die Folgen
-  nicht rechtzeitiger Zahlung „nur bei einem aufrecht bestehenden Versicherungsvertrag“; für eine bereits
+  nicht rechtzeitiger Zahlung (RS0080545) »nur bei einem aufrecht bestehenden Versicherungsvertrag«; für eine bereits
   beendete Versicherung enthalte er keine Fallfrist für die Einklagung der Prämie. Das Modell setzt einen
   bestehenden Vertrag voraus (nicht geprüft).
 * Suche nach Entscheidungstexten mit Stichworten wie „Erstprämie“, „Rücktrittsvermutung“, „Dauerauftrag“,

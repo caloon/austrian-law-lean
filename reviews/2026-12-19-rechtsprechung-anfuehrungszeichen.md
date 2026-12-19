@@ -297,3 +297,49 @@ ZaDiG/NichtAutorisiert.lean:145: „Hat der Zahler in betrügerischer Absicht ge
 ZustG/Empfaenger.lean:20: „daß bereits die Behörde in der Zustellverfügung ein Organ der juristis…
 ZustG/Empfaenger.lean:25: „Ist der materielle Empfänger nicht prozessfähig, ist sein gesetzlicher…
 ```
+
+## Review und Fix
+
+Ein Review (`reviews/2026-12-19-rechtsprechung-anfuehrungszeichen-review.md`) fand keinen Blocker, aber die folgenden Befunde. Alle sind umgesetzt
+(52 Module, `tools/hinweise.py`, `verify/test_hinweise.py`):
+
+1. **Normtext in »…«** (`WrWettG/Spielerschutz`): zurück nach „…“.
+2. **Schließendes Zeichen** (`StVO/HaltenParken`): `werden«` statt `werden“`.
+3. **Unvollständiges Zitat** (`Faelle/Prothese`): jetzt `…Teil des Körpers des Verletzen [sic].«` (RIS-Tippfehler, Wortlaut nach dem Zwischenspeicher).
+4. **Suchwort** (`StbG/Lebensunterhalt`): ‚einzelnen Monaten unterschritten‘.
+5. **`[sic]`** ergänzt bei `BEinstG/Diskriminierung` (`Diskrimierung`) und `IO/InsolvenzGmbH` (`beider`), wiederhergestellt bei `ZPO/Kosten`
+   (`denn [sic],`). `tools/hinweise.py` ignoriert `[sic]` beim Abgleich mit dem Rechtssatz (Test in `verify/test_hinweise.py`).
+6. **`ABGB/VerjaehrungHemmung`**: Die Wendung ‚die 30-jährige Verjährungsfrist‘ ist für 3 Ob 107/95 nicht belegt (im Zwischenspeicher nur der
+   Rechtssatz); sie steht jetzt in ‚…‘ mit dem Hinweis, dass sie nur die Darstellung der Entscheidung wiedergibt und nicht geprüft ist.
+7. **Punkt vor `«`**: Ein Skript prüfte alle »…« in den geänderten Dateien, die auf `.«` (oder `,`/`;`/`!`/`?`) enden. Wo das Original nach dem Punkt
+   weitergeht (Klammerzusatz, Judikaturhinweis, nächster Satz), steht der Punkt jetzt hinter dem `«`. Geändert in 13 Modulen: `ABGB/Testierfaehigkeit`,
+   `ABGB/VerjaehrungHemmung`, `ArbVG/Betriebsvereinbarung`, `BDG/Verwendung`, `BPraesWG/Ergebnis`, `EKHG/Haftung`, `EStG/Sonderzahlungen`,
+   `EStG/Werbungskosten`, `GSchG/Berufung`, `GebG/Eingaben`, `MedienG/Entschaedigung`, `UrhG/Bildnis`, `VoGrG/Amtssprache`.
+8. **`[…]` nicht für Einfügungen des Moduls.** Die 13 Stellen, an denen eine Einfügung des Moduls (`[erfüllt]`, `[ist]`, `[blieben]`, `[bedeutet]`, `[habe]`,
+   `[läuft]`, `[bedürfen]`, `[lehnt]`, `[n]`) durch `[…]` ersetzt worden war, stehen wieder wie vorher (`ABGB/VerjaehrungHemmung`, `BVG/Gleichheit`,
+   `GSpG/Abgabenschuld`, `GemeindeAbg/Hundeabgabe`, `KFG/Lenkerauskunft`, `UStG/Kleinunternehmer`, `VOG/Anspruch`, `VerG/Gruendung`, `WG/Aufschub`,
+   `WaffG/Waffenverbot`, `WrParkG/Parkometer`, `ZDG/Zivildiensterklaerung`). Dafür behandelt `tools/hinweise.py` eine Einfügung in `[…]` wie eine Auslassung
+   (der Abgleich bricht an der Stelle ab). `BierStG/Steuer`: `»Nicht anders darf daher § 3 Abs. 5 BierStG ausgelegt werden«` (so im RIS, vorher `[…]icht`).
+   `KFG/Strafen` und `KHVG/Obliegenheit`: Das Zitat endet vor `,--`, der Betrag steht dahinter als „(im Original `10.000,--`)“, danach geht es in einem
+   zweiten »…« weiter; kein `[…]` mehr.
+9. **`BVG/KinderrechteAnspruch`**: Das Normenfeld des RIS steht in ‚…‘ und wieder mit `Art2` (‚BVG über die Rechte von Kindern Art2‘).
+10. **`BVG/Individualantrag`**: ‚nicht bloß potentiell, sondern aktuell beeinträchtigt‘ steht im VfGH-Entscheidungstext (`JFT_20260625_26G00076_00`) wörtlich;
+    jetzt »…« mit der Kennung (ebenso »kein anderer zumutbarer Weg«).
+11. **Rest in „…“ trotz wörtlichem Treffer im Zwischenspeicher.** Das Review nannte „mindestens 33“. Ich habe alle „…“ ab 50 Zeichen in den Abschnitten
+    `## Rechtsprechung` erneut gegen den ganzen Zwischenspeicher geprüft (Treffer nur, wenn alle Teilstücke wörtlich vorkommen und der Text nicht im Normtext
+    steht): **26 Stücke in 18 Modulen** umgestellt, jeweils mit der Kennung auf derselben Zeile (RS-Nummer, ECLI oder Dokumentnummer des Entscheidungstextes):
+    `AVG/Entscheidungsfrist`, `AbgEO/Einstellung`, `AbgEO/Gebuehren`, `BVG/Individualantrag`, `BVG/SchuleNeutralitaet` (2), `FLAG/Kalender`, `GebG/Eingaben`,
+    `GebG/Wettgebuehr`, `GSpG/Gluecksspielabgabe`, `GlBG/Verfassung` (3), `StGG/Eigentum` (3), `StGG/Freizuegigkeit`, `StGG/Grundrechte`, `StGG/Meinung`,
+    `StVWien/Minderheitenrechte` (3), `TNG/Zahlung`, `VersVG/Praemienverzug`, `WerbeAbgG/Abgabe`. Bewusst in „…“ geblieben, obwohl ein Treffer da ist:
+    `BVergG/Schwellenwerte` (der Treffer ist ein anderes Erkenntnis, das den Rechtssatz Nr. 2 von 2007/04/0188 zitiert; dessen Text liegt nicht im
+    Zwischenspeicher), `StbG/Lebensunterhalt` (Satz „Diese Rechtsansicht wird vom Verwaltungsgerichtshof nicht geteilt.“ steht nur in einer anderen
+    Entscheidung), `VersG/Anzeige` (Treffer in einer VfGH-Entscheidung, das Zitat gehört zu einer Entscheidung des Landesverwaltungsgerichts), `UbG/Voraussetzungen`
+    (innere Anführungszeichen im Rechtssatz), `AVG/Entscheidungsfrist` die Wiedergabe der Norm durch den VwGH (Normtext), `UWG/Ansprueche` (nur ein Teilstück
+    wörtlich). Solche Stellen bleiben, bis der Text vorliegt.
+
+Nicht geändert (Befunde 10 und 12 des Reviews): `ZPO/Urteilsfaellung412` (die Wendung »Entscheidung ergeht schriftlich« in der eigenen Einordnung und das doppelte
+„nicht modelliert“ stammen aus dem Bestand) und die zusammengeführten Zeilen (`UIG/Verfahren`, `FSG/Entziehung`); beides ist kein Inhaltsfehler.
+
+**Prüfung nach dem Fix:** `python3 tools/hinweise.py --nur-fehler`: 0 Fehler (6 090 Rechtssatz-Zitate geprüft, vorher 6 067); `python3 verify/zitate_gate.py`: 1 581
+Fehlzitate in 445 Dateien (Bestand 1 599, `verify/zitate_bestand.json` gesenkt); `python3 verify/test_rechtsprechung.py`: 66 Tests OK; `python3 verify/test_hinweise.py`: OK
+(mit neuem Test für `[sic]` und `[…]`-Einfügungen); `python3 tools/module_erzeugen.py --pruefen`: OK; `lake build --wfail` der 52 geänderten Module: erfolgreich, 0 Warnungen.

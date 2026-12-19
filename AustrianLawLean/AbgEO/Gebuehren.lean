@@ -61,8 +61,8 @@ Gebühren nach der Neufassung durch BGBl. I Nr. 108/2022.
   Abgabenschuldnerin nicht in ihrem Recht auf Aussetzung der Einhebung nach § 212a BAO.«
 
 **Anwendung (nicht im Wortlaut der Rechtssätze):** Die Rechtssätze von 1994 und 2000 betreffen die Fassung vor BGBl. I Nr. 108/2022; siehe
-„Spannungen“. Der Parameter `grundBestandBeiAmtshandlung` in `gebuehrenNachRechtsprechung` folgt der „auf den Zeitpunkt des Beginnes der
-Amtshandlung abgestellten Betrachtungsweise“ (VwGH 92/15/0176 X02).
+„Spannungen“. Der Parameter `grundBestandBeiAmtshandlung` in `gebuehrenNachRechtsprechung` folgt der (VwGH 92/15/0176 X02, `ECLI:AT:VWGH:1994:1992150176.X02`) »auf den Zeitpunkt des Beginnes der
+Amtshandlung abgestellten Betrachtungsweise«.
 
 ## Spannungen
 

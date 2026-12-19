@@ -114,7 +114,7 @@ WI6/2022, WI9/2022).
   (`ECLI:AT:VFGH:2022:WI9.2022`): »Die Anfechtungslegitimation des zustellungsbevollmächtigten Vertreters eines
   nicht veröffentlichten Wahlvorschlages betrifft lediglich die Überprüfung der Entscheidung, den
   Wahlvorschlag nicht zuzulassen und zu veröffentlichen.« (Rechtsprechungssatz `anfechtung_legitimation`).
-* **VfGH WI6/2016, 1. 7. 2016** (`ECLI:AT:VFGH:2016:WI6.2016`, VfSlg 20071): Aufhebung des zweiten Wahlgangs 2016 „zur Gänze“; »Wahlen zu einem Staatsoberhaupt fallen von vornherein nicht unter Art3 des 1. ZPEMRK.« Die Prüfung, ob eine Rechtswidrigkeit auf das Ergebnis »von Einfluss sein konnte«, ist nicht modelliert. Zur
+* **VfGH WI6/2016, 1. 7. 2016** (`ECLI:AT:VFGH:2016:WI6.2016`, VfSlg 20071): Aufhebung des zweiten Wahlgangs 2016 „zur Gänze“; »Wahlen zu einem Staatsoberhaupt fallen von vornherein nicht unter Art3 des 1. ZPEMRK«. Die Prüfung, ob eine Rechtswidrigkeit auf das Ergebnis »von Einfluss sein konnte«, ist nicht modelliert. Zur
   Frist: „Daraus, dass es sich bei den in §21 Abs2 letzter Satz BPräsWG ausdrücklich für sinngemäß anwendbar
   erklärten §§68 Abs2, 69, 70 Abs1 und 4 VfGG um spezifische, die Anfechtung von Wahlen betreffende
   Verfahrensbestimmungen handelt, kann nicht geschlossen werden, dass die allgemeinen Bestimmungen betreffend

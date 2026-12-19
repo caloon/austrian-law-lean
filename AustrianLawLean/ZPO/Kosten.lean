@@ -41,7 +41,7 @@ Abfrage `ris.py judikatur "ZPO §41" --gericht Justiz` (455 Treffer, die ersten 
 wurden Rechtssätze zum Nebenintervenienten, zur Revisionsbeantwortung und zum auswärtigen Anwalt, etwa:
 * **OGH RS0036203:** »Mehrkosten, welche durch die Bestellung eines nicht am Sitz des Prozessgerichtes
   ansässigen Rechtsanwaltes entstehen, sind nur dann zu ersetzen, wenn die Partei selbst nicht am
-  Gerichtsort wohnt, es sein denn, es liegen besondere Gründe für die Bestellung des auswärtigen
+  Gerichtsort wohnt, es sein denn [sic], es liegen besondere Gründe für die Bestellung des auswärtigen
   Rechtsanwaltes durch die am Gerichtsort wohnhafte Partei vor.« Das ist ein Fall der Notwendigkeit
   (Parameter `notwendig`), nicht eigens modelliert.
 

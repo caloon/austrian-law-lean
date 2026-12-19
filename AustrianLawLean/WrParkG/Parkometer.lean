@@ -68,7 +68,7 @@ Abgefragt: `ris.py judikatur "ParkometerG Wr 2006 §2" --gericht Vwgh` (8 Treffe
 § 4 mit dem Normnamen „Parkometergesetz 2006 §4“ kein Treffer (der VwGH führt es als „ParkometerG Wr
 2006“). Aus den Rechtssätzen (Wortlaut):
 * VwGH Ra 2014/17/0032 (31. August 2016, `ECLI:AT:VWGH:2016:RA2014170032.L02`): »[…] in der
-  angeforderten Auskunft […] jene physische Person zu nennen […], der zum fraglichen Zeitpunkt
+  angeforderten Auskunft [ist] jene physische Person zu nennen […], der zum fraglichen Zeitpunkt
   das mehrspurige Kraftfahrzeug überlassen war. Einem Auskunftsbegehren ist dann nicht entsprochen,
   wenn der Behörde mitgeteilt wird, das Fahrzeug einer Gesellschaft überlassen zu haben […] oder
   wenn zwei oder mehrere bestimmt bezeichnete Personen angegeben werden« (`auskunftGenuegt`).

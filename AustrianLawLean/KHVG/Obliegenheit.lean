@@ -64,8 +64,8 @@ Abgefragt: `ris.py judikatur "KHVG §7" --gericht Justiz` (OGH, 5 Treffer).
   Mindestversicherungssumme ist nicht möglich.« Dazu **RS0114800** (Auszug): »Für die Relevanz einer
   Obliegenheitsverletzung ist die Leistungsfreiheit nach der Aliquotierungsregel des § 5 Abs 2 KHVG
   bezogen auf die konkrete Entschädigung zu berechnen, sodass diese Leistungsfreiheit entsprechend § 7
-  Abs 1 KHVG keinesfalls die S 150.000,[…] bzw bei mehreren Obliegenheitsverletzungen die S 300.000,[…]
-  übersteigen kann.« (Die Schillingbeträge sind die Vorgänger der Eurobeträge im Gesetz.)
+  Abs 1 KHVG keinesfalls die S 150.000« (im Original `150.000,--`) »bzw bei mehreren Obliegenheitsverletzungen die S 300.000« (im Original `300.000,--`)
+  »übersteigen kann.« (Die Schillingbeträge sind die Vorgänger der Eurobeträge im Gesetz.)
 
 ## Befunde
 

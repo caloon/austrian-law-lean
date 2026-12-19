@@ -97,7 +97,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **OGH RS0092466** (`12Os106/88`, 6. Oktober 1988, `SSt 59/73`, Normen: `StGB §83; StGB §84 Abs1; StGB §125`): »Ein (hier zwecks Stabilisierung des Nasenrückens vor längerer Zeit) implantierte Knochenspan ist keine unter den Sachbegriff fallende Prothese, sondern Teil des Körpers des« — **Abgrenzung (Analogie / Lehre):** Der Rechtssatz betrifft unmittelbar einen
+* **OGH RS0092466** (`12Os106/88`, 6. Oktober 1988, `SSt 59/73`, Normen: `StGB §83; StGB §84 Abs1; StGB §125`): »Ein (hier zwecks Stabilisierung des Nasenrückens vor längerer Zeit) implantierte Knochenspan ist keine unter den Sachbegriff fallende Prothese, sondern Teil des Körpers des Verletzen [sic].« — **Abgrenzung (Analogie / Lehre):** Der Rechtssatz betrifft unmittelbar einen
   implantierten Knochenspan; die Übertragung auf künstliche Implantate (Endoprothese, Knochennagel)
   und der Umkehrschluss für abnehmbare Exoprothesen als fremde Sachen nach § 125 StGB folgen als
   Analogie bzw. herrschende Lehre.

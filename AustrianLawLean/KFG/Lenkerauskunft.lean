@@ -67,7 +67,7 @@ neuesten Rechtssätze gelesen), dazu drei Rechtssätze und eine Entscheidung im 
 * VwGH Ra 2026/11/0032 (22. Juni 2026): `.L01` (Stammrechtssatz): „Da die Frist nach § 103 Abs 2 KFG
   (auch) als verfahrensrechtliche Frist qualifiziert wird, ist gegen die Versäumung dieser Frist die
   Wiedereinsetzung in den vorigen Stand zulässig.“ `.L02`: »[…] die Nichterteilung einer
-  fristgerechten Lenkerauskunft […] den Verwaltungsstraftatbestand gemäß § 103 Abs. 2 iVm. § 134
+  fristgerechten Lenkerauskunft [erfüllt] den Verwaltungsstraftatbestand gemäß § 103 Abs. 2 iVm. § 134
   Abs. 1 Z 1 KFG 1967 in objektiver Hinsicht.«
 * VwGH Ra 2017/02/0091 (11. September 2017, `JWR_2017020091_20170911L03`, im RIS gelesen): Die Behörde sei »nicht verpflichtet, die Lenkereigenschaft jedenfalls im Wege einer Aufforderung nach § 103 Abs. 2 KFG 1967 zu erheben«, die Feststellung, wer gelenkt hat, sei »Akt der Beweiswürdigung« (nicht
   modelliert).

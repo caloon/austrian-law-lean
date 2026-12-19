@@ -59,7 +59,7 @@ gesichtet).
   zuzuordnen.« Umgesetzt in `svAnteilSonstigeCent`.
 * VwGH 22.9.2021, Ro 2021/13/0004, ECLI:AT:VWGH:2021:RO2021130004.J03: »Für die Besteuerung von
   sonstigen Bezügen sind nach § 67 Abs. 2 EStG 1988 die vom Arbeitgeber zugeflossenen, auf das
-  Kalenderjahr umgerechneten laufenden Bezüge maßgeblich.«
+  Kalenderjahr umgerechneten laufenden Bezüge maßgeblich«.
 
 ## Befunde
 

@@ -145,5 +145,19 @@ r_w, g_w, n_w = hinweise.rechtssatz_zitate(probe_weitere)
 pruefe(g_w == 6 and n_w == 1, f"weitere Nummern Zählung: geprueft={g_w}, nicht={n_w}")
 pruefe(len(r_w) == 1 and "RFE0000065" in r_w[0][1], f"weitere Nummern Fehler: {r_w}")
 
+# `[sic]` (Fehler im Original) und Einfügungen des Moduls in [..] gehören nicht zum Wortlaut
+rechtsprechung._INDEX["RS0000002"] = {
+    "rs": ["RS0000002"], "dokumenttyp": "Rechtssatz",
+    "text": {"Rechtssatz": "Wer von Anfang an die Forderungen des Gläubigers ablehnt, führt keine hemmenden Verhandlungen. "
+                           "Die Sache ist im Verletzen erledigt, denn es liegt nichts vor."},
+}
+probe_sic = (
+    "* **RS0000002**: »Die Sache ist im Verletzen [sic] erledigt, denn es liegt nichts vor.«\n"
+    "* **RS0000002**: »Wer von Anfang an die Forderungen des Gläubigers ab[lehnt]«, führt keine hemmenden Verhandlungen.\n"
+    "* **RS0000002**: »Wer von Anfang an die Forderungen des Gläubigers [verweigert] nie wieder irgendwelche Zahlungen«, führt keine Verhandlungen.\n"
+)
+r_s, g_s, n_s = hinweise.rechtssatz_zitate(probe_sic)
+pruefe(g_s == 3 and len(r_s) == 1 and r_s[0][0] == 3, f"sic/Einfügung: geprueft={g_s}, Fehler={r_s}")
+
 print("OK: hinweise" if fehler == 0 else f"{fehler} Fehler")
 sys.exit(1 if fehler else 0)

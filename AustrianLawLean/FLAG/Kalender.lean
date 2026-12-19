@@ -47,8 +47,8 @@ Abgefragt (12. 12. 2026): `ris.py judikatur "FamLAG 1967 §10 Abs2" --gericht Vw
   somit von Monat zu Monat anders zu beurteilen sein«. Deshalb rechnet das Modell mit Monaten
   (`monatsnummer`), nicht mit Tagen.
 * **VwGH 2601/77, 29. 9. 1978** (`ECLI:AT:VWGH:1978:1977002601.X01`, Normen unter anderem FamLAG 1967 § 2,
-  § 5 Abs 1, § 10 Abs 2), Rechtssatz: „Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung
-  des Geburtsjahres anknüpfende Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt“. Das ist die Lesart
+  § 5 Abs 1, § 10 Abs 2), Rechtssatz (im Zwischenspeicher als gleichlautender Rechtssatz `ECLI:AT:VWGH:1985:1984030354.X02`): »Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung
+  des Geburtsjahres anknüpfende Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt«. Das ist die Lesart
   `Vollendung.amGeburtstag`. Der Rechtssatz sagt nichts über die Altersstufen des § 8 Abs 2; sie nach ihm zu
   rechnen, ist eine **Anwendung**.
 * **VwGH 95/08/0240, 19. 3. 1996** (`ECLI:AT:VWGH:1996:1995080240.X02`, zu Karenzurlaubserweiterungsgesetz und AlVG; Wortlaut in `Grundlagen.Lebensalter`): »Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages vollendet.« Für ein am Ersten eines Monats geborenes Kind ist dieser Vortag der letzte Tag des Vormonats. Der Rechtssatz nennt 2601/77 ausdrücklich als abweichend (»anders E 29.9.1978, 2601/1977, VwSlg 5301 F/1978, ergangen zu § 5 Abs 1 FamLAG«). Seine Wendung, die Frist ende »um 0,00 Uhr des nach § 902 Abs 2 ABGB errechneten letzten Tages«, betrifft das Ende der Frist des § 31 AlVG,

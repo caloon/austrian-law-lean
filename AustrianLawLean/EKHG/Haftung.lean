@@ -99,7 +99,7 @@ Entscheidungstexten des OGH (‚außergewöhnliche Betriebsgefahr‘ mit ‚Verr
 * **OGH RS0058840** (Kernsatz, zuerst 2 Ob 274/74): »Die Berufung auf den Haftungsbefreiungsgrund des
   § 9 EKHG versagt dort, wo die den Schaden unmittelbar verursachende Betriebsgefahr des
   Kraftfahrzeuges, die durch das Verhalten des Dritten oder eines Tieres ausgelöst wurde, zu einer außergewöhnlichen wird. Dies ist dann der Fall, wenn die durch die Eigentümlichkeit des gefährlichen Betriebes bestehende, für den Schaden unmittelbar ursächliche Gefahr gegenüber dem Eingriff des Dritten oder des Tieres übergewichtig und damit als Schadenursache verselbständigt wird.« [T3] (2 Ob 25/78): »Die Frage, ob ein Unfall unmittelbar durch eine außergewöhnliche Betriebsgefahr
-  ausgelöst wurde, kann immer nur an Hand der Umstände des einzelnen Falles gelöst werden.« [T6]
+  ausgelöst wurde, kann immer nur an Hand der Umstände des einzelnen Falles gelöst werden«. [T6]
   (8 Ob 7/81): „Beis wie T3; Beisatz: Verreißen des Fahrzeuges.“ [T7] (2 Ob 50/82): „Schnellbremsung
   der Straßenbahn.“ Der OGH entscheidet also auch das Verreißen nach dem Einzelfall. Zu 8 Ob 7/81 steht
   kein Entscheidungstext im RIS (nur Rechtssätze); wie dort entschieden wurde, ist nicht nachgelesen.

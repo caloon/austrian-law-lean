@@ -58,7 +58,7 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   und Unionsrecht sind nicht modelliert (Frage 6).
 * **Immanenter Gesetzesvorbehalt.** VfGH V90/2021 ua: Schon VfSlg 3447/1958 habe zu Seuchenmaßnahmen ausgeführt, sie müssten durch
   öffentliche Rücksichten geboten sein; „in der Folge“ habe der VfGH „den, Art4 Abs1 StGG immanenten Gesetzesvorbehalt“ dadurch begrenzt
-  gesehen, dass der Gleichheitsgrundsatz „nicht gebotene Einengungen“ der Freizügigkeit „mittels willkürlicher Veränderung der Rechtsordnung“
+  gesehen, dass der Gleichheitsgrundsatz „nicht gebotene Einengungen“ der Freizügigkeit (Entscheidungstext `JFT_20210624_21V00090_00`) »mittels willkürlicher Veränderung der Rechtsordnung«
   verhindere (VfSlg 7379/1974, 7686/1975, 8373/1978); die Entscheidung verweist auch auf Kritik an dieser Rechtsprechung. Im RIS ebenso
   B144/75 (28. 11. 1975, VfSlg 7686): Art 4 garantiere „von vornherein nur eine Freizügigkeit im Rahmen der Rechtsordnung“ (nur der
   Rechtssatz gelesen). Die Spannung zum Wortlaut „keiner Beschränkung“ besteht demnach seit Jahrzehnten.

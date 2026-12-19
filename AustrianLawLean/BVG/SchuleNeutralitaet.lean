@@ -20,7 +20,7 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VfGH G4/2020** (11. 12. 2020): Der VfGH hob § 43a SchUG in der Fassung BGBl. I Nr. 54/2019 (Verbot für Schülerinnen und Schüler, nach der Auslegung des VfGH vorwiegend das islamische Kopftuch, bis zum Ende des Schuljahres, in dem sie das 10. Lebensjahr vollenden) auf; der Verstoß liege „gegen Art7 B-VG und Art2 StGG in Verbindung mit Art9 Abs1 EMRK und Art14 Abs2 StGG“; „Bei diesem Ergebnis erübrigt sich ein Eingehen auf die weiteren im Antrag dargelegten Bedenken.“ Die Entscheidung gilt der **alten** Regelung mit anderem Alter, anderem Wortlaut und anderem Ziel; sie sagt nichts über den seit 1. 9. 2026 geltenden § 43a.
+* **VfGH G4/2020** (11. 12. 2020): Der VfGH hob § 43a SchUG in der Fassung BGBl. I Nr. 54/2019 (Verbot für Schülerinnen und Schüler, nach der Auslegung des VfGH vorwiegend das islamische Kopftuch, bis zum Ende des Schuljahres, in dem sie das 10. Lebensjahr vollenden) auf; der Verstoß liege (Entscheidungstext `JFT_20201211_20G00004_00`) »gegen Art7 B-VG und Art2 StGG in Verbindung mit Art9 Abs1 EMRK und Art14 Abs2 StGG«; »Bei diesem Ergebnis erübrigt sich ein Eingehen auf die weiteren im Antrag dargelegten Bedenken.« Die Entscheidung gilt der **alten** Regelung mit anderem Alter, anderem Wortlaut und anderem Ziel; sie sagt nichts über den seit 1. 9. 2026 geltenden § 43a.
 * **VfGH G76/2026 ua** (25. 6. 2026): Zurückweisung von Individualanträgen gegen den neuen § 43a mangels aktueller Betroffenheit (`BVG/Individualantrag.lean`). Zur Verfassungsmäßigkeit des neuen § 43a gibt es im RIS (Stand 11. 12. 2026) **keine Sachentscheidung**.
 
 ## Befunde

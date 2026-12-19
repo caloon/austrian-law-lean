@@ -77,7 +77,7 @@ Alle Zitate sind aus dem RIS gelesen.
   sind«. Dasselbe Ergebnis später etwa in VwGH 9. 11. 2020, Ra 2020/01/0370 (Rechtssatz
   `JWR_2020010370_20201109L01`).
 * **Kein Rechtsanspruch auf Untersagung.** VwGH 20. 1. 2004, 2003/01/0611 (Rechtssatz
-  `JWR_2003010611_20040120X01`): »auf die Untersagung eines Vereins […] niemand einen Rechtsanspruch«; die Maßnahme »diene nicht den Interessen Einzelner, sondern dem öffentlichen Interesse«; »Subjektive Rechte eines
+  `JWR_2003010611_20040120X01`): »auf die Untersagung eines Vereins [habe] niemand einen Rechtsanspruch«; die Maßnahme »diene nicht den Interessen Einzelner, sondern dem öffentlichen Interesse«; »Subjektive Rechte eines
   Einzelnen seien von diesem selbst gegenüber dem Verein geltend zu machen«. (Der Rechtssatz gibt die
   Auffassung des Schrifttums wieder, auf die der VwGH sich stützt.)
 

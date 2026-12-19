@@ -46,7 +46,7 @@ Abfrage `ris.py judikatur "MedienG §6" --gericht Justiz` (60 Treffer, zehn gesi
   Abwägung nicht vor: Der Aufrufer übergibt den Grund `Grund.zitatDritter` in `gruende`, wenn die
   Voraussetzungen (wahrheitsgetreue Wiedergabe, keine Identifikation, Interessenabwägung) vorliegen.
 * **RS0115694** (zu § 6 Abs 2 Z 2): »Unwahr ist eine Äußerung dann, wenn ihr sachlicher Kern im
-  Zeitpunkt der Äußerung nicht mit der Wirklichkeit übereinstimmt.« Im Modell: Der Aufrufer
+  Zeitpunkt der Äußerung nicht mit der Wirklichkeit übereinstimmt«. Im Modell: Der Aufrufer
   übergibt `Grund.wahrheit` in `gruende`, wenn der Wahrheitsbeweis gelingt.
 
 ## Befunde

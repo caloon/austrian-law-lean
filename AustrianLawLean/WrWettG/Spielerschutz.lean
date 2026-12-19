@@ -52,7 +52,7 @@ Abgefragt (nur VwGH, im RIS unter „WettenG Wr 2016“): `ris.py judikatur "Wet
 (46 Treffer, 10 gezeigt), `"WettenG Wr §24"` (46 Treffer, 10 gezeigt). Gelesen sind die Rechtssätze (RS), nicht die Volltexte.
 Die zitierten Entscheidungen betreffen die Fassung vor und nach LGBl. Nr. 40/2018 (Z 5 heißt nunmehr Z 4).
 
-* **Livewetten.** Der Gesetzeswortlaut nimmt »Livewetten auf Teilergebnisse oder das Endergebnis« aus. Der VwGH legt aus:
+* **Livewetten.** Der Gesetzeswortlaut nimmt „Livewetten auf Teilergebnisse oder das Endergebnis“ aus. Der VwGH legt aus:
   * Ro 2022/02/0003 (19. 11. 2024), ECLI:AT:VWGH:2024:RO2022020003.J03: »Bei einer Handicapwette handelt es sich nicht um eine
     zulässige Wette auf ein End- oder Teilergebnis iSd. § 25 Wr WettenG 2016, sondern um eine Wette auf ein fiktives, von einem
     solchen Ergebnis abgeleitetes Ergebnis.«

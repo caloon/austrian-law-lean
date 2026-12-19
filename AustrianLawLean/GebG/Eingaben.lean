@@ -67,8 +67,8 @@ Abfrage `ris.py judikatur "GebG 1957 §14 TP6" --gericht Vwgh --anzahl 20 --text
 * **VwGH 2003/16/0060, 13. 5. 2004** (`ECLI:AT:VWGH:2004:2003160060.X01`): »Eine Eingabe im Sinn des § 14 TP 6 Abs. 1 GebG 1957 ist
   ein schriftliches Anbringen, wodurch ein bestimmtes Verhalten einer Privatperson zur amtlichen Kenntnis gebracht oder im
   Interesse einer Privatperson eine Anordnung oder Verfügung innerhalb des gesetzlichen Wirkungskreises von der Behörde getroffen
-  werden soll.« Und (`…X02`): „Ein bloß teilweises Privatinteresse genügt zur Erfüllung des Tatbestandes nach § 14 TP 6 Abs. 1
-  GebG 1957.“
+  werden soll.« Und (`…X02`, Entscheidungstext `ECLI:AT:VWGH:2004:2003160060.X00`): »Ein bloß teilweises Privatinteresse genügt zur Erfüllung des Tatbestandes nach § 14 TP 6 Abs. 1
+  GebG 1957«.
 * **VwGH 99/06/0016, 21. 10. 2004** (`ECLI:AT:VWGH:2004:1999060016.X05`): »Die Pauschalgebühr nach § 24 Abs. 3 VwGG deckt auch
   die Beilagengebühr ab«. Die Entscheidung ist zur damaligen Fassung des VwGG ergangen; die heutige Eingabengebühr
   (`AustrianLawLean.VwGG.Eingabengebuehr`) schließt die Beilagen im Eingangssatz („einschließlich der Beilagen“) ein.

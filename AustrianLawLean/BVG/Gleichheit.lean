@@ -30,7 +30,7 @@ gelesen sind die unten zitierten Rechtssätze und Entscheidungstexte):
 * **VfGH G230/2021** (ECLI:AT:VFGH:2022:G230.2021, 30. 6. 2022), im Wortlaut: »Nur besonders schwerwiegende Gründe vermögen eine gesetzliche
   Ungleichbehandlung zu rechtfertigen, die an diskriminierungsverdächtigen Merkmalen anknüpft, wie sie in Art7 Abs1 Satz 2 B-VG oder auch in
   Art14 EMRK enthalten sind.« Das trägt den Maßstab bei den Merkmalen des Satzes 2 (`Grundlage.besondersSchwerwiegend`).
-* **VfGH E1909/2025** (7. 10. 2025, ECLI:AT:VFGH:2025:E1909.2025): »Art7 Abs1 Satz 3 B‑VG enthält ein Diskriminierungsverbot nicht nur gegenüber Staatsbürgern, sondern gegenüber Jedermann«; »staatliche Regelungen, die zu einer Benachteiligung behinderter Menschen führen, […]
+* **VfGH E1909/2025** (7. 10. 2025, ECLI:AT:VFGH:2025:E1909.2025): »Art7 Abs1 Satz 3 B‑VG enthält ein Diskriminierungsverbot nicht nur gegenüber Staatsbürgern, sondern gegenüber Jedermann«; »staatliche Regelungen, die zu einer Benachteiligung behinderter Menschen führen, [bedürfen]
   einer besonderen sachlichen Rechtfertigung« (sinngemäß aus den Randzahlen 27 bis 31 des Entscheidungstexts; Klammer vom Modell). Das trägt den
   Personenkreis „Jedermann“ und den Maßstab beim Merkmal Behinderung (`Grundlage.besondereSachlicheRechtfertigung`). **VfGH E151/2026**
   (ECLI:AT:VFGH:2026:E151.2026, 2. 10. 2026): Verletzung im Recht auf Gleichbehandlung von behinderten Menschen bei Abweisung der Verleihung wegen

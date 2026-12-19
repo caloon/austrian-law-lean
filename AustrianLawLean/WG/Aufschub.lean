@@ -35,7 +35,7 @@ und 3 Treffer).
   Harmonisierungspflicht, können sie als Grundlage für die Befreiung nicht herangezogen werden«
   (Befreiung nach § 26 Abs 1 Z 2). Umgesetzt in `wirtschaftlichRuecksichtswuerdig`.
 * **VwGH Ra 2024/11/0203** (Rechtssatz, `ECLI:AT:VWGH:2025:RA2024110203.L01`): Aus der Verletzung der Harmonisierungspflicht folge nicht umgekehrt, dass ohne Verletzung wirtschaftliche Interessen »jedenfalls besonders rücksichtswürdig« seien. Das Modell behandelt das als Parameter.
-* **VwGH 2008/11/0087** (Rechtssatz, `ECLI:AT:VWGH:2009:2008110087.X01`): »[…] es […] ein kumulatives Erfordernis für die Bewilligung eines Aufschubs ist, dass der betreffende Wehrpflichtige nicht binnen Jahresfrist nach Heranziehbarkeit einberufen wurde.« (zu Abs 3 Z 1; umgesetzt in
+* **VwGH 2008/11/0087** (Rechtssatz, `ECLI:AT:VWGH:2009:2008110087.X01`): »[…] es [ist] ein kumulatives Erfordernis für die Bewilligung eines Aufschubs ist, dass der betreffende Wehrpflichtige nicht binnen Jahresfrist nach Heranziehbarkeit einberufen wurde.« (zu Abs 3 Z 1; umgesetzt in
   `aufschubGrund`).
 * **VwGH 2003/11/0013** (Rechtssatz, `ECLI:AT:VWGH:2003:2003110013.X01`): »Nur ein rechtskräftiger
   Bescheid, mit dem der Aufschub […] oder die Befreiung […] gewährt wurde, stellt ein rechtliches

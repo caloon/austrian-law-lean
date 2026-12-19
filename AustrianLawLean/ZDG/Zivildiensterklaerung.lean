@@ -55,7 +55,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "ZDG 1986 §1"` beim VwGH (11 Treffer).
 * **VwGH 2013/11/0099** (Rechtssatz, `ECLI:AT:VWGH:2013:2013110099.X02`): »[…] in § 1 Abs. 2 zweiter
-  Satz ZDG 1986 […] unter „Einberufung“ die Zustellung des Einberufungsbefehls – und nicht etwa der
+  Satz ZDG 1986 [ist] unter „Einberufung“ die Zustellung des Einberufungsbefehls – und nicht etwa der
   Einberufungstermin – zu verstehen« (umgesetzt: `zustellung` ist der Bezugspunkt in `Lage`).
 * **VwGH 2013/11/0099** (Rechtssatz, `…X03`): Unter der „Behebung“ des Einberufungsbefehls ist „nur eine
   ersatzlose Behebung zu verstehen“; wird der Einberufungstermin durch einen Bescheid nach § 68 Abs 2

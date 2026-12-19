@@ -62,9 +62,9 @@ Rechtssätzen), außerdem `"AbgEO §4"`. Der VwGH ist zuständig, weil die Titel
   teilweiser Tilgung - gemäß § 17 AbgEO (bzw. § 41 EO) entsprechend einzuschränken ist.«
 * **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X04), im Wortlaut: »Wenn nicht zu erwarten ist, dass der Erlös einer
   Vollstreckungsmaßnahme den Betrag der Exekutionskosten übersteigt, ist die Exekution einzustellen bzw im Sinne des § 16
-  Z 6 AbgEO von ihrer Durchführung oder Fortsetzung Abstand zu nehmen.« Und (X05): „Die Anforderungen an eine solche
+  Z 6 AbgEO von ihrer Durchführung oder Fortsetzung Abstand zu nehmen.« Und (X05, Entscheidungstext `ECLI:AT:VWGH:2000:1996150044.X00`): »Die Anforderungen an eine solche
   Prognose dürfen nicht überspannt werden; im Allgemeinen wird eine Schätzung auf der Grundlage der vom Vollstrecker
-  angenommenen so genannten Bleistiftwerte genügen.“
+  angenommenen so genannten Bleistiftwerte genügen.«
 * **VwGH 2009/16/0105** (ECLI:AT:VWGH:2010:2009160105.X01), im Wortlaut: »Die Vorschriften des § 29 AbgEO sind von Amts wegen
   wahrzunehmen. Werden sie verletzt, hat der Abgabepflichtige die Möglichkeit, einen auf § 16 Z 2 AbgEO gestützten
   Einstellungsantrag zu stellen, über den die Abgabenbehörde mit Bescheid abzusprechen hat«.

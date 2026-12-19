@@ -87,7 +87,7 @@ Abgefragt: `ris.py judikatur "BEinstG §7f"` und `"BEinstG §7b"` bei `Justiz`.
   anfechten will, binnen der 14-tägigen Frist des § 7k Abs 2 Z 2 BEinstG die Durchführung des
   Schlichtungsverfahrens beantragen muss.« Das Modell setzt das um: Wird das Schlichtungsverfahren
   nicht binnen 14 Tagen ab Zugang eingeleitet, ist die Anfechtung verfristet (`klageStatus`).
-* **OGH RS0130640** (ECLI:AT:OGH0002:2015:RS0130640): »Der Schutz vor Diskriminierungen greift auch dann ein, wenn der Dienstgeber hinsichtlich des Vorliegens eines geschützten Merkmals einer Fehleinschätzung unterliegt. […] Der Schutz vor Diskriminierungen gilt vielmehr unabhängig davon, ob das Merkmal, aufgrund dessen die Diskrimierung erfolgt, tatsächlich vorliegt oder bloß vermutet wird.« Im Modell: `geschuetzt` ist wahr, wenn die Behinderung tatsächlich vorliegt oder vermutet
+* **OGH RS0130640** (ECLI:AT:OGH0002:2015:RS0130640): »Der Schutz vor Diskriminierungen greift auch dann ein, wenn der Dienstgeber hinsichtlich des Vorliegens eines geschützten Merkmals einer Fehleinschätzung unterliegt. […] Der Schutz vor Diskriminierungen gilt vielmehr unabhängig davon, ob das Merkmal, aufgrund dessen die Diskrimierung [sic] erfolgt, tatsächlich vorliegt oder bloß vermutet wird.« Im Modell: `geschuetzt` ist wahr, wenn die Behinderung tatsächlich vorliegt oder vermutet
   wird.
 * **OGH RS0123606:** »Einen möglichen Diskriminierungstatbestand hat die Klägerin zu behaupten und
   glaubhaft zu machen.« Entspricht § 7p Satz 1 (`diskriminierungFestgestellt`).

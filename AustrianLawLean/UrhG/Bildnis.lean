@@ -17,7 +17,7 @@ Abfrage `ris.py judikatur "UrhG §78" --gericht Justiz` (152 Treffer, die ersten
 * **RS0078128:** »Die Berufung auf den Schutz berechtigter Interessen ist demjenigen versagt, der einer
   Veröffentlichung ausdrücklich oder stillschweigend zugestimmt hat, wobei allerdings auch zu
   berücksichtigen ist, für welchen Zweck und innerhalb welchen Rahmens diese Zustimmung erteilt
-  wurde.« Im Modell: Parameter `zustimmungDeckt`.
+  wurde«. Im Modell: Parameter `zustimmungDeckt`.
 * **RS0122148:** »Der höchstpersönliche Lebensbereich stellt den Kernbereich der geschützten
   Privatsphäre dar und ist daher einer den Eingriff rechtfertigenden Interessenabwägung regelmäßig
   nicht zugänglich.« (Rechtssatz zu § 78 UrhG, auch zu § 7 MedienG.) Das Modell trifft die
