@@ -12,6 +12,10 @@ besteht, der Eingang (Paragraph, Absatz, Ziffer, Litera), die Wirkung (Ausschlus
 wörtlich, Güter in der Reihenfolge des Wortlauts, Sprachen). Die Instanzen stehen in `AustrianLawLean/Gruppen/EmblemeDaten.lean` (erzeugt von `tools/gruppen_formal.py`, nicht von Hand geändert), die Sätze über die ganze Liste in `AustrianLawLean/Gruppen/EmblemePruefung.lean`. Diese Datei hat nur
 Schema, Belege und Prüffunktionen, damit die Daten sie importieren können. Was ein Muster im Text nicht sicher trifft, ist `none` (nie geraten).
 
+**Umfang der Gruppe (was sie enthält und was noch nicht):** Die Gruppe ist der **geltende Bestand des konsolidierten Bundesrechts mit dem Kurztitel ‚Name, Abkürzung …‘ am Anfang** (Typ K), nicht alle Kundmachungen zum Schutz von Namen und Emblemen. Im konsolidierten Bundesrecht beginnen **158** Kundmachungen (Typ K) mit Name, Namen, Abkürzung, Abkürzungen,
+Emblem, Embleme, Fahne oder Flagge; **43** sind die Gruppe, **115** stehen außerhalb (ein Teil davon im Bundesgesetzblatt vor 1997, der Rest ab 1997 im Teil II; nicht einzeln aufgeteilt; Zählung der Umfangskarte, Stand 9. 12. 2026). Der Kurztitel im RIS ist uneinheitlich (1997 bis 2002 ‚Emblem, Bezeichnung, Abkürzung – X‘, ab 2004 ‚Name, Abkürzung und Emblem …‘, dazwischen ‚Emblem – X‘, ‚Name und Emblem …‘); dieselbe Rechtsgrundlage und derselbe
+Satzbau gelten auch für die 115. Die Erweiterung der Regel (Schema um Siegel, Wappen, Staatsemblem) macht eine spätere Tranche. Die **außer Kraft getretene** Kundmachung BGBl. II Nr. 337/2005 (Name, Abkürzung und Emblem der Europäischen Zentralbank, ausgegeben am 18. 10. 2005) passt zur Regel, ist aber seit 1. 12. 2009 außer Kraft und deshalb nicht im Bestand und nicht in der Gruppe; sie ist der Vorgänger von BGBl. II Nr. 389/2009 (‚neues‘ Emblem).
+
 **Was die Kundmachungen nicht enthalten** (nicht modelliert, in keinem Text der 43 Kundmachungen): die Mitteilung der Organisation durch das Internationale Büro (Art. 6ter Abs 3 lit b PVÜ) und ihr Datum, die Berufung auf die Pariser Verbandsübereinkunft,
 die Beschreibung oder Abbildung des Emblems, die Sprachen (außer bei vier Kundmachungen) und die Abkürzung selbst (der Text sagt ‚die Abkürzung‘ und verweist auf das Markenregister). Diese Angaben sind **Eingaben ohne Voreinstellung** der Prüffunktionen (`Zeichen`), nie Daten.
 
@@ -21,9 +25,10 @@ Bundesgesetzblattgesetz 2004 (BGBl. I Nr. 100/2003) § 4 in sieben Fassungen von
 Die Fassungen stehen als erzeugte Daten in `EmblemeDaten.lean` (`rechtsgrundlagen`).
 
 Zitate (Rechtsgrundlage):
-* **§ 4 Abs 1 Z 1 lit c MSchG (Fassung `NOR12041054`, 23. 7. 1999 bis 13. 1. 2019):** „Von der Registrierung ausgeschlossen sind Zeichen, die 1. ausschließlich bestehen a) aus Staatswappen, aus Staatsfahnen oder anderen staatlichen Hoheitszeichen oder aus Wappen inländischer Gebietskörperschaften,“ und weiter „c) aus Zeichen internationaler Organisationen, denen ein Mitgliedsland des Pariser Verbandes zum Schutz des gewerblichen Eigentums als Mitglied angehört, sofern die Zeichen im Bundesgesetzblatt kundgemacht worden sind. Für die Kundmachung gilt § 6 Abs. 2 letzter Satz;“. Die erste Fassung (`NOR12041053`, bis 22. 7. 1999) hat lit c gleich. **Seit 14. 1. 2019** (`NOR40209563`) lautet lit c: „c) aus Zeichen internationaler Organisationen, denen ein Mitgliedsland des Pariser Verbandes zum Schutz des gewerblichen Eigentums als Mitglied angehört, sofern die Zeichen im Bundesgesetzblatt kundgemacht worden sind und ihre Eintragung als Marke geeignet ist, beim Publikum den Eindruck einer Verbindung zu der betreffenden Organisation hervorzurufen oder das Publikum über das Bestehen einer solchen Verbindung irrezuführen.“ Die 43 Kundmachungen (1998 bis 2012) sind alle vor dieser Änderung ergangen; ob die neue Voraussetzung auf sie zurückwirkt, ist **offene Rechtsfrage** und Eingabe (`Zeichen.verbindung`), nicht Annahme.
+* **§ 4 Abs 1 Z 1 lit c MSchG (Fassung `NOR12041054`, 23. 7. 1999 bis 13. 1. 2019):** „Von der Registrierung ausgeschlossen sind Zeichen, die 1. ausschließlich bestehen a) aus Staatswappen, aus Staatsfahnen oder anderen staatlichen Hoheitszeichen oder aus Wappen inländischer Gebietskörperschaften,“ und weiter „c) aus Zeichen internationaler Organisationen, denen ein Mitgliedsland des Pariser Verbandes zum Schutz des gewerblichen Eigentums als Mitglied angehört, sofern die Zeichen im Bundesgesetzblatt kundgemacht worden sind. Für die Kundmachung gilt § 6 Abs. 2 letzter Satz;“. Die erste Fassung (`NOR12041053`, bis 22. 7. 1999) hat lit c gleich. **Seit 14. 1. 2019** (`NOR40209563`) lautet lit c: „c) aus Zeichen internationaler Organisationen, denen ein Mitgliedsland des Pariser Verbandes zum Schutz des gewerblichen Eigentums als Mitglied angehört, sofern die Zeichen im Bundesgesetzblatt kundgemacht worden sind und ihre Eintragung als Marke geeignet ist, beim Publikum den Eindruck einer Verbindung zu der betreffenden Organisation hervorzurufen oder das Publikum über das Bestehen einer solchen Verbindung irrezuführen.“ Die Eignung zur Verbindung ist Voraussetzung der **Eintragung** des Zeichens, nicht des Alters der Kundmachung; die 43 Kundmachungen (1998 bis 2012) sind alle vor dieser Änderung ergangen, daran hängt die neue Voraussetzung nicht. Der Übergang ist in § 81c Abs 1 und § 77f MSchG geregelt (nächster Punkt); offen ist, **welcher Tag maßgeblich** ist (siehe dort).
+* **Übergangsrecht: § 81c Abs 1 und § 77f Abs 1 und 2 MSchG (Fassungen `NOR40252866`, ab 20. 5. 2023, und `NOR40209601`, ab 14. 1. 2019):** § 81c Abs 1: „§§ 1, 2 Abs. 3, § 4 Abs. 1 Z 1 lit. c, § 4 Abs. 1 Z 6, 9 bis 12, … in der Fassung des Bundesgesetzes BGBl. I Nr. 91/2018 treten mit 14. Jänner 2019 in Kraft.“ § 77f Abs 1 Satz 1: „Auf vor dem Inkrafttreten des Bundesgesetzes BGBl. I Nr. 91/2018 eingereichte Anträge auf Löschung einer Marke gemäß §§ 30 bis 32 sowie 33 in Verbindung mit den §§ 1 oder 4 und gemäß §§ 33a bis 34 sind diese Bestimmungen in der vor dem Inkrafttreten des Bundesgesetzes BGBl. I Nr. 91/2018 geltenden Fassung weiter anzuwenden.“ § 77f Abs 2: „Wird nach dem Inkrafttreten des im Abs. 1 genannten Bundesgesetzes ein Antrag auf Löschung einer vorher registrierten Marke gemäß § 33 eingereicht, so kann dieser Antrag nur auf § 33 in Verbindung mit §§ 1 oder 4 in der nach dem Inkrafttreten des in Abs. 1 genannten Bundesgesetzes geltenden Fassung gestützt werden.“ Die neue Fassung von § 4 Abs 1 Z 1 lit c gilt also ab 14. 1. 2019, für vor diesem Tag eingereichte Löschungsanträge bleibt die alte Fassung, für Löschungsanträge gegen vorher registrierte Marken nach diesem Tag gilt die neue. Für **Anmeldungen**, die am 14. 1. 2019 noch nicht entschieden waren, nennen § 77f Abs 1 und 2 keine Regel (§ 77f Abs 4 zu Klagen und Anträgen: nicht geprüft). **Offene Rechtsfrage und Eingabe ohne Vorgabe:** welcher Tag `d` maßgeblich ist (Tag der Anmeldung, Tag der Entscheidung, Tag des Löschungsantrags); `ausgeschlossenNachLitC` nimmt `d` als Eingabe und wählt die Fassung von § 4 an diesem Tag.
 * **§ 6 Abs 1 und 2 MSchG (Fassung `NOR12041055`, 23. 7. 1999 bis 31. 12. 2001; `NOR40024986` ab 1. 1. 2002 im Wortlaut gleich, Strafbetrag in Euro):** „(1) Es ist untersagt, im geschäftlichen Verkehr zur Kennzeichnung von Waren oder Dienstleistungen oder als Bestandteil von Waren- oder Dienstleistungskennzeichnungen unbefugt das Staatswappen, die Staatsfahne, ein anderes staatliches Hoheitszeichen oder das Wappen einer inländischen Gebietskörperschaft oder ohne Zustimmung der Berechtigten die im § 4 Abs. 1 Z 1 lit. c genannten Zeichen zu benutzen.“ und „(2) Auf ausländische staatliche Hoheitszeichen und amtliche Prüfungs- oder Gewährzeichen ist Abs. 1 nur anzuwenden, wenn eine zwischenstaatliche Vereinbarung oder Gegenseitigkeit besteht und wenn das ausländische Zeichen im Bundesgesetzblatt kundgemacht worden ist. Wird in die Kundmachung keine Darstellung der amtlichen Ausführungsform des Zeichens aufgenommen, so ist zu verlautbaren, wo eine solche Darstellung öffentlich zugänglich ist.“ Die Fassung bis 22. 7. 1999 (`NOR12028526`) sagt in Abs 1 ‚zu gebrauchen‘ statt ‚zu benutzen‘ und in Abs 2 gleich.
-* **Art. 6 ter Abs 1 lit b und Abs 3 lit b PVÜ (Stockholmer Fassung, RIS ‚Art. 6b‘, `NOR12029405`):** „b) Die Bestimmungen unter Buchstabe a) sind ebenso auf die Wappen, Flaggen und anderen Kennzeichen, Sigel (Anm.: richtig: Siegel) oder Bezeichnungen der internationalen zwischenstaatlichen Organisationen anzuwenden, denen ein oder mehrere Verbandsländer angehören;“ und „b) Die Bestimmungen des Absatzes (1) Buchstabe b) sind nur auf die Wappen, Flaggen und anderen Kennzeichen, Sigel und Bezeichnungen der internationalen zwischenstaatlichen Organisationen anwendbar, die diese durch Vermittlung des Internationalen Büros den Verbandsländern mitgeteilt haben.“ Nach Abs 6 gelten die Bestimmungen für Kennzeichen der Organisationen „nur auf Marken anwendbar, die später als zwei Monate nach dem Eingang der in Absatz (3) vorgesehenen Notifikation eingetragen worden sind.“ Ob und wann die Organisationen der 43 Kundmachungen notifiziert haben, steht in **keiner** Kundmachung (Eingabe `Zeichen.mitgeteilt`).
+* **Art. 6 ter Abs 1 lit b und Abs 3 lit b PVÜ (Stockholmer Fassung, RIS ‚Art. 6b‘, `NOR12029405`):** „b) Die Bestimmungen unter Buchstabe a) sind ebenso auf die Wappen, Flaggen und anderen Kennzeichen, Sigel (Anm.: richtig: Siegel) oder Bezeichnungen der internationalen zwischenstaatlichen Organisationen anzuwenden, denen ein oder mehrere Verbandsländer angehören;“ und „b) Die Bestimmungen des Absatzes (1) Buchstabe b) sind nur auf die Wappen, Flaggen und anderen Kennzeichen, Sigel und Bezeichnungen der internationalen zwischenstaatlichen Organisationen anwendbar, die diese durch Vermittlung des Internationalen Büros den Verbandsländern mitgeteilt haben.“ Nach Abs 6 gelten die Bestimmungen für Kennzeichen der Organisationen „nur auf Marken anwendbar, die später als zwei Monate nach dem Eingang der in Absatz (3) vorgesehenen Notifikation eingetragen worden sind.“ Ob und wann die Organisationen der 43 Kundmachungen notifiziert haben, steht in **keiner** Kundmachung (Eingabe `Zeichen.mitgeteiltSeitZweiMonaten`). **Auslegung:** § 4 Abs 1 Z 1 lit c MSchG nennt als Voraussetzung nur die Kundmachung im Bundesgesetzblatt; die Mitteilung durch das Internationale Büro (Abs 3 lit b) und die Zwei-Monats-Frist (Abs 6, bezogen auf die **Eintragung** der Marke) stammen aus der Pariser Verbandsübereinkunft; ob sie innerstaatlich als weitere Voraussetzung gelten, sagt der Wortlaut von lit c nicht. Sie stehen deshalb nur in `ausgeschlossenNachLitCUndPvue`, nicht in `ausgeschlossenNachLitC`.
 * **§ 2 Abs 3 des Bundesgesetzblattes 1996 (Fassung `NOR40018124`, 1. 7. 2001 bis 31. 12. 2003; Fassungen `NOR12015589` und `NOR12016978` im Wortlaut gleich):** „Ferner können auch sonstige Kundmachungen der Bundesregierung, der Bundesminister, des Präsidenten des Nationalrates, der Volksanwaltschaft und des Präsidenten des Rechnungshofes, sofern sie rechtsverbindlichen Inhalt haben oder ihre Verlautbarung im Bundesgesetzblatt in anderen Rechtsvorschriften angeordnet ist, im Bundesgesetzblatt II verlautbart werden.“
 * **§ 4 Abs 2 BGBlG 2004 (Fassung `NOR40045907`, 1. 1. 2004 bis 31. 1. 2012; die Fassungen bis 30. 6. 2013 im Wortlaut gleich):** „Sonstige Kundmachungen der Bundesregierung oder der Bundesminister, des Präsidenten des Nationalrates, des Präsidenten des Rechnungshofes, des Präsidenten des Verwaltungsgerichtshofes, des Präsidenten des Verfassungsgerichtshofes und des Vorsitzenden der Volksanwaltschaft, können, soweit sie nicht im Bundesgesetzblatt III zu verlautbaren sind, im Bundesgesetzblatt II dann verlautbart werden, wenn sie verbindliche Kraft haben oder wenn ihre Verlautbarung im Bundesgesetzblatt in anderen Rechtsvorschriften angeordnet ist.“ Die Fassung ab 19. 7. 2024 (`NOR40263272`) gilt für diese Kundmachungen nicht mehr (die letzte reicht 2012) und ist nicht als Kette erfasst.
 * **§ 4 Abs 1 des Bundesgesetzblattes 1996 (Fassung `NOR12015591`, 1. 1. 1997 bis 31. 12. 2003):** „Soweit den Verlautbarungen im Bundesgesetzblatt ihrem Inhalt nach rechtsverbindende Kraft zukommt, beginnt diese, wenn in ihnen oder verfassungsmäßig nicht anderes bestimmt ist, nach Ablauf des Tages der Kundmachung; als solcher gilt der Tag, an dem das Bundesgesetzblatt, das die Verlautbarung enthält, herausgegeben und versendet wird.“
@@ -34,12 +39,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Art der Sätze: was ein `nein` bedeutet
 
 * **Rechtssatz** (`nein` heißt: Verstoß gegen eine Norm, ein Kandidat, am Stück zu prüfen): Beginn der Rechtsverbindlichkeit nach dem Bundesgesetzblattgesetz der Zeit (`inkraftStimmt`), Teil II des Bundesgesetzblatts (`teilPasst`), der Eingang nennt die Vorschrift, die die Wirkung trägt, und sie gilt am Tag der
-  Kundmachung (`grundlagePasst`), die Kundmachung nennt, wo die Darstellung zugänglich ist, wenn sie selbst keine enthält (`einsichtVerlautbart`, Eingabe: ob das Stück eine Darstellung enthält), und der Ausschluss von der Registrierung selbst (`ausgeschlossenAm`: dreiwertig, mit den Eingaben `Zeichen`).
+  Kundmachung (`grundlagePasst`) und die Kundmachung nennt, wo die Darstellung zugänglich ist, wenn sie selbst keine enthält (`einsichtVerlautbart`, Eingabe: ob das Stück eine Darstellung enthält).
+* **Rechtsfolge mit Eingaben** (dreiwertig, **kein Verstoß-Satz**: `nein` heißt hier ‚**nicht nach § 4 Abs 1 Z 1 lit c ausgeschlossen**‘; andere Ausschlussgründe, etwa § 4 Abs 1 Z 7, bleiben unberührt): `ausgeschlossenNachLitC` (Wortlaut von lit c: Kundmachung im Bundesgesetzblatt in Kraft, ausschließlich aus einem von ihr genannten Gut, Mitgliedsland des Pariser Verbandes, seit 14. 1. 2019 Eignung zur Verbindung)
+  und `ausgeschlossenNachLitCUndPvue` (**Auslegung:** zusätzlich die Mitteilung und die Zwei-Monats-Frist der Pariser Verbandsübereinkunft). `ja` heißt: alle genannten Bedingungen sind erfüllt (nach dem Wortlaut von lit c genügt das für den Ausschluss); `nein` heißt: eine notwendige Bedingung fehlt oder ist `nein`.
 * **Hinweis** (`nein` heißt: auffällig, kein Verstoß): die Angabe ‚zuletzt geändert durch …‘ im Text nennt die jüngste Änderung des Markenschutzgesetzes vor dem Tag der Kundmachung (`zuletztGeaendertStimmt`), der Kurztitel nennt dieselben Güter wie der Wortlaut (`kurztitelPasst`) und der Langtitel dieselben Gegenstände (`langtitelPasst`),
-  die Abkürzung wird im Text genannt (`abkuerzungGenannt`), ein ‚neues‘ Emblem hat eine frühere Kundmachung derselben Organisation (`neuesEmblemVorgaenger`).
+  die Abkürzung wird im Text genannt (`abkuerzungGenannt`), die Abkürzung gehört in der Gruppe nur einer Organisation (`abkuerzungEindeutig`: dieselbe Abkürzung für verschiedene Organisationen ist **kein Verstoß**, aber auffällig), ein ‚neues‘ Emblem hat eine frühere Kundmachung derselben Organisation in der Gruppe (`neuesEmblemVorgaenger`).
 * **Konsistenz des Bestands** (`nein` heißt: Datenfehler oder Lücke im RIS, **keine Rechtssätze**): Jahrgang gleich Jahr des Ausgabetags (`jahrgangPasst`), der Beleg des Ausgabetags passt zum Jahr (`belegPasst`), die Ausgabetage folgen der Nummernfolge (`ausgabeFolgtNummer`), die Fußnote ist älter (`fussnoteAelter`), die Bezeichnung des
   Ressorts wechselt nur in der Reihenfolge der Zeit (`ressortFolgt`), alle Angaben gelesen (`gelesen`), die Kette der Fassungen ist lückenlos (`aneinander`).
-* **Ratschen** (keine Rechtssätze; sie halten den Stand der Daten fest und fallen mit jeder Änderung des Bestands): Zählsätze und die wörtlichen Angaben, die kein Satz prüft (Sprachen, Abkürzungen).
+* **Ratschen** (keine Rechtssätze; sie halten den Stand der Daten fest und fallen mit jeder Änderung des Bestands): Zählsätze und die wörtlichen Angaben, die kein Satz prüft (Organisationen, Sprachen, Abkürzungen). Die Felder Kurztitel, Dokumentnummer und Gesetzesnummer einer Kundmachung prüft **kein** Satz auf ihren Inhalt (nur auf Doppelungen); sie fängt allein `python3 tools/gruppen_formal.py --pruefen` im Vergleich mit dem RIS.
+* **Vergröberung:** Die Sprachen stehen am Gegenstand (der Organisation), nicht am einzelnen Gut; im Text gehören sie teils zu einem Gut (BGBl. II Nr. 194/1998: ‚das Emblem in Spanisch und Portugiesisch‘; BGBl. II Nr. 77/1998: ‚die Abkürzung (in Englisch, Französisch und Spanisch)‘).
 
 `offen` heißt in dieser Datei zweierlei: ‚nicht gelesen‘ und ‚nicht anwendbar‘; bei den Gegenproben steht, was gemeint ist.
 
@@ -47,13 +55,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * Die Zuständigkeit des kundmachenden Bundesministers nach dem Bundesministeriengesetz 1986 und das Einvernehmen: die Ressortnamen stehen als Wortlaut (`stelle`, `einvernehmen`); geprüft wird nur ihre Reihenfolge in der Zeit.
 * Ob die Organisation eine internationale Organisation im Sinn von § 4 Abs 1 Z 1 lit c ist, dass ein Mitgliedsland des Pariser Verbandes ihr angehört, und ob sie notifiziert hat: Eingaben (`Zeichen`).
-* **Die Kundmachungen im Bundesgesetzblatt II, die dasselbe regeln, aber im RIS einen anderen Kurztitel tragen** (‚Emblem – …‘, ‚Name und Emblem …‘, ‚Wappen …‘, ‚Fahne …‘; dazu ‚Staatsembleme‘ anderer Staaten): Die Gruppe führt nur die 43 mit Kurztitel ‚Name, Abkürzung …‘ am Anfang. Der Bericht zählt die übrigen; sie gehören nicht zur Gruppe.
-* Berichtigungen, spätere Änderungen und das Außerkrafttreten der Kundmachungen (RIS-Kopf ‚außer Kraft‘ kommt bei keiner der 43 vor).
+* **Das Verbot der Benutzung (§ 6 Abs 1 MSchG)**: Es betrifft nach dem Wortlaut „die im § 4 Abs. 1 Z 1 lit. c genannten Zeichen“ (ohne Zustimmung der Berechtigten), gilt also für die 42 Kundmachungen nach lit c ohne weiteres; ob es verletzt ist, ist keine Frage dieser Gruppe. Für die Kundmachung nach § 6 Abs 2 (BGBl. II Nr. 344/2005, Ecuadorianisches Institut für geistiges Eigentum) kommt hinzu, dass § 6 Abs 2 für ausländische staatliche Hoheitszeichen **eine zwischenstaatliche Vereinbarung oder Gegenseitigkeit** verlangt; ob sie besteht, ist **nicht modelliert**. Die Kundmachung sagt nur, dass § 6 Abs 1 anzuwenden ist; ob das Zeichen als staatliches Hoheitszeichen auch nach § 4 Abs 1 Z 1 lit a ausgeschlossen ist, ist nicht geprüft.
+* **Die Kundmachungen im Bundesgesetzblatt II, die dasselbe regeln, aber im RIS einen anderen Kurztitel tragen** (‚Emblem – …‘, ‚Name und Emblem …‘, ‚Wappen …‘, ‚Fahne …‘; dazu ‚Staatsembleme‘ anderer Staaten): Die Gruppe führt nur die 43 mit Kurztitel ‚Name, Abkürzung …‘ am Anfang. Der Bericht zählt die übrigen; sie gehören nicht zur Gruppe (siehe oben ‚Umfang der Gruppe‘).
+* Berichtigungen und spätere Änderungen der Kundmachungen. **Das Außerkrafttreten** ist durch die Auswahl bedingt: Die Gruppe ist der geltende Bestand, deshalb kommt keine außer Kraft getretene Kundmachung vor; das ist kein Befund über die Kundmachungen (BGBl. II Nr. 337/2005 ist seit 1. 12. 2009 außer Kraft und deshalb nicht in der Gruppe).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Schema der Kundmachungen zum Schutz von Namen und Emblemen internationaler Organisationen (§ 4 Abs 1 Z 1 lit c und § 6 Abs 2 MSchG 1970, Art. 6 ter PVÜ, § 2 BGBlG 1996, § 4 BGBlG 2004, § 4 und § 11 BGBlG) | `Kundmachung`, `ausgeschlossenAm`, `inkraftStimmt`, `teilPasst`, `grundlagePasst`, `einsichtVerlautbart`, `zuletztGeaendertStimmt`
+-- Modultabelle: Schema der Kundmachungen zum Schutz von Namen und Emblemen internationaler Organisationen (§ 4 Abs 1 Z 1 lit c und § 6 Abs 2 MSchG 1970, Art. 6 ter PVÜ, § 2 BGBlG 1996, § 4 BGBlG 2004, § 4 und § 11 BGBlG) | `Kundmachung`, `ausgeschlossenNachLitC`, `inkraftStimmt`, `teilPasst`, `grundlagePasst`, `einsichtVerlautbart`, `zuletztGeaendertStimmt`
 
 namespace AustrianLawLean.Gruppen.Embleme
 
@@ -204,8 +213,8 @@ def belegPasst (k : Kundmachung) : Wertung :=
   | none => offen
 
 /-- **Rechtssatz (Beginn der Rechtsverbindlichkeit):** Die Kundmachung tritt, wo sie nichts anderes bestimmt, nach Ablauf des Tages der Kundmachung in Kraft (§ 4 Abs 1 des Bundesgesetzblattes 1996; § 11 Abs 1 BGBlG 2004: mit Ablauf des Tages der Freigabe zur Abfrage), also am Folgetag des Ausgabetags:
-`ja`, wo das RIS dieses Inkrafttreten führt; `nein`, wo nicht (Datenfehler oder anderes Inkrafttreten, Kandidat, am Stück zu prüfen). Die Fassung der Vorschrift am Tag der Ausgabe muss im RIS stehen, sonst `offen`. **Annahme:** Die Kundmachung hat rechtsverbindlichen Inhalt (§ 4 Abs 1 gilt nur, ‚soweit
-… rechtsverbindende Kraft zukommt‘); wer das für eine bloße Mitteilung hält, hält den Satz für gegenstandslos. Keine der 43 Kundmachungen bestimmt ein eigenes Inkrafttreten. -/
+`ja`, wo das RIS dieses Inkrafttreten führt; `nein`, wo nicht (Datenfehler oder anderes Inkrafttreten, Kandidat, am Stück zu prüfen). Die Fassung der Vorschrift am Tag der Ausgabe muss im RIS stehen, sonst `offen`. **Annahme (anders als beim Teil):** Die Kundmachung hat rechtsverbindlichen Inhalt (§ 4 Abs 1 gilt nur, ‚soweit
+… rechtsverbindende Kraft zukommt‘; der Teil II genügt schon wegen der Anordnung in anderen Rechtsvorschriften, siehe `teilPasst`); wer die Kundmachung für eine bloße Mitteilung hält, hält den Satz für gegenstandslos. Keine der 43 Kundmachungen bestimmt ein eigenes Inkrafttreten. -/
 def inkraftStimmt (r : Rechtsgrundlagen) (k : Kundmachung) : Wertung :=
   match k.ausgabe with
   | some a => match fassungAm r.beginn a with
@@ -213,8 +222,9 @@ def inkraftStimmt (r : Rechtsgrundlagen) (k : Kundmachung) : Wertung :=
     | none => offen
   | none => offen
 
-/-- **Rechtssatz (Teil des Bundesgesetzblatts):** Sonstige Kundmachungen der Bundesminister mit verbindlicher Kraft stehen im Bundesgesetzblatt II (§ 2 Abs 3 des Bundesgesetzblattes 1996, § 4 Abs 2 BGBlG 2004): `ja`, wo die Fundstelle im Teil II steht und die Fassung der Vorschrift am Ausgabetag im RIS steht; `nein`,
-wo ein anderer Teil; `offen`, wo der Ausgabetag fehlt oder das RIS keine Fassung führt. -/
+/-- **Rechtssatz (Teil des Bundesgesetzblatts):** Sonstige Kundmachungen der Bundesminister **können** im Bundesgesetzblatt II verlautbart werden, **sofern sie rechtsverbindlichen Inhalt haben oder ihre Verlautbarung in anderen Rechtsvorschriften angeordnet ist** (§ 2 Abs 3 des Bundesgesetzblattes 1996, § 4 Abs 2 BGBlG 2004; nach BGBlG 2004 nur, soweit sie nicht im Teil III zu verlautbaren sind).
+Hier trägt die **zweite Alternative**: § 4 Abs 1 Z 1 lit c und § 6 Abs 2 MSchG ordnen die Kundmachung ‚im Bundesgesetzblatt‘ an; der rechtsverbindliche Inhalt ist nicht Voraussetzung. Der Satz prüft den Teil: `ja`, wo die Fundstelle im Teil II steht und die Fassung der Vorschrift am Ausgabetag im RIS steht; `nein`, wo ein anderer Teil
+(Kandidat am Stück: das Gesetz sieht für sonstige Kundmachungen der Bundesminister den Teil II vor, ‚können‘ ist keine Pflicht, der Teil III bleibt für Staatsverträge vorbehalten); `offen`, wo der Ausgabetag fehlt oder das RIS keine Fassung führt. -/
 def teilPasst (r : Rechtsgrundlagen) (k : Kundmachung) : Wertung :=
   match k.ausgabe with
   | some a => match fassungAm r.kundmachung a with
@@ -248,31 +258,46 @@ def einsichtVerlautbart (darstellung : Wertung) (k : Kundmachung) : Wertung :=
 
 /-! ## Rechtsfolge: Ausschluss von der Registrierung -/
 
-/-- Die Eingaben zur Rechtsfrage, ob ein Zeichen vom Ausschluss erfasst ist; alle sind Tatsachen oder offene Rechtsfragen, die in **keiner Kundmachung** stehen (**ohne Voreinstellung**):
-`ausschliesslich` das Zeichen besteht ausschließlich aus dem Zeichen der Organisation (§ 4 Abs 1 Z 1: ‚ausschließlich bestehen … aus Zeichen‘); `mitgliedPariser` der Organisation gehört ein Mitgliedsland des Pariser Verbandes an; `mitgeteilt` die Organisation hat ihr Zeichen
-durch Vermittlung des Internationalen Büros mitgeteilt (Art. 6 ter Abs 3 lit b PVÜ); `verbindung` die Eintragung ist geeignet, beim Publikum den Eindruck einer Verbindung zur Organisation hervorzurufen oder darüber irrezuführen (Voraussetzung seit 14. 1. 2019). -/
+/-- Die Eingaben zur Rechtsfrage, ob ein Zeichen nach § 4 Abs 1 Z 1 lit c ausgeschlossen ist; alle sind Tatsachen, offene Rechtsfragen oder Auslegungen, die in **keiner Kundmachung** stehen (**ohne Voreinstellung**):
+`Zeichen.organisation` und `Zeichen.gut`: das Zeichen ist dieses Gut dieser Organisation (die Organisation wörtlich wie im Wortlaut der Kundmachung); die Kundmachung muss dieses Gut dieser Organisation nennen, sonst deckt sie das Zeichen nicht (BGBl. II Nr. 106/2003 nennt für die Europäische Agentur für Sicherheit und Gesundheitsschutz Name und Emblem, nicht die Abkürzung);
+`ausschliesslich` das Zeichen besteht ausschließlich aus diesem Gut (§ 4 Abs 1 Z 1: ‚ausschließlich bestehen … aus Zeichen‘); `mitgliedPariser` der Organisation gehört ein Mitgliedsland des Pariser Verbandes an; `verbindung` die Eintragung ist geeignet, beim Publikum den Eindruck einer Verbindung zur Organisation hervorzurufen oder darüber irrezuführen (Voraussetzung der Fassung seit 14. 1. 2019);
+`mitgeteiltSeitZweiMonaten` (**Auslegung**, nur für `ausgeschlossenNachLitCUndPvue`): die Organisation hat ihr Zeichen durch Vermittlung des Internationalen Büros mitgeteilt (Art. 6 ter Abs 3 lit b PVÜ), und der Eingang der Mitteilung liegt mehr als zwei Monate vor der **Eintragung** der Marke (Abs 6; nicht vor dem Tag `d`, wenn `d` die Anmeldung ist). -/
 structure Zeichen where
+  organisation : String
+  gut : Gut
   ausschliesslich : Wertung
   mitgliedPariser : Wertung
-  mitgeteilt : Wertung
   verbindung : Wertung
+  mitgeteiltSeitZweiMonaten : Wertung
   deriving Repr
 
-/-- **Rechtssatz (Ausschluss von der Registrierung, § 4 Abs 1 Z 1 lit c MSchG):** Ein Zeichen, das am Tag `d` zur Eintragung als Marke angemeldet wird, ist von der Registrierung ausgeschlossen, wenn es ausschließlich aus dem Zeichen der Organisation besteht, ein Mitgliedsland des Pariser Verbandes der Organisation angehört, die
-Zeichen im Bundesgesetzblatt kundgemacht sind (die Kundmachung ist am Tag `d` in Kraft, also `d` nicht vor dem Inkrafttreten laut RIS) und die Organisation mitgeteilt hat (Art. 6 ter Abs 3 lit b PVÜ), und seit 14. 1. 2019 (`verbindungSeit`) zusätzlich die Eignung zur Verbindung gegeben ist. Dreiwertig (Kleene): `nein`, wo `d`
-vor dem Inkrafttreten der Kundmachung liegt (nicht kundgemacht) oder eine Eingabe `nein` ist; `ja`, wo alle Voraussetzungen der Fassung am Tag `ja` sind; sonst `offen`. Gilt nur für die Wirkung ‚Ausschluss‘ (`Wirkung.ausschluss`); bei der Anwendung des Verbots (§ 6 Abs 2: kein Ausschluss) und wo die Wirkung fehlt, `offen`.
-Keine Fassung von § 4 am Tag `d`: `offen`. **Die Rückwirkung der Voraussetzung ‚Verbindung‘ auf Kundmachungen vor 2019 ist nicht entschieden:** Die Eingabe ist anzugeben, der Satz setzt keinen Wert voraus. -/
-def ausgeschlossenAm (z : Zeichen) (r : Rechtsgrundlagen) (d : Datum) (k : Kundmachung) : Wertung :=
+/-- Die Kundmachung nennt das Gut `g` der Organisation `o` (die Organisation wörtlich wie im Wortlaut; die Abkürzung selbst muss nicht im Text stehen, es genügt, dass die Kundmachung ‚die Abkürzung‘ schützt). -/
+def nenntGut (k : Kundmachung) (o : String) (g : Gut) : Bool :=
+  k.gegenstaende.any fun x => x.organisation == o && x.gueter.any (·.gut == g)
+
+/-- **Rechtsfolge nach dem Wortlaut von § 4 Abs 1 Z 1 lit c MSchG** (dreiwertig, Kleene; kein Verstoß-Satz): Ein Zeichen, das am **maßgeblichen Tag `d`** (**Eingabe ohne Vorgabe**: Tag der Anmeldung, Tag der Entscheidung oder Tag des Löschungsantrags; siehe § 81c Abs 1 und § 77f Abs 1 und 2 im Kopf) zu beurteilen ist, ist **nach lit c ausgeschlossen** (`ja`), wenn die Kundmachung in Kraft ist
+(`d` nicht vor dem Inkrafttreten laut RIS; am Ausgabetag ist sie bereits kundgemacht, aber noch nicht in Kraft), das Zeichen ein von ihr genanntes Gut der Organisation ist (`nenntGut`), es ausschließlich daraus besteht, ein Mitgliedsland des Pariser Verbandes der Organisation angehört, und seit 14. 1. 2019 (`verbindungSeit`) zusätzlich die Eignung zur Verbindung gegeben ist. Die Fassung von § 4 am Tag `d` muss im RIS stehen, sonst `offen`.
+`nein` heißt **nicht nach lit c ausgeschlossen** (die Kundmachung ist an `d` noch nicht in Kraft, sie nennt das Gut dieser Organisation nicht, oder eine Eingabe ist `nein`); andere Ausschlussgründe (etwa § 4 Abs 1 Z 7) bleiben unberührt. Die Mitteilung und die Zwei-Monats-Frist der Pariser Verbandsübereinkunft sind hier **nicht** Voraussetzung (siehe `ausgeschlossenNachLitCUndPvue`).
+Gilt nur für die Wirkung ‚Ausschluss‘ (`Wirkung.ausschluss`); bei der Anwendung des Verbots (§ 6 Abs 2, kein Ausspruch nach lit c) und wo die Wirkung fehlt, `offen`. Keine Fassung von § 4 am Tag `d`: `offen`. -/
+def ausgeschlossenNachLitC (z : Zeichen) (r : Rechtsgrundlagen) (d : Datum) (k : Kundmachung) : Wertung :=
   match k.wirkung with
   | some .ausschluss =>
     match fassungAm r.mschg4 d with
     | none => offen
     | some _ =>
       if Datum.lt d k.inkraft then nein
+      else if !nenntGut k z.organisation z.gut then nein
       else
-        let basis := und (und z.ausschliesslich z.mitgliedPariser) z.mitgeteilt
+        let basis := und z.ausschliesslich z.mitgliedPariser
         if Datum.le r.verbindungSeit d then und basis z.verbindung else basis
   | _ => offen
+
+/-- **Auslegung (Pariser Verbandsübereinkunft):** Wie `ausgeschlossenNachLitC`, zusätzlich mit der Mitteilung der Organisation durch das Internationale Büro und der Zwei-Monats-Frist (Art. 6 ter Abs 3 lit b und Abs 6 PVÜ) als weiterer Voraussetzung (`Zeichen.mitgeteiltSeitZweiMonaten`). Der Wortlaut von lit c nennt diese Voraussetzung nicht; ob die Übereinkunft sie innerstaatlich zu einer Voraussetzung macht, ist **Auslegung**.
+Wo `ausgeschlossenNachLitC` `ja` und die Mitteilung `nein` ergibt, unterscheiden sich die beiden Lesarten. `nein` heißt hier **nach lit c nicht oder nach der Auslegung nicht ausgeschlossen**; wo `ausgeschlossenNachLitC` nicht anwendbar ist (Wirkung ‚Verbot‘, keine Fassung von § 4), `offen`. -/
+def ausgeschlossenNachLitCUndPvue (z : Zeichen) (r : Rechtsgrundlagen) (d : Datum) (k : Kundmachung) : Wertung :=
+  match k.wirkung, fassungAm r.mschg4 d with
+  | some .ausschluss, some _ => und (ausgeschlossenNachLitC z r d k) z.mitgeteiltSeitZweiMonaten
+  | _, _ => offen
 
 /-! ## Angaben im Text: Hinweise -/
 
@@ -317,13 +342,24 @@ def abkuerzungGenannt (k : Kundmachung) : Wertung :=
   let mit := k.gegenstaende.filter fun g => g.gueter.any (·.gut == Gut.abkuerzung)
   if mit.isEmpty then offen else ofBool (mit.all (·.abkuerzung.isSome))
 
+/-- Alle Abkürzungen der Gegenstände der Liste, jeweils mit der Organisation, in der Reihenfolge der Liste. -/
+def abkuerzungenMitOrganisation (l : List Kundmachung) : List (String × String) :=
+  l.flatMap fun k => k.gegenstaende.filterMap fun g => g.abkuerzung.map fun a => (a, g.organisation)
+
+/-- **Hinweis (`nein` ist kein Verstoß, nur auffällig):** Jede Abkürzung, die der Text der Kundmachung in Klammern nennt, gehört in der Liste nur zu **einer** Organisation (dieselbe Abkürzung für verschiedene Organisationen ist kein Rechtsverstoß, aber auffällig): `ja`; sonst `nein`; `offen`, wo die Kundmachung keine Abkürzung nennt.
+Der Hinweis gilt nur für die Liste (die Gruppe), nicht für den ganzen Bestand des Bundesrechts (OECD, EZB und andere Organisationen haben weitere Kundmachungen außerhalb der Gruppe). -/
+def abkuerzungEindeutig (l : List Kundmachung) (k : Kundmachung) : Wertung :=
+  let eigene := k.gegenstaende.filterMap fun g => g.abkuerzung.map fun a => (a, g.organisation)
+  if eigene.isEmpty then offen
+  else ofBool (eigene.all fun (a, o) => (abkuerzungenMitOrganisation l).all fun (a', o') => a != a' || o == o')
+
 /-- Die Kundmachung `v` ist vor `k` ausgegeben und nennt für dieselbe Organisation ein Emblem. -/
 def hatVorgaengerEmblem (v k : Kundmachung) (org : String) : Bool :=
   (match v.ausgabe, k.ausgabe with
    | some a, some b => Datum.lt a b
    | _, _ => false) && v.gegenstaende.any fun g => g.organisation == org && g.gueter.any (·.gut == Gut.emblem)
 
-/-- **Hinweis (`nein` ist kein Verstoß):** Wo der Text von einem ‚neuen‘ Emblem spricht, hat dieselbe Organisation (derselbe Wortlaut des Namens) in einer früheren Kundmachung der Liste ein Emblem erhalten: `ja`; sonst `nein` (die frühere Kundmachung fehlt in der Gruppe oder lautet anders); `offen`, wo kein ‚neues‘ Gut vorkommt. -/
+/-- **Hinweis (`nein` ist kein Verstoß):** Wo der Text von einem ‚neuen‘ Emblem spricht, hat dieselbe Organisation (derselbe Wortlaut des Namens) in einer früheren Kundmachung der Liste ein Emblem erhalten: `ja`; sonst `nein` (die frühere Kundmachung fehlt in der Gruppe oder lautet anders; **die Gruppe führt nur den geltenden Bestand**, ein außer Kraft getretener Vorgänger fehlt deshalb, so BGBl. II Nr. 337/2005 vor Nr. 389/2009); `offen`, wo kein ‚neues‘ Gut vorkommt. -/
 def neuesEmblemVorgaenger (l : List Kundmachung) (k : Kundmachung) : Wertung :=
   let neue := k.gegenstaende.filter fun g => g.gueter.any (·.neu)
   if neue.isEmpty then offen
