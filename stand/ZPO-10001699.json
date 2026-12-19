@@ -7094,6 +7094,461 @@
       "dateien": [
         "AustrianLawLean/ZPO/Bestandverfahren568.lean"
       ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "573",
+      "dokumentnummer": "NOR12020719",
+      "hash": "sha256:7e8160689af3e983276f8f1da67a0cafdeb48c8a64a56a74f753963cc36d146a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Raeumungsfrist573.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "574",
+      "dokumentnummer": "NOR12020720",
+      "hash": "sha256:45c4505cdb910bec1a2b9bd860a2f68732cdc663d3931043fcef02ffdd2e1d72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Raeumungsfrist573.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "575",
+      "dokumentnummer": "NOR12020721",
+      "hash": "sha256:80780610bc56568261c77c61f2a7c3ff498fca9da20874e59fe50ca0dcd184f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Raeumungsfrist573.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "576",
+      "dokumentnummer": "NOR12020722",
+      "hash": "sha256:1853c4be8a720518d2a65fb27a688972214c1d36c40e054e53379c16626ed7c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Raeumungsfrist573.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "577",
+      "dokumentnummer": "NOR40072252",
+      "hash": "sha256:c6618a644e9e28d6098c9f842bc53df922e949ff1ab6b8e0d5b3136b396726c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsverfahren577.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "578",
+      "dokumentnummer": "NOR40072253",
+      "hash": "sha256:a0ed34b33f58f9cb8f6bb6d8d9bd8ae78f4d5242cd7b9f92dfed5d8a4e9b2d03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsverfahren577.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "579",
+      "dokumentnummer": "NOR40072254",
+      "hash": "sha256:df64ded7d6414264040279b3503a213652708299c2f8cd8e28ed55880455f865",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsverfahren577.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "580",
+      "dokumentnummer": "NOR40072255",
+      "hash": "sha256:e4126b4e76cb9e6a3e12cfa2f9c42a9b8d3ec26cacfd540135fbc8f4e5d22e32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsverfahren577.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "581",
+      "dokumentnummer": "NOR40072256",
+      "hash": "sha256:6a2a47081c14fa8737039cce7107b5a199a86ef9efb25654b089de6a6ead7c44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsvereinbarung581.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "582",
+      "dokumentnummer": "NOR40072257",
+      "hash": "sha256:ba2ebf681b33978a4852edb2aa239fdc9ad106ac5c121742bb7a180df4375e79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsvereinbarung581.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "583",
+      "dokumentnummer": "NOR40072258",
+      "hash": "sha256:a9e4722e6f6073d63faf450fb7703db12058855851a675ee44dc368e339e6a34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsvereinbarung581.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "584",
+      "dokumentnummer": "NOR40072259",
+      "hash": "sha256:e86532b3fcc9eedec4d0648f32e6e36f4265125293a04164668dfd4456db621c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsvereinbarung581.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "585",
+      "dokumentnummer": "NOR40072260",
+      "hash": "sha256:13f1958eff6c8b356ce71c7c16580858d4432b332710f7c463e72a660a9669a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsvereinbarung581.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "586",
+      "dokumentnummer": "NOR40072261",
+      "hash": "sha256:a5019c27258f4ad18976e879129bd7215bd973a7d951cd2b14a63d2f4a37b64a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/BildungSchiedsgerichts586.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "587",
+      "dokumentnummer": "NOR40072262",
+      "hash": "sha256:b1e01874fb9498a5b318ad56a19ba03275ccf420379f62e59c61925bfc93a664",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/BildungSchiedsgerichts586.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "588",
+      "dokumentnummer": "NOR40072263",
+      "hash": "sha256:a9471f325f267b507cd4358e7704445c546b022e2f8322aacdde35dca11d1e28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/BildungSchiedsgerichts586.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "589",
+      "dokumentnummer": "NOR40072265",
+      "hash": "sha256:d278b204745f2bd1256be4f7954a0f66b7adfca99a9219f7534480ecbc471d85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/BildungSchiedsgerichts586.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "590",
+      "dokumentnummer": "NOR40072267",
+      "hash": "sha256:90d0bb018255970427ac4fb37b70e7f08a95d96503d05865e5c3b9b58b25ce5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/BildungSchiedsgerichts586.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "591",
+      "dokumentnummer": "NOR40072270",
+      "hash": "sha256:176b5b82b98f5d05fcca00b2f8bd9f1d4fa5d20f02c3ad7150b2308c08cdf9dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/BildungSchiedsgerichts586.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "592",
+      "dokumentnummer": "NOR40072273",
+      "hash": "sha256:9aa004354b7b2de3080439cdce45925150307df3c922668454ac6462ece032b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/ZustaendigkeitSchiedsgericht592.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "593",
+      "dokumentnummer": "NOR40072274",
+      "hash": "sha256:1a3f1142c0ad9d5b7debd83f792079a23b5e4aae3541a5dd06af3f67ce39873a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/ZustaendigkeitSchiedsgericht592.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "594",
+      "dokumentnummer": "NOR40072275",
+      "hash": "sha256:e1eba7b47e2a35c7cf8a9ada17b57693adc34077c58c0effd42ee22d6c65a159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/DurchfuehrungSchiedsverfahren594.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "595",
+      "dokumentnummer": "NOR40072277",
+      "hash": "sha256:0bd3e82d3b4de7f27cc029bf788ca8e77fa3fe05f3572a3036f664faec9a2d8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/DurchfuehrungSchiedsverfahren594.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "596",
+      "dokumentnummer": "NOR40072279",
+      "hash": "sha256:90c21fb8ffc43da2f8cbca5fc996fe105b854b476d3b095a9206c8ae912a11bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/DurchfuehrungSchiedsverfahren594.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "597",
+      "dokumentnummer": "NOR40072280",
+      "hash": "sha256:f8d57b79151eee1428e86fea32acb564d88d57ab8a9a601b6ef382aab24c6bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/DurchfuehrungSchiedsverfahren594.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "598",
+      "dokumentnummer": "NOR40072281",
+      "hash": "sha256:b85c0c51441666cfbd82dba23232584f314faadd45acec34e4e7084201c9f8fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/DurchfuehrungSchiedsverfahren594.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "599",
+      "dokumentnummer": "NOR40072283",
+      "hash": "sha256:bfcdd253ed9e4555d4234d629b5e39cc223c4813d217fca7b9725661a1b4ab88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/DurchfuehrungSchiedsverfahren594.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "600",
+      "dokumentnummer": "NOR40072285",
+      "hash": "sha256:6ba3ff937b748ddb6a7b020c74b8376eae6f479a17e4c5a906b4af3f5366056f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungSchiedsverfahren600.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "601",
+      "dokumentnummer": "NOR40072287",
+      "hash": "sha256:e0ef1541e2339fb9f9b1d751f4bf55c9be59b3de4287c7a482738a04a1e8684b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungSchiedsverfahren600.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "602",
+      "dokumentnummer": "NOR40072288",
+      "hash": "sha256:2d9b5f12be2778290790885da086ffce8439690ae55c05a7e355db10e50d1bc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/VersaeumungSchiedsverfahren600.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "603",
+      "dokumentnummer": "NOR40072289",
+      "hash": "sha256:121fafcb046b7e455f1f01c3c7cde6d1c6855921efec83b3a784a0e59eb1f98b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsspruch603.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "604",
+      "dokumentnummer": "NOR40072290",
+      "hash": "sha256:fd9df95033425f6d2b9fd798ee9b81623a6f5b8eec62a8d554e7e3ed5c5abafa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsspruch603.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "605",
+      "dokumentnummer": "NOR40072291",
+      "hash": "sha256:e262091ad8fd62e3e4d79b794ee480af787f08627fe219e678a82036060b5caf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsspruch603.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "606",
+      "dokumentnummer": "NOR40072292",
+      "hash": "sha256:d285b6b29981e57627dddf2d0d16ffaf976eb652c0aca77619edb828daf659aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsspruch603.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "607",
+      "dokumentnummer": "NOR40072293",
+      "hash": "sha256:953c2f707b1082c46a5d8a5730e7fd9617952973779dd9907cec17326754af23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Schiedsspruch603.lean"
+      ]
     }
   ],
   "judikatur": [

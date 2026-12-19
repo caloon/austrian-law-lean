@@ -27,6 +27,8 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Bezirksgericht431" [label="§§ 431 bis 437\nBezirksgericht431", URL="docs/AustrianLawLean/ZPO/Bezirksgericht431.html", tooltip="§§ 431 bis 437 Bezirksgericht431", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020569/NOR12020569.html", fillcolor="#f2f2f2"];
   "Bezirksgericht438" [label="§§ 438 bis 442a\nBezirksgericht438", URL="docs/AustrianLawLean/ZPO/Bezirksgericht438.html", tooltip="§§ 438 bis 442a Bezirksgericht438", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020576/NOR12020576.html", fillcolor="#f2f2f2"];
   "Bezirksgericht443" [label="§§ 443, 446, 447, 448\nBezirksgericht443", URL="docs/AustrianLawLean/ZPO/Bezirksgericht443.html", tooltip="§§ 443, 446, 447, 448 Bezirksgericht443", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020582/NOR12020582.html", fillcolor="#f2f2f2"];
+  "BildungSchiedsgerichts586" [label="§§ 586 bis 591\nBildungSchiedsgerichts586", URL="docs/AustrianLawLean/ZPO/BildungSchiedsgerichts586.html", tooltip="§§ 586 bis 591 BildungSchiedsgerichts586", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072261/NOR40072261.html", fillcolor="#f2f2f2"];
+  "DurchfuehrungSchiedsverfahren594" [label="§§ 594 bis 599\nDurchfuehrungSchiedsverfahren594", URL="docs/AustrianLawLean/ZPO/DurchfuehrungSchiedsverfahren594.html", tooltip="§§ 594 bis 599 DurchfuehrungSchiedsverfahren594", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072275/NOR40072275.html", fillcolor="#f2f2f2"];
   "Ehesachen460" [label="§ 460\nEhesachen460", URL="docs/AustrianLawLean/ZPO/Ehesachen460.html", tooltip="§ 460 Ehesachen460", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254132/NOR40254132.html", fillcolor="#f2f2f2"];
   "Endurteil390" [label="§ 390\nEndurteil390", URL="docs/AustrianLawLean/ZPO/Endurteil390.html", tooltip="§ 390 Endurteil390", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020526/NOR12020526.html", fillcolor="#f2f2f2"];
   "ErneuerungUrkunden317" [label="§§ 317, 318, 319\nErneuerungUrkunden317", URL="docs/AustrianLawLean/ZPO/ErneuerungUrkunden317.html", tooltip="§§ 317, 318, 319 ErneuerungUrkunden317", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072250/NOR40072250.html", fillcolor="#f2f2f2"];
@@ -55,6 +57,7 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Prozessleitung180" [label="§§ 180 bis 186\nProzessleitung180", URL="docs/AustrianLawLean/ZPO/Prozessleitung180.html", tooltip="§§ 180 bis 186 Prozessleitung180", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243647/NOR40243647.html", fillcolor="#f2f2f2"];
   "Prozessvertretung" [label="§§ 26, 28, 29\nProzessvertretung", URL="docs/AustrianLawLean/ZPO/Prozessvertretung.html", tooltip="§§ 26, 28, 29 Prozessvertretung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020157/NOR12020157.html", fillcolor="#f2f2f2"];
   "Prozessvollmacht" [label="§§ 30 bis 33\nProzessvollmacht", URL="docs/AustrianLawLean/ZPO/Prozessvollmacht.html", tooltip="§§ 30 bis 33 Prozessvollmacht", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192651/NOR40192651.html", fillcolor="#f2f2f2"];
+  "Raeumungsfrist573" [label="§§ 573 bis 576\nRaeumungsfrist573", URL="docs/AustrianLawLean/ZPO/Raeumungsfrist573.html", tooltip="§§ 573 bis 576 Raeumungsfrist573", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020719/NOR12020719.html", fillcolor="#f2f2f2"];
   "Rekurs514" [label="§§ 514 bis 520\nRekurs514", URL="docs/AustrianLawLean/ZPO/Rekurs514.html", tooltip="§§ 514 bis 520 Rekurs514", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020658/NOR12020658.html", fillcolor="#f2f2f2"];
   "Rekursverfahren521" [label="§§ 521 bis 525\nRekursverfahren521", URL="docs/AustrianLawLean/ZPO/Rekursverfahren521.html", tooltip="§§ 521 bis 525 Rekursverfahren521", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105052/NOR40105052.html", fillcolor="#f2f2f2"];
   "Revisionserhebung505" [label="§§ 505 bis 507b\nRevisionserhebung505", URL="docs/AustrianLawLean/ZPO/Revisionserhebung505.html", tooltip="§§ 505 bis 507b Revisionserhebung505", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106072/NOR40106072.html", fillcolor="#f2f2f2"];
@@ -65,6 +68,9 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Sachverstaendige351" [label="§§ 351, 352, 353, 354\nSachverstaendige351", URL="docs/AustrianLawLean/ZPO/Sachverstaendige351.html", tooltip="§§ 351, 352, 353, 354 Sachverstaendige351", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020487/NOR12020487.html", fillcolor="#f2f2f2"];
   "SachverstaendigenVerfahren364" [label="§§ 364, 365, 366, 367\nSachverstaendigenVerfahren364", URL="docs/AustrianLawLean/ZPO/SachverstaendigenVerfahren364.html", tooltip="§§ 364, 365, 366, 367 SachverstaendigenVerfahren364", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020500/NOR12020500.html", fillcolor="#f2f2f2"];
   "SaeumnisantragZurueckweisung402" [label="§§ 401, 402, 403\nSaeumnisantragZurueckweisung402", URL="docs/AustrianLawLean/ZPO/SaeumnisantragZurueckweisung402.html", tooltip="§§ 401, 402, 403 SaeumnisantragZurueckweisung402", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020538/NOR12020538.html", fillcolor="#f2f2f2"];
+  "Schiedsspruch603" [label="§§ 603 bis 607\nSchiedsspruch603", URL="docs/AustrianLawLean/ZPO/Schiedsspruch603.html", tooltip="§§ 603 bis 607 Schiedsspruch603", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072289/NOR40072289.html", fillcolor="#f2f2f2"];
+  "Schiedsvereinbarung581" [label="§§ 581 bis 585\nSchiedsvereinbarung581", URL="docs/AustrianLawLean/ZPO/Schiedsvereinbarung581.html", tooltip="§§ 581 bis 585 Schiedsvereinbarung581", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072256/NOR40072256.html", fillcolor="#f2f2f2"];
+  "Schiedsverfahren577" [label="§§ 577 bis 580\nSchiedsverfahren577", URL="docs/AustrianLawLean/ZPO/Schiedsverfahren577.html", tooltip="§§ 577 bis 580 Schiedsverfahren577", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072252/NOR40072252.html", fillcolor="#f2f2f2"];
   "SchriftsatzInhalt" [label="§§ 74 bis 78\nSchriftsatzInhalt", URL="docs/AustrianLawLean/ZPO/SchriftsatzInhalt.html", tooltip="§§ 74 bis 78 SchriftsatzInhalt", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020207/NOR12020207.html", fillcolor="#f2f2f2"];
   "SchriftsatzVerbesserung" [label="§§ 79, 81 bis 85\nSchriftsatzVerbesserung", URL="docs/AustrianLawLean/ZPO/SchriftsatzVerbesserung.html", tooltip="§§ 79, 81 bis 85 SchriftsatzVerbesserung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020212/NOR12020212.html", fillcolor="#f2f2f2"];
   "Sicherheitsleistung56" [label="§§ 56 bis 61\nSicherheitsleistung56", URL="docs/AustrianLawLean/ZPO/Sicherheitsleistung56.html", tooltip="§§ 56 bis 61 Sicherheitsleistung56", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020189/NOR12020189.html", fillcolor="#f2f2f2"];
@@ -93,6 +99,7 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "VerhandlungsSchluss193" [label="§ 193\nVerhandlungsSchluss193", URL="docs/AustrianLawLean/ZPO/VerhandlungsSchluss193.html", tooltip="§ 193 VerhandlungsSchluss193", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030178/NOR40030178.html", fillcolor="#f2f2f2"];
   "Verhandlungsoeffentlichkeit171" [label="§§ 171 bis 175\nVerhandlungsoeffentlichkeit171", URL="docs/AustrianLawLean/ZPO/Verhandlungsoeffentlichkeit171.html", tooltip="§§ 171 bis 175 Verhandlungsoeffentlichkeit171", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12039002/NOR12039002.html", fillcolor="#f2f2f2"];
   "Verhandlungsprotokoll207" [label="§§ 207, 208, 209\nVerhandlungsprotokoll207", URL="docs/AustrianLawLean/ZPO/Verhandlungsprotokoll207.html", tooltip="§§ 207, 208, 209 Verhandlungsprotokoll207", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243649/NOR40243649.html", fillcolor="#f2f2f2"];
+  "VersaeumungSchiedsverfahren600" [label="§§ 600 bis 602\nVersaeumungSchiedsverfahren600", URL="docs/AustrianLawLean/ZPO/VersaeumungSchiedsverfahren600.html", tooltip="§§ 600 bis 602 VersaeumungSchiedsverfahren600", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072285/NOR40072285.html", fillcolor="#f2f2f2"];
   "VersaeumungWiedereinsetzung" [label="§§ 144, 145, …\nVersaeumungWiedereinsetzung", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html", tooltip="§§ 144, 145, … VersaeumungWiedereinsetzung", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020277/NOR12020277.html", fillcolor="#f2f2f2"];
   "Versaeumungsurteil396" [label="§§ 396, 397, …\nVersaeumungsurteil396", URL="docs/AustrianLawLean/ZPO/Versaeumungsurteil396.html", tooltip="§§ 396, 397, … Versaeumungsurteil396", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243667/NOR40243667.html", fillcolor="#f2f2f2"];
   "VorbereitendeTagsatzung257" [label="§§ 257, 258, 259\nVorbereitendeTagsatzung257", URL="docs/AustrianLawLean/ZPO/VorbereitendeTagsatzung257.html", tooltip="§§ 257, 258, 259 VorbereitendeTagsatzung257", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030237/NOR40030237.html", fillcolor="#f2f2f2"];
@@ -106,6 +113,7 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "ZeugenRechtsmittel345" [label="§§ 345, 348, 349, 350\nZeugenRechtsmittel345", URL="docs/AustrianLawLean/ZPO/ZeugenRechtsmittel345.html", tooltip="§§ 345, 348, 349, 350 ZeugenRechtsmittel345", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020481/NOR12020481.html", fillcolor="#f2f2f2"];
   "ZeugenVernehmung339" [label="§§ 339, 340, …\nZeugenVernehmung339", URL="docs/AustrianLawLean/ZPO/ZeugenVernehmung339.html", tooltip="§§ 339, 340, … ZeugenVernehmung339", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020475/NOR12020475.html", fillcolor="#f2f2f2"];
   "ZeugnisVerweigerung320" [label="§§ 320, 322, …\nZeugnisVerweigerung320", URL="docs/AustrianLawLean/ZPO/ZeugnisVerweigerung320.html", tooltip="§§ 320, 322, … ZeugnisVerweigerung320", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271318/NOR40271318.html", fillcolor="#f2f2f2"];
+  "ZustaendigkeitSchiedsgericht592" [label="§§ 592, 593\nZustaendigkeitSchiedsgericht592", URL="docs/AustrianLawLean/ZPO/ZustaendigkeitSchiedsgericht592.html", tooltip="§§ 592, 593 ZustaendigkeitSchiedsgericht592", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40072273/NOR40072273.html", fillcolor="#f2f2f2"];
   "ZustellungOeffentlichKurator" [label="§§ 112, 115 bis 119\nZustellungOeffentlichKurator", URL="docs/AustrianLawLean/ZPO/ZustellungOeffentlichKurator.html", tooltip="§§ 112, 115 bis 119 ZustellungOeffentlichKurator", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40007669/NOR40007669.html", fillcolor="#f2f2f2"];
   "ZustellungZivilprozess" [label="§§ 87 bis 93\nZustellungZivilprozess", URL="docs/AustrianLawLean/ZPO/ZustellungZivilprozess.html", tooltip="§§ 87 bis 93 ZustellungZivilprozess", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124563/NOR40124563.html", fillcolor="#f2f2f2"];
   "Aufkuendigung560" -> "SchriftsatzVerbesserung" [label="§ 562 → § 84"];
@@ -221,6 +229,8 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Prozessleitung180" -> "Verfahrensgang" [label="§ 185 → § 27"];
   "Prozessvertretung" -> "Verfahrensgang" [label="§ 29 → § 27"];
   "Prozessvollmacht" -> "Streitgenossenschaft" [label="§ 31 → § 16"];
+  "Raeumungsfrist573" -> "Aufkuendigung560" [label="§ 575 → § 567"];
+  "Raeumungsfrist573" -> "Urteilsinhalt404" [label="§ 573 → § 409"];
   "Rekurs514" -> "Berufung461" [label="§ 518 → § 461"];
   "Rekurs514" -> "Berufungsmitteilung473a" [label="§ 514 → § 477"];
   "Rekurs514" -> "Besitzstoerung454" [label="§ 518 → § 454"];
@@ -261,6 +271,10 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "SachverstaendigenVerfahren364" -> "ZeugenLadung327" [label="§ 365 → § 332"];
   "SaeumnisantragZurueckweisung402" -> "Streitgenossenschaft" [label="§ 402 → § 14"];
   "SaeumnisantragZurueckweisung402" -> "Versaeumungsurteil396" [label="§ 402 → § 396"];
+  "Schiedsspruch603" -> "DurchfuehrungSchiedsverfahren594" [label="§ 606 → § 595"];
+  "Schiedsverfahren577" -> "Schiedsvereinbarung581" [label="3×, z. B. § 577 → § 583"];
+  "Schiedsverfahren577" -> "VersaeumungSchiedsverfahren600" [label="§ 577 → § 602"];
+  "Schiedsverfahren577" -> "ZustaendigkeitSchiedsgericht592" [label="§ 577 → § 593"];
   "SchriftsatzInhalt" -> "Prozessvertretung" [label="§ 75 → § 28"];
   "SchriftsatzVerbesserung" -> "SchriftsatzInhalt" [label="2×, z. B. § 84 → § 75"];
   "SchriftsatzVerbesserung" -> "VerfahrenshilfeFristlauf" [label="§ 85 → § 73"];
@@ -323,6 +337,10 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "Verhandlungsoeffentlichkeit171" -> "TagsatzungAnberaumung" [label="§ 171 → § 132"];
   "Verhandlungsprotokoll207" -> "ProtokollWiderspruch210" [label="§ 207 → § 210"];
   "Verhandlungsprotokoll207" -> "Urteilsfaellung412" [label="§ 207 → § 418"];
+  "VersaeumungSchiedsverfahren600" -> "BeweisaufnahmeAkten286" [label="§ 602 → § 289"];
+  "VersaeumungSchiedsverfahren600" -> "BildungSchiedsgerichts586" [label="2×, z. B. § 601 → § 588"];
+  "VersaeumungSchiedsverfahren600" -> "DurchfuehrungSchiedsverfahren594" [label="§ 600 → § 597"];
+  "VersaeumungSchiedsverfahren600" -> "Prozessfaehigkeit" [label="§ 601 → § 2"];
   "Versaeumungsurteil396" -> "RuhenVerfahren168" [label="4×, z. B. § 397a → § 170"];
   "Versaeumungsurteil396" -> "VersaeumungWiedereinsetzung" [label="3×, z. B. § 396 → § 144"];
   "VorbereitendeTagsatzung257" -> "Klage226" [label="§ 257 → § 229"];
@@ -353,6 +371,7 @@ digraph "Verweise zwischen den Modulen der ZPO" {
   "ZeugenRechtsmittel345" -> "ZeugenVernehmung339" [label="4×, z. B. § 349 → § 339"];
   "ZeugenVernehmung339" -> "BeweisaufnahmeAkten286" [label="§ 341 → § 289"];
   "ZeugenVernehmung339" -> "SchriftsatzInhalt" [label="§ 340 → § 76"];
+  "ZustaendigkeitSchiedsgericht592" -> "Schiedsspruch603" [label="§ 593 → § 606"];
   "ZustellungOeffentlichKurator" -> "Prozessfaehigkeitsmangel" [label="§ 116 → § 9"];
   "ZustellungZivilprozess" -> "Bevollmaechtigte34" [label="§ 93 → § 36"];
   "ZustellungZivilprozess" -> "ZustellungOeffentlichKurator" [label="§ 92 → § 115"];
