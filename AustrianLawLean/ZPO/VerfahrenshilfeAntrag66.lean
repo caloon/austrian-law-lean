@@ -45,7 +45,7 @@ Abfragen `ris.py judikatur "ZPO §66"` (Justiz, 19. Dezember 2026: 30 Treffer) u
 
 **Rechtsprechung:** OLG Innsbruck RI0100019 (`ECLI:AT:OLG0819:2013:RI0100019`, 4R61/13x, 3. April 2013): »[…] hinsichtlich der nach dem GEG einzubringenden Gebühren nur dem Grunde nach abzusprechen, deren Höhe aber zweckmäßigerweise darzustellen ist.«
 
-**Modell:** `hoeheFestzulegen` folgt dem geltenden Wortlaut (Höhe festzulegen). Die Fassung von § 71 vom 3. April 2013 (RIS-Abfrage vom 19. Dezember 2026: `ris.py "Zivilprozessordnung" § 71 --datum 2013-04-03`, `NOR40057878`) hatte in Abs 2 nur den ersten Satz; der heutige Satz 2 stand dort nicht. Die Entscheidung erging also vor dieser Änderung und ist, soweit sie die Höhe nur ‚zweckmäßigerweise‘ darzustellen verlangt, durch sie überholt; eine Spannung zwischen Gerichten oder zwischen Wortlaut und gleichzeitiger Rechtsprechung liegt nicht vor. Mit welcher Novelle Satz 2 kam (zwischen 2013 und der Fassung ab 1. Mai 2022), ist nicht geprüft.
+**Modell:** `hoeheFestzulegen` folgt dem geltenden Wortlaut (Höhe festzulegen). Die Fassung von § 71 vom 3. April 2013 (RIS-Abfrage vom 19. Dezember 2026: `ris.py "Zivilprozessordnung" § 71 --datum 2013-04-03`) hatte in Abs 2 nur den ersten Satz; der heutige Satz 2 stand dort nicht. Die Entscheidung erging also vor dieser Änderung und ist, soweit sie die Höhe nur ‚zweckmäßigerweise‘ darzustellen verlangt, durch sie überholt; eine Spannung zwischen Gerichten oder zwischen Wortlaut und gleichzeitiger Rechtsprechung liegt nicht vor. Mit welcher Novelle Satz 2 kam (zwischen 2013 und der Fassung ab 1. Mai 2022), ist nicht geprüft.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
