@@ -199,6 +199,8 @@ python3 verify/hash_gate.py || fail=1
 #    Dazu die Gruppen kleiner Gesetze (tools/gesetzesgruppen.py): Regel, höchstens eine Gruppe je Eintrag, Zahlen, Orte der Karte.
 python3 verify/test_gesetze.py || fail=1
 python3 verify/test_gesetzesgruppen.py || fail=1
+#    Rechtsprechung als Tabelle in der API-Dokumentation und Detailseiten rechtsprechung/ (tools/rechtsprechung_seite.py): Parser, Ersetzung, Querverweise.
+python3 verify/test_rechtsprechung.py || fail=1
 # 11. Freiwillige Aufgaben und Hall of Fame (offline, kein GitHub-Zugriff).
 python3 verify/test_aufgaben.py || fail=1
 python3 verify/test_beitraege.py || fail=1
