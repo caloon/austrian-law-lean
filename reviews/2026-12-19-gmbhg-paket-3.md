@@ -241,3 +241,7 @@ Zu Punkt 5 des Berichts (Samstag `offen` zwischen `abgb903` und `art5`): unverä
 * `hinweise.py`: 0 Fehler, derselbe falsch-positive Hinweis wie oben. `lake build AustrianLawLean`, `module_erzeugen.py` (`site/module.md` neu, wegen der gestrichenen Satznamen), `check_sources.sh`: Exit 0. Linkprüfung: Exit 0, zwei BPGG-Warnungen (Bestand).
 * **Nicht gelaufen:** kein Gate, kein Vollbau, kein ganzer Mutationslauf nach dem Fix.
 
+
+## Gate (19. Dezember 2026)
+
+Volles Gate nach dem Fix 05e3862f (main hineingemergt): alle Spalten grün, neg übersprungen (keine Änderung am Prüfcode). Den Fix hat der Hauptagent an den Kernstellen gegen die Befunde gelesen; kein zweites Review.
