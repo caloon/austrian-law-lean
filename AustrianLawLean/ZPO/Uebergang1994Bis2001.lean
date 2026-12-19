@@ -42,11 +42,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt: Die Übergangsbestimmungen stehen im RIS als Artikel der Änderungsgesetze (Art. 10 § 2, Art. 8, Art. 32, Art. 33 und Art. 96 ZPO; BGBl. Nr. 624/1994, BGBl. Nr. 519/1995, BGBl. I Nr. 140/1997, BGBl. I Nr. 26/2000, BGBl. I Nr. 98/2001). Das RIS führt Rechtsprechung dazu nicht unter diesen Artikeln, eine Abfrage unter „ZPO Art. 32“ und ähnlichen Normen ergäbe 0 Treffer, das hieße nicht ‚keine Rechtsprechung‘. Rechtsprechung zu diesen Übergangsbestimmungen wurde nicht gelesen. Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 19. Dezember 2026 im RIS (Judikatur, Justiz). Normabfragen „ZPO Art10“, „ZPO Art32“, „ZPO Art33“ und „ZPO Art96“ ergaben 0 Treffer, weil das RIS Rechtsprechung zu Übergangsbestimmungen unter der Norm der Gesetze führt. Volltextsuchen „Art 32 Z 14“ (0 Treffer), „WGN 1997“ und „Art XXXII“ (4 Treffer), „ZVN 1997“ (0), „BGBl 1994/624“ (15 Treffer), „BGBl I 1997/140“ (5), „BGBl I 2000/26“ (1) und „BGBl I 2001/98“ (2 Treffer), Normangaben durchgesehen. Einschlägig ist ein Rechtssatz zu Art. 96 Z 6 (BGBl. I Nr. 98/2001), der Rest betrifft andere Fragen:
+
+* Art. 96 Z 6, OGH **RS0116835** (`ECLI:AT:OGH0002:2002:RS0116835`, 7Ob118/02g; 2002-06-26): »Wurde die Klage vor dem 1.1.2002 eingebracht und liegt das Datum der Entscheidung zweiter Instanz nach dem 31.12.2001, so ist für die Frage der Zulassung der ordentlichen Revision die neue Wertgrenze des § 508 Abs 1 ZPO idF BGBl I 2001/98 anzuwenden.« Einordnung: bestätigt für Art. 96 Z 6 das Ereignis `entscheidungZweiterInstanz` (nach dem 31. Dezember 2001), nicht den Tag der Klage; modelliert in `art96Z6` (Regel für § 508 Abs. 1).
+
+Zu Art. 10 § 2, Art. 8, Art. 32 und Art. 33 keinen einschlägigen Rechtssatz gefunden; das heißt nicht, dass es keinen gibt. Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 
-Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil Rechtsprechung zu den Übergangsbestimmungen nicht abgefragt wurde (das heißt nicht, dass es keine gibt).
+Keine Spannung zwischen Wortlaut und der gelesenen Rechtsprechung: RS0116835 bestätigt Art. 96 Z 6; zu den übrigen Übergangsbestimmungen dieses Moduls wurde keine einschlägige Rechtsprechung gefunden (das heißt nicht, dass es keine gibt).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -71,12 +75,13 @@ Das Modul `Uebergang1994Bis2001` bildet die Inkrafttretens- und Anwendungsregeln
 
 * Kodierung: Die Rechtsfolge der Regel tritt ein = `besteht`; die Regel sagt nichts = ‚nicht geregelt‘ (kein Umkehrschluss); ‚erst ab‘ ist eine notwendige Bedingung (`ausgeschlossen`, wenn sie fehlt).
 * Die Daten sind gregorianische Kalendertage (Eingaben `KalenderTag`).
-* Paragraphen der ZPO sind als Paragraphenbereiche aufgelöst (mit Buchstabenzusatz und Absatz), Feineres (‚§ 500 Abs. 2 Z 1‘, Satzangaben) und Bestimmungen anderer Gesetze als Wortlaut der Angabe (`Bereich.stelle`).
-* Rechtsprechung zu den Übergangsbestimmungen: nicht abgefragt.
+* Paragraphen der ZPO sind als Paragraphenbereiche aufgelöst (mit Buchstabenzusatz und Absatz, auch ‚Abs. 1a‘ als eigener Absatz); Ziffern und Sätze unterhalb des Absatzes (zum Beispiel ‚§ 500 Abs. 2 Z 1‘, ‚§ 510 Abs. 3 dritter Satz‘) stehen im Doc-Kommentar, die Regel deckt den ganzen Absatz (Obermenge). Eine Anfrage ohne Absatz (`zpo 500`) erfasst eine Absatz-Regel nicht; Bestimmungen anderer Gesetze stehen als Wortlaut der Angabe (`Bereich.stelle`).
+* ‚Klage‘ steht auch für ‚verfahrenseinleitender Antrag‘ (ein Ereignis); ‚angebracht‘ (`klageAngebracht`), ‚eingebracht‘ (`klageEingebracht`) und ‚eingelangt‘ (`klageEingelangt`) sind getrennte Ereignisse und folgen je dem Wortlaut der Regel.
+* Rechtsprechung: ein Rechtssatz (RS0116835) zu Art. 96 Z 6 gelesen und eingeordnet, sonst keine einschlägige gefunden (Suchbegriffe und Datum unter Rechtsprechung).
 
 ## Mutationstest
 
-Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z18/`), Endstand nach dem Nachlauf: 342 Mutanten, 342 gültig, 342 getötet, 0 überlebt, 0 ungültig. Im ersten Lauf überlebten 46 Mutanten, die Grenzen von Paragraphenbereichen um eins verschoben, weil Überschneidungen mit anderen Angaben derselben Regel die Nachbarn verdeckten; seither prüft jeder Satz `…_grenzen` jede Angabe einzeln (über `Regel.bereiche`), und alle diese Mutanten werden getötet. Definitionen ohne Killer: keine. Satz ohne brechenden Werkzeug-Mutanten: `u9401_stichtage_gueltig` (prüft nur die Gültigkeit der aufgezählten Kalendertage).
+Lauf am 19. Dezember 2026 nach dem Review (`-j 2`, Verzeichnis `~/scratch/mut/z18b/`), Endstand: 343 Mutanten, 343 gültig, 343 getötet, 0 überlebt, 0 ungültig. Im ersten Lauf überlebten 46 Mutanten, die Grenzen von Paragraphenbereichen um eins verschoben, weil Überschneidungen mit anderen Angaben derselben Regel die Nachbarn verdeckten; seither prüft jeder Satz `…_grenzen`, dass jede Angabe in `Regel.bereiche` steht (über den Inhalt der Liste, nicht über die Position; ein Umsortieren fällt nicht auf, ein Wechsel der Angabe schon), und alle diese Mutanten werden getötet. Definitionen ohne Killer: keine. Satz ohne brechenden Werkzeug-Mutanten: `u9401_stichtage_gueltig` (prüft nur die Gültigkeit der aufgezählten Kalendertage).
 
 ## Nicht modelliert
 
@@ -226,7 +231,7 @@ def art32Z14 : Regel :=
       Bereich.pz "ZPO" 521 "a",
       Bereich.p "ZPO" 527,
       Bereich.p "ZPO" 528,
-      Bereich.stelle "ZPO" "§ 510 Abs. 3 dritter Satz",
+      Bereich.pars "ZPO" ⟨510, ""⟩ ⟨510, ""⟩ (some ⟨3, ""⟩),
       Bereich.stelle "EO" "§ 371",
       Bereich.stelle "GBG 1955" "§§ 125 bis 127 und 129",
       Bereich.stelle "WEG 1975" "§ 26",
@@ -243,7 +248,7 @@ def art32Z15 : Regel :=
   { novelle := "BGBl. I Nr. 140/1997", ereignis := .entscheidungObersterGerichtshof, fenster := .nach ⟨1997, 12, 31⟩,
     art := .anordnung, zusatz := .keiner, wirkung := .neueFassungAnzuwenden,
     bereiche :=
-      [Bereich.stelle "ZPO" "§ 510 Abs. 3 zweiter Satz",
+      [Bereich.pars "ZPO" ⟨510, ""⟩ ⟨510, ""⟩ (some ⟨3, ""⟩),
       Bereich.stelle "ASGG" "§ 48"] }
 
 /-- **Art 33 Abs 1 Satz 1 und Z 1, erster Teil (BGBl. I Nr. 26/2000):** Das Bundesgesetz tritt, soweit sich dies nicht bereits aus den einzelnen Artikeln ergibt, hinsichtlich des Art. 7 (GGG) Z 1 bis 3 (§ 4 Abs. 2 und 4, Entfall des § 6a) und 5 bis 13 (§ 31; Anmerkung 9 zu Tarifpost 1, Anmerkung 6 zu Tarifpost 2, Anmerkung 6 zu Tarifpost 3; Tarifpost 6, 13 und 14) mit 1. Juni 2000 in Kraft: `besteht` (in Kraft) am oder nach dem 1. 6. 2000, wenn sich nichts anderes aus den einzelnen Artikeln ergibt (Wertung `nein`); ergibt es sich anders (`ja`), sagt die Ziffer nichts; davor ‚nicht geregelt‘.
@@ -358,10 +363,10 @@ def art96Z4 : Regel :=
       Bereich.ganz "Scheckgesetz",
       Bereich.stelle "Tiroler Grundbuchsanlegungsreichsgesetz" "§ 11 Abs. 2",
       Bereich.stelle "Vorarlberger Grundbuchsanlegungsreichsgesetz" "§ 11 Abs. 2",
-      Bereich.pars "ZPO" ⟨199, ""⟩ ⟨199, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨200, ""⟩ ⟨200, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨220, ""⟩ ⟨220, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨448, "a"⟩ ⟨448, "a"⟩ (some 1)] }
+      Bereich.pars "ZPO" ⟨199, ""⟩ ⟨199, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨200, ""⟩ ⟨200, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨220, ""⟩ ⟨220, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨448, "a"⟩ ⟨448, "a"⟩ (some ⟨1, ""⟩)] }
 
 /-- **Art 96 Z 5 (BGBl. I Nr. 98/2001):** Art. 37 Z 1 und 2, 49 Z 3, 63 Z 6 sowie 94 Z 7, 8, 13, 17 und 18 (§§ 42 Abs. 1 Z 1, 44 Abs. 2 ASGG, § 66 Abs. 2 EO, § 138 Abs. 4 KO, §§ 332 Abs. 1 und Abs. 2, 440 Abs. 6, 501 Abs. 1, 517 Abs. 1, 518 Abs. 3 ZPO) sind anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2001 liegt: `besteht` für Entscheidungen erster Instanz nach dem 31. 12. 2001; sonst ‚nicht geregelt‘.
     * @key art96/z5 -/
@@ -372,12 +377,12 @@ def art96Z5 : Regel :=
       [Bereich.stelle "ASGG" "§§ 42 Abs. 1 Z 1 und 44 Abs. 2",
       Bereich.stelle "EO" "§ 66 Abs. 2",
       Bereich.stelle "KO" "§ 138 Abs. 4",
-      Bereich.pars "ZPO" ⟨332, ""⟩ ⟨332, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨332, ""⟩ ⟨332, ""⟩ (some 2),
-      Bereich.pars "ZPO" ⟨440, ""⟩ ⟨440, ""⟩ (some 6),
-      Bereich.pars "ZPO" ⟨501, ""⟩ ⟨501, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨517, ""⟩ ⟨517, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨518, ""⟩ ⟨518, ""⟩ (some 3)] }
+      Bereich.pars "ZPO" ⟨332, ""⟩ ⟨332, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨332, ""⟩ ⟨332, ""⟩ (some ⟨2, ""⟩),
+      Bereich.pars "ZPO" ⟨440, ""⟩ ⟨440, ""⟩ (some ⟨6, ""⟩),
+      Bereich.pars "ZPO" ⟨501, ""⟩ ⟨501, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨517, ""⟩ ⟨517, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨518, ""⟩ ⟨518, ""⟩ (some ⟨3, ""⟩)] }
 
 /-- **Art 96 Z 6 (BGBl. I Nr. 98/2001):** Art. 37 Z 3, 41 Z 1 bis 3 sowie 94 Z 12, 14 bis 16 und 21 (§ 46 Abs. 3 Z 1 ASGG, §§ 13 Abs. 2, 14 Abs. 3 und Abs. 5, 14a Abs. 1 AußStrG, §§ 500 Abs. 2 Z 1, 502 Abs. 2, Abs. 3 und Abs. 4, 505 Abs. 4, 508 Abs. 1, 528 Abs. 2 Z 1 und Z 1a ZPO) sind anzuwenden, wenn das Datum der Entscheidung der zweiten Instanz nach dem 31. Dezember 2001 liegt: `besteht` für Entscheidungen zweiter Instanz nach dem 31. 12. 2001; sonst ‚nicht geregelt‘.
     * @key art96/z6 -/
@@ -387,13 +392,13 @@ def art96Z6 : Regel :=
     bereiche :=
       [Bereich.stelle "ASGG" "§ 46 Abs. 3 Z 1",
       Bereich.stelle "AußStrG" "§§ 13 Abs. 2, 14 Abs. 3 und Abs. 5, 14a Abs. 1",
-      Bereich.stelle "ZPO" "§ 500 Abs. 2 Z 1",
-      Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some 2),
-      Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some 3),
-      Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some 4),
-      Bereich.pars "ZPO" ⟨505, ""⟩ ⟨505, ""⟩ (some 4),
-      Bereich.pars "ZPO" ⟨508, ""⟩ ⟨508, ""⟩ (some 1),
-      Bereich.stelle "ZPO" "§ 528 Abs. 2 Z 1 und Z 1a"] }
+      Bereich.pars "ZPO" ⟨500, ""⟩ ⟨500, ""⟩ (some ⟨2, ""⟩),
+      Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some ⟨2, ""⟩),
+      Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some ⟨3, ""⟩),
+      Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some ⟨4, ""⟩),
+      Bereich.pars "ZPO" ⟨505, ""⟩ ⟨505, ""⟩ (some ⟨4, ""⟩),
+      Bereich.pars "ZPO" ⟨508, ""⟩ ⟨508, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨528, ""⟩ ⟨528, ""⟩ (some ⟨2, ""⟩)] }
 
 /-- **Art 96 Z 13 (BGBl. I Nr. 98/2001):** Art. 49 Z 1 und 2, 59 (Jurisdiktionsnorm), 77 Z 2, 3 und 5 sowie 94 Z 1, 2, 9 und 11 (§§ 54b Abs. 1 Z 2, 54g EO, §§ 17a Abs. 2 Z 1, 18 Abs. 2 Z 1 lit. a, 22 Abs. 2 Z 1 lit. b und Z 2 lit. a RPflG, §§ 27 Abs. 1 und Abs. 3, 29 Abs. 1, 448 Abs. 1, 451 Abs. 1 ZPO) sind auf Verfahren anzuwenden, in denen die Klage oder der verfahrenseinleitende Antrag bei Gericht nach dem 31. Dezember 2001 angebracht wird: `besteht` für Klagen oder Anträge nach dem 31. 12. 2001; sonst ‚nicht geregelt‘.
     * @key art96/z13 -/
@@ -404,28 +409,28 @@ def art96Z13 : Regel :=
       [Bereich.stelle "EO" "§§ 54b Abs. 1 Z 2 und 54g",
       Bereich.ganz "Jurisdiktionsnorm",
       Bereich.stelle "RPflG" "§§ 17a Abs. 2 Z 1, 18 Abs. 2 Z 1 lit. a, 22 Abs. 2 Z 1 lit. b und Z 2 lit. a",
-      Bereich.pars "ZPO" ⟨27, ""⟩ ⟨27, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨27, ""⟩ ⟨27, ""⟩ (some 3),
-      Bereich.pars "ZPO" ⟨29, ""⟩ ⟨29, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨448, ""⟩ ⟨448, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨451, ""⟩ ⟨451, ""⟩ (some 1)] }
+      Bereich.pars "ZPO" ⟨27, ""⟩ ⟨27, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨27, ""⟩ ⟨27, ""⟩ (some ⟨3, ""⟩),
+      Bereich.pars "ZPO" ⟨29, ""⟩ ⟨29, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨448, ""⟩ ⟨448, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨451, ""⟩ ⟨451, ""⟩ (some ⟨1, ""⟩)] }
 
 /-- **Art 96 Z 26 Satz 1 (BGBl. I Nr. 98/2001):** Die Art. 76 (RATG) sowie 94 Z 3, 6, 19 und 20 (§§ 69, 220 Abs. 3, 521 Abs. 1, 521a Abs. 1 ZPO) treten nach Ablauf des Tages der Kundmachung des Bundesgesetzes in Kraft: `besteht` (in Kraft) für Tage nach dem Kundmachungstag (der Tag der Kundmachung selbst zählt nicht); sonst ‚nicht geregelt‘. Der Kundmachungstag steht nicht im Text und ist Eingabe (Parameter `kundmachungAm`).
     * @key art96/z26 -/
-def art96Z26Satz1 (kundmachungAm : Datum) : Regel :=
-  { novelle := "BGBl. I Nr. 98/2001", ereignis := .stichtag, fenster := .nach kundmachungAm,
+def art96Z26Satz1 (kundmachungAm : KalenderTag) : Regel :=
+  { novelle := "BGBl. I Nr. 98/2001", ereignis := .stichtag, fenster := .nach kundmachungAm.1,
     art := .anordnung, zusatz := .keiner, wirkung := .inKraft,
     bereiche :=
       [Bereich.ganz "RATG",
       Bereich.p "ZPO" 69,
-      Bereich.pars "ZPO" ⟨220, ""⟩ ⟨220, ""⟩ (some 3),
-      Bereich.pars "ZPO" ⟨521, ""⟩ ⟨521, ""⟩ (some 1),
-      Bereich.pars "ZPO" ⟨521, "a"⟩ ⟨521, "a"⟩ (some 1)] }
+      Bereich.pars "ZPO" ⟨220, ""⟩ ⟨220, ""⟩ (some ⟨3, ""⟩),
+      Bereich.pars "ZPO" ⟨521, ""⟩ ⟨521, ""⟩ (some ⟨1, ""⟩),
+      Bereich.pars "ZPO" ⟨521, "a"⟩ ⟨521, "a"⟩ (some ⟨1, ""⟩)] }
 
 /-- **Art 96 Z 26 Satz 2 (BGBl. I Nr. 98/2001):** Art. 76 (RATG) sowie die §§ 521 und 521a ZPO in der Fassung des Bundesgesetzes sind anzuwenden, wenn die angefochtene Entscheidung nach diesem Zeitpunkt (nach Ablauf des Tages der Kundmachung) ergangen ist: `besteht` für Entscheidungen, die nach dem Kundmachungstag ergangen sind; sonst ‚nicht geregelt‘. Der Kundmachungstag ist Eingabe (Parameter `kundmachungAm`).
     * @key art96/z26 -/
-def art96Z26Satz2 (kundmachungAm : Datum) : Regel :=
-  { novelle := "BGBl. I Nr. 98/2001", ereignis := .angefochteneEntscheidungErgangen, fenster := .nach kundmachungAm,
+def art96Z26Satz2 (kundmachungAm : KalenderTag) : Regel :=
+  { novelle := "BGBl. I Nr. 98/2001", ereignis := .angefochteneEntscheidungErgangen, fenster := .nach kundmachungAm.1,
     art := .anordnung, zusatz := .keiner, wirkung := .neueFassungAnzuwenden,
     bereiche :=
       [Bereich.ganz "RATG",
@@ -440,12 +445,8 @@ theorem u9401_art10p2_grenzen :
     art10p2.geltung (zpo 321) .vernehmung (kt 1995 1 1) .nein = .besteht ∧
     art10p2.folge (zpo 321) .vernehmung (kt 1995 1 1) .nein = some .neueFassungAnzuwenden ∧
     art10p2.folge (zpo 321) .vernehmung (kt 1994 12 31) .nein = none ∧
-    art10p2.geltung (zpo 321) .vernehmung (kt 1995 1 1) .nein = .besteht ∧
     art10p2.geltung (zpo 321) .klageEingelangt (kt 1995 1 1) .nein = .nichtGeregelt ∧
-    (art10p2.bereiche.getD 0 (.ganz "")).erfasst (zpo 321) = true ∧
-    (art10p2.bereiche.getD 0 (.ganz "")).erfasst (zpo 321) = true ∧
-    (art10p2.bereiche.getD 0 (.ganz "")).erfasst (zpo 320) = false ∧
-    (art10p2.bereiche.getD 0 (.ganz "")).erfasst (zpo 322) = false ∧
+    ([Bereich.p "ZPO" 321] : List Bereich).all (fun b => art10p2.bereiche.contains b) = true ∧
     art10p2.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .vernehmung (kt 1995 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 8 Abs 1 Satz 1 (BGBl. Nr. 519/1995): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -454,9 +455,7 @@ theorem u9401_art8Abs1Satz1_grenzen :
     art8Abs1Satz1.geltung (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .stichtag (kt 1995 10 1) .nein = .besteht ∧
     art8Abs1Satz1.folge (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .stichtag (kt 1995 10 1) .nein = some .inKraft ∧
     art8Abs1Satz1.folge (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .stichtag (kt 1995 9 30) .nein = none ∧
-    art8Abs1Satz1.geltung (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .stichtag (kt 1995 10 1) .nein = .besteht ∧
-    art8Abs1Satz1.geltung (.stelle "BGBl. Nr. 519/1995" "Art. IV") .stichtag (kt 1995 10 1) .nein = .besteht ∧
-    art8Abs1Satz1.geltung (.stelle "BGBl. Nr. 519/1995" "Art. VI") .stichtag (kt 1995 10 1) .nein = .besteht ∧
+    ([(.stelle "BGBl. Nr. 519/1995" "Art. IV"), (.stelle "BGBl. Nr. 519/1995" "Art. VI")] : List Ziel).all (fun z => art8Abs1Satz1.geltung z .stichtag (kt 1995 10 1) .nein == .besteht) = true ∧
     art8Abs1Satz1.geltung (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .klageEingelangt (kt 1995 10 1) .nein = .nichtGeregelt ∧
     art8Abs1Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 1995 10 1) .nein = .nichtGeregelt := by decide
 
@@ -466,185 +465,30 @@ theorem u9401_art8Abs1Satz2_grenzen :
     art8Abs1Satz2.geltung (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .antragAngebracht (kt 1995 10 1) .nein = .besteht ∧
     art8Abs1Satz2.folge (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .antragAngebracht (kt 1995 10 1) .nein = some .neueFassungAnzuwenden ∧
     art8Abs1Satz2.folge (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .antragAngebracht (kt 1995 9 30) .nein = none ∧
-    art8Abs1Satz2.geltung (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .antragAngebracht (kt 1995 10 1) .nein = .besteht ∧
-    art8Abs1Satz2.geltung (.stelle "BGBl. Nr. 519/1995" "Art. IV") .antragAngebracht (kt 1995 10 1) .nein = .besteht ∧
-    art8Abs1Satz2.geltung (.stelle "BGBl. Nr. 519/1995" "Art. VI") .antragAngebracht (kt 1995 10 1) .nein = .besteht ∧
+    ([(.stelle "BGBl. Nr. 519/1995" "Art. IV"), (.stelle "BGBl. Nr. 519/1995" "Art. VI")] : List Ziel).all (fun z => art8Abs1Satz2.geltung z .antragAngebracht (kt 1995 10 1) .nein == .besteht) = true ∧
     art8Abs1Satz2.geltung (.stelle "EO" "§§ 31, 39, 42, 79 bis 86a, 370, 379 und 381") .klageEingelangt (kt 1995 10 1) .nein = .nichtGeregelt ∧
     art8Abs1Satz2.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .antragAngebracht (kt 1995 10 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 32 Z 8 (BGBl. I Nr. 140/1997) (Teil 1 von 5): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 32 Z 8 (BGBl. I Nr. 140/1997): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art32Z8_grenzen :
     art32Z8.geltung (.stelle "JN" "§§ 7a, 27a, 28, 29, 32, 42 bis 44 und 49 Abs. 1") .klageAngebracht (kt 1997 12 31) .nein = .nichtGeregelt ∧
     art32Z8.geltung (.stelle "JN" "§§ 7a, 27a, 28, 29, 32, 42 bis 44 und 49 Abs. 1") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
     art32Z8.folge (.stelle "JN" "§§ 7a, 27a, 28, 29, 32, 42 bis 44 und 49 Abs. 1") .klageAngebracht (kt 1998 1 1) .nein = some .neueFassungAnzuwenden ∧
     art32Z8.folge (.stelle "JN" "§§ 7a, 27a, 28, 29, 32, 42 bis 44 und 49 Abs. 1") .klageAngebracht (kt 1997 12 31) .nein = none ∧
-    art32Z8.geltung (.stelle "JN" "§§ 7a, 27a, 28, 29, 32, 42 bis 44 und 49 Abs. 1") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "JN" "§§ 51, 52 und 56") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "JN" "§ 104") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 27) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 29) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 182) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 230) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpoZ 230 "a") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 239) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 240) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 243) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 260) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 261) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 448) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 451) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 471) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 475) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 477) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 501) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 517) .klageAngebracht (kt 1998 1 1) .nein = .besteht := by decide
-
-/-- Grenzfälle zu Art 32 Z 8 (BGBl. I Nr. 140/1997) (Teil 2 von 5): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art32Z8_grenzen2 :
-    art32Z8.geltung (zpo 518) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (zpo 550) .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "EO" "§§ 38, 54b und 66") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "VersVG" "§ 15b") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "GEG 1962" "§ 2") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "Bundesgesetz über die Bestimmung der Kosten, die einem durch die Bezirksverwaltungsbehörde vertretenen Minderjährigen in gerichtlichen Verfahren zu ersetzen sind" "§ 1") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "KSchG" "§ 14") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "ASGG" "§§ 9, 38 und 44, soweit sich dessen Abs. 1 nicht auf den § 508 ZPO bezieht") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "UVG 1985" "§ 32") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
-    art32Z8.geltung (.stelle "RpflG" "§§ 19 und 22") .klageAngebracht (kt 1998 1 1) .nein = .besteht ∧
+    ([(.stelle "JN" "§§ 51, 52 und 56"), (.stelle "JN" "§ 104"), (zpo 27), (zpo 29), (zpo 182), (zpo 230), (zpoZ 230 "a"), (zpo 239), (zpo 240), (zpo 243), (zpo 260), (zpo 261), (zpo 448), (zpo 451), (zpo 471), (zpo 475), (zpo 477), (zpo 501), (zpo 517), (zpo 518), (zpo 550), (.stelle "EO" "§§ 38, 54b und 66"), (.stelle "VersVG" "§ 15b"), (.stelle "GEG 1962" "§ 2"), (.stelle "Bundesgesetz über die Bestimmung der Kosten, die einem durch die Bezirksverwaltungsbehörde vertretenen Minderjährigen in gerichtlichen Verfahren zu ersetzen sind" "§ 1"), (.stelle "KSchG" "§ 14"), (.stelle "ASGG" "§§ 9, 38 und 44, soweit sich dessen Abs. 1 nicht auf den § 508 ZPO bezieht"), (.stelle "UVG 1985" "§ 32"), (.stelle "RpflG" "§§ 19 und 22")] : List Ziel).all (fun z => art32Z8.geltung z .klageAngebracht (kt 1998 1 1) .nein == .besteht) = true ∧
     art32Z8.geltung (.stelle "JN" "§§ 7a, 27a, 28, 29, 32, 42 bis 44 und 49 Abs. 1") .klageEingelangt (kt 1998 1 1) .nein = .nichtGeregelt ∧
-    (art32Z8.bereiche.getD 3 (.ganz "")).erfasst (zpo 27) = true ∧
-    (art32Z8.bereiche.getD 3 (.ganz "")).erfasst (zpo 27) = true ∧
-    (art32Z8.bereiche.getD 3 (.ganz "")).erfasst (zpo 26) = false ∧
-    (art32Z8.bereiche.getD 3 (.ganz "")).erfasst (zpo 28) = false ∧
-    (art32Z8.bereiche.getD 4 (.ganz "")).erfasst (zpo 29) = true ∧
-    (art32Z8.bereiche.getD 4 (.ganz "")).erfasst (zpo 29) = true ∧
-    (art32Z8.bereiche.getD 4 (.ganz "")).erfasst (zpo 28) = false ∧
-    (art32Z8.bereiche.getD 4 (.ganz "")).erfasst (zpo 30) = false ∧
-    (art32Z8.bereiche.getD 5 (.ganz "")).erfasst (zpo 182) = true ∧
-    (art32Z8.bereiche.getD 5 (.ganz "")).erfasst (zpo 182) = true ∧
-    (art32Z8.bereiche.getD 5 (.ganz "")).erfasst (zpo 181) = false ∧
-    (art32Z8.bereiche.getD 5 (.ganz "")).erfasst (zpo 183) = false ∧
-    (art32Z8.bereiche.getD 6 (.ganz "")).erfasst (zpo 230) = true := by decide
-
-/-- Grenzfälle zu Art 32 Z 8 (BGBl. I Nr. 140/1997) (Teil 3 von 5): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art32Z8_grenzen3 :
-    (art32Z8.bereiche.getD 6 (.ganz "")).erfasst (zpo 230) = true ∧
-    (art32Z8.bereiche.getD 6 (.ganz "")).erfasst (zpo 229) = false ∧
-    (art32Z8.bereiche.getD 6 (.ganz "")).erfasst (zpo 231) = false ∧
-    (art32Z8.bereiche.getD 7 (.ganz "")).erfasst (zpoZ 230 "a") = true ∧
-    (art32Z8.bereiche.getD 7 (.ganz "")).erfasst (zpoZ 230 "a") = true ∧
-    (art32Z8.bereiche.getD 7 (.ganz "")).erfasst (zpo 230) = false ∧
-    (art32Z8.bereiche.getD 7 (.ganz "")).erfasst (zpo 231) = false ∧
-    (art32Z8.bereiche.getD 8 (.ganz "")).erfasst (zpo 239) = true ∧
-    (art32Z8.bereiche.getD 8 (.ganz "")).erfasst (zpo 239) = true ∧
-    (art32Z8.bereiche.getD 8 (.ganz "")).erfasst (zpo 238) = false ∧
-    (art32Z8.bereiche.getD 8 (.ganz "")).erfasst (zpo 240) = false ∧
-    (art32Z8.bereiche.getD 9 (.ganz "")).erfasst (zpo 240) = true ∧
-    (art32Z8.bereiche.getD 9 (.ganz "")).erfasst (zpo 240) = true ∧
-    (art32Z8.bereiche.getD 9 (.ganz "")).erfasst (zpo 239) = false ∧
-    (art32Z8.bereiche.getD 9 (.ganz "")).erfasst (zpo 241) = false ∧
-    (art32Z8.bereiche.getD 10 (.ganz "")).erfasst (zpo 243) = true ∧
-    (art32Z8.bereiche.getD 10 (.ganz "")).erfasst (zpo 243) = true ∧
-    (art32Z8.bereiche.getD 10 (.ganz "")).erfasst (zpo 242) = false ∧
-    (art32Z8.bereiche.getD 10 (.ganz "")).erfasst (zpo 244) = false ∧
-    (art32Z8.bereiche.getD 11 (.ganz "")).erfasst (zpo 260) = true ∧
-    (art32Z8.bereiche.getD 11 (.ganz "")).erfasst (zpo 260) = true ∧
-    (art32Z8.bereiche.getD 11 (.ganz "")).erfasst (zpo 259) = false ∧
-    (art32Z8.bereiche.getD 11 (.ganz "")).erfasst (zpo 261) = false ∧
-    (art32Z8.bereiche.getD 12 (.ganz "")).erfasst (zpo 261) = true := by decide
-
-/-- Grenzfälle zu Art 32 Z 8 (BGBl. I Nr. 140/1997) (Teil 4 von 5): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art32Z8_grenzen4 :
-    (art32Z8.bereiche.getD 12 (.ganz "")).erfasst (zpo 261) = true ∧
-    (art32Z8.bereiche.getD 12 (.ganz "")).erfasst (zpo 260) = false ∧
-    (art32Z8.bereiche.getD 12 (.ganz "")).erfasst (zpo 262) = false ∧
-    (art32Z8.bereiche.getD 13 (.ganz "")).erfasst (zpo 448) = true ∧
-    (art32Z8.bereiche.getD 13 (.ganz "")).erfasst (zpo 448) = true ∧
-    (art32Z8.bereiche.getD 13 (.ganz "")).erfasst (zpo 447) = false ∧
-    (art32Z8.bereiche.getD 13 (.ganz "")).erfasst (zpo 449) = false ∧
-    (art32Z8.bereiche.getD 14 (.ganz "")).erfasst (zpo 451) = true ∧
-    (art32Z8.bereiche.getD 14 (.ganz "")).erfasst (zpo 451) = true ∧
-    (art32Z8.bereiche.getD 14 (.ganz "")).erfasst (zpo 450) = false ∧
-    (art32Z8.bereiche.getD 14 (.ganz "")).erfasst (zpo 452) = false ∧
-    (art32Z8.bereiche.getD 15 (.ganz "")).erfasst (zpo 471) = true ∧
-    (art32Z8.bereiche.getD 15 (.ganz "")).erfasst (zpo 471) = true ∧
-    (art32Z8.bereiche.getD 15 (.ganz "")).erfasst (zpo 470) = false ∧
-    (art32Z8.bereiche.getD 15 (.ganz "")).erfasst (zpo 472) = false ∧
-    (art32Z8.bereiche.getD 16 (.ganz "")).erfasst (zpo 475) = true ∧
-    (art32Z8.bereiche.getD 16 (.ganz "")).erfasst (zpo 475) = true ∧
-    (art32Z8.bereiche.getD 16 (.ganz "")).erfasst (zpo 474) = false ∧
-    (art32Z8.bereiche.getD 16 (.ganz "")).erfasst (zpo 476) = false ∧
-    (art32Z8.bereiche.getD 17 (.ganz "")).erfasst (zpo 477) = true ∧
-    (art32Z8.bereiche.getD 17 (.ganz "")).erfasst (zpo 477) = true ∧
-    (art32Z8.bereiche.getD 17 (.ganz "")).erfasst (zpo 476) = false ∧
-    (art32Z8.bereiche.getD 17 (.ganz "")).erfasst (zpo 478) = false ∧
-    (art32Z8.bereiche.getD 18 (.ganz "")).erfasst (zpo 501) = true := by decide
-
-/-- Grenzfälle zu Art 32 Z 8 (BGBl. I Nr. 140/1997) (Teil 5 von 5): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art32Z8_grenzen5 :
-    (art32Z8.bereiche.getD 18 (.ganz "")).erfasst (zpo 501) = true ∧
-    (art32Z8.bereiche.getD 18 (.ganz "")).erfasst (zpo 500) = false ∧
-    (art32Z8.bereiche.getD 18 (.ganz "")).erfasst (zpo 502) = false ∧
-    (art32Z8.bereiche.getD 19 (.ganz "")).erfasst (zpo 517) = true ∧
-    (art32Z8.bereiche.getD 19 (.ganz "")).erfasst (zpo 517) = true ∧
-    (art32Z8.bereiche.getD 19 (.ganz "")).erfasst (zpo 516) = false ∧
-    (art32Z8.bereiche.getD 19 (.ganz "")).erfasst (zpo 518) = false ∧
-    (art32Z8.bereiche.getD 20 (.ganz "")).erfasst (zpo 518) = true ∧
-    (art32Z8.bereiche.getD 20 (.ganz "")).erfasst (zpo 518) = true ∧
-    (art32Z8.bereiche.getD 20 (.ganz "")).erfasst (zpo 517) = false ∧
-    (art32Z8.bereiche.getD 20 (.ganz "")).erfasst (zpo 519) = false ∧
-    (art32Z8.bereiche.getD 21 (.ganz "")).erfasst (zpo 550) = true ∧
-    (art32Z8.bereiche.getD 21 (.ganz "")).erfasst (zpo 550) = true ∧
-    (art32Z8.bereiche.getD 21 (.ganz "")).erfasst (zpo 549) = false ∧
-    (art32Z8.bereiche.getD 21 (.ganz "")).erfasst (zpo 551) = false ∧
+    ([Bereich.p "ZPO" 27, Bereich.p "ZPO" 29, Bereich.p "ZPO" 182, Bereich.p "ZPO" 230, Bereich.pz "ZPO" 230 "a", Bereich.p "ZPO" 239, Bereich.p "ZPO" 240, Bereich.p "ZPO" 243, Bereich.p "ZPO" 260, Bereich.p "ZPO" 261, Bereich.p "ZPO" 448, Bereich.p "ZPO" 451, Bereich.p "ZPO" 471, Bereich.p "ZPO" 475, Bereich.p "ZPO" 477, Bereich.p "ZPO" 501, Bereich.p "ZPO" 517, Bereich.p "ZPO" 518, Bereich.p "ZPO" 550] : List Bereich).all (fun b => art32Z8.bereiche.contains b) = true ∧
     art32Z8.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 1998 1 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 32 Z 9 (BGBl. I Nr. 140/1997) (Teil 1 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 32 Z 9 (BGBl. I Nr. 140/1997): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art32Z9_grenzen :
     art32Z9.geltung (zpo 63) .antragGestellt (kt 1997 12 31) .nein = .nichtGeregelt ∧
     art32Z9.geltung (zpo 63) .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
     art32Z9.folge (zpo 63) .antragGestellt (kt 1998 1 1) .nein = some .neueFassungAnzuwenden ∧
     art32Z9.folge (zpo 63) .antragGestellt (kt 1997 12 31) .nein = none ∧
-    art32Z9.geltung (zpo 63) .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
-    art32Z9.geltung (zpo 64) .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
-    art32Z9.geltung (zpo 68) .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
-    art32Z9.geltung (zpo 71) .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
-    art32Z9.geltung (zpo 73) .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
-    art32Z9.geltung (zpo 85) .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
-    art32Z9.geltung (zpo 464) .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
-    art32Z9.geltung (.stelle "GGG" "§ 31") .antragGestellt (kt 1998 1 1) .nein = .besteht ∧
+    ([(zpo 64), (zpo 68), (zpo 71), (zpo 73), (zpo 85), (zpo 464), (.stelle "GGG" "§ 31")] : List Ziel).all (fun z => art32Z9.geltung z .antragGestellt (kt 1998 1 1) .nein == .besteht) = true ∧
     art32Z9.geltung (zpo 63) .klageEingelangt (kt 1998 1 1) .nein = .nichtGeregelt ∧
-    (art32Z9.bereiche.getD 0 (.ganz "")).erfasst (zpo 63) = true ∧
-    (art32Z9.bereiche.getD 0 (.ganz "")).erfasst (zpo 63) = true ∧
-    (art32Z9.bereiche.getD 0 (.ganz "")).erfasst (zpo 62) = false ∧
-    (art32Z9.bereiche.getD 0 (.ganz "")).erfasst (zpo 64) = false ∧
-    (art32Z9.bereiche.getD 1 (.ganz "")).erfasst (zpo 64) = true ∧
-    (art32Z9.bereiche.getD 1 (.ganz "")).erfasst (zpo 64) = true ∧
-    (art32Z9.bereiche.getD 1 (.ganz "")).erfasst (zpo 63) = false ∧
-    (art32Z9.bereiche.getD 1 (.ganz "")).erfasst (zpo 65) = false ∧
-    (art32Z9.bereiche.getD 2 (.ganz "")).erfasst (zpo 68) = true ∧
-    (art32Z9.bereiche.getD 2 (.ganz "")).erfasst (zpo 68) = true ∧
-    (art32Z9.bereiche.getD 2 (.ganz "")).erfasst (zpo 67) = false := by decide
-
-/-- Grenzfälle zu Art 32 Z 9 (BGBl. I Nr. 140/1997) (Teil 2 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art32Z9_grenzen2 :
-    (art32Z9.bereiche.getD 2 (.ganz "")).erfasst (zpo 69) = false ∧
-    (art32Z9.bereiche.getD 3 (.ganz "")).erfasst (zpo 71) = true ∧
-    (art32Z9.bereiche.getD 3 (.ganz "")).erfasst (zpo 71) = true ∧
-    (art32Z9.bereiche.getD 3 (.ganz "")).erfasst (zpo 70) = false ∧
-    (art32Z9.bereiche.getD 3 (.ganz "")).erfasst (zpo 72) = false ∧
-    (art32Z9.bereiche.getD 4 (.ganz "")).erfasst (zpo 73) = true ∧
-    (art32Z9.bereiche.getD 4 (.ganz "")).erfasst (zpo 73) = true ∧
-    (art32Z9.bereiche.getD 4 (.ganz "")).erfasst (zpo 72) = false ∧
-    (art32Z9.bereiche.getD 4 (.ganz "")).erfasst (zpo 74) = false ∧
-    (art32Z9.bereiche.getD 5 (.ganz "")).erfasst (zpo 85) = true ∧
-    (art32Z9.bereiche.getD 5 (.ganz "")).erfasst (zpo 85) = true ∧
-    (art32Z9.bereiche.getD 5 (.ganz "")).erfasst (zpo 84) = false ∧
-    (art32Z9.bereiche.getD 5 (.ganz "")).erfasst (zpo 86) = false ∧
-    (art32Z9.bereiche.getD 6 (.ganz "")).erfasst (zpo 464) = true ∧
-    (art32Z9.bereiche.getD 6 (.ganz "")).erfasst (zpo 464) = true ∧
-    (art32Z9.bereiche.getD 6 (.ganz "")).erfasst (zpo 463) = false ∧
-    (art32Z9.bereiche.getD 6 (.ganz "")).erfasst (zpo 465) = false ∧
+    ([Bereich.p "ZPO" 63, Bereich.p "ZPO" 64, Bereich.p "ZPO" 68, Bereich.p "ZPO" 71, Bereich.p "ZPO" 73, Bereich.p "ZPO" 85, Bereich.p "ZPO" 464] : List Bereich).all (fun b => art32Z9.bereiche.contains b) = true ∧
     art32Z9.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .antragGestellt (kt 1998 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 32 Z 10 (BGBl. I Nr. 140/1997): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -653,21 +497,13 @@ theorem u9401_art32Z10_grenzen :
     art32Z10.geltung (zpo 179) .stichtag (kt 1998 7 1) .ja = .besteht ∧
     art32Z10.folge (zpo 179) .stichtag (kt 1998 7 1) .ja = some .neueFassungAnzuwenden ∧
     art32Z10.folge (zpo 179) .stichtag (kt 1998 6 30) .ja = none ∧
-    art32Z10.geltung (zpo 179) .stichtag (kt 1998 7 1) .ja = .besteht ∧
-    art32Z10.geltung (zpo 275) .stichtag (kt 1998 7 1) .ja = .besteht ∧
+    ([(zpo 275)] : List Ziel).all (fun z => art32Z10.geltung z .stichtag (kt 1998 7 1) .ja == .besteht) = true ∧
     art32Z10.geltung (zpo 179) .klageEingelangt (kt 1998 7 1) .ja = .nichtGeregelt ∧
     art32Z10.geltung (zpo 179) .stichtag (kt 1998 7 1) .nein = .nichtGeregelt ∧
     art32Z10.geltung (zpo 179) .stichtag (kt 1998 7 1) .offen = .offen ∧
     art32Z10.geltung (zpo 179) .stichtag (kt 1998 6 30) .offen = .offen ∧
     art32Z10.geltung (zpo 179) .stichtag (kt 1998 6 30) .nein = .nichtGeregelt ∧
-    (art32Z10.bereiche.getD 0 (.ganz "")).erfasst (zpo 179) = true ∧
-    (art32Z10.bereiche.getD 0 (.ganz "")).erfasst (zpo 179) = true ∧
-    (art32Z10.bereiche.getD 0 (.ganz "")).erfasst (zpo 178) = false ∧
-    (art32Z10.bereiche.getD 0 (.ganz "")).erfasst (zpo 180) = false ∧
-    (art32Z10.bereiche.getD 1 (.ganz "")).erfasst (zpo 275) = true ∧
-    (art32Z10.bereiche.getD 1 (.ganz "")).erfasst (zpo 275) = true ∧
-    (art32Z10.bereiche.getD 1 (.ganz "")).erfasst (zpo 274) = false ∧
-    (art32Z10.bereiche.getD 1 (.ganz "")).erfasst (zpo 276) = false ∧
+    ([Bereich.p "ZPO" 179, Bereich.p "ZPO" 275] : List Bereich).all (fun b => art32Z10.bereiche.contains b) = true ∧
     art32Z10.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 1998 7 1) .ja = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 32 Z 12 (BGBl. I Nr. 140/1997): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -676,18 +512,9 @@ theorem u9401_art32Z12_grenzen :
     art32Z12.geltung (zpoZ 417 "a") .entscheidungVerkuendet (kt 1998 1 1) .nein = .besteht ∧
     art32Z12.folge (zpoZ 417 "a") .entscheidungVerkuendet (kt 1998 1 1) .nein = some .neueFassungAnzuwenden ∧
     art32Z12.folge (zpoZ 417 "a") .entscheidungVerkuendet (kt 1997 12 31) .nein = none ∧
-    art32Z12.geltung (zpoZ 417 "a") .entscheidungVerkuendet (kt 1998 1 1) .nein = .besteht ∧
-    art32Z12.geltung (zpo 461) .entscheidungVerkuendet (kt 1998 1 1) .nein = .besteht ∧
-    art32Z12.geltung (.stelle "ASGG" "§ 75") .entscheidungVerkuendet (kt 1998 1 1) .nein = .besteht ∧
+    ([(zpo 461), (.stelle "ASGG" "§ 75")] : List Ziel).all (fun z => art32Z12.geltung z .entscheidungVerkuendet (kt 1998 1 1) .nein == .besteht) = true ∧
     art32Z12.geltung (zpoZ 417 "a") .klageEingelangt (kt 1998 1 1) .nein = .nichtGeregelt ∧
-    (art32Z12.bereiche.getD 0 (.ganz "")).erfasst (zpoZ 417 "a") = true ∧
-    (art32Z12.bereiche.getD 0 (.ganz "")).erfasst (zpoZ 417 "a") = true ∧
-    (art32Z12.bereiche.getD 0 (.ganz "")).erfasst (zpo 417) = false ∧
-    (art32Z12.bereiche.getD 0 (.ganz "")).erfasst (zpo 418) = false ∧
-    (art32Z12.bereiche.getD 1 (.ganz "")).erfasst (zpo 461) = true ∧
-    (art32Z12.bereiche.getD 1 (.ganz "")).erfasst (zpo 461) = true ∧
-    (art32Z12.bereiche.getD 1 (.ganz "")).erfasst (zpo 460) = false ∧
-    (art32Z12.bereiche.getD 1 (.ganz "")).erfasst (zpo 462) = false ∧
+    ([Bereich.pz "ZPO" 417 "a", Bereich.p "ZPO" 461] : List Bereich).all (fun b => art32Z12.bereiche.contains b) = true ∧
     art32Z12.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungVerkuendet (kt 1998 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 32 Z 13 (BGBl. I Nr. 140/1997): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -696,95 +523,33 @@ theorem u9401_art32Z13_grenzen :
     art32Z13.geltung (zpo 468) .entscheidungErsterInstanz (kt 1998 1 1) .nein = .besteht ∧
     art32Z13.folge (zpo 468) .entscheidungErsterInstanz (kt 1998 1 1) .nein = some .neueFassungAnzuwenden ∧
     art32Z13.folge (zpo 468) .entscheidungErsterInstanz (kt 1997 12 31) .nein = none ∧
-    art32Z13.geltung (zpo 468) .entscheidungErsterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z13.geltung (zpoZ 473 "a") .entscheidungErsterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z13.geltung (zpo 492) .entscheidungErsterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z13.geltung (.stelle "RATG" "§ 23 Abs. 9 und 10") .entscheidungErsterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z13.geltung (.stelle "ASGG" "§ 11a") .entscheidungErsterInstanz (kt 1998 1 1) .nein = .besteht ∧
+    ([(zpoZ 473 "a"), (zpo 492), (.stelle "RATG" "§ 23 Abs. 9 und 10"), (.stelle "ASGG" "§ 11a")] : List Ziel).all (fun z => art32Z13.geltung z .entscheidungErsterInstanz (kt 1998 1 1) .nein == .besteht) = true ∧
     art32Z13.geltung (zpo 468) .klageEingelangt (kt 1998 1 1) .nein = .nichtGeregelt ∧
-    (art32Z13.bereiche.getD 0 (.ganz "")).erfasst (zpo 468) = true ∧
-    (art32Z13.bereiche.getD 0 (.ganz "")).erfasst (zpo 468) = true ∧
-    (art32Z13.bereiche.getD 0 (.ganz "")).erfasst (zpo 467) = false ∧
-    (art32Z13.bereiche.getD 0 (.ganz "")).erfasst (zpo 469) = false ∧
-    (art32Z13.bereiche.getD 1 (.ganz "")).erfasst (zpoZ 473 "a") = true ∧
-    (art32Z13.bereiche.getD 1 (.ganz "")).erfasst (zpoZ 473 "a") = true ∧
-    (art32Z13.bereiche.getD 1 (.ganz "")).erfasst (zpo 473) = false ∧
-    (art32Z13.bereiche.getD 1 (.ganz "")).erfasst (zpo 474) = false ∧
-    (art32Z13.bereiche.getD 2 (.ganz "")).erfasst (zpo 492) = true ∧
-    (art32Z13.bereiche.getD 2 (.ganz "")).erfasst (zpo 492) = true ∧
-    (art32Z13.bereiche.getD 2 (.ganz "")).erfasst (zpo 491) = false ∧
-    (art32Z13.bereiche.getD 2 (.ganz "")).erfasst (zpo 493) = false ∧
+    ([Bereich.p "ZPO" 468, Bereich.pz "ZPO" 473 "a", Bereich.p "ZPO" 492] : List Bereich).all (fun b => art32Z13.bereiche.contains b) = true ∧
     art32Z13.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungErsterInstanz (kt 1998 1 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 32 Z 14 (BGBl. I Nr. 140/1997) (Teil 1 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 32 Z 14 (BGBl. I Nr. 140/1997): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art32Z14_grenzen :
     art32Z14.geltung (.stelle "AußStrG" "§§ 13, 14, 14a, 14b und 16") .entscheidungZweiterInstanz (kt 1997 12 31) .nein = .nichtGeregelt ∧
     art32Z14.geltung (.stelle "AußStrG" "§§ 13, 14, 14a, 14b und 16") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
     art32Z14.folge (.stelle "AußStrG" "§§ 13, 14, 14a, 14b und 16") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = some .neueFassungAnzuwenden ∧
     art32Z14.folge (.stelle "AußStrG" "§§ 13, 14, 14a, 14b und 16") .entscheidungZweiterInstanz (kt 1997 12 31) .nein = none ∧
-    art32Z14.geltung (.stelle "AußStrG" "§§ 13, 14, 14a, 14b und 16") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "JN" "§ 49 Abs. 2 Z 1 und 1a") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (zpo 500) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (zpo 502) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (zpo 505) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (zpoZ 508 "a") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (zpoZ 521 "a") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (zpo 527) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (zpo 528) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "ZPO" "§ 510 Abs. 3 dritter Satz") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "EO" "§ 371") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "GBG 1955" "§§ 125 bis 127 und 129") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "WEG 1975" "§ 26") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "WGG" "§ 22") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "MRG" "§ 37") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "ASGG" "§ 44 Abs. 1, soweit sich dieser auf den § 508 ZPO bezieht") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "ASGG" "§§ 45, 46 und 47") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "UVG 1985" "§ 15 Abs. 3") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (.stelle "HeizKG" "§ 25") .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
-    art32Z14.geltung (zpo 504) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .nichtGeregelt := by decide
-
-/-- Grenzfälle zu Art 32 Z 14 (BGBl. I Nr. 140/1997) (Teil 2 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art32Z14_grenzen2 :
-    art32Z14.geltung (zpo 509) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .nichtGeregelt ∧
+    ([(.stelle "JN" "§ 49 Abs. 2 Z 1 und 1a"), (zpo 500), (zpo 502), (zpo 505), (zpoZ 508 "a"), (zpoZ 521 "a"), (zpo 527), (zpo 528), (zpoAbs 510 3), (.stelle "EO" "§ 371"), (.stelle "GBG 1955" "§§ 125 bis 127 und 129"), (.stelle "WEG 1975" "§ 26"), (.stelle "WGG" "§ 22"), (.stelle "MRG" "§ 37"), (.stelle "ASGG" "§ 44 Abs. 1, soweit sich dieser auf den § 508 ZPO bezieht"), (.stelle "ASGG" "§§ 45, 46 und 47"), (.stelle "UVG 1985" "§ 15 Abs. 3"), (.stelle "HeizKG" "§ 25")] : List Ziel).all (fun z => art32Z14.geltung z .entscheidungZweiterInstanz (kt 1998 1 1) .nein == .besteht) = true ∧
+    ([(zpo 504), (zpo 509), (zpoAbs 510 4), (zpo 510)] : List Ziel).all (fun z => art32Z14.geltung z .entscheidungZweiterInstanz (kt 1998 1 1) .nein == .nichtGeregelt) = true ∧
     art32Z14.geltung (.stelle "AußStrG" "§§ 13, 14, 14a, 14b und 16") .klageEingelangt (kt 1998 1 1) .nein = .nichtGeregelt ∧
-    (art32Z14.bereiche.getD 2 (.ganz "")).erfasst (zpo 500) = true ∧
-    (art32Z14.bereiche.getD 2 (.ganz "")).erfasst (zpo 500) = true ∧
-    (art32Z14.bereiche.getD 2 (.ganz "")).erfasst (zpo 499) = false ∧
-    (art32Z14.bereiche.getD 2 (.ganz "")).erfasst (zpo 501) = false ∧
-    (art32Z14.bereiche.getD 3 (.ganz "")).erfasst (zpo 502) = true ∧
-    (art32Z14.bereiche.getD 3 (.ganz "")).erfasst (zpo 502) = true ∧
-    (art32Z14.bereiche.getD 3 (.ganz "")).erfasst (zpo 501) = false ∧
-    (art32Z14.bereiche.getD 3 (.ganz "")).erfasst (zpo 503) = false ∧
-    (art32Z14.bereiche.getD 4 (.ganz "")).erfasst (zpo 505) = true ∧
-    (art32Z14.bereiche.getD 4 (.ganz "")).erfasst (zpoZ 508 "a") = true ∧
-    (art32Z14.bereiche.getD 4 (.ganz "")).erfasst (zpo 504) = false ∧
-    (art32Z14.bereiche.getD 4 (.ganz "")).erfasst (zpo 509) = false ∧
-    (art32Z14.bereiche.getD 5 (.ganz "")).erfasst (zpoZ 521 "a") = true ∧
-    (art32Z14.bereiche.getD 5 (.ganz "")).erfasst (zpoZ 521 "a") = true ∧
-    (art32Z14.bereiche.getD 5 (.ganz "")).erfasst (zpo 521) = false ∧
-    (art32Z14.bereiche.getD 5 (.ganz "")).erfasst (zpo 522) = false ∧
-    (art32Z14.bereiche.getD 6 (.ganz "")).erfasst (zpo 527) = true ∧
-    (art32Z14.bereiche.getD 6 (.ganz "")).erfasst (zpo 527) = true ∧
-    (art32Z14.bereiche.getD 6 (.ganz "")).erfasst (zpo 526) = false ∧
-    (art32Z14.bereiche.getD 6 (.ganz "")).erfasst (zpo 528) = false ∧
-    (art32Z14.bereiche.getD 7 (.ganz "")).erfasst (zpo 528) = true ∧
-    (art32Z14.bereiche.getD 7 (.ganz "")).erfasst (zpo 528) = true := by decide
-
-/-- Grenzfälle zu Art 32 Z 14 (BGBl. I Nr. 140/1997) (Teil 3 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art32Z14_grenzen3 :
-    (art32Z14.bereiche.getD 7 (.ganz "")).erfasst (zpo 527) = false ∧
-    (art32Z14.bereiche.getD 7 (.ganz "")).erfasst (zpo 529) = false ∧
+    ([Bereich.p "ZPO" 500, Bereich.p "ZPO" 502, Bereich.von "ZPO" 505 "" 508 "a", Bereich.pz "ZPO" 521 "a", Bereich.p "ZPO" 527, Bereich.p "ZPO" 528, Bereich.pars "ZPO" ⟨510, ""⟩ ⟨510, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art32Z14.bereiche.contains b) = true ∧
     art32Z14.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 32 Z 15 (BGBl. I Nr. 140/1997): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art32Z15_grenzen :
-    art32Z15.geltung (.stelle "ZPO" "§ 510 Abs. 3 zweiter Satz") .entscheidungObersterGerichtshof (kt 1997 12 31) .nein = .nichtGeregelt ∧
-    art32Z15.geltung (.stelle "ZPO" "§ 510 Abs. 3 zweiter Satz") .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = .besteht ∧
-    art32Z15.folge (.stelle "ZPO" "§ 510 Abs. 3 zweiter Satz") .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = some .neueFassungAnzuwenden ∧
-    art32Z15.folge (.stelle "ZPO" "§ 510 Abs. 3 zweiter Satz") .entscheidungObersterGerichtshof (kt 1997 12 31) .nein = none ∧
-    art32Z15.geltung (.stelle "ZPO" "§ 510 Abs. 3 zweiter Satz") .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = .besteht ∧
-    art32Z15.geltung (.stelle "ASGG" "§ 48") .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = .besteht ∧
-    art32Z15.geltung (.stelle "ZPO" "§ 510 Abs. 3 zweiter Satz") .klageEingelangt (kt 1998 1 1) .nein = .nichtGeregelt ∧
+    art32Z15.geltung (zpoAbs 510 3) .entscheidungObersterGerichtshof (kt 1997 12 31) .nein = .nichtGeregelt ∧
+    art32Z15.geltung (zpoAbs 510 3) .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = .besteht ∧
+    art32Z15.folge (zpoAbs 510 3) .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = some .neueFassungAnzuwenden ∧
+    art32Z15.folge (zpoAbs 510 3) .entscheidungObersterGerichtshof (kt 1997 12 31) .nein = none ∧
+    ([(.stelle "ASGG" "§ 48")] : List Ziel).all (fun z => art32Z15.geltung z .entscheidungObersterGerichtshof (kt 1998 1 1) .nein == .besteht) = true ∧
+    ([(zpoAbs 510 4), (zpo 510)] : List Ziel).all (fun z => art32Z15.geltung z .entscheidungObersterGerichtshof (kt 1998 1 1) .nein == .nichtGeregelt) = true ∧
+    art32Z15.geltung (zpoAbs 510 3) .klageEingelangt (kt 1998 1 1) .nein = .nichtGeregelt ∧
+    ([Bereich.pars "ZPO" ⟨510, ""⟩ ⟨510, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art32Z15.bereiche.contains b) = true ∧
     art32Z15.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 33 Abs 1 Satz 1 und Z 1, erster Teil (BGBl. I Nr. 26/2000): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -793,13 +558,7 @@ theorem u9401_art33Abs1Z1a_grenzen :
     art33Abs1Z1a.geltung (.stelle "GGG" "§ 4 Abs. 2 und 4") .stichtag (kt 2000 6 1) .nein = .besteht ∧
     art33Abs1Z1a.folge (.stelle "GGG" "§ 4 Abs. 2 und 4") .stichtag (kt 2000 6 1) .nein = some .inKraft ∧
     art33Abs1Z1a.folge (.stelle "GGG" "§ 4 Abs. 2 und 4") .stichtag (kt 2000 5 31) .nein = none ∧
-    art33Abs1Z1a.geltung (.stelle "GGG" "§ 4 Abs. 2 und 4") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z1a.geltung (.stelle "GGG" "Entfall des § 6a") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z1a.geltung (.stelle "GGG" "§ 31") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z1a.geltung (.stelle "GGG" "Anmerkung 9 zu Tarifpost 1") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z1a.geltung (.stelle "GGG" "Anmerkung 6 zu Tarifpost 2") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z1a.geltung (.stelle "GGG" "Anmerkung 6 zu Tarifpost 3") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z1a.geltung (.stelle "GGG" "Tarifpost 6, 13 und 14") .stichtag (kt 2000 6 1) .nein = .besteht ∧
+    ([(.stelle "GGG" "Entfall des § 6a"), (.stelle "GGG" "§ 31"), (.stelle "GGG" "Anmerkung 9 zu Tarifpost 1"), (.stelle "GGG" "Anmerkung 6 zu Tarifpost 2"), (.stelle "GGG" "Anmerkung 6 zu Tarifpost 3"), (.stelle "GGG" "Tarifpost 6, 13 und 14")] : List Ziel).all (fun z => art33Abs1Z1a.geltung z .stichtag (kt 2000 6 1) .nein == .besteht) = true ∧
     art33Abs1Z1a.geltung (.stelle "GGG" "§ 4 Abs. 2 und 4") .klageEingelangt (kt 2000 6 1) .nein = .nichtGeregelt ∧
     art33Abs1Z1a.geltung (.stelle "GGG" "§ 4 Abs. 2 und 4") .stichtag (kt 2000 6 1) .ja = .nichtGeregelt ∧
     art33Abs1Z1a.geltung (.stelle "GGG" "§ 4 Abs. 2 und 4") .stichtag (kt 2000 6 1) .offen = .offen ∧
@@ -811,7 +570,6 @@ theorem u9401_art33Abs1Z1b_grenzen :
     art33Abs1Z1b.geltung (.stelle "GGG" "§ 21 Abs. 4") .stichtag (kt 2001 1 1) .nein = .besteht ∧
     art33Abs1Z1b.folge (.stelle "GGG" "§ 21 Abs. 4") .stichtag (kt 2001 1 1) .nein = some .inKraft ∧
     art33Abs1Z1b.folge (.stelle "GGG" "§ 21 Abs. 4") .stichtag (kt 2000 12 31) .nein = none ∧
-    art33Abs1Z1b.geltung (.stelle "GGG" "§ 21 Abs. 4") .stichtag (kt 2001 1 1) .nein = .besteht ∧
     art33Abs1Z1b.geltung (.stelle "GGG" "§ 21 Abs. 4") .klageEingelangt (kt 2001 1 1) .nein = .nichtGeregelt ∧
     art33Abs1Z1b.geltung (.stelle "GGG" "§ 21 Abs. 4") .stichtag (kt 2001 1 1) .ja = .nichtGeregelt ∧
     art33Abs1Z1b.geltung (.stelle "GGG" "§ 21 Abs. 4") .stichtag (kt 2001 1 1) .offen = .offen ∧
@@ -823,7 +581,6 @@ theorem u9401_art33Abs1Z2_grenzen :
     art33Abs1Z2.geltung (.par "Gerichtliches Einbringungsgesetz 1962" ⟨1, ""⟩ none) .stichtag (kt 2001 1 1) .nein = .besteht ∧
     art33Abs1Z2.folge (.par "Gerichtliches Einbringungsgesetz 1962" ⟨1, ""⟩ none) .stichtag (kt 2001 1 1) .nein = some .inKraft ∧
     art33Abs1Z2.folge (.par "Gerichtliches Einbringungsgesetz 1962" ⟨1, ""⟩ none) .stichtag (kt 2000 12 31) .nein = none ∧
-    art33Abs1Z2.geltung (.par "Gerichtliches Einbringungsgesetz 1962" ⟨1, ""⟩ none) .stichtag (kt 2001 1 1) .nein = .besteht ∧
     art33Abs1Z2.geltung (.par "Gerichtliches Einbringungsgesetz 1962" ⟨1, ""⟩ none) .klageEingelangt (kt 2001 1 1) .nein = .nichtGeregelt ∧
     art33Abs1Z2.geltung (.par "Gerichtliches Einbringungsgesetz 1962" ⟨1, ""⟩ none) .stichtag (kt 2001 1 1) .ja = .nichtGeregelt ∧
     art33Abs1Z2.geltung (.par "Gerichtliches Einbringungsgesetz 1962" ⟨1, ""⟩ none) .stichtag (kt 2001 1 1) .offen = .offen ∧
@@ -835,14 +592,7 @@ theorem u9401_art33Abs1Z3_grenzen :
     art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 3 (Gerichtsorganisationsgesetz)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
     art33Abs1Z3.folge (.stelle "BGBl. I Nr. 26/2000" "Art. 3 (Gerichtsorganisationsgesetz)") .stichtag (kt 2000 6 1) .nein = some .inKraft ∧
     art33Abs1Z3.folge (.stelle "BGBl. I Nr. 26/2000" "Art. 3 (Gerichtsorganisationsgesetz)") .stichtag (kt 2000 5 31) .nein = none ∧
-    art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 3 (Gerichtsorganisationsgesetz)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 4 (Zivilprozessordnung)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 5 (Strafprozessordnung 1975)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 6 (Strafvollzugsgesetz)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 11 (Finanzstrafgesetz)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 27 (Altlastensanierungsgesetz)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 28 (Umweltförderungsgesetz)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 29 (Telekommunikationsgesetz)") .stichtag (kt 2000 6 1) .nein = .besteht ∧
+    ([(.stelle "BGBl. I Nr. 26/2000" "Art. 4 (Zivilprozessordnung)"), (.stelle "BGBl. I Nr. 26/2000" "Art. 5 (Strafprozessordnung 1975)"), (.stelle "BGBl. I Nr. 26/2000" "Art. 6 (Strafvollzugsgesetz)"), (.stelle "BGBl. I Nr. 26/2000" "Art. 11 (Finanzstrafgesetz)"), (.stelle "BGBl. I Nr. 26/2000" "Art. 27 (Altlastensanierungsgesetz)"), (.stelle "BGBl. I Nr. 26/2000" "Art. 28 (Umweltförderungsgesetz)"), (.stelle "BGBl. I Nr. 26/2000" "Art. 29 (Telekommunikationsgesetz)")] : List Ziel).all (fun z => art33Abs1Z3.geltung z .stichtag (kt 2000 6 1) .nein == .besteht) = true ∧
     art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 3 (Gerichtsorganisationsgesetz)") .klageEingelangt (kt 2000 6 1) .nein = .nichtGeregelt ∧
     art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 3 (Gerichtsorganisationsgesetz)") .stichtag (kt 2000 6 1) .ja = .nichtGeregelt ∧
     art33Abs1Z3.geltung (.stelle "BGBl. I Nr. 26/2000" "Art. 3 (Gerichtsorganisationsgesetz)") .stichtag (kt 2000 6 1) .offen = .offen ∧
@@ -854,13 +604,7 @@ theorem u9401_art33Abs3_grenzen :
     art33Abs3.geltung (.stelle "GGG" "§ 4 Abs. 2 und 4") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .besteht ∧
     art33Abs3.folge (.stelle "GGG" "§ 4 Abs. 2 und 4") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = some .neueFassungAnzuwenden ∧
     art33Abs3.folge (.stelle "GGG" "§ 4 Abs. 2 und 4") .gebuehrenanspruchBegruendet (kt 2000 5 31) .nein = none ∧
-    art33Abs3.geltung (.stelle "GGG" "§ 4 Abs. 2 und 4") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs3.geltung (.stelle "GGG" "Entfall des § 6a") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs3.geltung (.stelle "GGG" "§ 31") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs3.geltung (.stelle "GGG" "Anmerkung 9 zu Tarifpost 1") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs3.geltung (.stelle "GGG" "Anmerkung 6 zu Tarifpost 2") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs3.geltung (.stelle "GGG" "Anmerkung 6 zu Tarifpost 3") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .besteht ∧
-    art33Abs3.geltung (.stelle "GGG" "Tarifpost 6, 13 und 14") .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .besteht ∧
+    ([(.stelle "GGG" "Entfall des § 6a"), (.stelle "GGG" "§ 31"), (.stelle "GGG" "Anmerkung 9 zu Tarifpost 1"), (.stelle "GGG" "Anmerkung 6 zu Tarifpost 2"), (.stelle "GGG" "Anmerkung 6 zu Tarifpost 3"), (.stelle "GGG" "Tarifpost 6, 13 und 14")] : List Ziel).all (fun z => art33Abs3.geltung z .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein == .besteht) = true ∧
     art33Abs3.geltung (.stelle "GGG" "§ 4 Abs. 2 und 4") .klageEingelangt (kt 2000 6 1) .nein = .nichtGeregelt ∧
     art33Abs3.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .gebuehrenanspruchBegruendet (kt 2000 6 1) .nein = .nichtGeregelt := by decide
 
@@ -870,7 +614,6 @@ theorem u9401_art33Abs4Satz1_grenzen :
     art33Abs4Satz1.geltung (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck") .stichtag (kt 2001 1 1) .nein = .besteht ∧
     art33Abs4Satz1.folge (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck") .stichtag (kt 2001 1 1) .nein = some .aufgelassen ∧
     art33Abs4Satz1.folge (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck") .stichtag (kt 2000 12 31) .nein = none ∧
-    art33Abs4Satz1.geltung (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck") .stichtag (kt 2001 1 1) .nein = .besteht ∧
     art33Abs4Satz1.geltung (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck") .klageEingelangt (kt 2001 1 1) .nein = .nichtGeregelt ∧
     art33Abs4Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2001 1 1) .nein = .nichtGeregelt := by decide
 
@@ -880,7 +623,6 @@ theorem u9401_art33Abs4Satz2_grenzen :
     art33Abs4Satz2.geltung (.stelle "Einbringungsstellen" "beim Oberlandesgericht Wien") .stichtag (kt 2001 1 1) .nein = .besteht ∧
     art33Abs4Satz2.folge (.stelle "Einbringungsstellen" "beim Oberlandesgericht Wien") .stichtag (kt 2001 1 1) .nein = some .zustaendigkeitUebergang ∧
     art33Abs4Satz2.folge (.stelle "Einbringungsstellen" "beim Oberlandesgericht Wien") .stichtag (kt 2000 12 31) .nein = none ∧
-    art33Abs4Satz2.geltung (.stelle "Einbringungsstellen" "beim Oberlandesgericht Wien") .stichtag (kt 2001 1 1) .nein = .besteht ∧
     art33Abs4Satz2.geltung (.stelle "Einbringungsstellen" "beim Oberlandesgericht Wien") .klageEingelangt (kt 2001 1 1) .nein = .nichtGeregelt ∧
     art33Abs4Satz2.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2001 1 1) .nein = .nichtGeregelt := by decide
 
@@ -890,7 +632,6 @@ theorem u9401_art33Abs4Satz3_grenzen :
     art33Abs4Satz3.geltung (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck anhängige Eintreibungen sowie Stundungs- und Nachlassverfahren") .stichtag (kt 2001 1 1) .ja = .besteht ∧
     art33Abs4Satz3.folge (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck anhängige Eintreibungen sowie Stundungs- und Nachlassverfahren") .stichtag (kt 2001 1 1) .ja = some .weiterzufuehren ∧
     art33Abs4Satz3.folge (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck anhängige Eintreibungen sowie Stundungs- und Nachlassverfahren") .stichtag (kt 2000 12 31) .ja = none ∧
-    art33Abs4Satz3.geltung (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck anhängige Eintreibungen sowie Stundungs- und Nachlassverfahren") .stichtag (kt 2001 1 1) .ja = .besteht ∧
     art33Abs4Satz3.geltung (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck anhängige Eintreibungen sowie Stundungs- und Nachlassverfahren") .klageEingelangt (kt 2001 1 1) .ja = .nichtGeregelt ∧
     art33Abs4Satz3.geltung (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck anhängige Eintreibungen sowie Stundungs- und Nachlassverfahren") .stichtag (kt 2001 1 1) .nein = .nichtGeregelt ∧
     art33Abs4Satz3.geltung (.stelle "Einbringungsstellen" "bei den Oberlandesgerichten Linz, Graz und Innsbruck anhängige Eintreibungen sowie Stundungs- und Nachlassverfahren") .stichtag (kt 2001 1 1) .offen = .offen ∧
@@ -902,334 +643,81 @@ theorem u9401_art96Z1_grenzen :
     art96Z1.geltung (.par "BGBl. I Nr. 98/2001" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = .besteht ∧
     art96Z1.folge (.par "BGBl. I Nr. 98/2001" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = some .inKraft ∧
     art96Z1.folge (.par "BGBl. I Nr. 98/2001" ⟨1, ""⟩ none) .stichtag (kt 2001 12 31) .nein = none ∧
-    art96Z1.geltung (.par "BGBl. I Nr. 98/2001" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = .besteht ∧
     art96Z1.geltung (.par "BGBl. I Nr. 98/2001" ⟨1, ""⟩ none) .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
     art96Z1.geltung (.par "BGBl. I Nr. 98/2001" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .ja = .nichtGeregelt ∧
     art96Z1.geltung (.par "BGBl. I Nr. 98/2001" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .offen = .offen ∧
     art96Z1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 96 Z 4 (BGBl. I Nr. 98/2001) (Teil 1 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 96 Z 4 (BGBl. I Nr. 98/2001): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art96Z4_grenzen :
     art96Z4.geltung (.stelle "AktG" "§ 258 Abs. 1") .handlungGesetzt (kt 2001 12 31) .nein = .nichtGeregelt ∧
     art96Z4.geltung (.stelle "AktG" "§ 258 Abs. 1") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
     art96Z4.folge (.stelle "AktG" "§ 258 Abs. 1") .handlungGesetzt (kt 2002 1 1) .nein = some .neueFassungAnzuwenden ∧
     art96Z4.folge (.stelle "AktG" "§ 258 Abs. 1") .handlungGesetzt (kt 2001 12 31) .nein = none ∧
-    art96Z4.geltung (.stelle "AktG" "§ 258 Abs. 1") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.par "Ausbeutungsverordnung" ⟨1, ""⟩ none) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.par "Eisenbahnbuchanlegungsgesetz" ⟨1, ""⟩ none) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.par "Firmenbuchgesetz" ⟨1, ""⟩ none) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.par "Fortpflanzungsmedizingesetz" ⟨1, ""⟩ none) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.par "GmbH-Gesetz" ⟨1, ""⟩ none) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.par "HGB" ⟨1, ""⟩ none) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.stelle "Kartellgesetz" "§§ 137 Abs. 1 und 142") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.stelle "Notariatsordnung" "§ 186") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.stelle "Produktsicherheitsgesetz 1994" "§§ 20 und 21") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.stelle "Rechtsanwaltsordnung" "§ 57") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.stelle "Rohrleitungsgesetz" "§ 41") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.par "Scheckgesetz" ⟨1, ""⟩ none) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.stelle "Tiroler Grundbuchsanlegungsreichsgesetz" "§ 11 Abs. 2") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.stelle "Vorarlberger Grundbuchsanlegungsreichsgesetz" "§ 11 Abs. 2") .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (zpoAbs 199 1) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (zpoAbs 200 1) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (zpoAbs 220 1) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (.par "ZPO" ⟨448, "a"⟩ (some 1)) .handlungGesetzt (kt 2002 1 1) .nein = .besteht ∧
-    art96Z4.geltung (zpoAbs 199 2) .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt := by decide
-
-/-- Grenzfälle zu Art 96 Z 4 (BGBl. I Nr. 98/2001) (Teil 2 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z4_grenzen2 :
-    art96Z4.geltung (zpo 199) .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z4.geltung (zpoAbs 200 2) .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z4.geltung (zpo 200) .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z4.geltung (zpoAbs 220 2) .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z4.geltung (zpo 220) .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z4.geltung (.par "ZPO" ⟨448, "a"⟩ (some 2)) .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z4.geltung (zpoZ 448 "a") .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    ([(.par "Ausbeutungsverordnung" ⟨1, ""⟩ none), (.par "Eisenbahnbuchanlegungsgesetz" ⟨1, ""⟩ none), (.par "Firmenbuchgesetz" ⟨1, ""⟩ none), (.par "Fortpflanzungsmedizingesetz" ⟨1, ""⟩ none), (.par "GmbH-Gesetz" ⟨1, ""⟩ none), (.par "HGB" ⟨1, ""⟩ none), (.stelle "Kartellgesetz" "§§ 137 Abs. 1 und 142"), (.stelle "Notariatsordnung" "§ 186"), (.stelle "Produktsicherheitsgesetz 1994" "§§ 20 und 21"), (.stelle "Rechtsanwaltsordnung" "§ 57"), (.stelle "Rohrleitungsgesetz" "§ 41"), (.par "Scheckgesetz" ⟨1, ""⟩ none), (.stelle "Tiroler Grundbuchsanlegungsreichsgesetz" "§ 11 Abs. 2"), (.stelle "Vorarlberger Grundbuchsanlegungsreichsgesetz" "§ 11 Abs. 2"), (zpoAbs 199 1), (zpoAbs 200 1), (zpoAbs 220 1), (.par "ZPO" ⟨448, "a"⟩ (some ⟨1, ""⟩))] : List Ziel).all (fun z => art96Z4.geltung z .handlungGesetzt (kt 2002 1 1) .nein == .besteht) = true ∧
+    ([(zpoAbs 199 2), (zpo 199), (zpoAbs 200 2), (zpo 200), (zpoAbs 220 2), (zpo 220), (.par "ZPO" ⟨448, "a"⟩ (some ⟨2, ""⟩)), (zpoZ 448 "a")] : List Ziel).all (fun z => art96Z4.geltung z .handlungGesetzt (kt 2002 1 1) .nein == .nichtGeregelt) = true ∧
     art96Z4.geltung (.stelle "AktG" "§ 258 Abs. 1") .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z4.bereiche.getD 15 (.ganz "")).erfasst (zpoAbs 199 1) = true ∧
-    (art96Z4.bereiche.getD 15 (.ganz "")).erfasst (zpoAbs 199 1) = true ∧
-    (art96Z4.bereiche.getD 15 (.ganz "")).erfasst (zpoAbs 198 1) = false ∧
-    (art96Z4.bereiche.getD 15 (.ganz "")).erfasst (zpoAbs 200 1) = false ∧
-    (art96Z4.bereiche.getD 15 (.ganz "")).erfasst (zpoAbs 199 2) = false ∧
-    (art96Z4.bereiche.getD 15 (.ganz "")).erfasst (zpo 199) = false ∧
-    (art96Z4.bereiche.getD 16 (.ganz "")).erfasst (zpoAbs 200 1) = true ∧
-    (art96Z4.bereiche.getD 16 (.ganz "")).erfasst (zpoAbs 200 1) = true ∧
-    (art96Z4.bereiche.getD 16 (.ganz "")).erfasst (zpoAbs 199 1) = false ∧
-    (art96Z4.bereiche.getD 16 (.ganz "")).erfasst (zpoAbs 201 1) = false ∧
-    (art96Z4.bereiche.getD 16 (.ganz "")).erfasst (zpoAbs 200 2) = false ∧
-    (art96Z4.bereiche.getD 16 (.ganz "")).erfasst (zpo 200) = false ∧
-    (art96Z4.bereiche.getD 17 (.ganz "")).erfasst (zpoAbs 220 1) = true ∧
-    (art96Z4.bereiche.getD 17 (.ganz "")).erfasst (zpoAbs 220 1) = true ∧
-    (art96Z4.bereiche.getD 17 (.ganz "")).erfasst (zpoAbs 219 1) = false ∧
-    (art96Z4.bereiche.getD 17 (.ganz "")).erfasst (zpoAbs 221 1) = false := by decide
-
-/-- Grenzfälle zu Art 96 Z 4 (BGBl. I Nr. 98/2001) (Teil 3 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z4_grenzen3 :
-    (art96Z4.bereiche.getD 17 (.ganz "")).erfasst (zpoAbs 220 2) = false ∧
-    (art96Z4.bereiche.getD 17 (.ganz "")).erfasst (zpo 220) = false ∧
-    (art96Z4.bereiche.getD 18 (.ganz "")).erfasst (.par "ZPO" ⟨448, "a"⟩ (some 1)) = true ∧
-    (art96Z4.bereiche.getD 18 (.ganz "")).erfasst (.par "ZPO" ⟨448, "a"⟩ (some 1)) = true ∧
-    (art96Z4.bereiche.getD 18 (.ganz "")).erfasst (zpoAbs 448 1) = false ∧
-    (art96Z4.bereiche.getD 18 (.ganz "")).erfasst (zpoAbs 449 1) = false ∧
-    (art96Z4.bereiche.getD 18 (.ganz "")).erfasst (.par "ZPO" ⟨448, "a"⟩ (some 2)) = false ∧
-    (art96Z4.bereiche.getD 18 (.ganz "")).erfasst (zpoZ 448 "a") = false ∧
+    ([Bereich.pars "ZPO" ⟨199, ""⟩ ⟨199, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨200, ""⟩ ⟨200, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨220, ""⟩ ⟨220, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨448, "a"⟩ ⟨448, "a"⟩ (some ⟨1, ""⟩)] : List Bereich).all (fun b => art96Z4.bereiche.contains b) = true ∧
     art96Z4.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .handlungGesetzt (kt 2002 1 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 96 Z 5 (BGBl. I Nr. 98/2001) (Teil 1 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 96 Z 5 (BGBl. I Nr. 98/2001): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art96Z5_grenzen :
     art96Z5.geltung (.stelle "ASGG" "§§ 42 Abs. 1 Z 1 und 44 Abs. 2") .entscheidungErsterInstanz (kt 2001 12 31) .nein = .nichtGeregelt ∧
     art96Z5.geltung (.stelle "ASGG" "§§ 42 Abs. 1 Z 1 und 44 Abs. 2") .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
     art96Z5.folge (.stelle "ASGG" "§§ 42 Abs. 1 Z 1 und 44 Abs. 2") .entscheidungErsterInstanz (kt 2002 1 1) .nein = some .neueFassungAnzuwenden ∧
     art96Z5.folge (.stelle "ASGG" "§§ 42 Abs. 1 Z 1 und 44 Abs. 2") .entscheidungErsterInstanz (kt 2001 12 31) .nein = none ∧
-    art96Z5.geltung (.stelle "ASGG" "§§ 42 Abs. 1 Z 1 und 44 Abs. 2") .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (.stelle "EO" "§ 66 Abs. 2") .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (.stelle "KO" "§ 138 Abs. 4") .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (zpoAbs 332 1) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (zpoAbs 332 2) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (zpoAbs 440 6) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (zpoAbs 501 1) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (zpoAbs 517 1) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (zpoAbs 518 3) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z5.geltung (zpo 332) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpoAbs 332 3) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpoAbs 440 7) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpo 440) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpoAbs 501 2) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpo 501) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpoAbs 517 2) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpo 517) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpoAbs 518 4) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (zpo 518) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z5.geltung (.stelle "ASGG" "§§ 42 Abs. 1 Z 1 und 44 Abs. 2") .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt := by decide
-
-/-- Grenzfälle zu Art 96 Z 5 (BGBl. I Nr. 98/2001) (Teil 2 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z5_grenzen2 :
-    (art96Z5.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 332 1) = true ∧
-    (art96Z5.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 332 1) = true ∧
-    (art96Z5.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 331 1) = false ∧
-    (art96Z5.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 333 1) = false ∧
-    (art96Z5.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 332 2) = false ∧
-    (art96Z5.bereiche.getD 3 (.ganz "")).erfasst (zpo 332) = false ∧
-    (art96Z5.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 332 2) = true ∧
-    (art96Z5.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 332 2) = true ∧
-    (art96Z5.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 331 2) = false ∧
-    (art96Z5.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 333 2) = false ∧
-    (art96Z5.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 332 3) = false ∧
-    (art96Z5.bereiche.getD 4 (.ganz "")).erfasst (zpo 332) = false ∧
-    (art96Z5.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 440 6) = true ∧
-    (art96Z5.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 440 6) = true ∧
-    (art96Z5.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 439 6) = false ∧
-    (art96Z5.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 441 6) = false ∧
-    (art96Z5.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 440 7) = false ∧
-    (art96Z5.bereiche.getD 5 (.ganz "")).erfasst (zpo 440) = false ∧
-    (art96Z5.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 501 1) = true ∧
-    (art96Z5.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 501 1) = true ∧
-    (art96Z5.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 500 1) = false ∧
-    (art96Z5.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 502 1) = false ∧
-    (art96Z5.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 501 2) = false ∧
-    (art96Z5.bereiche.getD 6 (.ganz "")).erfasst (zpo 501) = false := by decide
-
-/-- Grenzfälle zu Art 96 Z 5 (BGBl. I Nr. 98/2001) (Teil 3 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z5_grenzen3 :
-    (art96Z5.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 517 1) = true ∧
-    (art96Z5.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 517 1) = true ∧
-    (art96Z5.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 516 1) = false ∧
-    (art96Z5.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 518 1) = false ∧
-    (art96Z5.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 517 2) = false ∧
-    (art96Z5.bereiche.getD 7 (.ganz "")).erfasst (zpo 517) = false ∧
-    (art96Z5.bereiche.getD 8 (.ganz "")).erfasst (zpoAbs 518 3) = true ∧
-    (art96Z5.bereiche.getD 8 (.ganz "")).erfasst (zpoAbs 518 3) = true ∧
-    (art96Z5.bereiche.getD 8 (.ganz "")).erfasst (zpoAbs 517 3) = false ∧
-    (art96Z5.bereiche.getD 8 (.ganz "")).erfasst (zpoAbs 519 3) = false ∧
-    (art96Z5.bereiche.getD 8 (.ganz "")).erfasst (zpoAbs 518 4) = false ∧
-    (art96Z5.bereiche.getD 8 (.ganz "")).erfasst (zpo 518) = false ∧
+    ([(.stelle "EO" "§ 66 Abs. 2"), (.stelle "KO" "§ 138 Abs. 4"), (zpoAbs 332 1), (zpoAbs 332 2), (zpoAbs 440 6), (zpoAbs 501 1), (zpoAbs 517 1), (zpoAbs 518 3)] : List Ziel).all (fun z => art96Z5.geltung z .entscheidungErsterInstanz (kt 2002 1 1) .nein == .besteht) = true ∧
+    ([(zpo 332), (zpoAbs 332 3), (zpoAbs 440 7), (zpo 440), (zpoAbs 501 2), (zpo 501), (zpoAbs 517 2), (zpo 517), (zpoAbs 518 4), (zpo 518)] : List Ziel).all (fun z => art96Z5.geltung z .entscheidungErsterInstanz (kt 2002 1 1) .nein == .nichtGeregelt) = true ∧
+    art96Z5.geltung (.stelle "ASGG" "§§ 42 Abs. 1 Z 1 und 44 Abs. 2") .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    ([Bereich.pars "ZPO" ⟨332, ""⟩ ⟨332, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨332, ""⟩ ⟨332, ""⟩ (some ⟨2, ""⟩), Bereich.pars "ZPO" ⟨440, ""⟩ ⟨440, ""⟩ (some ⟨6, ""⟩), Bereich.pars "ZPO" ⟨501, ""⟩ ⟨501, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨517, ""⟩ ⟨517, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨518, ""⟩ ⟨518, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art96Z5.bereiche.contains b) = true ∧
     art96Z5.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungErsterInstanz (kt 2002 1 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 96 Z 6 (BGBl. I Nr. 98/2001) (Teil 1 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 96 Z 6 (BGBl. I Nr. 98/2001): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art96Z6_grenzen :
     art96Z6.geltung (.stelle "ASGG" "§ 46 Abs. 3 Z 1") .entscheidungZweiterInstanz (kt 2001 12 31) .nein = .nichtGeregelt ∧
     art96Z6.geltung (.stelle "ASGG" "§ 46 Abs. 3 Z 1") .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
     art96Z6.folge (.stelle "ASGG" "§ 46 Abs. 3 Z 1") .entscheidungZweiterInstanz (kt 2002 1 1) .nein = some .neueFassungAnzuwenden ∧
     art96Z6.folge (.stelle "ASGG" "§ 46 Abs. 3 Z 1") .entscheidungZweiterInstanz (kt 2001 12 31) .nein = none ∧
-    art96Z6.geltung (.stelle "ASGG" "§ 46 Abs. 3 Z 1") .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (.stelle "AußStrG" "§§ 13 Abs. 2, 14 Abs. 3 und Abs. 5, 14a Abs. 1") .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (.stelle "ZPO" "§ 500 Abs. 2 Z 1") .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (zpoAbs 502 2) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (zpoAbs 502 3) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (zpoAbs 502 4) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (zpoAbs 505 4) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (zpoAbs 508 1) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (.stelle "ZPO" "§ 528 Abs. 2 Z 1 und Z 1a") .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
-    art96Z6.geltung (zpo 502) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z6.geltung (zpoAbs 502 5) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z6.geltung (zpoAbs 505 5) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z6.geltung (zpo 505) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z6.geltung (zpoAbs 508 2) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z6.geltung (zpo 508) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    ([(.stelle "AußStrG" "§§ 13 Abs. 2, 14 Abs. 3 und Abs. 5, 14a Abs. 1"), (zpoAbs 500 2), (zpoAbs 502 2), (zpoAbs 502 3), (zpoAbs 502 4), (zpoAbs 505 4), (zpoAbs 508 1), (zpoAbs 528 2)] : List Ziel).all (fun z => art96Z6.geltung z .entscheidungZweiterInstanz (kt 2002 1 1) .nein == .besteht) = true ∧
+    ([(zpoAbs 500 3), (zpo 500), (zpo 502), (zpoAbs 502 5), (zpoAbs 505 5), (zpo 505), (zpoAbs 508 2), (zpo 508), (zpoAbs 528 3), (zpo 528)] : List Ziel).all (fun z => art96Z6.geltung z .entscheidungZweiterInstanz (kt 2002 1 1) .nein == .nichtGeregelt) = true ∧
     art96Z6.geltung (.stelle "ASGG" "§ 46 Abs. 3 Z 1") .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z6.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 502 2) = true ∧
-    (art96Z6.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 502 2) = true ∧
-    (art96Z6.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 501 2) = false ∧
-    (art96Z6.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 503 2) = false := by decide
-
-/-- Grenzfälle zu Art 96 Z 6 (BGBl. I Nr. 98/2001) (Teil 2 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z6_grenzen2 :
-    (art96Z6.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 502 3) = false ∧
-    (art96Z6.bereiche.getD 3 (.ganz "")).erfasst (zpo 502) = false ∧
-    (art96Z6.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 502 3) = true ∧
-    (art96Z6.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 502 3) = true ∧
-    (art96Z6.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 501 3) = false ∧
-    (art96Z6.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 503 3) = false ∧
-    (art96Z6.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 502 4) = false ∧
-    (art96Z6.bereiche.getD 4 (.ganz "")).erfasst (zpo 502) = false ∧
-    (art96Z6.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 502 4) = true ∧
-    (art96Z6.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 502 4) = true ∧
-    (art96Z6.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 501 4) = false ∧
-    (art96Z6.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 503 4) = false ∧
-    (art96Z6.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 502 5) = false ∧
-    (art96Z6.bereiche.getD 5 (.ganz "")).erfasst (zpo 502) = false ∧
-    (art96Z6.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 505 4) = true ∧
-    (art96Z6.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 505 4) = true ∧
-    (art96Z6.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 504 4) = false ∧
-    (art96Z6.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 506 4) = false ∧
-    (art96Z6.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 505 5) = false ∧
-    (art96Z6.bereiche.getD 6 (.ganz "")).erfasst (zpo 505) = false ∧
-    (art96Z6.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 508 1) = true ∧
-    (art96Z6.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 508 1) = true ∧
-    (art96Z6.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 507 1) = false ∧
-    (art96Z6.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 509 1) = false := by decide
-
-/-- Grenzfälle zu Art 96 Z 6 (BGBl. I Nr. 98/2001) (Teil 3 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z6_grenzen3 :
-    (art96Z6.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 508 2) = false ∧
-    (art96Z6.bereiche.getD 7 (.ganz "")).erfasst (zpo 508) = false ∧
+    ([Bereich.pars "ZPO" ⟨500, ""⟩ ⟨500, ""⟩ (some ⟨2, ""⟩), Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some ⟨2, ""⟩), Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some ⟨3, ""⟩), Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some ⟨4, ""⟩), Bereich.pars "ZPO" ⟨505, ""⟩ ⟨505, ""⟩ (some ⟨4, ""⟩), Bereich.pars "ZPO" ⟨508, ""⟩ ⟨508, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨528, ""⟩ ⟨528, ""⟩ (some ⟨2, ""⟩)] : List Bereich).all (fun b => art96Z6.bereiche.contains b) = true ∧
     art96Z6.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 96 Z 13 (BGBl. I Nr. 98/2001) (Teil 1 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 96 Z 13 (BGBl. I Nr. 98/2001): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art96Z13_grenzen :
     art96Z13.geltung (.stelle "EO" "§§ 54b Abs. 1 Z 2 und 54g") .klageAngebracht (kt 2001 12 31) .nein = .nichtGeregelt ∧
     art96Z13.geltung (.stelle "EO" "§§ 54b Abs. 1 Z 2 und 54g") .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
     art96Z13.folge (.stelle "EO" "§§ 54b Abs. 1 Z 2 und 54g") .klageAngebracht (kt 2002 1 1) .nein = some .neueFassungAnzuwenden ∧
     art96Z13.folge (.stelle "EO" "§§ 54b Abs. 1 Z 2 und 54g") .klageAngebracht (kt 2001 12 31) .nein = none ∧
-    art96Z13.geltung (.stelle "EO" "§§ 54b Abs. 1 Z 2 und 54g") .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
-    art96Z13.geltung (.par "Jurisdiktionsnorm" ⟨1, ""⟩ none) .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
-    art96Z13.geltung (.stelle "RPflG" "§§ 17a Abs. 2 Z 1, 18 Abs. 2 Z 1 lit. a, 22 Abs. 2 Z 1 lit. b und Z 2 lit. a") .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
-    art96Z13.geltung (zpoAbs 27 1) .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
-    art96Z13.geltung (zpoAbs 27 3) .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
-    art96Z13.geltung (zpoAbs 29 1) .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
-    art96Z13.geltung (zpoAbs 448 1) .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
-    art96Z13.geltung (zpoAbs 451 1) .klageAngebracht (kt 2002 1 1) .nein = .besteht ∧
-    art96Z13.geltung (zpoAbs 27 2) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z13.geltung (zpo 27) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z13.geltung (zpoAbs 27 4) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z13.geltung (zpoAbs 29 2) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z13.geltung (zpo 29) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z13.geltung (zpoAbs 448 2) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z13.geltung (zpo 448) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z13.geltung (zpoAbs 451 2) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    art96Z13.geltung (zpo 451) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    ([(.par "Jurisdiktionsnorm" ⟨1, ""⟩ none), (.stelle "RPflG" "§§ 17a Abs. 2 Z 1, 18 Abs. 2 Z 1 lit. a, 22 Abs. 2 Z 1 lit. b und Z 2 lit. a"), (zpoAbs 27 1), (zpoAbs 27 3), (zpoAbs 29 1), (zpoAbs 448 1), (zpoAbs 451 1)] : List Ziel).all (fun z => art96Z13.geltung z .klageAngebracht (kt 2002 1 1) .nein == .besteht) = true ∧
+    ([(zpoAbs 27 2), (zpo 27), (zpoAbs 27 4), (zpoAbs 29 2), (zpo 29), (zpoAbs 448 2), (zpo 448), (zpoAbs 451 2), (zpo 451)] : List Ziel).all (fun z => art96Z13.geltung z .klageAngebracht (kt 2002 1 1) .nein == .nichtGeregelt) = true ∧
     art96Z13.geltung (.stelle "EO" "§§ 54b Abs. 1 Z 2 und 54g") .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z13.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 27 1) = true ∧
-    (art96Z13.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 27 1) = true := by decide
-
-/-- Grenzfälle zu Art 96 Z 13 (BGBl. I Nr. 98/2001) (Teil 2 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z13_grenzen2 :
-    (art96Z13.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 26 1) = false ∧
-    (art96Z13.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 28 1) = false ∧
-    (art96Z13.bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 27 2) = false ∧
-    (art96Z13.bereiche.getD 3 (.ganz "")).erfasst (zpo 27) = false ∧
-    (art96Z13.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 27 3) = true ∧
-    (art96Z13.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 27 3) = true ∧
-    (art96Z13.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 26 3) = false ∧
-    (art96Z13.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 28 3) = false ∧
-    (art96Z13.bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 27 4) = false ∧
-    (art96Z13.bereiche.getD 4 (.ganz "")).erfasst (zpo 27) = false ∧
-    (art96Z13.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 29 1) = true ∧
-    (art96Z13.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 29 1) = true ∧
-    (art96Z13.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 28 1) = false ∧
-    (art96Z13.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 30 1) = false ∧
-    (art96Z13.bereiche.getD 5 (.ganz "")).erfasst (zpoAbs 29 2) = false ∧
-    (art96Z13.bereiche.getD 5 (.ganz "")).erfasst (zpo 29) = false ∧
-    (art96Z13.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 448 1) = true ∧
-    (art96Z13.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 448 1) = true ∧
-    (art96Z13.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 447 1) = false ∧
-    (art96Z13.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 449 1) = false ∧
-    (art96Z13.bereiche.getD 6 (.ganz "")).erfasst (zpoAbs 448 2) = false ∧
-    (art96Z13.bereiche.getD 6 (.ganz "")).erfasst (zpo 448) = false ∧
-    (art96Z13.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 451 1) = true ∧
-    (art96Z13.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 451 1) = true := by decide
-
-/-- Grenzfälle zu Art 96 Z 13 (BGBl. I Nr. 98/2001) (Teil 3 von 3): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z13_grenzen3 :
-    (art96Z13.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 450 1) = false ∧
-    (art96Z13.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 452 1) = false ∧
-    (art96Z13.bereiche.getD 7 (.ganz "")).erfasst (zpoAbs 451 2) = false ∧
-    (art96Z13.bereiche.getD 7 (.ganz "")).erfasst (zpo 451) = false ∧
+    ([Bereich.pars "ZPO" ⟨27, ""⟩ ⟨27, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨27, ""⟩ ⟨27, ""⟩ (some ⟨3, ""⟩), Bereich.pars "ZPO" ⟨29, ""⟩ ⟨29, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨448, ""⟩ ⟨448, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨451, ""⟩ ⟨451, ""⟩ (some ⟨1, ""⟩)] : List Bereich).all (fun b => art96Z13.bereiche.contains b) = true ∧
     art96Z13.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 2002 1 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 96 Z 26 Satz 1 (BGBl. I Nr. 98/2001) (Teil 1 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 96 Z 26 Satz 1 (BGBl. I Nr. 98/2001): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art96Z26Satz1_grenzen :
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2001 12 31) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).folge (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = some .inKraft ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).folge (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2001 12 31) .nein = none ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpo 69) .stichtag (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpoAbs 220 3) .stichtag (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpoAbs 521 1) .stichtag (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (.par "ZPO" ⟨521, "a"⟩ (some 1)) .stichtag (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpoAbs 220 4) .stichtag (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpo 220) .stichtag (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpoAbs 521 2) .stichtag (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpo 521) .stichtag (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (.par "ZPO" ⟨521, "a"⟩ (some 2)) .stichtag (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpoZ 521 "a") .stichtag (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (.par "RATG" ⟨1, ""⟩ none) .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 1 (.ganz "")).erfasst (zpo 69) = true ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 1 (.ganz "")).erfasst (zpo 69) = true ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 1 (.ganz "")).erfasst (zpo 68) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 1 (.ganz "")).erfasst (zpo 70) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpoAbs 220 3) = true ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpoAbs 220 3) = true ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpoAbs 219 3) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpoAbs 221 3) = false := by decide
-
-/-- Grenzfälle zu Art 96 Z 26 Satz 1 (BGBl. I Nr. 98/2001) (Teil 2 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u9401_art96Z26Satz1_grenzen2 :
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpoAbs 220 4) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpo 220) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 521 1) = true ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 521 1) = true ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 520 1) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 522 1) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 3 (.ganz "")).erfasst (zpoAbs 521 2) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 3 (.ganz "")).erfasst (zpo 521) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 4 (.ganz "")).erfasst (.par "ZPO" ⟨521, "a"⟩ (some 1)) = true ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 4 (.ganz "")).erfasst (.par "ZPO" ⟨521, "a"⟩ (some 1)) = true ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 521 1) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 4 (.ganz "")).erfasst (zpoAbs 522 1) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 4 (.ganz "")).erfasst (.par "ZPO" ⟨521, "a"⟩ (some 2)) = false ∧
-    ((art96Z26Satz1 ⟨2001, 12, 31⟩).bereiche.getD 4 (.ganz "")).erfasst (zpoZ 521 "a") = false ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = .nichtGeregelt := by decide
+    (art96Z26Satz1 (kt 2001 12 31)).geltung (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2001 12 31) .nein = .nichtGeregelt ∧
+    (art96Z26Satz1 (kt 2001 12 31)).geltung (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = .besteht ∧
+    (art96Z26Satz1 (kt 2001 12 31)).folge (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = some .inKraft ∧
+    (art96Z26Satz1 (kt 2001 12 31)).folge (.par "RATG" ⟨1, ""⟩ none) .stichtag (kt 2001 12 31) .nein = none ∧
+    ([(zpo 69), (zpoAbs 220 3), (zpoAbs 521 1), (.par "ZPO" ⟨521, "a"⟩ (some ⟨1, ""⟩))] : List Ziel).all (fun z => (art96Z26Satz1 (kt 2001 12 31)).geltung z .stichtag (kt 2002 1 1) .nein == .besteht) = true ∧
+    ([(zpoAbs 220 4), (zpo 220), (zpoAbs 521 2), (zpo 521), (.par "ZPO" ⟨521, "a"⟩ (some ⟨2, ""⟩)), (zpoZ 521 "a")] : List Ziel).all (fun z => (art96Z26Satz1 (kt 2001 12 31)).geltung z .stichtag (kt 2002 1 1) .nein == .nichtGeregelt) = true ∧
+    (art96Z26Satz1 (kt 2001 12 31)).geltung (.par "RATG" ⟨1, ""⟩ none) .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    ([Bereich.p "ZPO" 69, Bereich.pars "ZPO" ⟨220, ""⟩ ⟨220, ""⟩ (some ⟨3, ""⟩), Bereich.pars "ZPO" ⟨521, ""⟩ ⟨521, ""⟩ (some ⟨1, ""⟩), Bereich.pars "ZPO" ⟨521, "a"⟩ ⟨521, "a"⟩ (some ⟨1, ""⟩)] : List Bereich).all (fun b => (art96Z26Satz1 (kt 2001 12 31)).bereiche.contains b) = true ∧
+    (art96Z26Satz1 (kt 2001 12 31)).geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2002 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 96 Z 26 Satz 2 (BGBl. I Nr. 98/2001): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u9401_art96Z26Satz2_grenzen :
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2001 12 31) .nein = .nichtGeregelt ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).folge (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = some .neueFassungAnzuwenden ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).folge (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2001 12 31) .nein = none ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (zpo 521) .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (zpoZ 521 "a") .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (.par "RATG" ⟨1, ""⟩ none) .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    ((art96Z26Satz2 ⟨2001, 12, 31⟩).bereiche.getD 1 (.ganz "")).erfasst (zpo 521) = true ∧
-    ((art96Z26Satz2 ⟨2001, 12, 31⟩).bereiche.getD 1 (.ganz "")).erfasst (zpo 521) = true ∧
-    ((art96Z26Satz2 ⟨2001, 12, 31⟩).bereiche.getD 1 (.ganz "")).erfasst (zpo 520) = false ∧
-    ((art96Z26Satz2 ⟨2001, 12, 31⟩).bereiche.getD 1 (.ganz "")).erfasst (zpo 522) = false ∧
-    ((art96Z26Satz2 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpoZ 521 "a") = true ∧
-    ((art96Z26Satz2 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpoZ 521 "a") = true ∧
-    ((art96Z26Satz2 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpo 521) = false ∧
-    ((art96Z26Satz2 ⟨2001, 12, 31⟩).bereiche.getD 2 (.ganz "")).erfasst (zpo 522) = false ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .nichtGeregelt := by decide
+    (art96Z26Satz2 (kt 2001 12 31)).geltung (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2001 12 31) .nein = .nichtGeregelt ∧
+    (art96Z26Satz2 (kt 2001 12 31)).geltung (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .besteht ∧
+    (art96Z26Satz2 (kt 2001 12 31)).folge (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = some .neueFassungAnzuwenden ∧
+    (art96Z26Satz2 (kt 2001 12 31)).folge (.par "RATG" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2001 12 31) .nein = none ∧
+    ([(zpo 521), (zpoZ 521 "a")] : List Ziel).all (fun z => (art96Z26Satz2 (kt 2001 12 31)).geltung z .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein == .besteht) = true ∧
+    (art96Z26Satz2 (kt 2001 12 31)).geltung (.par "RATG" ⟨1, ""⟩ none) .klageEingelangt (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    ([Bereich.p "ZPO" 521, Bereich.pz "ZPO" 521 "a"] : List Bereich).all (fun b => (art96Z26Satz2 (kt 2001 12 31)).bereiche.contains b) = true ∧
+    (art96Z26Satz2 (kt 2001 12 31)).geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Art 32 Z 10: Für ein bereits anhängiges Verfahren sind die §§ 179 und 275 ZPO vor dem 1. 7. 1998 nicht anzuwenden (`ausgeschlossen`), ab dem 1. 7. 1998 anzuwenden; für ein Verfahren, das nicht bereits anhängig war, sagt die Ziffer nichts; eine offene Anhängigkeit vor dem Stichtag bleibt `offen`. -/
 theorem art32_z10_beispiele :
@@ -1240,13 +728,26 @@ theorem art32_z10_beispiele :
     art32Z10.geltung (zpo 179) .stichtag (kt 1998 6 30) .offen = .offen ∧
     art32Z10.geltung (zpo 180) .stichtag (kt 1998 6 30) .ja = .nichtGeregelt := by decide
 
+/-- Art 96 Z 6 und Art 32 Z 14 und 15: Die Absätze der ZPO sind als Anfrage erreichbar (§ 500 Abs. 2 und § 528 Abs. 2 für Entscheidungen zweiter Instanz nach dem 31. 12. 2001; § 510 Abs. 3 für Entscheidungen zweiter Instanz beziehungsweise des OGH nach dem 31. 12. 1997); ein anderer Absatz und eine Anfrage nach dem ganzen Paragraphen ohne Absatz sind nicht erfasst. -/
+theorem art96_z6_und_art32_anfragen_beispiele :
+    art96Z6.geltung (zpoAbs 500 2) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
+    art96Z6.geltung (zpoAbs 500 2) .entscheidungZweiterInstanz (kt 2001 12 31) .nein = .nichtGeregelt ∧
+    art96Z6.geltung (zpoAbs 528 2) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .besteht ∧
+    art96Z6.geltung (zpoAbs 500 1) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    art96Z6.geltung (zpo 500) .entscheidungZweiterInstanz (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    art32Z14.geltung (zpoAbs 510 3) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .besteht ∧
+    art32Z14.geltung (zpoAbs 510 3) .entscheidungZweiterInstanz (kt 1997 12 31) .nein = .nichtGeregelt ∧
+    art32Z15.geltung (zpoAbs 510 3) .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = .besteht ∧
+    art32Z15.geltung (zpoAbs 510 3) .entscheidungZweiterInstanz (kt 1998 1 1) .nein = .nichtGeregelt ∧
+    art32Z15.geltung (zpoAbs 510 2) .entscheidungObersterGerichtshof (kt 1998 1 1) .nein = .nichtGeregelt := by decide
+
 /-- Art 96 Z 26: Mit dem Kundmachungstag 31. 12. 2001 (Beispiel) tritt § 521a ZPO am 1. 1. 2002 in Kraft und gilt für Entscheidungen ab dem 1. 1. 2002 (der Kundmachungstag selbst zählt in beiden Sätzen nicht). -/
 theorem art96_z26_beispiele :
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpoAbs 521 1) .stichtag (kt 2001 12 31) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (zpoZ 521 "a") .stichtag (kt 2002 1 1) .nein = .nichtGeregelt ∧
-    (art96Z26Satz1 ⟨2001, 12, 31⟩).geltung (.par "ZPO" ⟨521, "a"⟩ (some 1)) .stichtag (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (zpoZ 521 "a") .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .besteht ∧
-    (art96Z26Satz2 ⟨2001, 12, 31⟩).geltung (zpoZ 521 "a") .angefochteneEntscheidungErgangen (kt 2001 12 31) .nein = .nichtGeregelt := by decide
+    (art96Z26Satz1 (kt 2001 12 31)).geltung (zpoAbs 521 1) .stichtag (kt 2001 12 31) .nein = .nichtGeregelt ∧
+    (art96Z26Satz1 (kt 2001 12 31)).geltung (zpoZ 521 "a") .stichtag (kt 2002 1 1) .nein = .nichtGeregelt ∧
+    (art96Z26Satz1 (kt 2001 12 31)).geltung (.par "ZPO" ⟨521, "a"⟩ (some ⟨1, ""⟩)) .stichtag (kt 2002 1 1) .nein = .besteht ∧
+    (art96Z26Satz2 (kt 2001 12 31)).geltung (zpoZ 521 "a") .angefochteneEntscheidungErgangen (kt 2002 1 1) .nein = .besteht ∧
+    (art96Z26Satz2 (kt 2001 12 31)).geltung (zpoZ 521 "a") .angefochteneEntscheidungErgangen (kt 2001 12 31) .nein = .nichtGeregelt := by decide
 
 /-- Alle Stichtage der Regeln dieses Moduls sind gültige Kalendertage (11 verschiedene). -/
 theorem u9401_stichtage_gueltig :

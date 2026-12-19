@@ -9,7 +9,7 @@ Die Übergangsartikel der Änderungsgesetze haben fast immer dieselbe Form: ‚d
 
 ## Aufbau
 
-* **Ereignis:** woran der Text anknüpft (Klage bei Gericht eingelangt, Entscheidung erster Instanz, Antrag gestellt, Schluss der mündlichen Verhandlung erster Instanz …). Die Wörter ‚angebracht‘, ‚eingebracht‘ und ‚eingelangt‘ des Textes sind getrennte Ereignisse, weil der Text sie trennt.
+* **Ereignis:** woran der Text anknüpft (Klage bei Gericht eingelangt, Entscheidung erster Instanz, Antrag gestellt, Schluss der mündlichen Verhandlung erster Instanz …). Die Wörter ‚angebracht‘, ‚eingebracht‘ und ‚eingelangt‘ des Textes sind getrennte Ereignisse (`klageAngebracht`, `klageEingebracht`, `klageEingelangt`), weil der Text sie trennt. Wo der Text ‚die Klage oder der (verfahrenseinleitende) Antrag‘ sagt, ist das ein Ereignis: der Antrag ist der Klage gleichgestellt, und das Modell unterscheidet beide nicht (es gibt für den Antrag nur dort ein eigenes Ereignis, wo der Text allein vom Antrag spricht).
 * **Fenster:** ‚nach dem 31. Dezember 2013‘ (`nachDem`: der Stichtag zählt nicht), ‚mit 1. Jänner 2014‘ oder ‚ab‘ (`amOderNach`: der Stichtag zählt), ‚vor dem 1. Juli 2006‘ (`vorDem`: der Stichtag zählt nicht).
 * **Regelart:** `anordnung` (im Fenster besteht die Rechtsfolge, sonst ‚nicht geregelt‘: kein Umkehrschluss), `erstAb` (‚erst ab‘: davor ist die Anwendung ausgeschlossen) und `notwendig` (‚dürfen frühestens‘, ‚nur anzuwenden, wenn …‘: ohne die Bedingung ausgeschlossen, mit ihr folgt allein nichts).
 * **Zusatz:** die Regel verlangt außerdem einen Umstand (`voraussetzung`, eine Wertung), oder sie steht unter dem Vorbehalt ‚soweit nicht anderes bestimmt ist‘ (`vorbehalt`; die Wertung sagt, ob anderes bestimmt ist).
@@ -19,12 +19,14 @@ Die Übergangsartikel der Änderungsgesetze haben fast immer dieselbe Form: ‚d
 
 * Die Daten sind gregorianische Kalendertage. Eingaben sind `KalenderTag` (ein `Datum` mit `Datum.gueltig`): ein unmögliches Datum wie der 31. Februar lässt sich nicht eingeben. Die Stichtage der Regeln sind Daten der Module; ob sie gültig sind, beweist je Modul ein Satz.
 * Kodierung: die Rechtsfolge der Regel tritt ein = `besteht`; die Regel sagt nichts = ‚nicht geregelt‘; ‚nur‘ und ‚frühestens‘ sind notwendige Bedingungen = `ausgeschlossen`, wenn sie fehlen.
-* Eine Regel gilt für den genannten Bereich und das genannte Ereignis; für andere Bestimmungen oder ein anderes Ereignis sagt sie nichts. Eine Absatzangabe der Regel (‚§ 225 Abs. 2‘) deckt nur Anfragen mit diesem Absatz, eine Regel ohne Absatzangabe deckt jeden Absatz; eine Anfrage ohne Absatz ist von einer Regel mit Absatzangabe nicht erfasst.
-* Nicht modelliert: die Gliederung der Änderungsgesetze (Artikel und Ziffern der Änderungsgesetze, nur in den Doc-Kommentaren der Regeln), die Zeitpunkte unterhalb eines Kalendertags.
+* Eine Regel gilt für den genannten Bereich und das genannte Ereignis; für andere Bestimmungen oder ein anderes Ereignis sagt sie nichts. Eine Absatzangabe der Regel (‚§ 225 Abs. 2‘, ‚§ 54 Abs. 1a‘) deckt nur Anfragen mit diesem Absatz, eine Regel ohne Absatzangabe deckt jeden Absatz; eine Anfrage ohne Absatz ist von einer Regel mit Absatzangabe nicht erfasst. **Grenze:** Das heißt nicht, dass keine Regel einen Absatz des Paragraphen nennt: Die Antwort ‚nicht geregelt‘ auf `zpo 500` schließt eine Regel für ‚§ 500 Abs. 2‘ nicht aus; wer wissen will, ob ein Paragraph berührt ist, fragt seine Absätze einzeln (`zpoAbs 500 2`).
+* Ziffern und Sätze unterhalb eines Absatzes (‚§ 500 Abs. 2 Z 1‘, ‚§ 510 Abs. 3 dritter Satz‘, ‚§ 64 Abs. 1 Z 5‘) sind nicht aufgelöst: die Regel deckt dann den ganzen Absatz (Obermenge; die Ziffer oder der Satz steht im Doc-Kommentar der Regel). Wo der Text eine Ziffer ausnimmt (‚§ 64 mit Ausnahme von Abs. 1 Z 5‘), nennt die Regel den ganzen Paragraphen, und die Ausnahme steht im Doc-Kommentar und in der Regel für die ausgenommene Ziffer. Ein Paragraph ohne Absätze (‚§ 460 Z 2‘) ist als Paragraph aufgelöst.
+* Die Gliederung der Änderungsgesetze (Artikel und Ziffern) ist, soweit der Text des Änderungsgesetzes selbst eindeutig sagt, welcher Paragraph der ZPO geändert wird, in Paragraphen der ZPO aufgelöst (so für die Änderungsgesetze von 1983, 1986 und 1991: Art. IV Z … BGBl. Nr. 135/1983, Art. II Z … BGBl. Nr. 71/1986, Art. XXXI BGBl. Nr. 628/1991); Artikel und Ziffern, die andere Gesetze ändern, stehen als Wortlaut der Angabe (`Bereich.stelle`). Die Zuordnung ist im Text der Änderungsgesetze selbst nachgelesen (Bundesgesetzblatt, PDF des RIS, abgerufen am 19. Dezember 2026), nicht in der geltenden Fassung der ZPO.
+* Nicht modelliert: die Zeitpunkte unterhalb eines Kalendertags.
 
 ## Mutationstest
 
-Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z18/`), Endstand: 98 Mutanten, 41 gültig, 41 getötet, 0 überlebt, 57 ungültig (Fehler in einer Definition; Ursache nicht einzeln untersucht, der Lauf warnt vor mehr ungültigen als gültigen Mutanten). Im ersten Lauf überlebten zehn: zwei an `Fenster.zwischen`, einer an `Par.le` (gleichwertig, der Code ist seither vereinfacht), sieben an `Bereich.erfasst`; dazu kamen die Sätze `bereich_arten_beispiele`, `fenster_zwischen_beispiele`, `ohne_stichtag_beispiele` und `bereich_kurzformen_beispiele`. Sätze ohne brechenden Werkzeug-Mutanten: `anordnung_nie_ausgeschlossen`, `ohne_zusatz_unerheblich` (Allaussagen über jede Regel; je ein Handmutant, der den Zweig ändert, bricht sie) und `unmoegliches_datum` (prüft `Datum.gueltig` aus `Grundlagen.Datum`, keine Definition dieses Moduls; ein Handmutant dort wurde nicht ausgeführt). Definitionen ohne gültigen Werkzeug-Mutanten (`KalenderTag`, `kt`, `Fenster.ohneStichtag`, `Bereich.p`, `Bereich.pz`, `Bereich.von`, `Regel.nennt`, `Regel.mitZusatz`, `zpo`, `zpoZ`): 14 Handmutanten, alle getötet (fünf davon erst nach den neuen Sätzen). `KalenderTag` und `kt` sind typgebunden, jede Änderung ist ein Typfehler. Handmutanten: Skript außerhalb des Repositorys (`~/scratch/z18/handmut.py`), ohne Protokoll im Repository.
+Lauf am 19. Dezember 2026 nach dem Review (`-j 2`, Verzeichnis `~/scratch/mut/z18b/`), Endstand: 97 Mutanten, 39 gültig, 39 getötet, 0 überlebt, 58 ungültig (Fehler in einer Definition). Ursache der ungültigen Mutanten: `tools/mutiere.py` setzt in jedem Feld `Option …` auf `some true`, `some false` oder `none` (Typfehler bei `Option Datum` und `Option Par`; 49 der 97 Mutanten sind solche Option-Mutanten) und ersetzt bei einem `match` das Muster durch ein anderes vorhandenes (redundante Alternative, ein Fehler); die Warnung des Werkzeugs vor mehr ungültigen als gültigen Mutanten trifft also den Aufbau der Definitionen, nicht den Lauf. Im ersten Lauf überlebten zehn: zwei an `Fenster.zwischen`, einer an `Par.le` (gleichwertig, der Code ist seither vereinfacht), sieben an `Bereich.erfasst`; dazu kamen die Sätze `bereich_arten_beispiele`, `fenster_zwischen_beispiele`, `ohne_stichtag_beispiele` und `bereich_kurzformen_beispiele`; für die Absatzangaben mit Buchstabenzusatz (‚Abs. 1a‘) kam `bereich_absatz_beispiele` dazu. Sätze ohne brechenden Werkzeug-Mutanten: `anordnung_nie_ausgeschlossen`, `ohne_zusatz_unerheblich` (Allaussagen über jede Regel; je ein Handmutant, der den Zweig ändert, bricht sie) und `unmoegliches_datum` (prüft `Datum.gueltig` aus `Grundlagen.Datum`, keine Definition dieses Moduls; ein Handmutant dort wurde nicht ausgeführt). Definitionen ohne gültigen Werkzeug-Mutanten (`KalenderTag`, `kt`, `Fenster.ohneStichtag`, `Bereich.p`, `Bereich.pz`, `Bereich.pa`, `Bereich.paz`, `Bereich.von`, `Regel.nennt`, `Regel.mitZusatz`, `zpo`, `zpoZ`, `zpoAbs`, `zpoAbsZ`): 17 Handmutanten, alle getötet. `KalenderTag` und `kt` sind typgebunden, jede Änderung ist ein Typfehler. Handmutanten: Skript außerhalb des Repositorys (`~/scratch/z18/handmut.py`), ohne Protokoll im Repository.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -84,7 +86,7 @@ def Fenster.ohneStichtag : Fenster := ⟨none, none, none⟩
 
 /-! ## Bestimmungen -/
 
-/-- Ein Paragraph mit Buchstabenzusatz (‚§ 453a‘: Nummer 453, Zusatz `"a"`; ohne Zusatz `""`); geordnet nach Nummer, dann Zusatz.
+/-- Ein Paragraph oder Absatz mit Buchstabenzusatz (‚§ 453a‘: Nummer 453, Zusatz `"a"`; ‚Abs. 1a‘: Nummer 1, Zusatz `"a"`; ohne Zusatz `""`); geordnet nach Nummer, dann Zusatz.
     * Keine Stelle des Gesetzes; Baustein. -/
 structure Par where
   /-- Die Paragraphennummer. -/
@@ -101,8 +103,8 @@ def Par.le (a b : Par) : Bool :=
 /-- Eine Bestimmung, nach der gefragt wird: ein Paragraph eines Gesetzes (mit Absatz oder ohne) oder eine Stelle, die sich nicht nach Paragraph auflösen lässt (Wortlaut der Angabe, etwa ‚§ 460 Z 2‘ oder ‚Tarifpost 6‘).
     * Keine Stelle des Gesetzes; Baustein. -/
 inductive Ziel where
-  /-- Ein Paragraph (mit Absatz, wenn nur dieser gemeint ist). -/
-  | par (gesetz : String) (p : Par) (absatz : Option Nat)
+  /-- Ein Paragraph (mit Absatz, wenn nur dieser gemeint ist; ein Absatz mit Buchstabenzusatz wie ‚Abs. 1a‘ ist ein `Par`). -/
+  | par (gesetz : String) (p : Par) (absatz : Option Par)
   /-- Eine Stelle, benannt nach dem Wortlaut der Angabe. -/
   | stelle (gesetz : String) (text : String)
   deriving DecidableEq, Repr
@@ -113,7 +115,7 @@ inductive Bereich where
   /-- Alles, was das Gesetz oder Änderungsgesetz `gesetz` betrifft. -/
   | ganz (gesetz : String)
   /-- Die Paragraphen von `von` bis `bis` einschließlich (bei einem Absatz: nur dieser). -/
-  | pars (gesetz : String) (von bis : Par) (absatz : Option Nat)
+  | pars (gesetz : String) (von bis : Par) (absatz : Option Par)
   /-- Eine Stelle nach dem Wortlaut der Angabe. -/
   | stelle (gesetz : String) (text : String)
   deriving DecidableEq, Repr
@@ -125,7 +127,10 @@ def Bereich.p (g : String) (nr : Nat) : Bereich := .pars g ⟨nr, ""⟩ ⟨nr, "
 def Bereich.pz (g : String) (nr : Nat) (z : String) : Bereich := .pars g ⟨nr, z⟩ ⟨nr, z⟩ none
 
 /-- Der Absatz `a` des Paragraphen `nr` (mit Buchstabenzusatz `z`). -/
-def Bereich.pa (g : String) (nr : Nat) (z : String) (a : Nat) : Bereich := .pars g ⟨nr, z⟩ ⟨nr, z⟩ (some a)
+def Bereich.pa (g : String) (nr : Nat) (z : String) (a : Nat) : Bereich := .pars g ⟨nr, z⟩ ⟨nr, z⟩ (some ⟨a, ""⟩)
+
+/-- Der Absatz `a` mit Buchstabenzusatz `az` (‚Abs. 1a‘) des Paragraphen `nr` (mit Buchstabenzusatz `z`). -/
+def Bereich.paz (g : String) (nr : Nat) (z : String) (a : Nat) (az : String) : Bereich := .pars g ⟨nr, z⟩ ⟨nr, z⟩ (some ⟨a, az⟩)
 
 /-- Die Paragraphen von `a` (mit Zusatz `az`) bis `b` (mit Zusatz `bz`) einschließlich.
     * Keine Stelle des Gesetzes; Baustein. -/
@@ -144,13 +149,14 @@ def Bereich.erfasst : Bereich → Ziel → Bool
 
 /-! ## Ereignisse, Rechtsfolgen, Regelart -/
 
-/-- Woran eine Übergangsregel anknüpft. Der Text unterscheidet ‚angebracht‘, ‚eingebracht‘ und ‚eingelangt‘; das Modell tut es auch.
+/-- Woran eine Übergangsregel anknüpft. Der Text unterscheidet ‚angebracht‘, ‚eingebracht‘ und ‚eingelangt‘; das Modell tut es auch. ‚Klage‘ steht auch für ‚verfahrenseinleitender Antrag‘ (so wo der Text beide im selben Satz nennt).
     * Keine Stelle des Gesetzes; Baustein. -/
 inductive Ereignis where
   /-- Kein Ereignis: der Tag, für den die Regel gefragt wird (‚tritt mit … in Kraft‘, ‚ab diesem Zeitpunkt‘). -/
   | stichtag
   | klageEingelangt
   | klageAngebracht
+  | klageEingebracht
   | antragEingebracht
   | antragAngebracht
   | antragEingelangt
@@ -310,7 +316,10 @@ def zpo (nr : Nat) : Ziel := .par "ZPO" ⟨nr, ""⟩ none
 def zpoZ (nr : Nat) (z : String) : Ziel := .par "ZPO" ⟨nr, z⟩ none
 
 /-- Der Absatz `a` des Paragraphen `nr` der ZPO als Anfrage. -/
-def zpoAbs (nr : Nat) (a : Nat) : Ziel := .par "ZPO" ⟨nr, ""⟩ (some a)
+def zpoAbs (nr : Nat) (a : Nat) : Ziel := .par "ZPO" ⟨nr, ""⟩ (some ⟨a, ""⟩)
+
+/-- Der Absatz `a` mit Buchstabenzusatz `az` (‚§ 54 Abs. 1a‘) des Paragraphen `nr` der ZPO als Anfrage. -/
+def zpoAbsZ (nr : Nat) (a : Nat) (az : String) : Ziel := .par "ZPO" ⟨nr, ""⟩ (some ⟨a, az⟩)
 
 /-! ## Sätze zum Baustein -/
 
@@ -329,13 +338,19 @@ theorem bereich_grenzen_beispiele :
     (Bereich.von "ZPO" 448 "a" 453 "a").erfasst (zpo 454) = false ∧
     (Bereich.von "ZPO" 448 "a" 453 "a").erfasst (.par "EO" ⟨450, ""⟩ none) = false := by decide
 
-/-- Eine Absatzangabe der Regel deckt nur Anfragen mit diesem Absatz; eine Angabe ohne Absatz deckt jeden Absatz; eine Anfrage ohne Absatz ist von einer Angabe mit Absatz nicht erfasst. -/
+/-- Eine Absatzangabe der Regel deckt nur Anfragen mit diesem Absatz (‚Abs. 1a‘ ist nicht ‚Abs. 1‘); eine Angabe ohne Absatz deckt jeden Absatz; eine Anfrage ohne Absatz ist von einer Angabe mit Absatz nicht erfasst. -/
 theorem bereich_absatz_beispiele :
     (Bereich.pa "ZPO" 225 "" 2).erfasst (zpoAbs 225 2) = true ∧
     (Bereich.pa "ZPO" 225 "" 2).erfasst (zpoAbs 225 1) = false ∧
     (Bereich.pa "ZPO" 225 "" 2).erfasst (zpo 225) = false ∧
     (Bereich.p "ZPO" 225).erfasst (zpoAbs 225 1) = true ∧
-    (Bereich.p "ZPO" 225).erfasst (zpo 225) = true := by decide
+    (Bereich.p "ZPO" 225).erfasst (zpo 225) = true ∧
+    (Bereich.paz "ZPO" 54 "" 1 "a").erfasst (zpoAbsZ 54 1 "a") = true ∧
+    (Bereich.paz "ZPO" 54 "" 1 "a").erfasst (zpoAbs 54 1) = false ∧
+    (Bereich.paz "ZPO" 54 "" 1 "a").erfasst (zpoAbs 54 2) = false ∧
+    (Bereich.paz "ZPO" 54 "" 1 "a").erfasst (zpo 54) = false ∧
+    (Bereich.pa "ZPO" 54 "" 1).erfasst (zpoAbsZ 54 1 "a") = false ∧
+    (Bereich.p "ZPO" 54).erfasst (zpoAbsZ 54 1 "a") = true := by decide
 
 /-- Die Arten von Angaben: Ein ganzes Gesetz (`ganz`) erfasst Paragraphen und Stellen dieses Gesetzes, nicht eines anderen; eine Stelle nach dem Wortlaut erfasst nur dieselbe Stelle desselben Gesetzes; Paragraphenbereiche und Stellen erfassen einander nicht. -/
 theorem bereich_arten_beispiele :

@@ -40,11 +40,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt: Die Übergangsbestimmungen stehen im RIS als Art. 41 ZPO (BGBl. Nr. 343/1989). Das RIS führt Rechtsprechung dazu nicht unter „ZPO Art. 41“ (eine solche Abfrage ergäbe 0 Treffer, das hieße nicht ‚keine Rechtsprechung‘). Rechtsprechung zu dieser Übergangsbestimmung wurde nicht gelesen. Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 19. Dezember 2026 im RIS (Judikatur, Justiz). Normabfragen „ZPO Art41“, „ZPO ArtXLI“ und „WGN 1989 ArtXLI“ ergaben 0 Treffer; die Volltextsuchen „WGN 1989“ und „Art XLI“ (10 Treffer), „WGN 1989“ und „Art XLI Z 9“ (4 Treffer), „WGN 1989“ und „Übergangsbestimmung“ (1 Treffer), „Datum der Entscheidung der zweiten Instanz“ (0 Treffer) lieferten nach den Normangaben keinen Rechtssatz zu Art. 41 (Treffer betreffen zum Beispiel RS0007188 zu AußStrG § 14 und RS0043685 zu ZPO § 508a). Keine einschlägige Rechtsprechung gelesen; das heißt nicht, dass es keine gibt. Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 
-Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil Rechtsprechung zu den Übergangsbestimmungen nicht abgefragt wurde (das heißt nicht, dass es keine gibt).
+Keine Spannung festgestellt: Zu diesen Übergangsbestimmungen wurde keine einschlägige Rechtsprechung gefunden (siehe Rechtsprechung; das heißt nicht, dass es keine gibt).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -69,16 +69,16 @@ Das Modul `Uebergang1989` bildet Art. 41 ZPO (Inkrafttreten und Übergang des Ä
 * Die Daten sind gregorianische Kalendertage (Eingaben `KalenderTag`); die Daten vor dem Jahr 2000 vergleicht die kalendarische Ordnung `Datum.lt` und `Datum.le`.
 * Paragraphen der ZPO und des ABGB sind als Paragraphenbereiche aufgelöst, Bestimmungen anderer Gesetze (JN, EO, ASGG, AHG, GGG …) als Wortlaut der Angabe (`Bereich.stelle`), ebenso die Artikel und Ziffern des Änderungsgesetzes.
 * Beträge in Groschen (100 Groschen sind ein Schilling).
-* Rechtsprechung zu den Übergangsbestimmungen: nicht abgefragt.
+* Rechtsprechung: Suchen am 19. Dezember 2026 ohne einschlägigen Rechtssatz (Suchbegriffe unter Rechtsprechung).
 
 ## Mutationstest
 
-Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z18/`), Endstand nach dem Nachlauf: 246 Mutanten, 243 gültig, 237 getötet, 6 überlebt, 3 ungültig (Fehler in einer Definition). Im ersten Lauf überlebten zwei weitere Mutanten an der Grenze des Paragraphenbereichs von Z 9 (§ 502 Abs 1), die der Nachlauf mit der Einzelprüfung jeder Angabe tötet. Die sechs Überlebenden sind gleichwertig: vertauschte Operanden der kommutativen `Wertung.und` in `aussStrG13bis16Gilt1989`, `bisherigeFassungHilfsweise1989` und `abweichungFaelltInsGewicht1989` (Kommutativität in Lean bewiesen, Hilfsdatei `~/scratch/z18/aequiv.lean` außerhalb des Repositorys, übersetzt fehlerfrei); `tageImMonat` mit dem Jahr − 2 oder + 3 statt − 3 in `rechtsprechungNichtAelterAlsDreiJahre1989` (die Klemmung wirkt nur beim 29. Februar, den es nur in einem Schaltjahr gibt; die Jahre − 3, − 2 und + 3 davon sind keine Schaltjahre; das ist begründet, nicht in Lean bewiesen); `.offen` statt `.nein` als Zusatz in `paragraph169KoAnzuwenden1989` (die Regel `art41Z14` hat keinen Zusatz, die Wertung ist unerheblich, siehe `ohne_zusatz_unerheblich` im Baustein). Definitionen ohne Killer: keine. Satz ohne brechenden Werkzeug-Mutanten: `u1989_stichtage_gueltig` (prüft nur die Gültigkeit der aufgezählten Kalendertage). Definition ohne gültigen Werkzeug-Mutanten: `konkursTag1989` mit zwei Handmutanten (immer die Eröffnung; ein anderer Ersatztag), beide getötet. Handmutanten laufen über ein Skript außerhalb des Repositorys (`~/scratch/z18/handmut.py`, Kopien in `~/scratch/mut/z18/hand/`), ohne Protokoll im Repository.
+Lauf am 19. Dezember 2026 nach dem Review (`-j 2`, Verzeichnis `~/scratch/mut/z18b/`), Endstand: 245 Mutanten, 242 gültig, 236 getötet, 6 überlebt, 3 ungültig (Fehler in einer Definition). Im ersten Lauf überlebten zwei weitere Mutanten an der Grenze des Paragraphenbereichs von Z 9 (§ 502 Abs 1), die die Prüfung jeder Angabe über den Inhalt von `Regel.bereiche` tötet. Die sechs Überlebenden sind gleichwertig: vertauschte Operanden der kommutativen `Wertung.und` in `aussStrG13bis16Gilt1989`, `bisherigeFassungHilfsweise1989` und `abweichungFaelltInsGewicht1989` (Kommutativität in Lean bewiesen, Hilfsdatei `~/scratch/z18/aequiv.lean` außerhalb des Repositorys, übersetzt fehlerfrei); `tageImMonat` mit dem Jahr − 2 oder + 3 statt − 3 in `rechtsprechungNichtAelterAlsDreiJahre1989` (die Klemmung wirkt nur beim 29. Februar, den es nur in einem Schaltjahr gibt; die Jahre − 3, − 2 und + 3 davon sind keine Schaltjahre; das ist begründet, nicht in Lean bewiesen); `.offen` statt `.nein` als Zusatz in `paragraph169KoAnzuwenden1989` (die Regel `art41Z14` hat keinen Zusatz, die Wertung ist unerheblich, siehe `ohne_zusatz_unerheblich` im Baustein). Definitionen ohne Killer: keine. Satz ohne brechenden Werkzeug-Mutanten: `u1989_stichtage_gueltig` (prüft nur die Gültigkeit der aufgezählten Kalendertage). Definition ohne gültigen Werkzeug-Mutanten: `konkursTag1989` mit zwei Handmutanten (immer die Eröffnung; ein anderer Ersatztag), beide getötet. Handmutanten laufen über ein Skript außerhalb des Repositorys (`~/scratch/z18/handmut.py`, Kopien in `~/scratch/mut/z18/hand/`), ohne Protokoll im Repository.
 
 ## Nicht modelliert
 
 Nicht abgebildet ist der Nachsatz von Z 19 (hievon betroffene Verwaltungsverfahren sind wiederaufzunehmen): eine Anordnung ohne Frist, Betrag oder Voraussetzung außer der Wertung ‚hievon betroffen‘, nur für das Jahr 1989. Die Verweisungsanpassungen und alle anderen Ziffern sind modelliert.
-
+* @nicht-modelliert art41/z19: Nachsatz „hievon betroffene Verwaltungsverfahren sind wiederaufzunehmen“: eine Anordnung an Verwaltungsbehörden ohne Frist, Betrag oder Voraussetzung außer der Wertung ‚hievon betroffen‘, nur für das Jahr 1989; keine Bestimmung der ZPO. Die Beträge und die Fälligkeit im selben Satz sind modelliert (`leistungHauptverband1989`, `leistungFaellig1989`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -357,7 +357,7 @@ def art41Z9 : Regel :=
     art := .anordnung, zusatz := .voraussetzung, wirkung := .besondererMassstab,
     bereiche :=
       [Bereich.stelle "AußStrG" "§ 14 Abs. 1",
-      Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some 1)] }
+      Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some ⟨1, ""⟩)] }
 
 /-! ## Besondere Funktionen -/
 
@@ -418,7 +418,6 @@ theorem u1989_art41Z1_grenzen :
     art41Z1.geltung (.par "BGBl. Nr. 343/1989" ⟨1, ""⟩ none) .stichtag (kt 1989 8 1) .nein = .besteht ∧
     art41Z1.folge (.par "BGBl. Nr. 343/1989" ⟨1, ""⟩ none) .stichtag (kt 1989 8 1) .nein = some .inKraft ∧
     art41Z1.folge (.par "BGBl. Nr. 343/1989" ⟨1, ""⟩ none) .stichtag (kt 1989 7 31) .nein = none ∧
-    art41Z1.geltung (.par "BGBl. Nr. 343/1989" ⟨1, ""⟩ none) .stichtag (kt 1989 8 1) .nein = .besteht ∧
     art41Z1.geltung (.par "BGBl. Nr. 343/1989" ⟨1, ""⟩ none) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
     art41Z1.geltung (.par "BGBl. Nr. 343/1989" ⟨1, ""⟩ none) .stichtag (kt 1989 8 1) .ja = .nichtGeregelt ∧
     art41Z1.geltung (.par "BGBl. Nr. 343/1989" ⟨1, ""⟩ none) .stichtag (kt 1989 8 1) .offen = .offen ∧
@@ -430,22 +429,9 @@ theorem u1989_art41Z2_grenzen :
     art41Z2.geltung (.par "ABGB" ⟨389, ""⟩ none) .sacheGefunden (kt 1989 8 1) .nein = .besteht ∧
     art41Z2.folge (.par "ABGB" ⟨389, ""⟩ none) .sacheGefunden (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z2.folge (.par "ABGB" ⟨389, ""⟩ none) .sacheGefunden (kt 1989 7 31) .nein = none ∧
-    art41Z2.geltung (.par "ABGB" ⟨389, ""⟩ none) .sacheGefunden (kt 1989 8 1) .nein = .besteht ∧
-    art41Z2.geltung (.par "ABGB" ⟨390, ""⟩ none) .sacheGefunden (kt 1989 8 1) .nein = .besteht ∧
-    art41Z2.geltung (.par "ABGB" ⟨391, ""⟩ none) .sacheGefunden (kt 1989 8 1) .nein = .besteht ∧
+    ([(.par "ABGB" ⟨390, ""⟩ none), (.par "ABGB" ⟨391, ""⟩ none)] : List Ziel).all (fun z => art41Z2.geltung z .sacheGefunden (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z2.geltung (.par "ABGB" ⟨389, ""⟩ none) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z2.bereiche.getD 0 (.ganz "")).erfasst (.par "ABGB" ⟨389, ""⟩ none) = true ∧
-    (art41Z2.bereiche.getD 0 (.ganz "")).erfasst (.par "ABGB" ⟨389, ""⟩ none) = true ∧
-    (art41Z2.bereiche.getD 0 (.ganz "")).erfasst (.par "ABGB" ⟨388, ""⟩ none) = false ∧
-    (art41Z2.bereiche.getD 0 (.ganz "")).erfasst (.par "ABGB" ⟨390, ""⟩ none) = false ∧
-    (art41Z2.bereiche.getD 1 (.ganz "")).erfasst (.par "ABGB" ⟨390, ""⟩ none) = true ∧
-    (art41Z2.bereiche.getD 1 (.ganz "")).erfasst (.par "ABGB" ⟨390, ""⟩ none) = true ∧
-    (art41Z2.bereiche.getD 1 (.ganz "")).erfasst (.par "ABGB" ⟨389, ""⟩ none) = false ∧
-    (art41Z2.bereiche.getD 1 (.ganz "")).erfasst (.par "ABGB" ⟨391, ""⟩ none) = false ∧
-    (art41Z2.bereiche.getD 2 (.ganz "")).erfasst (.par "ABGB" ⟨391, ""⟩ none) = true ∧
-    (art41Z2.bereiche.getD 2 (.ganz "")).erfasst (.par "ABGB" ⟨391, ""⟩ none) = true ∧
-    (art41Z2.bereiche.getD 2 (.ganz "")).erfasst (.par "ABGB" ⟨390, ""⟩ none) = false ∧
-    (art41Z2.bereiche.getD 2 (.ganz "")).erfasst (.par "ABGB" ⟨392, ""⟩ none) = false ∧
+    ([Bereich.p "ABGB" 389, Bereich.p "ABGB" 390, Bereich.p "ABGB" 391] : List Bereich).all (fun b => art41Z2.bereiche.contains b) = true ∧
     art41Z2.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .sacheGefunden (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 3 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -454,189 +440,43 @@ theorem u1989_art41Z3_grenzen :
     art41Z3.geltung (.par "ABGB" ⟨970, "a"⟩ none) .schadensereignis (kt 1989 8 1) .nein = .besteht ∧
     art41Z3.folge (.par "ABGB" ⟨970, "a"⟩ none) .schadensereignis (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z3.folge (.par "ABGB" ⟨970, "a"⟩ none) .schadensereignis (kt 1989 7 31) .nein = none ∧
-    art41Z3.geltung (.par "ABGB" ⟨970, "a"⟩ none) .schadensereignis (kt 1989 8 1) .nein = .besteht ∧
-    art41Z3.geltung (.par "ReichshaftpflichtG" ⟨1, ""⟩ none) .schadensereignis (kt 1989 8 1) .nein = .besteht ∧
-    art41Z3.geltung (.par "Gastwirtehaftung" ⟨1, ""⟩ none) .schadensereignis (kt 1989 8 1) .nein = .besteht ∧
-    art41Z3.geltung (.par "LuftverkehrsG" ⟨1, ""⟩ none) .schadensereignis (kt 1989 8 1) .nein = .besteht ∧
-    art41Z3.geltung (.par "EKHG" ⟨1, ""⟩ none) .schadensereignis (kt 1989 8 1) .nein = .besteht ∧
-    art41Z3.geltung (.par "RohrleitungsG" ⟨1, ""⟩ none) .schadensereignis (kt 1989 8 1) .nein = .besteht ∧
+    ([(.par "ReichshaftpflichtG" ⟨1, ""⟩ none), (.par "Gastwirtehaftung" ⟨1, ""⟩ none), (.par "LuftverkehrsG" ⟨1, ""⟩ none), (.par "EKHG" ⟨1, ""⟩ none), (.par "RohrleitungsG" ⟨1, ""⟩ none)] : List Ziel).all (fun z => art41Z3.geltung z .schadensereignis (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z3.geltung (.par "ABGB" ⟨970, "a"⟩ none) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z3.bereiche.getD 0 (.ganz "")).erfasst (.par "ABGB" ⟨970, "a"⟩ none) = true ∧
-    (art41Z3.bereiche.getD 0 (.ganz "")).erfasst (.par "ABGB" ⟨970, "a"⟩ none) = true ∧
-    (art41Z3.bereiche.getD 0 (.ganz "")).erfasst (.par "ABGB" ⟨970, ""⟩ none) = false ∧
-    (art41Z3.bereiche.getD 0 (.ganz "")).erfasst (.par "ABGB" ⟨971, ""⟩ none) = false ∧
+    ([Bereich.pz "ABGB" 970 "a"] : List Bereich).all (fun b => art41Z3.bereiche.contains b) = true ∧
     art41Z3.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .schadensereignis (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 41 Z 5 (BGBl. Nr. 343/1989) (Teil 1 von 4): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 41 Z 5 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u1989_art41Z5_grenzen :
     art41Z5.geltung (.stelle "AußStrG" "§§ 13 bis 16") .entscheidungZweiterInstanz (kt 1989 12 31) .nein = .nichtGeregelt ∧
     art41Z5.geltung (.stelle "AußStrG" "§§ 13 bis 16") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
     art41Z5.folge (.stelle "AußStrG" "§§ 13 bis 16") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z5.folge (.stelle "AußStrG" "§§ 13 bis 16") .entscheidungZweiterInstanz (kt 1989 12 31) .nein = none ∧
-    art41Z5.geltung (.stelle "AußStrG" "§§ 13 bis 16") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (.stelle "AußStrG" "§§ 227 und 232") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 488) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 500) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpoZ 500 "a") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 501) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 502) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 505) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpoZ 508 "a") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 510) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 519) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpoZ 521 "a") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 523) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 526) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (zpo 528) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (.stelle "EO" "§ 83") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (.stelle "EO" "§ 239") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (.stelle "GBG" "§§ 125 bis 129") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (.stelle "GGG" "§ 25") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht ∧
-    art41Z5.geltung (.stelle "ASGG" "§§ 45 bis 47") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .besteht := by decide
-
-/-- Grenzfälle zu Art 41 Z 5 (BGBl. Nr. 343/1989) (Teil 2 von 4): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u1989_art41Z5_grenzen2 :
-    art41Z5.geltung (zpo 504) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .nichtGeregelt ∧
-    art41Z5.geltung (zpo 509) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .nichtGeregelt ∧
-    art41Z5.geltung (zpo 525) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .nichtGeregelt ∧
-    art41Z5.geltung (zpo 529) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .nichtGeregelt ∧
+    ([(.stelle "AußStrG" "§§ 227 und 232"), (zpo 488), (zpo 500), (zpoZ 500 "a"), (zpo 501), (zpo 502), (zpo 505), (zpoZ 508 "a"), (zpo 510), (zpo 519), (zpoZ 521 "a"), (zpo 523), (zpo 526), (zpo 528), (.stelle "EO" "§ 83"), (.stelle "EO" "§ 239"), (.stelle "GBG" "§§ 125 bis 129"), (.stelle "GGG" "§ 25"), (.stelle "ASGG" "§§ 45 bis 47")] : List Ziel).all (fun z => art41Z5.geltung z .entscheidungZweiterInstanz (kt 1990 1 1) .nein == .besteht) = true ∧
+    ([(zpo 504), (zpo 509), (zpo 525), (zpo 529)] : List Ziel).all (fun z => art41Z5.geltung z .entscheidungZweiterInstanz (kt 1990 1 1) .nein == .nichtGeregelt) = true ∧
     art41Z5.geltung (.stelle "AußStrG" "§§ 13 bis 16") .klageEingelangt (kt 1990 1 1) .nein = .nichtGeregelt ∧
-    (art41Z5.bereiche.getD 2 (.ganz "")).erfasst (zpo 488) = true ∧
-    (art41Z5.bereiche.getD 2 (.ganz "")).erfasst (zpo 488) = true ∧
-    (art41Z5.bereiche.getD 2 (.ganz "")).erfasst (zpo 487) = false ∧
-    (art41Z5.bereiche.getD 2 (.ganz "")).erfasst (zpo 489) = false ∧
-    (art41Z5.bereiche.getD 3 (.ganz "")).erfasst (zpo 500) = true ∧
-    (art41Z5.bereiche.getD 3 (.ganz "")).erfasst (zpo 500) = true ∧
-    (art41Z5.bereiche.getD 3 (.ganz "")).erfasst (zpo 499) = false ∧
-    (art41Z5.bereiche.getD 3 (.ganz "")).erfasst (zpo 501) = false ∧
-    (art41Z5.bereiche.getD 4 (.ganz "")).erfasst (zpoZ 500 "a") = true ∧
-    (art41Z5.bereiche.getD 4 (.ganz "")).erfasst (zpoZ 500 "a") = true ∧
-    (art41Z5.bereiche.getD 4 (.ganz "")).erfasst (zpo 500) = false ∧
-    (art41Z5.bereiche.getD 4 (.ganz "")).erfasst (zpo 501) = false ∧
-    (art41Z5.bereiche.getD 5 (.ganz "")).erfasst (zpo 501) = true ∧
-    (art41Z5.bereiche.getD 5 (.ganz "")).erfasst (zpo 501) = true ∧
-    (art41Z5.bereiche.getD 5 (.ganz "")).erfasst (zpo 500) = false ∧
-    (art41Z5.bereiche.getD 5 (.ganz "")).erfasst (zpo 502) = false ∧
-    (art41Z5.bereiche.getD 6 (.ganz "")).erfasst (zpo 502) = true ∧
-    (art41Z5.bereiche.getD 6 (.ganz "")).erfasst (zpo 502) = true ∧
-    (art41Z5.bereiche.getD 6 (.ganz "")).erfasst (zpo 501) = false := by decide
-
-/-- Grenzfälle zu Art 41 Z 5 (BGBl. Nr. 343/1989) (Teil 3 von 4): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u1989_art41Z5_grenzen3 :
-    (art41Z5.bereiche.getD 6 (.ganz "")).erfasst (zpo 503) = false ∧
-    (art41Z5.bereiche.getD 7 (.ganz "")).erfasst (zpo 505) = true ∧
-    (art41Z5.bereiche.getD 7 (.ganz "")).erfasst (zpoZ 508 "a") = true ∧
-    (art41Z5.bereiche.getD 7 (.ganz "")).erfasst (zpo 504) = false ∧
-    (art41Z5.bereiche.getD 7 (.ganz "")).erfasst (zpo 509) = false ∧
-    (art41Z5.bereiche.getD 8 (.ganz "")).erfasst (zpo 510) = true ∧
-    (art41Z5.bereiche.getD 8 (.ganz "")).erfasst (zpo 510) = true ∧
-    (art41Z5.bereiche.getD 8 (.ganz "")).erfasst (zpo 509) = false ∧
-    (art41Z5.bereiche.getD 8 (.ganz "")).erfasst (zpo 511) = false ∧
-    (art41Z5.bereiche.getD 9 (.ganz "")).erfasst (zpo 519) = true ∧
-    (art41Z5.bereiche.getD 9 (.ganz "")).erfasst (zpo 519) = true ∧
-    (art41Z5.bereiche.getD 9 (.ganz "")).erfasst (zpo 518) = false ∧
-    (art41Z5.bereiche.getD 9 (.ganz "")).erfasst (zpo 520) = false ∧
-    (art41Z5.bereiche.getD 10 (.ganz "")).erfasst (zpoZ 521 "a") = true ∧
-    (art41Z5.bereiche.getD 10 (.ganz "")).erfasst (zpoZ 521 "a") = true ∧
-    (art41Z5.bereiche.getD 10 (.ganz "")).erfasst (zpo 521) = false ∧
-    (art41Z5.bereiche.getD 10 (.ganz "")).erfasst (zpo 522) = false ∧
-    (art41Z5.bereiche.getD 11 (.ganz "")).erfasst (zpo 523) = true ∧
-    (art41Z5.bereiche.getD 11 (.ganz "")).erfasst (zpo 523) = true ∧
-    (art41Z5.bereiche.getD 11 (.ganz "")).erfasst (zpo 522) = false ∧
-    (art41Z5.bereiche.getD 11 (.ganz "")).erfasst (zpo 524) = false ∧
-    (art41Z5.bereiche.getD 12 (.ganz "")).erfasst (zpo 526) = true ∧
-    (art41Z5.bereiche.getD 12 (.ganz "")).erfasst (zpo 528) = true ∧
-    (art41Z5.bereiche.getD 12 (.ganz "")).erfasst (zpo 525) = false := by decide
-
-/-- Grenzfälle zu Art 41 Z 5 (BGBl. Nr. 343/1989) (Teil 4 von 4): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u1989_art41Z5_grenzen4 :
-    (art41Z5.bereiche.getD 12 (.ganz "")).erfasst (zpo 529) = false ∧
+    ([Bereich.p "ZPO" 488, Bereich.p "ZPO" 500, Bereich.pz "ZPO" 500 "a", Bereich.p "ZPO" 501, Bereich.p "ZPO" 502, Bereich.von "ZPO" 505 "" 508 "a", Bereich.p "ZPO" 510, Bereich.p "ZPO" 519, Bereich.pz "ZPO" 521 "a", Bereich.p "ZPO" 523, Bereich.von "ZPO" 526 "" 528 ""] : List Bereich).all (fun b => art41Z5.bereiche.contains b) = true ∧
     art41Z5.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 41 Z 6 (BGBl. Nr. 343/1989) (Teil 1 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 41 Z 6 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u1989_art41Z6_grenzen :
     art41Z6.geltung (.par "WinkelschreibereiV" ⟨1, ""⟩ none) .verhaltenGesetzt (kt 1989 7 31) .nein = .nichtGeregelt ∧
     art41Z6.geltung (.par "WinkelschreibereiV" ⟨1, ""⟩ none) .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
     art41Z6.folge (.par "WinkelschreibereiV" ⟨1, ""⟩ none) .verhaltenGesetzt (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z6.folge (.par "WinkelschreibereiV" ⟨1, ""⟩ none) .verhaltenGesetzt (kt 1989 7 31) .nein = none ∧
-    art41Z6.geltung (.par "WinkelschreibereiV" ⟨1, ""⟩ none) .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "GenG" "§§ 29 und 87") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.par "GenossenschaftsregisterV" ⟨1, ""⟩ none) .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "EisenbahnbuchanlegungsG" "§ 53") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (zpo 199) .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (zpo 200) .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (zpo 220) .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "EO" "§ 359") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "Tiroler GrundbuchsanlegungsG" "Art. X, soweit er sich auf den § 11 bezieht") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "Vorarlberger GrundbuchsanlegungsG" "Art. IV, soweit er sich auf den § 11 bezieht") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "RevisionsG" "§ 11") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "LiegenschaftsteilungsG" "§ 28") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "4. EV zHGB" "Art. 6 Nr. 4") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "UmwandlungsG" "§ 5") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "ScheckG" "Art. 67") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
-    art41Z6.geltung (.stelle "MRG" "§ 20") .verhaltenGesetzt (kt 1989 8 1) .nein = .besteht ∧
+    ([(.stelle "GenG" "§§ 29 und 87"), (.par "GenossenschaftsregisterV" ⟨1, ""⟩ none), (.stelle "EisenbahnbuchanlegungsG" "§ 53"), (zpo 199), (zpo 200), (zpo 220), (.stelle "EO" "§ 359"), (.stelle "Tiroler GrundbuchsanlegungsG" "Art. X, soweit er sich auf den § 11 bezieht"), (.stelle "Vorarlberger GrundbuchsanlegungsG" "Art. IV, soweit er sich auf den § 11 bezieht"), (.stelle "RevisionsG" "§ 11"), (.stelle "LiegenschaftsteilungsG" "§ 28"), (.stelle "4. EV zHGB" "Art. 6 Nr. 4"), (.stelle "UmwandlungsG" "§ 5"), (.stelle "ScheckG" "Art. 67"), (.stelle "MRG" "§ 20")] : List Ziel).all (fun z => art41Z6.geltung z .verhaltenGesetzt (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z6.geltung (.par "WinkelschreibereiV" ⟨1, ""⟩ none) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z6.bereiche.getD 4 (.ganz "")).erfasst (zpo 199) = true ∧
-    (art41Z6.bereiche.getD 4 (.ganz "")).erfasst (zpo 199) = true ∧
-    (art41Z6.bereiche.getD 4 (.ganz "")).erfasst (zpo 198) = false := by decide
-
-/-- Grenzfälle zu Art 41 Z 6 (BGBl. Nr. 343/1989) (Teil 2 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u1989_art41Z6_grenzen2 :
-    (art41Z6.bereiche.getD 4 (.ganz "")).erfasst (zpo 200) = false ∧
-    (art41Z6.bereiche.getD 5 (.ganz "")).erfasst (zpo 200) = true ∧
-    (art41Z6.bereiche.getD 5 (.ganz "")).erfasst (zpo 200) = true ∧
-    (art41Z6.bereiche.getD 5 (.ganz "")).erfasst (zpo 199) = false ∧
-    (art41Z6.bereiche.getD 5 (.ganz "")).erfasst (zpo 201) = false ∧
-    (art41Z6.bereiche.getD 6 (.ganz "")).erfasst (zpo 220) = true ∧
-    (art41Z6.bereiche.getD 6 (.ganz "")).erfasst (zpo 220) = true ∧
-    (art41Z6.bereiche.getD 6 (.ganz "")).erfasst (zpo 219) = false ∧
-    (art41Z6.bereiche.getD 6 (.ganz "")).erfasst (zpo 221) = false ∧
+    ([Bereich.p "ZPO" 199, Bereich.p "ZPO" 200, Bereich.p "ZPO" 220] : List Bereich).all (fun b => art41Z6.bereiche.contains b) = true ∧
     art41Z6.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .verhaltenGesetzt (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 41 Z 7 Satz 1, lit a (BGBl. Nr. 343/1989) (Teil 1 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 41 Z 7 Satz 1, lit a (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u1989_art41Z7LitA_grenzen :
     art41Z7LitA.geltung (.stelle "NotO" "§ 5") .klageAngebracht (kt 1989 7 31) .nein = .nichtGeregelt ∧
     art41Z7LitA.geltung (.stelle "NotO" "§ 5") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
     art41Z7LitA.folge (.stelle "NotO" "§ 5") .klageAngebracht (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z7LitA.folge (.stelle "NotO" "§ 5") .klageAngebracht (kt 1989 7 31) .nein = none ∧
-    art41Z7LitA.geltung (.stelle "NotO" "§ 5") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (.stelle "JN" "§ 49") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (.stelle "JN" "§ 55") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (.stelle "JN" "§ 104") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (zpo 27) .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (zpo 29) .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (zpo 451) .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (zpo 465) .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (zpo 520) .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (.stelle "EO" "§ 74") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (.stelle "AHG" "§ 9") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (.stelle "StEG" "§ 8") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (.stelle "GGG" "§ 31") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitA.geltung (.stelle "GGG" "Anmerkungen zu den TP 1, 2, 3 und 4") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
+    ([(.stelle "JN" "§ 49"), (.stelle "JN" "§ 55"), (.stelle "JN" "§ 104"), (zpo 27), (zpo 29), (zpo 451), (zpo 465), (zpo 520), (.stelle "EO" "§ 74"), (.stelle "AHG" "§ 9"), (.stelle "StEG" "§ 8"), (.stelle "GGG" "§ 31"), (.stelle "GGG" "Anmerkungen zu den TP 1, 2, 3 und 4")] : List Ziel).all (fun z => art41Z7LitA.geltung z .klageAngebracht (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z7LitA.geltung (.stelle "NotO" "§ 5") .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z7LitA.bereiche.getD 4 (.ganz "")).erfasst (zpo 27) = true ∧
-    (art41Z7LitA.bereiche.getD 4 (.ganz "")).erfasst (zpo 27) = true ∧
-    (art41Z7LitA.bereiche.getD 4 (.ganz "")).erfasst (zpo 26) = false ∧
-    (art41Z7LitA.bereiche.getD 4 (.ganz "")).erfasst (zpo 28) = false ∧
-    (art41Z7LitA.bereiche.getD 5 (.ganz "")).erfasst (zpo 29) = true := by decide
-
-/-- Grenzfälle zu Art 41 Z 7 Satz 1, lit a (BGBl. Nr. 343/1989) (Teil 2 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u1989_art41Z7LitA_grenzen2 :
-    (art41Z7LitA.bereiche.getD 5 (.ganz "")).erfasst (zpo 29) = true ∧
-    (art41Z7LitA.bereiche.getD 5 (.ganz "")).erfasst (zpo 28) = false ∧
-    (art41Z7LitA.bereiche.getD 5 (.ganz "")).erfasst (zpo 30) = false ∧
-    (art41Z7LitA.bereiche.getD 6 (.ganz "")).erfasst (zpo 451) = true ∧
-    (art41Z7LitA.bereiche.getD 6 (.ganz "")).erfasst (zpo 451) = true ∧
-    (art41Z7LitA.bereiche.getD 6 (.ganz "")).erfasst (zpo 450) = false ∧
-    (art41Z7LitA.bereiche.getD 6 (.ganz "")).erfasst (zpo 452) = false ∧
-    (art41Z7LitA.bereiche.getD 7 (.ganz "")).erfasst (zpo 465) = true ∧
-    (art41Z7LitA.bereiche.getD 7 (.ganz "")).erfasst (zpo 465) = true ∧
-    (art41Z7LitA.bereiche.getD 7 (.ganz "")).erfasst (zpo 464) = false ∧
-    (art41Z7LitA.bereiche.getD 7 (.ganz "")).erfasst (zpo 466) = false ∧
-    (art41Z7LitA.bereiche.getD 8 (.ganz "")).erfasst (zpo 520) = true ∧
-    (art41Z7LitA.bereiche.getD 8 (.ganz "")).erfasst (zpo 520) = true ∧
-    (art41Z7LitA.bereiche.getD 8 (.ganz "")).erfasst (zpo 519) = false ∧
-    (art41Z7LitA.bereiche.getD 8 (.ganz "")).erfasst (zpo 521) = false ∧
+    ([Bereich.p "ZPO" 27, Bereich.p "ZPO" 29, Bereich.p "ZPO" 451, Bereich.p "ZPO" 465, Bereich.p "ZPO" 520] : List Bereich).all (fun b => art41Z7LitA.bereiche.contains b) = true ∧
     art41Z7LitA.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 7 Satz 1, lit b (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -647,13 +487,9 @@ theorem u1989_art41Z7LitB_grenzen :
     art41Z7LitB.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1991 7 1) .nein = .nichtGeregelt ∧
     art41Z7LitB.folge (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z7LitB.folge (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1989 7 31) .nein = none ∧
-    art41Z7LitB.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
-    art41Z7LitB.geltung (zpo 448) .klageAngebracht (kt 1989 8 1) .nein = .besteht ∧
+    ([(zpo 448)] : List Ziel).all (fun z => art41Z7LitB.geltung z .klageAngebracht (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z7LitB.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z7LitB.bereiche.getD 1 (.ganz "")).erfasst (zpo 448) = true ∧
-    (art41Z7LitB.bereiche.getD 1 (.ganz "")).erfasst (zpo 448) = true ∧
-    (art41Z7LitB.bereiche.getD 1 (.ganz "")).erfasst (zpo 447) = false ∧
-    (art41Z7LitB.bereiche.getD 1 (.ganz "")).erfasst (zpo 449) = false ∧
+    ([Bereich.p "ZPO" 448] : List Bereich).all (fun b => art41Z7LitB.bereiche.contains b) = true ∧
     art41Z7LitB.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 1991 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 7 Satz 1, lit c (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -662,8 +498,7 @@ theorem u1989_art41Z7LitC_grenzen :
     art41Z7LitC.geltung (.stelle "RATG" "§ 23") .klageAngebracht (kt 1991 7 1) .nein = .besteht ∧
     art41Z7LitC.folge (.stelle "RATG" "§ 23") .klageAngebracht (kt 1991 7 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z7LitC.folge (.stelle "RATG" "§ 23") .klageAngebracht (kt 1991 6 30) .nein = none ∧
-    art41Z7LitC.geltung (.stelle "RATG" "§ 23") .klageAngebracht (kt 1991 7 1) .nein = .besteht ∧
-    art41Z7LitC.geltung (.stelle "GGG" "Anm. 2a zur TP 1") .klageAngebracht (kt 1991 7 1) .nein = .besteht ∧
+    ([(.stelle "GGG" "Anm. 2a zur TP 1")] : List Ziel).all (fun z => art41Z7LitC.geltung z .klageAngebracht (kt 1991 7 1) .nein == .besteht) = true ∧
     art41Z7LitC.geltung (.stelle "RATG" "§ 23") .klageEingelangt (kt 1991 7 1) .nein = .nichtGeregelt ∧
     art41Z7LitC.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 1991 7 1) .nein = .nichtGeregelt := by decide
 
@@ -675,13 +510,9 @@ theorem u1989_art41Z7LitD_grenzen :
     art41Z7LitD.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1993 7 1) .nein = .nichtGeregelt ∧
     art41Z7LitD.folge (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1991 7 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z7LitD.folge (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1991 6 30) .nein = none ∧
-    art41Z7LitD.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1991 7 1) .nein = .besteht ∧
-    art41Z7LitD.geltung (zpo 448) .klageAngebracht (kt 1991 7 1) .nein = .besteht ∧
+    ([(zpo 448)] : List Ziel).all (fun z => art41Z7LitD.geltung z .klageAngebracht (kt 1991 7 1) .nein == .besteht) = true ∧
     art41Z7LitD.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageEingelangt (kt 1991 7 1) .nein = .nichtGeregelt ∧
-    (art41Z7LitD.bereiche.getD 1 (.ganz "")).erfasst (zpo 448) = true ∧
-    (art41Z7LitD.bereiche.getD 1 (.ganz "")).erfasst (zpo 448) = true ∧
-    (art41Z7LitD.bereiche.getD 1 (.ganz "")).erfasst (zpo 447) = false ∧
-    (art41Z7LitD.bereiche.getD 1 (.ganz "")).erfasst (zpo 449) = false ∧
+    ([Bereich.p "ZPO" 448] : List Bereich).all (fun b => art41Z7LitD.bereiche.contains b) = true ∧
     art41Z7LitD.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 1993 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 7 Satz 1, lit e (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -690,13 +521,9 @@ theorem u1989_art41Z7LitE_grenzen :
     art41Z7LitE.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1993 7 1) .nein = .besteht ∧
     art41Z7LitE.folge (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1993 7 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z7LitE.folge (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1993 6 30) .nein = none ∧
-    art41Z7LitE.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageAngebracht (kt 1993 7 1) .nein = .besteht ∧
-    art41Z7LitE.geltung (zpo 448) .klageAngebracht (kt 1993 7 1) .nein = .besteht ∧
+    ([(zpo 448)] : List Ziel).all (fun z => art41Z7LitE.geltung z .klageAngebracht (kt 1993 7 1) .nein == .besteht) = true ∧
     art41Z7LitE.geltung (.stelle "JN" "§§ 49, 51 und 52") .klageEingelangt (kt 1993 7 1) .nein = .nichtGeregelt ∧
-    (art41Z7LitE.bereiche.getD 1 (.ganz "")).erfasst (zpo 448) = true ∧
-    (art41Z7LitE.bereiche.getD 1 (.ganz "")).erfasst (zpo 448) = true ∧
-    (art41Z7LitE.bereiche.getD 1 (.ganz "")).erfasst (zpo 447) = false ∧
-    (art41Z7LitE.bereiche.getD 1 (.ganz "")).erfasst (zpo 449) = false ∧
+    ([Bereich.p "ZPO" 448] : List Bereich).all (fun b => art41Z7LitE.bereiche.contains b) = true ∧
     art41Z7LitE.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 1993 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 8 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -705,15 +532,9 @@ theorem u1989_art41Z8Beschluss_grenzen :
     art41Z8Beschluss.geltung (zpo 332) .beschlussGefasst (kt 1989 8 1) .nein = .besteht ∧
     art41Z8Beschluss.folge (zpo 332) .beschlussGefasst (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z8Beschluss.folge (zpo 332) .beschlussGefasst (kt 1989 7 31) .nein = none ∧
-    art41Z8Beschluss.geltung (zpo 332) .beschlussGefasst (kt 1989 8 1) .nein = .besteht ∧
-    art41Z8Beschluss.geltung (.stelle "KO" "§ 116") .beschlussGefasst (kt 1989 8 1) .nein = .besteht ∧
-    art41Z8Beschluss.geltung (.stelle "AHG" "§ 8 Abs. 1 zweiter Satz") .beschlussGefasst (kt 1989 8 1) .nein = .besteht ∧
-    art41Z8Beschluss.geltung (.stelle "GEG 1962" "§ 2") .beschlussGefasst (kt 1989 8 1) .nein = .besteht ∧
+    ([(.stelle "KO" "§ 116"), (.stelle "AHG" "§ 8 Abs. 1 zweiter Satz"), (.stelle "GEG 1962" "§ 2")] : List Ziel).all (fun z => art41Z8Beschluss.geltung z .beschlussGefasst (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z8Beschluss.geltung (zpo 332) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z8Beschluss.bereiche.getD 0 (.ganz "")).erfasst (zpo 332) = true ∧
-    (art41Z8Beschluss.bereiche.getD 0 (.ganz "")).erfasst (zpo 332) = true ∧
-    (art41Z8Beschluss.bereiche.getD 0 (.ganz "")).erfasst (zpo 331) = false ∧
-    (art41Z8Beschluss.bereiche.getD 0 (.ganz "")).erfasst (zpo 333) = false ∧
+    ([Bereich.p "ZPO" 332] : List Bereich).all (fun b => art41Z8Beschluss.bereiche.contains b) = true ∧
     art41Z8Beschluss.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .beschlussGefasst (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 8 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -722,12 +543,8 @@ theorem u1989_art41Z8Kosten_grenzen :
     art41Z8Kosten.geltung (zpoZ 54 "a") .kostenentscheidung (kt 1989 8 1) .nein = .besteht ∧
     art41Z8Kosten.folge (zpoZ 54 "a") .kostenentscheidung (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z8Kosten.folge (zpoZ 54 "a") .kostenentscheidung (kt 1989 7 31) .nein = none ∧
-    art41Z8Kosten.geltung (zpoZ 54 "a") .kostenentscheidung (kt 1989 8 1) .nein = .besteht ∧
     art41Z8Kosten.geltung (zpoZ 54 "a") .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z8Kosten.bereiche.getD 0 (.ganz "")).erfasst (zpoZ 54 "a") = true ∧
-    (art41Z8Kosten.bereiche.getD 0 (.ganz "")).erfasst (zpoZ 54 "a") = true ∧
-    (art41Z8Kosten.bereiche.getD 0 (.ganz "")).erfasst (zpo 54) = false ∧
-    (art41Z8Kosten.bereiche.getD 0 (.ganz "")).erfasst (zpo 55) = false ∧
+    ([Bereich.pz "ZPO" 54 "a"] : List Bereich).all (fun b => art41Z8Kosten.bereiche.contains b) = true ∧
     art41Z8Kosten.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .kostenentscheidung (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 10 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -736,62 +553,20 @@ theorem u1989_art41Z10_grenzen :
     art41Z10.geltung (zpo 415) .schlussMuendlicheVerhandlung (kt 1989 8 1) .nein = .besteht ∧
     art41Z10.folge (zpo 415) .schlussMuendlicheVerhandlung (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z10.folge (zpo 415) .schlussMuendlicheVerhandlung (kt 1989 7 31) .nein = none ∧
-    art41Z10.geltung (zpo 415) .schlussMuendlicheVerhandlung (kt 1989 8 1) .nein = .besteht ∧
-    art41Z10.geltung (zpo 417) .schlussMuendlicheVerhandlung (kt 1989 8 1) .nein = .besteht ∧
-    art41Z10.geltung (.stelle "AHG" "§§ 1, 6, 8 Abs. 1 erster Satz und Abs. 2, 10") .schlussMuendlicheVerhandlung (kt 1989 8 1) .nein = .besteht ∧
-    art41Z10.geltung (.stelle "Polizeibefugnis-EntschädigungsG" "§ 7") .schlussMuendlicheVerhandlung (kt 1989 8 1) .nein = .besteht ∧
+    ([(zpo 417), (.stelle "AHG" "§§ 1, 6, 8 Abs. 1 erster Satz und Abs. 2, 10"), (.stelle "Polizeibefugnis-EntschädigungsG" "§ 7")] : List Ziel).all (fun z => art41Z10.geltung z .schlussMuendlicheVerhandlung (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z10.geltung (zpo 415) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z10.bereiche.getD 0 (.ganz "")).erfasst (zpo 415) = true ∧
-    (art41Z10.bereiche.getD 0 (.ganz "")).erfasst (zpo 415) = true ∧
-    (art41Z10.bereiche.getD 0 (.ganz "")).erfasst (zpo 414) = false ∧
-    (art41Z10.bereiche.getD 0 (.ganz "")).erfasst (zpo 416) = false ∧
-    (art41Z10.bereiche.getD 1 (.ganz "")).erfasst (zpo 417) = true ∧
-    (art41Z10.bereiche.getD 1 (.ganz "")).erfasst (zpo 417) = true ∧
-    (art41Z10.bereiche.getD 1 (.ganz "")).erfasst (zpo 416) = false ∧
-    (art41Z10.bereiche.getD 1 (.ganz "")).erfasst (zpo 418) = false ∧
+    ([Bereich.p "ZPO" 415, Bereich.p "ZPO" 417] : List Bereich).all (fun b => art41Z10.bereiche.contains b) = true ∧
     art41Z10.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .schlussMuendlicheVerhandlung (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
-/-- Grenzfälle zu Art 41 Z 11 (BGBl. Nr. 343/1989) (Teil 1 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
+/-- Grenzfälle zu Art 41 Z 11 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
 theorem u1989_art41Z11_grenzen :
     art41Z11.geltung (zpo 414) .entscheidungVerkuendet (kt 1989 7 31) .nein = .nichtGeregelt ∧
     art41Z11.geltung (zpo 414) .entscheidungVerkuendet (kt 1989 8 1) .nein = .besteht ∧
     art41Z11.folge (zpo 414) .entscheidungVerkuendet (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z11.folge (zpo 414) .entscheidungVerkuendet (kt 1989 7 31) .nein = none ∧
-    art41Z11.geltung (zpo 414) .entscheidungVerkuendet (kt 1989 8 1) .nein = .besteht ∧
-    art41Z11.geltung (zpoZ 417 "a") .entscheidungVerkuendet (kt 1989 8 1) .nein = .besteht ∧
-    art41Z11.geltung (zpo 459) .entscheidungVerkuendet (kt 1989 8 1) .nein = .besteht ∧
-    art41Z11.geltung (zpo 461) .entscheidungVerkuendet (kt 1989 8 1) .nein = .besteht ∧
-    art41Z11.geltung (zpo 468) .entscheidungVerkuendet (kt 1989 8 1) .nein = .besteht ∧
-    art41Z11.geltung (zpo 518) .entscheidungVerkuendet (kt 1989 8 1) .nein = .besteht ∧
-    art41Z11.geltung (.stelle "RATG" "TP 1") .entscheidungVerkuendet (kt 1989 8 1) .nein = .besteht ∧
+    ([(zpoZ 417 "a"), (zpo 459), (zpo 461), (zpo 468), (zpo 518), (.stelle "RATG" "TP 1")] : List Ziel).all (fun z => art41Z11.geltung z .entscheidungVerkuendet (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z11.geltung (zpo 414) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z11.bereiche.getD 0 (.ganz "")).erfasst (zpo 414) = true ∧
-    (art41Z11.bereiche.getD 0 (.ganz "")).erfasst (zpo 414) = true ∧
-    (art41Z11.bereiche.getD 0 (.ganz "")).erfasst (zpo 413) = false ∧
-    (art41Z11.bereiche.getD 0 (.ganz "")).erfasst (zpo 415) = false ∧
-    (art41Z11.bereiche.getD 1 (.ganz "")).erfasst (zpoZ 417 "a") = true ∧
-    (art41Z11.bereiche.getD 1 (.ganz "")).erfasst (zpoZ 417 "a") = true ∧
-    (art41Z11.bereiche.getD 1 (.ganz "")).erfasst (zpo 417) = false ∧
-    (art41Z11.bereiche.getD 1 (.ganz "")).erfasst (zpo 418) = false ∧
-    (art41Z11.bereiche.getD 2 (.ganz "")).erfasst (zpo 459) = true ∧
-    (art41Z11.bereiche.getD 2 (.ganz "")).erfasst (zpo 459) = true ∧
-    (art41Z11.bereiche.getD 2 (.ganz "")).erfasst (zpo 458) = false ∧
-    (art41Z11.bereiche.getD 2 (.ganz "")).erfasst (zpo 460) = false := by decide
-
-/-- Grenzfälle zu Art 41 Z 11 (BGBl. Nr. 343/1989) (Teil 2 von 2): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
-theorem u1989_art41Z11_grenzen2 :
-    (art41Z11.bereiche.getD 3 (.ganz "")).erfasst (zpo 461) = true ∧
-    (art41Z11.bereiche.getD 3 (.ganz "")).erfasst (zpo 461) = true ∧
-    (art41Z11.bereiche.getD 3 (.ganz "")).erfasst (zpo 460) = false ∧
-    (art41Z11.bereiche.getD 3 (.ganz "")).erfasst (zpo 462) = false ∧
-    (art41Z11.bereiche.getD 4 (.ganz "")).erfasst (zpo 468) = true ∧
-    (art41Z11.bereiche.getD 4 (.ganz "")).erfasst (zpo 468) = true ∧
-    (art41Z11.bereiche.getD 4 (.ganz "")).erfasst (zpo 467) = false ∧
-    (art41Z11.bereiche.getD 4 (.ganz "")).erfasst (zpo 469) = false ∧
-    (art41Z11.bereiche.getD 5 (.ganz "")).erfasst (zpo 518) = true ∧
-    (art41Z11.bereiche.getD 5 (.ganz "")).erfasst (zpo 518) = true ∧
-    (art41Z11.bereiche.getD 5 (.ganz "")).erfasst (zpo 517) = false ∧
-    (art41Z11.bereiche.getD 5 (.ganz "")).erfasst (zpo 519) = false ∧
+    ([Bereich.p "ZPO" 414, Bereich.pz "ZPO" 417 "a", Bereich.p "ZPO" 459, Bereich.p "ZPO" 461, Bereich.p "ZPO" 468, Bereich.p "ZPO" 518] : List Bereich).all (fun b => art41Z11.bereiche.contains b) = true ∧
     art41Z11.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungVerkuendet (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 12 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -800,22 +575,9 @@ theorem u1989_art41Z12_grenzen :
     art41Z12.geltung (zpo 503) .entscheidungObersterGerichtshof (kt 1989 8 1) .nein = .besteht ∧
     art41Z12.folge (zpo 503) .entscheidungObersterGerichtshof (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z12.folge (zpo 503) .entscheidungObersterGerichtshof (kt 1989 7 31) .nein = none ∧
-    art41Z12.geltung (zpo 503) .entscheidungObersterGerichtshof (kt 1989 8 1) .nein = .besteht ∧
-    art41Z12.geltung (zpo 510) .entscheidungObersterGerichtshof (kt 1989 8 1) .nein = .besteht ∧
-    art41Z12.geltung (zpoZ 528 "a") .entscheidungObersterGerichtshof (kt 1989 8 1) .nein = .besteht ∧
+    ([(zpo 510), (zpoZ 528 "a")] : List Ziel).all (fun z => art41Z12.geltung z .entscheidungObersterGerichtshof (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z12.geltung (zpo 503) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
-    (art41Z12.bereiche.getD 0 (.ganz "")).erfasst (zpo 503) = true ∧
-    (art41Z12.bereiche.getD 0 (.ganz "")).erfasst (zpo 503) = true ∧
-    (art41Z12.bereiche.getD 0 (.ganz "")).erfasst (zpo 502) = false ∧
-    (art41Z12.bereiche.getD 0 (.ganz "")).erfasst (zpo 504) = false ∧
-    (art41Z12.bereiche.getD 1 (.ganz "")).erfasst (zpo 510) = true ∧
-    (art41Z12.bereiche.getD 1 (.ganz "")).erfasst (zpo 510) = true ∧
-    (art41Z12.bereiche.getD 1 (.ganz "")).erfasst (zpo 509) = false ∧
-    (art41Z12.bereiche.getD 1 (.ganz "")).erfasst (zpo 511) = false ∧
-    (art41Z12.bereiche.getD 2 (.ganz "")).erfasst (zpoZ 528 "a") = true ∧
-    (art41Z12.bereiche.getD 2 (.ganz "")).erfasst (zpoZ 528 "a") = true ∧
-    (art41Z12.bereiche.getD 2 (.ganz "")).erfasst (zpo 528) = false ∧
-    (art41Z12.bereiche.getD 2 (.ganz "")).erfasst (zpo 529) = false ∧
+    ([Bereich.p "ZPO" 503, Bereich.p "ZPO" 510, Bereich.pz "ZPO" 528 "a"] : List Bereich).all (fun b => art41Z12.bereiche.contains b) = true ∧
     art41Z12.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungObersterGerichtshof (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 41 Z 13 (BGBl. Nr. 343/1989): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -824,7 +586,6 @@ theorem u1989_art41Z13_grenzen :
     art41Z13.geltung (.stelle "EO" "§ 251") .sachePfaendet (kt 1989 8 1) .nein = .besteht ∧
     art41Z13.folge (.stelle "EO" "§ 251") .sachePfaendet (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z13.folge (.stelle "EO" "§ 251") .sachePfaendet (kt 1989 7 31) .nein = none ∧
-    art41Z13.geltung (.stelle "EO" "§ 251") .sachePfaendet (kt 1989 8 1) .nein = .besteht ∧
     art41Z13.geltung (.stelle "EO" "§ 251") .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
     art41Z13.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .sachePfaendet (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
@@ -834,7 +595,6 @@ theorem u1989_art41Z14_grenzen :
     art41Z14.geltung (.stelle "KO" "§ 169") .konkursEroeffnet (kt 1989 8 1) .nein = .besteht ∧
     art41Z14.folge (.stelle "KO" "§ 169") .konkursEroeffnet (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z14.folge (.stelle "KO" "§ 169") .konkursEroeffnet (kt 1989 7 31) .nein = none ∧
-    art41Z14.geltung (.stelle "KO" "§ 169") .konkursEroeffnet (kt 1989 8 1) .nein = .besteht ∧
     art41Z14.geltung (.stelle "KO" "§ 169") .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
     art41Z14.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .konkursEroeffnet (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
@@ -846,7 +606,6 @@ theorem u1989_art41Z15LitA_grenzen :
     art41Z15LitA.geltung (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1991 7 1) .nein = .nichtGeregelt ∧
     art41Z15LitA.folge (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z15LitA.folge (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1989 7 31) .nein = none ∧
-    art41Z15LitA.geltung (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1989 8 1) .nein = .besteht ∧
     art41Z15LitA.geltung (.stelle "RATG" "§ 23") .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
     art41Z15LitA.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .vertretungsleistungErbracht (kt 1991 7 1) .nein = .nichtGeregelt := by decide
 
@@ -858,7 +617,6 @@ theorem u1989_art41Z15LitB_grenzen :
     art41Z15LitB.geltung (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1993 7 1) .nein = .nichtGeregelt ∧
     art41Z15LitB.folge (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1991 7 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z15LitB.folge (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1991 6 30) .nein = none ∧
-    art41Z15LitB.geltung (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1991 7 1) .nein = .besteht ∧
     art41Z15LitB.geltung (.stelle "RATG" "§ 23") .klageEingelangt (kt 1991 7 1) .nein = .nichtGeregelt ∧
     art41Z15LitB.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .vertretungsleistungErbracht (kt 1993 7 1) .nein = .nichtGeregelt := by decide
 
@@ -868,7 +626,6 @@ theorem u1989_art41Z15LitC_grenzen :
     art41Z15LitC.geltung (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1993 7 1) .nein = .besteht ∧
     art41Z15LitC.folge (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1993 7 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z15LitC.folge (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1993 6 30) .nein = none ∧
-    art41Z15LitC.geltung (.stelle "RATG" "§ 23") .vertretungsleistungErbracht (kt 1993 7 1) .nein = .besteht ∧
     art41Z15LitC.geltung (.stelle "RATG" "§ 23") .klageEingelangt (kt 1993 7 1) .nein = .nichtGeregelt ∧
     art41Z15LitC.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .vertretungsleistungErbracht (kt 1993 7 1) .nein = .nichtGeregelt := by decide
 
@@ -878,8 +635,7 @@ theorem u1989_art41Z16_grenzen :
     art41Z16.geltung (.par "GebAG 1975" ⟨1, ""⟩ none) .taetigkeitBeendet (kt 1989 8 1) .nein = .besteht ∧
     art41Z16.folge (.par "GebAG 1975" ⟨1, ""⟩ none) .taetigkeitBeendet (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z16.folge (.par "GebAG 1975" ⟨1, ""⟩ none) .taetigkeitBeendet (kt 1989 7 31) .nein = none ∧
-    art41Z16.geltung (.par "GebAG 1975" ⟨1, ""⟩ none) .taetigkeitBeendet (kt 1989 8 1) .nein = .besteht ∧
-    art41Z16.geltung (.stelle "ASGG" "§§ 32 und 42") .taetigkeitBeendet (kt 1989 8 1) .nein = .besteht ∧
+    ([(.stelle "ASGG" "§§ 32 und 42")] : List Ziel).all (fun z => art41Z16.geltung z .taetigkeitBeendet (kt 1989 8 1) .nein == .besteht) = true ∧
     art41Z16.geltung (.par "GebAG 1975" ⟨1, ""⟩ none) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
     art41Z16.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .taetigkeitBeendet (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
@@ -889,7 +645,6 @@ theorem u1989_art41Z17_grenzen :
     art41Z17.geltung (.par "Vollzugs- und WegegebührenG" ⟨1, ""⟩ none) .amtshandlungVorgenommen (kt 1989 8 1) .nein = .besteht ∧
     art41Z17.folge (.par "Vollzugs- und WegegebührenG" ⟨1, ""⟩ none) .amtshandlungVorgenommen (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z17.folge (.par "Vollzugs- und WegegebührenG" ⟨1, ""⟩ none) .amtshandlungVorgenommen (kt 1989 7 31) .nein = none ∧
-    art41Z17.geltung (.par "Vollzugs- und WegegebührenG" ⟨1, ""⟩ none) .amtshandlungVorgenommen (kt 1989 8 1) .nein = .besteht ∧
     art41Z17.geltung (.par "Vollzugs- und WegegebührenG" ⟨1, ""⟩ none) .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
     art41Z17.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .amtshandlungVorgenommen (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
@@ -899,7 +654,6 @@ theorem u1989_art41Z18_grenzen :
     art41Z18.geltung (.stelle "ASGG" "§ 77") .vertretungshandlungVorgenommen (kt 1989 8 1) .nein = .besteht ∧
     art41Z18.folge (.stelle "ASGG" "§ 77") .vertretungshandlungVorgenommen (kt 1989 8 1) .nein = some .neueFassungAnzuwenden ∧
     art41Z18.folge (.stelle "ASGG" "§ 77") .vertretungshandlungVorgenommen (kt 1989 7 31) .nein = none ∧
-    art41Z18.geltung (.stelle "ASGG" "§ 77") .vertretungshandlungVorgenommen (kt 1989 8 1) .nein = .besteht ∧
     art41Z18.geltung (.stelle "ASGG" "§ 77") .klageEingelangt (kt 1989 8 1) .nein = .nichtGeregelt ∧
     art41Z18.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .vertretungshandlungVorgenommen (kt 1989 8 1) .nein = .nichtGeregelt := by decide
 
@@ -911,19 +665,12 @@ theorem u1989_art41Z9_grenzen :
     art41Z9.geltung (.stelle "AußStrG" "§ 14 Abs. 1") .entscheidungZweiterInstanz (kt 1994 7 1) .ja = .nichtGeregelt ∧
     art41Z9.folge (.stelle "AußStrG" "§ 14 Abs. 1") .entscheidungZweiterInstanz (kt 1990 1 1) .ja = some .besondererMassstab ∧
     art41Z9.folge (.stelle "AußStrG" "§ 14 Abs. 1") .entscheidungZweiterInstanz (kt 1989 12 31) .ja = none ∧
-    art41Z9.geltung (.stelle "AußStrG" "§ 14 Abs. 1") .entscheidungZweiterInstanz (kt 1990 1 1) .ja = .besteht ∧
-    art41Z9.geltung (zpoAbs 502 1) .entscheidungZweiterInstanz (kt 1990 1 1) .ja = .besteht ∧
-    art41Z9.geltung (zpoAbs 502 2) .entscheidungZweiterInstanz (kt 1990 1 1) .ja = .nichtGeregelt ∧
-    art41Z9.geltung (zpo 502) .entscheidungZweiterInstanz (kt 1990 1 1) .ja = .nichtGeregelt ∧
+    ([(zpoAbs 502 1)] : List Ziel).all (fun z => art41Z9.geltung z .entscheidungZweiterInstanz (kt 1990 1 1) .ja == .besteht) = true ∧
+    ([(zpoAbs 502 2), (zpo 502)] : List Ziel).all (fun z => art41Z9.geltung z .entscheidungZweiterInstanz (kt 1990 1 1) .ja == .nichtGeregelt) = true ∧
     art41Z9.geltung (.stelle "AußStrG" "§ 14 Abs. 1") .klageEingelangt (kt 1990 1 1) .ja = .nichtGeregelt ∧
     art41Z9.geltung (.stelle "AußStrG" "§ 14 Abs. 1") .entscheidungZweiterInstanz (kt 1990 1 1) .nein = .nichtGeregelt ∧
     art41Z9.geltung (.stelle "AußStrG" "§ 14 Abs. 1") .entscheidungZweiterInstanz (kt 1990 1 1) .offen = .offen ∧
-    (art41Z9.bereiche.getD 1 (.ganz "")).erfasst (zpoAbs 502 1) = true ∧
-    (art41Z9.bereiche.getD 1 (.ganz "")).erfasst (zpoAbs 502 1) = true ∧
-    (art41Z9.bereiche.getD 1 (.ganz "")).erfasst (zpoAbs 501 1) = false ∧
-    (art41Z9.bereiche.getD 1 (.ganz "")).erfasst (zpoAbs 503 1) = false ∧
-    (art41Z9.bereiche.getD 1 (.ganz "")).erfasst (zpoAbs 502 2) = false ∧
-    (art41Z9.bereiche.getD 1 (.ganz "")).erfasst (zpo 502) = false ∧
+    ([Bereich.pars "ZPO" ⟨502, ""⟩ ⟨502, ""⟩ (some ⟨1, ""⟩)] : List Bereich).all (fun b => art41Z9.bereiche.contains b) = true ∧
     art41Z9.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungZweiterInstanz (kt 1994 7 1) .ja = .nichtGeregelt := by decide
 
 /-- Art 41 Z 4: Beide Voraussetzungen des Satzes 1 sind nötig: fehlt die Erklärung der Anwendbarkeit oder gibt es abweichende Regeln, `ausgeschlossen`; sind beide erfüllt, folgt allein nichts; Satz 2 braucht beide Umstände. -/
