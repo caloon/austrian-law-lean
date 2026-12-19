@@ -139,6 +139,13 @@ open AustrianLawLean.ZPO.Berufungsmitteilung473a (Nichtigkeit477 einerDerGruende
 
 /-! ## Bausteine für Verbote und notwendige Bedingungen -/
 
+/-- Eine Rechtsfolge, die eintritt, wenn die Voraussetzung (`ja`) erfüllt ist: `besteht` bei `ja`, ‚nicht geregelt‘ bei `nein` (kein Umkehrschluss), `offen` bei `offen`.
+    * Keine Stelle des Gesetzes; Baustein für ‚wenn‘. -/
+def folgeWenn : Wertung → Ausgang
+  | .ja => .besteht
+  | .nein => .nichtGeregelt
+  | .offen => .offen
+
 /-- Ein Ausschluss, der eintritt, wenn die Voraussetzung (`ja`) erfüllt ist: `ausgeschlossen` bei `ja`, ‚nicht geregelt‘ bei `nein` (kein Umkehrschluss: ohne den Ausschlussgrund folgt nichts), `offen` bei `offen`.
     * Keine Stelle des Gesetzes; Baustein für ‚jedenfalls unzulässig‘. -/
 def ausschlussWenn : Wertung → Ausgang

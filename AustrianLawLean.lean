@@ -2692,6 +2692,7 @@ import AustrianLawLean.ZivMediatG.Eintragung
 import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
 import AustrianLawLean.ZPO.Akten218
+import AustrianLawLean.ZPO.Aufkuendigung560
 import AustrianLawLean.ZPO.Augenschein368
 import AustrianLawLean.ZPO.Auktorbenennung
 import AustrianLawLean.ZPO.Auslandszustellung
@@ -2705,6 +2706,7 @@ import AustrianLawLean.ZPO.Berufungszuruecknahme484
 import AustrianLawLean.ZPO.Beschluesse425
 import AustrianLawLean.ZPO.Beschluesse427
 import AustrianLawLean.ZPO.Besitzstoerung454
+import AustrianLawLean.ZPO.Bestandverfahren568
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Beweisaufnahme276
 import AustrianLawLean.ZPO.BeweisaufnahmeAkten286
@@ -2723,6 +2725,7 @@ import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.ZPO.Ehesachen460
 import AustrianLawLean.ZPO.Endurteil390
 import AustrianLawLean.ZPO.ErneuerungUrkunden317
+import AustrianLawLean.ZPO.EuBagatellverfahren548
 import AustrianLawLean.ZPO.EuropaeischesMahnverfahren252
 import AustrianLawLean.ZPO.Feiertagsruhe221
 import AustrianLawLean.ZPO.FristenFestsetzung
@@ -2777,6 +2780,7 @@ import AustrianLawLean.ZPO.Teilurteil391
 import AustrianLawLean.ZPO.UnterbrechungAnwalt160
 import AustrianLawLean.ZPO.UnterbrechungVerfahren
 import AustrianLawLean.ZPO.UnterbrechungWirkung163
+import AustrianLawLean.ZPO.Unterlassungsauftrag549
 import AustrianLawLean.ZPO.Urkundenbeweis292
 import AustrianLawLean.ZPO.UrkundenEchtheit311
 import AustrianLawLean.ZPO.UrkundenVorlage299
@@ -2797,6 +2801,10 @@ import AustrianLawLean.ZPO.VerhandlungsSchluss193
 import AustrianLawLean.ZPO.Versaeumungsurteil396
 import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 import AustrianLawLean.ZPO.VorbereitendeTagsatzung257
+import AustrianLawLean.ZPO.Wechselmandat555
+import AustrianLawLean.ZPO.WiederaufnahmeRechtsmittel543
+import AustrianLawLean.ZPO.Wiederaufnahmsklage532
+import AustrianLawLean.ZPO.Wiederaufnahmsverfahren537
 import AustrianLawLean.ZPO.Wiedereroeffnung194
 import AustrianLawLean.ZPO.ZeugenAusbleiben333
 import AustrianLawLean.ZPO.ZeugenLadung327
