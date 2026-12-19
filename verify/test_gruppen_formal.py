@@ -2557,6 +2557,177 @@ class TestAdr(unittest.TestCase):
         self.assertEqual(gf.lean_adr_fund(("III", 41, 2025)), "⟨BglTeil.iii, 41, 2025⟩")
 
 
+# --- Gruppe embleme: echte Texte des RIS (Kopf und Art. 1) --------------------------------------------------------------------------------------------------------------------------------------
+
+EMB_EINGANG_77 = ("Auf Grund des § 4 Abs. 1 Z 1 lit. c des Markenschutzgesetzes 1970, BGBl. Nr. 260, zuletzt geändert durch das Bundesgesetz BGBl. Nr. 109/1993, wird im Einvernehmen mit dem Bundesminister für "
+                  "auswärtige Angelegenheiten kundgemacht, daß der Name und die Abkürzung (in Englisch, Französisch und Spanisch) sowie das Emblem der Internationalen Organisation für Migration, welche im Markenregister "
+                  "des Österreichischen Patentamtes für jedermann zur Einsicht aufliegen, von der Registrierung nach dem Markenschutzgesetz ausgeschlossen sind.")
+EMB_LANG_77 = "Kundmachung des Bundesministers für wirtschaftliche Angelegenheiten betreffend den Namen und die Abkürzung (in Englisch, Französisch und Spanisch) sowie das Emblem der Internationalen Organisation für Migration<br/>StF: BGBl. II Nr. 77/1998"
+EMB_KURZ_77 = "Name, Abkürzung und Emblem - Internationale Organisation für Migration"
+EMB_LANG_153 = ("Kundmachung der Bundesministerin für Verkehr, Innovation und Technologie betreffend den Namen, die Abkürzung und das Emblem des Rahmenübereinkommens der Vereinten Nationen über Klimaänderungen "
+                "(New York, 1992)<br/>StF: BGBl. II Nr. 153/2001")
+EMB_EINGANG_153 = ("Auf Grund des § 4 Abs. 1 Z 1 lit. c des Markenschutzgesetzes 1970, BGBl. Nr. 260, zuletzt geändert durch die Bundesgesetze BGBl. I Nr. 111/1999 und BGBl. I Nr. 191/1999, wird im Einvernehmen mit der "
+                   "Bundesministerin für auswärtige Angelegenheiten kundgemacht, dass der Name, die Abkürzung und das Emblem des Rahmenübereinkommens der Vereinten Nationen über Klimaänderungen (New York, 1992) 1 ), welche "
+                   "im Markenregister des Österreichischen Patentamtes für jedermann zur Einsicht aufliegen, von der Registrierung nach dem Markenschutzgesetz ausgeschlossen sind. _______________ 1 ) Kundgemacht in BGBl. Nr. "
+                   "414/1994 in der Fassung BGBl. III Nr. 12/1999")
+EMB_LANG_402 = ("Kundmachung des Bundesministers für Verkehr, Innovation und Technologie betreffend den Namen, die Abkürzung und das Emblem der Organisation für Wirtschaftliche Zusammenarbeit und Entwicklung (OECD), "
+                "den Namen, die Abkürzung und das Emblem der Internationalen Energie - Agentur und den Namen, die Abkürzung und das Emblem der OECD Nuklear - Energie Agentur<br/>StF: BGBl. II Nr. 402/2002")
+EMB_EINGANG_402 = ("Auf Grund des § 4 Abs. 1 Z 1 lit. c des Markenschutzgesetzes 1970, BGBl. Nr. 260, zuletzt geändert durch das Bundesgesetz BGBl. I Nr. 143/2001, wird im Einvernehmen mit der Bundesministerin für "
+                   "auswärtige Angelegenheiten kundgemacht, dass der Name, die Abkürzung und das Emblem der Organisation für Wirtschaftliche Zusammenarbeit und Entwicklung (OECD), der Name, die Abkürzung und das Emblem "
+                   "der Internationalen Energie - Agentur und der Name, die Abkürzung und das Emblem der OECD Nuklear - Energie Agentur, welche im Markenregister des Österreichischen Patentamtes für jedermann zur Einsicht "
+                   "aufliegen, von der Registrierung nach dem Markenschutzgesetz ausgeschlossen sind.")
+EMB_LANG_344 = "Kundmachung des Bundesministers für Verkehr, Innovation und Technologie betreffend den Namen, die Abkürzung und das Emblem des ecuadorianischen Instituts für geistiges Eigentum (IEPI)<br/>StF: BGBl. II Nr. 344/2005"
+EMB_EINGANG_344 = ("Auf Grund des § 6 Abs. 2 des Markenschutzgesetzes 1970, BGBl. Nr. 260, zuletzt geändert durch das Bundesgesetz BGBl. I Nr. 149/2004, wird im Einvernehmen mit der Bundesministerin für auswärtige "
+                   "Angelegenheiten kundgemacht, dass § 6 Abs. 1 des Markenschutzgesetzes 1970 auf den Namen, die Abkürzung und das Emblem des ecuadorianischen Instituts für geistiges Eigentum (IEPI) Anwendung findet, "
+                   "welche im Markenregister des Österreichischen Patentamtes für jedermann zur Einsicht aufliegen.")
+EMB_LANG_29 = ("Kundmachung des Bundesministers für Verkehr, Innovation und Technologie betreffend den Namen, die Abkürzung, das Emblem und die Flagge der Afrikanischen Union (AU) sowie den Namen, die Abkürzung und "
+               "die Embleme der Neuen Partnerschaft für Afrikas Entwicklung (NEPAD)<br/>StF: BGBl. II Nr. 29/2007")
+EMB_KOPF_240 = ("Name, Abkürzung und Emblem - Nordische Investitionsbank BGBl. II Nr. 240/2000 28.07.2000 Kundmachung des Bundesministers für Verkehr, Innovation und Technologie betreffend den Namen (in Englisch, "
+                "Schwedisch, Finnisch, Norwegisch, Dänisch und Isländisch), die Abkürzung und das Emblem der Nordischen Investitionsbank StF: BGBl. II Nr. 240/2000 Auf Grund des § 4 Abs. 1 Z 1 lit. c des "
+                "Markenschutzgesetzes 1970, BGBl. Nr. 260, zuletzt geändert durch die Bundesgesetze BGBl. I Nr. 111/1999 und BGBl. I Nr. 191/1999, wird im Einvernehmen mit der Bundesministerin für auswärtige "
+                "Angelegenheiten kundgemacht, dass der Name (in Englisch, Schwedisch, Finnisch, Norwegisch, Dänisch und Isländisch), die Abkürzung und das Emblem der Nordischen Investitionsbank, welche im Markenregister "
+                "des Österreichischen Patentamtes für jedermann zur Einsicht aufliegen, von der Registrierung nach dem Markenschutzgesetz ausgeschlossen sind.")
+EMB_STUECK_77 = "BUNDESGESETZBLATT FÜR DIE REPUBLIK ÖSTERREICH Jahrgang 1998 Ausgegeben am 12. März 1998 Teil II 77. Verordnung: Name, Abkürzung und Emblem"
+
+
+def emb_quelle(gn: str, nor0: str, nor1: str | None, organ: str, inkraft: str, kurz: str, lang: str, kopf: str, art1: str | None, bgbl=None, stuecke=None) -> AdrQuelle:
+    docs = [fake_doc(nor0, "§ 0", organ, inkraft, kurz, lang, gn)]
+    texte = {nor0: kopf}
+    if nor1:
+        docs.append(fake_doc(nor1, "Art. 1", organ, inkraft, kurz, "", gn))
+        j, m, t = inkraft.split("-")
+        texte[nor1] = f"{kurz} {organ} Art. 1 {t}.{m}.{j} " + (art1 or "")                  # wie der Text des RIS: Kurztitel, Fundstelle, ‚Art. 1‘, Datum, Wortlaut
+    return AdrQuelle({gn: docs}, texte, stuecke=stuecke or {}, bgbl=bgbl or {})
+
+
+class TestEmbleme(unittest.TestCase):
+    def test_ausschluss_mit_art_1_vor_2004(self) -> None:
+        kopf = EMB_KURZ_77 + " BGBl. II Nr. 77/1998 13.03.1998 " + EMB_LANG_77.replace("<br/>", " ")
+        q = emb_quelle("10003579", "NOR1", "NOR2", "BGBl. II Nr. 77/1998", "1998-03-13", EMB_KURZ_77, EMB_LANG_77, kopf, EMB_EINGANG_77, stuecke={(77, 1998, "II"): EMB_STUECK_77})
+        offen: list[str] = []
+        x = gf.emb(q, gf.Eintrag("10003579", "x"), offen)
+        self.assertEqual(offen, [])
+        self.assertEqual((x.fund, x.ausgabe, x.ausgabe_beleg, x.inkraft, x.nor1), (("II", 77, 1998), "1998-03-12", "bgblPdf", "1998-03-13", "NOR2"))
+        self.assertEqual((x.stelle, x.einvernehmen, x.eingang, x.wirkung), ("wirtschaftliche Angelegenheiten", "auswärtige Angelegenheiten", (4, 1, 1, "c"), "ausschluss"))
+        self.assertEqual(x.geaendert_durch, [("", 109, 1993)])
+        self.assertEqual(x.einsicht, gf.EMB_ORT)
+        g = x.gegenstaende[0]
+        self.assertEqual((g.organisation, g.abkuerzung, g.sprachen), ("Internationalen Organisation für Migration", None, ["Englisch", "Französisch", "Spanisch"]))
+        self.assertEqual([(e.gut, e.mehrere, e.neu) for e in g.gueter], [("name", False, False), ("abkuerzung", False, False), ("emblem", False, False)])
+        self.assertEqual(x.langtitel, x.gegenstaende)
+        self.assertEqual(x.kurztitel_gueter, ["name", "abkuerzung", "emblem"])
+
+    def test_authentisches_bgbl_und_fussnote(self) -> None:
+        kopf = "Name, Abkürzung, Emblem - Rahmenübereinkommen über Klimaänderungen BGBl. II Nr. 153/2001 14.04.2001 " + EMB_LANG_153.replace("<br/>", " ")
+        q = emb_quelle("20001274", "NOR1", "NOR2", "BGBl. II Nr. 153/2001", "2001-04-14", "Name, Abkürzung, Emblem - Rahmenübereinkommen über Klimaänderungen", EMB_LANG_153, kopf, EMB_EINGANG_153,
+                       stuecke={(153, 2001, "II"): "Jahrgang 2001 Ausgegeben am 13. April 2001 Teil II"})
+        offen: list[str] = []
+        x = gf.emb(q, gf.Eintrag("20001274", "x"), offen)
+        self.assertEqual(offen, [])
+        self.assertEqual((x.ausgabe, x.ausgabe_beleg), ("2001-04-13", "bgblPdf"))
+        self.assertEqual(x.geaendert_durch, [("I", 111, 1999), ("I", 191, 1999)])
+        self.assertEqual(x.fussnote, [("", 414, 1994), ("III", 12, 1999)])
+        self.assertEqual(x.gegenstaende[0].organisation, "Rahmenübereinkommens der Vereinten Nationen über Klimaänderungen (New York, 1992)")      # ohne die Fußnotenmarke
+        self.assertEqual([e.gut for e in x.gegenstaende[0].gueter], ["name", "abkuerzung", "emblem"])
+        q2 = emb_quelle("20001274", "NOR1", "NOR2", "BGBl. II Nr. 153/2004", "2004-04-14", "Name, Abkürzung, Emblem - x", EMB_LANG_153.replace("2001", "2004"), kopf, EMB_EINGANG_153,
+                        bgbl={("153", 2004): {"Ausgabedatum": "2004-04-13"}})
+        offen = []
+        y = gf.emb(q2, gf.Eintrag("20001274", "x"), offen)
+        self.assertEqual((y.ausgabe, y.ausgabe_beleg), ("2004-04-13", "bgblAuth"))
+
+    def test_mehrere_organisationen_getrennt(self) -> None:
+        kopf = "x " + EMB_LANG_402.replace("<br/>", " ")
+        q = emb_quelle("20002277", "NOR1", "NOR2", "BGBl. II Nr. 402/2002", "2002-11-06", "Name, Abkürzung und Emblem - OECD", EMB_LANG_402, kopf, EMB_EINGANG_402,
+                       stuecke={(402, 2002, "II"): "Ausgegeben am 5. November 2002"})
+        offen: list[str] = []
+        x = gf.emb(q, gf.Eintrag("20002277", "x"), offen)
+        self.assertEqual(offen, [])
+        self.assertEqual([(g.organisation, g.abkuerzung) for g in x.gegenstaende],
+                         [("Organisation für Wirtschaftliche Zusammenarbeit und Entwicklung (OECD)", "OECD"), ("Internationalen Energie - Agentur", None), ("OECD Nuklear - Energie Agentur", None)])
+        self.assertEqual(x.langtitel, x.gegenstaende)
+
+    def test_verbot_nach_paragraph_6(self) -> None:
+        kopf = "x " + EMB_LANG_344.replace("<br/>", " ")
+        q = emb_quelle("20004358", "NOR1", "NOR2", "BGBl. II Nr. 344/2005", "2005-10-19", "Name, Abkürzung und Emblem des ecuadorianischen Instituts für geistiges Eigentum (IEPI)", EMB_LANG_344, kopf,
+                       EMB_EINGANG_344, bgbl={("344", 2005): {"Ausgabedatum": "2005-10-18"}})
+        offen: list[str] = []
+        x = gf.emb(q, gf.Eintrag("20004358", "x"), offen)
+        self.assertEqual(offen, [])
+        self.assertEqual((x.eingang, x.wirkung), ((6, 2, None, None), "verbot"))
+        g = x.gegenstaende[0]
+        self.assertEqual((g.organisation, g.abkuerzung), ("ecuadorianischen Instituts für geistiges Eigentum (IEPI)", "IEPI"))
+        self.assertEqual([e.gut for e in g.gueter], ["name", "abkuerzung", "emblem"])
+        self.assertFalse(any(e.mehrere for e in g.gueter))        # ‚den Namen‘ ist der Akkusativ des Singulars, kein Plural
+
+    def test_nur_kopf_und_mehrzahl_mit_flagge(self) -> None:
+        q = emb_quelle("20000808", "NOR1", None, "BGBl. II Nr. 240/2000", "2000-07-28", "Name, Abkürzung und Emblem - Nordische Investitionsbank",
+                       "Kundmachung des Bundesministers für Verkehr, Innovation und Technologie betreffend den Namen (in Englisch, Schwedisch, Finnisch, Norwegisch, Dänisch und Isländisch), die Abkürzung und das Emblem "
+                       "der Nordischen Investitionsbank<br/>StF: BGBl. II Nr. 240/2000", EMB_KOPF_240, None, stuecke={(240, 2000, "II"): "Ausgegeben am 27. Juli 2000"})
+        offen: list[str] = []
+        x = gf.emb(q, gf.Eintrag("20000808", "x"), offen)
+        self.assertEqual(offen, [])
+        self.assertIsNone(x.nor1)
+        self.assertEqual(x.gegenstaende[0].sprachen, ["Englisch", "Schwedisch", "Finnisch", "Norwegisch", "Dänisch", "Isländisch"])
+        self.assertEqual(x.geaendert_durch, [("I", 111, 1999), ("I", 191, 1999)])
+        gs = gf.emb_gegenstaende("der Name, die Abkürzung, das Emblem und die Flagge der Afrikanischen Union (AU) sowie der Name, die Abkürzung und die Embleme der Neuen Partnerschaft für Afrikas Entwicklung (NEPAD)")
+        assert gs is not None
+        self.assertEqual([(g.organisation, g.abkuerzung, [(e.gut, e.mehrere) for e in g.gueter]) for g in gs],
+                         [("Afrikanischen Union (AU)", "AU", [("name", False), ("abkuerzung", False), ("emblem", False), ("flagge", False)]),
+                          ("Neuen Partnerschaft für Afrikas Entwicklung (NEPAD)", "NEPAD", [("name", False), ("abkuerzung", False), ("emblem", True)])])
+
+    def test_unbekanntes_muster_ist_offen_nie_geraten(self) -> None:
+        self.assertIsNone(gf.emb_gegenstaende("die Karte des Vereins Muster"))
+        self.assertIsNone(gf.emb_gegenstaende("der Name Mustervereins"))              # ohne Artikel und ‚des/der‘ vor der Organisation
+        kopf = "x Auf Grund des § 99 Abs. 1 des Markenschutzgesetzes 1970 ... wird kundgemacht"
+        q = emb_quelle("1", "NOR1", None, "BGBl. II Nr. 240/2000", "2000-07-28", "Name, Abkürzung - x", "Kundmachung des Bundesministers für Verkehr betreffend den Namen des Vereins X<br/>StF: BGBl. II Nr. 240/2000",
+                       kopf.replace("x Auf", "StF: BGBl. II Nr. 240/2000 Auf"), None)
+        offen: list[str] = []
+        x = gf.emb(q, gf.Eintrag("1", "x"), offen)
+        self.assertIsNone(x.eingang)
+        self.assertTrue(any("Wortlaut ohne das Muster" in o for o in offen))
+        self.assertTrue(any("Ausgabetag" in o for o in offen))
+
+    def test_kurztitel_gueter_und_reihenfolge(self) -> None:
+        self.assertEqual(gf.emb_kurztitel_gueter("Name, Abkürzung und Emblem - Internationale Organisation"), ["name", "abkuerzung", "emblem"])
+        self.assertEqual(gf.emb_kurztitel_gueter("Name, Abkürzung, Emblem und Flagge der Afrikanischen Union (AU)"), ["name", "abkuerzung", "emblem", "flagge"])
+        self.assertEqual(gf.emb_kurztitel_gueter("Emblem, Name, Abkürzung - x"), ["emblem", "name", "abkuerzung"])
+
+    def test_lean_ausgabe(self) -> None:
+        g = gf.EmbGegenstand("Internationalen Organisation für Migration", None, [gf.EmbEinzel("name", False, False), gf.EmbEinzel("emblem", True, True)], ["Englisch"])
+        self.assertEqual(gf.lean_emb_gegenstand(g),
+                         '⟨"Internationalen Organisation für Migration", none, [⟨.name, false, false⟩, ⟨.emblem, true, true⟩], ["Englisch"]⟩')
+
+    def test_rechtsgrundlagen_ketten(self) -> None:
+        n = {("10001415", "2", "1997-01-01"): [{"nor": "A", "inkraft": "1997-01-01", "ausser": "2003-12-31"}],
+             ("10001415", "4", "1997-01-01"): [{"nor": "A4", "inkraft": "1997-01-01", "ausser": "2003-12-31"}],
+             ("20002988", "4", "2004-01-01"): [{"nor": "B", "inkraft": "2004-01-01", "ausser": "2013-06-30"}, ],
+             ("20002988", "11", "2004-01-01"): [{"nor": "B11", "inkraft": "2004-01-01", "ausser": None}],
+             ("10002180", "4", "1997-01-01"): [{"nor": "M4a", "inkraft": "1996-01-01", "ausser": "2019-01-13"}],
+             ("10002180", "4", "2019-01-14"): [{"nor": "M4b", "inkraft": "2019-01-14", "ausser": None}],
+             ("10002180", "6", "1997-01-01"): [{"nor": "M6", "inkraft": "1977-08-01", "ausser": None}]}
+        texte = {"M4a": "c) aus Zeichen internationaler Organisationen, denen ein Mitgliedsland ... kundgemacht worden sind.", "M4b": "c) aus Zeichen internationaler Organisationen, ... kundgemacht worden sind und ihre Eintragung als Marke geeignet ist, beim Publikum den Eindruck einer Verbindung zu der betreffenden Organisation hervorzurufen"}
+        docs = {"10002180": [fake_doc("NOR0", "§ 0", "BGBl. Nr. 260/1970", "1970-07-01", "MSchG", "", "10002180")]}
+        q = FakeQuelle(docs, texte, normen=n)
+        offen: list[str] = []
+        r = gf.emb_rechtsgrundlagen(q, offen)
+        self.assertEqual(r["kund"], [("A", "1997-01-01", "2003-12-31"), ("B", "2004-01-01", "2013-06-30")])
+        self.assertEqual(r["beginn"], [("A4", "1997-01-01", "2003-12-31"), ("B11", "2004-01-01", None)])
+        self.assertEqual(r["m4"], [("M4a", "1996-01-01", "2019-01-13"), ("M4b", "2019-01-14", None)])
+        self.assertEqual(r["verbindung_seit"], "2019-01-14")
+        self.assertEqual(offen, [])
+
+    def test_aenderungen_aus_dem_kopf(self) -> None:
+        aend = ("BGBl. Nr. 350/1977 (NR: GP XIV)\r\nBGBl. Nr. 109/1993 (NR: GP XVIII)\r\nBGBl. Nr. 917/1993 (K über Idat)\r\nBGBl. I Nr. 111/1999 (NR: GP XX)\r\n[CELEX-Nr.: 389L0104]\r\n"
+                "BGBl. I Nr. 149/2004 (NR: GP XXII)\r\nBGBl. I Nr. 126/2013 (NR: GP XXIV)")
+        d0 = fake_doc("NOR0", "§ 0", "BGBl. Nr. 260/1970", "1970-07-01", "MSchG", "", "10002180")
+        d0["Data"]["Metadaten"]["Bundesrecht"]["BrKons"]["Aenderung"] = aend
+        q = AdrQuelle({"10002180": [d0]}, {}, stuecke={(109, 1993, ""): "Jahrgang 1993 Ausgegeben am 12. Februar 1993", (111, 1999, "I"): "Ausgegeben am 22. Juli 1999"},
+                      bgbl={("149", 2004): {"Ausgabedatum": "2004-12-30"}})
+        offen: list[str] = []
+        self.assertEqual(gf.emb_aenderungen(q, offen), [(("", 109, 1993), "1993-02-12"), (("I", 111, 1999), "1999-07-22"), (("I", 149, 2004), "2004-12-30")])
+        self.assertEqual(offen, [])
+
+
 class TestSpeicher(unittest.TestCase):
     def test_fehlendes_dokument_ohne_holen(self) -> None:
         with self.assertRaises(gf.NichtImSpeicher):

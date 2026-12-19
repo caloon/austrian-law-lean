@@ -12,9 +12,10 @@
       "dokumentnummer": "NOR12015591",
       "dateien": [
         "AustrianLawLean/Gruppen/AdrKundmachungen.lean",
+        "AustrianLawLean/Gruppen/Embleme.lean",
         "AustrianLawLean/Gruppen/Strassenverlauf.lean"
       ],
-      "notiz": "Abs 1: Beginn der Rechtsverbindlichkeit ‚nach Ablauf des Tages der Kundmachung‘ (Tag der Herausgabe und Versendung des Bundesgesetzblattes); im RIS ‚Bundesgesetzblatt 1996‘ (BGBl. Nr. 660/1996), aufgehoben durch BGBl. I Nr. 100/2003; zitiert in der Fassung vom 1. 1. 1997 bis 31. 12. 2003 (Gruppe strassenverlauf), im RIS nur mit --datum abrufbar",
+      "notiz": "Abs 1: Beginn der Rechtsverbindlichkeit ‚nach Ablauf des Tages der Kundmachung‘ (Tag der Herausgabe und Versendung des Bundesgesetzblattes); im RIS ‚Bundesgesetzblatt 1996‘ (BGBl. Nr. 660/1996), aufgehoben durch BGBl. I Nr. 100/2003; zitiert in der Fassung vom 1. 1. 1997 bis 31. 12. 2003 (Gruppe strassenverlauf), im RIS nur mit --datum abrufbar; Gruppe embleme: ebenso für die Kundmachungen im Teil II 1998 bis 2003",
       "ausser_kraft": "2003-12-31"
     },
     {
@@ -24,13 +25,14 @@
       "nummer": "2",
       "dokumentnummer": "NOR40018124",
       "dateien": [
-        "AustrianLawLean/Gruppen/AdrKundmachungen.lean"
+        "AustrianLawLean/Gruppen/AdrKundmachungen.lean",
+        "AustrianLawLean/Gruppen/Embleme.lean"
       ],
       "historisch": [
         "NOR12015589",
         "NOR12016978"
       ],
-      "notiz": "Abs 5 Z 1 und 5 sowie Abs 6: Teil III des Bundesgesetzblattes (Staatsverträge und darauf bezogene Kundmachungen); im RIS ‚Bundesgesetzblatt 1996‘ (BGBl. Nr. 660/1996), aufgehoben durch BGBl. I Nr. 100/2003; zitiert in der letzten Fassung vom 1. 7. 2001 bis 31. 12. 2003 (Gruppe adr-kundmachungen); die beiden früheren Fassungen NOR12015589 (1. 1. 1997 bis 30. 1. 1998) und NOR12016978 (31. 1. 1998 bis 30. 6. 2001) als Normgeschichte (Abs 5 Z 1 und 5 in allen drei Fassungen gleich), im RIS nur mit --datum abrufbar",
+      "notiz": "Abs 5 Z 1 und 5 sowie Abs 6: Teil III des Bundesgesetzblattes (Staatsverträge und darauf bezogene Kundmachungen); im RIS ‚Bundesgesetzblatt 1996‘ (BGBl. Nr. 660/1996), aufgehoben durch BGBl. I Nr. 100/2003; zitiert in der letzten Fassung vom 1. 7. 2001 bis 31. 12. 2003 (Gruppe adr-kundmachungen); die beiden früheren Fassungen NOR12015589 (1. 1. 1997 bis 30. 1. 1998) und NOR12016978 (31. 1. 1998 bis 30. 6. 2001) als Normgeschichte (Abs 5 Z 1 und 5 in allen drei Fassungen gleich), im RIS nur mit --datum abrufbar; Abs 3 (sonstige Kundmachungen der Bundesminister im Bundesgesetzblatt II) und Abs 2 (Teil II) zitiert von der Gruppe embleme (alle drei Fassungen, Abs 3 gleich)",
       "ausser_kraft": "2003-12-31"
     }
   ]

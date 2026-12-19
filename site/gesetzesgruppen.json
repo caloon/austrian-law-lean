@@ -124,10 +124,10 @@
    "name": "Schutz von Namen und Emblemen internationaler Organisationen",
    "menuename": "Namen und Embleme",
    "einheit": ["Kundmachung", "Kundmachungen"],
-   "beschreibung": "Kundmachungen, mit denen Name, Abkürzung und Emblem einer internationalen Organisation oder eines Übereinkommens mitgeteilt werden.",
+   "beschreibung": "Die 43 geltenden Kundmachungen der Bundesminister im Bundesgesetzblatt II (1998 bis 2012), deren Kurztitel im RIS mit „Name, Abkürzung“ beginnt. Sie machen nach dem Markenschutzgesetz 1970 Name, Abkürzung und Emblem (zum Teil Fahne oder Flagge) einer internationalen Organisation oder Einrichtung kund: 42 schließen sie von der Registrierung als Marke aus (§ 4 Abs 1 Z 1 lit c), eine wendet das Verbot der Benutzung an (§ 6 Abs 1, über § 6 Abs 2). Das ist noch nicht der ganze Bereich: Im konsolidierten Bundesrecht beginnen 158 Kundmachungen mit Name, Abkürzung, Emblem, Fahne oder Flagge; 43 davon sind diese Gruppe, 115 mit anderem Kurztitel („Emblem – …“, „Name und Emblem …“) stehen noch außerhalb und folgen in einer späteren Erweiterung.",
    "regel": {"titel": "^Name, Abkürzung", "typ": ["K"], "kreis": ["Bund"]},
-   "regel_text": "Typ K im Bundesrecht, Kurztitel beginnt mit „Name, Abkürzung“.",
-   "rechtsgrundlagen": [],
+   "regel_text": "Typ K im Bundesrecht, Kurztitel beginnt mit „Name, Abkürzung“ (nur geltende Kundmachungen im konsolidierten Bestand). Von den 158 Kundmachungen des Typs K, deren Kurztitel mit Name, Namen, Abkürzung, Abkürzungen, Emblem, Embleme, Fahne oder Flagge beginnt, sind 43 in der Gruppe; 115 mit anderem Kurztitel („Emblem – …“, „Name und Emblem …“, „Fahne …“; ein Teil davon im Bundesgesetzblatt vor 1997) stehen noch außerhalb, die Erweiterung macht eine spätere Tranche. Außer Kraft getretene Kundmachungen (etwa BGBl. II Nr. 337/2005) gehören nicht dazu; ob es Kundmachungen gibt, die nur im Bundesgesetzblatt (BGBl. authentisch) und nicht im konsolidierten Bestand stehen, ist nicht gezeigt.",
+   "rechtsgrundlagen": [["Bund", "10002180"], ["Bund", "10002271"], ["Bund", "10001415"], ["Bund", "20002988"]],
    "karte": null
   },
   {

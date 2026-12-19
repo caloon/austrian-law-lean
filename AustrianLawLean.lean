@@ -1519,6 +1519,9 @@ import AustrianLawLean.Gruppen.AdrKundmachungenPruefung
 import AustrianLawLean.Gruppen.AkademischeGrade
 import AustrianLawLean.Gruppen.AkademischeGradeDaten
 import AustrianLawLean.Gruppen.AkademischeGradePruefung
+import AustrianLawLean.Gruppen.Embleme
+import AustrianLawLean.Gruppen.EmblemeDaten
+import AustrianLawLean.Gruppen.EmblemePruefung
 import AustrianLawLean.Gruppen.Fundstelle
 import AustrianLawLean.Gruppen.Gemeindewappen
 import AustrianLawLean.Gruppen.GemeindewappenDaten

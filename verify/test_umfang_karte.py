@@ -335,7 +335,10 @@ class Gruppenseiten(unittest.TestCase):
 
     def test_navigation_zaehlt_nicht(self) -> None:
         nur_navigation = [d for i, d in self.daten.items() if i not in ge.dateien()]
-        self.assertTrue(nur_navigation, "es gibt Gruppen, die nur Navigation sind")
+        # Seit der Gruppe `embleme` (19. 12. 2026) ist jede Gruppe formal erfasst; die Prüfung gilt für künftige Gruppen, die zunächst nur Navigation sind.
+        # Ohne solche Gruppe läuft die Schleife nicht: dann ausdrücklich übersprungen, nicht still bestanden.
+        if not nur_navigation:
+            self.skipTest("keine Gruppe ist nur Navigation: alle Gruppen in site/gesetzesgruppen.json sind formal erfasst")
         for d in nur_navigation:
             self.assertFalse(d["formal"], d["id"])
             self.assertIsNone(d["datei"], d["id"])

@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10002271",
+  "indizes": [
+    "29/07 Gewerblicher Rechtsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "PVÜ",
+      "gesetzesnummer": "10002271",
+      "art": "Art.",
+      "nummer": "6b",
+      "dokumentnummer": "NOR12029405",
+      "hash": "sha256:749bb87785d10b4eb0cee74957b946e36b50202ef3aa8d0796207fd31e430d25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/Gruppen/Embleme.lean"
+      ],
+      "notiz": "Pariser Verbandsübereinkunft zum Schutz des gewerblichen Eigentums (Stockholmer Fassung, BGBl. Nr. 399/1973): im RIS ‚Art. 6b‘, im Text ‚Artikel 6 ter‘ (Verbot der Eintragung und des Gebrauchs von Hoheitszeichen und Kennzeichen zwischenstaatlicher Organisationen; Abs 1 lit b, Abs 3 lit b: Mitteilung durch das Internationale Büro, Abs 6); Gruppe embleme"
+    }
+  ]
+}
