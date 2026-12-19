@@ -49,6 +49,12 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   Gruppenseiten und Unterseiten je Richtlinie unter `richtlinien/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
+Rechtsprechung (`tools/rechtsprechung_seite.py`): Der Abschnitt `## Rechtsprechung` der Lean-Module wird aus den Lean-Dateien gelesen. Daraus entstehen
+die Übersicht `rechtsprechung.html` (im Menü unter „Gesetze“), je Gesetz eine Detailseite `rechtsprechung/<kürzel>.html` (große Gesetze auf
+mehreren Seiten) mit dem Wortlaut in »…« und der Einordnung je Modul, und, mit `--api-docs`, in der kopierten API-Dokumentation anstelle der
+langen Liste eine kompakte Tabelle je Modul (`docs_rechtsprechung`, neben `docs_lokal`; die Lean-Dateien bleiben unverändert). Was der Parser
+nicht eindeutig erkennt, bleibt Liste; der Bau gibt die Zählung mit dem Grund je unverändertem Punkt aus.
+
 Unterseiten ohne Platzhalter: `DIAGRAMM_SEITEN` (unter `diagramme/`) und `VERWANDTE_SEITEN` (je Projekt eine Datei
 `site/verwandte/<name>.md`, Ausgabe `verwandte/<name>.html`, Übersicht `site/verwandte.md`).
 
@@ -93,6 +99,8 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import Lean4Lexer
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import rechtsprechung_seite  # noqa: E402  (Rechtsprechung als Tabelle und Detailseiten)
 REPO = "https://github.com/haraldschilly/austrian-law-lean"
 TITEL = "Österreichisches Recht in Lean 4"
 
@@ -141,6 +149,7 @@ MENUE = [
         ("grundrechte.html", "Grundrechte", "StGG, EMRK, B-VG und Datenschutz, mit Prüfschablonen und Lücken."),
         ("steuern.html", "Steuern und Abgaben", "Jede Steuer, Abgabe und Gebühr mit Gesetz und Paragraph."),
         ("richtlinien.html", "Richtlinien", "Was Verwaltungsrichtlinien sagen, getrennt vom Gesetz."),
+        ("rechtsprechung.html", "Rechtsprechung", "Rechtssätze der Gerichte je Gesetz, mit Wortlaut und Einordnung in den Modulen."),
         ("gesetze/gruppen.html", "Kleine Vorschriften", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
          gruppen_untermenue()),
         ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
@@ -1998,6 +2007,13 @@ def docs_lokal(docs: Path, mathjax: Path | None) -> None:
                          "für MathJax: tools/mathjax_holen.sh und --mathjax):\n  " + "\n  ".join(rest[:20]))
 
 
+def docs_rechtsprechung(docs: Path, rs: "rechtsprechung_seite.Daten") -> dict:
+    """Ersetzt in der kopierten API-Dokumentation die lange Liste „Rechtsprechung“ im Modulkopf durch eine Tabelle
+    (`tools/rechtsprechung_seite.py`); die Lean-Dateien bleiben, wie sie sind. Listenpunkte, die der Parser nicht eindeutig
+    erkennt, bleiben als Liste unter der Tabelle. Gibt die Zählung zurück."""
+    return rechtsprechung_seite.docs_umstellen(docs, rs)
+
+
 # --- Ausprobieren: eine Seite je Prüfung mit Eingabe, Befehl und echter Ausgabe (site/pruefungen.json) ---------
 
 PRUEFUNGEN_JSON = ROOT / "site" / "pruefungen.json"
@@ -2544,6 +2560,11 @@ def main() -> None:
     menue_pruefen()
     hat_docs = a.api_docs is not None
     hat_leanviz = a.leanviz is not None
+    try:
+        rs = rechtsprechung_seite.lade(ROOT)
+    except ValueError as exc:
+        raise SystemExit(f"FEHLER (Rechtsprechung): {exc}") from exc
+    rs_zaehlung: dict | None = None   # Zählung der Umstellung in der API-Dokumentation (nur mit --daten und --api-docs)
     if a.daten is not None:
         daten_leeren(a.daten)
         statisch = a.daten / "statisch"
@@ -2551,6 +2572,7 @@ def main() -> None:
         if hat_docs:
             shutil.copytree(a.api_docs, statisch / "docs")
             docs_lokal(statisch / "docs", a.mathjax)
+            rs_zaehlung = docs_rechtsprechung(statisch / "docs", rs)
         if hat_leanviz:
             shutil.copytree(a.leanviz, statisch / "leanviz")
 
@@ -2748,6 +2770,15 @@ def main() -> None:
             )
         titel, body = md_zu_html(l_text, toc=True, seite=ausgabe)
         eintragen(titel, aktuell, body=body)
+
+    # Rechtsprechung: Übersicht und je Gesetz eine Detailseite (tools/rechtsprechung_seite.py). Wo die API-Dokumentation umgestellt wurde,
+    # zeigt der Link zurück auf die Zeile der Tabelle des Moduls, sonst auf den Abschnitt „Rechtsprechung“ der Seite.
+    rs_umgestellt = rs_zaehlung["umgestellt"] if rs_zaehlung is not None else None
+    for s in rechtsprechung_seite.seiten_html(
+            rs, lambda v: v.anker if rs_umgestellt is None or v.modul.name in rs_umgestellt else "Rechtsprechung"):
+        eintragen(s["titel"], "rechtsprechung.html", pfad=s["rel_url"], body=s["body"])
+    eintragen("Rechtsprechung", "rechtsprechung.html", body=rechtsprechung_seite.uebersicht_html(rs))
+    print(rechtsprechung_seite.zaehlung_text(rs, rs_zaehlung))
 
     pfade = [s["pfad"] for s in DATEN_SEITEN]
     doppelt = sorted({x for x in pfade if pfade.count(x) > 1})
