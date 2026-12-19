@@ -40,7 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 207 (8 Treffer, alle gelesen), § 208 (23 Treffer, 10 gelesen), § 209 (1 Treffer). Nicht abgefragt: die übrigen 13 Treffer zu § 208, VwGH und VfGH. Rechtssätze im Wortlaut:
-* § 209, OLG Linz **RI0100143** (`ECLI:AT:OLG0819:2023:RI0100143`, 10R36/23d; 2023-06-16): »Die für das Vergleichsprotokoll in § 209 Abs 3 ZPO normierte Notwendigkeit (auch) der Parteienunterschrift ist Voraussetzung für den Eintritt der prozessualen Wirksamkeit eines Prozessvergleichs. Erfolgt die Protokollierung auf Tonträger, so kommt einem (Teil-)Vergleich seit der ZVN 2022 daher nur dann prozessbeendende Wirkung zu, wenn entweder das „Protokolldeckblatt“ (§ 209 Abs 2 ZPO) oder ein im Zuge der Verhandlung verfasster Vergleichstext sowohl von dem die Verhandlung leitenden Entscheidungsorgan als auch von den Parteien bzw. deren Vertretern unterfertigt wird.« Einordnung: Die Parteienunterschrift unter dem Vergleichsprotokoll ist Voraussetzung der prozessualen Wirksamkeit des Prozessvergleichs, bei Tonträgerprotokoll muss das Deckblatt oder der Vergleichstext vom Richter und von den Parteien unterfertigt sein; modelliert in `vergleichProzessualWirksam`.
+* § 209, OLG Innsbruck **RI0100143** (`ECLI:AT:OLG0819:2023:RI0100143`, 10R36/23d; 2023-06-16): »Die für das Vergleichsprotokoll in § 209 Abs 3 ZPO normierte Notwendigkeit (auch) der Parteienunterschrift ist Voraussetzung für den Eintritt der prozessualen Wirksamkeit eines Prozessvergleichs. Erfolgt die Protokollierung auf Tonträger, so kommt einem (Teil-)Vergleich seit der ZVN 2022 daher nur dann prozessbeendende Wirkung zu, wenn entweder das „Protokolldeckblatt“ (§ 209 Abs 2 ZPO) oder ein im Zuge der Verhandlung verfasster Vergleichstext sowohl von dem die Verhandlung leitenden Entscheidungsorgan als auch von den Parteien bzw. deren Vertretern unterfertigt wird.« Einordnung: Die Parteienunterschrift unter dem Vergleichsprotokoll ist Voraussetzung der prozessualen Wirksamkeit des Prozessvergleichs, bei Tonträgerprotokoll muss das Deckblatt oder der Vergleichstext vom Richter und von den Parteien unterfertigt sein; modelliert in `vergleichProzessualWirksam`.
 * § 207, OGH **RS0037255** (`ECLI:AT:OGH0002:1981:RS0037255`, 3Ob579/81; 6Ob519/88; 1988-02-11): »Nach der österreichischen Zivilprozessordnung ist die Aufnahme des Verhandlungsprotokolles immer auch eine Tätigkeit des Richters. Der Richter hat nicht einfach nur mitzuhören und das Gehörte festzuhalten, sondern er muss das Gehörte einprägsam in sich aufnehmen und verarbeiten und hat dann die Erklärungen der Parteien nicht in ihren wörtlichen Formulierungen, sondern in ihrem wirklichen Gehalt zu protokollieren.« Einordnung: Der Richter hat die Erklärungen in ihrem wirklichen Gehalt, nicht wörtlich, zu protokollieren; das stützt § 208 Abs 2 Satz 1, ist aber ohne Zahl oder Voraussetzung und nicht eigens modelliert.
 * § 207, OGH **RS0037257** (`ECLI:AT:OGH0002:1956:RS0037257`, 1Ob187/56; 6Ob241/58; 1958-10-01): »Auch ein Urteilsvermerk (Versäumungsurteil) kann über Antrag berichtigt werden, selbst wenn nicht sofort gegen dessen Inhalt Widerspruch erhoben wurde.« Einordnung: Auch ein Urteilsvermerk kann über Antrag berichtigt werden, selbst wenn nicht sofort Widerspruch erhoben wurde; modelliert in `urteilsvermerkBerichtigbar`.
 * § 207, gelesen, nicht verwertet: RS0115000 (Verhandlungsprotokoll und selbständige Sachanträge im Außerstreitverfahren), RS0035640 (Stellung des Prozessvertreters bei einem Rekurs), RS0037243 (Berichtigung der Ziffer des Klagebegehrens im Urteil, § 419), RS0005773 (sinngemäße Anwendung im Abhandlungsverfahren), RS0037250 und RS0037259 (Protokoll der Widerspruchsverhandlung; abgesonderte Anfechtung der Protokollberichtigung, siehe `AustrianLawLean.ZPO.ProtokollWiderspruch210`).
@@ -53,7 +53,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 **Wortlaut:** § 209 Abs 3 Satz 2 ZPO „Wurde ein Vergleich geschlossen, so ist auch die Unterschrift der Parteien oder ihrer Vertreter erforderlich, und, wenn Dritte dem Vergleich beitreten, auch die Unterschrift dieser.“ (`NOR40243651`).
 
-**Rechtsprechung:** OLG Linz RI0100143: Die Parteienunterschrift ist Voraussetzung der prozessualen Wirksamkeit des Prozessvergleichs. OGH RS0037390 (2009, zu § 213 mit § 209 gelesen): Die Unterschrift der Parteien auf dem Verhandlungsprotokoll ist erwünscht, aber kein Gültigkeitserfordernis.
+**Rechtsprechung:** OLG Innsbruck RI0100143: Die Parteienunterschrift ist Voraussetzung der prozessualen Wirksamkeit des Prozessvergleichs. OGH RS0037390 (2009, zu § 213 mit § 209 gelesen): Die Unterschrift der Parteien auf dem Verhandlungsprotokoll ist erwünscht, aber kein Gültigkeitserfordernis.
 
 **Modell:** `unterschriftErforderlich` verlangt die Parteiunterschrift nur beim Vergleich (`besteht`), sonst regelt § 209 Abs 3 sie nicht (`Prozessfaehigkeit.Ausgang.nichtGeregelt`); `vergleichProzessualWirksam` hält fest, dass ohne Parteiunterschrift die Wirksamkeit ausgeschlossen ist. Die beiden Aussagen betreffen verschiedene Gegenstände (Vergleich gegen Protokoll insgesamt); der Rechtssatz RS0037390 ist deshalb nur als Spannung zur Kenntnis genommen (`parteiunterschrift_vergleich_und_protokoll`).
 
@@ -88,7 +88,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 207, 208, 209 ZPO, OLG Linz RI0100143 | `mindestinhalt_gdw`, `uebertragung_entfaellt_nur_bei_erledigung`, `vergleich_unterschrift_beispiele`
+-- Modultabelle: §§ 207, 208, 209 ZPO, OLG Innsbruck RI0100143 | `mindestinhalt_gdw`, `uebertragung_entfaellt_nur_bei_erledigung`, `vergleich_unterschrift_beispiele`
 
 namespace AustrianLawLean.ZPO.Verhandlungsprotokoll207
 
@@ -267,7 +267,7 @@ def unterschriftErforderlich (u : Unterzeichner) (vergleichGeschlossen dritteTre
 def namenBeisetzen (kannNichtOderNurHandzeichen : Bool) : Ausgang :=
   if kannNichtOderNurHandzeichen then .besteht else .nichtGeregelt
 
-/-- Ist der Prozessvergleich prozessual wirksam? Ohne die Unterschrift der Parteien (oder ihrer Vertreter) nein (`ausgeschlossen`; OLG Linz RI0100143); mit ihr regelt der Rechtssatz die weiteren Voraussetzungen nicht (`nichtGeregelt`).
+/-- Ist der Prozessvergleich prozessual wirksam? Ohne die Unterschrift der Parteien (oder ihrer Vertreter) nein (`ausgeschlossen`; OLG Innsbruck RI0100143); mit ihr regelt der Rechtssatz die weiteren Voraussetzungen nicht (`nichtGeregelt`).
     Bei Protokollierung auf Tonträger muss das Protokolldeckblatt oder ein im Zuge der Verhandlung verfasster Vergleichstext vom Richter und von den Parteien unterfertigt sein (Eingabe `richterUndParteienUnterfertigt`).
     * @key p209/abs3/satz2 -/
 def vergleichProzessualWirksam (richterUndParteienUnterfertigt : Bool) : Ausgang :=

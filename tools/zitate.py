@@ -166,7 +166,9 @@ def judikatur_texte(src: str, *, judikatur_dir: Path | None = None, fehlend: lis
             for r in e.get("rs", []):
                 if e.get("dokumenttyp") == "Rechtssatz" or r not in idx:
                     idx[r] = e
-            if e.get("ecli"):
+            # Ein Rechtssatz, dessen ECLI auf eine andere RS-Nummer zeigt (Fehler im RIS), belegt die ECLI nicht.
+            if e.get("ecli") and (e.get("dokumenttyp") != "Rechtssatz" or not e.get("rs")
+                                  or e["ecli"].rsplit(":", 1)[-1] in e["rs"]):
                 idx[e["ecli"]] = e
         finde_dok = by_id.get
     else:
