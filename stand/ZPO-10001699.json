@@ -5777,6 +5777,461 @@
       "dateien": [
         "AustrianLawLean/ZPO/Berufung461.lean"
       ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "468",
+      "dokumentnummer": "NOR40124570",
+      "hash": "sha256:215e788a667c7e5fd42323f5d74cfed7f67fa3f269e303a3bad321ecfad40e0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsbeantwortung468.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "469",
+      "dokumentnummer": "NOR40124581",
+      "hash": "sha256:0fe33e7cc7f24cd82b957dc6e193c1ec51b03b583530e67272acfa03cdf80092",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsbeantwortung468.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "470",
+      "dokumentnummer": "NOR40105051",
+      "hash": "sha256:491a9d8071d99cacc37a6ed57447ccd13b124151c7b417e8571a4407d0bbc4f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsbeantwortung468.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "471",
+      "dokumentnummer": "NOR40172761",
+      "hash": "sha256:101923e3d138bda1bf51f5f084a52f930f81d13760836694965ce30972efb556",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsbeantwortung468.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "472",
+      "dokumentnummer": "NOR12020613",
+      "hash": "sha256:9f882c5c5cb4edc8f710e04baf8c61268bd0029eddb69ab603d5a7ccbe1f1782",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsbeantwortung468.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "473",
+      "dokumentnummer": "NOR12020614",
+      "hash": "sha256:6e029f021287bcb70ede4c2025719f5bebd99276b06ec593de6f42cad93c2e32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsbeantwortung468.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "473a",
+      "dokumentnummer": "NOR40124572",
+      "hash": "sha256:6fc7b880926977abd162f9efef873dd8164edbcd6cb9598257f31a8b4da85261",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsmitteilung473a.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "474",
+      "dokumentnummer": "NOR12020615",
+      "hash": "sha256:5c7e8b1eed618fb71d026e9c36791a0f5d85178e95e6a2ef49e5d00faaa00020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsmitteilung473a.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "475",
+      "dokumentnummer": "NOR12039815",
+      "hash": "sha256:3e5945501f4b9b31f9849dd592bb9e60e6b8478801cc07754a58d73f6e1f6954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsmitteilung473a.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "476",
+      "dokumentnummer": "NOR12020617",
+      "hash": "sha256:1cb1d1c24f085298ea13f98fbee0ea46183f52b3d37871c23c804a86bd181ef3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsmitteilung473a.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "477",
+      "dokumentnummer": "NOR12039816",
+      "hash": "sha256:d9f22cdd62647207ae3472be201c49cabc982c587418803a291a7c6b06ad4cb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsmitteilung473a.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "478",
+      "dokumentnummer": "NOR12020619",
+      "hash": "sha256:9e661c3470e27604e27fe069a103dab4bb15977fd851b1db9a8119213f38698a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsmitteilung473a.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "479",
+      "dokumentnummer": "NOR12020620",
+      "hash": "sha256:8420e7ec155761bcdbcbfc9faa8bbcd0c5c4a8a992a30dbdc7bcf8a9ae68cdab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsverhandlung479.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "479a",
+      "dokumentnummer": "NOR12020621",
+      "hash": "sha256:26164b72a918b4205e7fe5bb2b92a86b9bc5e956580959414329585310c353c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsverhandlung479.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "480",
+      "dokumentnummer": "NOR40106067",
+      "hash": "sha256:98c5f730a610fd75a489a7798bfa05fab32677554dfcf104b60683ea64f6aed5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsverhandlung479.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "481",
+      "dokumentnummer": "NOR12020623",
+      "hash": "sha256:226947d4bf165eac994241980980e6265d12012aab342bb015c8a06ed759a9f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsverhandlung479.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "482",
+      "dokumentnummer": "NOR12020624",
+      "hash": "sha256:d720ca9ad25bfde9800df55e9bb581c1a810594d1bd906e4ed7c2d1cc06b4b38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsverhandlung479.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "483",
+      "dokumentnummer": "NOR40106068",
+      "hash": "sha256:265c038b4ffba7702cf7bd9f3c9808d75995779cd3123f141b96483021507bac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsverhandlung479.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "483a",
+      "dokumentnummer": "NOR40057888",
+      "hash": "sha256:1ab3352a775ba38ef6c867b22a26536472dcb6eae5d4bff3f296b855cf8d3a52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungszuruecknahme484.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "484",
+      "dokumentnummer": "NOR12020627",
+      "hash": "sha256:c4c8f1699db5bd67053d92966265dccf8d23223c0755ce39540cdd05a1799c74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungszuruecknahme484.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "485",
+      "dokumentnummer": "NOR12020628",
+      "hash": "sha256:247bc8fcbe3a9fc5bdf147128557ef4604ddd66e0af2f9721da792150dc1f9c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungszuruecknahme484.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "486",
+      "dokumentnummer": "NOR12020629",
+      "hash": "sha256:e23a631e27906cee10c3efc2b9b5dfded98714d88a210b38d0bf585eedceff7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungszuruecknahme484.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "488",
+      "dokumentnummer": "NOR12020631",
+      "hash": "sha256:b5ef17e9036638dc535ed0c5631fd05c5f6cd8458a55e9fa8b03d03756f300ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungszuruecknahme484.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "489",
+      "dokumentnummer": "NOR12020632",
+      "hash": "sha256:2f3507d38aa7acb243f0252120e02fc0074b951f7a8f744bceef09a0a3d15675",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungszuruecknahme484.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "490",
+      "dokumentnummer": "NOR12020633",
+      "hash": "sha256:a02f53672d8860cb90ac4118c5c023f042d22aefd7f13c49f2c22fd085865ecd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsentscheidung490.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "491",
+      "dokumentnummer": "NOR12020634",
+      "hash": "sha256:60ed4846160f031aed86715a3bc2f75af2d88f66c8c554836409c27d47f08138",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsentscheidung490.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "493",
+      "dokumentnummer": "NOR12020636",
+      "hash": "sha256:7afb0cf9b85c1948d2b152f024824dc3214e3d6ac3c7bb96777fdaa9dc9ce8e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsentscheidung490.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "494",
+      "dokumentnummer": "NOR12020637",
+      "hash": "sha256:b75f549cd1a8e55b8f3b250461626347f3d95a38f663ca7505f4fd1e792529c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsentscheidung490.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "495",
+      "dokumentnummer": "NOR12020638",
+      "hash": "sha256:de5368bb07113586683d45c657879ba04847cf7a368380aae7244c68e7a00761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsentscheidung490.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "496",
+      "dokumentnummer": "NOR12020639",
+      "hash": "sha256:9d3fef896defd6f2a5f4b7e10b027c25fbae24e899abe504d3419946da9a2631",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsentscheidung490.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "497",
+      "dokumentnummer": "NOR12020640",
+      "hash": "sha256:3aa8e58869d29ec181752677fe06ffdec17a68fdb78f86d1534d1bde94ca31b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsurteil497.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "498",
+      "dokumentnummer": "NOR40030270",
+      "hash": "sha256:ac9b5be1144d0caf56cf283922d928ea855d31c8e29ce377c19bec1cf34a0cde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsurteil497.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "499",
+      "dokumentnummer": "NOR40243676",
+      "hash": "sha256:a64f2d21f3f11fd6d27ead10c676bcf75edf5bba26fe634f8211c47a2998d82d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsurteil497.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "500",
+      "dokumentnummer": "NOR40146967",
+      "hash": "sha256:abdb36492882ec0e2bbd4a8b13c28b9789c3f0bfb702ea624f91cb6d3cbfcef7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsurteil497.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "500a",
+      "dokumentnummer": "NOR12020643",
+      "hash": "sha256:1aabe86fdb4e3ca4f2a155075898ba8f354b8948d14d20055f017b79d8a95643",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/ZPO/Berufungsurteil497.lean"
+      ]
     }
   ],
   "judikatur": [

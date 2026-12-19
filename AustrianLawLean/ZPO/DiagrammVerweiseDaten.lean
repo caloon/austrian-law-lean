@@ -10,7 +10,7 @@ keine Rechtsaussage.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Fassung des Gesetzestextes: 2026-12-18
+-- Fassung des Gesetzestextes: 2026-12-19
 
 namespace AustrianLawLean.ZPO.DiagrammVerweiseDaten
 
@@ -38,13 +38,19 @@ structure Verweis where
   beispiel : String
   deriving DecidableEq, Repr
 
-/-- Die 97 Module der ZPO mit Modultabelle. -/
+/-- Die 103 Module der ZPO mit Modultabelle. -/
 def module : List Modul :=
   [ { name := "Akten218", bestimmungen := "§§ 218, 219", kurz := "§§ 218, 219", nor := "NOR12020352" },
     { name := "Augenschein368", bestimmungen := "§§ 368, 369, 370", kurz := "§§ 368, 369, 370", nor := "NOR12020504" },
     { name := "Auktorbenennung", bestimmungen := "§§ 22 bis 25", kurz := "§§ 22 bis 25", nor := "NOR40030158" },
     { name := "Auslandszustellung", bestimmungen := "§ 121", kurz := "§ 121", nor := "NOR40271316" },
     { name := "Berufung461", bestimmungen := "§§ 461 bis 463, 465 bis 467", kurz := "§§ 461, 462, …", nor := "NOR40124567" },
+    { name := "Berufungsbeantwortung468", bestimmungen := "§§ 468 bis 473", kurz := "§§ 468 bis 473", nor := "NOR40124570" },
+    { name := "Berufungsentscheidung490", bestimmungen := "§§ 490 bis 496", kurz := "§§ 490 bis 496", nor := "NOR12020633" },
+    { name := "Berufungsmitteilung473a", bestimmungen := "§§ 473a bis 478", kurz := "§§ 473a bis 478", nor := "NOR40124572" },
+    { name := "Berufungsurteil497", bestimmungen := "§§ 497 bis 500a", kurz := "§§ 497 bis 500a", nor := "NOR12020640" },
+    { name := "Berufungsverhandlung479", bestimmungen := "§§ 479 bis 483", kurz := "§§ 479 bis 483", nor := "NOR12020620" },
+    { name := "Berufungszuruecknahme484", bestimmungen := "§§ 483a bis 489", kurz := "§§ 483a bis 489", nor := "NOR40057888" },
     { name := "Beschluesse425", bestimmungen := "§§ 425, 426", kurz := "§§ 425, 426", nor := "NOR12020563" },
     { name := "Beschluesse427", bestimmungen := "§§ 427, 428, 429, 430", kurz := "§§ 427, 428, 429, 430", nor := "NOR12020565" },
     { name := "Besitzstoerung454", bestimmungen := "§§ 454 bis 459", kurz := "§§ 454 bis 459", nor := "NOR12020595" },
@@ -138,7 +144,7 @@ def module : List Modul :=
     { name := "ZustellungZivilprozess", bestimmungen := "§§ 87 bis 93", kurz := "§§ 87 bis 93", nor := "NOR40124563" },
     { name := "Zustellungsbevollmaechtigter", bestimmungen := "§§ 97 bis 100, 103, 106", kurz := "§§ 97 bis 100, 103, 106", nor := "NOR40105042" } ]
 
-/-- Die 157 Verweise zwischen verschiedenen Modulen. -/
+/-- Die 188 Verweise zwischen verschiedenen Modulen. -/
 def verweise : List Verweis :=
   [ { von := "Augenschein368", nach := "UrkundenVorlage299", anzahl := 3, beispiel := "§ 369 → § 301" },
     { von := "Augenschein368", nach := "UrkundenVorlageVerweigerung305", anzahl := 3, beispiel := "§ 369 → § 305" },
@@ -147,6 +153,32 @@ def verweise : List Verweis :=
     { von := "Berufung461", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 461 → § 414" },
     { von := "Berufung461", nach := "Verfahrensgang", anzahl := 1, beispiel := "§ 461 → § 464" },
     { von := "Berufung461", nach := "Wiedereroeffnung194", anzahl := 1, beispiel := "§ 462 → § 196" },
+    { von := "Berufungsbeantwortung468", nach := "Berufung461", anzahl := 2, beispiel := "§ 468 → § 461" },
+    { von := "Berufungsbeantwortung468", nach := "Berufungsmitteilung473a", anzahl := 2, beispiel := "§ 468 → § 473a" },
+    { von := "Berufungsbeantwortung468", nach := "Klagebeantwortung239", anzahl := 1, beispiel := "§ 471 → § 239" },
+    { von := "Berufungsbeantwortung468", nach := "Verfahrensgang", anzahl := 1, beispiel := "§ 468 → § 464" },
+    { von := "Berufungsbeantwortung468", nach := "Versaeumungsurteil396", anzahl := 1, beispiel := "§ 469 → § 396" },
+    { von := "Berufungsentscheidung490", nach := "Berufungsbeantwortung468", anzahl := 1, beispiel := "§ 495 → § 471" },
+    { von := "Berufungsentscheidung490", nach := "Berufungsmitteilung473a", anzahl := 2, beispiel := "§ 494 → § 477" },
+    { von := "Berufungsentscheidung490", nach := "Berufungsverhandlung479", anzahl := 1, beispiel := "§ 491 → § 482" },
+    { von := "Berufungsmitteilung473a", nach := "Berufungsbeantwortung468", anzahl := 4, beispiel := "§ 473a → § 468" },
+    { von := "Berufungsmitteilung473a", nach := "Beweisregeln266", anzahl := 1, beispiel := "§ 473a → § 266" },
+    { von := "Berufungsmitteilung473a", nach := "ProtokollWiderspruch210", anzahl := 1, beispiel := "§ 477 → § 210" },
+    { von := "Berufungsmitteilung473a", nach := "SchriftsatzVerbesserung", anzahl := 2, beispiel := "§ 474 → § 84" },
+    { von := "Berufungsmitteilung473a", nach := "TagsatzungErstreckung", anzahl := 1, beispiel := "§ 476 → § 138" },
+    { von := "Berufungsmitteilung473a", nach := "Urteilsberichtigung419", anzahl := 1, beispiel := "§ 477 → § 419" },
+    { von := "Berufungsurteil497", nach := "Berufungsentscheidung490", anzahl := 5, beispiel := "§ 497 → § 494" },
+    { von := "Berufungsurteil497", nach := "Berufungsverhandlung479", anzahl := 1, beispiel := "§ 499 → § 479" },
+    { von := "Berufungsurteil497", nach := "Berufungszuruecknahme484", anzahl := 1, beispiel := "§ 498 → § 488" },
+    { von := "Berufungsurteil497", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 500a → § 417a" },
+    { von := "Berufungsurteil497", nach := "Verfahrensgang", anzahl := 1, beispiel := "§ 500 → § 502" },
+    { von := "Berufungsverhandlung479", nach := "Berufungsbeantwortung468", anzahl := 2, beispiel := "§ 479a → § 471" },
+    { von := "Berufungsverhandlung479", nach := "Berufungsmitteilung473a", anzahl := 2, beispiel := "§ 479 → § 474" },
+    { von := "Berufungsverhandlung479", nach := "RuhenVerfahren168", anzahl := 3, beispiel := "§ 483 → § 168" },
+    { von := "Berufungsverhandlung479", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 483 → § 416" },
+    { von := "Berufungszuruecknahme484", nach := "Berufungsverhandlung479", anzahl := 2, beispiel := "§ 483a → § 482" },
+    { von := "Berufungszuruecknahme484", nach := "Prozessfaehigkeit", anzahl := 2, beispiel := "§ 483a → § 2" },
+    { von := "Berufungszuruecknahme484", nach := "Urteilsberichtigung419", anzahl := 1, beispiel := "§ 485 → § 423" },
     { von := "Beschluesse425", nach := "Urteilsfaellung412", anzahl := 2, beispiel := "§ 425 → § 412" },
     { von := "Beschluesse427", nach := "Urteilsberichtigung419", anzahl := 3, beispiel := "§ 430 → § 419" },
     { von := "Beschluesse427", nach := "Urteilsfaellung412", anzahl := 2, beispiel := "§ 429 → § 417" },
@@ -196,6 +228,7 @@ def verweise : List Verweis :=
     { von := "Kostenentscheidung48", nach := "Kostentragung40", anzahl := 6, beispiel := "§ 50 → § 40" },
     { von := "Kostenentscheidung48", nach := "VerhandlungsSchluss193", anzahl := 1, beispiel := "§ 54 → § 193" },
     { von := "Kostentragung40", nach := "Kosten", anzahl := 1, beispiel := "§ 45a → § 43" },
+    { von := "Mahnverfahren245", nach := "Berufungszuruecknahme484", anzahl := 1, beispiel := "§ 249 → § 484" },
     { von := "Mahnverfahren245", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 250 → § 74" },
     { von := "Mahnverfahren245", nach := "SchriftsatzVerbesserung", anzahl := 1, beispiel := "§ 251 → § 84" },
     { von := "Mahnverfahren245", nach := "VorbereitendeTagsatzung257", anzahl := 1, beispiel := "§ 249 → § 257" },
@@ -207,6 +240,7 @@ def verweise : List Verweis :=
     { von := "Parteienvortraege176", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 177 → § 76" },
     { von := "Parteivernehmung371", nach := "ZeugenVernehmung339", anzahl := 4, beispiel := "§ 375 → § 340" },
     { von := "Parteivernehmung371", nach := "ZeugnisVerweigerung320", anzahl := 1, beispiel := "§ 372 → § 320" },
+    { von := "Prozesseinreden260", nach := "Berufungsmitteilung473a", anzahl := 1, beispiel := "§ 260 → § 477" },
     { von := "Prozesseinreden260", nach := "Klagebeantwortung239", anzahl := 2, beispiel := "§ 260 → § 239" },
     { von := "Prozesseinreden260", nach := "TagsatzungErstreckung", anzahl := 1, beispiel := "§ 261 → § 138" },
     { von := "Prozesseinreden260", nach := "Verhandlungsprotokoll207", anzahl := 2, beispiel := "§ 265 → § 208" },
@@ -251,6 +285,7 @@ def verweise : List Verweis :=
     { von := "Urteilsfaellung412", nach := "Prozessleitung180", anzahl := 1, beispiel := "§ 417 → § 180" },
     { von := "Urteilsfaellung412", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 417 → § 75a" },
     { von := "Urteilsfaellung412", nach := "VerhandlungsSchluss193", anzahl := 1, beispiel := "§ 415 → § 193" },
+    { von := "Urteilsinhalt404", nach := "Berufungszuruecknahme484", anzahl := 1, beispiel := "§ 409 → § 484" },
     { von := "Urteilsinhalt404", nach := "Endurteil390", anzahl := 1, beispiel := "§ 404 → § 390" },
     { von := "Urteilsinhalt404", nach := "Klagsaenderung235", anzahl := 1, beispiel := "§ 411 → § 236" },
     { von := "Urteilsinhalt404", nach := "Urteilsfaellung412", anzahl := 1, beispiel := "§ 409 → § 416" },
@@ -258,6 +293,8 @@ def verweise : List Verweis :=
     { von := "Urteilsinhalt404", nach := "VorbereitendeTagsatzung257", anzahl := 1, beispiel := "§ 411 → § 259" },
     { von := "Verbindung187", nach := "Klagebeantwortung239", anzahl := 1, beispiel := "§ 189 → § 239" },
     { von := "Verbindung187", nach := "Streitgenossenschaft", anzahl := 1, beispiel := "§ 190 → § 16" },
+    { von := "Verfahrensgang", nach := "Berufungsmitteilung473a", anzahl := 1, beispiel := "§ 501 → § 473a" },
+    { von := "Verfahrensgang", nach := "Berufungsurteil497", anzahl := 1, beispiel := "§ 502 → § 500" },
     { von := "Verfahrensgang", nach := "Beweisregeln266", anzahl := 1, beispiel := "§ 244 → § 269" },
     { von := "Verfahrensgang", nach := "Prozessvertretung", anzahl := 1, beispiel := "§ 27 → § 29" },
     { von := "Verfahrensgang", nach := "TagsatzungErstreckung", anzahl := 1, beispiel := "§ 222 → § 134" },

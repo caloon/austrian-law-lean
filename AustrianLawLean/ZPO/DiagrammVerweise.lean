@@ -79,6 +79,7 @@ private theorem filter_add_not {α : Type} (p : α → Bool) (l : List α) :
   | cons a l ih =>
     cases h : p a <;> simp [List.filter, h] <;> omega
 
+set_option maxRecDepth 20000 in
 /-- **Satz (das Diagramm zeichnet die Daten):** Es hat eine Kante je Verweis und einen Knoten je Modul mit Verweis, und mit den Modulen ohne Verweis zusammen sind es alle Module. -/
 theorem diagramm_zaehlen :
     verweisDiagramm.kanten.length = verweise.length ∧

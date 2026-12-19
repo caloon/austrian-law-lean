@@ -29,5 +29,15 @@ andereMerkmale  # Parameter von nichtReinVermoegensrechtlicheEhegattenstreitigke
 untrennbarerSachzusammenhang  # Parameter von ueberpruefbar (ZPO.Berufung461), keine eigene Deklaration
 rechtsmittelverzichtErklaert  # Parameter von hemmungDerRechtskraft (ZPO.Berufung461), keine eigene Deklaration
 uebrigeVoraussetzungen  # Parameter von berufungNachAnmeldungErhebbar (ZPO.Berufung461), keine eigene Deklaration
-analogieZurRevision  # Parameter von berufungsschriftErfuellt (ZPO Berufung461), keine eigene Deklaration
+analogieZurRevision  # Parameter von berufungsschriftErfuellt (ZPO Berufung461) und neuerungsverbotErfasstNachRechtsprechung (ZPO Berufungsverhandlung479), keine eigene Deklaration
 anspruchNachParagraph97Abgb  # Parameter von erledigungZulaessig (ZPO Ehesachen460), keine eigene Deklaration
+rechtsmittelStehtZu  # Parameter von berufungUnzulaessig472 (ZPO Berufungsbeantwortung468), keine eigene Deklaration
+z4SinngemaessErfuellt  # Parameter von beantwortungErfuellt (ZPO Berufungsbeantwortung468) und schriftsatzNach473aErfuellt (ZPO Berufungsmitteilung473a), keine eigene Deklaration
+gruendetAufFeststellungen  # Parameter von mitteilungNachWortlaut und mitteilungNachRechtsprechung (ZPO Berufungsmitteilung473a), keine eigene Deklaration
+zuRuegenGehalten  # Parameter von mitteilungNachWortlaut (ZPO Berufungsmitteilung473a), keine eigene Deklaration
+rechtssatzGiltHeute  # Parameter von vorbehaltNachtragbar und neuerlicheEntscheidungAufGrundDerVerhandlung (ZPO Berufungsverhandlung479), keine eigene Deklaration
+rechtssatzGiltNoch  # Parameter von parteienvernehmungWiederholen und eidlicheVernehmungNachRechtssatz (ZPO Berufungszuruecknahme484), keine eigene Deklaration
+oberstgerichtlichNichtGebilligt  # Parameter von bindungNachRechtsprechung (ZPO Berufungsurteil497), keine eigene Deklaration
+zurueckverwiesenNach499Abs1  # Parameter von einleitungDerNeuenVerhandlung (ZPO Berufungsurteil497), keine eigene Deklaration
+betrifftAbs2  # Parameter von neuerungsverbotAnwendbar (ZPO Berufungsverhandlung479), keine eigene Deklaration
+fallDesParagraph471Z6  # Parameter von auftragAnErstgerichtErteilt (ZPO Berufungsmitteilung473a), keine eigene Deklaration

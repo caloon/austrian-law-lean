@@ -2693,6 +2693,12 @@ import AustrianLawLean.ZPO.Augenschein368
 import AustrianLawLean.ZPO.Auktorbenennung
 import AustrianLawLean.ZPO.Auslandszustellung
 import AustrianLawLean.ZPO.Berufung461
+import AustrianLawLean.ZPO.Berufungsbeantwortung468
+import AustrianLawLean.ZPO.Berufungsentscheidung490
+import AustrianLawLean.ZPO.Berufungsmitteilung473a
+import AustrianLawLean.ZPO.Berufungsurteil497
+import AustrianLawLean.ZPO.Berufungsverhandlung479
+import AustrianLawLean.ZPO.Berufungszuruecknahme484
 import AustrianLawLean.ZPO.Beschluesse425
 import AustrianLawLean.ZPO.Beschluesse427
 import AustrianLawLean.ZPO.Besitzstoerung454
