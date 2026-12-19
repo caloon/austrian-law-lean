@@ -57,7 +57,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 617 (5 Tr
 
 * **‚Beteiligt‘, ‚zwischen Unternehmer und Verbraucher‘, ‚Partei ist‘:** § 617 verwendet drei Wendungen (Abs 2 und 6: ‚an dem ein Verbraucher beteiligt ist‘; Abs 1, 3, 4, 5, 7: ‚zwischen einem Unternehmer und einem Verbraucher‘; Abs 8: ‚ein Verbraucher Partei ist‘). Das Modell unterscheidet `verbraucherBeteiligt617` (ein Verbraucher unter den Parteien) und `zwischenUnternehmerUndVerbraucher617` (ein Unternehmer und ein Verbraucher). Bei mehr als zwei Parteien liest es ‚zwischen‘ so, dass beide Gruppen vertreten sind (Annahme).
 * **Rechtsfolge eines Verstoßes gegen Abs 2 bis 4:** Der Text nennt für ‚müssen‘ und ‚darf nicht‘ keine Rechtsfolge (nur Abs 7 knüpft an Abs 3 die Aufhebung des Schiedsspruchs). Das Modell rechnet den Befund (`Einhaltung617`: erfüllt oder verletzt) und leitet keine Unwirksamkeit ab.
-* **Abs 4 Satz 2, ‚erhebliche Schwierigkeiten‘:** Die Schwierigkeiten werden der ‚Beweisaufnahme am Sitz‘ zugeschrieben; ob sie auch das Zusammentreten zur mündlichen Verhandlung rechtfertigen, sagt der Text nicht. `zusammentretenAnAnderemOrt617` hat die Lesart als Eingabe (`Lesart617Abs4`, ohne Voreinstellung; Satz `abs4_satz2_617_lesarten_gehen_auseinander`).
+* **Abs 4 Satz 2, ‚erhebliche Schwierigkeiten‘:** Die Schwierigkeiten werden der ‚Beweisaufnahme am Sitz‘ zugeschrieben; ob sie auch das Zusammentreten zur mündlichen Verhandlung rechtfertigen, sagt der Text nicht. `zusammentretenAnAnderemOrt617` hat die Lesart als Eingabe (`Lesart617Abs4`, ohne Voreinstellung; Satz `abs4_satz2_617_lesarten_gehen_auseinander`). Satz 2 nennt ‚den Verbraucher‘ im Zusammenhang des Satzes 1: Ohne Unternehmer-Verbraucher-Vereinbarung ist er ‚nicht geregelt‘ (Parteienliste als Eingabe; Satz `abs4_satz2_617_ohne_verbraucher`).
 * **Abs 5, ‚nur zu beachten, wenn‘:** Eine notwendige Bedingung (`ausgeschlossen`, wenn sich der Verbraucher nicht darauf beruft); beruft er sich, folgt daraus allein nichts.
 * **Abs 6 und 7:** ‚Auch dann‘ und ‚auch aufzuheben‘ ergänzen die Gründe des § 611 Abs 2; `aufhebungInVerbrauchersachen617` rechnet beides zusammen (zusätzlicher Grund: ganz aufzuheben).
 * **Abs 6 Z 2, Frist:** Im Fall des Abs 6 Z 2 gilt die Frist nach der Wiederaufnahmsklage (`fristFuerGrund617`, gerechnet über `klageRechtzeitig611`); für die anderen Gründe die Dreimonatsfrist des § 611 Abs 4.
@@ -69,7 +69,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 617 (5 Tr
 Das Modul `Verbrauchersachen617` bildet §§ 617 und 618 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
 * **Verbraucherbegriff (`verbraucher617_beispiele`, `verbraucherBeteiligt617_andere_unerheblich`):** § 1 KSchG mit der Analogie für ausländische Rechtsträger (RS0129264); ein Verbraucher unter den Parteien genügt für Abs 2, 6 und 8 (RS0142717).
-* **Schiedsvereinbarung (`abs1_617_beispiele`, `abs2_617_beispiele`, `abs3_abs4_617_beispiele`, `abs4_satz2_617_beispiele`, `abs4_satz2_617_lesarten_gehen_auseinander`, `abs5_617_beispiele`, `p617_nur_bei_inlaendischem_sitz`):** Wirksamkeit nur für entstandene Streitigkeiten, eigenhändig unterzeichnetes Dokument ohne andere Vereinbarungen, Rechtsbelehrung vor Abschluss, Sitz festgelegt, Zusammentreten an anderem Ort, Beachtung bei fehlendem Bezug zum Sitzstaat nur auf Berufung des Verbrauchers.
+* **Schiedsvereinbarung (`abs1_617_beispiele`, `abs2_617_beispiele`, `abs3_abs4_617_beispiele`, `abs4_satz2_617_beispiele`, `abs4_satz2_617_lesarten_gehen_auseinander`, `abs4_satz2_617_ohne_verbraucher`, `abs5_617_beispiele`, `p617_nur_bei_inlaendischem_sitz`):** Wirksamkeit nur für entstandene Streitigkeiten, eigenhändig unterzeichnetes Dokument ohne andere Vereinbarungen, Rechtsbelehrung vor Abschluss, Sitz festgelegt, Zusammentreten an anderem Ort, Beachtung bei fehlendem Bezug zum Sitzstaat nur auf Berufung des Verbrauchers.
 * **Aufhebung (`aufhebung617_beispiele`, `frist617_beispiele`, `klageRechtzeitig617_beispiele`):** Zusätzliche Gründe (zwingende Vorschriften, § 530 Abs 1 Z 6 und 7, fehlende Rechtsbelehrung) führen zur Aufhebung des ganzen Schiedsspruchs; für den Grund aus § 530 Z 6 und 7 gilt die Frist der Wiederaufnahme.
 * **Zuständigkeit und Verfahren (`gericht617_beispiele`, `ogh617_beispiele`, `abs9_abs10_abs11_617_beispiele`, `oeffentlichkeit617_wie_616`):** Landesgericht nach Vereinbarung oder am Sitz, sonst Handelsgericht Wien; Handelssache; Verfahrensrecht; Ausschluss der Öffentlichkeit gleich wie in § 616 Abs 2.
 * **Arbeitsrechtssachen (`p618_verweis_beispiele`, `p618_gerichte_beispiele`, `p618_verfahren_senat_beispiele`):** Absätze 2 bis 8, 10 und 11 des § 617 sinngemäß; Ersetzung der Gerichte durch die Arbeits- und Sozialgerichte; Verfahren nach dem Arbeits- und Sozialgerichtsgesetz; Senat des Obersten Gerichtshofs nach §§ 10 ff ASGG.
@@ -95,6 +95,8 @@ Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z17/`); Nachlauf n
 * **Definitionen ohne Killer:** keine.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `istUnternehmer617`, `fristFuerGrund617`, `klageRechtzeitig617`; abgedeckt durch vier Handmutanten (eigenes Skript außerhalb des Repos, kein Protokoll im Repository): Ergebnisse vertauscht, `notwendigeBedingung` gegen `folgeWenn`, Fristen um einen Tag verschoben, `Wertung.nicht` entfernt; alle gültig und von mindestens einem Satz getötet.
 
+* **Nachlauf nach der Review-Änderung (19. Dezember 2026, `--def zusammentretenAnAnderemOrt617`, `-j 2`):** 10 Mutanten, 9 gültig, 8 getötet, 1 überlebt, 1 ungültig. Der Überlebende vertauscht die Operanden von `Wertung.oder` (gleichwertig, kommutativ). Neuer Satz `abs4_satz2_617_ohne_verbraucher` (Parteien als Eingabe).
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Rollen der Parteien in Arbeitsrechtssachen (§ 618), die Rechtsfolge eines Verstoßes gegen § 617 Abs 2 bis 4 und der Inhalt der Rechtsbelehrung nach Abs 3. Alle Stellen der §§ 617 und 618 sind modelliert.
@@ -102,7 +104,7 @@ Nicht abgebildet sind die Rollen der Parteien in Arbeitsrechtssachen (§ 618), d
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 617, 618 ZPO, OGH RS0142717, RS0142718, RS0129262, RS0129264, RS0129263 | `verbraucher617_beispiele`, `verbraucherBeteiligt617_andere_unerheblich`, `abs1_617_beispiele`, `abs2_617_beispiele`, `abs3_abs4_617_beispiele`, `abs4_satz2_617_beispiele`, `abs4_satz2_617_lesarten_gehen_auseinander`, `abs5_617_beispiele`, `aufhebung617_beispiele`, `frist617_beispiele`, `klageRechtzeitig617_beispiele`, `gericht617_beispiele`, `ogh617_beispiele`, `abs9_abs10_abs11_617_beispiele`, `oeffentlichkeit617_wie_616`, `p618_verweis_beispiele`, `p618_gerichte_beispiele`, `p618_verfahren_senat_beispiele`, `p617_nur_bei_inlaendischem_sitz`
+-- Modultabelle: §§ 617, 618 ZPO, OGH RS0142717, RS0142718, RS0129262, RS0129264, RS0129263 | `verbraucher617_beispiele`, `verbraucherBeteiligt617_andere_unerheblich`, `abs1_617_beispiele`, `abs2_617_beispiele`, `abs3_abs4_617_beispiele`, `abs4_satz2_617_beispiele`, `abs4_satz2_617_lesarten_gehen_auseinander`, `abs4_satz2_617_ohne_verbraucher`, `abs5_617_beispiele`, `aufhebung617_beispiele`, `frist617_beispiele`, `klageRechtzeitig617_beispiele`, `gericht617_beispiele`, `ogh617_beispiele`, `abs9_abs10_abs11_617_beispiele`, `oeffentlichkeit617_wie_616`, `p618_verweis_beispiele`, `p618_gerichte_beispiele`, `p618_verfahren_senat_beispiele`, `p617_nur_bei_inlaendischem_sitz`
 
 namespace AustrianLawLean.ZPO.Verbrauchersachen617
 
@@ -209,15 +211,19 @@ inductive Zweck617 where
   | beweisaufnahme
   deriving DecidableEq, Repr
 
-/-- **§ 617 Abs 4 Satz 2:** Das Schiedsgericht darf zur mündlichen Verhandlung und zur Beweisaufnahme nur dann an einem anderen Ort zusammentreten, wenn der Verbraucher dem zugestimmt hat oder der Beweisaufnahme am Sitz des Schiedsgerichts erhebliche Schwierigkeiten entgegenstehen: ohne Zustimmung und (nach der Lesart) ohne Rechtfertigung durch Schwierigkeiten `ausgeschlossen` (‚nur dann‘); sonst ‚nicht geregelt‘ (die Bedingung ist notwendig, nicht hinreichend); `offen`, wo die Schwierigkeiten offen sind und es auf sie ankommt.
+/-- **§ 617 Abs 4 Satz 2:** Das Schiedsgericht darf zur mündlichen Verhandlung und zur Beweisaufnahme nur dann an einem anderen Ort zusammentreten, wenn der Verbraucher dem zugestimmt hat oder der Beweisaufnahme am Sitz des Schiedsgerichts erhebliche Schwierigkeiten entgegenstehen: ohne Zustimmung und (nach der Lesart) ohne Rechtfertigung durch Schwierigkeiten `ausgeschlossen` (‚nur dann‘); sonst ‚nicht geregelt‘ (die Bedingung ist notwendig, nicht hinreichend); `offen`, wo die Schwierigkeiten offen sind und es auf sie ankommt. Satz 2 steht im Zusammenhang des Satzes 1 (Schiedsvereinbarungen zwischen Unternehmern und Verbrauchern) und nennt ‚den Verbraucher‘: Ohne Verbraucherbeteiligung und ohne Unternehmer-Verbraucher-Vereinbarung (`ps`) regelt er nichts (‚nicht geregelt‘); ist diese Eigenschaft offen, bleibt das Ergebnis `offen`, soweit es nicht ohnehin ‚nicht geregelt‘ ist.
     * @key p617/abs4/satz2 -/
-def zusammentretenAnAnderemOrt617 (l : Lesart617Abs4) (z : Zweck617) (verbraucherHatZugestimmt : Bool)
+def zusammentretenAnAnderemOrt617 (ps : List Beteiligter617) (l : Lesart617Abs4) (z : Zweck617) (verbraucherHatZugestimmt : Bool)
     (erheblicheSchwierigkeitenDerBeweisaufnahmeAmSitz : Wertung) : Ausgang :=
   let schwierigkeiten : Wertung :=
     match l, z with
     | .schwierigkeitenNurFuerBeweisaufnahme, .muendlicheVerhandlung => .nein
     | _, _ => erheblicheSchwierigkeitenDerBeweisaufnahmeAmSitz
-  notwendigeBedingung (Wertung.oder (Wertung.ofBool verbraucherHatZugestimmt) schwierigkeiten)
+  let ergebnis := notwendigeBedingung (Wertung.oder (Wertung.ofBool verbraucherHatZugestimmt) schwierigkeiten)
+  match zwischenUnternehmerUndVerbraucher617 ps with
+  | .ja => ergebnis
+  | .nein => .nichtGeregelt
+  | .offen => if ergebnis = .nichtGeregelt then .nichtGeregelt else .offen
 
 /-- **§ 617 Abs 5:** Wurde die Schiedsvereinbarung zwischen einem Unternehmer und einem Verbraucher geschlossen, und hat der Verbraucher weder bei Abschluss noch zu dem Zeitpunkt, zu dem eine Klage anhängig gemacht wird, seinen Wohnsitz, gewöhnlichen Aufenthalt oder Beschäftigungsort in dem Staat, in welchem das Schiedsgericht seinen Sitz hat, so ist die Schiedsvereinbarung nur zu beachten, wenn sich der Verbraucher darauf beruft: Fehlt der Bezug zu beiden Zeitpunkten und beruft sich der Verbraucher nicht, ist die Beachtung `ausgeschlossen` (‚nur‘); sonst ‚nicht geregelt‘; `offen`, wo die Anwendbarkeit offen ist.
     * @key p617/abs5 -/
@@ -488,17 +494,24 @@ theorem abs3_abs4_617_beispiele :
     sitzFestgelegt617 [unternehmerP, unternehmerP] false = .nichtAnwendbar := by decide
 
 theorem abs4_satz2_617_beispiele :
-    zusammentretenAnAnderemOrt617 .schwierigkeitenFuerBeides .muendlicheVerhandlung false .nein = .ausgeschlossen ∧
-    zusammentretenAnAnderemOrt617 .schwierigkeitenFuerBeides .muendlicheVerhandlung true .nein = .nichtGeregelt ∧
-    zusammentretenAnAnderemOrt617 .schwierigkeitenFuerBeides .beweisaufnahme false .ja = .nichtGeregelt ∧
-    zusammentretenAnAnderemOrt617 .schwierigkeitenFuerBeides .beweisaufnahme false .offen = .offen ∧
-    zusammentretenAnAnderemOrt617 .schwierigkeitenFuerBeides .beweisaufnahme true .offen = .nichtGeregelt := by decide
+    zusammentretenAnAnderemOrt617 [unternehmerP, verbraucherP] .schwierigkeitenFuerBeides .muendlicheVerhandlung false .nein = .ausgeschlossen ∧
+    zusammentretenAnAnderemOrt617 [unternehmerP, verbraucherP] .schwierigkeitenFuerBeides .muendlicheVerhandlung true .nein = .nichtGeregelt ∧
+    zusammentretenAnAnderemOrt617 [unternehmerP, verbraucherP] .schwierigkeitenFuerBeides .beweisaufnahme false .ja = .nichtGeregelt ∧
+    zusammentretenAnAnderemOrt617 [unternehmerP, verbraucherP] .schwierigkeitenFuerBeides .beweisaufnahme false .offen = .offen ∧
+    zusammentretenAnAnderemOrt617 [unternehmerP, verbraucherP] .schwierigkeitenFuerBeides .beweisaufnahme true .offen = .nichtGeregelt := by decide
 
 /-- Die Lesarten zu Abs 4 Satz 2 gehen auseinander: Bei erheblichen Schwierigkeiten der Beweisaufnahme ohne Zustimmung des Verbrauchers ist das Zusammentreten zur mündlichen Verhandlung nach der engen Lesart ausgeschlossen, nach der weiten nicht. -/
 theorem abs4_satz2_617_lesarten_gehen_auseinander :
-    zusammentretenAnAnderemOrt617 .schwierigkeitenNurFuerBeweisaufnahme .muendlicheVerhandlung false .ja = .ausgeschlossen ∧
-    zusammentretenAnAnderemOrt617 .schwierigkeitenFuerBeides .muendlicheVerhandlung false .ja = .nichtGeregelt ∧
-    zusammentretenAnAnderemOrt617 .schwierigkeitenNurFuerBeweisaufnahme .beweisaufnahme false .ja = .nichtGeregelt := by decide
+    zusammentretenAnAnderemOrt617 [unternehmerP, verbraucherP] .schwierigkeitenNurFuerBeweisaufnahme .muendlicheVerhandlung false .ja = .ausgeschlossen ∧
+    zusammentretenAnAnderemOrt617 [unternehmerP, verbraucherP] .schwierigkeitenFuerBeides .muendlicheVerhandlung false .ja = .nichtGeregelt ∧
+    zusammentretenAnAnderemOrt617 [unternehmerP, verbraucherP] .schwierigkeitenNurFuerBeweisaufnahme .beweisaufnahme false .ja = .nichtGeregelt := by decide
+
+/-- Abs 4 Satz 2 gilt nur im Zusammenhang von Schiedsvereinbarungen zwischen Unternehmern und Verbrauchern: Ohne Verbraucher (zwei Unternehmer, nur Verbraucher) ist es ‚nicht geregelt‘, auch ohne Zustimmung und ohne Schwierigkeiten; bei offener Eigenschaft einer Partei bleibt der sonst ausgeschlossene Fall `offen`. -/
+theorem abs4_satz2_617_ohne_verbraucher :
+    zusammentretenAnAnderemOrt617 [unternehmerP, unternehmerP] .schwierigkeitenFuerBeides .muendlicheVerhandlung false .nein = .nichtGeregelt ∧
+    zusammentretenAnAnderemOrt617 [verbraucherP, verbraucherP] .schwierigkeitenFuerBeides .beweisaufnahme false .nein = .nichtGeregelt ∧
+    zusammentretenAnAnderemOrt617 [unternehmerP, auslaenderOffenP] .schwierigkeitenFuerBeides .beweisaufnahme false .nein = .offen ∧
+    zusammentretenAnAnderemOrt617 [unternehmerP, auslaenderOffenP] .schwierigkeitenFuerBeides .beweisaufnahme true .nein = .nichtGeregelt := by decide
 
 theorem abs5_617_beispiele :
     schiedsvereinbarungZuBeachten617 [unternehmerP, verbraucherP] false false false = .ausgeschlossen ∧

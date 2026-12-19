@@ -76,7 +76,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 623 (0 Tr
 * **Reihenfolge nach § 626 Abs 1 Satz 3:** Über Ansprüche einzelner Verbraucher ist ‚erst nach Rechtskraft‘ der Entscheidung über Zwischenfeststellungsanträge zu entscheiden; das Modell liest das als notwendige Bedingung (`einzelanspruchEntscheidbar626`).
 * **Löschung (§ 627 Abs 3):** ‚Vier Monate vergangen‘: Das Modell rechnet den Tag, der der Aufnahme nach vier Monaten entspricht (`Datum.plusMonate`), ohne Verschiebung (Zeitablauf, keine Handlungsfrist); an diesem Tag selbst ist es `offen`, danach `ja`.
 * **Beitritt (§ 628 Abs 3):** ‚Bis drei Monate nach Veröffentlichung‘ ist eine Obergrenze (Frist mit offenem Ende bei freiem Tag); ein Beitritt vor der Veröffentlichung ist nicht ausgeschlossen.
-* **Beitritt zurücknehmen (§ 628 Abs 5):** ‚Unzulässig‘ ist ohne Voraussetzung `ausgeschlossen`; Ablehnen ‚ohne Angabe von Gründen‘ (Abs 1 Satz 2) ist ohne Voraussetzung zulässig.
+* **Beitritt zurücknehmen (§ 628 Abs 5):** ‚Unzulässig‘ ist ohne Voraussetzung `ausgeschlossen`. Die Ablehnung des Beitritts ‚ohne Angabe von Gründen‘ (Abs 1 Satz 2) ist eine Befugnis ohne jede Voraussetzung und deshalb nicht modelliert (siehe „Nicht modelliert“): Eine Funktion ohne Eingabe wäre eine Konstante.
 
 ## Befunde
 
@@ -85,7 +85,7 @@ Das Modul `VerbandsklageAbhilfe623` bildet §§ 623 bis 628 in Definitionen und 
 * **Anwendungsbereich und Klage (`titel623_beispiele`, `klage624_beispiele`, `zwischenfeststellung624_beispiele`, `beitrittserklaerung624_beispiele`, `satzungszweck624_beispiele`, `anschluesse624_beispiele`, `anschluesse624_kein_ausschluss`, `substantiierung624_beispiele`):** Mindestens 50 Verbraucher, gleichartige Sachverhalte, Zwischenfeststellung, Beitrittserklärung, Satzungszweck, Anschlüsse als Befund, erleichterte Substantiierung.
 * **Prüfung und Entscheidung (`einreden625_beispiele`, `entscheidung626_beispiele`, `zurueckweisung_oder_anordnung626`):** Zurückstellen von Einreden, Zurückweisung bei fehlender Voraussetzung, sonst Anordnung der Durchführung (die beiden Pflichten bestehen nie zugleich), Entscheidung über Einzelansprüche erst nach Rechtskraft über Zwischenfeststellungsanträge, Beschluss mit Streitpunkten.
 * **Veröffentlichung (`veroeffentlichung627_beispiele`, `loeschung627_beispiele`):** Ediktsdatei nach Rechtskraft, Angaben Z 1 bis 5, Vorbringen auf Antrag, Löschung nach vier Monaten.
-* **Beitritt (`beitritt628_beispiele`, `beitrittsform628_beispiele`, `beitrittsfrist628_beispiele`, `beitrittswirkung628_beispiele`):** Beitrittsrecht, Ablehnung ohne Gründe, Form und Inhalt des Beitritts, Frist drei Monate nach der Veröffentlichung (mit offenem Ende bei Feiertag), Wirkung, Zurückweisung, keine Zurücknahme.
+* **Beitritt (`beitritt628_beispiele`, `beitrittsform628_beispiele`, `beitrittsfrist628_beispiele`, `beitrittswirkung628_beispiele`):** Beitrittsrecht, Form und Inhalt des Beitritts, Frist drei Monate nach der Veröffentlichung (mit offenem Ende bei Feiertag), Wirkung, Zurückweisung, keine Zurücknahme.
 
 **Annahmen:**
 
@@ -105,11 +105,12 @@ Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z17/`): 82 Mutante
 * **Überlebende (8, nach der Ergänzung 7):** Sechs sind gleichwertig durch vertauschte oder umgeklammerte Operanden von `Wertung.und` (in Lean bewiesen, Hilfsdatei außerhalb des Repos). `einredenZurueckstellbar625` mit `≤` statt `<` in der Prüfung, ob mehr Verbraucher von Einreden betroffen sind als es Verbraucher gibt: gleichwertig, denn bei gleicher Zahl ist die verbleibende Zahl null und die Mindestzahl 50 nicht erreicht, das Ergebnis also in beiden Fällen ‚nicht geregelt‘; die Prüfung fängt nur die unmögliche Eingabe (mehr Betroffene als Verbraucher) vor der Subtraktion ab. Der letzte Überlebende war der Mutant am Muster (siehe oben).
 * **Sätze ohne brechenden Mutanten (1/17):** `zurueckweisung_oder_anordnung626` (Handmutanten brechen ihn).
 * **Definitionen ohne Killer:** keine.
-* **Definitionen ohne gültigen Werkzeug-Mutanten:** `klageZurueckzuweisen626`, `durchfuehrungAnzuordnen626`, `ablehnungOhneGruende628`, `zuruecknahmeDesBeitritts628`; abgedeckt durch sechs Handmutanten (eigenes Skript außerhalb des Repos, kein Protokoll im Repository): Ergebnisse vertauscht, `notwendigeBedingung` gegen `folgeWenn`, Fristen um einen Tag verschoben, `Wertung.nicht` entfernt; alle gültig und von mindestens einem Satz getötet.
+* **Definitionen ohne gültigen Werkzeug-Mutanten:** `klageZurueckzuweisen626`, `durchfuehrungAnzuordnen626`, `zuruecknahmeDesBeitritts628`; abgedeckt durch sechs Handmutanten (eigenes Skript außerhalb des Repos, kein Protokoll im Repository): Ergebnisse vertauscht, `notwendigeBedingung` gegen `folgeWenn`, Fristen um einen Tag verschoben, `Wertung.nicht` entfernt; alle gültig und von mindestens einem Satz getötet.
 
 ## Nicht modelliert
 
-Nicht abgebildet sind das QEG, die Beurteilung der Gleichartigkeit der Sachverhalte als Rechtsfrage auf Basis der Klagsangaben (RS0142756), der Zeitpunkt der Zurückweisung (RS0142757), die Behandlung der Prozesseinreden im Einzelnen und die Wirkungen der Entscheidung auf die beigetretenen Ansprüche im Einzelnen. Alle Stellen der §§ 623 bis 628 sind modelliert.
+Nicht abgebildet sind das QEG, die Beurteilung der Gleichartigkeit der Sachverhalte als Rechtsfrage auf Basis der Klagsangaben (RS0142756), der Zeitpunkt der Zurückweisung (RS0142757), die Behandlung der Prozesseinreden im Einzelnen und die Wirkungen der Entscheidung auf die beigetretenen Ansprüche im Einzelnen. Alle übrigen Stellen der §§ 623 bis 628 sind modelliert.
+* @nicht-modelliert p628/abs1/satz2: Befugnis der Qualifizierten Einrichtung, den Beitritt ohne Angabe von Gründen abzulehnen; der Satz nennt keine Voraussetzung und keine Frist (nur ‚ohne Angabe von Gründen‘), sodass es keine Eingabe gibt, von der das Ergebnis abhängt; eine Konstante wäre ein Scheinmodell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -287,10 +288,6 @@ def loeschungFaellig627 (aufnahmeAm : Datum) (t : Tag) : Wertung :=
 def beitrittsrecht628 (verbraucher sachverhaltImWesentlichenGleichartig dieselbenTatfragenEntscheidungserheblich : Wertung) : Ausgang :=
   folgeWenn (Wertung.und verbraucher (Wertung.und sachverhaltImWesentlichenGleichartig dieselbenTatfragenEntscheidungserheblich))
 
-/-- **§ 628 Abs 1 Satz 2:** Der Beitritt kann von der Qualifizierten Einrichtung ohne Angabe von Gründen abgelehnt werden: Die Ablehnung ist ohne weitere Voraussetzung zulässig (`besteht`; kein Parameter, weil der Satz keine Voraussetzung nennt).
-    * @key p628/abs1/satz2 -/
-def ablehnungOhneGruende628 : Ausgang := .besteht
-
 /-- **§ 628 Abs 2 Satz 1:** Der Beitritt hat durch einen Schriftsatz der Qualifizierten Einrichtung zu erfolgen, die dem Gericht und der beklagten Partei gegenüber den Beitritt des Verbrauchers anzeigt: `erfuellt`, wenn ein Schriftsatz der Qualifizierten Einrichtung beiden gegenüber den Beitritt anzeigt, sonst `verletzt`.
     * @key p628/abs2/satz1 -/
 def beitrittsschriftsatz628 (schriftsatzDerQualifiziertenEinrichtung anzeigeGegenueberGerichtUndBeklagter : Bool) : Einhaltung617 :=
@@ -426,7 +423,7 @@ theorem beitritt628_beispiele :
     beitrittsrecht628 .ja .ja .ja = .besteht ∧ beitrittsrecht628 .nein .ja .ja = .nichtGeregelt ∧
     beitrittsrecht628 .ja .nein .ja = .nichtGeregelt ∧ beitrittsrecht628 .ja .ja .nein = .nichtGeregelt ∧
     beitrittsrecht628 .ja .offen .ja = .offen ∧ beitrittsrecht628 .ja .offen .nein = .nichtGeregelt ∧
-    ablehnungOhneGruende628 = .besteht ∧ zuruecknahmeDesBeitritts628 = .ausgeschlossen := by decide
+    zuruecknahmeDesBeitritts628 = .ausgeschlossen := by decide
 
 theorem beitrittsform628_beispiele :
     beitrittsschriftsatz628 true true = .erfuellt ∧ beitrittsschriftsatz628 true false = .verletzt ∧

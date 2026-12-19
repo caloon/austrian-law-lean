@@ -251,9 +251,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/ZPO/Inkrafttreten636.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
-      "notiz": "Nur Abs 7 zitiert (Übergang zu § 501, § 517 Abs 1, § 518 Abs 3 ab 2027-01-01: Entscheidung erster Instanz nach dem 31.12.2026)"
+      "notiz": "Alle sieben Absätze modelliert (Inkrafttreten636); Abs 7 zusätzlich im Verfahrensgang (Bagatellgrenze) zitiert"
     },
     {
       "kurz": "ZPO",

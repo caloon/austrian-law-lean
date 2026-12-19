@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 614 (1 Treffer), § 615 (1 Treffer), § 616 (1 Treffer). Alle Treffer gelesen. Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
 * § 614, OGH **RS0124090** (`ECLI:AT:OGH0002:2008:RS0124090`, 3Ob35/08f; 2008-09-03): »Die in § 614 Abs 2 ZPO erwähnte Vorlage soll nur dann gefordert werden, wenn Zweifel über das Vorliegen der Schiedsvereinbarung bestehen. Sie muss nicht einmal dann angeordnet werden, wenn dies vom Antragsgegner ausdrücklich beantragt wird, es liegt vielmehr im (pflichtgemäßen) Ermessen des Exekutionsgerichts, ob es eine solche Vorlage anordnet.« Einordnung: Konkretisiert § 614 Abs 2: Die Vorlage soll nur bei Zweifeln über das Vorliegen der Schiedsvereinbarung gefordert werden, auch ein ausdrücklicher Antrag des Antragsgegners verpflichtet nicht; Ermessen des Exekutionsgerichts. Modelliert als `aufforderungZurVorlage614` (Zweifel als notwendige Bedingung); siehe Spannungen.
-* § 615, OGH **RS0131519** (`ECLI:AT:OGH0002:2017:RS0131519`, 4Ob92/17h; 10Ob11/24a; 2024-04-16): »§ 615 ZPO regelt die individuelle Zuständigkeit, nicht aber eine funktionelle Zuständigkeit. Eine Heilung nach § 104 Abs 3 JN ist daher möglich.« Einordnung: Zu § 615: individuelle, nicht funktionelle Zuständigkeit; Heilung nach § 104 Abs 3 JN möglich. Modelliert als `zustaendigkeitsart615` und `heilungNachParagraph104Abs3JN615`; siehe Spannungen.
+* § 615, OGH **RS0131519** (`ECLI:AT:OGH0002:2017:RS0131519`, 4Ob92/17h; 10Ob11/24a; 2024-04-16): »§ 615 ZPO regelt die individuelle Zuständigkeit, nicht aber eine funktionelle Zuständigkeit. Eine Heilung nach § 104 Abs 3 JN ist daher möglich.« Einordnung: Zu § 615: individuelle, nicht funktionelle Zuständigkeit; Heilung nach § 104 Abs 3 JN möglich. Modelliert als `zustaendigkeitsart615` (je Verfahren), `heilungNachParagraph104Abs3JN615` und `heilungImVerfahren615`; siehe Spannungen.
 * § 616, OGH **RS0132099** (`ECLI:AT:OGH0002:2017:RS0132099`, 18ONc2/17i; 2017-09-07): »Bemessungsgrundlage im Verfahren auf Bestellung eines Schiedsrichters ist der vom Antragsteller angegebene Streitwert des beabsichtigten Schiedsverfahrens.« Einordnung: Zu § 616: Bemessungsgrundlage im Verfahren auf Bestellung eines Schiedsrichters (Verfahren des dritten Titels) ist der vom Antragsteller angegebene Streitwert. Modelliert als `bemessungsgrundlageBestellung616`; Ergänzung ohne Widerspruch zum Text.
 
 ## Spannungen
@@ -44,7 +44,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 614 (1 Tr
 
 **Rechtsprechung:** OGH RS0131519, Entscheidungen von 2017 bis 2024: »§ 615 ZPO regelt die individuelle Zuständigkeit, nicht aber eine funktionelle Zuständigkeit. Eine Heilung nach § 104 Abs 3 JN ist daher möglich.«
 
-**Modell:** Der Wortlaut nennt keine Art der Zuständigkeit und keine Heilung. `oghZustaendig615` rechnet den Wortlaut; `heilungNachParagraph104Abs3JN615` rechnet den Rechtssatz (bei individueller Zuständigkeit `besteht`, bei funktioneller ‚nicht geregelt‘). Satz `heilung615`.
+**Modell:** Der Wortlaut nennt keine Art der Zuständigkeit und keine Heilung. `oghZustaendig615` rechnet den Wortlaut; `heilungNachParagraph104Abs3JN615` rechnet den Rechtssatz (bei individueller Zuständigkeit `besteht`, bei funktioneller ‚nicht geregelt‘). Sätze `heilung615` und `zustaendigkeitsart615_beispiele`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -58,7 +58,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 614 (1 Tr
 Das Modul `AuslaendischeSchiedssprueche614` bildet §§ 614 bis 616 in Definitionen und Sätzen ab; alle Sätze sind ohne `sorry` bewiesen.
 
 * **Ausländische Schiedssprüche (`regelung614_beispiele`, `form614_beispiele`, `form614_beide_noetig`, `vorlage614_beispiele`, `p614_auch_bei_auslaendischem_sitz`):** Maßgeblich ist die Exekutionsordnung, soweit Völkerrecht oder Unionsrecht nichts anderes bestimmen; Formerfordernis erfüllt bei Entsprechen der Form nach § 583 und des anwendbaren Rechts; Vorlage der Schiedsvereinbarung nur nach Aufforderung (und nach RS0124090 nur bei Zweifeln).
-* **Zuständigkeit (`zustaendigkeit615_beispiele`, `heilung615`, `heilung615_funktionell`):** Der Oberste Gerichtshof ist für Aufhebungsklage, Feststellungsklage und Verfahren des dritten Titels zuständig; die Zuständigkeit ist individuell und heilbar.
+* **Zuständigkeit (`zustaendigkeit615_beispiele`, `heilung615`, `zustaendigkeitsart615_beispiele`, `heilung615_funktionell`):** Der Oberste Gerichtshof ist für Aufhebungsklage, Feststellungsklage und Verfahren des dritten Titels zuständig; die Zuständigkeit ist individuell und heilbar.
 * **Verfahren (`verfahrensrecht616_beispiele`, `oeffentlichkeit616_beispiele`, `bemessungsgrundlage616_beispiele`):** Verfahrensrecht je Verfahrensart, Ausschluss der Öffentlichkeit auf Antrag bei berechtigtem Interesse, Bemessungsgrundlage im Bestellungsverfahren (RS0132099).
 
 **Annahmen:**
@@ -79,6 +79,8 @@ Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z17/`): 20 Mutante
 * **Definitionen ohne Killer:** keine.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `aufforderungZurVorlage614`, `oghZustaendig615`, `heilungNachParagraph104Abs3JN615`, `bemessungsgrundlageBestellung616`; abgedeckt durch sieben Handmutanten (eigenes Skript außerhalb des Repos, kein Protokoll im Repository): Ergebnisse vertauscht, `notwendigeBedingung` gegen `folgeWenn`, Fristen um einen Tag verschoben, `Wertung.nicht` entfernt; alle gültig und von mindestens einem Satz getötet.
 
+* **Nachlauf nach der Review-Änderung (19. Dezember 2026, `--def zustaendigkeitsart615`, `--def heilungImVerfahren615`, `--def bemessungsgrundlageBestellung616`, `-j 2`):** 9 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 5 ungültig. `heilungImVerfahren615` hat keinen gültigen Werkzeug-Mutanten; drei Handmutanten (Fall ohne Zuständigkeit auf `besteht`, Ergebnis des Rechtssatzes auf ‚nicht geregelt‘, Zuständigkeitsart fest auf funktionell) sind alle gültig und vom Satz `heilung615` getötet.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Voraussetzungen und Wirkungen der Anerkennung und Vollstreckbarerklärung nach der Exekutionsordnung und dem New Yorker Übereinkommen, die Heilung nach § 104 Abs 3 JN im Einzelnen und das Verfahren nach dem Außerstreitgesetz. Alle Stellen der §§ 614 bis 616 sind modelliert.
@@ -86,7 +88,7 @@ Nicht abgebildet sind die Voraussetzungen und Wirkungen der Anerkennung und Voll
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 614 bis 616 ZPO, OGH RS0124090, RS0131519, RS0132099 | `regelung614_beispiele`, `form614_beispiele`, `form614_beide_noetig`, `vorlage614_beispiele`, `p614_auch_bei_auslaendischem_sitz`, `zustaendigkeit615_beispiele`, `heilung615`, `heilung615_funktionell`, `verfahrensrecht616_beispiele`, `oeffentlichkeit616_beispiele`, `bemessungsgrundlage616_beispiele`
+-- Modultabelle: §§ 614 bis 616 ZPO, OGH RS0124090, RS0131519, RS0132099 | `regelung614_beispiele`, `form614_beispiele`, `form614_beide_noetig`, `vorlage614_beispiele`, `p614_auch_bei_auslaendischem_sitz`, `zustaendigkeit615_beispiele`, `heilung615`, `zustaendigkeitsart615_beispiele`, `heilung615_funktionell`, `verfahrensrecht616_beispiele`, `oeffentlichkeit616_beispiele`, `bemessungsgrundlage616_beispiele`
 
 namespace AustrianLawLean.ZPO.AuslaendischeSchiedssprueche614
 
@@ -166,14 +168,24 @@ inductive Zustaendigkeitsart615 where
   | funktionell
   deriving DecidableEq, Repr
 
-/-- **Rechtsprechung zu § 615 (OGH RS0131519):** § 615 regelt die individuelle Zuständigkeit, nicht aber eine funktionelle Zuständigkeit. -/
-def zustaendigkeitsart615 : Zustaendigkeitsart615 := .individuell
+/-- **Rechtsprechung zu § 615 (OGH RS0131519):** § 615 regelt die individuelle Zuständigkeit, nicht aber eine funktionelle Zuständigkeit: Für die drei Verfahren des § 615 (Aufhebungsklage, Feststellungsklage, Angelegenheiten des dritten Titels) ist die Zuständigkeit individuell (`some .individuell`); für jedes andere Verfahren regelt § 615 und damit der Rechtssatz nichts (`none`).
+    * Keine Stelle des Gesetzes; Rechtssatz zu § 615. -/
+def zustaendigkeitsart615 : Verfahren615 → Option Zustaendigkeitsart615
+  | .sonstiges => none
+  | _ => some .individuell
 
 /-- **Rechtsprechung zu § 615 (OGH RS0131519):** Eine Heilung nach § 104 Abs 3 JN ist möglich, weil § 615 die individuelle Zuständigkeit regelt: `besteht` bei individueller Zuständigkeit; bei funktioneller regelt der Rechtssatz nichts (‚nicht geregelt‘).
     * Keine Stelle des Gesetzes; Rechtssatz zu § 615. -/
 def heilungNachParagraph104Abs3JN615 : Zustaendigkeitsart615 → Ausgang
   | .individuell => .besteht
   | .funktionell => .nichtGeregelt
+
+/-- **Rechtsprechung zu § 615 (OGH RS0131519):** Ob im Verfahren `v` eine Heilung nach § 104 Abs 3 JN möglich ist: `besteht` für die Verfahren des § 615 (individuelle Zuständigkeit), für andere Verfahren ‚nicht geregelt‘.
+    * Keine Stelle des Gesetzes; Rechtssatz zu § 615. -/
+def heilungImVerfahren615 (v : Verfahren615) : Ausgang :=
+  match zustaendigkeitsart615 v with
+  | none => .nichtGeregelt
+  | some a => heilungNachParagraph104Abs3JN615 a
 
 /-! ## Verfahren (§ 616) -/
 
@@ -200,10 +212,10 @@ def verfahrensrecht616 : Verfahren615 → Verfahrensrecht616
 def oeffentlichkeitAusschliessbar616 (antragEinerPartei : Bool) (berechtigtesInteresseDargetan : Wertung) : Ausgang :=
   folgeWenn (Wertung.und (Wertung.ofBool antragEinerPartei) berechtigtesInteresseDargetan)
 
-/-- **Rechtsprechung zu § 616 (OGH RS0132099):** Bemessungsgrundlage im Verfahren auf Bestellung eines Schiedsrichters ist der vom Antragsteller angegebene Streitwert des beabsichtigten Schiedsverfahrens; ohne Angabe regelt der Rechtssatz nichts (`none`).
+/-- **Rechtsprechung zu § 616 (OGH RS0132099):** Bemessungsgrundlage im Verfahren auf Bestellung eines Schiedsrichters ist der vom Antragsteller angegebene Streitwert des beabsichtigten Schiedsverfahrens: der angegebene Streitwert, wenn es ein Verfahren auf Bestellung eines Schiedsrichters ist und der Antragsteller einen angegeben hat; für andere Verfahren und ohne Angabe regelt der Rechtssatz nichts (`none`).
     * Keine Stelle des Gesetzes; Rechtssatz zu § 616. -/
-def bemessungsgrundlageBestellung616 (angegebenerStreitwert : Option Nat) : Option Nat :=
-  angegebenerStreitwert
+def bemessungsgrundlageBestellung616 (verfahrenAufBestellungEinesSchiedsrichters : Bool) (angegebenerStreitwert : Option Nat) : Option Nat :=
+  if verfahrenAufBestellungEinesSchiedsrichters then angegebenerStreitwert else none
 
 /-! ## Beispiele und Sätze -/
 
@@ -244,7 +256,14 @@ theorem zustaendigkeit615_beispiele :
     oghZustaendig615 .angelegenheitDrittenTitels = .besteht ∧ oghZustaendig615 .sonstiges = .nichtGeregelt := by decide
 
 /-- RS0131519: Die Zuständigkeit des § 615 ist individuell; die Heilung nach § 104 Abs 3 JN ist möglich. -/
-theorem heilung615 : heilungNachParagraph104Abs3JN615 zustaendigkeitsart615 = .besteht := by decide
+theorem heilung615 :
+    heilungImVerfahren615 .aufhebungsklage = .besteht ∧ heilungImVerfahren615 .feststellungsklage = .besteht ∧
+    heilungImVerfahren615 .angelegenheitDrittenTitels = .besteht ∧ heilungImVerfahren615 .sonstiges = .nichtGeregelt := by decide
+
+/-- Die drei Verfahren des § 615 haben eine individuelle Zuständigkeit, andere keine Angabe. -/
+theorem zustaendigkeitsart615_beispiele :
+    zustaendigkeitsart615 .aufhebungsklage = some .individuell ∧ zustaendigkeitsart615 .feststellungsklage = some .individuell ∧
+    zustaendigkeitsart615 .angelegenheitDrittenTitels = some .individuell ∧ zustaendigkeitsart615 .sonstiges = none := by decide
 
 theorem heilung615_funktionell : heilungNachParagraph104Abs3JN615 .funktionell = .nichtGeregelt := by decide
 
@@ -262,7 +281,8 @@ theorem oeffentlichkeit616_beispiele :
     oeffentlichkeitAusschliessbar616 false .offen = .nichtGeregelt := by decide
 
 theorem bemessungsgrundlage616_beispiele :
-    bemessungsgrundlageBestellung616 (some 50000) = some 50000 ∧
-    bemessungsgrundlageBestellung616 none = none := by decide
+    bemessungsgrundlageBestellung616 true (some 50000) = some 50000 ∧
+    bemessungsgrundlageBestellung616 true none = none ∧
+    bemessungsgrundlageBestellung616 false (some 50000) = none := by decide
 
 end AustrianLawLean.ZPO.AuslaendischeSchiedssprueche614

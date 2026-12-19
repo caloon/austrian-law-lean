@@ -51,7 +51,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil zu den §
 * **Ausschließliche Zuständigkeit (§ 620 Abs 1 und 2):** Das Handelsgericht Wien ist ausschließlich zuständig, auch für einstweilige Verfügungen (Satz 2); der Parameter für das Hauptverfahren und die einstweilige Verfügung ist derselbe (`gericht620_einstweilige_verfuegung`). Abs 2 schließt Gerichtsstandsvereinbarungen aus; Abs 3 nennt zwei Bestimmungen der Jurisdiktionsnorm, die nicht anzuwenden sind (`jnBestimmungAnzuwenden620`).
 * **Antrag auf Urteilsveröffentlichung (§ 621 Abs 2 Satz 1):** ‚Spätestens vier Wochen nach Rechtskraft‘ ist eine Obergrenze: Ein Antrag vor der Rechtskraft ist nicht ausgeschlossen. Das Modell zählt 28 Tage ab der Rechtskraft; die Verschiebung des Endes ist offen.
 * **Vorauszahlung und Hemmung (§ 621 Abs 3 Satz 2 bis 4):** ‚Binnen einer Frist von vier Wochen‘ beginnt mit dem Auftrag (Annahme: Zustellung, Tag nicht mitgezählt). ‚Bis zum Tag des Einlangens der Vorauszahlung oder der Abweisung‘: Ob dieser Tag noch gehemmt ist, sagt der Text nicht (`veroeffentlichungsfristGehemmt621`: `offen` an diesem Tag).
-* **Zinsen (§ 621 Abs 3 Satz 5):** Der Satz nennt ‚Mehrbetrag samt Zinsen‘, aber keinen Zinssatz; das Modell rechnet nur den Mehrbetrag (`mehrbetrag621`).
+* **Zinsen (§ 621 Abs 3 Satz 5):** Der Satz nennt ‚Mehrbetrag samt Zinsen‘, aber keinen Zinssatz; das Modell rechnet den Mehrbetrag (`mehrbetrag621`) und mit den Zinsen als Eingabe (Betrag in Cent, von Zinssatz und Zeitraum hängt er ab, was der Satz nicht regelt) den Betrag samt Zinsen (`rueckerstattungSamtZinsen621`); die Zinsen selbst werden nicht gerechnet.
 * **Medienunternehmer (§ 621 Abs 4):** ‚Ohne unnötigen Aufschub‘ ist keine bestimmte Frist; das Modell rechnet nur, ob die Pflicht besteht.
 
 ## Befunde
@@ -61,7 +61,7 @@ Das Modul `VerbandsklageUnterlassung619` bildet §§ 619 bis 622 in Definitionen
 * **Klage und Abmahnung (`titel619_beispiele`, `angaben619_beispiele`, `erklaerungsfrist619_beispiele`, `unterlassungserklaerung619_beispiele`, `erklaerungsfrist619_sonntag`):** Anwendungsbereich nach dem QEG, Angaben zu den Verbrauchern (Befund), Klage unbegründet bei besicherter Unterlassungserklärung binnen zwei Wochen nach Abmahnung (Frist mit offenem Ende bei freiem Tag).
 * **Verjährung (`verjaehrung619_beispiele`, `mindestfrist619_beispiele`):** Hemmung ab Einbringung bis zur rechtskräftigen Beendigung, danach mindestens sechs Monate.
 * **Zuständigkeit (`gericht620_beispiele`, `gericht620_einstweilige_verfuegung`, `gerichtsstand620_beispiele`):** Handelsgericht Wien ausschließlich, keine Gerichtsstandsvereinbarung, zwei Bestimmungen der Jurisdiktionsnorm nicht anzuwenden.
-* **Veröffentlichung (`veroeffentlichung621_beispiele`, `antrag621_beispiele`, `kosten621_beispiele`, `vorauszahlungsfrist621_beispiele`, `hemmung621_beispiele`, `mehrbetrag621_beispiele`, `mehrbetrag621_hoechstens_vorauszahlung`, `medien622_beispiele`):** Befugnis bei Antrag und berechtigtem Interesse, Art der Veröffentlichung im Urteil, Antrag binnen vier Wochen nach Rechtskraft, Kostenfestsetzung, Vorauszahlung (nicht bei bescheinigter Leistungsunfähigkeit), Hemmung der Veröffentlichungsfrist, Mehrbetrag, Pflicht des Medienunternehmers; einstweilige Verfügung zur Sicherung des Unterlassungsanspruchs.
+* **Veröffentlichung (`veroeffentlichung621_beispiele`, `antrag621_beispiele`, `kosten621_beispiele`, `vorauszahlungsfrist621_beispiele`, `hemmung621_beispiele`, `mehrbetrag621_beispiele`, `rueckerstattung621_beispiele`, `mehrbetrag621_hoechstens_vorauszahlung`, `medien622_beispiele`):** Befugnis bei Antrag und berechtigtem Interesse, Art der Veröffentlichung im Urteil, Antrag binnen vier Wochen nach Rechtskraft, Kostenfestsetzung, Vorauszahlung (nicht bei bescheinigter Leistungsunfähigkeit), Hemmung der Veröffentlichungsfrist, Mehrbetrag, Pflicht des Medienunternehmers; einstweilige Verfügung zur Sicherung des Unterlassungsanspruchs.
 
 **Annahmen:**
 
@@ -82,6 +82,8 @@ Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z17/`): 59 Mutante
 * **Definitionen ohne Killer:** keine.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `mindestfristGewahrt619`, `gericht620`, `gerichtsstandsvereinbarung620`, `medienunternehmerMussVeroeffentlichen621`, `einstweiligeVerfuegungMoeglich622`; abgedeckt durch acht Handmutanten (eigenes Skript außerhalb des Repos, kein Protokoll im Repository): Ergebnisse vertauscht, `notwendigeBedingung` gegen `folgeWenn`, Fristen um einen Tag verschoben, `Wertung.nicht` entfernt; alle gültig und von mindestens einem Satz getötet.
 
+* **Nachlauf nach der Review-Änderung (19. Dezember 2026, `--def rueckerstattungSamtZinsen621`, `-j 2`):** 5 Mutanten, 5 gültig, 5 getötet, 0 überlebt.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind das QEG (Qualifizierte Einrichtungen, Klagearten, Abmahnung), die Verjährungsfristen der Ansprüche selbst, die Voraussetzungen der einstweiligen Verfügung nach der Exekutionsordnung und die Höhe der Veröffentlichungskosten. Alle Stellen der §§ 619 bis 622 sind modelliert.
@@ -89,7 +91,7 @@ Nicht abgebildet sind das QEG (Qualifizierte Einrichtungen, Klagearten, Abmahnun
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 619 bis 622 ZPO | `titel619_beispiele`, `angaben619_beispiele`, `erklaerungsfrist619_beispiele`, `unterlassungserklaerung619_beispiele`, `erklaerungsfrist619_sonntag`, `verjaehrung619_beispiele`, `mindestfrist619_beispiele`, `gericht620_beispiele`, `gericht620_einstweilige_verfuegung`, `gerichtsstand620_beispiele`, `veroeffentlichung621_beispiele`, `antrag621_beispiele`, `kosten621_beispiele`, `vorauszahlungsfrist621_beispiele`, `hemmung621_beispiele`, `mehrbetrag621_beispiele`, `mehrbetrag621_hoechstens_vorauszahlung`, `medien622_beispiele`
+-- Modultabelle: §§ 619 bis 622 ZPO | `titel619_beispiele`, `angaben619_beispiele`, `erklaerungsfrist619_beispiele`, `unterlassungserklaerung619_beispiele`, `erklaerungsfrist619_sonntag`, `verjaehrung619_beispiele`, `mindestfrist619_beispiele`, `gericht620_beispiele`, `gericht620_einstweilige_verfuegung`, `gerichtsstand620_beispiele`, `veroeffentlichung621_beispiele`, `antrag621_beispiele`, `kosten621_beispiele`, `vorauszahlungsfrist621_beispiele`, `hemmung621_beispiele`, `mehrbetrag621_beispiele`, `rueckerstattung621_beispiele`, `mehrbetrag621_hoechstens_vorauszahlung`, `medien622_beispiele`
 
 namespace AustrianLawLean.ZPO.VerbandsklageUnterlassung619
 
@@ -263,6 +265,12 @@ def veroeffentlichungsfristGehemmt621 (antragAufErlagAm : Tag) (vorauszahlungEin
 def mehrbetrag621 (vorauszahlungCent tatsaechlicheKostenCent : Nat) : Nat :=
   vorauszahlungCent - tatsaechlicheKostenCent
 
+/-- **§ 621 Abs 3 Satz 5, Zinsen:** Der zurückzuerstattende Betrag samt Zinsen in Cent: der Mehrbetrag zuzüglich der Zinsen; die Zinsen sind Eingabe (`zinsenAufDenMehrbetragCent`), weil der Satz weder Zinssatz noch Beginn nennt (Spannung ‚Zinsen‘); ist kein Mehrbetrag zurückzuerstatten, fallen keine Zinsen an.
+    * Teil der Stelle p621/abs3/satz5 (Schlüssel an `mehrbetrag621`). -/
+def rueckerstattungSamtZinsen621 (vorauszahlungCent tatsaechlicheKostenCent zinsenAufDenMehrbetragCent : Nat) : Nat :=
+  if mehrbetrag621 vorauszahlungCent tatsaechlicheKostenCent = 0 then 0
+  else mehrbetrag621 vorauszahlungCent tatsaechlicheKostenCent + zinsenAufDenMehrbetragCent
+
 /-- **§ 621 Abs 4:** Die Veröffentlichung auf Grund eines rechtskräftigen Urteils oder eines anderen vollstreckbaren Exekutionstitels ist vom Medienunternehmer ohne unnötigen Aufschub vorzunehmen: `besteht` die Pflicht bei einem solchen Titel; sonst ‚nicht geregelt‘; `offen`, wenn offen ist, ob ein solcher Titel vorliegt. Der Aufschub selbst ist nicht in Tagen bestimmt.
     * @key p621/abs4 -/
 def medienunternehmerMussVeroeffentlichen621 (rechtskraeftigesUrteilOderVollstreckbarerTitel : Wertung) : Ausgang :=
@@ -375,6 +383,11 @@ theorem hemmung621_beispiele :
 
 theorem mehrbetrag621_beispiele :
     mehrbetrag621 100000 80000 = 20000 ∧ mehrbetrag621 100000 100000 = 0 ∧ mehrbetrag621 100000 120000 = 0 := by decide
+
+/-- Samt Zinsen: Mehrbetrag plus Zinsen; ohne Mehrbetrag (Kosten gleich oder über der Vorauszahlung) fallen keine Zinsen an. -/
+theorem rueckerstattung621_beispiele :
+    rueckerstattungSamtZinsen621 100000 80000 150 = 20150 ∧ rueckerstattungSamtZinsen621 100000 80000 0 = 20000 ∧
+    rueckerstattungSamtZinsen621 100000 100000 150 = 0 ∧ rueckerstattungSamtZinsen621 100000 120000 150 = 0 := by decide
 
 /-- Der Mehrbetrag übersteigt nie die Vorauszahlung. -/
 theorem mehrbetrag621_hoechstens_vorauszahlung (v k : Nat) : mehrbetrag621 v k ≤ v := by

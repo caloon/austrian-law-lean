@@ -63,6 +63,8 @@ Das Modul `UebergangsbestimmungenZPO` bildet die Inkrafttretens- und Anwendungsr
 
 Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z17/`): 72 Mutanten, 68 gültig, 68 getötet, 0 überlebt, 4 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine (0/6). Definitionen ohne Killer und Definitionen ohne gültigen Werkzeug-Mutanten: keine.
 
+* **Nachlauf nach der Umbenennung (19. Dezember 2026, `--def artikelIundIIundIVAnzuwenden1985`, `-j 2`):** 6 Mutanten, 6 gültig, 6 getötet, 0 überlebt.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Geschlechtsklausel, die Vollziehungsklauseln, der Notifizierungshinweis und der Umsetzungshinweis.
@@ -140,7 +142,7 @@ def paragraph433aAnzuwenden (vereinbarungAbgeschlossenAm : Datum) : Ausgang :=
 
 /-- **Art 5 § 2 (BGBl. Nr. 70/1985):** Die Art. I, II und IV sind auf Verfahren anzuwenden, die nach dem 31. Dezember 1986 gerichtsanhängig werden: `besteht` für Verfahren, die nach dem 31. 12. 1986 gerichtsanhängig werden; sonst ‚nicht geregelt‘.
     * @key art5p2/t1 -/
-def artikelIIIundIVAnzuwenden1985 (gerichtsanhaengigWurdeAm : Datum) : Ausgang :=
+def artikelIundIIundIVAnzuwenden1985 (gerichtsanhaengigWurdeAm : Datum) : Ausgang :=
   folgeWenn (nachDem ⟨1986, 12, 31⟩ gerichtsanhaengigWurdeAm)
 
 /-! ## Beispiele und Sätze -/
@@ -176,8 +178,8 @@ theorem art3_abs2_beispiele :
 theorem art5_beispiele :
     paragraph433aAnzuwenden ⟨2011, 5, 1⟩ = .besteht ∧ paragraph433aAnzuwenden ⟨2011, 4, 30⟩ = .nichtGeregelt ∧
     paragraph433aAnzuwenden ⟨2011, 4, 29⟩ = .nichtGeregelt ∧
-    artikelIIIundIVAnzuwenden1985 ⟨1987, 1, 1⟩ = .besteht ∧ artikelIIIundIVAnzuwenden1985 ⟨1986, 12, 31⟩ = .nichtGeregelt ∧
-    artikelIIIundIVAnzuwenden1985 ⟨1980, 5, 5⟩ = .nichtGeregelt := by decide
+    artikelIundIIundIVAnzuwenden1985 ⟨1987, 1, 1⟩ = .besteht ∧ artikelIundIIundIVAnzuwenden1985 ⟨1986, 12, 31⟩ = .nichtGeregelt ∧
+    artikelIundIIundIVAnzuwenden1985 ⟨1980, 5, 5⟩ = .nichtGeregelt := by decide
 
 /-- Grenzfall zu Art 3: Der Schriftsatz des 1. 1. 2014 ist der erste, der nach dem 31. 12. 2013 bei Gericht angebracht wird; an diesem Tag ist die neue Fassung auch in Kraft (Abs 1). Der Schriftsatz des 31. 12. 2013 fällt nicht darunter. -/
 theorem art3_grenzfall :

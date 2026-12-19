@@ -62,7 +62,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil zu den §
 * **Gerichtsstand (§ 630):** Der Text ist wortgleich mit § 620; das Ergebnis wird aus § 620 gerechnet (`gericht630`, `jnBestimmungAnzuwenden630`), nicht neu gesetzt. ‚Unzulässig‘ in Abs 2 heißt ausgeschlossen, ohne Rechtsfolge einer Vereinbarung dennoch.
 * **Vergleich (§ 631 Abs 1 und 2):** ‚Muss … bestätigt werden‘ ist eine notwendige Bedingung der Wirksamkeit; aus der Bestätigung allein folgt nichts. ‚Nur dann bestätigen, wenn‘ ist ebenfalls notwendig, nicht hinreichend (`bestaetigungZulaessig631`: ausgeschlossen, wo eine Bedingung verletzt ist; ‚nicht geregelt‘ sonst, `offen`, wo eine offen ist und keine verletzt).
 * **Solidarhaftung (§ 632):** ‚Kann auf Antrag einer Partei aussprechen‘ ist eine Befugnis (`besteht`), kein Gebot. Der Antrag ‚spätestens mit der Vorlage des Kostenverzeichnisses‘ ist rechtzeitig, wenn er am Tag der Vorlage oder davor gestellt wird; für einen verspäteten Antrag nennt der Text keine Rechtsfolge (‚nicht geregelt‘, kein Ausschluss).
-* **Schuldbefreiende Leistung (§ 633):** ‚Bis zum Schluss der mündlichen Verhandlung erster Instanz‘ schließt den Schlusstag ein (Annahme). Dass bei fehlendem Antrag nur an die Einrichtung geleistet werden darf, sagt der Text nicht; ohne Antrag regelt § 633 nichts.
+* **Schuldbefreiende Leistung (§ 633):** ‚Bis zum Schluss der mündlichen Verhandlung erster Instanz‘ schließt den Schlusstag ein (Annahme). Dass bei fehlendem Antrag nur an die Einrichtung geleistet werden darf, sagt der Text nicht; ohne Antrag regelt § 633 nichts. ‚Wenn und soweit‘: Der Ausspruch erstreckt sich nur auf den beantragten Teil der Leistung (`Ausspruch633`, Umfang als Kleineres von auferlegter Leistung und Antrag); Leistung und Antrag haben dieselbe Maßeinheit (Annahme), Sätze `entscheidung633_soweit` und `entscheidung633_umfang_hoechstens`.
 * **Ediktsdatei (§ 634):** Die Pflicht gilt für die vier genannten Entscheidungen; für weitere Entscheidungen oder Informationen räumt Abs 2 eine Befugnis ein, wenn der Zweck es erfordert (Wertung). Wie lange die Veröffentlichung besteht, sagt § 634 nicht (die Löschung nach vier Monaten nennt § 627 Abs 3 für andere Veröffentlichungen).
 * **Hemmung (§ 635 Satz 1 und 2):** Der Text nennt den Beginn der Hemmung (rückwirkend ab der Einbringung der Klage), aber nicht das Ende; das Modell rechnet nur den Beginn (`verjaehrungGehemmtDurchBeitritt635`: ab Einbringung `ja`, davor `nein`). Ein Beitritt vor der Einbringung der Klage ist unmöglich und wird als `offen` ausgegeben (unmögliche Eingabe).
 * **Mindestfrist (§ 635 Satz 3):** ‚Jedenfalls noch‘ drei Monate ab Rechtskraft ist eine Untergrenze (`mindestfristGewahrt635`); die Verjährungsfrist selbst bleibt unberührt. Ob das Ende auf einen Werktag verschoben wird, sagt der Text nicht (Rahmen `schiedsMonatsfristEnde`, `offen` dazwischen).
@@ -75,7 +75,7 @@ Das Modul `VerbandsklageVerfahren629` bildet §§ 629 bis 635 in Definitionen un
 * **Aufsicht und Beendigung (`bedenken629_beispiele`, `aufsicht629_beispiele`, `aufsicht629_fortsetzung_und_verbot`, `beendigung629_beispiele`, `kosten629_beispiele`):** Weiterleitung von Bedenken, Fortsetzung der Verhandlung ohne Endentscheidung bis zur Erledigung, Beendigung bei rechtskräftiger Aberkennung oder Auflösung, Kosten nach § 51, Ende der Wirkungen des Beitritts.
 * **Gerichtsstand (`gericht630_beispiele`):** Handelsgericht Wien ausschließlich, keine Vereinbarung, zwei Bestimmungen der Jurisdiktionsnorm nicht anzuwenden (aus § 620).
 * **Vergleich und Kostenersatz (`vergleich631_beispiele`, `kostenersatz632_beispiele`):** Wirksamkeit nur mit Bestätigung, Bestätigung nicht bei Widerspruch zu zwingendem Recht oder Nichtvollstreckbarem, Bindung beigetretener Verbraucher, weitere Abhilfe unberührt, Solidarhaftung bei Vorsatz auf rechtzeitigen Antrag.
-* **Entscheidung und Veröffentlichung (`entscheidung633_beispiele`, `ediktsdatei634_beispiele`):** Ausspruch über schuldbefreiende Leistung an die Einrichtung bei rechtzeitigem Antrag, Pflicht zur Veröffentlichung der vier Entscheidungen, Befugnis für weitere.
+* **Entscheidung und Veröffentlichung (`entscheidung633_beispiele`, `entscheidung633_soweit`, `entscheidung633_umfang_hoechstens`, `ediktsdatei634_beispiele`):** Ausspruch über schuldbefreiende Leistung an die Einrichtung bei rechtzeitigem Antrag und im beantragten Umfang, Pflicht zur Veröffentlichung der vier Entscheidungen, Befugnis für weitere.
 * **Verjährung (`verjaehrung635_beispiele`, `mindestfrist635_beispiele`):** Hemmung rückwirkend ab Einbringung der Klage, Mindestfrist von drei Monaten nach Rechtskraft der Zurückweisung (Ende offen bei freiem Tag).
 
 **Annahmen:**
@@ -95,6 +95,8 @@ Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z17/`): 38 Mutante
 * **Definitionen ohne Killer:** keine.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `bedenkenWeiterzuleiten629`, `gericht630`, `gerichtsstandsvereinbarung630`, `jnBestimmungAnzuwenden630`, `ediktsdateiPflicht634`, `weitereVeroeffentlichung634`, `mindestfristGewahrt635`; abgedeckt durch elf Handmutanten (eigenes Skript außerhalb des Repos, kein Protokoll im Repository): Ergebnisse vertauscht, `notwendigeBedingung` gegen `folgeWenn`, Fristen um einen Tag verschoben, `Wertung.nicht` entfernt; alle gültig und von mindestens einem Satz getötet.
 
+* **Nachlauf nach der Review-Änderung (19. Dezember 2026, `--def ausspruchNurAnEinrichtungSchuldbefreiend633`, `-j 2`):** 7 Mutanten, 7 gültig, 7 getötet, 0 überlebt; ein Mutant (Umfang 0 gegen 1) überlebte zuerst und wird seit den Fällen mit Umfang 1 in `entscheidung633_soweit` getötet.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Kriterien der Qualifizierten Einrichtung (QEG), das Aufsichtsverfahren selbst, die Vollstreckbarkeit eines Vergleichs im Einzelnen, die Kostenverzeichnisse und das Ende der Hemmung der Verjährung nach § 635.
@@ -103,7 +105,7 @@ Nicht abgebildet sind die Kriterien der Qualifizierten Einrichtung (QEG), das Au
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 629 bis 635, 637 ZPO | `bedenken629_beispiele`, `aufsicht629_beispiele`, `aufsicht629_fortsetzung_und_verbot`, `beendigung629_beispiele`, `kosten629_beispiele`, `gericht630_beispiele`, `vergleich631_beispiele`, `kostenersatz632_beispiele`, `entscheidung633_beispiele`, `ediktsdatei634_beispiele`, `verjaehrung635_beispiele`, `mindestfrist635_beispiele`
+-- Modultabelle: §§ 629 bis 635, 637 ZPO | `bedenken629_beispiele`, `aufsicht629_beispiele`, `aufsicht629_fortsetzung_und_verbot`, `beendigung629_beispiele`, `kosten629_beispiele`, `gericht630_beispiele`, `vergleich631_beispiele`, `kostenersatz632_beispiele`, `entscheidung633_beispiele`, `entscheidung633_soweit`, `entscheidung633_umfang_hoechstens`, `ediktsdatei634_beispiele`, `verjaehrung635_beispiele`, `mindestfrist635_beispiele`
 
 namespace AustrianLawLean.ZPO.VerbandsklageVerfahren629
 
@@ -216,12 +218,31 @@ def solidarhaftung632 (verbraucherBeigetreten : Bool) (vorsatz : Wertung) (antra
 
 /-! ## Besonderheiten der Entscheidung (§ 633) -/
 
-/-- **§ 633:** Wenn das Gericht in einem Urteil oder Beschluss der beklagten Partei die Verpflichtung zu einer Leistung auferlegt, so hat es zugleich auszusprechen, dass schuldbefreiend nur an die Qualifizierte Einrichtung geleistet werden kann, wenn und soweit diese das bis zum Schluss der mündlichen Verhandlung erster Instanz beantragt hat: `besteht` die Pflicht zum Ausspruch bei auferlegter Leistung und rechtzeitigem Antrag (am Schlusstag selbst noch rechtzeitig: ‚bis zum Schluss‘); sonst ‚nicht geregelt‘.
+/-- Der Antrag der Qualifizierten Einrichtung nach § 633: wann er gestellt wurde und auf welchen Teil der auferlegten Leistung er sich erstreckt (in derselben Einheit wie der Umfang der Leistung, etwa Cent; ‚soweit‘).
+    * Keine Stelle des Gesetzes; Eingabe zu § 633. -/
+structure Antrag633 where
+  /-- Der Tag, an dem der Antrag gestellt wurde. -/
+  gestelltAm : Tag
+  /-- Der Teil der auferlegten Leistung, für den der Antrag gestellt wurde (Maßeinheit wie bei der Leistung). -/
+  beantragterUmfang : Nat
+
+/-- Der Ausspruch nach § 633: der Ausgang (Pflicht besteht oder nicht geregelt) und der Umfang, auf den sich der Ausspruch erstreckt.
+    * Keine Stelle des Gesetzes; Ergebnisform zu § 633. -/
+structure Ausspruch633 where
+  /-- `besteht`, wenn der Ausspruch zu treffen ist, sonst ‚nicht geregelt‘. -/
+  ausgang : Ausgang
+  /-- Der Teil der auferlegten Leistung, für den schuldbefreiend nur an die Einrichtung geleistet werden kann (0, wenn § 633 nichts anordnet). -/
+  umfang : Nat
+  deriving DecidableEq, Repr
+
+/-- **§ 633:** Wenn das Gericht in einem Urteil oder Beschluss der beklagten Partei die Verpflichtung zu einer Leistung auferlegt, so hat es zugleich auszusprechen, dass schuldbefreiend nur an die Qualifizierte Einrichtung geleistet werden kann, wenn und soweit diese das bis zum Schluss der mündlichen Verhandlung erster Instanz beantragt hat: Ist eine Leistung auferlegt (`leistungsumfang` > 0) und der Antrag rechtzeitig gestellt (am Schlusstag selbst noch rechtzeitig: ‚bis zum Schluss‘), so `besteht` die Pflicht zum Ausspruch, und zwar nur ‚soweit‘ der Antrag reicht: der Umfang ist das Kleinere von auferlegter Leistung und beantragtem Umfang (ein Antrag über 0 ordnet nichts an, ‚nicht geregelt‘); ohne rechtzeitigen Antrag oder ohne auferlegte Leistung ist § 633 ‚nicht geregelt‘ mit Umfang 0 (der Text nennt keine Rechtsfolge, kein Umkehrschluss).
     * @key p633/t1 -/
-def ausspruchNurAnEinrichtungSchuldbefreiend633 (leistungAuferlegt : Bool) (antragGestelltAm : Option Tag) (schlussDerVerhandlungErsterInstanzAm : Tag) : Ausgang :=
-  match antragGestelltAm with
-  | none => .nichtGeregelt
-  | some a => folgeWenn (Wertung.ofBool (leistungAuferlegt && decide (a ≤ schlussDerVerhandlungErsterInstanzAm)))
+def ausspruchNurAnEinrichtungSchuldbefreiend633 (leistungsumfang : Nat) (antrag : Option Antrag633) (schlussDerVerhandlungErsterInstanzAm : Tag) : Ausspruch633 :=
+  match antrag with
+  | none => { ausgang := .nichtGeregelt, umfang := 0 }
+  | some a =>
+    let umfang := if a.gestelltAm ≤ schlussDerVerhandlungErsterInstanzAm then min leistungsumfang a.beantragterUmfang else 0
+    { ausgang := folgeWenn (Wertung.ofBool (decide (0 < umfang))), umfang := umfang }
 
 /-! ## Veröffentlichungen (§ 634) -/
 
@@ -346,10 +367,29 @@ theorem kostenersatz632_beispiele :
     solidarhaftung632 true .offen (some (tagNr 2026 3 5)) (tagNr 2026 3 4) = .nichtGeregelt := by decide
 
 theorem entscheidung633_beispiele :
-    ausspruchNurAnEinrichtungSchuldbefreiend633 true (some (tagNr 2026 3 4)) (tagNr 2026 3 4) = .besteht ∧
-    ausspruchNurAnEinrichtungSchuldbefreiend633 true (some (tagNr 2026 3 5)) (tagNr 2026 3 4) = .nichtGeregelt ∧
-    ausspruchNurAnEinrichtungSchuldbefreiend633 true none (tagNr 2026 3 4) = .nichtGeregelt ∧
-    ausspruchNurAnEinrichtungSchuldbefreiend633 false (some (tagNr 2026 3 3)) (tagNr 2026 3 4) = .nichtGeregelt := by decide
+    ausspruchNurAnEinrichtungSchuldbefreiend633 100 (some ⟨tagNr 2026 3 4, 100⟩) (tagNr 2026 3 4) = ⟨.besteht, 100⟩ ∧
+    ausspruchNurAnEinrichtungSchuldbefreiend633 100 (some ⟨tagNr 2026 3 5, 100⟩) (tagNr 2026 3 4) = ⟨.nichtGeregelt, 0⟩ ∧
+    ausspruchNurAnEinrichtungSchuldbefreiend633 100 none (tagNr 2026 3 4) = ⟨.nichtGeregelt, 0⟩ ∧
+    ausspruchNurAnEinrichtungSchuldbefreiend633 0 (some ⟨tagNr 2026 3 3, 100⟩) (tagNr 2026 3 4) = ⟨.nichtGeregelt, 0⟩ := by decide
+
+/-- ‚Soweit‘ (§ 633): Beantragt die Einrichtung nur einen Teil der auferlegten Leistung, erstreckt sich der Ausspruch nur auf diesen Teil; beantragt sie mehr, als auferlegt ist, nur auf die auferlegte Leistung; ein Antrag über nichts ordnet nichts an. -/
+theorem entscheidung633_soweit :
+    ausspruchNurAnEinrichtungSchuldbefreiend633 100 (some ⟨tagNr 2026 3 4, 40⟩) (tagNr 2026 3 4) = ⟨.besteht, 40⟩ ∧
+    ausspruchNurAnEinrichtungSchuldbefreiend633 100 (some ⟨tagNr 2026 3 4, 250⟩) (tagNr 2026 3 4) = ⟨.besteht, 100⟩ ∧
+    ausspruchNurAnEinrichtungSchuldbefreiend633 100 (some ⟨tagNr 2026 3 4, 1⟩) (tagNr 2026 3 4) = ⟨.besteht, 1⟩ ∧
+    ausspruchNurAnEinrichtungSchuldbefreiend633 1 (some ⟨tagNr 2026 3 4, 100⟩) (tagNr 2026 3 4) = ⟨.besteht, 1⟩ ∧
+    ausspruchNurAnEinrichtungSchuldbefreiend633 100 (some ⟨tagNr 2026 3 4, 0⟩) (tagNr 2026 3 4) = ⟨.nichtGeregelt, 0⟩ := by decide
+
+/-- Der Umfang des Ausspruchs übersteigt nie die auferlegte Leistung und nie den beantragten Umfang. -/
+theorem entscheidung633_umfang_hoechstens (n : Nat) (a : Antrag633) (schluss : Tag) :
+    (ausspruchNurAnEinrichtungSchuldbefreiend633 n (some a) schluss).umfang ≤ n ∧
+    (ausspruchNurAnEinrichtungSchuldbefreiend633 n (some a) schluss).umfang ≤ a.beantragterUmfang := by
+  unfold ausspruchNurAnEinrichtungSchuldbefreiend633
+  by_cases h : a.gestelltAm ≤ schluss
+  · simp only [h, ite_true]
+    exact ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+  · simp only [h, ite_false]
+    exact ⟨Nat.zero_le _, Nat.zero_le _⟩
 
 theorem ediktsdatei634_beispiele :
     ediktsdateiPflicht634 .durchfuehrung = .besteht ∧ ediktsdateiPflicht634 .zwischenfeststellungsantrag = .besteht ∧

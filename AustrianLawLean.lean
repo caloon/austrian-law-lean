@@ -2737,6 +2737,7 @@ import AustrianLawLean.ZPO.FristenTagsatzungenGemeinsam
 import AustrianLawLean.ZPO.Gebaerdensprachdolmetscher
 import AustrianLawLean.ZPO.Gesetzeskopf
 import AustrianLawLean.ZPO.Gutachtenserstattung357
+import AustrianLawLean.ZPO.Inkrafttreten636
 import AustrianLawLean.ZPO.Klage226
 import AustrianLawLean.ZPO.Klagebeantwortung239
 import AustrianLawLean.ZPO.Klagsaenderung235

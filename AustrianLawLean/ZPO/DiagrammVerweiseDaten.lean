@@ -38,7 +38,7 @@ structure Verweis where
   beispiel : String
   deriving DecidableEq, Repr
 
-/-- Die 133 Module der ZPO mit Modultabelle. -/
+/-- Die 134 Module der ZPO mit Modultabelle. -/
 def module : List Modul :=
   [ { name := "Akten218", bestimmungen := "§§ 218, 219", kurz := "§§ 218, 219", nor := "NOR12020352" },
     { name := "Aufkuendigung560", bestimmungen := "§§ 560 bis 564 und 567", kurz := "§§ 560 bis 564 und 567", nor := "NOR12020706" },
@@ -81,6 +81,7 @@ def module : List Modul :=
     { name := "Gebaerdensprachdolmetscher", bestimmungen := "§ 73a", kurz := "§ 73a", nor := "NOR40105041" },
     { name := "Gesetzeskopf", bestimmungen := "§ 0", kurz := "§ 0", nor := "NOR30004070" },
     { name := "Gutachtenserstattung357", bestimmungen := "§§ 357, 358, 359, 360, 361, 362, 363", kurz := "§§ 357, 358, …", nor := "NOR40243666" },
+    { name := "Inkrafttreten636", bestimmungen := "§ 636", kurz := "§ 636", nor := "NOR40279839" },
     { name := "Klage226", bestimmungen := "§§ 226, 227, 228, 229, 230, 230a", kurz := "§§ 226, 227, …", nor := "NOR12020360" },
     { name := "Klagebeantwortung239", bestimmungen := "§§ 239, 240", kurz := "§§ 239, 240", nor := "NOR40030218" },
     { name := "Klagsaenderung235", bestimmungen := "§§ 235, 236", kurz := "§§ 235, 236", nor := "NOR12020370" },
@@ -174,7 +175,7 @@ def module : List Modul :=
     { name := "ZustellungZivilprozess", bestimmungen := "§§ 87 bis 93", kurz := "§§ 87 bis 93", nor := "NOR40124563" },
     { name := "Zustellungsbevollmaechtigter", bestimmungen := "§§ 97 bis 100, 103, 106", kurz := "§§ 97 bis 100, 103, 106", nor := "NOR40105042" } ]
 
-/-- Die 273 Verweise zwischen verschiedenen Modulen. -/
+/-- Die 312 Verweise zwischen verschiedenen Modulen. -/
 def verweise : List Verweis :=
   [ { von := "Aufkuendigung560", nach := "SchriftsatzVerbesserung", anzahl := 1, beispiel := "§ 562 → § 84" },
     { von := "Augenschein368", nach := "UrkundenVorlage299", anzahl := 3, beispiel := "§ 369 → § 301" },
@@ -260,6 +261,45 @@ def verweise : List Verweis :=
     { von := "EuropaeischesMahnverfahren252", nach := "VorbereitendeTagsatzung257", anzahl := 1, beispiel := "§ 252 → § 257" },
     { von := "Gutachtenserstattung357", nach := "BeweisaufnahmeAkten286", anzahl := 1, beispiel := "§ 360 → § 286" },
     { von := "Gutachtenserstattung357", nach := "Prozessleitung180", anzahl := 1, beispiel := "§ 363 → § 183" },
+    { von := "Inkrafttreten636", nach := "Akten218", anzahl := 1, beispiel := "§ 636 → § 219" },
+    { von := "Inkrafttreten636", nach := "Auslandszustellung", anzahl := 1, beispiel := "§ 636 → § 121" },
+    { von := "Inkrafttreten636", nach := "Berufungsurteil497", anzahl := 1, beispiel := "§ 636 → § 499" },
+    { von := "Inkrafttreten636", nach := "Beschluesse425", anzahl := 1, beispiel := "§ 636 → § 426" },
+    { von := "Inkrafttreten636", nach := "BeweisaufnahmeAkten286", anzahl := 1, beispiel := "§ 636 → § 286" },
+    { von := "Inkrafttreten636", nach := "BeweisaufnahmeAusland290", anzahl := 1, beispiel := "§ 636 → § 291a" },
+    { von := "Inkrafttreten636", nach := "Bezirksgericht431", anzahl := 2, beispiel := "§ 636 → § 433a" },
+    { von := "Inkrafttreten636", nach := "Ehesachen460", anzahl := 1, beispiel := "§ 636 → § 460" },
+    { von := "Inkrafttreten636", nach := "Gutachtenserstattung357", anzahl := 1, beispiel := "§ 636 → § 357" },
+    { von := "Inkrafttreten636", nach := "Klage226", anzahl := 1, beispiel := "§ 636 → § 227" },
+    { von := "Inkrafttreten636", nach := "Klagsaenderung235", anzahl := 1, beispiel := "§ 636 → § 236" },
+    { von := "Inkrafttreten636", nach := "Mahnverfahren245", anzahl := 1, beispiel := "§ 636 → § 251" },
+    { von := "Inkrafttreten636", nach := "ProtokollWiderspruch210", anzahl := 4, beispiel := "§ 636 → § 210" },
+    { von := "Inkrafttreten636", nach := "Prozessleitung180", anzahl := 2, beispiel := "§ 636 → § 180" },
+    { von := "Inkrafttreten636", nach := "PsychosozialeProzessbegleitung", anzahl := 1, beispiel := "§ 636 → § 73b" },
+    { von := "Inkrafttreten636", nach := "Rekurs514", anzahl := 2, beispiel := "§ 636 → § 517" },
+    { von := "Inkrafttreten636", nach := "Revisionsrekurs526", anzahl := 1, beispiel := "§ 636 → § 528" },
+    { von := "Inkrafttreten636", nach := "Revisionszulaessigkeit502", anzahl := 2, beispiel := "§ 636 → § 501" },
+    { von := "Inkrafttreten636", nach := "Sachverstaendige351", anzahl := 1, beispiel := "§ 636 → § 354" },
+    { von := "Inkrafttreten636", nach := "SchriftsatzInhalt", anzahl := 1, beispiel := "§ 636 → § 75" },
+    { von := "Inkrafttreten636", nach := "SchriftsatzVerbesserung", anzahl := 3, beispiel := "§ 636 → § 82" },
+    { von := "Inkrafttreten636", nach := "TagsatzungAnberaumung", anzahl := 1, beispiel := "§ 636 → § 132a" },
+    { von := "Inkrafttreten636", nach := "TagsatzungErstreckung", anzahl := 1, beispiel := "§ 636 → § 134" },
+    { von := "Inkrafttreten636", nach := "Unterlassungsauftrag549", anzahl := 1, beispiel := "§ 636 → § 549" },
+    { von := "Inkrafttreten636", nach := "UrkundenEchtheit311", anzahl := 1, beispiel := "§ 636 → § 316" },
+    { von := "Inkrafttreten636", nach := "UrkundenVorlage299", anzahl := 1, beispiel := "§ 636 → § 299" },
+    { von := "Inkrafttreten636", nach := "UrkundenVorlageVerweigerung305", anzahl := 1, beispiel := "§ 636 → § 306" },
+    { von := "Inkrafttreten636", nach := "Urkundenbeweis292", anzahl := 1, beispiel := "§ 636 → § 297" },
+    { von := "Inkrafttreten636", nach := "Urteilsberichtigung419", anzahl := 1, beispiel := "§ 636 → § 419" },
+    { von := "Inkrafttreten636", nach := "Urteilsfaellung412", anzahl := 3, beispiel := "§ 636 → § 414" },
+    { von := "Inkrafttreten636", nach := "VerbandsklageVerfahren629", anzahl := 1, beispiel := "§ 636 → § 637" },
+    { von := "Inkrafttreten636", nach := "Verfahrensgang", anzahl := 2, beispiel := "§ 636 → § 501" },
+    { von := "Inkrafttreten636", nach := "Verfahrenshilfe", anzahl := 2, beispiel := "§ 636 → § 64" },
+    { von := "Inkrafttreten636", nach := "Verfahrenshilfe69", anzahl := 1, beispiel := "§ 636 → § 70" },
+    { von := "Inkrafttreten636", nach := "Verfahrenshilfeverlauf62", anzahl := 1, beispiel := "§ 636 → § 68" },
+    { von := "Inkrafttreten636", nach := "Verhandlungsprotokoll207", anzahl := 3, beispiel := "§ 636 → § 207" },
+    { von := "Inkrafttreten636", nach := "Versaeumungsurteil396", anzahl := 1, beispiel := "§ 636 → § 396" },
+    { von := "Inkrafttreten636", nach := "WiederaufnahmeRechtsmittel543", anzahl := 1, beispiel := "§ 636 → § 544" },
+    { von := "Inkrafttreten636", nach := "Wiederaufnahmsverfahren537", anzahl := 1, beispiel := "§ 636 → § 540" },
     { von := "Klage226", nach := "Prozesseinreden260", anzahl := 1, beispiel := "§ 230a → § 261" },
     { von := "Klage226", nach := "Prozessfaehigkeitsmangel", anzahl := 1, beispiel := "§ 230 → § 6" },
     { von := "Klagebeantwortung239", nach := "Klage226", anzahl := 2, beispiel := "§ 239 → § 229" },

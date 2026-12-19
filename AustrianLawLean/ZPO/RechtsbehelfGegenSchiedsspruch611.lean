@@ -104,7 +104,7 @@ Das Modul `RechtsbehelfGegenSchiedsspruch611` bildet §§ 611 bis 613 in Definit
 
 * **Rechtsbehelf (`rechtsbehelf611_beispiele`, `rechtsbehelf611_art_unerheblich`):** Gegen den Schiedsspruch besteht nur die Aufhebungsklage; die Art des Schiedsspruchs (in der Sache oder über die Zuständigkeit) ändert daran nichts.
 * **Aufhebungsgründe (`aufhebung611_beispiele`, `aufhebung611_z3`, `aufhebung611_anderer_grund_geht_vor`, `aufhebung611_z1_lesarten_gehen_auseinander`):** Die acht Gründe der Z 1 bis 8 mit Wertungen ohne Voreinstellung, Aufhebung ganz oder nur eines trennbaren Teils (Z 3), Lesart zu Z 1 nach RS0143692; Amtswegigkeit der Gründe Z 7 und 8 (`vonAmtsWegen611_beispiele`).
-* **Frist (`fristbeginn611_beispiele`, `klageRechtzeitig611_beispiele`, `antragVerlaengertFrist611_beispiele`):** Drei Monate ab Empfang des Schiedsspruchs oder des ergänzenden Schiedsspruchs; im Fall der Z 6 nach den Bestimmungen über die Wiederaufnahmsklage (`klageRechtzeitig534`).
+* **Frist (`fristbeginn611_beispiele`, `klageRechtzeitig611_beispiele`, `fristartFuerGrund611_bindet_z6`, `klageRechtzeitigFuerGrund611_beispiele`, `klageRechtzeitigFuerGrund611_grenzen`, `antragVerlaengertFrist611_beispiele`):** Drei Monate ab Empfang des Schiedsspruchs oder des ergänzenden Schiedsspruchs; im Fall der Z 6 nach den Bestimmungen über die Wiederaufnahmsklage (`klageRechtzeitig534`); die Fristart folgt aus dem Aufhebungsgrund (`fristartFuerGrund611`), der Aufrufer wählt sie nicht.
 * **Wirkung (`wirksamkeit611_beispiele`, `unwirksamerklaerung611_beispiele`):** Die Aufhebung berührt die Schiedsvereinbarung nicht; nach zwei früheren rechtskräftigen Aufhebungen über denselben Gegenstand erklärt das Gericht auf Antrag die Schiedsvereinbarung für unwirksam.
 * **Feststellung und andere Verfahren (`feststellung612_beispiele`, `beachtung613_beispiele`):** Feststellung bei rechtlichem Interesse; Nichtbeachtung des Schiedsspruchs in einem anderen Verfahren bei festgestelltem Grund nach Z 7 oder 8.
 
@@ -126,6 +126,8 @@ Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z17/`); Nachlauf n
 * **Definitionen ohne Killer:** keine.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `feststellungBegehrbar612`; abgedeckt durch Handmutanten (eigenes Skript außerhalb des Repos, kein Protokoll im Repository): Ergebnisse vertauscht, `notwendigeBedingung` gegen `folgeWenn`, Fristen um einen Tag verschoben, `Wertung.nicht` entfernt; alle gültig und von mindestens einem Satz getötet. Neun Handmutanten für dieses Modul (unter anderem Fristlänge vier Monate, Aufhebung ganz gegen trennbarer Teil, Ergebnisse der Rechtzeitigkeit vertauscht, Reihenfolge von Klage und Rechtskraft).
 
+* **Nachlauf nach der Review-Änderung (19. Dezember 2026):** Für die neuen Definitionen `fristartFuerGrund611` und `klageRechtzeitigFuerGrund611` erzeugt das Werkzeug 5 Mutanten, alle ungültig (die Eingaben sind typgebundene Felder, vertauschte Argumente übersetzen nicht). Stattdessen sechs Handmutanten (Fristart für Z 6 und für andere Gründe vertauscht, falscher Grund, Grund fest auf Z 6 oder Z 2, Klagetag um einen Tag verschoben): alle gültig und von mindestens einem Satz getötet (die Verschiebung um einen Tag erst nach dem Satz `klageRechtzeitigFuerGrund611_grenzen`).
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Glaubhaftmachung der Rechtzeitigkeit im Vorprüfungsverfahren (RS0111662), die Schwellen der Rechtsprechung für den ordre public und das rechtliche Gehör (RS0133251, RS0133250, RS0110743, RS0131051, RS0143691, RS0117067, RS0006048, RS0005915, RWZ0000243), die Auswahl des zuständigen Gerichts (§ 615, Modul `AuslaendischeSchiedssprueche614`) und das Verfahren der Aufhebungsklage. Alle Stellen der §§ 611 bis 613 sind modelliert.
@@ -133,7 +135,7 @@ Nicht abgebildet sind die Glaubhaftmachung der Rechtzeitigkeit im Vorprüfungsve
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 611 bis 613 ZPO, OGH RS0006048, RS0111662, RS0005915, RS0133251, RS0133250, RS0143692, RS0131051, RS0143691, RS0110743, RS0117067, LG RWZ0000243 | `rechtsbehelf611_beispiele`, `rechtsbehelf611_art_unerheblich`, `aufhebung611_beispiele`, `aufhebung611_z3`, `aufhebung611_anderer_grund_geht_vor`, `aufhebung611_z1_lesarten_gehen_auseinander`, `vonAmtsWegen611_beispiele`, `fristbeginn611_beispiele`, `klageRechtzeitig611_beispiele`, `antragVerlaengertFrist611_beispiele`, `wirksamkeit611_beispiele`, `unwirksamerklaerung611_beispiele`, `feststellung612_beispiele`, `beachtung613_beispiele`
+-- Modultabelle: §§ 611 bis 613 ZPO, OGH RS0006048, RS0111662, RS0005915, RS0133251, RS0133250, RS0143692, RS0131051, RS0143691, RS0110743, RS0117067, LG RWZ0000243 | `rechtsbehelf611_beispiele`, `rechtsbehelf611_art_unerheblich`, `aufhebung611_beispiele`, `aufhebung611_z3`, `aufhebung611_anderer_grund_geht_vor`, `aufhebung611_z1_lesarten_gehen_auseinander`, `vonAmtsWegen611_beispiele`, `fristbeginn611_beispiele`, `klageRechtzeitig611_beispiele`, `fristartFuerGrund611_bindet_z6`, `klageRechtzeitigFuerGrund611_beispiele`, `klageRechtzeitigFuerGrund611_grenzen`, `antragVerlaengertFrist611_beispiele`, `wirksamkeit611_beispiele`, `unwirksamerklaerung611_beispiele`, `feststellung612_beispiele`, `beachtung613_beispiele`
 
 namespace AustrianLawLean.ZPO.RechtsbehelfGegenSchiedsspruch611
 
@@ -335,6 +337,34 @@ def klageRechtzeitig611 (k : Fristkalender) (f : Fristart611) (klageAm : Tag) : 
     | .ausgeschlossen => .nein
     | _ => .offen
 
+/-- Die Fristdaten der Aufhebungsklage: die Angaben für die Dreimonatsfrist (Bezug und Empfangstage) und die für die Frist nach den Bestimmungen über die Wiederaufnahmsklage (Lesart, Beginn nach § 534 Abs 2, Tag der Rechtskraft).
+    * Keine Stelle des Gesetzes; Eingabe zu Abs 4. -/
+structure Fristdaten611 where
+  /-- Bezug der Klage (Abs 4 Satz 2). -/
+  bezug : Bezug611
+  /-- Empfangstag des Schiedsspruchs. -/
+  empfangSchiedsspruch : Datum
+  /-- Empfangstag des ergänzenden Schiedsspruchs, falls schon empfangen. -/
+  empfangErgaenzenderSchiedsspruch : Option Datum
+  /-- Lesart der Frist nach der Wiederaufnahmsklage (§ 534). -/
+  lesart : Lesart534
+  /-- Beginn der Frist nach § 534 Abs 2. -/
+  anfang : Anfang534
+  /-- Tag der Rechtskraft (Zehnjahresgrenze, § 534 Abs 3). -/
+  rechtskraft : Tag
+
+/-- **§ 611 Abs 4 Satz 4 mit Abs 2 Z 6:** Die Art der Frist, die für die auf den Grund `g` gestützte Aufhebungsklage gilt: Im Fall der Z 6 gelten die Bestimmungen über die Wiederaufnahmsklage (`wiederaufnahmeZ6`), für jeden anderen Grund die Dreimonatsfrist; der Aufrufer wählt die Fristart nicht selbst, sie folgt aus dem Grund.
+    * Teil der Stelle p611/abs4/satz4 (Schlüssel an `klageRechtzeitig611`). -/
+def fristartFuerGrund611 (g : Aufhebungsgrund611) (d : Fristdaten611) : Fristart611 :=
+  match g with
+  | .z6 => .wiederaufnahmeZ6 d.lesart d.anfang d.rechtskraft
+  | _ => .dreiMonate d.bezug d.empfangSchiedsspruch d.empfangErgaenzenderSchiedsspruch
+
+/-- Ob die auf den Grund `g` gestützte Aufhebungsklage, am Tag `klageAm` erhoben, rechtzeitig ist: die Frist nach `fristartFuerGrund611`, gerechnet nach `klageRechtzeitig611`.
+    * Keine eigene Stelle: verbindet Abs 4 Satz 1, 2 und 4 mit Abs 2 Z 6. -/
+def klageRechtzeitigFuerGrund611 (k : Fristkalender) (g : Aufhebungsgrund611) (d : Fristdaten611) (klageAm : Tag) : Wertung :=
+  klageRechtzeitig611 k (fristartFuerGrund611 g d) klageAm
+
 /-- **§ 611 Abs 4 Satz 3:** Ein Antrag nach § 610 Abs 1 Z 1 oder 2 verlängert diese Frist nicht: Berichtigung und Erläuterung verlängern die Frist nicht (`ausgeschlossen`); zum Antrag auf Ergänzung sagt Satz 3 nichts (‚nicht geregelt‘; Satz 2 gibt dem ergänzenden Schiedsspruch eine eigene Frist).
     * @key p611/abs4/satz3 -/
 def antragVerlaengertFrist611 : Antragsart610 → Ausgang
@@ -484,6 +514,38 @@ theorem klageRechtzeitig611_z6_beispiele :
     klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1)) (tagNr 2016 3 1)) (tagNr 2026 3 3) = .ja ∧
     klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 3)) (tagNr 2016 3 1)) (tagNr 2026 3 3) = .nein ∧
     klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 2)) (tagNr 2016 3 1)) (tagNr 2026 3 2) = .offen := by decide
+
+/-- Die Fristart folgt aus dem Grund: Z 6 bindet an die Wiederaufnahmefrist, jeder andere Grund an die Dreimonatsfrist; der Aufrufer kann sie nicht frei wählen. -/
+theorem fristartFuerGrund611_bindet_z6 (d : Fristdaten611) :
+    fristartFuerGrund611 .z6 d = .wiederaufnahmeZ6 d.lesart d.anfang d.rechtskraft ∧
+    (∀ g, g ≠ .z6 → fristartFuerGrund611 g d = .dreiMonate d.bezug d.empfangSchiedsspruch d.empfangErgaenzenderSchiedsspruch) := by
+  refine ⟨rfl, ?_⟩
+  intro g hg
+  cases g <;> first | exact absurd rfl hg | rfl
+
+/-- Dieselben Eingaben, anderer Grund, anderes Ergebnis: Am 3. 3. 2026 (Schiedsspruch empfangen am 10. 3. 2025, also Dreimonatsfrist längst abgelaufen) ist die Klage wegen Z 6 nach der Wiederaufnahmefrist `ja` (Frist ab Kenntnis am 3. 3. 2026), wegen Z 2 nach der Dreimonatsfrist `nein`. -/
+theorem klageRechtzeitigFuerGrund611_beispiele :
+    klageRechtzeitigFuerGrund611 kalender2026 .z6
+      { bezug := .schiedsspruch, empfangSchiedsspruch := ⟨2025, 3, 10⟩, empfangErgaenzenderSchiedsspruch := none,
+        lesart := .wortlaut, anfang := .z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1), rechtskraft := tagNr 2016 3 1 } (tagNr 2026 3 3) = .ja ∧
+    klageRechtzeitigFuerGrund611 kalender2026 .z2
+      { bezug := .schiedsspruch, empfangSchiedsspruch := ⟨2025, 3, 10⟩, empfangErgaenzenderSchiedsspruch := none,
+        lesart := .wortlaut, anfang := .z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1), rechtskraft := tagNr 2016 3 1 } (tagNr 2026 3 3) = .nein := by decide
+
+/-- Die Grenzen beider Fristen mit denselben Eingaben: Z 6 (Wiederaufnahme, vier Wochen ab dem 3. 3. 2026) bis 31. 3. 2026 rechtzeitig, am 1. 4. 2026 nicht mehr; jeder andere Grund (drei Monate ab dem Empfang am 10. 3. 2025) bis 10. 6. 2025 rechtzeitig, am 11. 6. 2025 nicht mehr. -/
+theorem klageRechtzeitigFuerGrund611_grenzen :
+    klageRechtzeitigFuerGrund611 kalender2026 .z6
+      { bezug := .schiedsspruch, empfangSchiedsspruch := ⟨2025, 3, 10⟩, empfangErgaenzenderSchiedsspruch := none,
+        lesart := .wortlaut, anfang := .z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1), rechtskraft := tagNr 2016 3 1 } (tagNr 2026 3 31) = .ja ∧
+    klageRechtzeitigFuerGrund611 kalender2026 .z6
+      { bezug := .schiedsspruch, empfangSchiedsspruch := ⟨2025, 3, 10⟩, empfangErgaenzenderSchiedsspruch := none,
+        lesart := .wortlaut, anfang := .z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1), rechtskraft := tagNr 2016 3 1 } (tagNr 2026 4 1) = .nein ∧
+    klageRechtzeitigFuerGrund611 kalender2026 .z2
+      { bezug := .schiedsspruch, empfangSchiedsspruch := ⟨2025, 3, 10⟩, empfangErgaenzenderSchiedsspruch := none,
+        lesart := .wortlaut, anfang := .z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1), rechtskraft := tagNr 2016 3 1 } (tagNr 2025 6 10) = .ja ∧
+    klageRechtzeitigFuerGrund611 kalender2026 .z2
+      { bezug := .schiedsspruch, empfangSchiedsspruch := ⟨2025, 3, 10⟩, empfangErgaenzenderSchiedsspruch := none,
+        lesart := .wortlaut, anfang := .z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1), rechtskraft := tagNr 2016 3 1 } (tagNr 2025 6 11) = .nein := by decide
 
 theorem antragVerlaengertFrist611_beispiele :
     antragVerlaengertFrist611 .berichtigung = .ausgeschlossen ∧
