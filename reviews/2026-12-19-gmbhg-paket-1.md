@@ -129,3 +129,7 @@ Grundlage: Review im PR (#1177, Kommentar vom 19. 12. 2026), Befunde 1 bis 6. Um
 Der erste Lauf auf `Gruendung` zeigte 13 Überlebende. Zwei davon lagen an der neuen Grenze „mindestens“. Drei lagen im Zweig ohne Ausnahme und acht waren vertauschte Mängel in `maengel`; diese elf Lücken bestanden schon vor dem Fix, weil `Gruendung` diese Stellen nur in anderen Modulen prüfte. Die neuen Sätze töten alle 13.
 
 **Nebenbei:** In `Gruendung` stand ein eigenes Wort in „…“ (‚Sacheinlage (Anrechnung der Vergütung für Vermögensgegenstände)‘). `tools/zitate.py` meldete es schon vorher als nicht gefunden; jetzt steht es in ‚…‘, und `zitate.py` ist OK.
+
+## Gate (19. Dezember 2026, Hauptagent)
+
+Review des Hauptagenten (sechs Befunde, im PR kommentiert), Fix 9d57229f. Erstes Gate: `src`, `kern` und `neg` rot (neues Feld `anrechnungUnternehmen6a : Option Nat := none` nicht gesichtet), `hinweise` rot (GlBG-Zitat, auf main behoben). Review-Commit: Feld gesichtet und in `verify/option_alle.json` eingetragen. Zweites Gate mit main: alle Spalten grün.
