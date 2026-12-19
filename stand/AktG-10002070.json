@@ -329,6 +329,19 @@
       "dateien": [
         "AustrianLawLean/GmbHG/VereinfachteHerabsetzung59.lean"
       ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40167747",
+      "hash": "sha256:a05a66eb764967513a1c55c8b4fdb519720e58eccf616dc106d321d66fb3ce55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Teilung79.lean"
+      ]
     }
   ],
   "judikatur": [

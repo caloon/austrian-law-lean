@@ -238,6 +238,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/GmbHG/Geschaeftsanteile75.lean",
         "AustrianLawLean/GmbHG/Gesellschafter.lean"
       ]
     },
@@ -251,7 +252,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GmbHG/Gesellschafter.lean"
+        "AustrianLawLean/GmbHG/Gesellschafter.lean",
+        "AustrianLawLean/GmbHG/Kapitalerhaltung82.lean"
       ]
     },
     {
@@ -264,7 +266,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean"
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/GmbHG/Stammeinlagen61.lean"
       ]
     },
     {
@@ -277,7 +280,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean"
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/GmbHG/Stammeinlagen61.lean"
       ]
     },
     {
@@ -1123,6 +1127,240 @@
       "hash_stand": "2026-12-19",
       "dateien": [
         "AustrianLawLean/GmbHG/Vertragsaenderung49.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12023063",
+      "hash": "sha256:053f2cb0e9854a981fcffd455ea9dcf43bdd17089c993375f9c4e26327914ca0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Stammeinlagen61.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12023064",
+      "hash": "sha256:928548d67b25e5f5415862c91105c690cf5e805c20b30bb34923398f2d5983e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Stammeinlagen61.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12023065",
+      "hash": "sha256:3b48832ccccc1941facd879368585a310efe119c76372295d4aaf0041202dd31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Kaduzierung66.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR12023066",
+      "hash": "sha256:74ff5566e54c0112e12dd406fa8cb6cd1248b0ecd09281dd21fa2d245928cdae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Kaduzierung66.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR12038558",
+      "hash": "sha256:0cfae99626f93ad23d43844f9ef2a16c13cafc32664ab0f2b927ed0ed4a90dbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Kaduzierung66.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR12023068",
+      "hash": "sha256:b308183fb19c287b49f4803c35a1d6aeb90c1cb9fd9a7d3cde2aa1f840b15855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Kaduzierung66.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR12023069",
+      "hash": "sha256:9d1f4524913c8434a2b800bebf1823c95f837344d4bb12e95abc7e52b9ab3dd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Kaduzierung66.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR12023070",
+      "hash": "sha256:1d7faba933deb88d2a0ae17c30bc0030e14c3ff0df4807a6070b5036f7a91824",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Kaduzierung66.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR12023074",
+      "hash": "sha256:c6dd46d10419396c2f9bec1a4774921d0aa867c746485df6b4622eeee76c8050",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Geschaeftsanteile75.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR12023076",
+      "hash": "sha256:13d238aaf21b142aca118ffd08d894fdbd78d82811a827ac6c0404dcfa48fb95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Geschaeftsanteile75.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12023077",
+      "hash": "sha256:f2221ee7acf3479319b9169bb0f7f888f1104ab0989664605988b2f8baadc0ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Geschaeftsanteile75.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12023078",
+      "hash": "sha256:cce0cd2047b30ea3b3dd5741c8a9ffeea0bdad92594d341dc799d8eeeef1df92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Teilung79.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR12023079",
+      "hash": "sha256:97fb8c4516683c2bb04cfe4fcb044051eca92f32ead1513a63a5834410f01361",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Teilung79.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40091658",
+      "hash": "sha256:57c5ddb01d288c7089433c0a3c2740d587e141dbe965c89c93a2175dc87a4e2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Teilung79.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR12023071",
+      "hash": "sha256:4780259263544b34339af23f56505a7576f2edadd27089c66a2c8a98f9e6f985",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Nachschuesse72.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR12023072",
+      "hash": "sha256:d3e861c9e51a529ca95ca96aaab6d9da27263c52390a2b7e34e905680ef94704",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Nachschuesse72.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12023073",
+      "hash": "sha256:955067957f269fd9e94e0f2b45f2163381248d9eb81221aeecef968c90d0ba66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Nachschuesse72.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR12023082",
+      "hash": "sha256:7b4b510b632df1608f3cbff44ca785375299cb752c9ccc6fc0c59257f98b6b4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-19",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Kapitalerhaltung82.lean"
       ]
     }
   ],
