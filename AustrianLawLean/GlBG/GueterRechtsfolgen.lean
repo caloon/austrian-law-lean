@@ -48,7 +48,7 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §n"` für die §§ 35, 36, 3
 ### Verschiebt sich das Ende einer Klagefrist (Lesart des III. Teils) nach § 903 ABGB, nach Art 5 des Fristenübereinkommens, nach § 126 ZPO oder gar nicht?
 **Art:** Gerichte
 
-**Stand:** Der Rechtssatz RS0017546 ist nach den RIS-Angaben überholt; für Verjährungsfristen rückt das Ende auf den nächsten Werktag (1 Ob 55/13i; 7 Ob 157/07z im Grundsatz für materiell-rechtliche Fristen; RS0017550; Art 5 EuFrÜb neben § 903). Eine Entscheidung zu den Fristen des GlBG selbst fand sich nicht. Offen bleibt, ob die Frist des III. Teils eine Verjährungsfrist ist und ob der Samstag nach 2012 für sie rückt; die Voreinstellung des Zivilrechts ist `Regel.zivilrecht` (siehe `Grundlagen.Fristende`).
+**Stand:** Der Rechtssatz RS0017546 ist nach den RIS-Angaben überholt. OGH 1 Ob 55/13i und 7 Ob 157/07z (diese im Grundsatz für materiell-rechtliche Fristen), dazu RS0017550 und Art 5 EuFrÜb neben § 903: Für Verjährungsfristen rückt das Ende auf den nächsten Werktag. Eine Entscheidung zu den Fristen des GlBG selbst fand sich nicht. Offen bleibt, ob die Frist des III. Teils eine Verjährungsfrist ist und ob der Samstag nach 2012 für sie rückt; die Voreinstellung des Zivilrechts ist `Regel.zivilrecht` (siehe `Grundlagen.Fristende`).
 
 **Wortlaut:** § 903 Satz 3 ABGB: „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“ (`NOR12018627`); § 38 GlBG nennt keine Verschiebung (und keine Frist).
 

@@ -721,3 +721,17 @@ table.sortierbar thead th { white-space: nowrap; }
 .aufgaben button { font: inherit; background: var(--bg); color: var(--accent); border: 1px solid;
   padding: .5rem .85rem; border-radius: .3rem; cursor: pointer; }
 .aufgaben button:hover { background: var(--code-bg); }
+
+/* --- Rechtsprechung (rechtsprechung/*.html, tools/rechtsprechung_seite.py): ein Eintrag je Rechtssatz --- */
+.rs { margin: 1.4rem 0; padding: .1rem 0 .4rem 1rem; border-left: 3px solid var(--rule); }
+.rs:target { border-left-color: var(--accent); background: var(--code-bg); }
+.rs h3 { margin: .5rem 0 .3rem; font: 650 1.15rem var(--sans); }
+.rs h3 a { text-decoration: none; }
+.rs h4 { margin: .9rem 0 .2rem; font: 600 .95rem var(--sans); color: var(--muted); }
+.rs-meta { display: grid; grid-template-columns: max-content 1fr; gap: .1rem .9rem; margin: 0; font: .95rem/1.4 var(--sans); }
+.rs-meta dt { color: var(--muted); }
+.rs-meta dd { margin: 0; overflow-wrap: anywhere; }
+.rs-wortlaut { margin: .8rem 0 .2rem; padding: .1rem 1rem; border-left: 3px solid var(--rule); }
+.rs-ohne { color: var(--muted); font-style: italic; }
+.rs-einordnung { margin: .2rem 0 0; padding-left: 1.2rem; font-size: .98rem; }
+.rs-uebersicht td:last-child { font-size: .92rem; overflow-wrap: anywhere; }
