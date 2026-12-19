@@ -68,7 +68,7 @@ Keine Spannung festgestellt: Zu diesen Übergangsbestimmungen wurde keine einsch
 
 ## Befunde
 
-Das Modul `Uebergang2009Bis2018` bildet die Inkrafttretens- und Anwendungsregeln von fünf Änderungsgesetzen zur ZPO (2009 mit drei Gesetzen, 2010, 2018) mit dem Schema aus `UebergangRegel` ab; alle Sätze sind vollständig bewiesen. Zu jeder Regel zeigt ein Satz mit dem Namensteil ‚grenzen‘ den Stichtag beidseitig, jede genannte Bestimmung (bei Paragraphenbereichen beide Grenzen und die Nachbarn außerhalb), das Ereignis und eine fremde Bestimmung.
+Das Modul `Uebergang2009Bis2018` bildet die Inkrafttretens- und Anwendungsregeln von fünf Änderungsgesetzen zur ZPO (2009 mit drei Gesetzen, 2010, 2018) mit dem Schema aus `UebergangRegel` ab; alle Sätze sind vollständig bewiesen. Zu jeder Regel zeigt ein Satz mit dem Namensteil ‚grenzen‘ den Stichtag beidseitig, jede genannte Bestimmung (bei Paragraphenbereichen beide Grenzen und die Nachbarn außerhalb), das Ereignis, eine fremde Bestimmung und mit dem Inhalt der Bereichsliste deren Länge (ein zusätzlicher Eintrag fällt auf).
 
 * **Anwendung nach Stichtag:** ‚nach dem 31. März 2009‘ (Art. 14), ‚nach dem 30. Juni 2009‘ (Art. 16 Abs 3, 4, 5, 8, 10, 11, 13 und Art. 14 Abs 2 Satz 2), ‚nach dem 31. Dezember 2009‘ (Art. 16 Abs 12 Satz 2, Art. 18 § 3), ‚nach dem 30. April 2011‘ und ‚nach dem 30. Juni 2011‘ (Art. 39) und die einzelnen Ereignisse (Entscheidung erster und zweiter Instanz, Klage oder Antrag, Schluss der mündlichen Verhandlung, Abfertigung, Schriftsatz, Versäumungsurteil, Ersuchen).
 * **In Kraft:** Art. 14 Abs 1 und Abs 2 Satz 2, Art. 16 Abs 1 Satz 1 und Abs 12 Satz 1, Art. 39 Abs 1, 2, 3 und 4a, Art. 114 Satz 1 (Vorbehalt dort, wo der Text ‚soweit nichts anderes angeordnet ist‘ sagt).
@@ -85,7 +85,7 @@ Das Modul `Uebergang2009Bis2018` bildet die Inkrafttretens- und Anwendungsregeln
 
 ## Mutationstest
 
-Lauf am 19. Dezember 2026 nach dem Review (`-j 2`, Verzeichnis `~/scratch/mut/z18b/`), Endstand: 242 Mutanten, 242 gültig, 242 getötet, 0 überlebt, 0 ungültig. Im ersten Lauf überlebten 8 Mutanten, die Grenzen von Paragraphenbereichen um eins verschoben, weil Überschneidungen mit anderen Angaben derselben Regel die Nachbarn verdeckten; seither prüft jeder Satz `…_grenzen`, dass jede Angabe in `Regel.bereiche` steht (über den Inhalt der Liste, nicht über die Position; ein Umsortieren fällt nicht auf, ein Wechsel der Angabe schon), und alle diese Mutanten werden getötet. Definitionen ohne Killer: keine. Sätze ohne brechenden Werkzeug-Mutanten: `u0918_art18p4_grenzen`, `art18_abs4_beispiele` (die Definition `art18p4` hat keinen gültigen Werkzeug-Mutanten) und `u0918_stichtage_gueltig` (prüft nur die Gültigkeit der aufgezählten Kalendertage). Für `art18p4` fünf Handmutanten (Fenster `vor` gegen `nach` und `ab`, Wirkung, Ereignis, Zusatz), alle getötet. Handmutanten laufen über ein Skript außerhalb des Repositorys (`~/scratch/z18/handmut.py`, Kopien in `~/scratch/mut/z18/hand/`), ohne Protokoll im Repository.
+Lauf am 19. Dezember 2026 nach dem Review (`-j 2`, Verzeichnis `~/scratch/mut/z18b/`), Endstand: 242 Mutanten, 242 gültig, 242 getötet, 0 überlebt, 0 ungültig. Im ersten Lauf überlebten 8 Mutanten, die Grenzen von Paragraphenbereichen um eins verschoben, weil Überschneidungen mit anderen Angaben derselben Regel die Nachbarn verdeckten; seither prüft jeder Satz `…_grenzen`, dass jede Angabe in `Regel.bereiche` steht (über den Inhalt der Liste, nicht über die Position; ein Umsortieren fällt nicht auf, ein Wechsel der Angabe schon) und dass die Liste so lang ist wie erwartet (ein zusätzlicher Eintrag fällt auf), und alle diese Mutanten werden getötet. Definitionen ohne Killer: keine. Sätze ohne brechenden Werkzeug-Mutanten: `u0918_art18p4_grenzen`, `art18_abs4_beispiele` (die Definition `art18p4` hat keinen gültigen Werkzeug-Mutanten) und `u0918_stichtage_gueltig` (prüft nur die Gültigkeit der aufgezählten Kalendertage). Für `art18p4` fünf Handmutanten (Fenster `vor` gegen `nach` und `ab`, Wirkung, Ereignis, Zusatz), alle getötet. Handmutanten laufen über ein Skript außerhalb des Repositorys (`~/scratch/z18/handmut.py`, Kopien in `~/scratch/mut/z18/hand/`), ohne Protokoll im Repository.
 
 ## Nicht modelliert
 
@@ -391,6 +391,7 @@ theorem u0918_art14Abs1_grenzen :
     art14Abs1.geltung (.stelle "BGBl. I Nr. 30/2009" "Art. I, II, III, VIII und X") .klageEingelangt (kt 2009 4 1) .nein = .nichtGeregelt ∧
     art14Abs1.geltung (.stelle "BGBl. I Nr. 30/2009" "Art. I, II, III, VIII und X") .stichtag (kt 2009 4 1) .ja = .nichtGeregelt ∧
     art14Abs1.geltung (.stelle "BGBl. I Nr. 30/2009" "Art. I, II, III, VIII und X") .stichtag (kt 2009 4 1) .offen = .offen ∧
+    ([Bereich.stelle "BGBl. I Nr. 30/2009" "Art. I, II, III, VIII und X"] : List Bereich).all (fun b => art14Abs1.bereiche.contains b) = true ∧ art14Abs1.bereiche.length = 1 ∧
     art14Abs1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2009 4 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 14 Abs 2 Satz 1 (BGBl. I Nr. 30/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -401,7 +402,7 @@ theorem u0918_art14Abs2Satz1_grenzen :
     art14Abs2Satz1.folge (zpo 521) .entscheidungErsterInstanz (kt 2009 3 31) .nein = none ∧
     ([(zpoZ 521 "a")] : List Ziel).all (fun z => art14Abs2Satz1.geltung z .entscheidungErsterInstanz (kt 2009 4 1) .nein == .besteht) = true ∧
     art14Abs2Satz1.geltung (zpo 521) .klageEingelangt (kt 2009 4 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 521, Bereich.pz "ZPO" 521 "a"] : List Bereich).all (fun b => art14Abs2Satz1.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 521, Bereich.pz "ZPO" 521 "a"] : List Bereich).all (fun b => art14Abs2Satz1.bereiche.contains b) = true ∧ art14Abs2Satz1.bereiche.length = 2 ∧
     art14Abs2Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungErsterInstanz (kt 2009 4 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 14 Abs 2 Satz 2, erster Teil (BGBl. I Nr. 30/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -411,7 +412,7 @@ theorem u0918_art14Abs2Satz2Inkraft_grenzen :
     art14Abs2Satz2Inkraft.folge (zpo 252) .stichtag (kt 2009 7 1) .nein = some .inKraft ∧
     art14Abs2Satz2Inkraft.folge (zpo 252) .stichtag (kt 2009 6 30) .nein = none ∧
     art14Abs2Satz2Inkraft.geltung (zpo 252) .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 252] : List Bereich).all (fun b => art14Abs2Satz2Inkraft.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 252] : List Bereich).all (fun b => art14Abs2Satz2Inkraft.bereiche.contains b) = true ∧ art14Abs2Satz2Inkraft.bereiche.length = 1 ∧
     art14Abs2Satz2Inkraft.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 14 Abs 2 Satz 2, zweiter Teil (BGBl. I Nr. 30/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -423,7 +424,7 @@ theorem u0918_art14Abs2Satz2Anwendung_grenzen :
     ([(zpoAbs 252 3)] : List Ziel).all (fun z => art14Abs2Satz2Anwendung.geltung z .antragEingelangt (kt 2009 7 1) .nein == .besteht) = true ∧
     ([(zpo 252), (zpoAbs 252 4)] : List Ziel).all (fun z => art14Abs2Satz2Anwendung.geltung z .antragEingelangt (kt 2009 7 1) .nein == .nichtGeregelt) = true ∧
     art14Abs2Satz2Anwendung.geltung (zpoAbs 252 2) .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.pars "ZPO" ⟨252, ""⟩ ⟨252, ""⟩ (some ⟨2, ""⟩), Bereich.pars "ZPO" ⟨252, ""⟩ ⟨252, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art14Abs2Satz2Anwendung.bereiche.contains b) = true ∧
+    ([Bereich.pars "ZPO" ⟨252, ""⟩ ⟨252, ""⟩ (some ⟨2, ""⟩), Bereich.pars "ZPO" ⟨252, ""⟩ ⟨252, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art14Abs2Satz2Anwendung.bereiche.contains b) = true ∧ art14Abs2Satz2Anwendung.bereiche.length = 2 ∧
     art14Abs2Satz2Anwendung.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .antragEingelangt (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 1 Satz 1 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -435,6 +436,7 @@ theorem u0918_art16Abs1Satz1_grenzen :
     art16Abs1Satz1.geltung (.stelle "BGBl. I Nr. 52/2009" "Art. 4, 5, 6, 7, 8, 10, 11, 12, 14 und 15") .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
     art16Abs1Satz1.geltung (.stelle "BGBl. I Nr. 52/2009" "Art. 4, 5, 6, 7, 8, 10, 11, 12, 14 und 15") .stichtag (kt 2009 7 1) .ja = .nichtGeregelt ∧
     art16Abs1Satz1.geltung (.stelle "BGBl. I Nr. 52/2009" "Art. 4, 5, 6, 7, 8, 10, 11, 12, 14 und 15") .stichtag (kt 2009 7 1) .offen = .offen ∧
+    ([Bereich.stelle "BGBl. I Nr. 52/2009" "Art. 4, 5, 6, 7, 8, 10, 11, 12, 14 und 15"] : List Bereich).all (fun b => art16Abs1Satz1.bereiche.contains b) = true ∧ art16Abs1Satz1.bereiche.length = 1 ∧
     art16Abs1Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 3 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -446,7 +448,7 @@ theorem u0918_art16Abs3_grenzen :
     ([(zpo 483), (zpo 492), (zpoAbs 501 1)] : List Ziel).all (fun z => art16Abs3.geltung z .entscheidungErsterInstanz (kt 2009 7 1) .nein == .besteht) = true ∧
     ([(zpoAbs 501 2), (zpo 501)] : List Ziel).all (fun z => art16Abs3.geltung z .entscheidungErsterInstanz (kt 2009 7 1) .nein == .nichtGeregelt) = true ∧
     art16Abs3.geltung (zpo 480) .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 480, Bereich.p "ZPO" 483, Bereich.p "ZPO" 492, Bereich.pars "ZPO" ⟨501, ""⟩ ⟨501, ""⟩ (some ⟨1, ""⟩)] : List Bereich).all (fun b => art16Abs3.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 480, Bereich.p "ZPO" 483, Bereich.p "ZPO" 492, Bereich.pars "ZPO" ⟨501, ""⟩ ⟨501, ""⟩ (some ⟨1, ""⟩)] : List Bereich).all (fun b => art16Abs3.bereiche.contains b) = true ∧ art16Abs3.bereiche.length = 4 ∧
     art16Abs3.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungErsterInstanz (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 4 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -457,7 +459,7 @@ theorem u0918_art16Abs4_grenzen :
     art16Abs4.folge (.stelle "AußStrG" "§§ 62 und 63") .entscheidungZweiterInstanz (kt 2009 6 30) .nein = none ∧
     ([(zpo 500), (zpo 502), (zpo 505), (zpo 508), (zpo 528)] : List Ziel).all (fun z => art16Abs4.geltung z .entscheidungZweiterInstanz (kt 2009 7 1) .nein == .besteht) = true ∧
     art16Abs4.geltung (.stelle "AußStrG" "§§ 62 und 63") .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 500, Bereich.p "ZPO" 502, Bereich.p "ZPO" 505, Bereich.p "ZPO" 508, Bereich.p "ZPO" 528] : List Bereich).all (fun b => art16Abs4.bereiche.contains b) = true ∧
+    ([Bereich.stelle "AußStrG" "§§ 62 und 63", Bereich.p "ZPO" 500, Bereich.p "ZPO" 502, Bereich.p "ZPO" 505, Bereich.p "ZPO" 508, Bereich.p "ZPO" 528] : List Bereich).all (fun b => art16Abs4.bereiche.contains b) = true ∧ art16Abs4.bereiche.length = 6 ∧
     art16Abs4.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungZweiterInstanz (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 5 Satz 1 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -468,7 +470,7 @@ theorem u0918_art16Abs5Satz1_grenzen :
     art16Abs5Satz1.folge (.stelle "AußStrG" "§§ 101 und 162") .klageAngebracht (kt 2009 6 30) .nein = none ∧
     ([(.stelle "JN" "§§ 7a, 56 und 60"), (.stelle "EO" "§ 54b"), (zpo 27), (zpo 29), (zpo 244)] : List Ziel).all (fun z => art16Abs5Satz1.geltung z .klageAngebracht (kt 2009 7 1) .nein == .besteht) = true ∧
     art16Abs5Satz1.geltung (.stelle "AußStrG" "§§ 101 und 162") .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 27, Bereich.p "ZPO" 29, Bereich.p "ZPO" 244] : List Bereich).all (fun b => art16Abs5Satz1.bereiche.contains b) = true ∧
+    ([Bereich.stelle "AußStrG" "§§ 101 und 162", Bereich.stelle "JN" "§§ 7a, 56 und 60", Bereich.stelle "EO" "§ 54b", Bereich.p "ZPO" 27, Bereich.p "ZPO" 29, Bereich.p "ZPO" 244] : List Bereich).all (fun b => art16Abs5Satz1.bereiche.contains b) = true ∧ art16Abs5Satz1.bereiche.length = 6 ∧
     art16Abs5Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 8 Satz 1 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -480,7 +482,7 @@ theorem u0918_art16Abs8Satz1_grenzen :
     ([(zpo 332), (zpo 440), (zpo 517), (zpo 518), (zpoAbs 501 1)] : List Ziel).all (fun z => art16Abs8Satz1.geltung z .entscheidungErsterInstanz (kt 2009 7 1) .nein == .besteht) = true ∧
     ([(zpoAbs 501 2), (zpo 501)] : List Ziel).all (fun z => art16Abs8Satz1.geltung z .entscheidungErsterInstanz (kt 2009 7 1) .nein == .nichtGeregelt) = true ∧
     art16Abs8Satz1.geltung (.stelle "EO" "§ 66") .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 332, Bereich.p "ZPO" 440, Bereich.p "ZPO" 517, Bereich.p "ZPO" 518, Bereich.pars "ZPO" ⟨501, ""⟩ ⟨501, ""⟩ (some ⟨1, ""⟩)] : List Bereich).all (fun b => art16Abs8Satz1.bereiche.contains b) = true ∧
+    ([Bereich.stelle "EO" "§ 66", Bereich.p "ZPO" 332, Bereich.p "ZPO" 440, Bereich.p "ZPO" 517, Bereich.p "ZPO" 518, Bereich.pars "ZPO" ⟨501, ""⟩ ⟨501, ""⟩ (some ⟨1, ""⟩)] : List Bereich).all (fun b => art16Abs8Satz1.bereiche.contains b) = true ∧ art16Abs8Satz1.bereiche.length = 6 ∧
     art16Abs8Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungErsterInstanz (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 10 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -490,7 +492,7 @@ theorem u0918_art16Abs10_grenzen :
     art16Abs10.folge (zpo 54) .schlussMuendlicheVerhandlung (kt 2009 7 1) .nein = some .neueFassungAnzuwenden ∧
     art16Abs10.folge (zpo 54) .schlussMuendlicheVerhandlung (kt 2009 6 30) .nein = none ∧
     art16Abs10.geltung (zpo 54) .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 54] : List Bereich).all (fun b => art16Abs10.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 54] : List Bereich).all (fun b => art16Abs10.bereiche.contains b) = true ∧ art16Abs10.bereiche.length = 1 ∧
     art16Abs10.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .schlussMuendlicheVerhandlung (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 11 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -500,7 +502,7 @@ theorem u0918_art16Abs11_grenzen :
     art16Abs11.folge (zpo 63) .antragGestellt (kt 2009 7 1) .nein = some .neueFassungAnzuwenden ∧
     art16Abs11.folge (zpo 63) .antragGestellt (kt 2009 6 30) .nein = none ∧
     art16Abs11.geltung (zpo 63) .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 63] : List Bereich).all (fun b => art16Abs11.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 63] : List Bereich).all (fun b => art16Abs11.bereiche.contains b) = true ∧ art16Abs11.bereiche.length = 1 ∧
     art16Abs11.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .antragGestellt (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 12 Satz 1 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -511,7 +513,7 @@ theorem u0918_art16Abs12Satz1_grenzen :
     art16Abs12Satz1.folge (zpo 93) .stichtag (kt 2009 12 31) .nein = none ∧
     ([(zpo 371)] : List Ziel).all (fun z => art16Abs12Satz1.geltung z .stichtag (kt 2010 1 1) .nein == .besteht) = true ∧
     art16Abs12Satz1.geltung (zpo 93) .klageEingelangt (kt 2010 1 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 93, Bereich.p "ZPO" 371] : List Bereich).all (fun b => art16Abs12Satz1.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 93, Bereich.p "ZPO" 371] : List Bereich).all (fun b => art16Abs12Satz1.bereiche.contains b) = true ∧ art16Abs12Satz1.bereiche.length = 2 ∧
     art16Abs12Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2010 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 12 Satz 2 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -522,7 +524,7 @@ theorem u0918_art16Abs12Satz2_grenzen :
     art16Abs12Satz2.folge (zpo 93) .schriftstueckAbgefertigt (kt 2009 12 31) .nein = none ∧
     ([(zpo 371)] : List Ziel).all (fun z => art16Abs12Satz2.geltung z .schriftstueckAbgefertigt (kt 2010 1 1) .nein == .besteht) = true ∧
     art16Abs12Satz2.geltung (zpo 93) .klageEingelangt (kt 2010 1 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 93, Bereich.p "ZPO" 371] : List Bereich).all (fun b => art16Abs12Satz2.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 93, Bereich.p "ZPO" 371] : List Bereich).all (fun b => art16Abs12Satz2.bereiche.contains b) = true ∧ art16Abs12Satz2.bereiche.length = 2 ∧
     art16Abs12Satz2.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .schriftstueckAbgefertigt (kt 2010 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 16 Abs 13 (BGBl. I Nr. 52/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -532,7 +534,7 @@ theorem u0918_art16Abs13_grenzen :
     art16Abs13.folge (zpo 106) .schriftstueckAbgefertigt (kt 2009 7 1) .nein = some .neueFassungAnzuwenden ∧
     art16Abs13.folge (zpo 106) .schriftstueckAbgefertigt (kt 2009 6 30) .nein = none ∧
     art16Abs13.geltung (zpo 106) .klageEingelangt (kt 2009 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 106] : List Bereich).all (fun b => art16Abs13.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 106] : List Bereich).all (fun b => art16Abs13.bereiche.contains b) = true ∧ art16Abs13.bereiche.length = 1 ∧
     art16Abs13.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .schriftstueckAbgefertigt (kt 2009 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 18 § 3 (BGBl. I Nr. 75/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -543,7 +545,7 @@ theorem u0918_art18p3_grenzen :
     art18p3.folge (.stelle "ABGB" "§ 181") .klageEingebracht (kt 2009 12 31) .nein = none ∧
     ([(.stelle "AußStrG" "§ 95"), (.stelle "EheG" "§§ 82, 87, 97 und 98"), (zpo 460)] : List Ziel).all (fun z => art18p3.geltung z .klageEingebracht (kt 2010 1 1) .nein == .besteht) = true ∧
     art18p3.geltung (.stelle "ABGB" "§ 181") .klageEingelangt (kt 2010 1 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 460] : List Bereich).all (fun b => art18p3.bereiche.contains b) = true ∧
+    ([Bereich.stelle "ABGB" "§ 181", Bereich.stelle "AußStrG" "§ 95", Bereich.stelle "EheG" "§§ 82, 87, 97 und 98", Bereich.p "ZPO" 460] : List Bereich).all (fun b => art18p3.bereiche.contains b) = true ∧ art18p3.bereiche.length = 4 ∧
     art18p3.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageEingebracht (kt 2010 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 18 § 4 (BGBl. I Nr. 75/2009): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -553,6 +555,7 @@ theorem u0918_art18p4_grenzen :
     (art18p4 (kt 2010 1 1)).folge (.stelle "BGBl. I Nr. 75/2009" "die bisher geltenden Bestimmungen über Ehepakte") .ehepaktGeschlossen (kt 2009 12 31) .nein = some .bisherigesRechtAnzuwenden ∧
     (art18p4 (kt 2010 1 1)).folge (.stelle "BGBl. I Nr. 75/2009" "die bisher geltenden Bestimmungen über Ehepakte") .ehepaktGeschlossen (kt 2010 1 1) .nein = none ∧
     (art18p4 (kt 2010 1 1)).geltung (.stelle "BGBl. I Nr. 75/2009" "die bisher geltenden Bestimmungen über Ehepakte") .klageEingelangt (kt 2009 12 31) .nein = .nichtGeregelt ∧
+    ([Bereich.stelle "BGBl. I Nr. 75/2009" "die bisher geltenden Bestimmungen über Ehepakte"] : List Bereich).all (fun b => (art18p4 (kt 2010 1 1)).bereiche.contains b) = true ∧ (art18p4 (kt 2010 1 1)).bereiche.length = 1 ∧
     (art18p4 (kt 2010 1 1)).geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .ehepaktGeschlossen (kt 2010 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 1 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -564,6 +567,7 @@ theorem u0918_art39Abs1_grenzen :
     art39Abs1.geltung (.stelle "BGBl. I Nr. 111/2010" "Art. 16, 20, 26, 27, 37 und 38") .klageEingelangt (kt 2011 5 1) .nein = .nichtGeregelt ∧
     art39Abs1.geltung (.stelle "BGBl. I Nr. 111/2010" "Art. 16, 20, 26, 27, 37 und 38") .stichtag (kt 2011 5 1) .ja = .nichtGeregelt ∧
     art39Abs1.geltung (.stelle "BGBl. I Nr. 111/2010" "Art. 16, 20, 26, 27, 37 und 38") .stichtag (kt 2011 5 1) .offen = .offen ∧
+    ([Bereich.stelle "BGBl. I Nr. 111/2010" "Art. 16, 20, 26, 27, 37 und 38"] : List Bereich).all (fun b => art39Abs1.bereiche.contains b) = true ∧ art39Abs1.bereiche.length = 1 ∧
     art39Abs1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2011 5 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 2 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -575,7 +579,7 @@ theorem u0918_art39Abs2_grenzen :
     ([(.par "ZPO" ⟨54, ""⟩ (some ⟨1, "a"⟩))] : List Ziel).all (fun z => art39Abs2.geltung z .stichtag (kt 2011 1 1) .nein == .besteht) = true ∧
     ([(zpoAbs 54 2), (zpo 54)] : List Ziel).all (fun z => art39Abs2.geltung z .stichtag (kt 2011 1 1) .nein == .nichtGeregelt) = true ∧
     art39Abs2.geltung (.stelle "GebAG" "§§ 20, 39 und 64") .klageEingelangt (kt 2011 1 1) .nein = .nichtGeregelt ∧
-    ([Bereich.pars "ZPO" ⟨54, ""⟩ ⟨54, ""⟩ (some ⟨1, "a"⟩)] : List Bereich).all (fun b => art39Abs2.bereiche.contains b) = true ∧
+    ([Bereich.stelle "GebAG" "§§ 20, 39 und 64", Bereich.pars "ZPO" ⟨54, ""⟩ ⟨54, ""⟩ (some ⟨1, "a"⟩)] : List Bereich).all (fun b => art39Abs2.bereiche.contains b) = true ∧ art39Abs2.bereiche.length = 2 ∧
     art39Abs2.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2011 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 3 Satz 1 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -585,6 +589,7 @@ theorem u0918_art39Abs3Satz1_grenzen :
     art39Abs3Satz1.folge (.stelle "GebAG" "§ 1") .stichtag (kt 2011 7 1) .nein = some .inKraft ∧
     art39Abs3Satz1.folge (.stelle "GebAG" "§ 1") .stichtag (kt 2011 6 30) .nein = none ∧
     art39Abs3Satz1.geltung (.stelle "GebAG" "§ 1") .klageEingelangt (kt 2011 7 1) .nein = .nichtGeregelt ∧
+    ([Bereich.stelle "GebAG" "§ 1"] : List Bereich).all (fun b => art39Abs3Satz1.bereiche.contains b) = true ∧ art39Abs3Satz1.bereiche.length = 1 ∧
     art39Abs3Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2011 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 4a Satz 1 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -596,7 +601,7 @@ theorem u0918_art39Abs4aSatz1_grenzen :
     ([(zpoZ 86 "a"), (zpo 92), (zpoAbs 469 3)] : List Ziel).all (fun z => art39Abs4aSatz1.geltung z .stichtag (kt 2011 7 1) .nein == .besteht) = true ∧
     ([(zpoAbs 469 4), (zpo 469)] : List Ziel).all (fun z => art39Abs4aSatz1.geltung z .stichtag (kt 2011 7 1) .nein == .nichtGeregelt) = true ∧
     art39Abs4aSatz1.geltung (zpo 52) .klageEingelangt (kt 2011 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 52, Bereich.pz "ZPO" 86 "a", Bereich.p "ZPO" 92, Bereich.pars "ZPO" ⟨469, ""⟩ ⟨469, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art39Abs4aSatz1.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 52, Bereich.pz "ZPO" 86 "a", Bereich.p "ZPO" 92, Bereich.pars "ZPO" ⟨469, ""⟩ ⟨469, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art39Abs4aSatz1.bereiche.contains b) = true ∧ art39Abs4aSatz1.bereiche.length = 4 ∧
     art39Abs4aSatz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2011 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 8 Satz 1 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -608,7 +613,7 @@ theorem u0918_art39Abs8Satz1_grenzen :
     ([(zpo 461), (zpo 465), (zpo 467), (zpo 468), (zpoAbs 469 1), (zpoZ 473 "a"), (zpo 517), (zpo 520), (zpoZ 521 "a")] : List Ziel).all (fun z => art39Abs8Satz1.geltung z .entscheidungErsterInstanz (kt 2011 5 1) .nein == .besteht) = true ∧
     ([(zpoAbs 469 2), (zpo 469)] : List Ziel).all (fun z => art39Abs8Satz1.geltung z .entscheidungErsterInstanz (kt 2011 5 1) .nein == .nichtGeregelt) = true ∧
     art39Abs8Satz1.geltung (.stelle "JN" "§ 8a") .klageEingelangt (kt 2011 5 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 461, Bereich.p "ZPO" 465, Bereich.p "ZPO" 467, Bereich.p "ZPO" 468, Bereich.pars "ZPO" ⟨469, ""⟩ ⟨469, ""⟩ (some ⟨1, ""⟩), Bereich.pz "ZPO" 473 "a", Bereich.p "ZPO" 517, Bereich.p "ZPO" 520, Bereich.pz "ZPO" 521 "a"] : List Bereich).all (fun b => art39Abs8Satz1.bereiche.contains b) = true ∧
+    ([Bereich.stelle "JN" "§ 8a", Bereich.p "ZPO" 461, Bereich.p "ZPO" 465, Bereich.p "ZPO" 467, Bereich.p "ZPO" 468, Bereich.pars "ZPO" ⟨469, ""⟩ ⟨469, ""⟩ (some ⟨1, ""⟩), Bereich.pz "ZPO" 473 "a", Bereich.p "ZPO" 517, Bereich.p "ZPO" 520, Bereich.pz "ZPO" 521 "a"] : List Bereich).all (fun b => art39Abs8Satz1.bereiche.contains b) = true ∧ art39Abs8Satz1.bereiche.length = 10 ∧
     art39Abs8Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .entscheidungErsterInstanz (kt 2011 5 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 10 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -618,7 +623,7 @@ theorem u0918_art39Abs10_grenzen :
     art39Abs10.folge (zpo 52) .schlussMuendlicheVerhandlung (kt 2011 7 1) .nein = some .neueFassungAnzuwenden ∧
     art39Abs10.folge (zpo 52) .schlussMuendlicheVerhandlung (kt 2011 6 30) .nein = none ∧
     art39Abs10.geltung (zpo 52) .klageEingelangt (kt 2011 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 52] : List Bereich).all (fun b => art39Abs10.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 52] : List Bereich).all (fun b => art39Abs10.bereiche.contains b) = true ∧ art39Abs10.bereiche.length = 1 ∧
     art39Abs10.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .schlussMuendlicheVerhandlung (kt 2011 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 10a (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -629,7 +634,7 @@ theorem u0918_art39Abs10a_grenzen :
     art39Abs10a.folge (.par "ZPO" ⟨54, ""⟩ (some ⟨1, "a"⟩)) .schlussMuendlicheVerhandlung (kt 2010 12 31) .nein = none ∧
     ([(zpoAbs 54 2), (zpo 54)] : List Ziel).all (fun z => art39Abs10a.geltung z .schlussMuendlicheVerhandlung (kt 2011 1 1) .nein == .nichtGeregelt) = true ∧
     art39Abs10a.geltung (.par "ZPO" ⟨54, ""⟩ (some ⟨1, "a"⟩)) .klageEingelangt (kt 2011 1 1) .nein = .nichtGeregelt ∧
-    ([Bereich.pars "ZPO" ⟨54, ""⟩ ⟨54, ""⟩ (some ⟨1, "a"⟩)] : List Bereich).all (fun b => art39Abs10a.bereiche.contains b) = true ∧
+    ([Bereich.pars "ZPO" ⟨54, ""⟩ ⟨54, ""⟩ (some ⟨1, "a"⟩)] : List Bereich).all (fun b => art39Abs10a.bereiche.contains b) = true ∧ art39Abs10a.bereiche.length = 1 ∧
     art39Abs10a.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .schlussMuendlicheVerhandlung (kt 2011 1 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 11 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -639,7 +644,7 @@ theorem u0918_art39Abs11_grenzen :
     art39Abs11.folge (zpo 92) .klageAngebracht (kt 2011 7 1) .nein = some .neueFassungAnzuwenden ∧
     art39Abs11.folge (zpo 92) .klageAngebracht (kt 2011 6 30) .nein = none ∧
     art39Abs11.geltung (zpo 92) .klageEingelangt (kt 2011 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.p "ZPO" 92] : List Bereich).all (fun b => art39Abs11.bereiche.contains b) = true ∧
+    ([Bereich.p "ZPO" 92] : List Bereich).all (fun b => art39Abs11.bereiche.contains b) = true ∧ art39Abs11.bereiche.length = 1 ∧
     art39Abs11.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .klageAngebracht (kt 2011 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 12 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -649,7 +654,7 @@ theorem u0918_art39Abs12_grenzen :
     art39Abs12.folge (zpoZ 86 "a") .schriftsatzAngebracht (kt 2011 7 1) .nein = some .neueFassungAnzuwenden ∧
     art39Abs12.folge (zpoZ 86 "a") .schriftsatzAngebracht (kt 2011 6 30) .nein = none ∧
     art39Abs12.geltung (zpoZ 86 "a") .klageEingelangt (kt 2011 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.pz "ZPO" 86 "a"] : List Bereich).all (fun b => art39Abs12.bereiche.contains b) = true ∧
+    ([Bereich.pz "ZPO" 86 "a"] : List Bereich).all (fun b => art39Abs12.bereiche.contains b) = true ∧ art39Abs12.bereiche.length = 1 ∧
     art39Abs12.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .schriftsatzAngebracht (kt 2011 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 39 Abs 13 (BGBl. I Nr. 111/2010): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -660,7 +665,7 @@ theorem u0918_art39Abs13_grenzen :
     art39Abs13.folge (zpoAbs 469 3) .versaeumungsurteil (kt 2011 6 30) .nein = none ∧
     ([(zpoAbs 469 4), (zpo 469)] : List Ziel).all (fun z => art39Abs13.geltung z .versaeumungsurteil (kt 2011 7 1) .nein == .nichtGeregelt) = true ∧
     art39Abs13.geltung (zpoAbs 469 3) .klageEingelangt (kt 2011 7 1) .nein = .nichtGeregelt ∧
-    ([Bereich.pars "ZPO" ⟨469, ""⟩ ⟨469, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art39Abs13.bereiche.contains b) = true ∧
+    ([Bereich.pars "ZPO" ⟨469, ""⟩ ⟨469, ""⟩ (some ⟨3, ""⟩)] : List Bereich).all (fun b => art39Abs13.bereiche.contains b) = true ∧ art39Abs13.bereiche.length = 1 ∧
     art39Abs13.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .versaeumungsurteil (kt 2011 7 1) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 114 Satz 1 (BGBl. I Nr. 32/2018): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -671,6 +676,7 @@ theorem u0918_art114Satz1_grenzen :
     art114Satz1.folge (.stelle "BGBl. I Nr. 32/2018" "Art. (JN) (RIS-Anm.: richtig Art. 106)") .stichtag (kt 2018 5 24) .nein = none ∧
     ([(.stelle "BGBl. I Nr. 32/2018" "Art. 114 (ZPO) (RIS-Anm.: richtig Art. 113)")] : List Ziel).all (fun z => art114Satz1.geltung z .stichtag (kt 2018 5 25) .nein == .besteht) = true ∧
     art114Satz1.geltung (.stelle "BGBl. I Nr. 32/2018" "Art. (JN) (RIS-Anm.: richtig Art. 106)") .klageEingelangt (kt 2018 5 25) .nein = .nichtGeregelt ∧
+    ([Bereich.stelle "BGBl. I Nr. 32/2018" "Art. (JN) (RIS-Anm.: richtig Art. 106)", Bereich.stelle "BGBl. I Nr. 32/2018" "Art. 114 (ZPO) (RIS-Anm.: richtig Art. 113)"] : List Bereich).all (fun b => art114Satz1.bereiche.contains b) = true ∧ art114Satz1.bereiche.length = 2 ∧
     art114Satz1.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .stichtag (kt 2018 5 25) .nein = .nichtGeregelt := by decide
 
 /-- Grenzfälle zu Art 114 Satz 2 (BGBl. I Nr. 32/2018): Stichtag beidseitig, jede genannte Bestimmung (bei Bereichen beide Grenzen und die Nachbarn außerhalb), anderes Ereignis und fremde Bestimmung. -/
@@ -681,6 +687,7 @@ theorem u0918_art114Satz2_grenzen :
     art114Satz2.folge (.stelle "JN" "§ 37 Abs. 6") .ersuchenGestellt (kt 2018 5 24) .nein = none ∧
     ([(.stelle "JN" "§ 37a")] : List Ziel).all (fun z => art114Satz2.geltung z .ersuchenGestellt (kt 2018 5 25) .nein == .besteht) = true ∧
     art114Satz2.geltung (.stelle "JN" "§ 37 Abs. 6") .klageEingelangt (kt 2018 5 25) .nein = .nichtGeregelt ∧
+    ([Bereich.stelle "JN" "§ 37 Abs. 6", Bereich.stelle "JN" "§ 37a"] : List Bereich).all (fun b => art114Satz2.bereiche.contains b) = true ∧ art114Satz2.bereiche.length = 2 ∧
     art114Satz2.geltung (.par "Fremdgesetz" ⟨1, ""⟩ none) .ersuchenGestellt (kt 2018 5 25) .nein = .nichtGeregelt := by decide
 
 /-- Art 18 § 4: Mit dem Tag des Inkrafttretens 1. 1. 2010 (Beispiel) sind auf Ehepakte, die am 31. 12. 2009 oder früher geschlossen wurden, die bisher geltenden Bestimmungen weiter anzuwenden; für Ehepakte ab dem 1. 1. 2010 sagt der Paragraph nichts. -/

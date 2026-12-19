@@ -3,7 +3,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 /-!
 # Baustein für Übergangsbestimmungen der ZPO-Änderungsgesetze (Stichtagsregeln)
 
-Fassung: kein Gesetzestext; Baustein für die Module `Uebergang1973Bis1991`, `Uebergang1989`, `Uebergang1994Bis2001`, `Uebergang2002Bis2006` und `Uebergang2009Bis2018` (Übergangsbestimmungen der Änderungsgesetze zur ZPO, Art. 7 bis 114 ZPO, Gesetzesnummer `10001699`).
+Fassung: kein Gesetzestext; Baustein für die Module `Uebergang1973Bis1983`, `Uebergang1986Und1991`, `Uebergang1989`, `Uebergang1994Bis2001`, `Uebergang2002Bis2006` und `Uebergang2009Bis2018` (Übergangsbestimmungen der Änderungsgesetze zur ZPO, Art. 7 bis 114 ZPO, Gesetzesnummer `10001699`).
 
 Die Übergangsartikel der Änderungsgesetze haben fast immer dieselbe Form: ‚die Bestimmungen X sind auf Y anzuwenden, wenn das Ereignis Z nach dem Stichtag eintritt‘ oder ‚X tritt mit dem Stichtag in Kraft‘. Dieses Modul bildet die Form einmal ab (Schema), die Module der Änderungsgesetze führen die Regeln als Daten (Instanzen) und zeigen an jeder Regel den Stichtag beidseitig.
 

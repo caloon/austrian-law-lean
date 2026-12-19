@@ -2791,7 +2791,8 @@ import AustrianLawLean.ZPO.Streitgenossenschaft
 import AustrianLawLean.ZPO.TagsatzungAnberaumung
 import AustrianLawLean.ZPO.TagsatzungErstreckung
 import AustrianLawLean.ZPO.Teilurteil391
-import AustrianLawLean.ZPO.Uebergang1973Bis1991
+import AustrianLawLean.ZPO.Uebergang1973Bis1983
+import AustrianLawLean.ZPO.Uebergang1986Und1991
 import AustrianLawLean.ZPO.Uebergang1989
 import AustrianLawLean.ZPO.Uebergang1994Bis2001
 import AustrianLawLean.ZPO.Uebergang2002Bis2006
