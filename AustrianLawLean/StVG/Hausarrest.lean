@@ -46,12 +46,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "StVG §156c"` (sieben Treffer, alle Rechtssätze des OLG Wien), `"StVG §156b"` (ein Treffer) und `"StVG §156d"` (Justiz). Die Wertungen „geeignet“ und „nicht missbrauchen“ sind Parameter des Modells; die
 Rechtssätze betreffen Ermessen, Verfahren und Nachweise. Für das Modell von Belang:
-* **RW0000956 (OLG Wien 132Bs335/19p, 5.11.2019, zu § 156c Abs 1 Z 4 StVG):** „Die Vollzugsform des elektronisch überwachten Hausarrests setzt ein hohes Maß an Zuverlässigkeit und Kooperationsbereitschaft voraus.“ Das ist die
+* **RW0000956 (OLG Wien 132Bs335/19p, 5.11.2019, zu § 156c Abs 1 Z 4 StVG):** »Die Vollzugsform des elektronisch überwachten Hausarrests setzt ein hohes Maß an Zuverlässigkeit und Kooperationsbereitschaft voraus.« Das ist die
   Begründung dafür, dass die Missbrauchsprognose (`Antrag.keinMissbrauch`) ein Wertungsparameter bleibt.
-* **RW0000951 (OLG Wien 132Bs265/19v, 1.10.2019, zu § 156c Abs 1 Z 3 StVG):** „Eine Verpflichtung eines Antragstellers einen Mitbewohner über die dem eüH zugrunde liegende Tat zu informieren, ist aus dem Gesetz nicht abzuleiten.“
+* **RW0000951 (OLG Wien 132Bs265/19v, 1.10.2019, zu § 156c Abs 1 Z 3 StVG):** »Eine Verpflichtung eines Antragstellers einen Mitbewohner über die dem eüH zugrunde liegende Tat zu informieren, ist aus dem Gesetz nicht abzuleiten.«
   Die Einwilligung der Mitbewohner (`Antrag.einwilligung`) ist ein Tatsachenparameter; was die Mitbewohner wissen müssen, ist nicht modelliert.
-* **RS0131226 (OGH 15Os136/16p, 18.1.2017, zu § 156b Abs 4 StVG):** „Die in § 156b Abs 4 StVG angeordnete sinngemäße Geltung auch der §§ 152a, 153 StVG bedeutet in Hinblick auf die Nennung der letztgenannten Bestimmung, dass § 152a StVG auf den
-  Strafvollzug durch elektronisch überwachten Hausarrest nur dann anzuwenden ist, wenn die insgesamte Strafzeit 18 Monate übersteigt, während die Dauer des davon im Hausarrest zu verbüßenden Teils keine Rolle spielt.“ § 152a StVG ist nicht modelliert.
+* **RS0131226 (OGH 15Os136/16p, 18.1.2017, zu § 156b Abs 4 StVG):** »Die in § 156b Abs 4 StVG angeordnete sinngemäße Geltung auch der §§ 152a, 153 StVG bedeutet in Hinblick auf die Nennung der letztgenannten Bestimmung, dass § 152a StVG auf den
+  Strafvollzug durch elektronisch überwachten Hausarrest nur dann anzuwenden ist, wenn die insgesamte Strafzeit 18 Monate übersteigt, während die Dauer des davon im Hausarrest zu verbüßenden Teils keine Rolle spielt.« § 152a StVG ist nicht modelliert.
 Der Kostenbetrag steht nur im Wortlaut der Verordnung: 22 Euro je angefangenem Kalendertag.
 
 ## Befunde

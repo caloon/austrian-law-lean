@@ -35,9 +35,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "UStG 1994 §10" --gericht Vwgh` (99 Treffer, die ersten zehn gesehen).
-VwGH 24.6.2025, Ro 2024/15/0006, ECLI:AT:VWGH:2025:RO2024150006.J04 (Stammrechtssatz): „Besteht eine
+VwGH 24.6.2025, Ro 2024/15/0006, ECLI:AT:VWGH:2025:RO2024150006.J04 (Stammrechtssatz): »Besteht eine
 einheitliche Leistung aus einer Hauptleistung und einer Nebenleistung, so teilt die Nebenleistung das
-steuerliche Schicksal der Hauptleistung.“ Das Modell nimmt die Zuordnung zu den Leistungsarten als
+steuerliche Schicksal der Hauptleistung.« Das Modell nimmt die Zuordnung zu den Leistungsarten als
 gegeben (Parameter `Leistung`); die Abgrenzung von Haupt- und Nebenleistung nicht.
 
 ## Befunde

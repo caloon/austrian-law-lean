@@ -49,9 +49,9 @@ CC BY 4.0.
 
 VfGH (abgefragt: `ris.py judikatur "B-VG Art42" --gericht Vfgh`): keine Entscheidung, die den Ablauf des
 Verfahrens über den Wortlaut hinaus regelt. VfGH G212/03 (ECLI:AT:VFGH:2004:G212.2003) betrifft nur die
-Geschäftsordnung des Bundesrates; VfGH B1348/02 (ECLI:AT:VFGH:2002:B1348.2002) im Leitsatz: „kein
+Geschäftsordnung des Bundesrates; VfGH B1348/02 (ECLI:AT:VFGH:2002:B1348.2002) im Leitsatz: »kein
 Einfluss der Nichteinhaltung des europarechtlichen Informations- und Genehmigungsverfahrens für
-Beihilfen auf das verfassungsmäßige Zustandekommen eines Bundesgesetzes“. Das Modell beantwortet
+Beihilfen auf das verfassungsmäßige Zustandekommen eines Bundesgesetzes«. Das Modell beantwortet
 damit nur, ob der Weg des B-VG eingehalten ist (`Stand.beurkundbar`), nicht die Prüfung des
 verfassungsmäßigen Zustandekommens durch den VfGH (Art 140).
 

@@ -20,31 +20,23 @@ Der Datumstyp `Datum`, `folgetag` und die Tageszählung liegen im Kalendermodul 
 
 ## Rechtsprechung
 
-* **OGH RS0103987** (11Os85/96; 11Os86/96; 12Ns33/22g, `ECLI:AT:OGH0002:1996:RS0103987`):
-  „Die Strafmündigkeit beginnt mit dem Ende jenes Tages, an dem das 14. Lebensjahr vollendet wird,
-  also mit Ablauf des 14. Geburtstages.“
-* **VwGH 95/08/0240** (Rechtssatz, 19. 3. 1996, `ECLI:AT:VWGH:1996:1995080240.X02`; ebenso 94/08/0041):
-  „Nach dem der Verkehrsauffassung entsprechenden allgemeinen Sprachgebrauch ist der Tag der Geburt der
-  erste Tag des ersten Lebensjahres des Kindes, der zweite Geburtstag als der erste Tag des dritten
-  Lebensjahres. Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem zweiten Geburtstag
-  VORANGEHENDEN Tages vollendet.“ Und: „in die Berechnung von Fristen in Dauerschuldverhältnissen (zB
+* **OGH RS0103987** (11Os85/96; 11Os86/96; 12Ns33/22g, `ECLI:AT:OGH0002:1996:RS0103987`): »Die Strafmündigkeit beginnt mit dem Ende jenes Tages, an dem das 14. Lebensjahr vollendet wird,
+  also mit Ablauf des 14. Geburtstages.«
+* **VwGH 95/08/0240** (Rechtssatz, 19. 3. 1996, `ECLI:AT:VWGH:1996:1995080240.X02`; ebenso 94/08/0041): »Nach dem der Verkehrsauffassung entsprechenden allgemeinen Sprachgebrauch ist der Tag der Geburt der erste Tag des ersten Lebensjahres des Kindes, der zweite Geburtstag als der erste Tag des dritten Lebensjahres. Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages vollendet.« Und: »in die Berechnung von Fristen in Dauerschuldverhältnissen (zB
   Mietverhältnissen und Arbeitsverhältnissen) und betreffend Dauerzustände (Ersitzungsbesitz, aber auch
-  das Alter) der fristauslösende Tag einzubeziehen ist“. Das ist derselbe Zeitpunkt wie der Anfang des
+  das Alter) der fristauslösende Tag einzubeziehen ist«. Das ist derselbe Zeitpunkt wie der Anfang des
   Geburtstags (`vollendetAmAnfang`).
-* **VwGH 84/03/0354, Rechtssatz zu § 4 Abs 1 VStG** (13. 3. 1985, `ECLI:AT:VWGH:1985:1984030354.X01`):
-  „Die Strafmündigkeit tritt erst am Tag NACH dem 14. Geburtstag ein. Eine am Geburtstag begangene Tat
-  ist daher noch nicht strafbar.“ Ein Rechtssatz zu Ra 2024/01/0281 (12. 3. 2026) sagt nur: „Personen,
+* **VwGH 84/03/0354, Rechtssatz zu § 4 Abs 1 VStG** (13. 3. 1985, `ECLI:AT:VWGH:1985:1984030354.X01`): »Die Strafmündigkeit tritt erst am Tag NACH dem 14. Geburtstag ein. Eine am Geburtstag begangene Tat
+  ist daher noch nicht strafbar.« Ein Rechtssatz zu Ra 2024/01/0281 (12. 3. 2026) sagt nur: „Personen,
   die zur Tatzeit das 14. Lebensjahr vollendet haben, sind gemäß § 4 Abs. 1 VStG grundsätzlich
   deliktsfähig (vgl. VwGH 13.3.1985, 84/03/0354).“ Er verweist auf dieselbe Entscheidung und
   widerspricht ihr nicht.
-* **VwGH 84/03/0354** (Rechtssatz, 13. 3. 1985, `ECLI:AT:VWGH:1985:1984030354.X02`, Stammrechtssatz
-  aus 2601/77): „Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung des
-  Geburtsjahres anknüpfende Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt“. Das gilt für
+* **VwGH 84/03/0354** (Rechtssatz, 13. 3. 1985, `ECLI:AT:VWGH:1985:1984030354.X02`, Stammrechtssatz aus 2601/77): »Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung des
+  Geburtsjahres anknüpfende Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt«. Das gilt für
   Rechtsverlust und entspricht § 903 Satz 2 ABGB und der Lesart des OGH zum JGG; VwGH 95/08/0240
   weicht für das Alter als Dauerzustand davon ab.
-* **OGH RS0117587** (1Ob9/03k; 10ObS90/20p; 10ObS184/21p, `ECLI:AT:OGH0002:2003:RS0117587`):
-  „Der Ablauf einer materiell-rechtlichen Frist des Verwaltungsrechts ist an sich in analoger Anwendung
-  der §§ 902f ABGB zu ermitteln, soweit es an spezifischen verwaltungsrechtlichen Regeln mangelt.“
+* **OGH RS0117587** (1Ob9/03k; 10ObS90/20p; 10ObS184/21p, `ECLI:AT:OGH0002:2003:RS0117587`): »Der Ablauf einer materiell-rechtlichen Frist des Verwaltungsrechts ist an sich in analoger Anwendung
+  der §§ 902f ABGB zu ermitteln, soweit es an spezifischen verwaltungsrechtlichen Regeln mangelt.«
 
 ## Spannungen
 

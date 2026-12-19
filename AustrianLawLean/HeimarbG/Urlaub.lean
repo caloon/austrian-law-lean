@@ -36,8 +36,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (13. 12. 2026): `ris.py judikatur "HeimarbG" --gericht Justiz --text` (23 Treffer, zehn gezeigt; keiner zum Urlaub), `"HeimArbG §22"` (0 Treffer);
 `"HeimArbG §20"` und `"HeimArbG §21"` wurden nicht gesondert abgefragt. **Keine Entscheidung zum Urlaub der Heimarbeiter gefunden**; die Rechenregeln dieses Moduls
-stützen sich auf den Wortlaut. Der Begriff „Beschäftigungsverhältnis“ des Heimarbeiters ist nach OGH RS0108698 (`ECLI:AT:OGH0002:1997:RS0108698`) „kein
-Arbeitsverhältnis (Dienstverhältnis) aufgrund eines Arbeitsvertrages“; das gilt auch für den Urlaub.
+stützen sich auf den Wortlaut. Der Begriff »Beschäftigungsverhältnis« des Heimarbeiters ist nach OGH RS0108698 (`ECLI:AT:OGH0002:1997:RS0108698`) »kein
+Arbeitsverhältnis (Dienstverhältnis) aufgrund eines Arbeitsvertrages«; das gilt auch für den Urlaub.
 
 ## Befunde
 

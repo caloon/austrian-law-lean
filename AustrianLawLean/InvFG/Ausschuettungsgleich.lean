@@ -53,9 +53,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "InvFG 2011 §186" --gericht Vwgh` (12 Treffer, 10 gezeigt).
-* **VwGH Ra 2021/15/0085 (RS L01, ECLI:AT:VWGH:2023:RA2021150085.L01)**, im Wortlaut: „Der Anteilinhaber
+* **VwGH Ra 2021/15/0085 (RS L01, ECLI:AT:VWGH:2023:RA2021150085.L01)**, im Wortlaut: »Der Anteilinhaber
   hat im Zuge des Selbstnachweises demnach dieselben steuerrelevanten Daten zu berechnen und
-  nachzuweisen, wie ein steuerlicher Vertreter; eine vereinfachte Berechnung ist nicht vorgesehen.“
+  nachzuweisen, wie ein steuerlicher Vertreter; eine vereinfachte Berechnung ist nicht vorgesehen.«
   Das betrifft den Nachweis nach Abs 2 Z 3 (im Modell nicht abgebildet, siehe „Nicht modelliert“).
 * VwGH Ro 2022/13/0014 und Ra 2021/13/0162 (§ 188 InvFG 2011, ausländische Fonds und
   Kapitalverkehrsfreiheit) betreffen nicht § 186 und werden nicht verwendet.

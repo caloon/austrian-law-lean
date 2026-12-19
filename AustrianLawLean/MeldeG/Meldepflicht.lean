@@ -79,42 +79,30 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "MeldeG §1" --gericht Vwgh`.
-* **VwGH Ra 2023/10/0399** (ECLI:AT:VWGH:2025:RA2023100399.L01, MeldeG § 1 Abs 7, Stammrechtssatz GRS
-  wie 2009/03/0039), im Wortlaut: „Die Aufrechterhaltung eines Hauptwohnsitzes bei (vorübergehender)
-  Ortsabwesenheit hängt davon ab, ob der Lebensmittelpunkt am (behaupteten) Hauptwohnsitz auch
-  während dieser Zeit erhalten bleibt“. Ob das der Fall ist, lässt sich nach demselben Rechtssatz
-  „nur aus einer kombinierten Betrachtung von objektiven und subjektiven Kriterien“ beurteilen. Das
+* **VwGH Ra 2023/10/0399** (ECLI:AT:VWGH:2025:RA2023100399.L01, MeldeG § 1 Abs 7, Stammrechtssatz GRS wie 2009/03/0039), im Wortlaut: »Die Aufrechterhaltung eines Hauptwohnsitzes bei (vorübergehender) Ortsabwesenheit hängt davon ab, ob der Lebensmittelpunkt am (behaupteten) Hauptwohnsitz auch während dieser Zeit erhalten bleibt«. Ob das der Fall ist, lässt sich nach demselben Rechtssatz »nur aus einer kombinierten Betrachtung von objektiven und subjektiven Kriterien« beurteilen. Das
   Modell nimmt den Mittelpunkt der Lebensbeziehungen deshalb als Parameter.
-* **VwGH Ro 2024/02/0001** (ECLI:AT:VWGH:2024:RO2024020001.J02, MeldeG § 1 Abs 7 und 8): Für den
-  Mittelpunkt der Lebensinteressen nach § 45 Abs 4 StVO bleibt „für die Differenzierung zwischen den
+* **VwGH Ro 2024/02/0001** (ECLI:AT:VWGH:2024:RO2024020001.J02, MeldeG § 1 Abs 7 und 8): Für den Mittelpunkt der Lebensinteressen nach § 45 Abs 4 StVO bleibt »für die Differenzierung zwischen den
   Lebensinteressen nach § 45 Abs. 4 StVO 1960 und den Lebensbeziehungen nach § 1 Abs. 7 und 8 MeldeG
-  1991 kein Raum“ (Anwendung des Begriffs in einem anderen Gesetz, nicht modelliert).
+  1991 kein Raum« (Anwendung des Begriffs in einem anderen Gesetz, nicht modelliert).
 
 Abgefragt für § 2 und § 5: `ris.py judikatur "MeldeG §2" --gericht Vwgh` (29 Treffer), `"MeldeG §2 Abs2"` (7) und
 `"MeldeG §2 Abs3"` (5) mit Text; `"MeldeG §5" --gericht Vwgh` (ein Treffer zum MeldeG 1972, nicht einschlägig; zu § 5 in
 der geltenden Fassung keine Rechtsprechung gefunden).
-* **Rechtsprechungssatz: VwGH 98/02/0449, 29. 9. 2000** (ECLI:AT:VWGH:2000:1998020449.X01; Normen MeldeG § 2 Abs 3 Z 1,
-  § 3 Abs 1, § 22 Abs 1 Z 1): Wer das Haus jeweils vor Erreichen der zwei Monate verlässt, gibt die Unterkunft damit für sich allein nicht auf (wie lange die Abwesenheit dauern darf, sagt der Rechtssatz nicht). „Der Umstand, dass er
-  JEWEILS VOR ERREICHEN DER ZWEIMONATSFRIST das Haus verlassen habe, kann für sich allein im Sinn der angeführten Judikatur
-  nicht als Aufgabe der Unterkunft gewertet werden. Eine Aufgabe der Unterkunft läge etwa dann vor, wenn aus den äußeren
-  Umständen - etwa Entfernung der persönlichen Gegenstände des täglichen Gebrauches aus der Wohnung - hervorgekommen wäre,
-  dass der Beschuldigte seine Beziehung zu der Unterkunft gänzlich gelöst hätte.“ Derselbe Rechtssatz: „Es ist für die
+* **Rechtsprechungssatz: VwGH 98/02/0449, 29. 9. 2000** (ECLI:AT:VWGH:2000:1998020449.X01; Normen MeldeG § 2 Abs 3 Z 1, § 3 Abs 1, § 22 Abs 1 Z 1): Wer das Haus jeweils vor Erreichen der zwei Monate verlässt, gibt die Unterkunft damit für sich allein nicht auf (wie lange die Abwesenheit dauern darf, sagt der Rechtssatz nicht). »Der Umstand, dass er JEWEILS VOR ERREICHEN DER ZWEIMONATSFRIST das Haus verlassen habe, kann für sich allein im Sinn der angeführten Judikatur nicht als Aufgabe der Unterkunft gewertet werden. Eine Aufgabe der Unterkunft läge etwa dann vor, wenn aus den äußeren Umständen - etwa Entfernung der persönlichen Gegenstände des täglichen Gebrauches aus der Wohnung - hervorgekommen wäre, dass der Beschuldigte seine Beziehung zu der Unterkunft gänzlich gelöst hätte.« Derselbe Rechtssatz: »Es ist für die
   Beurteilung der Frage, ob eine Unterkunftnahme vorliegt, nicht erforderlich, dass die Unterkunft nehmende Person in den als
-  Wohnung dienenden Räumen ihr Wohnbedürfnis ständig bzw. ununterbrochen befriedigt“. Im Modell: `mitUnterbrechung` mit der
+  Wohnung dienenden Räumen ihr Wohnbedürfnis ständig bzw. ununterbrochen befriedigt«. Im Modell: `mitUnterbrechung` mit der
   Wertung „aufgegeben“; `pendeln_vor_zwei_monaten` und `unterbrechung_hilft_nicht` (Anwendung: Das Erkenntnis entscheidet
   einen Einzelfall; die Rechnung als ein einziger Aufenthalt vom ersten Beginn bis zum letzten Ende ist die Lesart des Modells).
-* **VwGH 2002/05/0929, 23. 9. 2002** (ECLI:AT:VWGH:2002:2002050929.X02; Normen MeldeG § 1 Abs 7, § 17 Abs 2 Z 2 und Abs 4,
-  § 2 Abs 3 Z 2): „§ 2 Abs. 3 Z. 2 MeldeG 1991 steht nicht dem im Beschwerdefall gemäß § 17 Abs. 4 leg. cit. erfolgten
+* **VwGH 2002/05/0929, 23. 9. 2002** (ECLI:AT:VWGH:2002:2002050929.X02; Normen MeldeG § 1 Abs 7, § 17 Abs 2 Z 2 und Abs 4, § 2 Abs 3 Z 2): »§ 2 Abs. 3 Z. 2 MeldeG 1991 steht nicht dem im Beschwerdefall gemäß § 17 Abs. 4 leg. cit. erfolgten
   Auftrag zur Ummeldung entgegen, weil erstere Bestimmung, wie sich aus dem Normzusammenhang ergibt, auf Aufenthalte in
-  Krankenanstalten zugeschnitten ist, die bloß vorübergehend (und typischerweise nicht langfristig) sind.“ Das betrifft das
+  Krankenanstalten zugeschnitten ist, die bloß vorübergehend (und typischerweise nicht langfristig) sind.« Das betrifft das
   Reklamationsverfahren (nicht modelliert); `Personengruppe.pflegling` gibt den Satz im Docstring wieder; das Modell prüft die Dauer des Aufenthalts bei Z 2 nicht.
-* **VwGH 2001/10/0209, 20. 12. 2004** (ECLI:AT:VWGH:2004:2001100209.X02; Normen u. a. MeldeG § 1 Abs 7, § 2 Abs 3 Z 3): „Der
+* **VwGH 2001/10/0209, 20. 12. 2004** (ECLI:AT:VWGH:2004:2001100209.X02; Normen u. a. MeldeG § 1 Abs 7, § 2 Abs 3 Z 3): »Der
   Umstand, dass Minderjährige in den in § 2 Abs. 3 Z 3 Meldegesetz 1991 genannten Fällen, so auch bei der Unterbringung in
   Jugendheimen, nicht zu melden sind, sofern sie schon anderswo gemeldet sind, bedeutet nicht, dass die Bestimmung des
-  Hauptwohnsitzes nach dem Meldegesetz 1991 nach anderen Kriterien als den vorstehend dargelegten vorzunehmen wäre.“ Im
+  Hauptwohnsitzes nach dem Meldegesetz 1991 nach anderen Kriterien als den vorstehend dargelegten vorzunehmen wäre.« Im
   Modell hängt `hauptwohnsitz` nicht von der Meldung ab (keine Eingabe dazu).
-* Quelle, kein eigener Rechtsprechungssatz: VwGH Ro 2016/01/0011, 17. 10. 2017 (ECLI:AT:VWGH:2017:RO2016010011.J08) nennt für
-  Inhaftierte „eine Ausnahme von der allgemeinen Meldepflicht (§ 2 Abs. 2 Z 4 MeldeG)“, wie der Wortlaut.
+* Quelle, kein eigener Rechtsprechungssatz: VwGH Ro 2016/01/0011, 17. 10. 2017 (ECLI:AT:VWGH:2017:RO2016010011.J08) nennt für Inhaftierte »eine Ausnahme von der allgemeinen Meldepflicht (§ 2 Abs. 2 Z 4 MeldeG)«, wie der Wortlaut.
 
 ## Befunde
 

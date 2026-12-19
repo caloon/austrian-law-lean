@@ -37,8 +37,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UStG 1994 §6 Abs1 Z27" --gericht Vwgh` (18 Treffer).
-* **VwGH Ro 2018/13/0007** (Rechtssatz, 12. Juni 2019): „die Inanspruchnahme der Steuerbefreiung für
-  Kleinunternehmer [bedeutet] den Verlust des Rechts auf Vorsteuerabzug“ für die dort strittigen
+* **VwGH Ro 2018/13/0007** (Rechtssatz, 12. Juni 2019): »die Inanspruchnahme der Steuerbefreiung für
+  Kleinunternehmer [bedeutet] den Verlust des Rechts auf Vorsteuerabzug« für die dort strittigen
   Umsätze (bei richtlinienkonformer Auslegung). Das Modell überträgt das auf alle befreiten Umsätze
   des Kleinunternehmers (**Anwendung**, gestützt auf § 12 Abs 3 Z 1 UStG).
 * **VwGH Ra 2020/15/0115** (Rechtssätze, 7. Mai 2021): Die Befreiung ist nach Art 281 und 283

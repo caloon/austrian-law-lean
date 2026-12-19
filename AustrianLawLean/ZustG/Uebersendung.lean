@@ -30,15 +30,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen am 10. 12. 2026: `ris.py judikatur "ZustG §10" --gericht Vwgh` (16 Treffer, 10 gelesen, dazu die übrigen mit `--anzahl 20`), `ris.py judikatur "ZustG §10" --gericht Justiz` (10 Treffer) und
 `ris.py judikatur --suchworte "zwei Wochen nach Übergabe an den Zustelldienst" --gericht Vwgh` (kein Treffer). Früher ergaben die Suchworte Sonntag, Feiertag, § 33 und 903 beim VwGH nichts. Im Review vom
-10. 12. 2026 zusätzlich: dieselben Suchworte beim OGH (`--gericht Justiz`, kein Treffer) und „Zustellung durch Übersendung“ beim VwGH (zwei Treffer zu anderen Fragen).
+10. 12. 2026 zusätzlich: dieselben Suchworte beim OGH (`--gericht Justiz`, kein Treffer) und ‚Zustellung durch Übersendung‘ beim VwGH (zwei Treffer zu anderen Fragen).
 **Zum Tag, an dem das übersandte Dokument als zugestellt gilt, fand sich keine Entscheidung, und zu einer Verschiebung bei Sonntag, Samstag oder Feiertag auch nicht.** Die Rechtssätze betreffen den
 Auftrag, einen Zustellungsbevollmächtigten namhaft zu machen:
-* **VwGH 2006/15/0207** (22. 4. 2009, `ECLI:AT:VWGH:2009:2006150207.X03`): Die Aufforderung nach § 10 ZustG stellt „einen verfahrensrechtlichen Bescheid dar“, der „tatsächlich bekämpft werden muss, wenn die
-  zwingende Rechtsfolge des zweiten Satzes leg.cit. nicht eintreten soll“ (ebenso VwGH 2013/16/0045 vom 20. 11. 2014). Die „zwingende Rechtsfolge“ ist die Hinterlegung bei der Behörde der alten Fassung („so ist …
+* **VwGH 2006/15/0207** (22. 4. 2009, `ECLI:AT:VWGH:2009:2006150207.X03`): Die Aufforderung nach § 10 ZustG stellt »einen verfahrensrechtlichen Bescheid dar«, der »tatsächlich bekämpft werden muss, wenn die zwingende Rechtsfolge des zweiten Satzes leg.cit. nicht eintreten soll« (ebenso VwGH 2013/16/0045 vom 20. 11. 2014). Die »zwingende Rechtsfolge« ist die Hinterlegung bei der Behörde der alten Fassung („so ist …
   vorzunehmen“); der heutige Satz 2 sagt „kann … erfolgen“. Das Modell nimmt den Auftrag als gegeben (`Uebersendung.Auftrag`); die Bekämpfung ist nicht modelliert. Dort auch
-  `ECLI:AT:VWGH:2009:2006150207.X05`: „Ab dem Zeitpunkt, an dem eine Partei einen tauglichen Zustellungsbevollmächtigten benennt, ist diesem mit Wirkung für die Partei zuzustellen.“ Das gleicht dem Wortlaut
-  des Abs 2 Z 1; der Rest dieses Rechtssatzes betrifft „Hinterlegungen ohne Zustellversuch“ der alten Fassung.
-* **OGH RS0124260:** „Der Auftrag nach § 10 ZustG ist ein abgesondert anfechtbarer Beschluss.“ (Justiz; 10 Ob 59/08m und 2 Ob 101/14p vom 27. 11. 2014, nach dem Fassungswechsel; welche Fassung diese anwendet, ist nicht geprüft.)
+  `ECLI:AT:VWGH:2009:2006150207.X05`: »Ab dem Zeitpunkt, an dem eine Partei einen tauglichen Zustellungsbevollmächtigten benennt, ist diesem mit Wirkung für die Partei zuzustellen.« Das gleicht dem Wortlaut des Abs 2 Z 1; der Rest dieses Rechtssatzes betrifft »Hinterlegungen ohne Zustellversuch« der alten Fassung.
+* **OGH RS0124260:** »Der Auftrag nach § 10 ZustG ist ein abgesondert anfechtbarer Beschluss.« (Justiz; 10 Ob 59/08m und 2 Ob 101/14p vom 27. 11. 2014, nach dem Fassungswechsel; welche Fassung diese anwendet, ist nicht geprüft.)
 * **OGH RS0115089:** Eine Aufforderung nach § 10 ist unzulässig, wenn die Partei im Ausland einen Verfahrenshelfer nach § 64 Abs 1 Z 3 ZPO hat und die Zustellung an diesen möglich ist (nicht modelliert).
 **Vorsicht:** Die Rechtssätze stammen aus Entscheidungen von 1986 bis 2014 (VwGH 16, OGH und OLG 10); keiner betrifft die Übersendung oder die Zustellfiktion von zwei Wochen. Die älteren nennen ausdrücklich die
 Hinterlegung bei der Behörde (etwa OGH RS0110393 und RS0119476, VwGH 2006/15/0207 X05 und 2008/17/0100 zur Fassung BGBl. I Nr. 5/2008), und VwGH 2013/16/0045 (20. 11. 2014) wiederholt die „zwingende Rechtsfolge“

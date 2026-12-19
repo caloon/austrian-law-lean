@@ -39,10 +39,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage `ris.py judikatur "ZPO §41" --gericht Justiz` (455 Treffer, die ersten zehn gesichtet). Gezeigt
 wurden Rechtssätze zum Nebenintervenienten, zur Revisionsbeantwortung und zum auswärtigen Anwalt, etwa:
-* **OGH RS0036203:** „Mehrkosten, welche durch die Bestellung eines nicht am Sitz des Prozessgerichtes
+* **OGH RS0036203:** »Mehrkosten, welche durch die Bestellung eines nicht am Sitz des Prozessgerichtes
   ansässigen Rechtsanwaltes entstehen, sind nur dann zu ersetzen, wenn die Partei selbst nicht am
   Gerichtsort wohnt, es sein denn [sic], es liegen besondere Gründe für die Bestellung des auswärtigen
-  Rechtsanwaltes durch die am Gerichtsort wohnhafte Partei vor.“ Das ist ein Fall der Notwendigkeit
+  Rechtsanwaltes durch die am Gerichtsort wohnhafte Partei vor.« Das ist ein Fall der Notwendigkeit
   (Parameter `notwendig`), nicht eigens modelliert.
 
 Für die Quotenteilung (§ 43 Abs 1) wurde `ris.py judikatur "ZPO §43" --gericht Justiz --text`
@@ -59,19 +59,18 @@ abgefragt und zusätzlich im Volltext nach „Quotenkompensation“ gesucht (Iss
 * **OGH 14. 4. 2026, 5 Ob 170/25y** (Rz 28, Außerstreitverfahren, Erfolgsprinzip „einschließlich
   Quotenkompensation“): bei ca 71 % Obsiegen „42 % ihrer Vertretungskosten“ (71 minus 29), während der
   Gegner „Anspruch auf 29 % seiner Barauslagen“ hat.
-* **OGH 14. 9. 2021, 8 ObA 44/21k** (Pkt 5.1): Die Quotenkompensation „[…] unabhängig davon erfolgt, in
-  welcher Höhe Kosten auf beiden Seiten aufgelaufen sind“, und „selbst dann […], wenn der Gegner
-  überhaupt keine Kosten verzeichnet“ (mit Hinweis auf Obermaier, Kostenhandbuch). Bei 40 % Obsiegen
+* **OGH 14. 9. 2021, 8 ObA 44/21k** (Pkt 5.1): Die Quotenkompensation »[…] unabhängig davon erfolgt, in
+  welcher Höhe Kosten auf beiden Seiten aufgelaufen sind«, und »selbst dann […], wenn der Gegner
+  überhaupt keine Kosten verzeichnet« (mit Hinweis auf Obermaier, Kostenhandbuch). Bei 40 % Obsiegen
   gebührte dem Kläger für die Klage kein Kostenersatz.
 * **OGH 23. 10. 2019, 7 Ob 113/19x:** Wer nur mit 22 % obsiegt, trägt die Kosten seines Kostenrekurses
   selbst.
-* **OLG Innsbruck 23. 9. 2020, 4 R 125/20v** (RI0100077, kein Höchstgericht): Fahrtkosten gehören nicht zu
-  den in Satz 3 „taxativ aufgezählten Barauslagen“ und unterliegen der Quotenkompensation.
+* **OLG Innsbruck 23. 9. 2020, 4 R 125/20v** (RI0100077, kein Höchstgericht): Fahrtkosten gehören nicht zu den in Satz 3 »taxativ aufgezählten Barauslagen« und unterliegen der Quotenkompensation.
 
-Zu § 43 Abs 2 (Issue #20) gelten diese Rechtssätze des OGH: RS0035993 („Ist der eingeklagte
+Zu § 43 Abs 2 (Issue #20) gelten diese Rechtssätze des OGH: RS0035993 (»Ist der eingeklagte
 Forderungsbetrag offenbar viel zu hoch gegriffen, lag eine erkennbare Überklagung vor, so ist die
 Anwendung des § 43 Abs 2 ZPO trotz der Festsetzung des zugesprochenen Betrages nach richterlichem
-Ermessen ausgeschlossen“); RS0125738 (auch bei einem Durchdringen von knapp 30 % liegt keine
+Ermessen ausgeschlossen«); RS0125738 (auch bei einem Durchdringen von knapp 30 % liegt keine
 Überklagung vor, wenn der Betrag nach richterlichem Ermessen bemessen wird); RS0035989 und RS0116722
 (dem Kläger gebührt voller Kostenersatz, aber nur auf der Basis des ersiegten Betrages); RS0035998
 (nur, wenn die ziffernmäßige Höhe festgestellt werden musste, nicht bei teilweisem Unterliegen dem

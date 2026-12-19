@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * **VwGH 2007/07/0076, 24. 4. 2008, Rechtssatz `X01`** (IG-L 1997 § 30 Abs 1 Z 4): „Nach § 30 Abs 1 Z 4 IG-L 1997 begeht eine Verwaltungsübertretung, wer einer gemäß § 14 und § 16 Abs 1 Z 4 erlassenen und entsprechend kundgemachten Anordnung des Maßnahmenkatalogs gemäß § 10 zuwider handelt.“ Das Modell folgt dem: Ist die Anordnung nicht entsprechend kundgemacht, gibt es weder eine Strafe nach Z 4 noch nach Z 2 (Z 2 nimmt §§ 14 und 16 Abs 1 Z 4 aus).
-* **VwGH Ra 2025/11/0105, 31. 3. 2026, Rechtssatz `L01`:** „Zwar hat der VwGH - auch unter Bezugnahme auf die Regelung des § 14 Abs. 2a Z 2 IG-L - ausgeführt, dass sich der Straftatbestand des § 30 Abs. 1 Z 4 IG-L einerseits und der Straftatbestand des § 20 Abs. 2 StVO 1960 andererseits in ihren wesentlichen Merkmalen voneinander unterscheiden und unterschiedliche Regelungsabsichten verfolgen.“ Die Verwaltungsübertretung nach dem IG-L und die nach der StVO sind danach verschiedene Taten; das Modell rechnet nur den Rahmen des IG-L.
+* **VwGH Ra 2025/11/0105, 31. 3. 2026, Rechtssatz `L01`:** »Zwar hat der Verwaltungsgerichtshof - auch unter Bezugnahme auf die Regelung des § 14 Abs. 2a Z 2 IG-L - ausgeführt, dass sich der Straftatbestand des § 30 Abs. 1 Z 4 IG-L einerseits und der Straftatbestand des § 20 Abs. 2 StVO 1960 andererseits in ihren wesentlichen Merkmalen voneinander unterscheiden und unterschiedliche Regelungsabsichten verfolgen.« Die Verwaltungsübertretung nach dem IG-L und die nach der StVO sind danach verschiedene Taten; das Modell rechnet nur den Rahmen des IG-L.
 
 ## Befunde
 

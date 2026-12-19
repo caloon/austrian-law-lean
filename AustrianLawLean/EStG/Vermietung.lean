@@ -57,10 +57,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §28" --gericht Vwgh` (435 Treffer, die ersten zehn gesehen).
-* **VwGH 2. 3. 2026, Ra 2024/15/0085** (ECLI:AT:VWGH:2026:RA2024150085.L03, Stammrechtssatz zu Ro
-  2020/15/0017): „Bei Gebäuden, die der Vermietung dienen, wird die AfA aber nicht erst ab der
+* **VwGH 2. 3. 2026, Ra 2024/15/0085** (ECLI:AT:VWGH:2026:RA2024150085.L03, Stammrechtssatz zu Ro 2020/15/0017): »Bei Gebäuden, die der Vermietung dienen, wird die AfA aber nicht erst ab der
   tatsächlichen Überlassung an Mieter angesetzt, sondern schon ab der in der Vermietungsabsicht
-  erfolgten Bereitstellung des Gebäudes, […]“. Das Modell setzt das in `afaBeginnMoeglich` um.
+  erfolgten Bereitstellung des Gebäudes, […]«. Das Modell setzt das in `afaBeginnMoeglich` um.
 
 ## Befunde
 

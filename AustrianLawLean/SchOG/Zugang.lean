@@ -44,19 +44,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 9. 12. 2026: VwGH zu `SchOG §4` (drei Rechtssätze), zu `SchOG §40` (zwei Rechtssätze), zu `SchOG §21c`
 (null Treffer); VfGH zu `SchOG §4` und `SchOG §40` (null Treffer).
-* **VwGH 93/10/0071 (28. 6. 1993), Rechtssatz** (`ECLI:AT:VWGH:1993:1993100071.X02`): „Die Gründe, aus denen die
-  Aufnahme in eine bestimmte Schule verweigert werden kann, sind im SchUG und im SchOG 1962 erschöpfend aufgezählt.“
+* **VwGH 93/10/0071 (28. 6. 1993), Rechtssatz** (`ECLI:AT:VWGH:1993:1993100071.X02`): »Die Gründe, aus denen die
+  Aufnahme in eine bestimmte Schule verweigert werden kann, sind im SchUG und im SchOG 1962 erschöpfend aufgezählt.«
   Das trägt `ohne_grund_keine_ablehnung`.
-* **VwGH 93/10/0071, Rechtssatz** (`ECLI:AT:VWGH:1993:1993100071.X03`): „Der Umstand, daß für eine bestimmte Schule
+* **VwGH 93/10/0071, Rechtssatz** (`ECLI:AT:VWGH:1993:1993100071.X03`): »Der Umstand, daß für eine bestimmte Schule
   kein Schulsprengel besteht, stellt keinen Grund für die Verweigerung der Aufnahme in diese Schule dar, sondern
-  berechtigt nach § 4 Abs 2 lit c SchOG 1962 nur iZm der Überfüllung der Schule zur Ablehnung der Aufnahme.“ Das
+  berechtigt nach § 4 Abs 2 lit c SchOG 1962 nur iZm der Überfüllung der Schule zur Ablehnung der Aufnahme.« Das
   trägt `kein_sprengel_allein_kein_grund`.
-* **VwGH 2011/10/0173 (27. 3. 2014), Rechtssatz** (`ECLI:AT:VWGH:2014:2011100173.X01`): Die für die Aufnahme in die erste
-  Klasse einer allgemeinbildenden höheren Schule „vorgesehenen Voraussetzungen gemäß § 28 Abs. 1 erster und zweiter
+* **VwGH 2011/10/0173 (27. 3. 2014), Rechtssatz** (`ECLI:AT:VWGH:2014:2011100173.X01`): Die für die Aufnahme in die erste Klasse einer allgemeinbildenden höheren Schule »vorgesehenen Voraussetzungen gemäß § 28 Abs. 1 erster und zweiter
   Satz SchUG 1986 finden nur dann keine Anwendung, wenn es sich um die Aufnahme eines Schülers mit
   sonderpädagogischem Förderbedarf in eine Unterstufe einer allgemeinbildenden höheren Schule auf Grund des § 8a
   Abs. 1 SchPflG 1985 handelt. Diesfalls genügt gemäß § 40 Abs. 1 letzter Satz SchOG 1962 als Voraussetzung der
-  Besuch der 4. Stufe der Volksschule oder der entsprechenden Stufe der Sonderschule.“ Das trägt die Bedingung
+  Besuch der 4. Stufe der Volksschule oder der entsprechenden Stufe der Sonderschule.« Das trägt die Bedingung
   `aufGrundSchPflG8a` in `ahsErsteKlasse` (`sonderpaed_ohne_8a_normal`).
 
 ## Befunde

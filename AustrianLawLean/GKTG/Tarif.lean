@@ -125,10 +125,9 @@ Gerichtskommissionstarifgesetz richtiggestellt.« Die Vorlage gibt Z 8 in der he
 ## Rechtsprechung
 
 Abgefragt (OGD-Schnittstelle des RIS, 12. 12. 2026): Justiz, Normen GKTG § 13, § 12a, § 5, § 19 (je 0 Treffer), § 3 und § 6
-(je ein Treffer, nicht zum Tarif); Suchwort „GKTG“ (12 Rechtssätze, alle gelesen; keiner legt §§ 12a, 13 oder 14 aus);
-VfGH, Suchwort „GKTG“ (ein Treffer). Der VfGH (7. 10. 2014, G 27/2014 ua, VfSlg 19.903, `ECLI:AT:VFGH:2014:G27.2014`)
-beschreibt die Tarife im Rechtssatz so: „Zum anderen sehen die in §13 ff GKTG geregelten Tarife eine relativ moderate
-stufenweise Erhöhung unter Einziehung einer Maximalgrenze vor.“ Er hielt die Bewertung von Liegenschaften mit dem dreifachen
+(je ein Treffer, nicht zum Tarif); Suchwort ‚GKTG‘ (12 Rechtssätze, alle gelesen; keiner legt §§ 12a, 13 oder 14 aus);
+VfGH, Suchwort ‚GKTG‘ (ein Treffer). Der VfGH (7. 10. 2014, G 27/2014 ua, VfSlg 19.903, `ECLI:AT:VFGH:2014:G27.2014`) beschreibt die Tarife im Rechtssatz so: »Zum anderen sehen die in §13 ff GKTG geregelten Tarife eine relativ moderate
+stufenweise Erhöhung unter Einziehung einer Maximalgrenze vor.« Er hielt die Bewertung von Liegenschaften mit dem dreifachen
 Einheitswert bei der Gebührenbemessung für gleichheitskonform (Näheres in `GKTG/Amtshandlungen.lean`). Zur Regel des § 12a,
 zur Z 8 und zum Abzug in § 13 Abs 2 Z 9 fand sich keine Entscheidung.
 

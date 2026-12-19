@@ -47,25 +47,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "GebG §33 TP5" --gericht Vwgh` (485 Treffer, gelesen die ersten zehn) und
 `ris.py judikatur "GebG §33 TP5 Abs4" --gericht Vwgh` (18 Treffer, gelesen die ersten vier).
-* **VwGH Ro 2025/16/0004** (15. Dezember 2025, `ECLI:AT:VWGH:2025:RO2025160004.J09`): „Auf unbestimmte Zeit
+* **VwGH Ro 2025/16/0004** (15. Dezember 2025, `ECLI:AT:VWGH:2025:RO2025160004.J09`): »Auf unbestimmte Zeit
   abgeschlossene Bestandverträge, bei denen aber zunächst für eine bestimmte Zeit ein beiderseitiger
   Kündigungsverzicht vereinbart wurde, sind für die Zeit des Kündigungsverzichtes als Verträge mit
   bestimmter Dauer und für anschließende unbestimmte Zeit als solche von unbestimmter Vertragsdauer zu
-  vergebühren“. Das Modell setzt das als `Dauer.bestimmtDannUnbestimmt` um.
-* **VwGH Ro 2025/16/0003** (15. Dezember 2025, `ECLI:AT:VWGH:2025:RO2025160003.J01`, Stammrechtssatz wie
-  Ro 2025/16/0004 RS 5): Bei einer Kombination der bestimmten Vertragsdauer von mehr als 18 Jahren mit
-  einer daran anschließenden unbestimmten Vertragsdauer „im 18-fachen des Jahreswertes insgesamt
-  keine Höchstbemessungsgrundlage“; die Gebühr sei „vom 18-fachen Jahreswert für die bestimmte
-  Vertragsdauer vermehrt um den 3-fachen Jahreswert für die unbestimmte Vertragsdauer zu bemessen“.
-* **VwGH Ra 2023/16/0059** (19. März 2026, `ECLI:AT:VWGH:2026:RA2023160059.L07`): Bei einem Mietvertrag
-  auf 10 Jahre mit einmaliger Option des Mieters auf Verlängerung um weitere 10 Jahre sei die Option
-  eine Potestativbedingung, „die nach § 26 GebG als unbedingt zu behandeln ist“; es liege „aus
+  vergebühren«. Das Modell setzt das als `Dauer.bestimmtDannUnbestimmt` um.
+* **VwGH Ro 2025/16/0003** (15. Dezember 2025, `ECLI:AT:VWGH:2025:RO2025160003.J01`, Stammrechtssatz wie Ro 2025/16/0004 RS 5): Bei einer Kombination der bestimmten Vertragsdauer von mehr als 18 Jahren mit einer daran anschließenden unbestimmten Vertragsdauer »im 18-fachen des Jahreswertes insgesamt keine Höchstbemessungsgrundlage«; die Gebühr sei »vom 18-fachen Jahreswert für die bestimmte
+  Vertragsdauer vermehrt um den 3-fachen Jahreswert für die unbestimmte Vertragsdauer zu bemessen«.
+* **VwGH Ra 2023/16/0059** (19. März 2026, `ECLI:AT:VWGH:2026:RA2023160059.L07`): Bei einem Mietvertrag auf 10 Jahre mit einmaliger Option des Mieters auf Verlängerung um weitere 10 Jahre sei die Option eine Potestativbedingung, »die nach § 26 GebG als unbedingt zu behandeln ist«; es liege »aus
   gebührenrechtlicher Sicht grundsätzlich ein Bestandvertrag mit einer bestimmten Dauer von 20 Jahren
-  vor“. Das Modell bildet das mit `dauerMitOption` ab (Lesart des Rechtssatzes für diesen Sachverhalt,
+  vor«. Das Modell bildet das mit `dauerMitOption` ab (Lesart des Rechtssatzes für diesen Sachverhalt,
   keine allgemeine Regel).
-* **VwGH Ro 2024/16/0004** (14. Mai 2024, `ECLI:AT:VWGH:2024:RO2024160004.J03`): Für die Befreiung der
-  Wohnräume (Abs 4 Z 1) sei „die sachliche Bestimmung des Bestandobjektes“ maßgeblich; „die bloß
-  theoretische Nutzbarkeit eines Bestandobjekts (auch) als Wohnraum“ genüge nicht. Das Modell nimmt
+* **VwGH Ro 2024/16/0004** (14. Mai 2024, `ECLI:AT:VWGH:2024:RO2024160004.J03`): Für die Befreiung der Wohnräume (Abs 4 Z 1) sei »die sachliche Bestimmung des Bestandobjektes« maßgeblich; »die bloß
+  theoretische Nutzbarkeit eines Bestandobjekts (auch) als Wohnraum« genüge nicht. Das Modell nimmt
   dies als Eingabe `Vertragsart.wohnraum` (Einordnung des Objekts nicht modelliert).
 
 ## Befunde

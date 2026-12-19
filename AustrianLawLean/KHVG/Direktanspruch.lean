@@ -61,19 +61,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KHVG §26" --gericht Justiz` (OGH, 7 Treffer) und `"VersVG §158c"`.
-* **OGH RS0121052:** „Der Direktanspruch gegen den Haftpflichtversicherer gemäß § 26 KHVG beruht auf
-  einem gesetzlichen Schuldbeitritt, der nicht zu einer Rechtsnachfolge im Sinn des § 52 ASGG führt.“
-* **OGH RS0130396:** „Ein ausgleichsberechtigter Mitschädiger ist kein ‚geschädigter Dritter‘ iSd § 26
-  KHVG. Ihm steht kein Direktanspruch gegen den Haftpflichtversicherer des Ausgleichspflichtigen zu.“
-* **OGH RS0134597:** „Wenn zwischen der Halterin des Kfz und der beklagten Versicherung kein
+* **OGH RS0121052:** »Der Direktanspruch gegen den Haftpflichtversicherer gemäß § 26 KHVG beruht auf
+  einem gesetzlichen Schuldbeitritt, der nicht zu einer Rechtsnachfolge im Sinn des § 52 ASGG führt.«
+* **OGH RS0130396:** »Ein ausgleichsberechtigter Mitschädiger ist kein ‚geschädigter Dritter‘ iSd § 26
+  KHVG. Ihm steht kein Direktanspruch gegen den Haftpflichtversicherer des Ausgleichspflichtigen zu.«
+* **OGH RS0134597:** »Wenn zwischen der Halterin des Kfz und der beklagten Versicherung kein
   Versicherungsvertrag iSd § 1 KHVG, sondern (lediglich) eine Betriebshaftpflichtversicherung besteht,
   kann sich der Kläger damit nicht auf das gegenüber dem Kraftfahrzeughaftpflichtversicherer
-  bestehende Direktklagerecht nach § 26 KHVG berufen.“
-* **OGH RS0097968:** „Die Bindungswirkung des Strafurteils erstreckt sich nicht auf den
-  Haftpflichtversicherer, der im Strafprozess kein rechtliches Gehör hatte.“ (Nicht modelliert.)
-* **OGH RS0080526** (zu § 24 Abs 1 KHVG, Auszug): „Der Dritte erwirbt die Rechte aus § 158 c VersVG
+  bestehende Direktklagerecht nach § 26 KHVG berufen.«
+* **OGH RS0097968:** »Die Bindungswirkung des Strafurteils erstreckt sich nicht auf den
+  Haftpflichtversicherer, der im Strafprozess kein rechtliches Gehör hatte.« (Nicht modelliert.)
+* **OGH RS0080526** (zu § 24 Abs 1 KHVG, Auszug): »Der Dritte erwirbt die Rechte aus § 158 c VersVG
   schon zu einer Zeit, in der die Haftung des Versicherers noch gar nicht entstanden ist, wie etwa bei
-  Nichtzahlung der ersten Prämie.“ (Zum allgemeinen Regime des VersVG; im KHVG selbst ist § 158c nach
+  Nichtzahlung der ersten Prämie.« (Zum allgemeinen Regime des VersVG; im KHVG selbst ist § 158c nach
   § 24 Abs 5 nicht anzuwenden, das Modell folgt dem Wortlaut des § 24.)
 
 ## Befunde

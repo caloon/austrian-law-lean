@@ -51,13 +51,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EO §291a"` und `"EO §290b"`, Gericht `Justiz`.
-* **OGH RS0106529** (ECLI:AT:OGH0002:1997:RS0106529, EO § 290b), im Wortlaut: „Auch wenn die
+* **OGH RS0106529** (ECLI:AT:OGH0002:1997:RS0106529, EO § 290b), im Wortlaut: »Auch wenn die
   Sonderzahlungen in Teilbeträgen oder von mehreren Dienstgebern zu verschiedenen Fälligkeiten
   geleistet werden, stehen nur für zwei Sonderzahlungen jährlich jeweils bis zur Höhe eines
-  Monatsbezuges eigene pfändungsfreie Beträge zu.“
-* **OGH RS0013502** (ECLI:AT:OGH0002:1993:RS0013502, EO § 291a), im Wortlaut: „Bezüge, die das
+  Monatsbezuges eigene pfändungsfreie Beträge zu.«
+* **OGH RS0013502** (ECLI:AT:OGH0002:1993:RS0013502, EO § 291a), im Wortlaut: »Bezüge, die das
   Existenzminimum nach § 291a EO idF der EO-Novelle 1991 nicht übersteigen, bleiben in der
-  Rechtszuständigkeit des Gemeinschuldners […]“.
+  Rechtszuständigkeit des Gemeinschuldners […]«.
 
 **Anwendung (nicht im Wortlaut der Rechtssätze):** Das Modell rechnet jede Sonderzahlung als eigenen
 Bezug mit eigenem Freibetrag; die Grenze „bis zur Höhe eines Monatsbezuges“ und die Begrenzung auf zwei

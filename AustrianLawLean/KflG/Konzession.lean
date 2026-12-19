@@ -38,13 +38,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KflG 1999 §7"` (80 Treffer, die ersten zehn gesehen), `… §15` (22 Treffer), `… §20`, `… §25`, `… §47`, `… §2` (je höchstens fünf Treffer), `… §18` (0 Treffer), jeweils `--gericht Vwgh`.
-* **VwGH 2012/03/0076** (ECLI:AT:VWGH:2015:2012030076.X01, Stammrechtssatz wie 2008/03/0083 RS 1) zu § 15 Abs 1 (damals idF BGBl. I Nr. 12/2006 mit höchstens acht Jahren; die heutige Höchstdauer ist zehn Jahre, § 15 Abs 1
-  Satz 1 idF 2015): „Wird die Konzession daher nicht für die beantragte Höchstdauer erteilt, so hat die Behörde nicht nur die zu beachtenden Ziele der Landesplanung festzustellen, sondern auch darzulegen, wie die konkret
-  festgelegte Konzessionsdauer zur Erreichung dieser Ziele beitragen kann.“ Das Modell übernimmt die Begründungspflicht bei Verkürzung (`Kuerzung.begruendet`); die damalige Höchstdauer gilt nicht.
-* **VwGH 2004/03/0217** (ECLI:AT:VWGH:2007:2004030217.X01) zu § 25: „§ 25 KflG legt die Schriftform hinsichtlich einer Verwarnung, die Basis für einen Widerruf der Berechtigung zum Betrieb einer Kraftfahrlinie sein soll, fest,
-  verlangt aber nicht, dass die "schriftliche Verwarnung" durch Bescheid erfolgen müsse.“
-* **VwGH Ro 2024/03/0012** (ECLI:AT:VWGH:2025:RO2024030012.J04) zu § 5 Abs 1 Z 8: „Gemäß § 5 Abs. 1 Z 8 KflG besteht (vor der Entscheidung über die Erteilung der Konzession bei sonstiger Nichtigkeit) ein Anhörungsrecht für
-  die Verkehrsverbundorganisationsgesellschaften, in deren Verbundraum die beantragte Kraftfahrlinie ganz oder teilweise fällt“.
+* **VwGH 2012/03/0076** (ECLI:AT:VWGH:2015:2012030076.X01, Stammrechtssatz wie 2008/03/0083 RS 1) zu § 15 Abs 1 (damals idF BGBl. I Nr. 12/2006 mit höchstens acht Jahren; die heutige Höchstdauer ist zehn Jahre, § 15 Abs 1 Satz 1 idF 2015): »Wird die Konzession daher nicht für die beantragte Höchstdauer erteilt, so hat die Behörde nicht nur die zu beachtenden Ziele der Landesplanung festzustellen, sondern auch darzulegen, wie die konkret
+  festgelegte Konzessionsdauer zur Erreichung dieser Ziele beitragen kann.« Das Modell übernimmt die Begründungspflicht bei Verkürzung (`Kuerzung.begruendet`); die damalige Höchstdauer gilt nicht.
+* **VwGH 2004/03/0217** (ECLI:AT:VWGH:2007:2004030217.X01) zu § 25: »§ 25 KflG legt die Schriftform hinsichtlich einer Verwarnung, die Basis für einen Widerruf der Berechtigung zum Betrieb einer Kraftfahrlinie sein soll, fest,
+  verlangt aber nicht, dass die "schriftliche Verwarnung" durch Bescheid erfolgen müsse.«
+* **VwGH Ro 2024/03/0012** (ECLI:AT:VWGH:2025:RO2024030012.J04) zu § 5 Abs 1 Z 8: »Gemäß § 5 Abs. 1 Z 8 KflG besteht (vor der Entscheidung über die Erteilung der Konzession bei sonstiger Nichtigkeit) ein Anhörungsrecht für
+  die Verkehrsverbundorganisationsgesellschaften, in deren Verbundraum die beantragte Kraftfahrlinie ganz oder teilweise fällt«.
 
 ## Annahmen (Lesart)
 

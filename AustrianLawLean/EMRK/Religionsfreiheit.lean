@@ -26,21 +26,13 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Alle Zitate sind aus dem RIS gelesen (Abfrage `ris.py judikatur "EMRK Art9" --gericht Vfgh`).
 
-* **Negative Religionsfreiheit.** VfGH B1168/2012 (27. 11. 2013, ECLI:AT:VFGH:2013:B1168.2012): „Art9 EMRK und Art14 StGG
+* **Negative Religionsfreiheit.** VfGH B1168/2012 (27. 11. 2013, ECLI:AT:VFGH:2013:B1168.2012): »Art9 EMRK und Art14 StGG
   schützen nicht nur die (aktive) Religionsausübung, sondern umfassen auch das Recht, keiner Religion anzugehören und
-  insbesondere nicht zu religiösen Handlungen bzw zur Teilnahme an diesen gezwungen zu werden.“
-* **Religiöse Bräuche.** VfGH B3028/97 (17. 12. 1998, ECLI:AT:VFGH:1998:B3028.1997): „Es unterliegen nicht nur rituelle
-  Vorgänge, sondern auch bloß religiöse Gebräuche dem Grundrecht der Glaubens- und Gewissensfreiheit.“ Die Schächtung zählt
-  „nahezu unbestritten“ als „Teil der Religionsausübung“ zum Schutzbereich von Art 9 Abs 1 EMRK.
-* **Öffentliche Ordnung als Ziel.** VfGH B1487/98 (11. 10. 1999, ECLI:AT:VFGH:1999:B1487.1998): Der Ausschluss eines
-  Strafgefangenen von einem Gottesdienst aus Gründen der Sicherheit und Ordnung bleibt „im Rahmen der Grundrechtsschranken der
-  Art9 Abs2 EMRK“, weil er der Ordnung in der Strafanstalt und der Sicherheit der Teilnehmenden „und damit dem Schutz der
-  öffentlichen Ordnung“ dient.
-* **Ziele des Abs 2.** VfGH G287/09 (9. 3. 2011, ECLI:AT:VFGH:2011:G287.2009): „Ziel der ‚öffentlichen Ordnung‘ in Art63 Abs2 StV St
-  Germain nicht auf sicherheitspolizeiliche Gefahren beschränkt; Grundrechtseingriff auch durch die Verfolgung der übrigen
-  Eingriffsziele des Art9 Abs2 EMRK, insbesondere jenes des Schutzes der Rechte und Freiheiten anderer, gerechtfertigt.“ Die erste
-  Aussage betrifft die „öffentliche Ordnung“ des **Art 63 Abs 2 StV St Germain**, den derselbe Rechtssatz durch Art 9 Abs 2 EMRK
-  „konkretisiert“ sieht („Konkretisierung des letzteren durch Art9 Abs2 EMRK“); sie sagt nicht unmittelbar etwas über das Ziel „öffentliche
+  insbesondere nicht zu religiösen Handlungen bzw zur Teilnahme an diesen gezwungen zu werden.«
+* **Religiöse Bräuche.** VfGH B3028/97 (17. 12. 1998, ECLI:AT:VFGH:1998:B3028.1997): »Es unterliegen nicht nur rituelle Vorgänge, sondern auch bloß religiöse Gebräuche dem Grundrecht der Glaubens- und Gewissensfreiheit.« Die Schächtung zählt „nahezu unbestritten“ als »Teil der Religionsausübung« zum Schutzbereich von Art 9 Abs 1 EMRK.
+* **Öffentliche Ordnung als Ziel.** VfGH B1487/98 (11. 10. 1999, ECLI:AT:VFGH:1999:B1487.1998): Der Ausschluss eines Strafgefangenen von einem Gottesdienst aus Gründen der Sicherheit und Ordnung bleibt »im Rahmen der Grundrechtsschranken der Art9 Abs2 EMRK«, weil er der Ordnung in der Strafanstalt und der Sicherheit der Teilnehmenden »und damit dem Schutz der
+  öffentlichen Ordnung« dient.
+* **Ziele des Abs 2.** VfGH G287/09 (9. 3. 2011, ECLI:AT:VFGH:2011:G287.2009): »Ziel der ‚öffentlichen Ordnung‘ in Art63 Abs2 StV St Germain nicht auf sicherheitspolizeiliche Gefahren beschränkt; Grundrechtseingriff auch durch die Verfolgung der übrigen Eingriffsziele des Art9 Abs2 EMRK, insbesondere jenes des Schutzes der Rechte und Freiheiten anderer, gerechtfertigt.« Die erste Aussage betrifft die „öffentliche Ordnung“ des **Art 63 Abs 2 StV St Germain**, den derselbe Rechtssatz durch Art 9 Abs 2 EMRK „konkretisiert“ sieht (»Konkretisierung des letzteren durch Art9 Abs2 EMRK«); sie sagt nicht unmittelbar etwas über das Ziel „öffentliche
   Ordnung“ in Art 9 Abs 2 EMRK.
 
 ## Befunde

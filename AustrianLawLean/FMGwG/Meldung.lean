@@ -49,8 +49,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FM-GwG §16" --gericht Vwgh --text` (3 Treffer, alle zu § 16 Abs 2, dem Auskunftsverlangen).
-* **VwGH Ro 2016/01/0013 (ECLI:AT:VWGH:2018:RO2016010013.J06):** „Der Aufforderung zur Auskunftserteilung nach § 41
-  Abs. 2 BWG idF BGBl. I Nr. 159/2015 (bzw. nunmehr nach § 41 Abs. 2 BWG iVm § 16 Abs. 2 Fm-GWG) kommt keine Bescheidqualität zu.“
+* **VwGH Ro 2016/01/0013 (ECLI:AT:VWGH:2018:RO2016010013.J06):** »Der Aufforderung zur Auskunftserteilung nach § 41
+  Abs. 2 BWG idF BGBl. I Nr. 159/2015 (bzw. nunmehr nach § 41 Abs. 2 BWG iVm § 16 Abs. 2 Fm-GWG) kommt keine Bescheidqualität zu.«
   Das betrifft das Auskunftsverlangen (Abs 2), nicht die Verdachtsmeldung und die Sperre (Abs 1 und 3, § 17); das Modell rechnet
   das Auskunftsverlangen nicht. Zur Meldepflicht des Abs 1 und zur Sparbuchsperre des Abs 3 wurde keine Entscheidung gefunden.
 

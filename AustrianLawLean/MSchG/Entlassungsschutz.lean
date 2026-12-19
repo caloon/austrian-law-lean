@@ -40,24 +40,23 @@ Abgefragt am 6. Dezember 2026 beim Gericht `Justiz`: `ris.py judikatur "MuttSchG
 Rechtssätze im Wortlaut gelesen; unter dem Kurztitel „MSchG“ liefert das RIS das Markenschutzgesetz, die
 Rechtssätze stehen unter dem alten Kurztitel „MuttSchG“) und `"MuttSchG §10"` (62 Treffer). Den
 Entscheidungstext von 8ObA19/25i habe ich im RIS im Volltext gelesen.
-* **OGH RS0070864:** „Abweichend von dem allgemeinen, außerhalb des besonderen Kündigungsschutzes und
+* **OGH RS0070864:** »Abweichend von dem allgemeinen, außerhalb des besonderen Kündigungsschutzes und
   Entlassungsschutzes geltenden Grundsatz, daß auch eine ungerechtfertigte Entlassung das Arbeitsverhältnis
   beendet, ist eine Entlassung aus anderen als den in § 12 MuttSchG genannten Gründen unwirksam. Das
-  Arbeitsverhältnis bleibt aufrecht. (§ 48 ASGG).“ (Das Modell kennt nur die Gründe des Abs 2.)
-* **OGH RS0070716** (4Ob81/69 u. a.): „Für den Entlassungsschutz nach § 12 MuttSchG ist die objektive
+  Arbeitsverhältnis bleibt aufrecht. (§ 48 ASGG).« (Das Modell kennt nur die Gründe des Abs 2.)
+* **OGH RS0070716** (4Ob81/69 u. a.): »Für den Entlassungsschutz nach § 12 MuttSchG ist die objektive
   Tatsache der Schwangerschaft maßgebend; er tritt auch dann ein, wenn die Schwangerschaft dem Dienstgeber
   nicht bekannt war. Die Fristbestimmung des § 10 MuttSchG findet im Fall einer Entlassung keine
-  Anwendung.“
-* **OGH RS0070878** (4Ob145/61 u. a.): „Alle im § 12 Abs 1 MuttSchG taxativ aufgezählten Entlassungsgründe
-  setzen ein Verschulden der Dienstnehmerin voraus.“ (Abs 1 meint die Gründe, die heute in Abs 2 stehen.)
-* **OGH RS0122552** (9ObA102/06z): „Nach gerichtlicher Genehmigung ist die Entlassung unverzüglich
-  auszusprechen. Ein Ausspruch fünf Wochen nach Rechtskraft des Urteils ist verspätet.“
+  Anwendung.«
+* **OGH RS0070878** (4Ob145/61 u. a.): »Alle im § 12 Abs 1 MuttSchG taxativ aufgezählten Entlassungsgründe
+  setzen ein Verschulden der Dienstnehmerin voraus.« (Abs 1 meint die Gründe, die heute in Abs 2 stehen.)
+* **OGH RS0122552** (9ObA102/06z): »Nach gerichtlicher Genehmigung ist die Entlassung unverzüglich
+  auszusprechen. Ein Ausspruch fünf Wochen nach Rechtskraft des Urteils ist verspätet.«
 * **OGH RS0101984** (8ObA2003/96h, 8ObS9/08v): siehe Spannungen.
 * **OGH RS0111954** (8ObA78/99z, 8ObA306/99d, 8ObA19/25i): siehe Spannungen.
-* **OGH RS0131679** (8ObA37/17z): Beruft sich der Dienstgeber auf einen Entlassungsgrund nach Abs 2 Z 4 oder
-  5 und erhebt er fristgerecht die Zustimmungsklage, kann ihm „die Prüfung dieses Entlassungsgrundes nicht
+* **OGH RS0131679** (8ObA37/17z): Beruft sich der Dienstgeber auf einen Entlassungsgrund nach Abs 2 Z 4 oder 5 und erhebt er fristgerecht die Zustimmungsklage, kann ihm »die Prüfung dieses Entlassungsgrundes nicht
   dadurch abgeschnitten werden, dass der Dienstnehmer von seinem Wahlrecht Gebrauch macht, die Entlassung
-  gegen sich wirken zu lassen“. (Wahlrecht der Dienstnehmerin: nicht modelliert.)
+  gegen sich wirken zu lassen«. (Wahlrecht der Dienstnehmerin: nicht modelliert.)
 
 ## Spannungen
 

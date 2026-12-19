@@ -45,12 +45,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EisenbahnG 1957 §225" --gericht Vwgh --text` (1 Treffer) und `"EisbKrV 2012 §99"` (3 Treffer, siehe `EisbG.Verhalten`).
-* **VwGH Ra 2022/03/0229** (ECLI:AT:VWGH:2023:RA2022030229.L01, zu § 225 Abs 3 EisenbahnG 1957), im Wortlaut: „Das VwG hätte daher für den Fall, dass - abhängig von der noch festzustellenden
+* **VwGH Ra 2022/03/0229** (ECLI:AT:VWGH:2023:RA2022030229.L01, zu § 225 Abs 3 EisenbahnG 1957), im Wortlaut: »Das VwG hätte daher für den Fall, dass - abhängig von der noch festzustellenden
   Art der Sicherung der Eisenbahnkreuzung - die Entfernung des Fahrzeuges des Beschuldigten von der Eisenbahnkreuzung und die Geschwindigkeit des Fahrzeuges für die Frage, ob eine strafbare
-  Übertretung des Anhaltegebotes vorlag, von Amts wegen entsprechende Feststellungen zu treffen gehabt“. Ob das Anhalten noch möglich war, ist Tatfrage; das Modell wertet sie nur in `EisbG.Verhalten.gebotNachRechtsprechung` (der Wortlautfassung `EisbG.Verhalten.gebot` ist sie bei Rotlicht gleichgültig).
-* **VwGH Ra 2018/03/0098** (ECLI:AT:VWGH:2018:RA2018030098.L02, zur Fassung des § 162 Abs 3 EisenbahnG 1957 vor der Neufassung der Strafbestimmungen), im Wortlaut: „Hat der Lenker eines
+  Übertretung des Anhaltegebotes vorlag, von Amts wegen entsprechende Feststellungen zu treffen gehabt«. Ob das Anhalten noch möglich war, ist Tatfrage; das Modell wertet sie nur in `EisbG.Verhalten.gebotNachRechtsprechung` (der Wortlautfassung `EisbG.Verhalten.gebot` ist sie bei Rotlicht gleichgültig).
+* **VwGH Ra 2018/03/0098** (ECLI:AT:VWGH:2018:RA2018030098.L02, zur Fassung des § 162 Abs 3 EisenbahnG 1957 vor der Neufassung der Strafbestimmungen), im Wortlaut: »Hat der Lenker eines
   Kraftfahrzeuges an einer durch Lichtzeichen mit Schranken gesicherten Eisenbahnkreuzung trotz rot blinkenden Lichts nicht angehalten, liegt schon die erste Voraussetzung für die Anwendung des
-  § 45 Abs. 1 Z 4 VStG, nämlich eine geringe Bedeutung des strafrechtlich geschützten Rechtsgutes nicht vor.“ Das Modell kennt das Absehen von der Strafe nach § 45 VStG nicht (siehe `VStG.Strafverfahren`).
+  § 45 Abs. 1 Z 4 VStG, nämlich eine geringe Bedeutung des strafrechtlich geschützten Rechtsgutes nicht vor.« Das Modell kennt das Absehen von der Strafe nach § 45 VStG nicht (siehe `VStG.Strafverfahren`).
 
 ## Befunde
 

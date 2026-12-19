@@ -63,12 +63,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (4. Dezember 2026): `ris.py judikatur "UGB §171"`, `"UGB §128"`, `"UGB §176"` und, weil die Rechtsprechung
 zur Kommanditistenhaftung großteils unter der Vorgängernorm läuft, `"HGB §171"`, jeweils `--gericht Justiz`.
 
-* **OGH RS0061943** (`ECLI:AT:OGH0002:1995:RS0061943`), zu § 171 Abs 1 HGB: „Wird die Einlage ganz oder
+* **OGH RS0061943** (`ECLI:AT:OGH0002:1995:RS0061943`), zu § 171 Abs 1 HGB: »Wird die Einlage ganz oder
   teilweise dem Kommanditisten aus dem Gesellschaftsvermögen zurückgezahlt, lebt dessen Haftung gegenüber
-  den Gesellschaftsgläubigern wieder auf.“ Das ist, bezogen auf die Vorgängernorm, genau die Folge des
+  den Gesellschaftsgläubigern wieder auf.« Das ist, bezogen auf die Vorgängernorm, genau die Folge des
   § 172 Abs 3 UGB im Modell (`rueckzahlung_laesst_haftung_wiederaufleben`).
-* **OGH RS0061999** (`ECLI:AT:OGH0002:1987:RS0061999`), zu § 171 HGB: „Den Kommanditisten trifft die
-  Behauptungslast und Beweislast für den Ausschluß seiner Haftung wegen Leistung der Einlage.“ Das
+* **OGH RS0061999** (`ECLI:AT:OGH0002:1987:RS0061999`), zu § 171 HGB: »Den Kommanditisten trifft die
+  Behauptungslast und Beweislast für den Ausschluß seiner Haftung wegen Leistung der Einlage.« Das
   Modell rechnet mit der tatsächlich geleisteten Einlage; der Beweis im Prozess liegt beim Kommanditisten.
 * **OGH RS0112372** (`ECLI:AT:OGH0002:1999:RS0112372`), zu § 128 UGB: Gesellschafter einer
   Personenhandelsgesellschaft können mit dem Gläubiger eine neben die Gesellschafterhaftung tretende und

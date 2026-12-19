@@ -58,16 +58,12 @@ Abgefragt: `ris.py judikatur "DMSG §1"`, `"DMSG §3"` und `"DMSG §5"` beim VwG
 teils aus der Zeit vor der Neufassung von 2024 (BGBl. I Nr. 41/2024); ob sie zur heutigen Fassung noch
 passen, ist nicht geprüft.
 * **VwGH Ra 2023/09/0125** (ECLI:AT:VWGH:2023:RA2023090125.L02, Norm §§ 1, 3, 5 DMSG; wortgleich
-  Ra 2023/09/0024, ECLI:AT:VWGH:2023:RA2023090024.L03): „In einem Verfahren betreffend die
-  Unterschutzstellung nach den §§ 1 und 3 DMSG ist die im öffentlichen Interesse bestehende
-  Erhaltungswürdigkeit ausschließlich nach den Kriterien der geschichtlichen, künstlerischen oder sonstigen
-  kulturellen Bedeutung des Objekts zu prüfen und sind etwa Fragen der Wirtschaftlichkeit in diesem
-  Verfahren unbeachtlich“. Wirtschaftliche Gesichtspunkte seien „jedoch für eine Entscheidung im Verfahren
-  gemäß § 5 DMSG relevant“. Im Modell: `erhaltungImInteresse` hat keinen Wirtschaftlichkeitsparameter
+  Ra 2023/09/0024, ECLI:AT:VWGH:2023:RA2023090024.L03): »In einem Verfahren betreffend die Unterschutzstellung nach den §§ 1 und 3 DMSG ist die im öffentlichen Interesse bestehende Erhaltungswürdigkeit ausschließlich nach den Kriterien der geschichtlichen, künstlerischen oder sonstigen kulturellen Bedeutung des Objekts zu prüfen und sind etwa Fragen der Wirtschaftlichkeit in diesem Verfahren unbeachtlich«. Wirtschaftliche Gesichtspunkte seien »jedoch für eine Entscheidung im Verfahren
+  gemäß § 5 DMSG relevant«. Im Modell: `erhaltungImInteresse` hat keinen Wirtschaftlichkeitsparameter
   (`wirtschaftlichkeit_unbeachtlich`).
-* **VwGH Ra 2025/09/0024** (ECLI:AT:VWGH:2025:RA2025090024.L05): „Der in den §§ 4 und 5 DMSG enthaltene
+* **VwGH Ra 2025/09/0024** (ECLI:AT:VWGH:2025:RA2025090024.L05): »Der in den §§ 4 und 5 DMSG enthaltene
   Gesetzesbefehl, die Zerstörung oder Veränderung von Denkmalen zu unterlassen, richtet sich ausschließlich
-  gegen den Eigentümer oder Besitzer eines solchen Denkmals“; behandelt in `Veraenderung.lean`.
+  gegen den Eigentümer oder Besitzer eines solchen Denkmals«; behandelt in `Veraenderung.lean`.
 
 ## Befunde
 

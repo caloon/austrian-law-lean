@@ -14,7 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten „BGBl. I Nr. 40/2009“ (Volltext): 0 Treffer. Das ist kein Beleg dafür, dass es keine Rechtsprechung zu den geänderten Bestimmungen gibt, denn das RIS führt Rechtssätze unter den angewandten Normen, nicht unter dem Änderungsgesetz; welche Bestimmung Art. V Z 8 des Änderungsgesetzes ändert, steht im hier gelesenen Dokument nicht, deshalb wurde auch keine Abfrage zu einem Paragraphen gemacht. Es wurde kein Rechtssatz zu Art. 14 gelesen. Nicht abgefragt: VwGH und VfGH.
+RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten ‚BGBl. I Nr. 40/2009‘ (Volltext): 0 Treffer. Das ist kein Beleg dafür, dass es keine Rechtsprechung zu den geänderten Bestimmungen gibt, denn das RIS führt Rechtssätze unter den angewandten Normen, nicht unter dem Änderungsgesetz; welche Bestimmung Art. V Z 8 des Änderungsgesetzes ändert, steht im hier gelesenen Dokument nicht, deshalb wurde auch keine Abfrage zu einem Paragraphen gemacht. Es wurde kein Rechtssatz zu Art. 14 gelesen. Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 

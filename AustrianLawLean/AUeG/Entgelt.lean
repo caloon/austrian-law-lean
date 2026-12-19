@@ -49,20 +49,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "AÜG §10 Abs1" --gericht Justiz` am 4. Dezember 2026.
-* **RS0050789** (OGH, `ECLI:AT:OGH0002:1991:RS0050789`): „Für die Dauer der Überlassung ist auf das an
+* **RS0050789** (OGH, `ECLI:AT:OGH0002:1991:RS0050789`): »Für die Dauer der Überlassung ist auf das an
   Arbeitnehmer des Beschäftigerbetriebes für vergleichbare Arbeiten zu zahlende kollektivvertragliche
-  Mindestentgelt Bedacht zu nehmen (sofern dieses höher ist als das Grundentgelt).“ Das ist die
+  Mindestentgelt Bedacht zu nehmen (sofern dieses höher ist als das Grundentgelt).« Das ist die
   Grundlage von `mindestentgelt`.
-* **RS0129354** (OGH, `ECLI:AT:OGH0002:2014:RS0129354`): „Unter ‚kollektivvertraglichem Entgelt‘ nach
+* **RS0129354** (OGH, `ECLI:AT:OGH0002:2014:RS0129354`): »Unter ‚kollektivvertraglichem Entgelt‘ nach
   § 10 Abs 1 Satz 3 AÜG ist nur das kollektivvertragliche Mindestentgelt zu verstehen. Diese Bestimmung
   sieht für die Dauer der Überlassung keine Angleichung an die im Beschäftigerbetrieb gezahlten
-  überkollektivvertraglichen Ist‑Löhne vor.“ Deshalb nimmt `mindestentgelt` keinen Ist-Lohn auf.
-* **RS0050699** (OGH, `ECLI:AT:OGH0002:1991:RS0050699`): „Für das überlassungsunabhängige Grundentgelt
+  überkollektivvertraglichen Ist‑Löhne vor.« Deshalb nimmt `mindestentgelt` keinen Ist-Lohn auf.
+* **RS0050699** (OGH, `ECLI:AT:OGH0002:1991:RS0050699`): »Für das überlassungsunabhängige Grundentgelt
   ist in erster Linie ein auf den Überlasserbetrieb anzuwendender Kollektivvertrag (nach Satz 2) und
   nur, wenn ein solcher nicht besteht, das angemessene und ortsübliche Entgelt (nach Satz 1)
-  maßgeblich.“ Das Grundentgelt ist hier ein Parameter.
-* **RS0134862** (OGH, `ECLI:AT:OGH0002:2024:RS0134862`): § 10 Abs 1 Satz 1 sei richtlinienkonform so
-  auszulegen, dass ihm „der allgemeine arbeitsrechtliche Entgeltbegriff zugrunde liegt“. Das Modell
+  maßgeblich.« Das Grundentgelt ist hier ein Parameter.
+* **RS0134862** (OGH, `ECLI:AT:OGH0002:2024:RS0134862`): § 10 Abs 1 Satz 1 sei richtlinienkonform so auszulegen, dass ihm »der allgemeine arbeitsrechtliche Entgeltbegriff zugrunde liegt«. Das Modell
   rechnet nur mit einem Stundenentgelt und wertet den Entgeltbegriff nicht aus.
 
 ## Befunde

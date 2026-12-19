@@ -31,14 +31,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **OGH RS0074916** (`2Ob95/63; …; 2Ob183/17a`, `ECLI:AT:OGH0002:1963:RS0074916`, Norm:
-  `StVO 1960 §19 Abs8`): „Das Anhalten des Fahrzeuges gilt als Verzicht auf den Vorrang auch dann,
-  wenn der im Vorrang Befindliche lediglich in Erfüllung seiner eigenen Wartepflicht anhält […].“
+* **OGH RS0074916** (`2Ob95/63; …; 2Ob183/17a`, `ECLI:AT:OGH0002:1963:RS0074916`, Norm: `StVO 1960 §19 Abs8`): »Das Anhalten des Fahrzeuges gilt als Verzicht auf den Vorrang auch dann,
+  wenn der im Vorrang Befindliche lediglich in Erfüllung seiner eigenen Wartepflicht anhält […].«
   Das bestätigt den Wortlaut des Abs 8 („aus welchem Grund immer“) und steht deshalb nur als Quelle
   hier; es ist der Ausweg aus dem Zirkel der Rechtsregel (`rechtsregel_zirkel`).
-* **OGH RS0073424** (`2Ob102/62; …; 2Ob154/16k`, `ECLI:AT:OGH0002:1962:RS0073424`, Normen:
-  `StVO 1960 §3; §19`): „Der Lenker eines Vorrang genießenden Fahrzeuges darf auf Kreuzungen den
-  Querverkehr nicht gänzlich unbeachtet lassen.“ Das Modell sagt nur, **wer** Vorrang hat; ob der
+* **OGH RS0073424** (`2Ob102/62; …; 2Ob154/16k`, `ECLI:AT:OGH0002:1962:RS0073424`, Normen: `StVO 1960 §3; §19`): »Der Lenker eines Vorrang genießenden Fahrzeuges darf auf Kreuzungen den
+  Querverkehr nicht gänzlich unbeachtet lassen.« Das Modell sagt nur, **wer** Vorrang hat; ob der
   Vorrangberechtigte trotzdem (mit) haftet, sagt es nicht (siehe „Nicht modelliert“).
 
 ## Befunde

@@ -90,12 +90,12 @@ RS0133880 zu Abs 1).
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EPG §15"` (Justiz), ebenso zu §§ 14 und 16 (keine Treffer). **OGH RS0133880**
-(6Ob212/21a; 4Ob173/25g, `ECLI:AT:OGH0002:2021:RS0133880`, Norm EPG § 15 Abs 1), im Wortlaut: „§ 15 Abs 1 EPG
+(6Ob212/21a; 4Ob173/25g, `ECLI:AT:OGH0002:2021:RS0133880`, Norm EPG § 15 Abs 1), im Wortlaut: »§ 15 Abs 1 EPG
 entspricht grundsätzlich § 49 EheG. Zwar nennt § 15 Abs 1 EPG als Beispiel für eine schwere Eheverfehlung den
 Tatbestand des Ehebruchs nicht ausdrücklich. Geschlechtsverkehr mit einer anderen (gleich- oder verschieden
 geschlechtlichen) Person kann jedoch einen Auflösungsgrund im Sinne des § 15 EPG darstellen, weil es sich in § 15
 Abs 1 EPG nur um eine demonstrative (arg: „insbesondere“) Aufzählung handelt und eine umfassende
-Vertrauensbeziehung im Sinne des § 8 Abs 2 EPG wohl auch die Treue gegenüber dem Vertragspartner beinhaltet.“
+Vertrauensbeziehung im Sinne des § 8 Abs 2 EPG wohl auch die Treue gegenüber dem Vertragspartner beinhaltet.«
 Rechtsprechung zu den Fristen der §§ 14 und 16 wurde im RIS nicht gefunden; die Rechtsprechung zu den
 gleichlautenden Fristen des § 57 EheG wurde nicht auf das EPG übertragen.
 

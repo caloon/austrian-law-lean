@@ -49,27 +49,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "AbgEO §12" --gericht Vwgh --text` und `"AbgEO §16"` (je die ersten zehn von 25
 Rechtssätzen), außerdem `"AbgEO §4"`. Der VwGH ist zuständig, weil die Titelbehörde mit Bescheid entscheidet.
-* **VwGH 92/17/0129** (ECLI:AT:VWGH:1994:1992170129.X01), im Wortlaut: „Bei Einwendungen gemäß § 12 AbgEO kommen ebenso wie
+* **VwGH 92/17/0129** (ECLI:AT:VWGH:1994:1992170129.X01), im Wortlaut: »Bei Einwendungen gemäß § 12 AbgEO kommen ebenso wie
   bei der Oppositionsklage gemäß § 35 EO nur solche Tatsachen in Betracht die erst nach Ausstellung des vollstreckbaren
-  Rückstandsausweises eingetreten sind.“
-* **VwGH 2000/15/0141** (ECLI:AT:VWGH:2002:2000150141.X05), im Wortlaut: „Nach der Entstehung des dem Vollstreckungsverfahren
+  Rückstandsausweises eingetreten sind.«
+* **VwGH 2000/15/0141** (ECLI:AT:VWGH:2002:2000150141.X05), im Wortlaut: »Nach der Entstehung des dem Vollstreckungsverfahren
   zu Grunde liegenden Exekutionstitels (Rückstandsausweises) eingetretene, den Anspruch aufhebende bzw. hemmende
-  Tatsachen - so auch die Einbringungsverjährung nach § 238 Abs 1 BAO - können gemäß § 12 Abs 1 AbgEO eingewendet werden“.
-* **VwGH 96/17/0454** (ECLI:AT:VWGH:1997:1996170454.X03), im Wortlaut: „In dem vor der Titelbehörde durchzuführenden
-  Verfahren gem § 12 und § 13 AbgEO können keine Einwendungen gegen die Richtigkeit des Abgabenbescheides erhoben werden.“
-* **VwGH Ra 2020/16/0114** (ECLI:AT:VWGH:2023:RA2020160114.L05), im Wortlaut: „Werden nach Ausfertigung eines
-  Rückstandsausweises die vorgeschriebenen Abgaben - zum Teil oder zur Gänze - getilgt, stellt dies eine den Anspruch
-  aufhebende Tatsache gemäß § 12 Abs. 1 AbgEO bzw. gemäß § 35 Abs. 1 EO dar.“ Weiter: „Die Einwendung dieser Tatsache steht
+  Tatsachen - so auch die Einbringungsverjährung nach § 238 Abs 1 BAO - können gemäß § 12 Abs 1 AbgEO eingewendet werden«.
+* **VwGH 96/17/0454** (ECLI:AT:VWGH:1997:1996170454.X03), im Wortlaut: »In dem vor der Titelbehörde durchzuführenden
+  Verfahren gem § 12 und § 13 AbgEO können keine Einwendungen gegen die Richtigkeit des Abgabenbescheides erhoben werden.«
+* **VwGH Ra 2020/16/0114** (ECLI:AT:VWGH:2023:RA2020160114.L05), im Wortlaut: »Werden nach Ausfertigung eines Rückstandsausweises die vorgeschriebenen Abgaben - zum Teil oder zur Gänze - getilgt, stellt dies eine den Anspruch aufhebende Tatsache gemäß § 12 Abs. 1 AbgEO bzw. gemäß § 35 Abs. 1 EO dar.« Weiter: »Die Einwendung dieser Tatsache steht
   insoweit der weiteren Vollstreckung entgegen, die in weiterer Folge gemäß § 16 AbgEO (bzw. § 40 EO) einzustellen oder - bei
-  teilweiser Tilgung - gemäß § 17 AbgEO (bzw. § 41 EO) entsprechend einzuschränken ist.“
-* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X04), im Wortlaut: „Wenn nicht zu erwarten ist, dass der Erlös einer
+  teilweiser Tilgung - gemäß § 17 AbgEO (bzw. § 41 EO) entsprechend einzuschränken ist.«
+* **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X04), im Wortlaut: »Wenn nicht zu erwarten ist, dass der Erlös einer
   Vollstreckungsmaßnahme den Betrag der Exekutionskosten übersteigt, ist die Exekution einzustellen bzw im Sinne des § 16
-  Z 6 AbgEO von ihrer Durchführung oder Fortsetzung Abstand zu nehmen.“ Und (X05): „Die Anforderungen an eine solche
+  Z 6 AbgEO von ihrer Durchführung oder Fortsetzung Abstand zu nehmen.« Und (X05, Entscheidungstext `ECLI:AT:VWGH:2000:1996150044.X00`): »Die Anforderungen an eine solche
   Prognose dürfen nicht überspannt werden; im Allgemeinen wird eine Schätzung auf der Grundlage der vom Vollstrecker
-  angenommenen so genannten Bleistiftwerte genügen.“
-* **VwGH 2009/16/0105** (ECLI:AT:VWGH:2010:2009160105.X01), im Wortlaut: „Die Vorschriften des § 29 AbgEO sind von Amts wegen
+  angenommenen so genannten Bleistiftwerte genügen.«
+* **VwGH 2009/16/0105** (ECLI:AT:VWGH:2010:2009160105.X01), im Wortlaut: »Die Vorschriften des § 29 AbgEO sind von Amts wegen
   wahrzunehmen. Werden sie verletzt, hat der Abgabepflichtige die Möglichkeit, einen auf § 16 Z 2 AbgEO gestützten
-  Einstellungsantrag zu stellen, über den die Abgabenbehörde mit Bescheid abzusprechen hat“.
+  Einstellungsantrag zu stellen, über den die Abgabenbehörde mit Bescheid abzusprechen hat«.
 
 **Anwendung (nicht im Wortlaut der Rechtssätze):** Die Rechtssätze von 1994 bis 2010 nennen teils die Fassung vor BGBl. I
 Nr. 108/2022. Die Aussagen zu § 12 Abs 1 (Tatsachen nach Entstehung des Titels) und zu § 16 Z 6 sind im geltenden

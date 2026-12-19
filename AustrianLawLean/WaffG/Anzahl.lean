@@ -41,15 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "WaffG §23" --gericht Vwgh --text` (die ersten zehn Treffer gesichtet).
-* **VwGH Ra 2024/03/0112** (ECLI:AT:VWGH:2025:RA2024030112.L01 und .L02): § 23 Abs 2 mit § 21 Abs 1
-  normiere „ein subjektives Recht auf Ausstellung einer Waffenbesitzkarte […] für nicht mehr als zwei
-  Stück“ bzw. „für fünf Stück genehmigungspflichtiger Schusswaffen, sofern seit der erstmaligen
-  Festsetzung der Anzahl mindestens fünf Jahre vergangen sind“; durch § 23 Abs 2b sei für
-  Sportschützen „ein Rechtsanspruch darauf geschaffen“ worden, „stufenweise […] eine höhere Anzahl […]
-  bis zu einer Gesamtanzahl von höchstens zehn“ zu erhalten; eine darüber hinausgehende Anzahl stehe
-  „im Ermessen der Behörde“, wenn eine gesonderte Rechtfertigung glaubhaft gemacht wird. Das Modell
-  folgt dem (`mitRechtfertigung` ist ein Ermessensrahmen). Der VwGH gibt hier die bis zum 27. April 2026
-  geltende Fassung wieder („seit der erstmaligen Festsetzung der Anzahl“); die Fassung des RIS vom
+* **VwGH Ra 2024/03/0112** (ECLI:AT:VWGH:2025:RA2024030112.L01 und .L02): § 23 Abs 2 mit § 21 Abs 1 normiere »ein subjektives Recht auf Ausstellung einer Waffenbesitzkarte […] für nicht mehr als zwei Stück« bzw. »für fünf Stück genehmigungspflichtiger Schusswaffen, sofern seit der erstmaligen Festsetzung der Anzahl mindestens fünf Jahre vergangen sind«; durch § 23 Abs 2b sei für Sportschützen »ein Rechtsanspruch darauf geschaffen« worden, »stufenweise […] eine höhere Anzahl […] bis zu einer Gesamtanzahl von höchstens zehn« zu erhalten; eine darüber hinausgehende Anzahl stehe „im Ermessen der Behörde“, wenn eine gesonderte Rechtfertigung glaubhaft gemacht wird. Das Modell folgt dem (`mitRechtfertigung` ist ein Ermessensrahmen). Der VwGH gibt hier die bis zum 27. April 2026 geltende Fassung wieder (»seit der erstmaligen Festsetzung der Anzahl«); die Fassung des RIS vom
   1. 3. 2026 hat diese Wendung. Die Novelle BGBl. I Nr. 56/2025 hat sie in
   § 23 Abs 2 Satz 2 ersetzt: „In § 23 Abs. 2 zweiter Satz wird die Wortfolge „der erstmaligen
   Festsetzung der Anzahl“ durch die Wortfolge „Ausstellung der unbefristeten Bewilligung“ ersetzt.“
@@ -67,8 +59,8 @@ Abfrage: `ris.py judikatur "WaffG §23" --gericht Vwgh --text` (die ersten zehn 
   in § 58 Abs 23 bis 38 nicht (die Absätze betreffen andere Gegenstände). Welche Fassung für Fälle
   gilt, die vor dem 28. 4. 2026 zu beurteilen waren oder damals schon anhängig waren, ist nicht
   geprüft; das Modell bildet nur die geltende Fassung ab, nicht die bis 27. 4. 2026 geltende.
-* **VwGH Ra 2026/03/0042** (ECLI:AT:VWGH:2026:RA2026030042.L03): Das Sammeln sei in § 23 Abs 2 „als
-  mögliche Rechtfertigung für den Besitz einer höheren Anzahl von Schusswaffen der Kategorie B“
+* **VwGH Ra 2026/03/0042** (ECLI:AT:VWGH:2026:RA2026030042.L03): Das Sammeln sei in § 23 Abs 2 »als
+  mögliche Rechtfertigung für den Besitz einer höheren Anzahl von Schusswaffen der Kategorie B«
   genannt und in Abs 2c näher geregelt. Im Modell Teil des Parameters `rechtfertigung`.
 
 ## Befunde

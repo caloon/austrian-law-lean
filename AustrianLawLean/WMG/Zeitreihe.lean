@@ -89,12 +89,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "Sozialhilfe-GrundsatzG §5" --gericht Vfgh` (5 Rechtssätze); `ris.py judikatur "WMG §7" --gericht
 Lvwg` (143 Treffer, die ersten zehn sind Entscheidungstexte ohne Rechtssatz und nicht ausgewertet; zur Wohngemeinschaft kein
 Rechtssatz gefunden).
-* **VfGH G 270/2022 u. a.** (15. März 2023, `ECLI:AT:VFGH:2023:G270.2022`, Rechtssatz `JFR_20230315_22G00270_01`, VfSlg 20607),
-  wörtlich: „Aufhebung des §8 Abs2 Z2 Wr MindestsicherungsG; Inkrafttreten der Aufhebung mit Ablauf des 31.12.2023.“ und „Aufhebung
-  des §1 Abs3 der Verordnung der Wiener Landesregierung zum Wiener MindestsicherungsG 2020 idF LGBl für Wien 67/2019, des §1 Abs3
-  der Verordnung der Wiener Landesregierung zum Wr MindestsicherungsG 2021 idF LGBl für Wien 8/2021, sowie des §1 Abs3 der
-  Verordnung der Wiener Landesregierung zum Wr MindestsicherungsG für das Jahr 2022 idF LGBl für Wien 81/2021.“ Leitsatz: „kein
-  Spielraum für Landesgesetzgeber, die im Grundsatzgesetz festgelegten Höchstsätze zu überschreiten“. Das Modell nimmt den Wortlaut
+* **VfGH G 270/2022 u. a.** (15. März 2023, `ECLI:AT:VFGH:2023:G270.2022`, Rechtssatz `JFR_20230315_22G00270_01`, VfSlg 20607), wörtlich: »Aufhebung des §8 Abs2 Z2 Wr MindestsicherungsG; Inkrafttreten der Aufhebung mit Ablauf des 31.12.2023.« und »Aufhebung des §1 Abs3 der Verordnung der Wiener Landesregierung zum Wiener MindestsicherungsG 2020 idF LGBl für Wien 67/2019, des §1 Abs3 der Verordnung der Wiener Landesregierung zum Wr MindestsicherungsG 2021 idF LGBl für Wien 8/2021, sowie des §1 Abs3 der Verordnung der Wiener Landesregierung zum Wr MindestsicherungsG für das Jahr 2022 idF LGBl für Wien 81/2021.« Leitsatz: »kein
+  Spielraum für Landesgesetzgeber, die im Grundsatzgesetz festgelegten Höchstsätze zu überschreiten«. Das Modell nimmt den Wortlaut
   der heutigen Fassung (Abs 3 der Jahre 2020 bis 2022 „aufgehoben“) und den kundgemachten Betrag der früheren Fassung als
   Parameter (`paarKundgemacht`); was die Aufhebung für Leistungen aus diesen Jahren bedeutet, ist nicht modelliert.
 

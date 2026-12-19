@@ -27,12 +27,11 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VfGH B260/96** (ECLI:AT:VFGH:1996:B260.1996, 2. 10. 1996, Rechtssatz im RIS gelesen): „Art4 Abs5 PersFrSchG 1988 läßt bei Festnahmen in Verwaltungsstrafverfahren eine maximale Anhaltedauer von 24
-  Stunden zu.“ Das ist die Obergrenze des Abs 5 (`obergrenze_abs5`).
+* **VfGH B260/96** (ECLI:AT:VFGH:1996:B260.1996, 2. 10. 1996, Rechtssatz im RIS gelesen): »Art4 Abs5 PersFrSchG 1988 läßt bei Festnahmen in Verwaltungsstrafverfahren eine maximale Anhaltedauer von 24
+  Stunden zu.« Das ist die Obergrenze des Abs 5 (`obergrenze_abs5`).
 * **VfGH G155/91** (ECLI:AT:VFGH:1991:G155.1991, 5. 10. 1991, Volltext gelesen): Eine Regelung, die bei Verwaltungsübertretungen eine Anhaltung bis zu 48 Stunden zuließ, widerspricht Art 4 Abs 5 iVm Art 2 Abs 1
   Z 3; das Gesetz wurde aufgehoben (Praxisfall 19, `Praxisfaelle.HeeresdisziplinarHoechstdauer`).
-* **VfGH B46/94** (ECLI:AT:VFGH:1994:B46.1994, 10. 10. 1994, Rechtssatz im RIS gelesen): Ein Dolmetscher wurde erstmals „mehr als drei Wochen nach der Festnahme“ der Beschwerdeführer zugezogen; sie wurden daher
-  nicht „ehestens, womöglich bei (ihrer) Festnahme“ im Sinn des Art 4 Abs 6 unterrichtet. Der Fall zeigt die Wertung bei „ehestens“, das Modell rechnet sie nicht (`Rechte.unterrichtet`).
+* **VfGH B46/94** (ECLI:AT:VFGH:1994:B46.1994, 10. 10. 1994, Rechtssatz im RIS gelesen): Ein Dolmetscher wurde erstmals »mehr als drei Wochen nach der Festnahme« der Beschwerdeführer zugezogen; sie wurden daher nicht »ehestens, womöglich bei (ihrer) Festnahme« im Sinn des Art 4 Abs 6 unterrichtet. Der Fall zeigt die Wertung bei „ehestens“, das Modell rechnet sie nicht (`Rechte.unterrichtet`).
 * **VfGH G187/2023** (ECLI:AT:VFGH:2023:G187.2023, 28. 9. 2023): Die Festnahme ist der „erste Akt“; für die Anhaltung danach gelten eigene 48-Stunden-Fristen im Strafverfahren (Einlieferung und Entscheidung,
   `StPO.Haft`). `anhaltung_hoechstens_96` verbindet die beiden Fristen.
 

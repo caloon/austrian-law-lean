@@ -59,43 +59,35 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage `ris.py judikatur "ASVG §175 …" --gericht Justiz --text` (§ 175, § 175 Abs 2 Z 1, Abs 2 Z 10).
 Als Rechtssatz-Inhalt wird nur der Wortlaut des Rechtssatzes wiedergegeben; was darüber hinausgeht,
 ist als Anwendung gekennzeichnet.
-* **RS0084229 (OGH):** „Ein Arbeitsunfall liegt nur dann vor, wenn sich der Unfall im örtlichen,
+* **RS0084229 (OGH):** »Ein Arbeitsunfall liegt nur dann vor, wenn sich der Unfall im örtlichen,
   zeitlichen und ursächlichen Zusammenhang mit der die Versicherung begründenden Beschäftigung
-  ereignet hat. Der örtliche Zusammenhang allein […] genügt nicht.“ Umgesetzt in `arbeitsunfall`.
-* **RS0084838 (OGH):** „Grundsätzlich ist nur der direkte Weg zur oder von der Arbeitsstätte nach
+  ereignet hat. Der örtliche Zusammenhang allein […] genügt nicht.« Umgesetzt in `arbeitsunfall`.
+* **RS0084838 (OGH):** »Grundsätzlich ist nur der direkte Weg zur oder von der Arbeitsstätte nach
   § 175 Abs 2 Z 1 ASVG versichert. Das wird in der Regel die streckenmäßig oder zeitlich kürzeste
   Verbindung […] sein, wobei der Versicherte zwischen diesbezüglich im wesentlichen gleichen
-  Verbindungen frei wählen kann.“ Umgesetzt als `Wegstueck.arbeitsweg`.
-* **RS0114906 (OGH):** „Der Rückweg von einer eigenwirtschaftlichen Tätigkeit zur Arbeitsstätte ist
-  ebensowenig geschützt wie der Hinweg. Beide Wege sind als Einheit zu betrachten.“ Umgesetzt als
+  Verbindungen frei wählen kann.« Umgesetzt als `Wegstueck.arbeitsweg`.
+* **RS0114906 (OGH):** »Der Rückweg von einer eigenwirtschaftlichen Tätigkeit zur Arbeitsstätte ist
+  ebensowenig geschützt wie der Hinweg. Beide Wege sind als Einheit zu betrachten.« Umgesetzt als
   `Wegstueck.eigenwirtschaftlich` (Hin- und Rückweg zum privaten Ziel).
-* **RS0084858 (OGH):** Dient der Weg sowohl der versicherten Tätigkeit als auch eigenwirtschaftlichen
-  Interessen, hängt der Schutz davon ab, ob sich der Weg „eindeutig in den verschiedenen Zwecken
-  dienende Abschnitte teilen lässt“; dann ist ein Unfall auf dem privaten Wegstück kein
-  Arbeitsunfall; „Ist eine eindeutige Aufteilung des Weges nicht möglich, dann besteht der innere
-  Zusammenhang mit der versicherten Tätigkeit auf dem gesamten Weg“. Umgesetzt als
+* **RS0084858 (OGH):** Dient der Weg sowohl der versicherten Tätigkeit als auch eigenwirtschaftlichen Interessen, hängt der Schutz davon ab, ob sich der Weg »eindeutig in den verschiedenen Zwecken dienende Abschnitte teilen lässt«; dann ist ein Unfall auf dem privaten Wegstück kein Arbeitsunfall; »Ist eine eindeutige Aufteilung des Weges nicht möglich, dann besteht der innere
+  Zusammenhang mit der versicherten Tätigkeit auf dem gesamten Weg«. Umgesetzt als
   `Wegstueck.eigenwirtschaftlich` und `Wegstueck.gemischtNichtTrennbar`.
-* **RS0124749 (OGH):** Der Versicherungsschutz entfällt nicht, wenn eine private Besorgung „vor allem
-  hinsichtlich ihrer Dauer und Art nach natürlicher Betrachtungsweise in die geschützte Tätigkeit
-  ‚eingeschoben‘ ist und diese nur geringfügig unterbricht“ („quasi im Vorübergehen“ und „ganz
-  nebenher“). Umgesetzt als `Wegstueck.geringfuegigeUnterbrechung`; ob die Unterbrechung
-  geringfügig ist, ist „nur einzelfallbezogen“ zu beurteilen und daher Eingabe des Aufrufers.
-* **RS0084866 (OGH):** „Liegen die Wohnung des Versicherten und seine Arbeitsstätte im selben
-  Gebäude, so ist ein Arbeitsweg im Sinne des § 175 Abs 2 Z1 ASVG begrifflich nicht möglich.“
+* **RS0124749 (OGH):** Der Versicherungsschutz entfällt nicht, wenn eine private Besorgung »vor allem hinsichtlich ihrer Dauer und Art nach natürlicher Betrachtungsweise in die geschützte Tätigkeit ‚eingeschoben‘ ist und diese nur geringfügig unterbricht« (»quasi im Vorübergehen« und „ganz nebenher“). Umgesetzt als `Wegstueck.geringfuegigeUnterbrechung`; ob die Unterbrechung geringfügig ist, ist »nur einzelfallbezogen« zu beurteilen und daher Eingabe des Aufrufers.
+* **RS0084866 (OGH):** »Liegen die Wohnung des Versicherten und seine Arbeitsstätte im selben
+  Gebäude, so ist ein Arbeitsweg im Sinne des § 175 Abs 2 Z1 ASVG begrifflich nicht möglich.«
   Umgesetzt als Feld `wohnungImArbeitsgebaeude`.
-* **RS0085020 (OGH):** „Der Weg zur Kinderbetreuung oder Schule muß ähnlich des Weges zur oder von
+* **RS0085020 (OGH):** »Der Weg zur Kinderbetreuung oder Schule muß ähnlich des Weges zur oder von
   der Arbeit erfolgen, (dh daß die Begleitperson dann weiter zu ihrer Arbeitsstätte (Ausbildungsstätte)
-  geht oder fährt oder von dort kommt), um unter Versicherungsschutz zu stehen.“ Umgesetzt als Feld
+  geht oder fährt oder von dort kommt), um unter Versicherungsschutz zu stehen.« Umgesetzt als Feld
   `teilDesArbeitswegs`.
 * **RS0085024 (OGH):** Wer vor dem geplanten Arbeitsantritt den Sohn vom Kindergarten abholt, um ihn
   in der Wohnung von der Großmutter betreuen zu lassen, hat auf dem Weg vom Kindergarten zur Wohnung
   einen Arbeitsunfall nach § 175 Abs 2 Z 10. Beispiel in `kinderWeg_kindergarten`.
-* **RS0133633 (OGH):** Bei dienstlicher Tätigkeit in den eigenen Wohnräumlichkeiten ist
-  „entscheidendes Kriterium“, „ob die objektivierte Handlungstendenz des Versicherten ausschließlich
-  in Richtung einer dienstlichen Tätigkeit gerichtet ist“. Umgesetzt in `telearbeitUnfall`
+* **RS0133633 (OGH):** Bei dienstlicher Tätigkeit in den eigenen Wohnräumlichkeiten ist »entscheidendes Kriterium«, »ob die objektivierte Handlungstendenz des Versicherten ausschließlich
+  in Richtung einer dienstlichen Tätigkeit gerichtet ist«. Umgesetzt in `telearbeitUnfall`
   (Anwendung auf Abs 1a; der Rechtssatz nennt Abs 1a nicht ausdrücklich).
-* **RS0084271 (OGH):** Bei gemischten Tätigkeiten besteht Schutz, wenn die Verrichtung „dazu bestimmt
-  war, auch betrieblichen Interessen wesentlich zu dienen“; dienen im Wesentlichen allein private
+* **RS0084271 (OGH):** Bei gemischten Tätigkeiten besteht Schutz, wenn die Verrichtung »dazu bestimmt
+  war, auch betrieblichen Interessen wesentlich zu dienen«; dienen im Wesentlichen allein private
   Interessen, ist es kein Arbeitsunfall. Umgesetzt in `ursaechlichGemischt`.
 
 ## Spannungen

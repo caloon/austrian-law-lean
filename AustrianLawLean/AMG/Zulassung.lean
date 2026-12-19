@@ -70,9 +70,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (VwGH, `ris.py judikatur`): „AMG §7“ (2 Treffer), „AMG §18“ (2), „AMG §22“ (9), „AMG §10c“ (0); die Treffer zu § 22 gelten der früheren
 Fassung (damals Versagungsgründe, nicht das Erlöschen) und werden nicht verwendet.
-* **VwGH 2008/04/0104, 14. 4. 2011** (ECLI:AT:VWGH:2011:2008040104.X02), zu § 7 Abs 1 Z 1: „Daher ersetzt die Zulassung nach der genannten Verordnung die
-  nationale Zulassung der Arzneispezialität.“ Das Modell führt die zentrale Zulassung als eigenen Grund (`Grund.zentralZugelassen`).
-Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrechnung betrifft. Zu § 18 gibt es nur eine Analogie: **VwGH Fr 2025/20/0024, 8. 1. 2026** (ECLI:AT:VWGH:2026:FR2025200024.F03, Rechtssatz): „Bei der Berechnung, ob die einem Verwaltungsgericht für die Entscheidung zur Verfügung stehende Frist abgelaufen ist, ist im Anwendungsbereich des VwGVG aufgrund des § 17 VwGVG, sofern gesetzlich nicht anderes bestimmt ist, auf § 32 und § 33 AVG abzustellen“. Das betrifft die Entscheidungsfrist eines Verwaltungsgerichts, nicht die des Bundesamts; die Übertragung auf § 18 AMG ist eine Analogie (Lesart).
+* **VwGH 2008/04/0104, 14. 4. 2011** (ECLI:AT:VWGH:2011:2008040104.X02), zu § 7 Abs 1 Z 1: »Daher ersetzt die Zulassung nach der genannten Verordnung die
+  nationale Zulassung der Arzneispezialität.« Das Modell führt die zentrale Zulassung als eigenen Grund (`Grund.zentralZugelassen`).
+Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrechnung betrifft. Zu § 18 gibt es nur eine Analogie: **VwGH Fr 2025/20/0024, 8. 1. 2026** (ECLI:AT:VWGH:2026:FR2025200024.F03, Rechtssatz): »Bei der Berechnung, ob die einem Verwaltungsgericht für die Entscheidung zur Verfügung stehende Frist abgelaufen ist, ist im Anwendungsbereich des VwGVG aufgrund des § 17 VwGVG, sofern gesetzlich nicht anderes bestimmt ist, auf § 32 und § 33 AVG abzustellen«. Das betrifft die Entscheidungsfrist eines Verwaltungsgerichts, nicht die des Bundesamts; die Übertragung auf § 18 AMG ist eine Analogie (Lesart).
 
 ## Annahmen (Lesart)
 

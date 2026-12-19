@@ -26,9 +26,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FPG 2005 §46" --gericht Vwgh --text`, `ris.py judikatur "FPG 2005 §46a" --gericht Vwgh --text` und `ris.py judikatur "FPG 2005 §50" --gericht Vwgh --text` (je die ersten zehn Rechtssätze).
-* **VwGH Ra 2022/21/0173 (ECLI:AT:VWGH:2024:RA2022210173.L01):** „Eine gegen den Fremden bestehende rechtskräftige Rückkehrentscheidung wird nicht schon aufgrund seiner Duldung nach § 46a FrPolG 2005 unwirksam, weil sie gemäß § 31 Abs. 1a Z 3 FrPolG 2005 keinen rechtmäßigen Aufenthalt vermittelt.“ Das Modell: Die Duldung ändert nichts
+* **VwGH Ra 2022/21/0173 (ECLI:AT:VWGH:2024:RA2022210173.L01):** »Eine gegen den Fremden bestehende rechtskräftige Rückkehrentscheidung wird nicht schon aufgrund seiner Duldung nach § 46a FrPolG 2005 unwirksam, weil sie gemäß § 31 Abs. 1a Z 3 FrPolG 2005 keinen rechtmäßigen Aufenthalt vermittelt.« Das Modell: Die Duldung ändert nichts
   an der Ausreiseverpflichtung (`duldung_laesst_verpflichtung_unberuehrt`, § 46a Abs 1 Satz 2).
-* **VwGH Ra 2026/20/0426 (ECLI:AT:VWGH:2026:RA2026200426.L01):** „Wird Ersteres rechtskräftig festgestellt, so ist damit der Aufenthalt des Fremden gemäß § 46a Abs. 1 Z 4 (in Verbindung mit Abs. 6) FrPolG 2005 geduldet.“ (zu `duldungGrundAbs1Z4`; Zusammenhang mit `BFAVG.Privatleben.folge`.)
+* **VwGH Ra 2026/20/0426 (ECLI:AT:VWGH:2026:RA2026200426.L01):** »Wird Ersteres rechtskräftig festgestellt, so ist damit der Aufenthalt des Fremden gemäß § 46a Abs. 1 Z 4 (in Verbindung mit Abs. 6) FrPolG 2005 geduldet.« (zu `duldungGrundAbs1Z4`; Zusammenhang mit `BFAVG.Privatleben.folge`.)
 
 ## Modellannahmen (Lesart)
 

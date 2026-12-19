@@ -47,19 +47,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "VfGG §17a" --gericht Vfgh --text` (45 Treffer, die ersten zehn gesichtet):
-* **VfGH G274/2016, 16. 9. 2016** (`ECLI:AT:VFGH:2016:G274.2016`), Rechtssatz: „Aus dem Zusammenhalt der
-  Anordnungen in §64 Abs3 ZPO ergibt sich zweifelsfrei, dass eine wirksame Befreiung von der Entrichtung der in
-  Abs1 Z1 lita des §64 ZPO angeführten "Gerichtsgebühren und anderer bundesgesetzlich geregelten staatlichen
-  Gebühren" nicht mehr nachträglich, dh, nachdem die Gebührenschuld bereits entstanden ist, beantragt werden
-  kann.“ Die Eingabengebühr sei „längstens bis zum Zeitpunkt der Überreichung des Antrages iSd §15 Abs1 VfGG“
-  zu entrichten, „sodass eine Befreiung von der Entrichtung dieser Gebühren vor der Antragseinbringung, spätestens
-  aber mit dieser, beantragt werden muss“. Gleich VfGH G662/2015 ua, 10. 10. 2016, VfGH E4253/2019 ua,
+* **VfGH G274/2016, 16. 9. 2016** (`ECLI:AT:VFGH:2016:G274.2016`), Rechtssatz: »Aus dem Zusammenhalt der Anordnungen in §64 Abs3 ZPO ergibt sich zweifelsfrei, dass eine wirksame Befreiung von der Entrichtung der in Abs1 Z1 lita des §64 ZPO angeführten "Gerichtsgebühren und anderer bundesgesetzlich geregelten staatlichen Gebühren" nicht mehr nachträglich, dh, nachdem die Gebührenschuld bereits entstanden ist, beantragt werden kann.« Die Eingabengebühr sei »längstens bis zum Zeitpunkt der Überreichung des Antrages iSd §15 Abs1 VfGG« zu entrichten, »sodass eine Befreiung von der Entrichtung dieser Gebühren vor der Antragseinbringung, spätestens
+  aber mit dieser, beantragt werden muss«. Gleich VfGH G662/2015 ua, 10. 10. 2016, VfGH E4253/2019 ua,
   24. 2. 2020 und VfGH E3414/2019, 25. 2. 2020 („nach der Rsp des VfGH nicht mehr nachträglich, also nach
   Entstehen der Gebührenschuld“); VfGH E1559/2021 und E3355/2021 weisen den nach der Beschwerdeerhebung und der
   Entrichtung gestellten Verfahrenshilfeantrag „mangels Rückwirkung“ ab. Das Modell folgt dem in `Verfahrenshilfe`
   und `gebuehr`.
-* **VfGH B1037/11, 14. 3. 2013:** kein Zuspruch des Ersatzes der entrichteten Eingabengebühr, „da die
-  beschwerdeführende Partei zur Vergebührung ihrer Beschwerde nicht verpflichtet war“ (§ 17a VfGG in Verbindung
+* **VfGH B1037/11, 14. 3. 2013:** kein Zuspruch des Ersatzes der entrichteten Eingabengebühr, »da die
+  beschwerdeführende Partei zur Vergebührung ihrer Beschwerde nicht verpflichtet war« (§ 17a VfGG in Verbindung
   mit § 2 Z 3 GebG 1957). Das Modell kennt die Gebührenbefreiungen nach § 2 GebG nicht (Nicht modelliert).
 * Zur Höhe seit 1. Juli 2025 liegt im RIS keine VfGH-Entscheidung vor, die den Betrag auslegt.
 

@@ -44,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (0 Treffer), § 76 (0), § 77 (0), § 78a (0), § 79 (0). Nicht abgefragt: VwGH und VfGH (zu den Barauslagen und Kommissionsgebühren wären sie die einzige ergiebige Quelle; die Abfrage bei der Justiz ergab keinen Rechtssatz). Es gibt daher hier keine Rechtsprechungssätze im Modell; „keine Treffer“ heißt nicht „keine Rechtsprechung“.
+Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 75 (0 Treffer), § 76 (0), § 77 (0), § 78a (0), § 79 (0). Nicht abgefragt: VwGH und VfGH (zu den Barauslagen und Kommissionsgebühren wären sie die einzige ergiebige Quelle; die Abfrage bei der Justiz ergab keinen Rechtssatz). Es gibt daher hier keine Rechtsprechungssätze im Modell; „keine Treffer“ heißt nicht ‚keine Rechtsprechung‘.
 
 ## Spannungen
 

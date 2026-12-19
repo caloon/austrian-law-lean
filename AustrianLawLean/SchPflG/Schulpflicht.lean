@@ -121,11 +121,10 @@ wird, durch einen Verweis auf § 25 Abs. 2 herausgestrichen werden“. Der Aussc
 „die Anzeigepflicht jedenfalls bei mehr als drei Unterrichtstagen des ungerechtfertigten Fernbleibens“. Materialien binden nicht.
 Der VwGH hat die Frage zur Neufassung nicht entschieden (VwGH-Abfrage mit „SchPflG 1985 §24“: 23 Treffer, die zehn gezeigten Rechtssätze 2021 bis
 2024 betreffen überwiegend § 25a Abs 4 VwGG; VfGH null Treffer). Zur Altfassung (Maßnahmen als Voraussetzung nur beim nicht regelmäßigen
-Schulbesuch) VwGH Ro 2018/10/0020, 24. 10. 2018, Rechtssatz ECLI:AT:VWGH:2018:RO2018100020.J03 (JWR_2018100020_20181024J03):
-„In einem Fall, in dem die aus § 5 Abs. 1 iVm § 24 Abs. 1 SchPflG 1985 resultierende Pflicht der Eltern, für den Besuch einer
+Schulbesuch) VwGH Ro 2018/10/0020, 24. 10. 2018, Rechtssatz ECLI:AT:VWGH:2018:RO2018100020.J03 (JWR_2018100020_20181024J03): »In einem Fall, in dem die aus § 5 Abs. 1 iVm § 24 Abs. 1 SchPflG 1985 resultierende Pflicht der Eltern, für den Besuch einer
 für die Erfüllung der Schulpflicht geeigneten Schule durch ihr schulpflichtiges Kind zu sorgen, von vornherein nicht erfüllt
 wird, bedarf es für die Verhängung einer Verwaltungsstrafe keiner vorherigen Durchführung der in § 25 Abs. 2 bis 6 SchPflG 1985
-vorgesehenen Maßnahmen.“ (Sachverhalt dort: über mehrere Monate keine einzige Unterrichtsstunde besucht; Altfassung; kein
+vorgesehenen Maßnahmen.« (Sachverhalt dort: über mehrere Monate keine einzige Unterrichtsstunde besucht; Altfassung; kein
 Fall von fünf Fehltagen.) Das Landesverwaltungsgericht Tirol (LVwG-2025/27/1507-3, 16. 9. 2026,
 ECLI:AT:LVWGTI:2026:LVwG.2025.27.1507.3, LVWGT_TI_20260916_LVwG_2025_27_1507_3_00) liest die Neufassung anders als das Modell:
 bei mehr als drei ungerechtfertigten Schultagen sei „jedenfalls und somit unabhängig von Maßnahmen nach § 25 Abs 2

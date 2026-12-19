@@ -33,13 +33,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AbgEO §78" --gericht Vwgh --text` (neun Rechtssätze); zu § 79 und § 85 wurde keine Rechtsprechung gefunden (null Treffer).
-* **VwGH 2009/16/0102** (ECLI:AT:VWGH:2010:2009160102.X02), im Wortlaut: „Die Vornahme von Vollstreckungshandlungen nach § 78 Abs. 1 AbgEO erfordert nur das Bestehen eines Sicherstellungsauftrages
-  nach § 232 BAO.“ Und: „Auf die Rechtskraft des Sicherstellungsauftrages kommt es nach dem Wortlaut des § 78 Abs. 1 AbgEO nicht an.“
-* **VwGH 93/15/0243** (ECLI:AT:VWGH:1994:1993150243.X01), im Wortlaut: „Das Sicherungsverfahren durch Forderungsexekution findet mit der Pfändung der Geldforderung sein Ende; eine Verwertung
-  durch Überweisung zur Einziehung iSd §§ 71 ff AbgEO hat im Sicherungsverfahren nicht stattzufinden.“ Der Rechtssatz steht in Spannung zum heutigen § 78 Abs 2 Sätze 2 bis 5, der die Überweisung
+* **VwGH 2009/16/0102** (ECLI:AT:VWGH:2010:2009160102.X02), im Wortlaut: »Die Vornahme von Vollstreckungshandlungen nach § 78 Abs. 1 AbgEO erfordert nur das Bestehen eines Sicherstellungsauftrages nach § 232 BAO.« Und: »Auf die Rechtskraft des Sicherstellungsauftrages kommt es nach dem Wortlaut des § 78 Abs. 1 AbgEO nicht an.«
+* **VwGH 93/15/0243** (ECLI:AT:VWGH:1994:1993150243.X01), im Wortlaut: »Das Sicherungsverfahren durch Forderungsexekution findet mit der Pfändung der Geldforderung sein Ende; eine Verwertung
+  durch Überweisung zur Einziehung iSd §§ 71 ff AbgEO hat im Sicherungsverfahren nicht stattzufinden.« Der Rechtssatz steht in Spannung zum heutigen § 78 Abs 2 Sätze 2 bis 5, der die Überweisung
   bei Gefährdung der Einbringlichkeit zulässt; er ist im Modell nicht verwendet. Dass er insoweit überholt ist, ist eine Lesart (er stammt von 1994; welche Fassung des Abs 2 damals galt, wurde nicht geprüft).
-* **VwGH 94/15/0228** (ECLI:AT:VWGH:1995:1994150228.X01), im Wortlaut: „Die materielle Richtigkeit des der Vollstreckungshandlung zugrundeliegenden Titels ist im Verfahren betreffend den
-  Sicherstellungsauftrag zu prüfen.“
+* **VwGH 94/15/0228** (ECLI:AT:VWGH:1995:1994150228.X01), im Wortlaut: »Die materielle Richtigkeit des der Vollstreckungshandlung zugrundeliegenden Titels ist im Verfahren betreffend den
+  Sicherstellungsauftrag zu prüfen.«
 
 ## Befunde
 

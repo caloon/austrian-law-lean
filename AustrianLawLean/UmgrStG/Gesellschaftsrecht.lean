@@ -32,24 +32,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "AktG §220" --gericht Justiz --text` (4 Treffer) und `"GmbHG §98"` (7 Treffer, die Rechtssätze zu § 98 betreffen
 Gesellschafterbeschlüsse, nicht die Mehrheit).
-* **OGH RS0117286 (6 Ob 111/02w; ECLI:AT:OGH0002:2003:RS0117286):** „Für die Fristwahrung ist nicht unbedingt die vollständige Anmeldung
+* **OGH RS0117286 (6 Ob 111/02w; ECLI:AT:OGH0002:2003:RS0117286):** »Für die Fristwahrung ist nicht unbedingt die vollständige Anmeldung
   notwendig, wenn fehlende Unterlagen nachgereicht werden können. Nur bei schwerwiegenden Mängeln (wie beim Fehlen des Verschmelzungsvertrages
   oder des Umwandlungsplanes überhaupt), die einen Verbesserungsauftrag des Firmenbuchgerichtes im Sinn des § 17 FBG ausschließen, kann die
-  neunmonatige Frist des § 220 Abs 3 AktG nicht gewahrt werden.“ Das Modell folgt ihr: Eine Anmeldung mit nachreichbaren Mängeln wahrt die Frist
+  neunmonatige Frist des § 220 Abs 3 AktG nicht gewahrt werden.« Das Modell folgt ihr: Eine Anmeldung mit nachreichbaren Mängeln wahrt die Frist
   (Anmeldung.schwerwiegenderMangel).
-* **OGH RS0117285 (6 Ob 111/02w; ECLI:AT:OGH0002:2003:RS0117285):** „Die verschmelzende Umwandlung (Umwandlung durch Übertragung des Unternehmens
+* **OGH RS0117285 (6 Ob 111/02w; ECLI:AT:OGH0002:2003:RS0117285):** »Die verschmelzende Umwandlung (Umwandlung durch Übertragung des Unternehmens
   auf den Hauptgesellschafter gemäß § 2 UmwG) unterscheidet sich im Wesentlichen nur dadurch von der Verschmelzung durch Aufnahme (§ 220 AktG),
-  dass die aufnehmende Gesellschaft keine Kapitalgesellschaft sein muss […].“ (Gekürzt; der Rechtssatz stützt, dass § 220 AktG auch für die
+  dass die aufnehmende Gesellschaft keine Kapitalgesellschaft sein muss […].« (Gekürzt; der Rechtssatz stützt, dass § 220 AktG auch für die
   Umwandlung nach § 2 UmwG gilt, wie § 2 Abs 3 UmwG es anordnet.)
-* **OGH RS0116194 (5 Ob 137/01k, 18. 12. 2001; ECLI:AT:OGH0002:2001:RS0116194; Entscheidungstext `JJT_20011218_OGH0002_0050OB00137_01K0000_000`):**
-  „Das bedeutet, dass für rückzurechnende materiellrechtliche Fristen des Privatrechts die Zivilkomputationsregeln der §§ 902 bis 904 ABGB gelten.“
-  Zu § 221a Abs 2 Z 3 AktG (Sechs-Monats-Frist, vom Vertragsabschluss zurückgerechnet) wendet der Entscheidungstext § 902 Abs 2 ABGB „spiegelbildlich“
-  an: Der Stichtag 28. 2. war „nicht älter als sechs Monate“ gegenüber dem 31. 8.; fehlt der entsprechende Tag, gilt der letzte Tag des Monats. Das
+* **OGH RS0116194 (5 Ob 137/01k, 18. 12. 2001; ECLI:AT:OGH0002:2001:RS0116194; Entscheidungstext `JJT_20011218_OGH0002_0050OB00137_01K0000_000`):** »Das bedeutet, dass für rückzurechnende materiellrechtliche Fristen des Privatrechts die Zivilkomputationsregeln der §§ 902 bis 904 ABGB gelten.« Zu § 221a Abs 2 Z 3 AktG (Sechs-Monats-Frist, vom Vertragsabschluss zurückgerechnet) wendet der Entscheidungstext § 902 Abs 2 ABGB „spiegelbildlich“ an: Der Stichtag 28. 2. war »nicht älter als sechs Monate« gegenüber dem 31. 8.; fehlt der entsprechende Tag, gilt der letzte Tag des Monats. Das
   stützt die Monatsrechnung von `spaetesteAnmeldung` (Lesart bleibt, denn die Entscheidung betrifft § 221a, nicht § 220 Abs 3 AktG).
-* **OGH 1 Ob 9/03k, 25. 3. 2003 (RS0117587, RS0117588; ECLI:AT:OGH0002:2003:RS0117588; Entscheidungstext `JJT_20030325_OGH0002_0010OB00009_03K0000_000`):**
-  Zur Rückrechnung einer Frist, deren letzter Tag auf einen Samstag, Sonn- oder Feiertag fällt, sagt der OGH, es bedürfe „keiner Auseinandersetzung mit der im
+* **OGH 1 Ob 9/03k, 25. 3. 2003 (RS0117587, RS0117588; ECLI:AT:OGH0002:2003:RS0117588; Entscheidungstext `JJT_20030325_OGH0002_0010OB00009_03K0000_000`):** Zur Rückrechnung einer Frist, deren letzter Tag auf einen Samstag, Sonn- oder Feiertag fällt, sagt der OGH, es bedürfe »keiner Auseinandersetzung mit der im
   bürgerlichen Recht strittigen Frage, was bei der Fristrückrechnung zu gelten habe, wenn der letzte Tag der Frist auf einen Samstag, Sonn- oder gesetzlichen
-  Feiertag […] fällt“ (verwiesen wird auf Binder in Schwimann, ABGB² § 903 Rz 12, und Reischauer in Rummel, ABGB³ § 902 Rz 8). Das war im Verwaltungsrecht
+  Feiertag […] fällt« (verwiesen wird auf Binder in Schwimann, ABGB² § 903 Rz 12, und Reischauer in Rummel, ABGB³ § 902 Rz 8). Das war im Verwaltungsrecht
   (§ 6 Abs 3 AufG) nach der VwGH-Rechtsprechung zu lösen; für das Privatrecht ist die Frage damit als strittig bezeugt, nicht entschieden. (Die Aussage „strittig“ steht im Entscheidungstext, nicht in den Rechtssätzen RS0117587 und RS0117588; diese beiden sind nur die Fundstelle der Entscheidung im RIS.)
 * **Issue #146 (teilweise):** Eine Entscheidung zur Verschiebung des Fristendes der Neun-Monats-Frist des § 220 Abs 3 AktG auf den nächsten Werktag (§ 903 Satz 3 ABGB:
   „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle,

@@ -34,8 +34,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 9. 12. 2026: `ris.py judikatur "SchOG §4"` (VwGH, drei Rechtssätze zu § 4 Abs 2, siehe `SchOG.Zugang`;
 keiner zur Kennzeichnung als Grundsatzbestimmung) und `"SchOG §8a"`, `"SchOG §49"` (VwGH und VfGH, null Treffer).
-Zur Kennzeichnung von §§ 14, 33 und 51 wurde keine Entscheidung gefunden (VwGH, VfGH, Lvwg: Volltextsuche „Klassenschülerzahl
-Schulorganisationsgesetz Grundsatzbestimmung“, null Treffer); die Frage entscheidet § 1 Abs 2 (siehe unten).
+Zur Kennzeichnung von §§ 14, 33 und 51 wurde keine Entscheidung gefunden (VwGH, VfGH, Lvwg: Volltextsuche ‚Klassenschülerzahl
+Schulorganisationsgesetz Grundsatzbestimmung‘, null Treffer); die Frage entscheidet § 1 Abs 2 (siehe unten).
 
 ## Issue #188 gelöst: §§ 14, 33 und 51 sind (für die Festlegungen) unmittelbar anzuwendendes Bundesrecht
 

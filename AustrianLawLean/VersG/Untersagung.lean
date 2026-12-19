@@ -44,28 +44,20 @@ gefunden).
 Alle Zitate sind aus dem RIS gelesen.
 
 * **Untersagung nur als ultima ratio.** VfGH 27. 11. 2025, E1446/2025 ua (Rechtssatz
-  `JFR_20251127_25E01446_01`): „Die Untersagung einer Versammlung ist nur zulässig, wenn sie zur Erreichung der
-  in Art11 Abs2 EMRK genannten Ziele zwingend notwendig ist. Sie kann stets nur ultima ratio sein.“ Dort war die
+  `JFR_20251127_25E01446_01`): »Die Untersagung einer Versammlung ist nur zulässig, wenn sie zur Erreichung der
+  in Art11 Abs2 EMRK genannten Ziele zwingend notwendig ist. Sie kann stets nur ultima ratio sein.« Dort war die
   Untersagung wegen der Gefährdung der öffentlichen Sicherheit zulässig (zeitliche Nähe zu einem Terroranschlag,
   Bereitschaft des Veranstalters, gegen einen bestimmten Spruch nicht einzuschreiten). Gleichlautend im
   Volltext VfGH 24. 9. 2025, E118/2025 (Rn 20 und 32, mit Verweis auf VfSlg 19.961/2015, 19.962/2015,
   20.413/2020); der Rechtssatz von E118/2025 (`JFR_20250924_25E00118_01`) enthält den Satz nicht.
 * **Befürchtung allein genügt nicht, keine Auflagen.** VfGH 13. 9. 2013, B1443/2012 (Rechtssatz
-  `JFR_20130913_12B01443_01`): „Die Behörde ist von sich aus nicht dazu berechtigt, eine ihr vorliegende
-  Versammlungsanzeige zu modifizieren. Zudem sieht das VersammlungsG die bloß teilweise Untersagung einer
-  Versammlung ebenso wenig vor wie die Vorschreibung behördlicher Auflagen. Allein der Umstand des Risikos von
-  Auseinandersetzungen kann nicht ausreichen, eine geplante Versammlung zu untersagen […], andernfalls dies auf
-  ein vorbeugendes Versammlungsverbot hinausliefe“. Selbst bei einem Risiko hätte die Behörde „abzuwägen,
-  inwieweit Sicherheitsmaßnahmen ausreichen würden“.
-* **Beschwerde nach dem Termin.** VfGH 7. 3. 2019, E3224/2018 (Rechtssatz `JFR_20190307_18E03224_01`): Das
-  Verwaltungsgericht verkenne „den Kernbereich des Rechts auf Versammlungsfreiheit, der auch das Recht
-  einschließt, die Untersagung einer Versammlung auf deren Rechtmäßigkeit überprüfen zu lassen“; „allein die
-  Beschwerdeerhebung nach dem Termin einer untersagten Versammlung“ lasse die Beschwerdelegitimation nicht
+  `JFR_20130913_12B01443_01`): »Die Behörde ist von sich aus nicht dazu berechtigt, eine ihr vorliegende Versammlungsanzeige zu modifizieren. Zudem sieht das VersammlungsG die bloß teilweise Untersagung einer Versammlung ebenso wenig vor wie die Vorschreibung behördlicher Auflagen. Allein der Umstand des Risikos von Auseinandersetzungen kann nicht ausreichen, eine geplante Versammlung zu untersagen […], andernfalls dies auf ein vorbeugendes Versammlungsverbot hinausliefe«. Selbst bei einem Risiko hätte die Behörde »abzuwägen,
+  inwieweit Sicherheitsmaßnahmen ausreichen würden«.
+* **Beschwerde nach dem Termin.** VfGH 7. 3. 2019, E3224/2018 (Rechtssatz `JFR_20190307_18E03224_01`): Das Verwaltungsgericht verkenne »den Kernbereich des Rechts auf Versammlungsfreiheit, der auch das Recht einschließt, die Untersagung einer Versammlung auf deren Rechtmäßigkeit überprüfen zu lassen«; »allein die
+  Beschwerdeerhebung nach dem Termin einer untersagten Versammlung« lasse die Beschwerdelegitimation nicht
   entfallen.
-* **Ausländischer Veranstalter.** VfGH 9. 3. 2001, B333/99 (Rechtssatz `JFR_09989691_99B00333_01`): Der
-  Schweizer Staatsangehörige „vermag sich auf die Verfassungsbestimmung des Art12 StGG nicht zu berufen. Für
-  ihn kommt Art11 EMRK zum Tragen.“ Die Behörde hätte „im Wissen um die Staatsangehörigkeit des Veranstalters
-  (Leiters)“ über die Anzeige bescheidmäßig entscheiden müssen.
+* **Ausländischer Veranstalter.** VfGH 9. 3. 2001, B333/99 (Rechtssatz `JFR_09989691_99B00333_01`): Der Schweizer Staatsangehörige »vermag sich auf die Verfassungsbestimmung des Art12 StGG nicht zu berufen. Für ihn kommt Art11 EMRK zum Tragen.« Die Behörde hätte »im Wissen um die Staatsangehörigkeit des Veranstalters
+  (Leiters)« über die Anzeige bescheidmäßig entscheiden müssen.
 
 ## Spannungen
 

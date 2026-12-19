@@ -13,10 +13,10 @@ Zitate:
 
 Gelesen am 11. 12. 2026 im RIS (Rechtssätze; die Entscheidungen selbst nicht):
 
-* **OGH RS0032212** (6 Ob 316/64 und weitere, zuletzt 1 Ob 67/24w, 19. 12. 2024): „"Tatsachen" sind hier Umstände, Ereignisse oder Eigenschaften mit einem greifbaren, für das Publikum erkennbaren und von ihm an Hand bestimmter oder doch zu ermittelnder Umstände auf seine Richtigkeit überprüfbaren Inhalt.“
-* **OGH RS0031883:** „Bei der Beurteilung der Frage, ob "Tatsachen" verbreitet wurden, kommt es demnach immer auf den Gesamtzusammenhang und den dadurch vermittelten Gesamteindruck der beanstandeten Äußerungen an; das Verständnis des unbefangenen Durchschnittslesers oder Durchschnittshörers, nicht aber der subjektive Wille des Erklärenden ist maßgebend.“
-* **OGH RS0115694:** „Unwahr ist eine Äußerung dann, wenn ihr sachlicher Kern im Zeitpunkt der Äußerung nicht mit der Wirklichkeit übereinstimmt (4 Ob 213/99y).“
-* **OGH RS0079693:** „Der Wahrheitsbeweis ist schon dann als erbracht anzusehen, wenn er den Inhalt der Mitteilung im Wesentlichen bestätigt.“
+* **OGH RS0032212** (6 Ob 316/64 und weitere, zuletzt 1 Ob 67/24w, 19. 12. 2024): »"Tatsachen" sind hier Umstände, Ereignisse oder Eigenschaften mit einem greifbaren, für das Publikum erkennbaren und von ihm an Hand bestimmter oder doch zu ermittelnder Umstände auf seine Richtigkeit überprüfbaren Inhalt.«
+* **OGH RS0031883:** »Bei der Beurteilung der Frage, ob "Tatsachen" verbreitet wurden, kommt es demnach immer auf den Gesamtzusammenhang und den dadurch vermittelten Gesamteindruck der beanstandeten Äußerungen an; das Verständnis des unbefangenen Durchschnittslesers oder Durchschnittshörers, nicht aber der subjektive Wille des Erklärenden ist maßgebend.«
+* **OGH RS0115694:** »Unwahr ist eine Äußerung dann, wenn ihr sachlicher Kern im Zeitpunkt der Äußerung nicht mit der Wirklichkeit übereinstimmt (4 Ob 213/99y).«
+* **OGH RS0079693:** »Der Wahrheitsbeweis ist schon dann als erbracht anzusehen, wenn er den Inhalt der Mitteilung im Wesentlichen bestätigt.«
 * Rechtsprechung zur Meinungsfreiheit bei Äußerungen über andere (Art 10 EMRK) ist bei `StGB.Ehre` und `StGG.Schranken` gelesen; ihre Anwendung auf den Anspruch des § 1330 ist hier **nicht geprüft** (der Wortlaut des § 1330 kennt keine Rechtfertigung).
 
 ## Modell

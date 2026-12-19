@@ -70,45 +70,39 @@ gelesen die neuesten 20 sowie die Treffer zu den Suchworten „292“, „Richts
 „durchgehend“; zu „Kinderbetreuungsgeld“ kein Treffer). Verwendet:
 
 * **Freie Station schmälert die Aufwendungen** (VwGH Ra 2021/01/0338, 10. 11. 2021,
-  ECLI:AT:VWGH:2021:RA2021010338.L09; ebenso Ra 2023/01/0208, ECLI:AT:VWGH:2023:RA2023010208.L05): „Des
-  Weiteren bleibt der Wert der "vollen freien Station" (§ 292 Abs. 3 ASVG) unberücksichtigt und schmälert
-  in diesem Sinne die in Abzug zu bringenden regelmäßigen Aufwendungen“. Dort auch: „Regelmäßig sind
-  Aufwendungen nur dann, wenn sie über einen längeren Zeitraum mit einer gewissen Kontinuität erfolgen.“
+  ECLI:AT:VWGH:2021:RA2021010338.L09; ebenso Ra 2023/01/0208, ECLI:AT:VWGH:2023:RA2023010208.L05): »Des Weiteren bleibt der Wert der "vollen freien Station" (§ 292 Abs. 3 ASVG) unberücksichtigt und schmälert in diesem Sinne die in Abzug zu bringenden regelmäßigen Aufwendungen«. Dort auch: »Regelmäßig sind
+  Aufwendungen nur dann, wenn sie über einen längeren Zeitraum mit einer gewissen Kontinuität erfolgen.«
   Das trägt `Monat.nettoMit` (der Betrag mindert die Aufwendungen, nicht die Einkünfte); ob eine
   Aufwendung regelmäßig ist, bleibt Eingabe.
 * **Freie Wahl der Monate, die einkommensstärksten** (VwGH Ra 2017/01/0127, 20. 6. 2017,
-  ECLI:AT:VWGH:2017:RA2017010127.L03): Die Novelle habe dem Verleihungswerber „die Möglichkeit eröffnet
-  […], die "einkommensstärksten" Monate aus den letzten sechs Jahren vor Antragstellung für die Ermittlung
-  des durchschnittlichen Einkommens geltend zu machen“; und: „dass nunmehr auch in Bezug auf die
+  ECLI:AT:VWGH:2017:RA2017010127.L03): Die Novelle habe dem Verleihungswerber »die Möglichkeit eröffnet […], die "einkommensstärksten" Monate aus den letzten sechs Jahren vor Antragstellung für die Ermittlung des durchschnittlichen Einkommens geltend zu machen«; und: »dass nunmehr auch in Bezug auf die
   dreijährige Durchschnittsberechnung der heranzuziehenden Richtsätze der Antragszeitpunkt ausschlaggebend
-  ist“. Das trägt Annahme 1 und `besserer_monat_nie_schlechter`; für die Richtsätze siehe Annahme 2.
-* **Zwei kumulative Voraussetzungen** (VwGH Ra 2019/01/0085, 4. 4. 2019, ECLI:AT:VWGH:2019:RA2019010085.L04,
-  seither ständig): „Die Voraussetzungen der Lebensführung ohne Inanspruchnahme von Sozialhilfeleistungen
+  ist«. Das trägt Annahme 1 und `besserer_monat_nie_schlechter`; für die Richtsätze siehe Annahme 2.
+* **Zwei kumulative Voraussetzungen** (VwGH Ra 2019/01/0085, 4. 4. 2019, ECLI:AT:VWGH:2019:RA2019010085.L04, seither ständig): »Die Voraussetzungen der Lebensführung ohne Inanspruchnahme von Sozialhilfeleistungen
   einerseits und die den Ausgleichszulagenrichtsätzen entsprechende durchschnittliche Höhe der Einkünfte
-  andererseits müssen demnach kumulativ vorliegen.“ Ebenso VwGH Ra 2021/01/0261, 14. 2. 2024
-  (ECLI:AT:VWGH:2024:RA2021010261.L04): „Es reicht allein ein über dem Durchschnitt der
+  andererseits müssen demnach kumulativ vorliegen.« Ebenso VwGH Ra 2021/01/0261, 14. 2. 2024
+  (ECLI:AT:VWGH:2024:RA2021010261.L04): »Es reicht allein ein über dem Durchschnitt der
   Ausgleichszulagenrichtsätze der letzten drei Jahre liegendes Einkommen des Antragstellers für das
-  Vorliegen der Verleihungsvoraussetzung des § 10 Abs. 1 Z 7 iVm Abs. 5 StbG 1985 nicht aus“. Das Modell
+  Vorliegen der Verleihungsvoraussetzung des § 10 Abs. 1 Z 7 iVm Abs. 5 StbG 1985 nicht aus«. Das Modell
   verlangt beides (`pruefen`, `gesichert_nur_wenn_beide_lesarten`).
 * **Sozialhilfe in wirtschaftlicher Betrachtungsweise** (VwGH Ro 2020/01/0003, 18. 10. 2022,
-  ECLI:AT:VWGH:2022:RO2020010003.J06): Sozialhilfe, die aus der verspäteten Meldung einer Erwerbstätigkeit
-  folgt und zurückgefordert wird, ist „ungeachtet einer späteren Rückzahlung als Inanspruchnahme von
-  Sozialhilfeleistungen anzusehen“. Das bestimmt, wie der Eingabewert `ohneSozialhilfe` zu belegen ist.
-* **Haushaltsrichtsatz** (VwGH Ra 2019/01/0138, 31. 5. 2021, ECLI:AT:VWGH:2021:RA2019010138.L03): „Es
+  ECLI:AT:VWGH:2022:RO2020010003.J06): Sozialhilfe, die aus der verspäteten Meldung einer Erwerbstätigkeit folgt und zurückgefordert wird, ist »ungeachtet einer späteren Rückzahlung als Inanspruchnahme von
+  Sozialhilfeleistungen anzusehen«. Das bestimmt, wie der Eingabewert `ohneSozialhilfe` zu belegen ist.
+* **Haushaltsrichtsatz** (VwGH Ra 2019/01/0138, 31. 5. 2021, ECLI:AT:VWGH:2021:RA2019010138.L03): »Es
   entspricht dem Gesetz, bei einem gemeinsamen Haushalt unter Berücksichtigung der zu versorgenden
   Personen zu prüfen, ob das Haushaltseinkommen den "Haushaltsrichtsatz" nach § 293 Abs. 1 ASVG
-  erreicht“. Das Modell rechnet mit dem Richtsatz für Alleinstehende (Annahme 4); andere Haushalte sind
+  erreicht«. Das Modell rechnet mit dem Richtsatz für Alleinstehende (Annahme 4); andere Haushalte sind
   andere Werte des Parameters `Richtsaetze`.
 * **„Durchgehend“ in den Rechtssätzen zum Sozialhilfebezug** (VwGH Ra 2017/01/0013, 6. 11. 2018,
   ECLI:AT:VWGH:2018:RA2017010013.L04; gleichlautend Ro 2020/01/0003, ECLI:AT:VWGH:2022:RO2020010003.J02, und
-  Ra 2019/01/0085, ECLI:AT:VWGH:2019:RA2019010085.L03): „Ein vorübergehender Sozialhilfebezug in der nicht
+  Ra 2019/01/0085, ECLI:AT:VWGH:2019:RA2019010085.L03): »Ein vorübergehender Sozialhilfebezug in der nicht
   geltend gemachten Zeit der letzten sechs Jahre steht der Erfüllung der Voraussetzung des hinreichend
   gesicherten Lebensunterhalts gemäß § 10 Abs. 1 Z 7 StbG 1985 nicht entgegen (vgl. VwGH 20.6.2017, Ra
   2017/01/0127, Rn. 9, sowie RV 2303 BglNr 24. GP, 8). Vielmehr ist der Lebensunterhalt des Fremden dann
   gemäß § 10 Abs. 5 StbG hinreichend gesichert, wenn in der geltend gemachten Zeit der letzten sechs Jahre
   vor Antragstellung sein Einkommen durchgehend dem Durchschnitt der Richtsätze des § 293 ASVG der letzten
   drei Jahre vor Antragstellung erreicht hat, ohne dass dabei Sozialhilfeleistungen der
-  Gebietskörperschaften in Anspruch genommen wurden.“ Der Rechtssatz steht gleichlautend in mehreren
+  Gebietskörperschaften in Anspruch genommen wurden.« Der Rechtssatz steht gleichlautend in mehreren
   Entscheidungen von 2018 bis 2022, die selbst auf die Novelle BGBl. I Nr. 136/2013 und ihre Materialien
   verweisen; er ist also kein Überbleibsel der früheren Rechtslage. Dass er dem Zusammenhang nach nur regelt,
   in welchem Zeitraum keine Sozialhilfe bezogen sein darf, ist eine **Lesart** des Moduls (siehe Spannungen).
@@ -122,36 +116,31 @@ gelesen die neuesten 20 sowie die Treffer zu den Suchworten „292“, „Richts
   Einkommens der Durchschnitt der letzten drei Jahre zum Entscheidungszeitpunkt heranzuziehen“ (VwGH
   2010/01/0057, 19. 10. 2011, ECLI:AT:VWGH:2011:2010010057.X01). Eine Entscheidung nach 2013, die trotz
   erreichten Durchschnitts auf einzelne Monate abstellt, fand sich unter den Rechtssätzen nicht (Suchwort
-  „durchgehend“: sieben Treffer mit derselben Formel). Für die Rechnung mit dem Durchschnitt sprechen zwei Belege, beide eher schwach (der erste ist mehrdeutig und stammt aus derselben Entscheidung wie „durchgehend“, der zweite ist eine Instanzentscheidung): (1) Dieselbe VwGH-Entscheidung Ra 2019/01/0085
-  (Beschluss vom 4. 4. 2019, ECLI:AT:VWGH:2019:RA2019010085.L04, siehe oben) nennt in seinem Rechtssatz zu den kumulativen Voraussetzungen
-  „die den Ausgleichszulagenrichtsätzen entsprechende durchschnittliche Höhe der Einkünfte“, also in derselben Entscheidung, aus
+  ‚durchgehend‘: sieben Treffer mit derselben Formel). Für die Rechnung mit dem Durchschnitt sprechen zwei Belege, beide eher schwach (der erste ist mehrdeutig und stammt aus derselben Entscheidung wie „durchgehend“, der zweite ist eine Instanzentscheidung): (1) Dieselbe VwGH-Entscheidung Ra 2019/01/0085
+  (Beschluss vom 4. 4. 2019, ECLI:AT:VWGH:2019:RA2019010085.L04, siehe oben) nennt in seinem Rechtssatz zu den kumulativen Voraussetzungen »die den Ausgleichszulagenrichtsätzen entsprechende durchschnittliche Höhe der Einkünfte«, also in derselben Entscheidung, aus
   der auch der „durchgehend“-Rechtssatz (L03) stammt. (2) LVwG Wien VGW-152/022/13561/2020, 12. 4. 2021
   (ECLI:AT:LVWGWI:2021:VGW.152.022.13561.2020; kein Höchstgericht; die Revision wurde für nicht zulässig erklärt), das sich für die
   beiden kumulativen Voraussetzungen auf VwGH 12. 12. 2019, Ro 2019/01/0010 beruft, rechnet mit einer Summe: »Bringt man die
   Aufwendungen in Abzug zu den Einkünften, verblieben dem Beschwerdeführer im geltend gemachten Zeitraum EUR 34.956,76 zur
   Bestreitung des Lebensunterhaltes. Gemäß § 10 Abs. 5 zweiter Satz ist diesem Betrag die Summe der Richtsätze gemäß § 293 ASVG jener
   36 Monate gegenüberzustellen« und »Die Summe der dem Beschwerdeführer in den maßgeblichen Monaten zur Verfügung stehenden
-  Einkünfte übersteigt also die Summe der maßgeblichen Richtsätze.« Ein Summenvergleich über 36 Monate ist ein Durchschnittsvergleich;
-  die Entscheidung prüft nicht, ob jeder einzelne Monat den Richtsatz erreicht. Gegenprobe am 12. 12. 2026: `ris.py judikatur
-  "StbG 1985 §10 Abs5" --suchworte "einzelnen Monaten" --gericht Vwgh` und mit »einzelnen Monaten unterschritten«: je 0 Treffer
-  (eine Negativsuche über Suchworte; sie beweist nicht, dass es keine solche Entscheidung gibt). Gefunden ist keine
-  VwGH-Entscheidung, die bei erreichtem Durchschnitt auf einzelne Monate abstellt. Das Modell folgt dem Wortlaut und Ra 2017/01/0127 („durchschnittlichen
-  Einkommens“); die strengere **Lesart** „jeder Monat“ (nicht der Wortlaut eines Rechtssatzes) ist zum
+  Einkünfte übersteigt also die Summe der maßgeblichen Richtsätze.« Ein Summenvergleich über 36 Monate ist ein Durchschnittsvergleich; die Entscheidung prüft nicht, ob jeder einzelne Monat den Richtsatz erreicht. Gegenprobe am 12. 12. 2026: `ris.py judikatur "StbG 1985 §10 Abs5" --suchworte "einzelnen Monaten" --gericht Vwgh` und mit ‚einzelnen Monaten unterschritten‘: je 0 Treffer (eine Negativsuche über Suchworte; sie beweist nicht, dass es keine solche Entscheidung gibt). Gefunden ist keine VwGH-Entscheidung, die bei erreichtem Durchschnitt auf einzelne Monate abstellt. Das Modell folgt dem Wortlaut und Ra 2017/01/0127 (»durchschnittlichen
+  Einkommens«); die strengere **Lesart** „jeder Monat“ (nicht der Wortlaut eines Rechtssatzes) ist zum
   Vergleich `jederMonatErreicht` (`jeder_monat_dann_durchschnitt`, `durchschnitt_ohne_jeden_monat`).
 * **Unterhalt im gemeinsamen Haushalt** (VwGH 2006/01/0888, X02, wie oben): „ist bei einem gemeinsamen
   Haushalt von Unterhaltsberechtigtem und Unterhaltsverpflichtetem unter Berücksichtigung der zu
   versorgenden Personen zu prüfen, ob das Haushaltseinkommen den "Haushaltsrichtsatz" nach § 293 Abs. 1
   ASVG erreicht“. `anrechenbarerUnterhalt` (Satz 5) gilt daher nur für Unterhalt von einem Verpflichteten
   außerhalb des gemeinsamen Haushalts (Annahme 6).
-* **Vermögen zählt nicht** (VwGH Ro 2017/01/0003, 30. 4. 2018, ECLI:AT:VWGH:2018:RO2017010003.J03): „da der
-  Gesetzgeber selbst hier ausschließlich auf Einkommensquellen wiederkehrender Natur abstellt“; ebenso Ra
-  2019/01/0004, ECLI:AT:VWGH:2019:RA2019010004.L06 („bestehendes Vermögen an sich bei der Berechnung
-  regelmäßiger eigener Einkünfte nach § 10 Abs. 5 StbG außer Betracht zu bleiben hat“). Im Modell gibt es
+* **Vermögen zählt nicht** (VwGH Ro 2017/01/0003, 30. 4. 2018, ECLI:AT:VWGH:2018:RO2017010003.J03): »da der
+  Gesetzgeber selbst hier ausschließlich auf Einkommensquellen wiederkehrender Natur abstellt«; ebenso Ra
+  2019/01/0004, ECLI:AT:VWGH:2019:RA2019010004.L06 (»bestehendes Vermögen an sich bei der Berechnung
+  regelmäßiger eigener Einkünfte nach § 10 Abs. 5 StbG außer Betracht zu bleiben hat«). Im Modell gibt es
   nur Einkünfte.
-* **Abs 1b eng** (VwGH Ra 2025/01/0149, 14. 7. 2026, ECLI:AT:VWGH:2026:RA2025010149.L03): „Allein eine auf
+* **Abs 1b eng** (VwGH Ra 2025/01/0149, 14. 7. 2026, ECLI:AT:VWGH:2026:RA2025010149.L03): »Allein eine auf
   Grund des Alters bedingte eingeschränkte Erwerbsfähigkeit des Verleihungswerbers stellt ebenso wie das
   Erreichen des Pensionsalters keinen mit der in § 10 Abs. 1b StbG 1985 angeführten Behinderung oder
-  dauerhaft schwerwiegenden Krankheit in seiner Bedeutung vergleichbaren Grund […] dar“. Die Wertung
+  dauerhaft schwerwiegenden Krankheit in seiner Bedeutung vergleichbaren Grund […] dar«. Die Wertung
   bleibt Eingabe von `pruefen` (Typ `Grundlagen.Wertung.Wertung`).
 
 ## Befunde

@@ -14,10 +14,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VfGH (abgefragt: `ris.py judikatur "StGG Art3" --gericht Vfgh --text`, 16 Treffer, die unten zitierten Rechtssätze im Volltext gelesen):
 
-* **VfGH B70/94** (10. 10. 1995, ECLI:AT:VFGH:1995:B70.1994): „Zu den „öffentlichen Ämtern“ iSd Art3 Abs2 StGG zählen nicht allein jene, die bei Bund, Ländern und Gemeinden
-  eingerichet sind, sondern auch solche, die bei sonstigen öffentlichrechtlichen Rechtsträgern, insbesondere Körperschaften (und Anstalten) des öffentlichen Rechtes, bestehen (siehe VfSlg 7548/1975).
-  Für ein „öffentliches Amt“ iSd Art3 StGG ist auch die damit verbundene Besorgung hoheitlicher Aufgaben kennzeichnend.“ Und: „Durch diese Verfassungsnorm ist dem einfachen Gesetzgeber die Einräumung (auch)
-  des passiven Wahlrechtes für die Wahl des Zentralausschusses der Österreichischen Hochschülerschaft an ordentliche Hörer, die die österreichische Staatsbürgerschaft nicht besitzen, verwehrt.“
+* **VfGH B70/94** (10. 10. 1995, ECLI:AT:VFGH:1995:B70.1994): »Zu den „öffentlichen Ämtern“ iSd Art3 Abs2 StGG zählen nicht allein jene, die bei Bund, Ländern und Gemeinden eingerichet sind, sondern auch solche, die bei sonstigen öffentlichrechtlichen Rechtsträgern, insbesondere Körperschaften (und Anstalten) des öffentlichen Rechtes, bestehen (siehe VfSlg 7548/1975). Für ein „öffentliches Amt“ iSd Art3 StGG ist auch die damit verbundene Besorgung hoheitlicher Aufgaben kennzeichnend.« Und: »Durch diese Verfassungsnorm ist dem einfachen Gesetzgeber die Einräumung (auch)
+  des passiven Wahlrechtes für die Wahl des Zentralausschusses der Österreichischen Hochschülerschaft an ordentliche Hörer, die die österreichische Staatsbürgerschaft nicht besitzen, verwehrt.«
   Das trägt den Amtsbegriff (`Sachverhalt.oeffentlichesAmt`, eine Wertung) und die Auslegung des Satzes 2 (`Ergebnis.staatsbuergerschaftVorausgesetzt`) **für den entschiedenen Fall**: Der Rechtssatz betrifft das
   passive Wahlrecht für das Organ einer Körperschaft öffentlichen Rechts (Zentralausschuss der Hochschülerschaft). Dass der einfache Gesetzgeber Nicht-Staatsbürgern den Eintritt in **jedes** öffentliche Amt
   nicht einräumen darf, ist die **Verallgemeinerung** (Lesart) des Modells. Dass die Entscheidung von 1995 noch die heutige Lesart trägt, ist nicht nachgeprüft.
@@ -25,7 +23,7 @@ VfGH (abgefragt: `ris.py judikatur "StGG Art3" --gericht Vfgh --text`, 16 Treffe
   in denen einer Person die Bewerbung um ein öffentliches Amt verweigert wird.“ Das trägt `Sachverhalt.bewerbungVerweigert`.
 * **VfGH G181/02** (29. 11. 2002): „Eine Verletzung des in Art3 StGG verankerten verfassungsgesetzlich gewährleisteten Rechts auf Bewerbung um ein öffentliches Amt ist auszuschließen, weil diese Verfassungsnorm keinen
   Rechtsanspruch auf Bestellung zum Fleischuntersuchungstierarzt gewährt.“ Das trägt: Art 3 gibt das Recht auf Bewerbung, keinen Anspruch auf Bestellung (`kein_anspruch_auf_bestellung`).
-* **VfGH B803/2013** (12. 3. 2014, ECLI:AT:VFGH:2014:B803.2013), zu Art 3 StGG: „… der auch für die Auslegung des Art3 StGG heranzuziehende Art7 Abs2 B-VG“ (siehe `BVG/Gleichstellung.lean`); der Satz ist bedingt formuliert („die Anwendbarkeit des Art3 StGG vorausgesetzt“), der Rechtssatz stellt die Anwendbarkeit nicht fest.
+* **VfGH B803/2013** (12. 3. 2014, ECLI:AT:VFGH:2014:B803.2013), zu Art 3 StGG: »… der auch für die Auslegung des Art3 StGG heranzuziehende Art7 Abs2 B-VG« (siehe `BVG/Gleichstellung.lean`); der Satz ist bedingt formuliert (»die Anwendbarkeit des Art3 StGG vorausgesetzt«), der Rechtssatz stellt die Anwendbarkeit nicht fest.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 

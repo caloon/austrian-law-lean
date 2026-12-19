@@ -41,8 +41,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KFG 1967 §103 Abs1" --gericht Vwgh --text` (366 Treffer, die zehn
 neuesten Rechtssätze gelesen). Wortlaut der Rechtssätze:
-* VwGH Ra 2026/02/0033 (17. März 2026, `ECLI:AT:VWGH:2026:RA2026020033.L01`, Stammrechtssatz): „Die
-  Übertretung des § 103 Abs 1 Z 1 KFG stellt ein Ungehorsamsdelikt iSd §5 Abs 1 VStG dar“.
+* VwGH Ra 2026/02/0033 (17. März 2026, `ECLI:AT:VWGH:2026:RA2026020033.L01`, Stammrechtssatz): »Die
+  Übertretung des § 103 Abs 1 Z 1 KFG stellt ein Ungehorsamsdelikt iSd §5 Abs 1 VStG dar«.
 * Ebenda `.L02`: „Der Zulassungsbesitzer hat durch Einrichtung eines wirksamen Kontrollsystems für die
   Einhaltung der entsprechenden Vorschrift etwa auch außerhalb des Betriebsgeländes zu sorgen.
   Anweisungen an die Lenker können den Zulassungsbesitzer für sich alleine nicht von seiner
@@ -67,7 +67,7 @@ neuesten Rechtssätze gelesen). Wortlaut der Rechtssätze:
   1967, also eine solche des Zulassungsbesitzers, [ist] nicht der Standort des Fahrzeuges, sondern der
   Ort des ‚Lenkens‘ als Tatort anzusehen“ (nicht modelliert).
 * VwGH Ra 2025/02/0190 (12. November 2025, `.L01`): Die Verantwortung des Zulassungsbesitzers für den
-  Zustand des Fahrzeuges „bleibt […] auch über den Zeitraum der Vermietung des Fahrzeuges aufrecht“
+  Zustand des Fahrzeuges »bleibt […] auch über den Zeitraum der Vermietung des Fahrzeuges aufrecht«
   (wegen § 103a Abs 1 Z 2 KFG, nicht modelliert).
 
 ## Befunde

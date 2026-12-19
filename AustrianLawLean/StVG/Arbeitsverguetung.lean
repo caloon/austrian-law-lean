@@ -40,11 +40,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "StVG §52"` und `ris.py judikatur "StVG §32"` (Justiz). Keine Entscheidung legt die Berechnung der Höhe nach § 52 oder des Kostenbeitrags nach § 32 Abs 2 aus; die gefundenen
 Rechtssätze betreffen Nebenfragen und sind nicht modelliert.
-* **RS0112952 (OGH 1Ob330/99g, 14.1.2000, zu §§ 52, 53 StVG):** „Ein Strafgefangener hat auf der Rechtsgrundlage des besonderen öffentlich-rechtlichen Gewaltverhältnisses zwischen ihm und dem Bund keine
-  Sonderzahlungsansprüche, die für ein privat- oder öffentlich-rechtliches Dienstverhältnis typisch sind.“
-* **RS0087545 (OGH 13Os24/74, 14.3.1974, zu § 32 StVG in der damaligen Fassung):** „Ein Vollzugskostenbeitrag darf nur für solche Zeiträume festgesetzt werden, bezüglich welcher der Republik Österreich auf Grund
+* **RS0112952 (OGH 1Ob330/99g, 14.1.2000, zu §§ 52, 53 StVG):** »Ein Strafgefangener hat auf der Rechtsgrundlage des besonderen öffentlich-rechtlichen Gewaltverhältnisses zwischen ihm und dem Bund keine
+  Sonderzahlungsansprüche, die für ein privat- oder öffentlich-rechtliches Dienstverhältnis typisch sind.«
+* **RS0087545 (OGH 13Os24/74, 14.3.1974, zu § 32 StVG in der damaligen Fassung):** »Ein Vollzugskostenbeitrag darf nur für solche Zeiträume festgesetzt werden, bezüglich welcher der Republik Österreich auf Grund
   gerechtfertigter Anhaltung eines Strafgefangenen in einem Gefangenenhaus tatsächlich Vollzugskosten entstanden sind (daher nicht für die Zeit der Anhaltung in deutscher Auslieferungshaft und auch nicht für eine
-  Zeit, die der Verurteilte infolge unrichtiger Nichteinrechnung einer Hausarreststrafe zu lange in Strafhaft angehalten wurde).“ Die Entscheidung stammt aus der Zeit vor der heutigen Absatzzählung des § 32; ob
+  Zeit, die der Verurteilte infolge unrichtiger Nichteinrechnung einer Hausarreststrafe zu lange in Strafhaft angehalten wurde).« Die Entscheidung stammt aus der Zeit vor der heutigen Absatzzählung des § 32; ob
   sie unverändert gilt, ist nicht geprüft.
 
 ## Befunde

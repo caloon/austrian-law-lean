@@ -44,10 +44,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GelVerkG 1996 §4" --gericht Vwgh --text` (4 Treffer, alle gelesen).
-* **VwGH Ra 2016/04/0002 (ECLI:AT:VWGH:2017:RA2016040002.L02):** „Nach § 4 Abs. 1 GelverkG 1996 ist eine Konzession für eine bestimmte Zahl von Fahrzeugen zu erteilen.
-  Eine - von der Anzahl an Fahrzeugen losgelöste - Konzession dem Grunde nach sieht das GelverkG 1996 nicht vor.“ Gleich **VwGH Ra 2022/03/0201**
-  (ECLI:AT:VWGH:2022:RA2022030201.L01): „Eine - von der Anzahl an Fahrzeugen losgelöste - Konzession dem Grunde nach sieht das GelverkG 1996 nicht vor
-  (vgl. VwGH 1.2.2017, Ra 2016/04/0002, Rn. 35).“ Das Modell hat deshalb keine Konzession ohne Fahrzeugzahl (`Konzession.umfang`).
+* **VwGH Ra 2016/04/0002 (ECLI:AT:VWGH:2017:RA2016040002.L02):** »Nach § 4 Abs. 1 GelverkG 1996 ist eine Konzession für eine bestimmte Zahl von Fahrzeugen zu erteilen.
+  Eine - von der Anzahl an Fahrzeugen losgelöste - Konzession dem Grunde nach sieht das GelverkG 1996 nicht vor.« Gleich **VwGH Ra 2022/03/0201**
+  (ECLI:AT:VWGH:2022:RA2022030201.L01): »Eine - von der Anzahl an Fahrzeugen losgelöste - Konzession dem Grunde nach sieht das GelverkG 1996 nicht vor
+  (vgl. VwGH 1.2.2017, Ra 2016/04/0002, Rn. 35).« Das Modell hat deshalb keine Konzession ohne Fahrzeugzahl (`Konzession.umfang`).
 
 ## Annahmen (Lesart)
 

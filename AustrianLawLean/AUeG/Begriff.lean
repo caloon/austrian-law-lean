@@ -28,10 +28,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "AÜG §4" --gericht Justiz` am 4. Dezember 2026.
-* **RS0129695** (OGH, `ECLI:AT:OGH0002:2014:RS0129695`): „Der Gesetzgeber stellt mit der Verwendung
+* **RS0129695** (OGH, `ECLI:AT:OGH0002:2014:RS0129695`): »Der Gesetzgeber stellt mit der Verwendung
   des Wortes ‚oder‘ klar, dass der wahre wirtschaftliche Gehalt schon dann der einer
   Arbeitskräfteüberlassung ist, wenn auch nur eines der demonstrativ aufgezählten
-  Tatbestandselemente zutrifft.“ Das ist die Grundlage von `ein_kriterium_genuegt`.
+  Tatbestandselemente zutrifft.« Das ist die Grundlage von `ein_kriterium_genuegt`.
 
 ## Befunde
 

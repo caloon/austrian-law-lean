@@ -76,7 +76,7 @@ Widerrufsgrund in § 200 Abs 1 Z 3 (`NOR40192997`) nicht. Dass Z 3 deshalb als G
 G247/2021 kommt Z 3 nur in der Äußerung der Bundesregierung vor: Der VfGH habe in VfSlg 19.942/2014 (Rz 30 ff) einen
 untrennbaren Zusammenhang zwischen § 191 Abs 2 erster Satz idF BGBl I Nr 15/2013 „und den §§193, 197 und 200 Abs1 Z3 ABGB
 ausdrücklich verneint“. Eine Entscheidung zur Anwendung der Z 3 auf Lebensgefährten fehlt (OGH-Volltextsuche ab 6. 12. 2021
-zu „Lebensgefährten“, „Wahlkind“, „Annahme an Kindes statt“, „G 247/2021“; VfGH-Volltext „200 Abs 1 Z 3“: keine Treffer).
+zu ‚Lebensgefährten‘, ‚Wahlkind‘, „Annahme an Kindes statt“, ‚G 247/2021‘; VfGH-Volltext „200 Abs 1 Z 3“: keine Treffer).
 
 Abgefragt wurde beim OGH (Justiz) zu `ABGB §193` bis `§195` und `§199`; zu §§ 200 bis 203 keine eigene
 Abfrage, weil die Bestimmungen die Wirkungen der Annahme nur beenden und im Modul nichts über den Wortlaut

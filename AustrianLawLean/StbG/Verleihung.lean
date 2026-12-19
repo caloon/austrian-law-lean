@@ -91,31 +91,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "StbG §10"` und `"StbG §15"`, Gericht `Vwgh`.
-* **VwGH Ro 2025/01/0003** (ECLI:AT:VWGH:2026:RO2025010003.J01, Stammrechtssatz Ra 2017/01/0121, StbG
-  § 10 Abs 1 Z 1, § 11a Abs 1, 4 Z 1 und 6), im Wortlaut: „nach dem Wortlaut dieser Bestimmungen
+* **VwGH Ro 2025/01/0003** (ECLI:AT:VWGH:2026:RO2025010003.J01, Stammrechtssatz Ra 2017/01/0121, StbG § 10 Abs 1 Z 1, § 11a Abs 1, 4 Z 1 und 6), im Wortlaut: »nach dem Wortlaut dieser Bestimmungen
   („rechtmäßig und ununterbrochen“) Verleihungsvoraussetzung der durchgehende legale Aufenthalt des
   Verleihungswerbers im Bundesgebiet in der erforderlichen Mindestdauer, zurückgerechnet vom
-  Zeitpunkt der Entscheidung der Staatsbürgerschaftsbehörde“. Das Modell rechnet deshalb die
+  Zeitpunkt der Entscheidung der Staatsbürgerschaftsbehörde«. Das Modell rechnet deshalb die
   Aufenthaltsdauer vom Entscheidungszeitpunkt zurück (der Aufrufer liefert die Monate).
-* **VwGH Ro 2025/01/0003** (ECLI:AT:VWGH:2026:RO2025010003.J02, Stammrechtssatz Ra 2023/01/0356 RS 2,
-  StbG § 15 Abs 1 Z 3), im Wortlaut: „Aus § 15 Abs. 1 Z 3 StbG 1985 ergibt sich, dass eine
-  tatsächliche Anwesenheit des Fremden im Bundesgebiet von mindestens vier Fünftel des jeweils
-  gesetzlich geforderten Zeitraumes erforderlich ist“ und „Der Gesetzgeber hat eine Differenzierung
-  nach Motiv oder Zweck des Auslandsaufenthaltes nicht vorgenommen“. Das Modell zählt jede
+* **VwGH Ro 2025/01/0003** (ECLI:AT:VWGH:2026:RO2025010003.J02, Stammrechtssatz Ra 2023/01/0356 RS 2, StbG § 15 Abs 1 Z 3), im Wortlaut: »Aus § 15 Abs. 1 Z 3 StbG 1985 ergibt sich, dass eine tatsächliche Anwesenheit des Fremden im Bundesgebiet von mindestens vier Fünftel des jeweils gesetzlich geforderten Zeitraumes erforderlich ist« und »Der Gesetzgeber hat eine Differenzierung
+  nach Motiv oder Zweck des Auslandsaufenthaltes nicht vorgenommen«. Das Modell zählt jede
   Auslandszeit gleich (Theorem `anwesenheit_mindestens_vier_fuenftel`).
-* **VwGH Ro 2025/01/0003** (ECLI:AT:VWGH:2026:RO2025010003.J08, StbG § 10 Abs 1 Z 1 und § 11a): Die
-  Mindestdauer sei eine „zentrale Grundvoraussetzung“, die „Wartefrist“ verfolge „den Zweck [...],
-  einem Fremden die Integration in Österreich zu ermöglichen und diese sicherzustellen“ (nur zur
+* **VwGH Ro 2025/01/0003** (ECLI:AT:VWGH:2026:RO2025010003.J08, StbG § 10 Abs 1 Z 1 und § 11a): Die Mindestdauer sei eine »zentrale Grundvoraussetzung«, die „Wartefrist“ verfolge »den Zweck [...],
+  einem Fremden die Integration in Österreich zu ermöglichen und diese sicherzustellen« (nur zur
   Einordnung, nicht modelliert).
-* **VwGH Ra 2025/01/0294** (27. Oktober 2026, ECLI:AT:VWGH:2026:RA2025010294.L02, Stammrechtssatz Ra 2024/01/0257,
-  § 10 Abs 1 Z 6), im Wortlaut: „Bei der Prüfung des Verleihungshindernisses nach § 10 Abs. 1 Z 6 StbG ist eine
+* **VwGH Ra 2025/01/0294** (27. Oktober 2026, ECLI:AT:VWGH:2026:RA2025010294.L02, Stammrechtssatz Ra 2024/01/0257, § 10 Abs 1 Z 6), im Wortlaut: »Bei der Prüfung des Verleihungshindernisses nach § 10 Abs. 1 Z 6 StbG ist eine
   Prognose über das zukünftige Wohlverhalten des Verleihungswerbers zu treffen und auf dessen Gesamtverhalten
-  Bedacht zu nehmen.“ Das passt zum Modell: Z 6 ist die Gesamtbewertung (`Allgemein.bejahendEingestellt`, § 11), die der
+  Bedacht zu nehmen.« Das passt zum Modell: Z 6 ist die Gesamtbewertung (`Allgemein.bejahendEingestellt`, § 11), die der
   Aufrufer liefert; die Prognose selbst ist nicht modelliert.
-* **VwGH Ra 2025/01/0014** (5. November 2026, ECLI:AT:VWGH:2026:RA2025010014.L01 bis .L04, §§ 10, 16, 18),
-  L04: „Die Erstreckung der Verleihung stellt einen vom Verleihungsantrag, dem Hauptantrag, abhängigen
-  Erwerbstatbestand dar. Im Fall der Abweisung des Verleihungsantrags sind daher gleichzeitig auch die damit
-  verbundenen Erstreckungsanträge abzuweisen, weil sie nicht eigenständig bewilligt werden dürfen.“ Die
+* **VwGH Ra 2025/01/0014** (5. November 2026, ECLI:AT:VWGH:2026:RA2025010014.L01 bis .L04, §§ 10, 16, 18), L04 (`ECLI:AT:VWGH:2026:RA2025010014.L00`): »Die Erstreckung der Verleihung stellt indes einen vom Verleihungsantrag, dem Hauptantrag, abhängigen Erwerbstatbestand dar. Im Fall der Abweisung des Verleihungsantrags sind daher gleichzeitig auch die damit verbundenen Erstreckungsanträge abzuweisen, weil sie nicht eigenständig bewilligt werden dürfen« Die
   Erstreckung (§§ 16 bis 18) ist nicht modelliert; der Rechtssatz betrifft nur sie (und die getrennte Prüfung
   der Voraussetzungen je Person).
 

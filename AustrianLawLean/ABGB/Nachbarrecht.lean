@@ -57,17 +57,16 @@ Abgefragt (Review 6. 12. 2026): OGH zu § 364 Abs 2, § 364 Abs 2 Satz 2 und § 
 Eigentumsklage (§ 366) steht in `ABGB/Eigentum.lean`, die Eigentumsfreiheitsklage (§ 523) in
 `ABGB/Dienstbarkeiten.lean`. Rechtssätze, nur im Wortlaut verwendet:
 
-* RS0010587 (zuletzt 5Ob174/24k): „Das Untersagungsrecht besteht daher nur dann, wenn die auf den
+* RS0010587 (zuletzt 5Ob174/24k): »Das Untersagungsrecht besteht daher nur dann, wenn die auf den
   betroffenen Grund wirkenden Einflüsse einerseits das nach den örtlichen Verhältnissen gewöhnliche
   Maß übersteigen und zugleich die ortsübliche Benutzung dieser Liegenschaft wesentlich
-  beeinträchtigen.“ Im Modell: `ueberMassUndWesentlich`.
-* RS0010635 (zuletzt 2Ob40/26k): „Unmittelbare Einwirkungen sind solche, die durch eine
+  beeinträchtigen.« Im Modell: `ueberMassUndWesentlich`.
+* RS0010635 (zuletzt 2Ob40/26k): »Unmittelbare Einwirkungen sind solche, die durch eine
   Veranstaltung bewirkt werden, die für eine Einwirkung gerade in der Richtung auf das
-  Nachbargrundstück hin ursächlich ist“; dazu RS0115461: erdbautechnische Veränderungen mit
-  maßgeblicher Änderung der natürlichen Abflussverhältnisse seien „als unmittelbare Zuleitungen“ zu
+  Nachbargrundstück hin ursächlich ist«; dazu RS0115461: erdbautechnische Veränderungen mit maßgeblicher Änderung der natürlichen Abflussverhältnisse seien »als unmittelbare Zuleitungen« zu
   beurteilen. Das erklärt den Parameter `unmittelbareZuleitung`.
-* RS0010683 (ECLI:AT:OGH0002:1975:RS0010683): „Unmittelbare Zuleitung ist nach § 364 Abs 2 ABGB ohne
-  besonderen Titel auch bei behördlich genehmigten Anlagen unzulässig.“ Das bestätigt die Reihenfolge in
+* RS0010683 (ECLI:AT:OGH0002:1975:RS0010683): »Unmittelbare Zuleitung ist nach § 364 Abs 2 ABGB ohne
+  besonderen Titel auch bei behördlich genehmigten Anlagen unzulässig.« Das bestätigt die Reihenfolge in
   `anspruchBeiImmission`: Die unzulässige Zuleitung wird vor der genehmigten Anlage geprüft.
 
 ## Spannungen

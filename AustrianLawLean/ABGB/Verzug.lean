@@ -19,29 +19,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "ABGB §918" --gericht Justiz` (409 Treffer) und mit dem Suchwort „Nachfrist“ (41 Treffer, 20 gesichtet, Rechtssätze
 mit Text gelesen). Das Modul rechnet nur den Ablauf nach dem Wortlaut; die Rechtssätze bestimmen, wie der Ereignis „Nachfrist gesetzt“ zu lesen ist:
-* **OGH RS0018362** (`ECLI:AT:OGH0002:1955:RS0018362`): „Die Nachfrist kann immer nur eine von der Rücktrittserklärung an laufende
+* **OGH RS0018362** (`ECLI:AT:OGH0002:1955:RS0018362`): »Die Nachfrist kann immer nur eine von der Rücktrittserklärung an laufende
   angemessene Frist zur Nachholung der Leistung sein. Der Gläubiger muß in voraus erklären, daß er im Fall der Versäumung zurücktrete. Die
   Erklärung, daß er sich den Rücktritt vorbehalte, genügt nicht. Der Gläubiger, der daraufhin zurücktreten wollte, müßte zugleich eine
-  zweite Nachfrist gewähren.“ Im Modell gehört zur Nachfristsetzung die Androhung des Rücktritts (`Lage.androhung`, Wertung).
-* **OGH RS0018375** (`ECLI:AT:OGH0002:1985:RS0018375`): „Rücktrittserklärung und Nachfristsetzung müssen insofern eine Einheit bilden, als
+  zweite Nachfrist gewähren.« Im Modell gehört zur Nachfristsetzung die Androhung des Rücktritts (`Lage.androhung`, Wertung).
+* **OGH RS0018375** (`ECLI:AT:OGH0002:1985:RS0018375`): »Rücktrittserklärung und Nachfristsetzung müssen insofern eine Einheit bilden, als
   der Gläubiger dem säumigen Schuldner bei der Einräumung einer letzten Chance zur Vertragserfüllung auch die anderenfalls drohende
-  Vertragsauflösung anzeigen muss.“ Dieselbe Wertung `androhung`.
-* **OGH RS0018340** (`ECLI:AT:OGH0002:1949:RS0018340`): „Der Ausdruck "festsetzen" ist nicht wörtlich zu nehmen. Dem Gesetze ist Genüge getan,
-  wenn der nichtsäumige dem säumigen Vertragspartner eine angemessene Frist zur Nachholung seiner Leistung tatsächlich gewährt hat.“ Das Modell
+  Vertragsauflösung anzeigen muss.« Dieselbe Wertung `androhung`.
+* **OGH RS0018340** (`ECLI:AT:OGH0002:1949:RS0018340`): »Der Ausdruck "festsetzen" ist nicht wörtlich zu nehmen. Dem Gesetze ist Genüge getan,
+  wenn der nichtsäumige dem säumigen Vertragspartner eine angemessene Frist zur Nachholung seiner Leistung tatsächlich gewährt hat.« Das Modell
   kennt die Nachfrist deshalb als Ereignis mit Anfang und Ende (`Ereignisart.nachfristGesetzt`), nicht als Förmlichkeit.
 * **Zur Frage, ob eine vor dem Ende der Leistungszeit gesetzte Nachfrist zählt (#740): kein Rechtssatz gefunden.** Abgefragt (Justiz, Norm `ABGB §918`)
   mit den Suchworten »Nachfrist vor Fälligkeit«, »Nachfristsetzung Fälligkeit«, »Nachfrist Verzug Eintritt«, »Nachfristsetzung vorzeitig«,
   »Nachfrist verfrüht«, »Nachfrist noch nicht fällig«: kein Rechtssatz sagt, ob eine Nachfrist genügt, die vor dem Ende der Leistungszeit endet oder gesetzt wird.
-  Gelesen (Rechtssatz im Volltext) und nur als Hinweise auf die Lesart verwendet, nicht als Entscheidung der Frage: **RS0018385** („Bei der Beurteilung der
+  Gelesen (Rechtssatz im Volltext) und nur als Hinweise auf die Lesart verwendet, nicht als Entscheidung der Frage: **RS0018385** (»Bei der Beurteilung der
   Angemessenheit der Nachfrist kommt auch deren Verhältnis zur ursprünglichen Lieferzeit in Betracht. Die Nachfrist dient nur zur Beschleunigung und Vollendung der
-  bereits vorbereiteten Erfüllung, nicht aber zur Bewirkung einer noch gar nicht in Angriff genommenen Erfüllung.“) und **RS0018336** (sinngemäß: Befand sich der
+  bereits vorbereiteten Erfüllung, nicht aber zur Bewirkung einer noch gar nicht in Angriff genommenen Erfüllung.«) und **RS0018336** (sinngemäß: Befand sich der
   Beklagte zur Zeit der Klagszustellung im Verzug, steht ihm eine von diesem Zeitpunkt an zu berechnende angemessene Nachfrist offen; sie knüpft an den Verzug an,
   sagt aber nichts über eine Nachfrist vor dem Verzug). **RS0024465** betrifft nur den Rücktritt ohne Nachfrist, wenn der Schuldner schon vor der Fälligkeit zu
   erkennen gibt, dass er nicht erfüllen will oder kann; das ist die nicht modellierte Ausnahme (siehe unten), nicht die vorzeitige Nachfrist.
 * **Nicht übernommen** (siehe „Nicht modelliert“): OGH RS0018371 (Nachfristsetzung kann unterbleiben, „da sie sinnlos wäre“, wenn der Vertragspartner die Erfüllung
   ausdrücklich verweigert oder durch sein Verhalten vereitelt hat), RS0018428 (keine Nachfristsetzung, wenn der Schuldner zur Erfüllung auf die bedungene Weise nicht
-  bereit ist), RS0018400 (keine Nachfristsetzung, wenn der Beklagte offensichtlich nicht in der Lage war, die Erfüllung nachzuholen) und RS0018395 („Rücktritt ohne Nachfrist
-  erlangt erst nach Ablauf einer angemessenen Frist Wirksamkeit“).
+  bereit ist), RS0018400 (keine Nachfristsetzung, wenn der Beklagte offensichtlich nicht in der Lage war, die Erfüllung nachzuholen) und RS0018395 (»Rücktritt ohne Nachfrist
+  erlangt erst nach Ablauf einer angemessenen Frist Wirksamkeit«).
 
 ## Was modelliert ist
 

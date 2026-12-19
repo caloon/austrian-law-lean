@@ -32,19 +32,17 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Alle Zitate sind aus dem RIS gelesen (Abfragen `ris.py judikatur "StGG Art15"`, `"StGG Art16"`, `"StGG Art14"`, `"EMRK Art9"`, VfGH).
 
-* **Unterscheidung vorgegeben.** VfGH B905/2013 (7. 10. 2014, ECLI:AT:VFGH:2014:B905.2013): „Gegen die Differenzierung zwischen anerkannten und
+* **Unterscheidung vorgegeben.** VfGH B905/2013 (7. 10. 2014, ECLI:AT:VFGH:2014:B905.2013): »Gegen die Differenzierung zwischen anerkannten und
   nicht anerkannten Religionsgesellschaften bestehen grundsätzlich keine verfassungsrechtlichen Bedenken, diese ist vielmehr durch
-  Art15 StGG verfassungsgesetzlich vorgegeben“. Ebenso VfGH B1408/02 (3. 10. 2003, ECLI:AT:VFGH:2003:B1408.2002): „Die Unterscheidung zwischen
-  anerkannten und nicht anerkannten Kirchen oder Religionsgesellschaften ist durch Art15 StGG verfassungsrechtlich vorgegeben“.
-* **Anerkennungsvoraussetzung, Gleichbehandlung.** VfGH G58/10 ua (25. 9. 2010, ECLI:AT:VFGH:2010:G58.2010): Aufhebung der Wortfolge „als
-  Religionsgemeinschaft durch mindestens 20 Jahre, davon mindestens 10 Jahre“ in § 11 Abs 1 Z 1 des Bekenntnisgemeinschaftengesetzes wegen
-  „Verstoß der Regelung gegen das Recht nach Art9 iVm Art14 EMRK auf Nichtdiskriminierung im Bereich der Religionsausübung“.
-* **Behördliches Verhalten, das die Anerkennung hindert.** VfGH B714/83 (19. 6. 1986, ECLI:AT:VFGH:1986:B714.1983): „durch behördliches
+  Art15 StGG verfassungsgesetzlich vorgegeben«. Ebenso VfGH B1408/02 (3. 10. 2003, ECLI:AT:VFGH:2003:B1408.2002): »Die Unterscheidung zwischen
+  anerkannten und nicht anerkannten Kirchen oder Religionsgesellschaften ist durch Art15 StGG verfassungsrechtlich vorgegeben«.
+* **Anerkennungsvoraussetzung, Gleichbehandlung.** VfGH G58/10 ua (25. 9. 2010, ECLI:AT:VFGH:2010:G58.2010): Aufhebung der Wortfolge »als Religionsgemeinschaft durch mindestens 20 Jahre, davon mindestens 10 Jahre« in § 11 Abs 1 Z 1 des Bekenntnisgemeinschaftengesetzes wegen »Verstoß der Regelung gegen das Recht nach Art9 iVm Art14 EMRK auf Nichtdiskriminierung im Bereich der Religionsausübung«.
+* **Behördliches Verhalten, das die Anerkennung hindert.** VfGH B714/83 (19. 6. 1986, ECLI:AT:VFGH:1986:B714.1983): »durch behördliches
   Verhalten, das die Anerkennung einer Kirche oder Religionsgesellschaft für den staatlichen Bereich iS des Art15 StGG hindert, kein Eingriff in
-  die Glaubens- und Gewissensfreiheit nach Art14 StGG und in die Religionsfreiheit nach Art9 MRK“.
-* **Zugehörigkeit als innere Angelegenheit.** VfGH B1168/2012 (27. 11. 2013, ECLI:AT:VFGH:2013:B1168.2012): „Die Frage der Zugehörigkeit oder
+  die Glaubens- und Gewissensfreiheit nach Art14 StGG und in die Religionsfreiheit nach Art9 MRK«.
+* **Zugehörigkeit als innere Angelegenheit.** VfGH B1168/2012 (27. 11. 2013, ECLI:AT:VFGH:2013:B1168.2012): »Die Frage der Zugehörigkeit oder
   Nichtzugehörigkeit zu einer Kirche oder Religionsgesellschaft ist (jedenfalls auch) eine innere Angelegenheit der Kirche oder
-  Religionsgesellschaft iSd Art15 StGG“.
+  Religionsgesellschaft iSd Art15 StGG«.
 * **Art 63 StV St Germain ändert Art 15 und 16.** VfGH B72/50 (27. 9. 1950, ECLI:AT:VFGH:1950:B72.1950), siehe „Spannungen“.
 
 ## Spannungen

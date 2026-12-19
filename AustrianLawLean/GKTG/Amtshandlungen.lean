@@ -84,20 +84,17 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VfGH 7. 10. 2014, G 27/2014 ua** (VfSlg 19.903, `ECLI:AT:VFGH:2014:G27.2014`), Rechtssatz: „Mit §3
-  GerichtskommissionstarifG (GKTG) wird - entgegen der Ansicht der Bundesregierung - lediglich die Grundlage für die
-  Gebührenbemessung festgestellt, nicht aber eine Regelung darüber getroffen, wie der Gegenstand zu bewerten ist.“ Und:
-  „Entgegen der Ansicht des antragstellenden Gerichtes widerspricht das Anknüpfen an §167 Abs2 AußStrG bei Bestimmung der
-  Gerichtskommissionsgebühr nicht dem Gleichheitsgrundsatz“. Das Modell nimmt deshalb den Wert jeder Sache als Eingabe, für
+* **VfGH 7. 10. 2014, G 27/2014 ua** (VfSlg 19.903, `ECLI:AT:VFGH:2014:G27.2014`), Rechtssatz: »Mit §3 GerichtskommissionstarifG (GKTG) wird - entgegen der Ansicht der Bundesregierung - lediglich die Grundlage für die Gebührenbemessung festgestellt, nicht aber eine Regelung darüber getroffen, wie der Gegenstand zu bewerten ist.« Und: »Entgegen der Ansicht des antragstellenden Gerichtes widerspricht das Anknüpfen an §167 Abs2 AußStrG bei Bestimmung der
+  Gerichtskommissionsgebühr nicht dem Gleichheitsgrundsatz«. Das Modell nimmt deshalb den Wert jeder Sache als Eingabe, für
   Liegenschaften in der Regel den dreifachen Einheitswert (`liegenschaftswert`). Satz: `vfgh_einheitswert_beispiel`
   (**Anwendung**).
-* **OGH 9. 6. 1998, 1 Ob 25/98b** (RS0110031, `ECLI:AT:OGH0002:1998:RS0110031`): „Zu den am Verfahren unmittelbar
-  Beteiligten gehören auch Pflichtteilsberechtigte Erben.“ Im Entscheidungstext: »Dazu gehören auch Pflichtteilsberechtigte […] und somit zweifelsfrei auch Erben.« Satz: `pflichtteilsberechtigter_erbe_zahlt`.
-* **OGH 3. 6. 2025, 2 Ob 67/25d** (RS0135467, `ECLI:AT:OGH0002:2025:RS0135467`): „Der Anspruch des Erben nach § 24 Abs 2 GGG
+* **OGH 9. 6. 1998, 1 Ob 25/98b** (RS0110031, `ECLI:AT:OGH0002:1998:RS0110031`): »Zu den am Verfahren unmittelbar
+  Beteiligten gehören auch Pflichtteilsberechtigte Erben.« Im Entscheidungstext: »Dazu gehören auch Pflichtteilsberechtigte […] und somit zweifelsfrei auch Erben.« Satz: `pflichtteilsberechtigter_erbe_zahlt`.
+* **OGH 3. 6. 2025, 2 Ob 67/25d** (RS0135467, `ECLI:AT:OGH0002:2025:RS0135467`): »Der Anspruch des Erben nach § 24 Abs 2 GGG
   auf anteiligen Ersatz der von ihm entrichteten Gerichtsgebühren ist kein verfahrensrechtlicher Kostenersatzanspruch,
   sondern ein materiell-rechtlicher Regressanspruch, der im Klagsweg geltend zu machen ist. Aufgrund der identen
   Interessenlage ist diese Vorschrift im Wege der Analogie auch auf die vom Erben entrichteten Gerichtskommissionsgebühren
-  anzuwenden.“ Modelliert ist der Ersatzanspruch nach § 24 Abs 2 GGG in dieser **Analogie** des OGH: Ein Erbe, der die
+  anzuwenden.« Modelliert ist der Ersatzanspruch nach § 24 Abs 2 GGG in dieser **Analogie** des OGH: Ein Erbe, der die
   Gebühr zahlt, kann von jedem anderen den Teil verlangen, der „auf das ihnen zustehende Vermögen entfällt“ (`ersatz`,
   `ersatz_beispiel`). Dass der Teil im Verhältnis der Werte zu berechnen ist, ist eine **Lesart** des Modells. Der
   Rechtssatz spricht vom Erben als Zahler; für andere Zahler (etwa Antragsteller) ist die Analogie nicht entschieden.
@@ -108,17 +105,16 @@ Zitate:
   25/98b). Demgegenüber soll Vermächtnisnehmer nach dem Willen des Gesetzgebers keine Zahlungspflicht treffen (ErläutRV 316
   BlgNR 12. GP 7).« Das Modell lässt die Zahlungspflicht eines Vermächtnisnehmers gegenüber dem Gerichtskommissär offen
   (`Rolle.sonstige`).
-* **LG Klagenfurt 30. 3. 2012, 1 R 40/12w** (RKL0000125, `ECLI:AT:LG00729:2012:RKL0000125`; Landesgericht als
-  Rekursgericht, kein Höchstgericht): „Die Anwendung der sogenannten "Differenzmethode" zur Bestimmung der
+* **LG Klagenfurt 30. 3. 2012, 1 R 40/12w** (RKL0000125, `ECLI:AT:LG00729:2012:RKL0000125`; Landesgericht als Rekursgericht, kein Höchstgericht): »Die Anwendung der sogenannten "Differenzmethode" zur Bestimmung der
   Gerichtskommissionsgebühr für die Nachtragsabhandlung ist seit der Novellierung des § 12 Abs 1 GKTG durch BGBl I 111/2007
-  nicht mehr durch das Gesetz gedeckt.“ Satz: `differenzmethode_beide_richtungen`.
-* **LG Eisenstadt 21. 1. 2005, 13 R 7/05k** (RES0000064, `ECLI:AT:LG00309:2005:RES0000064`; Landesgericht): „Ist dem
+  nicht mehr durch das Gesetz gedeckt.« Satz: `differenzmethode_beide_richtungen`.
+* **LG Eisenstadt 21. 1. 2005, 13 R 7/05k** (RES0000064, `ECLI:AT:LG00309:2005:RES0000064`; Landesgericht): »Ist dem
   Gerichtskommissär vorzuwerfen, dass eine Liegenschaft in der ursprünglichen Verlassenschaftsabhandlung nicht einbezogen
-  wurde, dürfen dem Erben daraus keine Mehrkosten betreffend den Gebührenanspruch des Gerichtskommissärs entstehen.“ Nicht
+  wurde, dürfen dem Erben daraus keine Mehrkosten betreffend den Gebührenanspruch des Gerichtskommissärs entstehen.« Nicht
   modelliert (siehe unten); die Fragen zur Nachtragsabhandlung nehmen an, dass den Notar kein Verschulden trifft.
-* Abgefragt (OGD-Schnittstelle des RIS, 12. 12. 2026): Justiz, Normen GKTG § 3, § 5, § 6, § 19 und Suchwort „GKTG“
-  (12 Rechtssätze, alle gelesen). Zu § 5 und § 19 fand sich nichts; RES0000086 (LG Eisenstadt, § 6: „Die Gebühren des
-  Gerichtskommissärs fallen nicht unter § 64 Abs. 1 ZPO.“) betrifft die Verfahrenshilfe und ist nicht modelliert.
+* Abgefragt (OGD-Schnittstelle des RIS, 12. 12. 2026): Justiz, Normen GKTG § 3, § 5, § 6, § 19 und Suchwort ‚GKTG‘
+  (12 Rechtssätze, alle gelesen). Zu § 5 und § 19 fand sich nichts; RES0000086 (LG Eisenstadt, § 6: »Die Gebühren des
+  Gerichtskommissärs fallen nicht unter § 64 Abs. 1 ZPO.«) betrifft die Verfahrenshilfe und ist nicht modelliert.
   RSP0000055 und RSA0000039 (Landesgerichte 2006, Amtsbestätigung nach § 17) sind durch § 16 in der Fassung BGBl. I
   Nr. 87/2015 überholt, der die Amtsbestätigung ausdrücklich regelt. Nicht modelliert, weil sie Verfahren und Rechtskraft
   betreffen: RKL0000034 (LG Klagenfurt 2007, Rechtskraft des Gebührenbeschlusses), RS0038264 (OGH 1983, Bereicherungsanspruch

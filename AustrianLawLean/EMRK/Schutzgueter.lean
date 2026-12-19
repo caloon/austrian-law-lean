@@ -21,19 +21,14 @@ Modell trägt sie als `Wertung` mit der Voreinstellung `offen` ein (AGENTS.md 3.
 
 ## Rechtsprechung (Rechtssätze des VfGH, im Wortlaut)
 
-* **VfGH G16/2013 ua** (10. 12. 2013, ECLI:AT:VFGH:2013:G16.2013, Rechtssatz JFR_20131210_13G00016_01): „Gleichgeschlechtliche Beziehungen fallen nicht nur unter den Begriff des „Privatlebens“,
-  sondern, wenn die Personen in einer gleichgeschlechtlichen de facto-Partnerschaft in einem gemeinsamen Haushalt leben, auch unter den Schutz des „Familienlebens“ nach Art8 Abs1 EMRK“.
-  Und: „Der Wunsch, ein Kind zu haben und sich zu diesem Zweck natürlicher oder medizinisch unterstützter Methoden der Fortpflanzung zu bedienen, unterliegt nach herrschender Lehre und
-  Rechtsprechung als Teil des Privatlebens ebenso dem Schutzbereich des Art8 EMRK.“
-* **VfGH G230/2021** (30. 6. 2022, ECLI:AT:VFGH:2022:G230.2021, Rechtssatz JFR_20220630_21G00230_01): „Nach der Rsp des EGMR, der der VfGH gefolgt ist, fallen gleichgeschlechtliche Beziehungen,
+* **VfGH G16/2013 ua** (10. 12. 2013, ECLI:AT:VFGH:2013:G16.2013, Rechtssatz JFR_20131210_13G00016_01): »Gleichgeschlechtliche Beziehungen fallen nicht nur unter den Begriff des „Privatlebens“, sondern, wenn die Personen in einer gleichgeschlechtlichen de facto-Partnerschaft in einem gemeinsamen Haushalt leben, auch unter den Schutz des „Familienlebens“ nach Art8 Abs1 EMRK«. Und: »Der Wunsch, ein Kind zu haben und sich zu diesem Zweck natürlicher oder medizinisch unterstützter Methoden der Fortpflanzung zu bedienen, unterliegt nach herrschender Lehre und
+  Rechtsprechung als Teil des Privatlebens ebenso dem Schutzbereich des Art8 EMRK.«
+* **VfGH G230/2021** (30. 6. 2022, ECLI:AT:VFGH:2022:G230.2021, Rechtssatz JFR_20220630_21G00230_01): »Nach der Rsp des EGMR, der der VfGH gefolgt ist, fallen gleichgeschlechtliche Beziehungen,
   wenn die Personen in einer de facto-Partnerschaft in einem gemeinsamen Haushalt leben, unter den Schutz des „Familienlebens“ nach Art8 Abs1 EMRK. Kinder aus Beziehungen, die als „Familienleben“
-  unter dem Schutz von Art8 Abs1 EMRK stehen, sind auf Grund der Geburt und ab dieser Teil dieses Familienlebens.“
-* **VfGH B1405/10** (22. 9. 2011, ECLI:AT:VFGH:2011:B1405.2010, Rechtssatz JFR_09889078_10B01405_01, zwei verschiedengeschlechtliche Personen): „Lebensgemeinschaft der Beschwerdeführer im Schutzbereich des
-  Familienlebens gemäß Art8 EMRK“. Der Rechtssatz nennt den gemeinsamen Haushalt hier nicht ausdrücklich.
-* **VfGH G91/98; G116/98** (14. 10. 1999, ECLI:AT:VFGH:1999:G91.1998, Rechtssatz JFR_10008986_98G00091_01): „Es besteht kein Zweifel, daß der von Ehegatten oder Lebensgefährten gefaßte Entschluß, ein Kind
-  haben zu wollen und sich hiezu erforderlicher medizinischer Unterstützung zu bedienen, dem Schutzbereich des Art8 Abs1 EMRK unterliegt.“ Und: „Für die Qualifikation eines Lebensbereiches als zum
-  Schutzbereich gehörend kommt es grundsätzlich nicht darauf an, ob und inwieweit aus dem rein privaten Rahmen herausgetreten werden muß, bzw. ob und in welchem Umfang gegebenenfalls dritte Personen und
-  Institutionen mitwirken müssen.“ Der Grad der „Öffentlichkeit“ einer solchen Beteiligung Dritter sei „im Rahmen der Prüfung der Rechtfertigung eines Eingriffes nach Art8 Abs2 EMRK zu berücksichtigen“.
+  unter dem Schutz von Art8 Abs1 EMRK stehen, sind auf Grund der Geburt und ab dieser Teil dieses Familienlebens.«
+* **VfGH B1405/10** (22. 9. 2011, ECLI:AT:VFGH:2011:B1405.2010, Rechtssatz JFR_09889078_10B01405_01, zwei verschiedengeschlechtliche Personen): »Lebensgemeinschaft der Beschwerdeführer im Schutzbereich des
+  Familienlebens gemäß Art8 EMRK«. Der Rechtssatz nennt den gemeinsamen Haushalt hier nicht ausdrücklich.
+* **VfGH G91/98; G116/98** (14. 10. 1999, ECLI:AT:VFGH:1999:G91.1998, Rechtssatz JFR_10008986_98G00091_01): »Es besteht kein Zweifel, daß der von Ehegatten oder Lebensgefährten gefaßte Entschluß, ein Kind haben zu wollen und sich hiezu erforderlicher medizinischer Unterstützung zu bedienen, dem Schutzbereich des Art8 Abs1 EMRK unterliegt.« Und: »Für die Qualifikation eines Lebensbereiches als zum Schutzbereich gehörend kommt es grundsätzlich nicht darauf an, ob und inwieweit aus dem rein privaten Rahmen herausgetreten werden muß, bzw. ob und in welchem Umfang gegebenenfalls dritte Personen und Institutionen mitwirken müssen.« Der Grad der „Öffentlichkeit“ einer solchen Beteiligung Dritter sei »im Rahmen der Prüfung der Rechtfertigung eines Eingriffes nach Art8 Abs2 EMRK zu berücksichtigen«.
 
 ## Modell
 

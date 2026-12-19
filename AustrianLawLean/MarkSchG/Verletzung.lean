@@ -59,13 +59,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage `ris.py judikatur "MSchG §10" --gericht Justiz` (109 Treffer, 10 gezeigt). Nur was im Wortlaut
 steht:
-* **RS0127999 (OGH):** „Das Vorliegen einer Markenverletzung durch Werbung im Internet setzt einen über
-  die bloße Abrufbarkeit einer Website hinausgehenden Inlandsbezug voraus.“ Im Modell der Parameter
+* **RS0127999 (OGH):** »Das Vorliegen einer Markenverletzung durch Werbung im Internet setzt einen über
+  die bloße Abrufbarkeit einer Website hinausgehenden Inlandsbezug voraus.« Im Modell der Parameter
   `geschaeftlichInland` bei der Benutzung.
-* **RS0120365 (OGH):** „Ebenso wie bei identischer Verwendung des bekannten Kennzeichens die
+* **RS0120365 (OGH):** »Ebenso wie bei identischer Verwendung des bekannten Kennzeichens die
   Unlauterkeit häufig zu vermuten sein wird, liegt es auch bei Verwendung eines der bekannten Marke
   ähnlichen Zeichens nahe, unlautere Motive zu vermuten, da die Möglichkeit einer Rufausbeutung auf der
-  Hand liegt.“ Das Modell hat die Unlauterkeit (Ausnutzen oder Beeinträchtigen ohne rechtfertigenden
+  Hand liegt.« Das Modell hat die Unlauterkeit (Ausnutzen oder Beeinträchtigen ohne rechtfertigenden
   Grund) als Wertungsparameter `ausnutzungOderBeeintraechtigung`; die Beweisverteilung ist nicht
   modelliert.
 

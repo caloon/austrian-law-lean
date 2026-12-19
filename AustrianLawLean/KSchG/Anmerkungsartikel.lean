@@ -66,7 +66,7 @@ Die Artikel 1, 4, 5, 7 und 9 sind Hinweise auf die Richtlinien, die das jeweilig
 
 ## Rechtsprechung
 
-Nicht abgefragt: Rechtsprechung zu diesen Artikeln wurde nicht gesucht (ob das RIS sie unter „KSchG Art. …“ oder unter dem jeweiligen Änderungsgesetz führt, ist nicht geprüft); das heißt nicht „keine Rechtsprechung“.
+Nicht abgefragt: Rechtsprechung zu diesen Artikeln wurde nicht gesucht (ob das RIS sie unter „KSchG Art. …“ oder unter dem jeweiligen Änderungsgesetz führt, ist nicht geprüft); das heißt nicht ‚keine Rechtsprechung‘.
 Für die Anlage 1 ergab die Abfrage des Pakets „KSchG §1“ zehn Rechtssätze zu § 1 KSchG (Unternehmer, Verbraucher; abgerufen von 67 Treffern). Sie betreffen den Geltungsbereich des § 1, nicht den Anhang, und wurden daher gelesen und nicht übernommen
 (RS0122900, RS0112893, RS0120779, RS0065317, RS0065309, RS0121109, RS0065327, RS0117843, RS0065385, RS0065264); der Geltungsbereich steht in `KSchG.Geltungsbereich` und `KSchG.GemischterZweck`.
 VwGH und VfGH: nicht abgefragt.

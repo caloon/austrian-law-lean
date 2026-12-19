@@ -60,14 +60,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GuKG §14" --gericht Justiz --text` (0 Treffer) und `"GuKG §15"` (1 Treffer).
-* **OGH RS0106558** (10Ob2348/96h; 9ObA75/22b, `ECLI:AT:OGH0002:1996:RS0106558`, zu § 15 GuKG, MTD-Gesetz und KrankenpflegeG 1990):
-  „Unter ärztlicher Anordnung ist keine generelle Überweisung oder Zuweisung durch den behandelnden Arzt zu verstehen, vielmehr hat die
+* **OGH RS0106558** (10Ob2348/96h; 9ObA75/22b, `ECLI:AT:OGH0002:1996:RS0106558`, zu § 15 GuKG, MTD-Gesetz und KrankenpflegeG 1990): »Unter ärztlicher Anordnung ist keine generelle Überweisung oder Zuweisung durch den behandelnden Arzt zu verstehen, vielmehr hat die
   Anwendung der entsprechenden medizinisch-technischen Maßnahme nach eingehender Untersuchung und Beurteilung der Zustände durch den Arzt
-  zu erfolgen.“ Der Rechtssatz betrifft den gehobenen medizinisch-technischen Dienst (Physiotherapie) und eine frühere Fassung; er stützt die
+  zu erfolgen.« Der Rechtssatz betrifft den gehobenen medizinisch-technischen Dienst (Physiotherapie) und eine frühere Fassung; er stützt die
   Lesart, dass „ärztliche Anordnung“ mehr ist als eine generelle Zuweisung (Analogie, siehe Annahmen 5).
 * **VwGH Ra 2023/11/0117** (13. 6. 2024, `ECLI:AT:VWGH:2024:RA2023110117.L01`, Rechtssatz `JWR_2023110117_20240613L01`, Entscheidungstext
-  `JWT_2023110117_20240613L00`, Rn 58; Abfrage `ris.py judikatur "GuKG §15" --gericht Vwgh --text`): Antigen-Schnelltests einer
-  Krankenpflegerin bei „betrieblichen Testungen“ ohne ärztliche Anordnung im Sinn von § 15 GuKG, „weil ‚generelle Delegationen‘ eines
+  `JWT_2023110117_20240613L00`, Rn 58; Abfrage `ris.py judikatur "GuKG §15" --gericht Vwgh --text`): Antigen-Schnelltests einer Krankenpflegerin bei »betrieblichen Testungen« ohne ärztliche Anordnung im Sinn von § 15 GuKG, „weil ‚generelle Delegationen‘ eines
   Arztes nicht als ärztliche Anordnung gemäß § 15 GuKG gelten (siehe RV 709 BlgNR 20. GP, 54 f.; vgl. zudem Müller/Falch in
   Neumayr/Resch/Wallner [Hrsg], Gmundner Kommentar zum Gesundheitsrecht 2, 2022, § 15 GuKG, Rn. 2)“. Der Fall betraf eine
   Diagnostik und die bis Juni 2024 geltende Fassung des § 15 (ohne Satz 2 des Abs 1; deren Abs 4 Z 20 nannte Interventionen „insbesondere

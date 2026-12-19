@@ -47,8 +47,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EheG §55a" --gericht Justiz`. **OGH RS0105944** (ECLI:AT:OGH0002:1996:
-RS0105944, Norm EheG § 55a Abs 2), im Wortlaut: „Jeder Unterhaltsverpflichtung wohnt die
-Umstandsklausel inne, soweit deren Beachtung von den Parteien nicht gültig ausgeschlossen wurde.“
+RS0105944, Norm EheG § 55a Abs 2), im Wortlaut: »Jeder Unterhaltsverpflichtung wohnt die
+Umstandsklausel inne, soweit deren Beachtung von den Parteien nicht gültig ausgeschlossen wurde.«
 Das betrifft die Auslegung der Unterhaltsvereinbarung nach der Scheidung, nicht die Voraussetzungen
 der Scheidung; es wird hier nicht modelliert. Eine Rechtsprechung, die die Voraussetzungen der
 §§ 49, 55, 55a über den Wortlaut hinaus verschärft, wurde nicht abgefragt (Breite vor Tiefe).

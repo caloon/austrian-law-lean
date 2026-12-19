@@ -101,65 +101,58 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "F-VG 1948 §8" --gericht Vfgh` (86 Treffer, drei jüngste gelesen) und
 `ris.py judikatur "F-VG 1948 §6" --gericht Vfgh` (29 Treffer, Liste); Volltextsuche (OGD-Schnittstelle, Judikatur,
-Rechtssätze des VfGH) nach „Abgabenbegriff“ (28 Treffer), „Steuererfindungsrecht“ (2), „Äquivalenzprinzip“ (41),
+Rechtssätze des VfGH) nach ‚Abgabenbegriff‘ (28 Treffer), ‚Steuererfindungsrecht‘ (2), „Äquivalenzprinzip“ (41),
 „Studienbeitrag“ (6), „Kammerumlage“ (28), „Gebührenbegriff“ (1); gelesen sind die hier zitierten Rechtssätze im
 Original (Wortlaut, mit Dokumentnummer `JFR_…` im RIS). Gefunden und **nicht** gefunden:
 
 * **Abgabenbegriff (Ertragshoheit):** VfGH G 26/62 (25. März 1963, `ECLI:AT:VFGH:1963:G26.1963`): „Abgaben i. S. der
   Finanzverfassung sind Geldleistungsverpflichtungen, deren Ertrag Gebietskörperschaften zufließt.“ VfGH B 1408/01
-  (28. Februar 2002, `ECLI:AT:VFGH:2002:B1408.2001`): „für die Qualifizierung einer Geldleistung als Abgabe im
+  (28. Februar 2002, `ECLI:AT:VFGH:2002:B1408.2001`): »für die Qualifizierung einer Geldleistung als Abgabe im
   finanzverfassungsrechtlichen Sinn in erster Linie darauf ankommt, ob die Ertragshoheit, dh die primäre
   Verfügungsberechtigung über den Ertrag der Geldleistung, bei einer Gebietskörperschaft liegt. Die primäre
   Verfügungsberechtigung kann auch in Form einer (vom Träger der Ertragshoheit vorgenommenen) generellen
-  Vorausverfügung, insbesondere einer gesetzlichen Zweckbindung, zum Ausdruck kommen.“ VfGH B 514/04 (14. Dezember 2004,
-  `ECLI:AT:VFGH:2004:B514.2004`): „Die gesetzliche Zweckwidmung ist für die rechtliche Qualität einer Geldleistung ohne
-  Bedeutung“ (zur Dienstgeberabgabe, einer ausschließlichen Bundesabgabe). VfGH G 219/01 (7. März 2002,
-  `ECLI:AT:VFGH:2002:G219.2001`): „Die den Dienstgebern von geringfügig Beschäftigten auferlegten Beiträge fließen
+  Vorausverfügung, insbesondere einer gesetzlichen Zweckbindung, zum Ausdruck kommen.« VfGH B 514/04 (14. Dezember 2004,
+  `ECLI:AT:VFGH:2004:B514.2004`) (`JFR_09958786_04B00514_01`): »Die gesetzliche Zweckwidmung ist für die rechtliche Qualität einer Geldleistung ohne
+  Bedeutung« (zur Dienstgeberabgabe, einer ausschließlichen Bundesabgabe). VfGH G 219/01 (7. März 2002,
+  `ECLI:AT:VFGH:2002:G219.2001`) (`JFR_09979693_01G00219_01`): »Die den Dienstgebern von geringfügig Beschäftigten auferlegten Beiträge fließen
   nämlich nicht einer Gebietskörperschaft - wie es für eine "öffentliche Abgabe" iS des F-VG 1948 begriffswesentlich ist
-  -, sondern den Sozialversicherungsträgern zu.“
-* **ORF-Beitrag und Maut:** VfGH E 4624/2024 (24. Juni 2025, `ECLI:AT:VFGH:2025:E4624.2024`): „Der VfGH hegt keinen
+  -, sondern den Sozialversicherungsträgern zu.«
+* **ORF-Beitrag und Maut:** VfGH E 4624/2024 (24. Juni 2025, `ECLI:AT:VFGH:2025:E4624.2024`): »Der VfGH hegt keinen
   Zweifel, dass es sich beim ORF-Beitrag, der in den Gesetzesmaterialien als Geldleistungsverpflichtung bezeichnet wird,
   um keine Abgabe im finanzverfassungsrechtlichen Sinn handelt, da mit dem ORF-Beitrag dem ORF als mit eigener
   Rechtspersönlichkeit ausgestatteter Stiftung öffentlichen Rechts die Finanzierung seines Aufwandes aus dem
   öffentlich-rechtlichen Auftrag eröffnet wird, womit die Ertragssphäre einer Gebietskörperschaft von vornherein nicht
-  berührt wird.“ VfGH G 26/05, V 18/05 (Beschluss vom 13. Oktober 2005, `ECLI:AT:VFGH:2005:G26.2005`, zur
-  fahrleistungsabhängigen Maut und der MauttarifV): „Bei der Maut handelt es sich nicht um eine Abgabe im Sinne des F-VG
-  1948, sondern um ein privatrechtliches Entgelt für die Benützung bestimmter Straßen.“ Zum **Studienbeitrag** und zu
+  berührt wird.« VfGH G 26/05, V 18/05 (Beschluss vom 13. Oktober 2005, `ECLI:AT:VFGH:2005:G26.2005`, zur fahrleistungsabhängigen Maut und der MauttarifV): »Bei der Maut handelt es sich nicht um eine Abgabe im Sinne des F-VG
+  1948, sondern um ein privatrechtliches Entgelt für die Benützung bestimmter Straßen.« Zum **Studienbeitrag** und zu
   den **Kammerumlagen** gibt es unter den gefundenen Rechtssätzen keinen zum Abgabenbegriff im Sinn des F-VG; der
   Rechtssatz zur Kammerumlage (VfGH V 8/12, 11. Dezember 2012) nennt sie eine Leistung „der Finanzierung einer
   gesetzlichen beruflichen Vertretung durch deren Angehörige“.
 * **Steuererfindungsrecht der Länder:** VfGH G 26/62 (zum FAG 1948): „Der Kreis der ausschließlichen Landesabgaben
   (Gemeindeabgaben) ist beliebig erweiterungsfähig ("Steuererfindungsrecht")“; VfGH E 103/2025 (17. Juni 2026,
-  `ECLI:AT:VFGH:2026:E103.2025`, Tiroler Leerstandsabgabe): „Nach diesem aus § 8 Abs 3 F-VG abzuleitenden Recht sind die
+  `ECLI:AT:VFGH:2026:E103.2025`, Tiroler Leerstandsabgabe): »Nach diesem aus §8 Abs3 F-VG abzuleitenden Recht sind die
   Länder der Rsp des VfGH zufolge auch ohne bundesgesetzliche Ermächtigung berechtigt, Abgaben einzuführen, sofern keine
-  Gleichartigkeit zu einer Bundesabgabe besteht.“ VfGH E 3469/2025 (25. September 2026,
-  `ECLI:AT:VFGH:2026:E3469.2025`, Salzburger Infrastruktur-Bereitstellungsbeitrag): „Die Bemessungsgrundlagen dieser
-  Abgaben sind somit völlig verschieden, weshalb sie nicht als gleichartig iSd § 8 Abs 3 F-VG 1948 zu qualifizieren
-  sind.“ (Gleichartigkeit mit der Bodenwertabgabe).
-* **Ermächtigung der Gemeinden (§ 8 Abs 5 F-VG):** VfGH V 5/2026 (2. Oktober 2026, `ECLI:AT:VFGH:2026:V5.2026`,
-  Vorarlberger Zweitwohnungsabgabe): „Gemäß § 8 Abs 5 F-VG müssen solche Gesetze die wesentlichen Merkmale einer Abgabe
+  Gleichartigkeit zu einer Bundesabgabe besteht.« VfGH E 3469/2025 (25. September 2026,
+  `ECLI:AT:VFGH:2026:E3469.2025`, Salzburger Infrastruktur-Bereitstellungsbeitrag): »Die Bemessungsgrundlagen dieser
+  Abgaben sind somit völlig verschieden, weshalb sie nicht als gleichartig iSd §8 Abs3 F-VG 1948 zu qualifizieren
+  sind.« (Gleichartigkeit mit der Bodenwertabgabe).
+* **Ermächtigung der Gemeinden (§ 8 Abs 5 F-VG):** VfGH V 5/2026 (2. Oktober 2026, `ECLI:AT:VFGH:2026:V5.2026`, Vorarlberger Zweitwohnungsabgabe): »Gemäß §8 Abs5 F-VG müssen solche Gesetze die wesentlichen Merkmale einer Abgabe
   bestimmen. Dazu zählen der Besteuerungsgegenstand, die Bemessungsgrundlage, die Regelung der Steuerschuldnerschaft
-  sowie – schon auf Grund der ausdrücklichen Anordnung in § 8 Abs 5 F-VG – das zulässige Höchstausmaß der Abgabe.“ VfGH
-  V 77/05 (14. Dezember 2005, `ECLI:AT:VFGH:2005:V77.2005`, zum FAG 2001): „Solche Interessentenbeiträge sind
+  sowie – schon auf Grund der ausdrücklichen Anordnung in §8 Abs5 F-VG – das zulässige Höchstausmaß der Abgabe.« VfGH
+  V 77/05 (14. Dezember 2005, `ECLI:AT:VFGH:2005:V77.2005`, zum FAG 2001) (`JFR_09948786_05V00077_01`): »Solche Interessentenbeiträge sind
   ausschließliche Landes(Gemeinde)abgaben, die, sollen sie auf Grund eines Beschlusses der Gemeindevertretung erhoben
-  werden, gemäß § 8 Abs 5 F-VG 1948 eines Landesgesetzes bedürfen, das die Gemeinden zur Erhebung solcher Abgaben
-  ermächtigt; eine bundesgesetzliche Ermächtigung, wie sie für (bestimmte) Benützungsgebühren erteilt ist (vgl § 16 Abs 3
-  Z 4 FAG 2001), ist für Interessentenbeiträge nämlich nicht gegeben.“ (Die Entsprechung im FAG 2024 sind § 16 Abs 1
+  werden, gemäß §8 Abs5 F-VG 1948 eines Landesgesetzes bedürfen, das die Gemeinden zur Erhebung solcher Abgaben
+  ermächtigt; eine bundesgesetzliche Ermächtigung, wie sie für (bestimmte) Benützungsgebühren erteilt ist (vgl §16 Abs3
+  Z4 FAG 2001), ist für Interessentenbeiträge nämlich nicht gegeben.« (Die Entsprechung im FAG 2024 sind § 16 Abs 1
   Z 15 und § 17 Abs 3 Z 4; die Übertragung auf das FAG 2024 ist **Anwendung**, der Text ist wortgleich in der Sache.)
-* **Gebühr und Äquivalenzprinzip:** VfGH E 248/2019 (26. Juni 2020, `ECLI:AT:VFGH:2020:E248.2019`, pauschalierte
-  Jahresgebühr nach der TabakgebührenV): „In diesem Sinne hat der VfGH in seiner Judikatur nicht nur den Standpunkt
+* **Gebühr und Äquivalenzprinzip:** VfGH E 248/2019 (26. Juni 2020, `ECLI:AT:VFGH:2020:E248.2019`, pauschalierte Jahresgebühr nach der TabakgebührenV) (`JFR_20200626_19E00248_01`): »In diesem Sinne hat der VfGH in seiner Judikatur nicht nur den Standpunkt
   eingenommen, das Äquivalenzprinzip gebiete, dass die gesamten Erträge der Einnahmen nicht höher sein dürfen als die
   gesamten der Einrichtung für die Erbringung der Leistungen erwachsenden Aufwendungen, sondern auch, dass die Leistungen
-  zu angemessenen Gebühren zur Verfügung gestellt werden müssen.“ VfGH V 31/2019 (27. Februar 2020,
-  `ECLI:AT:VFGH:2020:V31.2019`, Abfallsammelstelle, zum FAG 2017): „vermag die Aufstellung der jährlichen Aufwendungen
-  aber nicht zu zeigen, dass der mutmaßliche Jahresertrag der Gebühren das doppelte Jahreserfordernis iSd § 17 Abs 3 Z 4
-  FAG 2017 übersteigen würde“ (die Grenze des Gesetzes, nicht die engere des Äquivalenzprinzips, wurde geprüft). VfGH
-  V 435/2020 (30. September 2021, `ECLI:AT:VFGH:2021:V435.2020`): „in der Einrichtung erst dann ein Überschuss
-  entsteht, wenn der mutmaßliche Jahresertrag der Gebühren das Jahreserfordernis für die Erhaltung und den Betrieb
-  der Einrichtung sowie für die Verzinsung und Tilgung der Errichtungskosten unter Berücksichtigung einer der Art der
-  Einrichtung oder Anlage entsprechenden Lebensdauer übersteigt“. Dieselbe Entscheidung prüft, ob die Gemeinde
-  „Überschüsse in einer Höhe erzielt hätte, die allfälligen Kostenüberdeckungen den Charakter einer Steuer verleihen
-  würden“ (verneint). Sie misst die Überdeckung also am einfachen Jahreserfordernis, nicht am doppelten, sagt aber nicht,
+  zu angemessenen Gebühren zur Verfügung gestellt werden müssen.« VfGH V 31/2019 (27. Februar 2020,
+  `ECLI:AT:VFGH:2020:V31.2019`, Abfallsammelstelle, zum FAG 2017): »vermag die Aufstellung der jährlichen Aufwendungen
+  aber nicht zu zeigen, dass der mutmaßliche Jahresertrag der Gebühren das doppelte Jahreserfordernis iSd §17 Abs3 Z4
+  FAG 2017 übersteigen würde« (die Grenze des Gesetzes, nicht die engere des Äquivalenzprinzips, wurde geprüft). VfGH
+  V 435/2020 (30. September 2021, `ECLI:AT:VFGH:2021:V435.2020`): »in der Einrichtung erst dann ein Überschuss entsteht, wenn der mutmaßliche Jahresertrag der Gebühren das Jahreserfordernis für die Erhaltung und den Betrieb der Einrichtung sowie für die Verzinsung und Tilgung der Errichtungskosten unter Berücksichtigung einer der Art der Einrichtung oder Anlage entsprechenden Lebensdauer übersteigt«. Dieselbe Entscheidung prüft, ob die Gemeinde »Überschüsse in einer Höhe erzielt hätte, die allfälligen Kostenüberdeckungen den Charakter einer Steuer verleihen
+  würden« (verneint). Sie misst die Überdeckung also am einfachen Jahreserfordernis, nicht am doppelten, sagt aber nicht,
   wie sich das zur Grenze des § 17 Abs 3 Z 4 FAG verhält.
 * **BAO § 3:** `ris.py judikatur "BAO §3" --gericht Vwgh` (47 Treffer, die zehn jüngsten angesehen, nur die Normzeilen): Rechtssätze zu
   Einzelfragen (etwa § 3 Abs 2 lit a BAO und § 29 Abs 6 FinStrG, VwGH Ro 2022/16/0020; § 236 BAO, Ra 2024/16/0038); keiner

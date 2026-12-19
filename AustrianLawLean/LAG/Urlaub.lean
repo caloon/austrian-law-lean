@@ -52,9 +52,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "LAG" --gericht Justiz --text` (20 Treffer) und `"LAG 2021 §98"`, `"LAG 2021 §105"` (je 0 Treffer). Keine Entscheidung zu den §§ 98 ff LAG 2021. Der OGH
-hat 1982 zu „LAG §65b“ und „§68“ des damals geltenden (früheren) Landarbeitsgesetzes entschieden (RS0063938, `ECLI:AT:OGH0002:1982:RS0063938`): „Auch das neue UrlG bindet die Übertragung von
+hat 1982 zu „LAG §65b“ und „§68“ des damals geltenden (früheren) Landarbeitsgesetzes entschieden (RS0063938, `ECLI:AT:OGH0002:1982:RS0063938`): »Auch das neue UrlG bindet die Übertragung von
 Ansprüchen auf Urlaub oder Resturlaub an keine besonderen Voraussetzungen, also auch nicht an eine Geltendmachung des Urlaubsanspruches durch den
-Arbeitnehmer.“ Das betrifft das UrlG und Vorgängerbestimmungen vor dem LAG 1984 (die Paragrafen sind weder die §§ 98 ff LAG 2021 noch die Bestimmungen des LAG 1984 gleicher Nummer); eine Übertragung auf § 100 Abs 7 LAG 2021 wäre
+Arbeitnehmer.« Das betrifft das UrlG und Vorgängerbestimmungen vor dem LAG 1984 (die Paragrafen sind weder die §§ 98 ff LAG 2021 noch die Bestimmungen des LAG 1984 gleicher Nummer); eine Übertragung auf § 100 Abs 7 LAG 2021 wäre
 eine Analogie und ist nicht modelliert. Das Modul `AngG.Arbeitsvertrag` führt die Spannung des unionsrechtlich gesicherten Urlaubs (OGH RS0134421) für
 § 4 Abs 5 UrlG; ob sie für § 100 Abs 7 LAG gilt, ist offen (Issue #178, teilweise): Eine Entscheidung zu § 100 Abs 7 LAG oder zu einer anderen
 Landarbeits-Urlaubsverjährung gibt es im RIS nicht (am 9. 12. 2026 gesucht: Norm „LAG“ 20 Treffer, nur alte Paragraphen; „LAG 2021“ 0 Treffer; Volltext

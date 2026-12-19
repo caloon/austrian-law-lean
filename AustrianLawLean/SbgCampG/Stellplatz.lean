@@ -14,7 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 14. Dezember 2026 im RIS (VwGH, Suchwort „Campingplatz“): zur Mobilheim-Grenze von 30 Prozent und den Flächen nach § 7b und § 7c keine Entscheidung gefunden. Zur Begriffsbestimmung und zu Wohnmobilen siehe `SbgCampG.Begriff`.
+Abgefragt am 14. Dezember 2026 im RIS (VwGH, Suchwort ‚Campingplatz‘): zur Mobilheim-Grenze von 30 Prozent und den Flächen nach § 7b und § 7c keine Entscheidung gefunden. Zur Begriffsbestimmung und zu Wohnmobilen siehe `SbgCampG.Begriff`.
 
 ## Befunde
 

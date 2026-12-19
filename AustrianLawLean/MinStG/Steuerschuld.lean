@@ -94,23 +94,23 @@ BGBl. I Nr. 227/2021: Die Ziffern im Wortlaut der Rechtssätze sind die der alte
 neu: Abgabe eines Kraftstoffs; § 21 Abs 6 alt ist § 21 Abs 8 neu: Verwendung als Treibstoff). Das ist ein Hinweis aus dem
 Vergleich der Wortlaute, nicht Aussage der Rechtssätze.
 
-* VwGH Ro 2023/16/0006, 27. März 2025, `ECLI:AT:VWGH:2025:RO2023160006.J02`: „§ 4 Abs. 1 Z 1 MinStG sieht die Abgabe aus einem
+* VwGH Ro 2023/16/0006, 27. März 2025, `ECLI:AT:VWGH:2025:RO2023160006.J02`: »§ 4 Abs. 1 Z 1 MinStG sieht die Abgabe aus einem
   Steuer- oder Zolllager als Voraussetzung der Steuerbefreiung vor. Der Inhaber des Steuerlagers wird in den Fällen des § 21
-  Abs. 1 Z 1 MinStG (Entnahme in den freien Verkehr) gemäß § 22 Abs. 1 Z 1 MinStG Steuerschuldner.“ Das Modell übernimmt beides
+  Abs. 1 Z 1 MinStG (Entnahme in den freien Verkehr) gemäß § 22 Abs. 1 Z 1 MinStG Steuerschuldner.« Das Modell übernimmt beides
   (`befreiung_luftfahrt_nur_aus_steuerlager`, `entnahme_schuldner_nur_steuerlagerinhaber`).
-* VwGH Ro 2014/16/0070, 16. Dezember 2014, `ECLI:AT:VWGH:2014:RO2014160070.J01`: „Wenn der in Rede stehende Kraftstoff aus dem Tank
+* VwGH Ro 2014/16/0070, 16. Dezember 2014, `ECLI:AT:VWGH:2014:RO2014160070.J01`: »Wenn der in Rede stehende Kraftstoff aus dem Tank
   der Tankstellenbetreiberin durch die mit "Diesel" gekennzeichnete Zapfsäule in einen Behälter des Kunden abgefüllt würde, würde
   dieser Kraftstoff als Treibstoff abgegeben; wenn dieser Behälter mit einem Motor in Verbindung stünde, würde der Kraftstoff
-  bereits als Treibstoff verwendet (§ 21 Abs. 6 MinStG).“ Die Ware war ein Erzeugnis der Unterposition 2710 19 99 (Schmieröl und andere Öle,
+  bereits als Treibstoff verwendet (§ 21 Abs. 6 MinStG).« Die Ware war ein Erzeugnis der Unterposition 2710 19 99 (Schmieröl und andere Öle,
   80 % Diesel): Der VwGH behandelt sie als „anderes Mineralöl“ nach § 2 Abs 8, auf das nach Satz 2 die Bestimmungen über Kraftstoffe
   anzuwenden sind (Entscheidungstext, ECLI `…RO2014160070.L00`, nicht der Rechtssatz). Das betrifft also nicht Diesel der Unterposition
   2710 19 43, der unter § 2 Abs 8 Z 2 fällt; die Übertragung auf ihn wäre **Analogie** und wird nicht gezogen: Bei Diesel entsteht
   die Steuerschuld nach dem Wortlaut bei der Entnahme aus dem Steuerlager, nicht an der Zapfsäule.
-* VwGH Ra 2016/16/0087, 30. Mai 2017, `ECLI:AT:VWGH:2017:RA2016160087.L07`: „Ist der Steuerschuldner gemäß § 22 Abs. 1 Z 4 MinStG
+* VwGH Ra 2016/16/0087, 30. Mai 2017, `ECLI:AT:VWGH:2017:RA2016160087.L07`: »Ist der Steuerschuldner gemäß § 22 Abs. 1 Z 4 MinStG
   der Verwender (wenn Kraftstoff nicht im Rahmen eines Betriebes abgegeben wird, dessen Geschäftsleitung sich im Steuergebiet
   befindet, somit wenn der Kraftstoff nicht im Rahmen eines Betriebes, sondern durch einen "Privaten" oder im Rahmen eines
   Betriebes, dessen Geschäftsleitung sich nicht im Steuergebiet befindet, abgegeben wird), so legt das MinStG für diesen Verwender
-  keine Anmeldefrist fest und wird für diesen Verwender im MinStG keine (besondere) Zahlungsfrist bestimmt.“ (nur zur Einordnung
+  keine Anmeldefrist fest und wird für diesen Verwender im MinStG keine (besondere) Zahlungsfrist bestimmt.« (nur zur Einordnung
   der Z 5 neu; Fristen sind nicht modelliert.)
 
 ## Befunde

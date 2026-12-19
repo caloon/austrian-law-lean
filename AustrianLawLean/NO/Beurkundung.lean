@@ -17,9 +17,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "NO §56"` (3 Treffer) und `"NO §79"` (11 Treffer, die ersten zehn gelesen) beim OGH.
-* **OGH RS0070947:** Zu § 56 Abs 1 Z 3: „Als blind im Sinne dieses Gesetzes ist anzusehen, wer die Dinge der Außenwelt nicht mehr wahrnimmt.“ Das Modell nimmt die Behinderung deshalb als Parameter, nicht als Rechenregel.
-* **OGH RS0029461:** Für die Erklärung, auf eine erbrechtliche Rechtsnachfolge aus dem Berufungsgrund der gewillten Erbfolge zu verzichten, genügt „die Einhaltung der Formvorschriften des § 551 ABGB, hingegen ist die Zuziehung von Aktzeugen oder eines zweiten Notars im Sinn des § 56 NO nicht erforderlich.“ (Fall der Erbverzichtserklärung; nicht im Modell.)
-* **OGH RS0040482:** „Die auf eine Privaturkunde gesetzte notarielle Beurkundung der Unterschrift ist eine öffentliche Urkunde. Dagegen ist der Beweis der Unrichtigkeit des bezeugten Vorganges zulässig.“ Der Satz betrifft die Beweiskraft und steht außerhalb des Modells.
+* **OGH RS0070947:** Zu § 56 Abs 1 Z 3: »Als blind im Sinne dieses Gesetzes ist anzusehen, wer die Dinge der Außenwelt nicht mehr wahrnimmt.« Das Modell nimmt die Behinderung deshalb als Parameter, nicht als Rechenregel.
+* **OGH RS0029461:** Für die Erklärung, auf eine erbrechtliche Rechtsnachfolge aus dem Berufungsgrund der gewillten Erbfolge zu verzichten, genügt »die Einhaltung der Formvorschriften des § 551 ABGB, hingegen ist die Zuziehung von Aktzeugen oder eines zweiten Notars im Sinn des § 56 NO nicht erforderlich.« (Fall der Erbverzichtserklärung; nicht im Modell.)
+* **OGH RS0040482:** »Die auf eine Privaturkunde gesetzte notarielle Beurkundung der Unterschrift ist eine öffentliche Urkunde. Dagegen ist der Beweis der Unrichtigkeit des bezeugten Vorganges zulässig.« Der Satz betrifft die Beweiskraft und steht außerhalb des Modells.
 
 ## Befunde
 

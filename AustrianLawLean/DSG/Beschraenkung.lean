@@ -17,9 +17,9 @@ Zitate (wörtlich):
 
 Gelesen am 11. 12. 2026 im RIS (Rechtssätze; die Entscheidungen im Volltext, soweit unten genannt):
 
-* **VfGH G352/2021, 14. 12. 2023** (ECLI:AT:VFGH:2023:G352.2021; siehe `StPO.Sicherstellung` und `Praxisfaelle.Handysicherstellung`): Die Sicherstellung von Datenträgern bei bloßem Anfangsverdacht ohne richterliche Bewilligung verstoße gegen § 1 Abs 2 DSG iVm Art 8 Abs 2 EMRK; „Wirksamer Rechtsschutz setzt eine richterliche Kontrolle voraus“.
-* **VfGH G223/2016, 29. 11. 2017** (siehe `StGG.Geheimnis`): Verkehrs-, Zugangs- und Standortdaten greifen „in das verfassungsgesetzlich gewährleistete Recht auf Datenschutz gem §1 Abs1 DSG 2000 iVm Art8 EMRK“ ein.
-* **VfGH B1031/11, 29. 6. 2012** (Rechtssatz): „Keine Verletzung des Rechts auf Datenschutz gem §1 Abs1 DSG 2000 iVm Art8 EMRK. Ausdrückliche gesetzliche Ermächtigung; Eingriff auf die bloße Auskunftserteilung über die erfragten Daten beschränkt.“
+* **VfGH G352/2021, 14. 12. 2023** (ECLI:AT:VFGH:2023:G352.2021; siehe `StPO.Sicherstellung` und `Praxisfaelle.Handysicherstellung`): Die Sicherstellung von Datenträgern bei bloßem Anfangsverdacht ohne richterliche Bewilligung verstoße gegen § 1 Abs 2 DSG iVm Art 8 Abs 2 EMRK; »Wirksamer Rechtsschutz setzt eine richterliche Kontrolle voraus«.
+* **VfGH G223/2016, 29. 11. 2017** (siehe `StGG.Geheimnis`): Verkehrs-, Zugangs- und Standortdaten greifen »in das verfassungsgesetzlich gewährleistete Recht auf Datenschutz gem §1 Abs1 DSG 2000 iVm Art8 EMRK« ein.
+* **VfGH B1031/11, 29. 6. 2012** (Rechtssatz): »Keine Verletzung des Rechts auf Datenschutz gem §1 Abs1 DSG 2000 iVm Art8 EMRK. Ausdrückliche gesetzliche Ermächtigung; Eingriff auf die bloße Auskunftserteilung über die erfragten Daten beschränkt.«
 
 ## Modell
 

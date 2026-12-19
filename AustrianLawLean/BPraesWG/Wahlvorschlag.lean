@@ -64,17 +64,16 @@ die befristeten Handlungen auch an diesen Tagen zur Kenntnis gelangen könnten.�
 ## Rechtsprechung
 
 Abgefragt (11. 12. 2026): `ris.py judikatur "BundespräsidentenwahlG 1971 §7" --gericht Vfgh` (13 Treffer;
-mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze).
+mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche ‚Bundespräsidentenwahl‘ beim VfGH (16 Rechtssätze).
 
-* **VfGH WI-9/98, 9. 6. 1998** (`ECLI:AT:VFGH:1998:WI9.1998`, VfSlg 15168), zur damaligen Fassung (§ 7
-  Abs 4, Kostenbeitrag 50 000 Schilling): „Ein derartiger Mangel ist nicht verbesserungsfähig. Es hatte
+* **VfGH WI-9/98, 9. 6. 1998** (`ECLI:AT:VFGH:1998:WI9.1998`, VfSlg 15168), zur damaligen Fassung (§ 7 Abs 4, Kostenbeitrag 50 000 Schilling): »Ein derartiger Mangel ist nicht verbesserungsfähig. Es hatte
   daher auch kein entsprechender (Verbesserungs-)Auftrag (etwa iSd §8 Abs3 letzter Satz
-  BundespräsidentenwahlG 1971) zu ergehen“. Ebenso **VfGH WI-15/92, 10. 6. 1992**
-  (`ECLI:AT:VFGH:1992:WI15.1992`): „Dieser Mangel ist einer Verbesserung nicht zugänglich.“ Zu § 7 Abs 9 in
-  der Fassung von 2016 (mit demselben letzten Satz) **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`): „Kein Erlag eines
+  BundespräsidentenwahlG 1971) zu ergehen«. Ebenso **VfGH WI-15/92, 10. 6. 1992**
+  (`ECLI:AT:VFGH:1992:WI15.1992`) (`JFR_10079390_92W0I015_01`): »Dieser Mangel ist einer Verbesserung nicht zugänglich.« Zu § 7 Abs 9 in
+  der Fassung von 2016 (mit demselben letzten Satz) **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`) (`JFR_20160628_16W_I00005_01`): »Kein Erlag eines
   Beitrags zu den Kosten des Wahlverfahrens (§7 Abs9 BPräsWG). §7 Abs9 letzter Satz BPräsWG bestimmt für
   diesen Fall, dass der Wahlvorschlag als nicht eingebracht gilt. Ein derartiger Mangel ist nicht
-  verbesserungsfähig.“ § 7 Abs 9 letzter Satz ordnet die Rechtsfolge an („gilt der Wahlvorschlag als nicht
+  verbesserungsfähig.« § 7 Abs 9 letzter Satz ordnet die Rechtsfolge an („gilt der Wahlvorschlag als nicht
   eingebracht“), sagt aber nicht, ob der Mangel nach Aufforderung behoben werden kann; § 8 Abs 3 ordnet die
   Aufforderung nur für Unterstützungserklärungen und Zustimmung an. Dass beim Kostenbeitrag kein
   Verbesserungsauftrag ergeht, entscheidet der VfGH (Rechtsprechungssatz
@@ -86,14 +85,11 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   Abs. 9 letzter Satz BPräsWG bestimmt aber für diesen Fall, dass der Wahlvorschlag als nicht eingebracht gilt.
   Ein derartiger Mangel ist nicht verbesserungsfähig.“ Die Rechtsprechung gilt also auch für den geltenden
   Betrag; die Anfechtung wurde mangels Legitimation zurückgewiesen (Rz 14).
-* **VfGH WI-6/04, 8. 6. 2004** (`ECLI:AT:VFGH:2004:WI6.2004`, VfSlg 17192): Die Aufforderung nach § 8
-  Abs 3, binnen drei Tagen fehlende Unterstützungserklärungen nachzureichen, wurde nicht (vollständig) erfüllt („gemäß §24
+* **VfGH WI-6/04, 8. 6. 2004** (`ECLI:AT:VFGH:2004:WI6.2004`, VfSlg 17192): Die Aufforderung nach § 8 Abs 3, binnen drei Tagen fehlende Unterstützungserklärungen nachzureichen, wurde nicht (vollständig) erfüllt (»gemäß §24
   Abs1 BundespräsidentenwahlG 1971 iVm §123 Abs1 NRWO 1992 wird der Beginn und Lauf der Frist durch Sonntage
-  nicht behindert“). Das wiederholt den Wortlaut und ist hier Quelle für `verbesserungsfristEnde`.
-* **VfGH WI-11/98, 9. 6. 1998** (`ECLI:AT:VFGH:1998:WI11.1998`, VfSlg 15169): ein Wahlvorschlag mit einer
-  einzigen Unterstützung, der Verbesserungsauftrag blieb fruchtlos, die Nichtveröffentlichung war
-  rechtmäßig. Die damalige Fassung ließ auch fünf Abgeordnete zum Nationalrat genügen („oder von
-  wenigstens fünf Mitgliedern des Nationalrates unterschrieben“); die geltende Fassung des § 7 Abs 1 kennt
+  nicht behindert«). Das wiederholt den Wortlaut und ist hier Quelle für `verbesserungsfristEnde`.
+* **VfGH WI-11/98, 9. 6. 1998** (`ECLI:AT:VFGH:1998:WI11.1998`, VfSlg 15169): ein Wahlvorschlag mit einer einzigen Unterstützung, der Verbesserungsauftrag blieb fruchtlos, die Nichtveröffentlichung war rechtmäßig. Die damalige Fassung ließ auch fünf Abgeordnete zum Nationalrat genügen (»oder von
+  wenigstens fünf Mitgliedern des Nationalrates unterschrieben«); die geltende Fassung des § 7 Abs 1 kennt
   nur die 6 000 Unterstützungserklärungen.
 
 ## Befunde

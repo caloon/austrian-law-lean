@@ -84,19 +84,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 und 4 gefundenen Rechtssätze
 (siehe `UVG/Voraussetzungen.lean`). Im Wortlaut:
-* **RS0042675** (ECLI:AT:OGH0002:1991:RS0042675): „Die Prüfung ob die im Titel festgesetzte
+* **RS0042675** (ECLI:AT:OGH0002:1991:RS0042675): »Die Prüfung ob die im Titel festgesetzte
   Unterhaltspflicht noch besteht oder, der gesetzlichen Unterhaltspflicht nicht entsprechend, zu hoch
   festgesetzt ist, hat nach den Umständen des Einzelfalles vom materiellen Unterhaltsanspruch des Kindes
-  gegen den Unterhaltspflichtigen auszugehen.“ Im Modell ist der „gesetzliche“ Betrag ein Parameter
+  gegen den Unterhaltspflichtigen auszugehen.« Im Modell ist der „gesetzliche“ Betrag ein Parameter
   (`gesetzlich`).
-* **RS0076314** (ECLI:AT:OGH0002:1992:RS0076314): Hat das Kind eigene Einkünfte, ist nach § 7 Abs 1 Z 1 zu
-  prüfen, ob der Titel herabzusetzen wäre, und die Vorschüsse sind „teilweise zu versagen bzw gemäß § 19
-  Abs 1 UVG entsprechend herabzusetzen“; „Gänzlich zu versagen“ nur bei Selbsterhaltungsfähigkeit.
-* **RS0076023** (ECLI:AT:OGH0002:1992:RS0076023): Das Gesetz biete „keine Handhabe, die zu bevorschussende
+* **RS0076314** (ECLI:AT:OGH0002:1992:RS0076314): Hat das Kind eigene Einkünfte, ist nach § 7 Abs 1 Z 1 zu prüfen, ob der Titel herabzusetzen wäre, und die Vorschüsse sind »teilweise zu versagen bzw gemäß § 19 Abs 1 UVG entsprechend herabzusetzen«; »Gänzlich zu versagen« nur bei Selbsterhaltungsfähigkeit.
+* **RS0076023** (ECLI:AT:OGH0002:1992:RS0076023): Das Gesetz biete »keine Handhabe, die zu bevorschussende
   Unterhaltsschuld bei Eigeneinkommen des Unterhaltsberechtigten bloß für Zwecke der Anwendung des UVG
-  anders zu berechnen“.
-* **RS0142721** (ECLI:AT:OGH0002:2025:RS0142721): Ziel des UVG sei es, „den Unterhalt von Kindern im
-  ausreichenden Maß zu sichern“ (Bedarfsdeckung, „Regelbedarf“).
+  anders zu berechnen«.
+* **RS0142721** (ECLI:AT:OGH0002:2025:RS0142721): Ziel des UVG sei es, »den Unterhalt von Kindern im
+  ausreichenden Maß zu sichern« (Bedarfsdeckung, „Regelbedarf“).
 
 ## Befunde
 

@@ -31,8 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "B-KUVG §43"`, `"B-KUVG §55"`, `"B-KUVG §63"`, `"B-KUVG §85"` beim OGH und beim VwGH: keine Treffer zu §§ 43 und 85, zu § 63 RS0112720 (unten), für § 55 siehe `BKUVG.Angehoerige` (RS0086022).
-* **OGH RS0112720 (ECLI:AT:OGH0002:1999:RS0112720, 3 Ob 306/98s):** „Die gesetzliche Verpflichtung zur Zahlung des Behandlungsbeitrags an die Versicherungsanstalt öffentlich Bediensteter (BVA) trifft auch hinsichtlich der noch der Scheidung - sofern
-  weiterhin Unterhalt zu leisten ist - den Versicherten, nicht den Angehörigen, der die ärztliche Hilfe in Anspruch genommen hat.“ Das Modell rechnet den Behandlungsbeitrag deshalb dem Versicherten zu (`BehandlungsbeitragSchuldner`).
+* **OGH RS0112720 (ECLI:AT:OGH0002:1999:RS0112720, 3 Ob 306/98s):** »Die gesetzliche Verpflichtung zur Zahlung des Behandlungsbeitrags an die Versicherungsanstalt öffentlich Bediensteter (BVA) trifft auch hinsichtlich der noch der Scheidung - sofern
+  weiterhin Unterhalt zu leisten ist - den Versicherten, nicht den Angehörigen, der die ärztliche Hilfe in Anspruch genommen hat.« Das Modell rechnet den Behandlungsbeitrag deshalb dem Versicherten zu (`BehandlungsbeitragSchuldner`).
 * **OGH RS0112721 und RS0112722 (3 Ob 306/98s):** zur Anrechnung des vom Unterhaltspflichtigen entrichteten Behandlungsbeitrags auf den Unterhalt; Unterhaltsrecht, nicht modelliert.
 
 ## Befunde

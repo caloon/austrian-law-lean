@@ -53,15 +53,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "AbgEO §65" --gericht Vwgh --text` (die ersten zehn von 38 Rechtssätzen); außerdem `"AbgEO §69"` (null
 Treffer). Verwaltungsrecht, daher VwGH.
-* **VwGH 2000/15/0138** (ECLI:AT:VWGH:2003:2000150138.X02), im Wortlaut: „Die Zustellung des Zahlungsverbotes ist der konstitutive Akt,
+* **VwGH 2000/15/0138** (ECLI:AT:VWGH:2003:2000150138.X02), im Wortlaut: »Die Zustellung des Zahlungsverbotes ist der konstitutive Akt,
   mit dem das Pfandrecht zu Gunsten der Republik Österreich (des betreibenden Gläubigers) begründet wird, der Zustellung des
-  Verfügungsverbotes an den Abgabenschuldner (den Verpflichteten) kommt nur deklarative Wirkung zu“.
-* **VwGH 2009/16/0102** (ECLI:AT:VWGH:2010:2009160102.X01), im Wortlaut: „Gegen die Forderungspfändung im finanzbehördlichen
-  Vollstreckungsverfahren steht dem Abgabenschuldner ein Rechtsmittel zu“.
-* **VwGH Ro 2015/16/0012** (ECLI:AT:VWGH:2017:RO2015160012.J02), im Wortlaut: „Nicht erwähnt ist in diesem Zusammenhang der unpfändbare
-  Freibetrag, der dem Verpflichteten zur Gänze zu verbleiben hat.“
-* **VwGH 2011/16/0155** (ECLI:AT:VWGH:2013:2011160155.X01), im Wortlaut: „Ob die gepfändete Forderung besteht oder nicht, ist nicht Gegenstand
-  der Prüfung im Pfändungsverfahren.“
+  Verfügungsverbotes an den Abgabenschuldner (den Verpflichteten) kommt nur deklarative Wirkung zu«.
+* **VwGH 2009/16/0102** (ECLI:AT:VWGH:2010:2009160102.X01), im Wortlaut: »Gegen die Forderungspfändung im finanzbehördlichen
+  Vollstreckungsverfahren steht dem Abgabenschuldner ein Rechtsmittel zu«.
+* **VwGH Ro 2015/16/0012** (ECLI:AT:VWGH:2017:RO2015160012.J02), im Wortlaut: »Nicht erwähnt ist in diesem Zusammenhang der unpfändbare
+  Freibetrag, der dem Verpflichteten zur Gänze zu verbleiben hat.«
+* **VwGH 2011/16/0155** (ECLI:AT:VWGH:2013:2011160155.X01), im Wortlaut: »Ob die gepfändete Forderung besteht oder nicht, ist nicht Gegenstand
+  der Prüfung im Pfändungsverfahren.«
 
 Zu § 69 (Rang) wurde keine Rechtsprechung gefunden.
 

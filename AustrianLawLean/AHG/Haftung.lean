@@ -76,54 +76,53 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §6` und `AHG §8`
 (910, 123, 54 und 48 Treffer, jeweils die ersten zehn gelesen).
-* **OGH RS0108081** (§ 2 Abs 2): „Der Amtshaftungskläger hat zu behaupten und zu beweisen welcher
+* **OGH RS0108081** (§ 2 Abs 2): »Der Amtshaftungskläger hat zu behaupten und zu beweisen welcher
   Teil des geltend gemachten Schadens auch durch Ergreifung des nach der anzuwendenden
-  Verfahrensordnung möglichen Rechtsmittels oder sonstigen Rechtsbehelfs nicht mehr vermeidbar war.“
+  Verfahrensordnung möglichen Rechtsmittels oder sonstigen Rechtsbehelfs nicht mehr vermeidbar war.«
   Das Modell trägt den vermeidbaren Teil des Schadens als Eingabe.
-* **OGH RS0026901** (§ 2 Abs 2): „Der Rechtsmittelbegriff des AHG umfasst alle prozessualen
+* **OGH RS0026901** (§ 2 Abs 2): »Der Rechtsmittelbegriff des AHG umfasst alle prozessualen
   Anfechtungsmittel im weiteren Sinn, sodass nur für nicht sanierbare Akte der Vollziehung Ersatz zu
-  gewähren ist.“
-* **OGH RS0043435** (§ 2 Abs 2): „Die tatsächliche Vornahme des Versuches einer Schadensabwendung
+  gewähren ist.«
+* **OGH RS0043435** (§ 2 Abs 2): »Die tatsächliche Vornahme des Versuches einer Schadensabwendung
   nach § 2 Abs 2 AHG und seine Erfolglosigkeit oder aber der Nachweis bzw die Offenkundigkeit der
-  Unmöglichkeit, den Schaden noch rechtzeitig abzuwenden, sind Voraussetzungen des Klagsanspruches.“
-* **OGH RS0027565** (`ECLI:AT:OGH0002:1982:RS0027565`, § 2 Abs 2): „Nach den allgemeinen Regeln des
+  Unmöglichkeit, den Schaden noch rechtzeitig abzuwenden, sind Voraussetzungen des Klagsanspruches.«
+* **OGH RS0027565** (`ECLI:AT:OGH0002:1982:RS0027565`, § 2 Abs 2): »Nach den allgemeinen Regeln des
   Schadenersatzrechtes (§ 1304 ABGB) setzt auch der Ausschluss des Ersatzanspruches nach § 2 Abs 2 AHG ein
   Verschulden oder besser eine Sorglosigkeit des Amtshaftungsklägers im Umgang mit seinen eigenen
-  Rechtsgütern voraus.“ Das Modell führt das als Wertungsfeld `Sachverhalt.sorglos` (`Wertung`,
+  Rechtsgütern voraus.« Das Modell führt das als Wertungsfeld `Sachverhalt.sorglos` (`Wertung`,
   Voreinstellung `offen`).
-* **OGH RS0052920** (`ECLI:AT:OGH0002:1995:RS0052920`, § 2 Abs 2): „Nur die Unterlassung offenbar
+* **OGH RS0052920** (`ECLI:AT:OGH0002:1995:RS0052920`, § 2 Abs 2): »Nur die Unterlassung offenbar
   aussichtsloser Abhilfemaßnahmen lässt die Rechtsfolgen des § 2 Abs 2 AHG nicht eintreten, was vor allem
   dann der Fall ist, wenn ein bestimmter Rechtsbehelf schon nach seiner abstrakten Wirkungsmöglichkeit zur
-  Schadensabwehr ungeeignet ist (vgl JBl 1993,788; JBl 1992,249).“ Das Modell führt das als Wertungsfeld
+  Schadensabwehr ungeeignet ist (vgl JBl 1993,788; JBl 1992,249).« Das Modell führt das als Wertungsfeld
   `Sachverhalt.offenbarAussichtslos` (`Wertung`, Voreinstellung `offen`).
-* **OGH RS0114221** (§ 2 Abs 2, § 6 Abs 1): „§ 6 Abs 1 AHG ist daher nicht so zu verstehen, dass
+* **OGH RS0114221** (§ 2 Abs 2, § 6 Abs 1): »§ 6 Abs 1 AHG ist daher nicht so zu verstehen, dass
   die Verjährung erst ein Jahr nach Rechtskraft der rechtsverletzenden Entscheidung oder Verfügung
   beginnen kann, sondern sieht ähnlich wie die Vorschrift des § 1494 ABGB bloß eine Ablaufhemmung
-  vor.“ Das Modell rechnet deshalb das Ende als Maximum der beiden Fristen.
-* **OGH RS0111778** (§ 6 Abs 1, § 8): „Die Aufforderung des Rechtsträgers zur Ersatzleistung gemäß
-  § 8 AHG löst die in § 6 Abs 1 AHG normierte Fortlaufhemmung aus.“ (Anmerkung: Nach dem
+  vor.« Das Modell rechnet deshalb das Ende als Maximum der beiden Fristen.
+* **OGH RS0111778** (§ 6 Abs 1, § 8): »Die Aufforderung des Rechtsträgers zur Ersatzleistung gemäß
+  § 8 AHG löst die in § 6 Abs 1 AHG normierte Fortlaufhemmung aus.« (Anmerkung: Nach dem
   Gesetzeswortlaut richtet der Geschädigte die Aufforderung an den Rechtsträger.)
 * **OGH 1 Ob 8/02m vom 13. 12. 2002** (§ 6 Abs 1 Satz 3, Entscheidungstext,
-  `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20021213_OGH0002_0010OB00008_02M0000_000`):
-  „Die beiden Aufforderungsschreiben vom 11. 8. 1999 und 30. 11. 1999 sind daher bereits nach der am
+  `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20021213_OGH0002_0010OB00008_02M0000_000`): »Die beiden Aufforderungsschreiben vom 11. 8. 1999 und 30. 11. 1999 sind daher bereits nach der am
   20. 1. 1997 abgelaufenen Verjährungsfrist datiert, sodass die im § 6 Abs 1 letzter Satz AHG normierte
-  Hemmung der Verjährung nicht mehr eintreten konnte.“ Das entscheidet den Fall der Aufforderung nach
+  Hemmung der Verjährung nicht mehr eintreten konnte.« Das entscheidet den Fall der Aufforderung nach
   Ablauf der Dreijahresfrist (Annahme 5, `klagefristEnde`, `aufforderung_nach_ablauf_hemmt_nicht`).
   Offen bleibt der Grenztag: dass die Aufforderung am letzten Tag der Frist noch hemmt, folgt aus der
   Entscheidung nur im Umkehrschluss (Annahme des Modells).
-* **OGH RS0134228** (§ 8 Abs 1): „Die Drei-Monats-Frist des § 8 Abs 1 AHG hat keinen Einfluss auf die
-  Fälligkeit einer an den belangten Rechtsträger herangetragenen Schadenersatzforderung.“
-* **OGH RS0022989** (§ 9 Abs 5, § 1295 ABGB): „Wenn - aus welchen Gründen immer - ein Anspruch gegen
+* **OGH RS0134228** (§ 8 Abs 1): »Die Drei-Monats-Frist des § 8 Abs 1 AHG hat keinen Einfluss auf die
+  Fälligkeit einer an den belangten Rechtsträger herangetragenen Schadenersatzforderung.«
+* **OGH RS0022989** (§ 9 Abs 5, § 1295 ABGB): »Wenn - aus welchen Gründen immer - ein Anspruch gegen
   ein Organ wegen der durch das Amtshaftungsgesetz gegebenen Beschränkungen nicht erhoben werden
   kann, kommt auch die - subsidiäre - Geltendmachung dieses Anspruches nach den allgemeinen
-  Bestimmungen des bürgerlichen Rechtes nicht in Betracht.“
-* **OGH RS0124590** (§ 9 Abs 5): „Für Klagen gegen juristische Personen des Privatrechts, die für
+  Bestimmungen des bürgerlichen Rechtes nicht in Betracht.«
+* **OGH RS0124590** (§ 9 Abs 5): »Für Klagen gegen juristische Personen des Privatrechts, die für
   hoheitliches Handeln in Pflicht genommen oder beliehen wurden, ist - ebenso wie für Klagen gegen
-  physische Personen als Organe - gemäß § 9 Abs 5 AHG der Rechtsweg unzulässig […]“
-* **OGH RS0049948** (§ 1 Abs 1): „Wenn eine Aufgabe ihrem Wesen nach hoheitlicher Natur ist, sind
+  physische Personen als Organe - gemäß § 9 Abs 5 AHG der Rechtsweg unzulässig […]«
+* **OGH RS0049948** (§ 1 Abs 1): »Wenn eine Aufgabe ihrem Wesen nach hoheitlicher Natur ist, sind
   auch alle mit ihrer Erfüllung verbundenen Verhaltensweisen als in Vollziehung der Gesetze erfolgt
   anzusehen, wenn sie nur einen hinreichend engen inneren und äußeren Zusammenhang mit der
-  hoheitlichen Aufgabe aufweisen.“ Das Modell nimmt „in Vollziehung der Gesetze“ als Eingabe.
+  hoheitlichen Aufgabe aufweisen.« Das Modell nimmt „in Vollziehung der Gesetze“ als Eingabe.
 
 ## Befunde
 

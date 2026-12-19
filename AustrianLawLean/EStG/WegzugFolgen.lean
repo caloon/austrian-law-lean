@@ -66,11 +66,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "EStG 1988 §27 Abs6" --gericht Vwgh` (2 Rechtssätze).
-* **VwGH 2013/13/0038 (RS X01, ECLI:AT:VWGH:2016:2013130038.X01)** zu § 31 Abs 2 Z 2 alt, im Wortlaut: „Für die
-  erfassten Transfers insbesondere innerhalb der Europäischen Union sollte ‚sichergestellt‘ werden, ‚dass
-  nur tatsächlich realisierte Wertsteigerungen der Besteuerung unterliegen‘.“ und: „Ein Vollzug der Regelung
+* **VwGH 2013/13/0038 (RS X01, ECLI:AT:VWGH:2016:2013130038.X01)** zu § 31 Abs 2 Z 2 alt, im Wortlaut: »Für die erfassten Transfers insbesondere innerhalb der Europäischen Union sollte ‚sichergestellt‘ werden, ‚dass nur tatsächlich realisierte Wertsteigerungen der Besteuerung unterliegen‘.« und: »Ein Vollzug der Regelung
   in einer Form, die für den Fall des Nichteintritts dieses Ereignisses zur selben steuerlichen Belastung
-  wie im Fall seines Eintritts führt, kann nicht im Sinne des Gesetzes sein.“ Der Rechtssatz zitiert das
+  wie im Fall seines Eintritts führt, kann nicht im Sinne des Gesetzes sein.« Der Rechtssatz zitiert das
   EuGH-Urteil vom 21. Mai 2015, C-657/13, Verder LabTec (EU:C:2015:331, Rn 43 bis 45) und die Änderung durch
   das Abgabenänderungsgesetz 2015 (BGBl. I Nr. 163). Er betrifft die alte Regelung; das Modell folgt dem
   heutigen Wortlaut (Nichtfestsetzung bis zur tatsächlichen Veräußerung).

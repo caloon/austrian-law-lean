@@ -62,15 +62,14 @@ Zitate:
 Abfrage `ris.py judikatur "BSchEG" --gericht Justiz` (auch mit `§3` bis `§6`), `--gericht Vwgh` und `--gericht Vfgh`: je 0 Treffer;
 die Rechtssätze stehen unter der Kurzbezeichnung `BArbSchlwEntschG` (Abfrage `ris.py judikatur "BArbschlwEntschG" --gericht Justiz
 --text` und Suchwort `Schlechtwetterentschädigung`, am 13. 12. 2026). Gelesen:
-* **OGH 4 Ob 21/77, 22. 3. 1977 (RS0058741, ECLI:AT:OGH0002:1977:RS0058741; ebenso RS0052182, ECLI:AT:OGH0002:1977:RS0052182,
-  mit 8 ObA 407/97d):** „Ein "allgemeiner" Arbeitsausfall, der alle Dienstnehmer eines Betriebes oder einen Teil davon ohne
+* **OGH 4 Ob 21/77, 22. 3. 1977 (RS0058741, ECLI:AT:OGH0002:1977:RS0058741; ebenso RS0052182, ECLI:AT:OGH0002:1977:RS0052182, mit 8 ObA 407/97d):** »Ein "allgemeiner" Arbeitsausfall, der alle Dienstnehmer eines Betriebes oder einen Teil davon ohne
   Rücksicht auf eine Krankheit (oder einen Unglücksfall) des einzelnen Arbeitnehmers betrifft, geht der Arbeitsverhinderung
-  des einzelnen Dienstnehmers durch Krankheit oder Unglücksfall vor.“ Das geht über den Gesetzestext hinaus; modelliert in
+  des einzelnen Dienstnehmers durch Krankheit oder Unglücksfall vor.« Das geht über den Gesetzestext hinaus; modelliert in
   `Anspruch.Verhinderung` und `vorrang_allgemeiner_ausfall` (Rechtsprechungssatz; Anwendung: wegen des Vorrangs bleibt der
   Krankenstand eines Arbeitnehmers, der sonst Schlechtwetterentschädigung bezogen hätte, ohne Einfluss auf diese).
-* **OGH 4 Ob 39/83, 26. 4. 1983 (RS0052174, ECLI:AT:OGH0002:1983:RS0052174):** „Ein Lehrling erhält, wenn er wegen Schlechtwetter
+* **OGH 4 Ob 39/83, 26. 4. 1983 (RS0052174, ECLI:AT:OGH0002:1983:RS0052174):** »Ein Lehrling erhält, wenn er wegen Schlechtwetter
   einen Arbeitsausfall erleidet, keine Schlechtwetterentschädigung, weil der Gesetzgeber davon ausgeht, daß der Lehrling auch in
-  einem solchen Fall ohnehin einen (unverkürzten) Anspruch auf Lehrlingsentschädigung hat.“ Der Rechtssatz bezieht sich nach seinen
+  einem solchen Fall ohnehin einen (unverkürzten) Anspruch auf Lehrlingsentschädigung hat.« Der Rechtssatz bezieht sich nach seinen
   Normangaben auf § 2 lit h in der Fassung BGBl. Nr. 219/1975. Die geltende lit h nennt nur Personen, die „gleichzeitig in zwei
   Lehrberufen ausgebildet und nicht nur in einem Betrieb nach § 1 beschäftigt werden“; ob der Rechtssatz zum geltenden Text noch
   trägt, ist hier nicht entschieden und nicht modelliert (siehe `## Spannungen`).

@@ -43,16 +43,14 @@ Kein Rechtssatz nennt die §§ 15 bis 18 (alle 39 Treffer der Abfrage „BauRG�
 VwGH am 13. 12. 2026: „BauRG §16“ und „BauRG §17“ je 0 Treffer; Volltext „Bauzins“ 4 Treffer, darunter diese zwei zur
 Grunderwerbsteuer (keiner der vier nennt das BauRG in seinen Normen):
 
-* **VwGH 82/16/0047**, 1. 7. 1982 (ECLI:AT:VWGH:1982:1982160047.X01, Rechtssatz zum GrEStG 1955): „Die Bestellung
-  (Begründung) des Baurechtes unterliegt dem Grunde nach der Grunderwerbssteuer.“ und „Die als Gegenleistung zu bewertende
+* **VwGH 82/16/0047**, 1. 7. 1982 (ECLI:AT:VWGH:1982:1982160047.X01, Rechtssatz zum GrEStG 1955): »Die Bestellung (Begründung) des Baurechtes unterliegt dem Grunde nach der Grunderwerbssteuer.« und »Die als Gegenleistung zu bewertende
   Bauzinsverpflichtung bestimmt sich demnach nach den Vorschriften des Bewertungsgesetzes aus dem Kapitalwert des
-  wiederkehrenden, auf bestimmte Zeit beschränkten Bauzinses“.
+  wiederkehrenden, auf bestimmte Zeit beschränkten Bauzinses«.
 * **VwGH 2005/16/0276**, 23. 2. 2006 (ECLI:AT:VWGH:2006:2005160276.X04, Rechtssatz zum GrEStG 1987): ein Bauzins von 1 Euro
   im Jahr war keine Gegenleistung für die Grunderwerbsteuer.
-* **VwGH Ra 2019/16/0163**, 9. 10. 2019 (ECLI:AT:VWGH:2019:RA2019160163.L03, Dokumentnummer JWR_2019160163_20191009L02,
-  Normen: BewG 1955 § 15 Abs 1, GGG 1984 § 26 Abs 3 Z 2; abgefragt am 14. 12. 2026): „Der Wert der Gegenleistung bei
+* **VwGH Ra 2019/16/0163**, 9. 10. 2019 (ECLI:AT:VWGH:2019:RA2019160163.L03, Dokumentnummer JWR_2019160163_20191009L02, Normen: BewG 1955 § 15 Abs 1, GGG 1984 § 26 Abs 3 Z 2; abgefragt am 14. 12. 2026): »Der Wert der Gegenleistung bei
   Einräumung eines Baurechtes für die Zeit von 30 Jahren gegen Leistung eines jährlichen Bauzinses ist mit dem 18-fachen des
-  Jahreswertes des Bauzinses zu ermitteln (vgl. VwGH 26.4.2018, Ra 2018/16/0047).“
+  Jahreswertes des Bauzinses zu ermitteln (vgl. VwGH 26.4.2018, Ra 2018/16/0047).«
 
 **Einordnung im geltenden Abgaben- und Gebührenrecht:** Die §§ 15 bis 18 BauRG gelten formell unverändert seit
 15. Juni 1912 und knüpften an die damalige Immobiliargebühr nach dem Gebührengesetz vom 9. Februar 1850, RGBl. Nr. 50 an

@@ -114,10 +114,10 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
 
 ## Rechtsprechung
 
-* **VwGH 18. 4. 1994, 92/10/0434** (ECLI:AT:VWGH:1994:1992100434.X05): „Die nach § 12 Abs 5 Z 1 SchBeihG den
+* **VwGH 18. 4. 1994, 92/10/0434** (ECLI:AT:VWGH:1994:1992100434.X05): »Die nach § 12 Abs 5 Z 1 SchBeihG den
   Grundbetrag für die Heimbeihilfe vermindernde zumutbare Unterhaltsleistung der Eltern ist eine nach den in § 12
   Abs 6 SchBeihG iVm § 12 Abs 9 und § 12 Abs 10 SchBeihG sowie den dort jeweils bezogenen Vorschriften
-  aufgestellten Richtlinien zu ermittelnde Größe.“ Dazu (X03): Die Bemessungsgrundlage ist „eine fiktive
+  aufgestellten Richtlinien zu ermittelnde Größe.« Dazu (X03): Die Bemessungsgrundlage ist „eine fiktive
   Berechnungsgröße, die bereits unter Berücksichtigung von Absetzbeträgen ausgehend vom tatsächlichen Einkommen
   zu ermitteln ist“. Das trägt den Aufbau des Modells: erst Bemessungsgrundlage (Abs 9, 10), dann Staffel
   (Abs 6), dann Verminderung (Abs 5). Die Entscheidung erging zur Fassung BGBl. Nr. 468/1990 (andere Beträge;
@@ -148,19 +148,18 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
   zählt dort mit. Für das Unterrichtsjahr (`gebuehrendeZehntel`) ist das eine **Analogie**: derselbe Satz 2 des
   § 18 Abs 3 („die vor der Einbringung des Antrages liegenden Monate“) gilt für beide.
 * Abfragen: `ris.py judikatur "SchBeihG 1983 §12" --gericht Vwgh` (4 Treffer, alle 92/10/0434),
-  `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §18"` beim VwGH (0 Treffer), Volltext „Schülerbeihilfe zweiten
-  Elternteil Absetzbetrag“ beim BVwG (4 Treffer). Zum Absetzbetrag für den zweiten Elternteil (§ 12 Abs 9: „Für
+  `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §18"` beim VwGH (0 Treffer), Volltext ‚Schülerbeihilfe zweiten
+  Elternteil Absetzbetrag‘ beim BVwG (4 Treffer). Zum Absetzbetrag für den zweiten Elternteil (§ 12 Abs 9: „Für
   den zweiten Elternteil ist jedenfalls …“) wurde zur geltenden Fassung keine Entscheidung gefunden, die ihn
   ausrechnet. VwGH 92/10/0434 zieht nach der Fassung von 1990 „dem Ehegatten (Z. 3)“ einen Absetzbetrag ab,
   also dem anderen Elternteil (Lesart des Zusammenhangs: die Eltern leisten ihm Unterhalt), obwohl beide Eltern
   Einkommen bezogen (ob jene Fassung den Satz über den zweiten Elternteil schon hatte, zeigt
   die gekürzte Wiedergabe in der Entscheidung nicht).
 * Weitere Entscheidungen des BVwG zu § 12 (W129 2240878-2 vom 9. 12. 2021, W129 2221246-2 vom 29. 8. 2019; Abfrage
-  nach der Norm § 12 und Volltext „Schulbeihilfe Heimbeihilfe zumutbare Unterhaltsleistung“, gelesen auf der
+  nach der Norm § 12 und Volltext ‚Schulbeihilfe Heimbeihilfe zumutbare Unterhaltsleistung‘, gelesen auf der
   RIS-Webseite am 11. 12. 2026) rechnen nur mit einer Beihilfe oder ohne Verminderung; keine teilt eine
   Verminderung auf beide Beihilfen auf.
-* **BVwG 10. 8. 2026, W129 2345433-1** (ECLI:AT:BVWG:2026:W129.2345433.1.00, Verwaltungsgericht) zu § 18 Abs 3:
-  Die Frist ist eine „materiell-rechtliche Fallfrist“ (das BVwG beruft sich auf VwGH 25. 1. 1993, 92/10/0386,
+* **BVwG 10. 8. 2026, W129 2345433-1** (ECLI:AT:BVWG:2026:W129.2345433.1.00, Verwaltungsgericht) zu § 18 Abs 3: Die Frist ist eine »materiell-rechtliche Fallfrist« (das BVwG beruft sich auf VwGH 25. 1. 1993, 92/10/0386,
   hier nicht selbst gelesen), für die Rechtzeitigkeit zählt
   das Einlangen bei der Behörde; verspätete Anträge können „nur für Zeiträume ab Antragseinbringung
   anspruchsbegründend sein“. Eine Ausnahme für Minderjährige oder fremduntergebrachte Kinder sieht das Gericht

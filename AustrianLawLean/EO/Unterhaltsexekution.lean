@@ -31,13 +31,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EO §291a"`, Gericht `Justiz`.
-* **OGH RS0128751** (ECLI:AT:OGH0002:2013:RS0128751, EO § 291a, § 291b, IO § 206 Abs 1), im Wortlaut:
-  „Zur Hereinbringung fälligen Unterhaltsrückstands kann auf den Differenzbetrag zwischen den
+* **OGH RS0128751** (ECLI:AT:OGH0002:2013:RS0128751, EO § 291a, § 291b, IO § 206 Abs 1), im Wortlaut: »Zur Hereinbringung fälligen Unterhaltsrückstands kann auf den Differenzbetrag zwischen den
   Existenzminima nach § 291a EO und § 291b EO trotz der Exekutionssperre des § 206 Abs 1 IO Exekution
-  geführt werden.“
-* **OGH RS0125931** (ECLI:AT:OGH0002:2010:RS0125931), im Wortlaut: „Die Belastbarkeit des
+  geführt werden.«
+* **OGH RS0125931** (ECLI:AT:OGH0002:2010:RS0125931), im Wortlaut: »Die Belastbarkeit des
   Unterhaltspflichtigen richtet sich nach dem Unterhaltsexistenzminimum gemäß § 291b EO, das ausnahmsweise
-  in den Grenzen des § 292b EO unterschritten werden kann.“
+  in den Grenzen des § 292b EO unterschritten werden kann.«
 
 ## Befunde
 

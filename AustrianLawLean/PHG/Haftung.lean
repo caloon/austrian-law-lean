@@ -81,33 +81,32 @@ bestehende Fassung ab.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu PHG § 1, § 2, § 5 und § 8.
-* **OGH RS0111170** (PHG § 1): „Unter Sachschaden ist nicht der am Produkt entstandene Schaden zu
+* **OGH RS0111170** (PHG § 1): »Unter Sachschaden ist nicht der am Produkt entstandene Schaden zu
   verstehen, sondern der sogenannte Folgeschaden, den ein Fehler des Produkts an anderen Sachen als
   dem fehlerhaften Produkt verursacht hat. Ein bloßer („reiner“) Vermögensschaden, der schon im
   Rahmen der Produkt-Verschuldenshaftung prinzipiell außer Ansatz bliebe, scheidet aus dem
-  Anwendungsbereich des PHG aus.“ (Modell: `Schadenart.erfasst`.)
-* **OGH RS0111171** (PHG § 1): Der Ersatz ist „auf die Kosten der Wiederherstellung einer beschädigten
+  Anwendungsbereich des PHG aus.« (Modell: `Schadenart.erfasst`.)
+* **OGH RS0111171** (PHG § 1): Der Ersatz ist »auf die Kosten der Wiederherstellung einer beschädigten
   Sache oder den Ersatz deren Wertes zu beschränken. Für „Sachfolgeschäden“, insbesondere
-  entgangenen Gewinn, ist nach dem PHG kein Ersatz zu leisten.“ (Nicht gesondert modelliert: der
+  entgangenen Gewinn, ist nach dem PHG kein Ersatz zu leisten.« (Nicht gesondert modelliert: der
   Schaden ist ein Parameter.)
-* **OGH RS0114120** (PHG § 1): „Da das Produkthaftpflichtgesetz eine verschuldensunabhängige
+* **OGH RS0114120** (PHG § 1): »Da das Produkthaftpflichtgesetz eine verschuldensunabhängige
   Produkthaftung normiert, ist dem Hersteller der Einwand sorgfältiger Produktion und Kontrolle
   abgeschnitten. Es besteht demgemäß auch die Haftung, wenn ein sogenannter „Ausreißer“ vorliegt
-  […].“ (Modell: `Sachverhalt` hat kein Verschuldensfeld, siehe `phg_ohne_verschulden`.)
-* **OGH RS0133745** (PHG §§ 1, 4, 5): Das körperliche Exemplar einer Zeitung mit einem unrichtigen
-  Gesundheitstipp „ist kein „fehlerhaftes Produkt““. (Der Gedanke steht hinter dem Parameter
+  […].« (Modell: `Sachverhalt` hat kein Verschuldensfeld, siehe `phg_ohne_verschulden`.)
+* **OGH RS0133745** (PHG §§ 1, 4, 5): Das körperliche Exemplar einer Zeitung mit einem unrichtigen Gesundheitstipp »ist kein „fehlerhaftes Produkt“«. (Der Gedanke steht hinter dem Parameter
   `produkt`.)
-* **OGH RS0107605** (PHG §§ 2, 5): „Jede Ersatzpflicht setzt ein fehlerhaftes Produkt voraus. […]
+* **OGH RS0107605** (PHG §§ 2, 5): »Jede Ersatzpflicht setzt ein fehlerhaftes Produkt voraus. […]
   Ausschlaggebend hiefür sind die berechtigten Sicherheitserwartungen, ein objektiver Maßstab […].
-  Was im Einzelfall an Produktsicherheit erwartet werden darf, ist eine Rechtsfrage […].“ (Modell:
+  Was im Einzelfall an Produktsicherheit erwartet werden darf, ist eine Rechtsfrage […].« (Modell:
   `fehlerhaft` mit dem Parameter `erwartet`.)
-* **OGH RS0117224** (PHG § 2 Z 1): „[…] soll bei Sachschäden nicht „jedermann“ in den Schutzbereich
-  des Gesetzes fallen, sondern lediglich die Verbraucher (Konsumenten) […].“ (Zu `sachschadenErsatz`.)
-* **OGH RS0135248** (PHG § 8 Z 1): „Der Haftungsausschluss des § 8 Z 1 PHG kommt zur Anwendung, wenn
+* **OGH RS0117224** (PHG § 2 Z 1): »[…] soll bei Sachschäden nicht „jedermann“ in den Schutzbereich
+  des Gesetzes fallen, sondern lediglich die Verbraucher (Konsumenten) […].« (Zu `sachschadenErsatz`.)
+* **OGH RS0135248** (PHG § 8 Z 1): »Der Haftungsausschluss des § 8 Z 1 PHG kommt zur Anwendung, wenn
   der Fehler des Produkts auf die Befolgung zwingender Normen zurückzuführen ist, und diese für ihn
-  ursächlich sind, das Produkt also „so und nicht anders“ hergestellt werden musste.“
-* **OGH RS0126150** (PHG § 8 Z 2): „[…] ist auf den höchsten Stand der Wissenschaft und Technik
-  abzustellen, wie er im Zeitpunkt des Inverkehrbringens des betreffenden Produkts existierte.“
+  ursächlich sind, das Produkt also „so und nicht anders“ hergestellt werden musste.«
+* **OGH RS0126150** (PHG § 8 Z 2): »[…] ist auf den höchsten Stand der Wissenschaft und Technik
+  abzustellen, wie er im Zeitpunkt des Inverkehrbringens des betreffenden Produkts existierte.«
 * **Anwendung (keine Rechtsprechung):** Die Reihenfolge der Prüfung, die Verrechnung des Selbstbehalts
   vor dem Mitverschulden und die Zeiteinheit „Monat“ sind Modellannahmen.
 

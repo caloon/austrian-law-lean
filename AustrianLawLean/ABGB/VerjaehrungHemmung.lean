@@ -53,19 +53,17 @@ Zitate:
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478, § 1495, § 1496, § 1497 und
 § 1494; die Entscheidungstexte wurden im RIS selbst gelesen.
-* **§ 903 Satz 3 für Verjährungsfristen:** Entscheidungstext **OGH 4 Ob 546/92, 10. November 1992**: „[…] nach
+* **§ 903 Satz 3 für Verjährungsfristen:** Entscheidungstext **OGH 4 Ob 546/92, 10. November 1992**: »[…] nach
   nunmehr ständiger Rechtsprechung des Obersten Gerichtshofes […] § 903 Satz 3 ABGB auf alle
-  materiellrechtlichen Fristen des Privatrechts, also auch die Verjährungsfristen, Anwendung findet.“ In
-  derselben Entscheidung (Verzicht auf die Verjährungseinrede bis Samstag, 30. Juni 1990): „[…] sind auch
-  konkludente gegenteilige Parteiendispositionen möglich […]“. **RS0017550**: „Die Bestimmung des § 903 letzter
-  Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58 […])“.
-  **RS0017546** trägt als Rechtssatztext noch die frühere Ansicht („§ 903 Satz 3 ABGB gilt nur für
-  rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.“),
+  materiellrechtlichen Fristen des Privatrechts, also auch die Verjährungsfristen, Anwendung findet.« In
+  derselben Entscheidung (Verzicht auf die Verjährungseinrede bis Samstag, 30. Juni 1990): »[…] sind auch
+  konkludente gegenteilige Parteiendispositionen möglich […]«. **RS0017550**: »Die Bestimmung des § 903 letzter
+  Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58 […])«.
+  **RS0017546** trägt als Rechtssatztext noch die frühere Ansicht (»§ 903 Satz 3 ABGB gilt nur für
+  rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.«),
   die Beisätze (T1, T3) und die Entscheidungsliste („Ausdrücklich gegenteilig“, „Gegenteilig“ ab
-  7 Ob 206/66, 7. Dezember 1966) zeigen die spätere Gegenmeinung. **RS0017537**: § 903 Satz 3 bezieht sich
-  „gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art)“. **RS0017532**:
-  „Die vereinbarte Befristung unterliegt einer Auslegung dahin, ob mit ihr die dispositive Regel des § 903,
-  letzter Satz, ABGB abbedungen wurde oder nicht.“
+  7 Ob 206/66, 7. Dezember 1966) zeigen die spätere Gegenmeinung. **RS0017537**: § 903 Satz 3 bezieht sich »gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art)«. **RS0017532**: »Die vereinbarte Befristung unterliegt einer Auslegung dahin, ob mit ihr die dispositive Regel des § 903,
+  letzter Satz, ABGB abbedungen wurde oder nicht.«
 * **Samstag und Karfreitag, Hemmungsgesetz:** Das Bundesgesetz BGBl Nr 37/1961 („Hemmung des Fristenlaufes durch Samstage und
   den Karfreitag“, § 1 Abs 1: „Soweit auf Grund bundesgesetzlicher Vorschriften der Ablauf einer Frist durch
   einen Sonntag oder einen gesetzlichen Feiertag gehemmt wird, tritt diese Hemmung auch dann ein, wenn das
@@ -87,86 +85,69 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   RS0017537 und RS0038007 stützen sich für den Samstag auf das aufgehobene BGBl Nr 37/1961. Der Karfreitag ist von Österreich
   zu Art 5 notifiziert worden, seit BGBl. I Nr. 22/2019 aber kein Feiertag nach dem ARG; ob die Notifikation noch gilt, ist offen
   (Wertung `karfreitagNotifiziert`).
-* **Vergleichsverhandlungen, Ablaufhemmung:** **RS0034518** (seit 2 Ob 31/75): „Im Falle von
+* **Vergleichsverhandlungen, Ablaufhemmung:** **RS0034518** (seit 2 Ob 31/75): »Im Falle von
   Vergleichsverhandlungen über die Abwicklung von Schadenersatzansprüchen handelt es sich um einen von der
-  Rechtsprechung herausgebildeten besonderen Fall einer Ablaufshemmung (§§ 7, 863, 914, 1494 ff ABGB).“
-  **RS0034501**: „Werden Vergleichsverhandlungen bis zum Ablauf der Verjährungszeit weitergeführt, dann kann dies,
+  Rechtsprechung herausgebildeten besonderen Fall einer Ablaufshemmung (§§ 7, 863, 914, 1494 ff ABGB).«
+  **RS0034501**: »Werden Vergleichsverhandlungen bis zum Ablauf der Verjährungszeit weitergeführt, dann kann dies,
   wenn das Gegenteil nicht klar zum Ausdruck gebracht wird, nur bedeuten, dass der Verpflichtete von seinem
-  Recht, im zukünftigen Prozess Verjährung einzuwenden, keinen Gebrauch machen wolle. […]“ **RS0034472**: Wer
-  „von Anfang an die Forderungen des Gläubigers ab[lehnt]“, führt keine die Verjährung hemmenden
+  Recht, im zukünftigen Prozess Verjährung einzuwenden, keinen Gebrauch machen wolle. […]« **RS0034472**: Wer »von Anfang an die Forderungen des Gläubigers ab[lehnt]«, führt keine die Verjährung hemmenden
   Vergleichsverhandlungen. Die Rechtsprechung ist also eine Linie: keine Fortlaufshemmung (RS0034636, nächster
   Punkt), aber eine Ablaufhemmung, wenn die Verhandlungen bis zum Fristende geführt wurden und die Klage in
   angemessener Frist nach dem Abbruch folgt (RS0034942).
-* **Keine Fortlaufshemmung:** **RS0034636** (Normen § 1494, § 1497 IV B): „Die Dauer der
-  Vergleichsverhandlungen ist nicht, wie bei der Hemmung der Verjährung, in die Verjährungsfrist
-  eingerechnet.“ Entscheidungstext **OGH 4 Ob 124/14k, 21. Oktober 2014**: „[…] die Dauer der
+* **Keine Fortlaufshemmung:** **RS0034636** (Normen § 1494, § 1497 IV B): »Die Dauer der Vergleichsverhandlungen ist nicht, wie bei der Hemmung der Verjährung, in die Verjährungsfrist eingerechnet.« Entscheidungstext **OGH 4 Ob 124/14k, 21. Oktober 2014** (`ECLI:AT:OGH0002:2014:0040OB00124.14K.1021.000`): »[…] die Dauer der
   Vergleichsverhandlungen nicht, wie bei der Hemmung der Verjährung, in die Verjährungsfrist eingerechnet wird
-  (RIS-Justiz RS0034636 ).“ Beisatz in **OGH 3 Ob 222/12m, 23. Jänner 2013**: „Vergleichsverhandlungen haben
+  (RIS-Justiz RS0034636 ).« Beisatz in **OGH 3 Ob 222/12m, 23. Jänner 2013** (`ECLI:AT:OGH0002:2013:0030OB00222.12M.0123.000`): »Vergleichsverhandlungen haben
   keineswegs die Unterbrechung der Verjährung zur Folge, ja nicht einmal eine Fortlaufshemmung der
-  Verjährungsfrist während ihrer Dauer.“ **RS0034942** (Entscheidung **OGH 2 Ob 375/64, 29. April 1965**,
-  zuletzt **7 Ob 219/04p, 22. Dezember 2004**): „Werden in einem Schadensfall (Verkehrsunfall)
+  Verjährungsfrist während ihrer Dauer«. **RS0034942** (Entscheidung **OGH 2 Ob 375/64, 29. April 1965**, zuletzt **7 Ob 219/04p, 22. Dezember 2004**): »Werden in einem Schadensfall (Verkehrsunfall)
   Vergleichsverhandlungen zwischen dem Legalzessionar des Geschädigten und dem Haftpflichtversicherer des
   Schädigers geführt und wird die Schadenersatzklage innerhalb angemessener Frist nach Abbruch der
   Verhandlung eingebracht, dann kann bezüglich aller Ansprüche des Geschädigten der Einwand der Verjährung
-  nicht wirksam erhoben werden.“ Beisätze dazu: „Klagseinbringung achtzehn Monate nach Ablehnungsschreiben
+  nicht wirksam erhoben werden.« Beisätze dazu: „Klagseinbringung achtzehn Monate nach Ablehnungsschreiben
   ist auch bei einem ausländischem Kläger nicht mehr fristgerecht.“ (2 Ob 27/84, 18. Dezember 1984); „Klage
   fünf Monate nach Scheitern der Vergleichsverhandlungen ist nicht mehr binnen angemessener Frist.“
   (2 Ob 664/86, 26. Mai 1987). RS0034518 und RS0034942 nennen Schadenersatzansprüche und den Verkehrsunfall; die Übertragung
   auf andere Ansprüche ist **Analogie**. Was „angemessen“ ist, ist Wertung: im Modell der Parameter `angemessen`.
-* **Hemmung nach § 1495:** **RS0117534**: „§ 1495 ABGB normiert eine Fortlaufshemmung. Sie hindert also
-  Beginn und Lauf der Verjährung. Vor der Scheidung der Ehe kann die Verjährung gar nicht beginnen.“
-  Entscheidungstext **OGH 10 Ob 59/11s, 30. August 2011**: „Die Hemmung endet daher erst mit
+* **Hemmung nach § 1495:** **RS0117534**: »§ 1495 ABGB normiert eine Fortlaufshemmung. Sie hindert also Beginn und Lauf der Verjährung. Vor der Scheidung der Ehe kann die Verjährung gar nicht beginnen.« Entscheidungstext **OGH 10 Ob 59/11s, 30. August 2011** (`ECLI:AT:OGH0002:2011:0100OB00059.11S.0830.000`): »Die Hemmung endet daher erst mit
   (rechtskräftiger) Auflösung der Ehe, also zB durch Scheidung (§ 46 EheG), nicht aber schon mit der
   Einbringung der Scheidungsklage oder, selbst wenn die Ehegatten seit Jahren getrennt leben, mit Auflösung
-  der häuslichen Gemeinschaft“. **RS0127198** nennt die gegenteilige Entscheidung 8 ObA 250/95 (**RS0102959**:
-  Begrenzung auf sechs Jahre bei Aufhebung der häuslichen Gemeinschaft) „vereinzelt geblieben“; das Modell
+  der häuslichen Gemeinschaft«. **RS0127198** nennt die gegenteilige Entscheidung 8 ObA 250/95 (**RS0102959**: Begrenzung auf sechs Jahre bei Aufhebung der häuslichen Gemeinschaft) „vereinzelt geblieben“; das Modell
   folgt dem Wortlaut („solange die Ehe […] andauert“) und der herrschenden Rechtsprechung, keine Spannung.
-  **RS0034679**: „Für die Dauer der Ehe gilt zwischen den Ehegatten diese Hemmungsvorschrift
-  uneingeschränkt.“
-* **Hemmung nach § 1496:** **RS0034405**: Wird die Fälligkeit „durch eine zwischen Gläubiger und Schuldner
+  **RS0034679**: »Für die Dauer der Ehe gilt zwischen den Ehegatten diese Hemmungsvorschrift
+  uneingeschränkt.«
+* **Hemmung nach § 1496:** **RS0034405**: Wird die Fälligkeit »durch eine zwischen Gläubiger und Schuldner
   vereinbarte Stundung oder durch ein Moratorium […] hinausgeschoben, so tritt nach der herrschenden Lehre
-  in analoger Anwendung der Bestimmungen des § 1496 ABGB auch eine Hemmung der Verjährung ein“ (Analogie,
-  Lehre); **RS0017597**: „Eine ‚reine‘ Stundung, welche die Fälligkeit unberührt lässt, aber ihre Geltendmachung
-  hinausschiebt, hemmt den Lauf der Verjährungsfrist.“ **RS0034671**: „Keine Hemmung der Verjährung durch
-  Aufenthalt des Schuldners im Ausland.“ **RS0034447**: § 1496 betrifft nicht Fälle, in denen das voll
+  in analoger Anwendung der Bestimmungen des § 1496 ABGB auch eine Hemmung der Verjährung ein« (Analogie,
+  Lehre); **RS0017597**: »Eine ‚reine‘ Stundung, welche die Fälligkeit unberührt lässt, aber ihre Geltendmachung
+  hinausschiebt, hemmt den Lauf der Verjährungsfrist.« **RS0034671**: »Keine Hemmung der Verjährung durch
+  Aufenthalt des Schuldners im Ausland.« **RS0034447**: § 1496 betrifft nicht Fälle, in denen das voll
   funktionsfähige Gericht zuständig ist, der Gesetzgeber aber eine andere Behörde bestimmt hat.
-* **Gehörige Fortsetzung (§ 1497):** **RS0034849**: „Eine gehörige Fortsetzung ist nicht anzunehmen, wenn der
+* **Gehörige Fortsetzung (§ 1497):** **RS0034849**: »Eine gehörige Fortsetzung ist nicht anzunehmen, wenn der
   Kläger eine ungewöhnliche Untätigkeit an den Tag legt und damit zum Ausdruck bringt, dass ihm an der
-  Erreichung seines Prozesszieles nichts gelegen ist.“ **RS0034805**: „[…] ist es Aufgabe des Klägers,
+  Erreichung seines Prozesszieles nichts gelegen ist.« **RS0034805**: »[…] ist es Aufgabe des Klägers,
   beachtliche Gründe für die Untätigkeit und für die Nichtaufnahme und Nichtfortsetzung des Verfahrens
-  vorzubringen und erforderlichenfalls zu beweisen.“ **RS0034648**: „Es kommt nicht nur auf die Dauer der
+  vorzubringen und erforderlichenfalls zu beweisen.« **RS0034648**: »Es kommt nicht nur auf die Dauer der
   Untätigkeit, sondern auch darauf an, ob der Kläger triftige Gründe für sein Zögern in der Fortsetzung des
-  Prozesses ins Treffen führen kann.“ **RS0034867**: „Der Kläger kann sich zur Rechtfertigung seiner
-  Untätigkeit nur auf solche Gründe berufen, die im Verhältnis zwischen den Prozessparteien liegen.“
-  Entscheidungstext **OGH 4 Ob 124/14k, 21. Oktober 2014**: „Erst wenn der Kläger nach dem endgültigen
-  Scheitern von Vergleichsverhandlungen nicht innerhalb angemessener Frist den Fortsetzungsantrag stellt, kann
-  es zur Beseitigung der Unterbrechungswirkung der an sich rechtzeitig eingebrachten, aber dann nicht
-  gehörig fortgesetzten Klage kommen“; „[…] die gehörige Fortsetzung der Klage eine Voraussetzung für die
-  durch die Einbringung der Klage grundsätzlich bewirkte Unterbrechung der Verjährung ist“. **RS0034525**:
-  „Die Abweisung einer negativen Feststellungsklage des Schuldners unterbricht nicht den Lauf der
-  Verjährungsfrist.“ Ob die Untätigkeit „ungewöhnlich“ war und ob die Gründe „triftig“ sind, ist Wertung: im
+  Prozesses ins Treffen führen kann.« **RS0034867**: »Der Kläger kann sich zur Rechtfertigung seiner Untätigkeit nur auf solche Gründe berufen, die im Verhältnis zwischen den Prozessparteien liegen.« Entscheidungstext **OGH 4 Ob 124/14k, 21. Oktober 2014** (`ECLI:AT:OGH0002:2014:0040OB00124.14K.1021.000`): »Erst wenn der Kläger nach dem endgültigen Scheitern von Vergleichsverhandlungen nicht innerhalb angemessener Frist den Fortsetzungsantrag stellt, kann es zur Beseitigung der Unterbrechungswirkung der an sich rechtzeitig eingebrachten, aber dann nicht gehörig fortgesetzten Klage kommen«; (`ECLI:AT:OGH0002:2014:0040OB00124.14K.1021.000`) »[…] die gehörige Fortsetzung der Klage eine Voraussetzung für die
+  durch die Einbringung der Klage grundsätzlich bewirkte Unterbrechung der Verjährung ist«. **RS0034525**: »Die Abweisung einer negativen Feststellungsklage des Schuldners unterbricht nicht den Lauf der
+  Verjährungsfrist.« Ob die Untätigkeit „ungewöhnlich“ war und ob die Gründe „triftig“ sind, ist Wertung: im
   Modell die `Wertung`en `ungewoehnlicheUntaetigkeit` und `grundTriftig` (seit AP 209c, früher `Bool`, Voreinstellung `false`);
   ob der Kläger Gründe vorgebracht und bewiesen hat (RS0034805), ist dagegen eine Tatsache des Verfahrens
   (`grundVorgebrachtUndBewiesen`, ein Pflichtfeld).
-* **Judikatsschuld:** **RS0085090**: „Durch jede rechtskräftige Exekutionsbewilligung wird die Verjährung
+* **Judikatsschuld:** **RS0085090**: »Durch jede rechtskräftige Exekutionsbewilligung wird die Verjährung
   unterbrochen. Sie beginnt mit dem letzten Exekutionsschritt beziehungsweise mit der Beendigung der
-  Exekution neu zu laufen.“ Entscheidungstext **OGH 3 Ob 107/95, 11. Oktober 1995**: „Der dreijährigen
-  Verjährung des § 1480 ABGB unterliegen auch die im Urteil für die Zukunft zugesprochenen Zinsen […]. Die
-  Verjährung der Judikatsschuld wird durch Exekutionsführung unterbrochen“. Dass die Judikatsschuld selbst in
-  dreißig Jahren verjährt, steht in den gelesenen Gründen dieser Entscheidung nicht ausdrücklich; das
-  Erstgericht hatte „die 30-jährige Verjährungsfrist“ für die im Urteil für die Vergangenheit zugesprochenen
+  Exekution neu zu laufen.« Entscheidungstext **OGH 3 Ob 107/95, 11. Oktober 1995**: „Der dreijährigen Verjährung des § 1480 ABGB unterliegen auch die im Urteil für die Zukunft zugesprochenen Zinsen […]. Die Verjährung der Judikatsschuld wird durch Exekutionsführung unterbrochen“. Dass die Judikatsschuld selbst in dreißig Jahren verjährt, steht in den gelesenen Gründen dieser Entscheidung nicht ausdrücklich; das Erstgericht hatte, so die Darstellung der Entscheidung (ihr Text liegt nicht im Zwischenspeicher, die Wendung ist daher nicht als Wortlaut geprüft), ‚die 30-jährige Verjährungsfrist‘ für die im Urteil für die Vergangenheit zugesprochenen
   Zinsen angenommen und der OGH die Revision nicht für berechtigt erklärt. Das Modell setzt für die
   Judikatsschuld die dreißig Jahre des § 1478 an (**Anwendung**). Für den Beginn ab Rechtskraft spricht
   OGH 2 Ob 116/16x (dort zum Feststellungsurteil, Randzahl 2.1: dreißig Jahre ab Rechtskraft); RS0034474 nennt
   für das Feststellungsurteil dagegen die Zustellung als Beginn (Abweichung innerhalb der Rechtsprechung, vom
   Modell nicht abgebildet).
 * **Gewährleistungsfrist als Verjährungsfrist:** **RS0133946** (Entscheidungstext **OGH 4 Ob 27/22g,
-  29. März 2022**): „Seit dem GewRÄG – wie auch durch die Überschrift vor § 933 ABGB klargestellt ist –
+  29. März 2022**): »Seit dem GewRÄG – wie auch durch die Überschrift vor § 933 ABGB klargestellt ist –
   handelt es sich bei den Gewährleistungsfristen um Verjährungsfristen. Nach der geltenden Rechtslage kann
   jedenfalls keinem Zweifel unterliegen, dass die Beweislast für das Vorliegen der Verjährung begründenden
-  Umstände den Übergeber trifft.“ **RS0018790**: „Die Vorschrift über die Unterbrechung der Verjährung
+  Umstände den Übergeber trifft.« **RS0018790**: »Die Vorschrift über die Unterbrechung der Verjährung
   (§ 1497 ABGB) ist auf die Gewährleistungsfristen analog anwendbar (Erfordernis der gehörigen Fortsetzung der
-  Klage).“ (Analogie, aus der Zeit vor dem GewRÄG; Wortlaut des Rechtssatzes.)
+  Klage).« (Analogie, aus der Zeit vor dem GewRÄG; Wortlaut des Rechtssatzes.)
 
 ## Spannungen
 

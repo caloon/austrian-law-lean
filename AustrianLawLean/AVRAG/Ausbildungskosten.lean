@@ -37,31 +37,27 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 OGH, Abfrage `ris.py judikatur "AVRAG §2d" --gericht Justiz` (14 Treffer, die ersten zehn gelesen).
 Die folgenden Rechtssätze stehen im Wortlaut.
-* **RS0124682** (OGH, 9ObA126/08g u. a.): „Eine Vereinbarung über den Rückersatz von
+* **RS0124682** (OGH, 9ObA126/08g u. a.): »Eine Vereinbarung über den Rückersatz von
   Ausbildungskosten, die die Höhe der Rückerstattungsverpflichtung nicht aliquot, berechnet vom
   Zeitpunkt der Beendigung der Ausbildung bis zum Ende der zulässigen Bindungsdauer, ausweist, ist
-  nichtig und zur Gänze unwirksam.“ Ebenso **RS0133219** (8ObA33/20s): Eine von Abs 3 Z 3
-  abweichende Ausgestaltung der zeitlichen Aliquotierung hat „die Unwirksamkeit der gesamten
-  Rückzahlungsvereinbarung zur Folge“.
-* **RS0127499** (OGH, 9ObA125/11i u. a.): „[…] so muss noch vor einer bestimmten Ausbildung eine
+  nichtig und zur Gänze unwirksam.« Ebenso **RS0133219** (8ObA33/20s): Eine von Abs 3 Z 3 abweichende Ausgestaltung der zeitlichen Aliquotierung hat »die Unwirksamkeit der gesamten
+  Rückzahlungsvereinbarung zur Folge«.
+* **RS0127499** (OGH, 9ObA125/11i u. a.): »[…] so muss noch vor einer bestimmten Ausbildung eine
   schriftliche Vereinbarung darüber geschlossen werden, aus der auch die konkrete Höhe der zu
-  ersetzenden Ausbildungskosten hervorgeht.“
-* **RS0125435** (OGH, 9ObA53/09y u. a.): „Dass der Gesetzgeber in § 2d AVRAG von dem Arbeitnehmer
+  ersetzenden Ausbildungskosten hervorgeht.«
+* **RS0125435** (OGH, 9ObA53/09y u. a.): »Dass der Gesetzgeber in § 2d AVRAG von dem Arbeitnehmer
   vermittelten „Spezialkenntnissen“ spricht, schließt nicht aus, dass auch die Vermittlung
   allgemeiner Kenntnisse rückersatzfähig ist, sofern solche allgemeinen Kenntnisse auf dem
-  Arbeitsmarkt verwertbar sind.“
-* **RS0134745** (OGH, 8ObA82/23a): „Bei Fehlen eines erfolgreichen Ausbildungsabschlusses iSd
+  Arbeitsmarkt verwertbar sind.«
+* **RS0134745** (OGH, 8ObA82/23a): »Bei Fehlen eines erfolgreichen Ausbildungsabschlusses iSd
   § 2d Abs 1 AVRAG besteht eine Verpflichtung zur Rückzahlung der Kosten dann, wenn der
-  Arbeitnehmer den Ausbildungserfolg schuldhaft vereitelt hat.“
-* **RS0126389** (OGH, 8ObA70/09s u. a.): Für die Dienstfreistellung nach Abs 2 ist darauf
-  abzustellen, „ob der Arbeitnehmer während der Ausbildung unter Fortzahlung des Entgelts von seinen
+  Arbeitnehmer den Ausbildungserfolg schuldhaft vereitelt hat.«
+* **RS0126389** (OGH, 8ObA70/09s u. a.): Für die Dienstfreistellung nach Abs 2 ist darauf abzustellen, »ob der Arbeitnehmer während der Ausbildung unter Fortzahlung des Entgelts von seinen
   üblichen betrieblichen Aufgaben gänzlich freigestellt ist und sich stattdessen der Ausbildung
-  widmet.“
-* **RS0133779** (OGH, 9ObA66/21b): Die Wirksamkeit der Vereinbarung eines Minderjährigen hängt
-  von der Zustimmung des gesetzlichen Vertreters ab, „nicht aber von einer gerichtlichen
-  Genehmigung“.
-* **RS0132752** (OGH, 9ObA35/19s): Eine rückersatzschädliche Kündigung nach Abs 4 Z 5 liegt auch vor,
-  wenn der Arbeitgeber „mit einer saisonbedingten Wiedereinstellungszusage“ kündigt.
+  widmet.«
+* **RS0133779** (OGH, 9ObA66/21b): Die Wirksamkeit der Vereinbarung eines Minderjährigen hängt von der Zustimmung des gesetzlichen Vertreters ab, »nicht aber von einer gerichtlichen
+  Genehmigung«.
+* **RS0132752** (OGH, 9ObA35/19s): Eine rückersatzschädliche Kündigung nach Abs 4 Z 5 liegt auch vor, wenn der Arbeitgeber »mit einer saisonbedingten Wiedereinstellungszusage« kündigt.
 Die Verbindung von RS0127499 mit dem Modell (Feld `vorAusbildungMitHoehe`) und die Anwendung der
 Aliquotierung auch auf das fortgezahlte Entgelt (Annahme 3) sind **Lehre bzw. Annahme**, nicht
 Wortlaut der Rechtssätze.

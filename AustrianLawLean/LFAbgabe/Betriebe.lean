@@ -23,8 +23,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt (8. 12. 2026): beim VwGH `ris.py judikatur "AbglufBG"` und beim VfGH `"AbglufBG Art1"`: kein Treffer; die Volltextsuche „Abgabe von land- und forstwirtschaftlichen Betrieben“ beim VwGH ergibt drei Rechtssätze, die diese Abgabe nicht betreffen (Beamte, § 44 FLAG).
-Zum **Beitrag** nach § 44 FLAG, der am selben Messbetrag anknüpft: VwGH 22. 12. 2004, 2000/15/0031 (ECLI:AT:VWGH:2004:2000150031.X01): „Beitragsgrundlage ist im ersten Fall der vom Einheitswert des Betriebes abgeleitete Grundsteuermessbetrag (§ 44 Abs. 1 FLAG)“ (das Wort „Beitragsgrundlage“ steht für den Beitrag nach FLAG; für die Abgabe sagt der Wortlaut „Bemessungsgrundlage“); VwGH 24. 4. 2014, 2011/15/0033 (ECLI:AT:VWGH:2014:2011150033.X02): „Die hier zu beurteilenden Beiträge von land- und forstwirtschaftlichen Betrieben nach § 44 FLAG sind (innerstaatlich) Abgaben iSd F-VG.“
+Abgefragt (8. 12. 2026): beim VwGH `ris.py judikatur "AbglufBG"` und beim VfGH `"AbglufBG Art1"`: kein Treffer; die Volltextsuche ‚Abgabe von land- und forstwirtschaftlichen Betrieben‘ beim VwGH ergibt drei Rechtssätze, die diese Abgabe nicht betreffen (Beamte, § 44 FLAG).
+Zum **Beitrag** nach § 44 FLAG, der am selben Messbetrag anknüpft: VwGH 22. 12. 2004, 2000/15/0031 (ECLI:AT:VWGH:2004:2000150031.X01): »Beitragsgrundlage ist im ersten Fall der vom Einheitswert des Betriebes abgeleitete Grundsteuermessbetrag (§ 44 Abs. 1 FLAG)« (das Wort „Beitragsgrundlage“ steht für den Beitrag nach FLAG; für die Abgabe sagt der Wortlaut „Bemessungsgrundlage“); VwGH 24. 4. 2014, 2011/15/0033 (ECLI:AT:VWGH:2014:2011150033.X02): »Die hier zu beurteilenden Beiträge von land- und forstwirtschaftlichen Betrieben nach § 44 FLAG sind (innerstaatlich) Abgaben iSd F-VG.«
 **Keine Rechtsprechung zur Abgabe selbst** (nicht gefunden: eine Entscheidung zum Bundesgesetz BGBl. Nr. 166/1960; Gesetzesnummer 10003917 hat im RIS auch keine VfGH-Treffer). **Kein Praxisfall.**
 
 ## Befunde

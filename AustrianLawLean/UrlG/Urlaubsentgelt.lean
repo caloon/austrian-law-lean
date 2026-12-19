@@ -29,17 +29,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH zu § 6 UrlG (57 Treffer am 4. 12. 2026).
-* **OGH RS0058728** (`ECLI:AT:OGH0002:1988:RS0058728`, zuletzt 9ObA26/26b): „Diese Bestimmungen gehen vom
+* **OGH RS0058728** (`ECLI:AT:OGH0002:1988:RS0058728`, zuletzt 9ObA26/26b): »Diese Bestimmungen gehen vom
   sogenannten Ausfallsprinzip aus. Demnach hat der Arbeitnehmer während seines Urlaubs oder eines
   Krankenstandes grundsätzlich jenes Entgelt zu erhalten, das er verdient hätte, wenn er in dieser Zeit
-  gearbeitet hätte.“ (Die Bestimmungen sind § 3 Abs 3 EFZG, § 6 Abs 3 UrlG, § 10 UrlG.)
-* **OGH RS0116309** (`ECLI:AT:OGH0002:2002:RS0116309`): „[…] bleiben die Vorschriften des
+  gearbeitet hätte.« (Die Bestimmungen sind § 3 Abs 3 EFZG, § 6 Abs 3 UrlG, § 10 UrlG.)
+* **OGH RS0116309** (`ECLI:AT:OGH0002:2002:RS0116309`): »[…] bleiben die Vorschriften des
   Urlaubsgesetzes über die Einbeziehung regelmäßigen Entgelts für Überstunden und Rufbereitschaft
-  anwendbar.“ Das Modell verwendet das als Beleg dafür, dass regelmäßige Überstunden zum regelmäßigen
+  anwendbar.« Das Modell verwendet das als Beleg dafür, dass regelmäßige Überstunden zum regelmäßigen
   Entgelt zählen (**Anwendung**; der Rechtssatz betrifft ausgegliederte Postunternehmen).
-* **OGH RS0125030** (`ECLI:AT:OGH0002:2009:RS0125030`): „Der Urlaubsanspruch ist grundsätzlich ein
+* **OGH RS0125030** (`ECLI:AT:OGH0002:2009:RS0125030`): »Der Urlaubsanspruch ist grundsätzlich ein
   Naturalanspruch, er hat keinen Entgeltcharakter und verkörpert ein höchstpersönliches Recht. Er kann
-  daher während des Arbeitsverhältnisses nicht in Geld abgegolten werden.“ (Nicht modelliert; siehe
+  daher während des Arbeitsverhältnisses nicht in Geld abgegolten werden.« (Nicht modelliert; siehe
   § 7 UrlG im Modul `AngG.Arbeitsvertrag`.)
 
 ## Befunde

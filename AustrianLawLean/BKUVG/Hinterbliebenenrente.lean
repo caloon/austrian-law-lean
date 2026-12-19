@@ -28,8 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "B-KUVG §111"`, `"B-KUVG §112"`, `"B-KUVG §115"`, `"B-KUVG §116"` beim Obersten Gerichtshof und beim Verwaltungsgerichtshof: Treffer nur zu § 115 (ein Rechtssatz des OGH); zu §§ 111, 112 und 116 keine.
-* **OGH RS0084457 (ECLI:AT:OGH0002:1981:RS0084457), zu § 115 Abs 2 B-KUVG:** „Aus den in diesen Gesetzesstellen normierten höheren Sätzen für doppelt verwaiste Kinder, die auch dann zu gewähren sind, wenn der zweite Elternteil nicht sozialversichert war, ergibt sich, daß die Leistungen
-  der Versicherungsträger zur Waisenversorgung nicht nur den Ausgleich des Entfalles des Arbeitseinkommens des getöteten Versicherten bezwecken, sondern schlechthin der erhöhten Hilfsbedürftigkeit verwaister Kinder Rechnung tragen sollen.“ Das Modell fragt deshalb nicht, ob der zweite Elternteil sozialversichert war:
+* **OGH RS0084457 (ECLI:AT:OGH0002:1981:RS0084457), zu § 115 Abs 2 B-KUVG:** »Aus den in diesen Gesetzesstellen normierten höheren Sätzen für doppelt verwaiste Kinder, die auch dann zu gewähren sind, wenn der zweite Elternteil nicht sozialversichert war, ergibt sich, daß die Leistungen
+  der Versicherungsträger zur Waisenversorgung nicht nur den Ausgleich des Entfalles des Arbeitseinkommens des getöteten Versicherten bezwecken, sondern schlechthin der erhöhten Hilfsbedürftigkeit verwaister Kinder Rechnung tragen sollen.« Das Modell fragt deshalb nicht, ob der zweite Elternteil sozialversichert war:
   Ob ein Kind doppelt verwaist ist, ist Eingabe von `waisenrente`.
 
 ## Befunde

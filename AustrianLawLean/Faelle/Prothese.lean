@@ -97,19 +97,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **OGH RS0092466** (`12Os106/88`, 6. Oktober 1988, `SSt 59/73`, Normen: `StGB §83; StGB §84 Abs1;
-  StGB §125`): „Ein (hier zwecks Stabilisierung des Nasenrückens vor längerer Zeit) implantierter
-  Knochenspan ist keine unter den Sachbegriff fallende Prothese, sondern Teil des Körpers des
-  Verletzten.“ — **Abgrenzung (Analogie / Lehre):** Der Rechtssatz betrifft unmittelbar einen
+* **OGH RS0092466** (`12Os106/88`, 6. Oktober 1988, `SSt 59/73`, Normen: `StGB §83; StGB §84 Abs1; StGB §125`): »Ein (hier zwecks Stabilisierung des Nasenrückens vor längerer Zeit) implantierte Knochenspan ist keine unter den Sachbegriff fallende Prothese, sondern Teil des Körpers des Verletzen [sic].« — **Abgrenzung (Analogie / Lehre):** Der Rechtssatz betrifft unmittelbar einen
   implantierten Knochenspan; die Übertragung auf künstliche Implantate (Endoprothese, Knochennagel)
   und der Umkehrschluss für abnehmbare Exoprothesen als fremde Sachen nach § 125 StGB folgen als
   Analogie bzw. herrschende Lehre.
 * **OGH RS0115363** (`ECLI:AT:OGH0002:2001:RS0115363`) und **OGH RS0098852**
   (`ECLI:AT:OGH0002:1982:RS0098852`, Norm: `StGB §15 Abs3`): Beide Rechtssätze legen den **Maßstab**
   für § 15 Abs 3 StGB fest: Die Versuchstauglichkeit ist generalisierend ex ante anhand des
-  Tatplans zu beurteilen — nach RS0098852 aus Sicht eines durchschnittskundigen Dritten, der den
-  Tatplan **und** die objektiven Umstände des Tatobjekts kennt (also auch, dass das Bein eine
-  Prothese ist). Ob die Vollendung danach „geradezu denkunmöglich“ (absolut untauglich, straflos)
+  Tatplans zu beurteilen — nach RS0098852 aus Sicht eines durchschnittskundigen Dritten, der den Tatplan **und** die objektiven Umstände des Tatobjekts kennt (also auch, dass das Bein eine Prothese ist). Ob die Vollendung danach „geradezu denkunmöglich“ (absolut untauglich, straflos)
   oder an sich möglich (bloß relativ untauglich, strafbar — etwa weil der Schlag gegen die Person
   weiterhin Stumpf- oder Sturzverletzungen auslösen kann) ist, ist eine Wertung des Einzelfalls
   und im Modell daher ausdrücklich als Parameter `versuchAbsolutUntauglich` geführt.

@@ -47,8 +47,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "BWG §4" --gericht Vwgh --text` (13 Treffer, die ersten fünf Rechtssätze gelesen), `"BWG §1" --gericht Justiz` (15 Treffer, die
 ersten drei gelesen: zu Stop-Loss-Aufträgen und Depotgeschäft, nicht zum Konzessionsumfang).
-* **VwGH 2014/02/0004 (ECLI:AT:VWGH:2014:2014020004.X01):** „Bei dem Delikt der Übertretung der § 98 Abs 1 BWG 1993 iVm § 4 Abs 1 und § 1
-  Abs 1 Z 1 BWG 1993 handelt es sich demnach um ein Dauerdelikt.“ Die Strafbarkeit des Einlagengeschäfts ohne Konzession endet also
+* **VwGH 2014/02/0004 (ECLI:AT:VWGH:2014:2014020004.X01):** »Bei dem Delikt der Übertretung der § 98 Abs 1 BWG 1993 iVm § 4 Abs 1 und § 1
+  Abs 1 Z 1 BWG 1993 handelt es sich demnach um ein Dauerdelikt.« Die Strafbarkeit des Einlagengeschäfts ohne Konzession endet also
   nicht mit dem Eingang der Gelder; das Modell rechnet keine Strafbarkeit (`Lage.konzessionFehlt` nennt nur, dass die Konzession fehlt).
 
 ## Befunde

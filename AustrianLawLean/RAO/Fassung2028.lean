@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "RAO §54" --gericht Justiz --text` (1 Treffer) und `"RAO §21"` (10 Treffer, alle gelesen).
 * **OGH RS0125924:** Streitigkeiten über Ansprüche eines Rechtsanwalts auf Versorgungsleistungen nach den §§ 49 ff RAO sind in der Zuständigkeitsregelung des § 65 ASGG nicht angeführt (kein Rechtssatz zur Frist des § 54; für das Modell ohne Bedeutung).
-* **OGH RS0072107:** „Die Regelung des § 21 RAO stellt eine reine Ordnungsvorschrift dar. Die dort normierte Anzeigepflicht dient nur der Evidenthaltung der im Kammersprengel tätigen Rechtsanwälte.“ Der Satz betrifft die Anzeige der Übersiedlung (Abs 1), nicht die Mitteilung nach Abs 3.
+* **OGH RS0072107:** »Die Regelung des § 21 RAO stellt eine reine Ordnungsvorschrift dar. Die dort normierte Anzeigepflicht dient nur der Evidenthaltung der im Kammersprengel tätigen Rechtsanwälte.« Der Satz betrifft die Anzeige der Übersiedlung (Abs 1), nicht die Mitteilung nach Abs 3.
 
 ## Befunde
 

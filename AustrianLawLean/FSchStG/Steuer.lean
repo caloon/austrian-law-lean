@@ -50,9 +50,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen `ris.py judikatur "FSchStG" --gericht Vwgh --text` (2 Treffer, beide gesichtet; „FSchStG 1952“ liefert 0 Treffer, so führt das RIS die Norm), `--gericht Vfgh`, `Justiz`, `Bvwg`: je 0 Treffer:
-* **VwGH 97/17/0311, 25. 1. 1999** (`ECLI:AT:VWGH:1999:1997170311.X01`): „Die Abgabepflicht hinsichtlich der Feuerschutzsteuer entsteht gem § 1 Abs 1 FSchStG mit der Entgegennahme des
-  Versicherungsentgeltes.“ „Spätere Änderungen der Bemessungsgrundlage (hier ein so genannter Revisionsnachlass) nach bereits entstandener Steuerschuld können die Steuerschuld weder dem Grunde noch der Höhe
-  nach beeinflussen.“ Das Modell bildet das ab: Steuer und Fassung hängen am Tag der Entgegennahme (`fassung`); ein späterer Nachlass allein berechtigt nicht zur Erstattung (`nachlass_keine_erstattung`).
+* **VwGH 97/17/0311, 25. 1. 1999** (`ECLI:AT:VWGH:1999:1997170311.X01`): »Die Abgabepflicht hinsichtlich der Feuerschutzsteuer entsteht gem § 1 Abs 1 FSchStG mit der Entgegennahme des Versicherungsentgeltes.« »Spätere Änderungen der Bemessungsgrundlage (hier ein so genannter Revisionsnachlass) nach bereits entstandener Steuerschuld können die Steuerschuld weder dem Grunde noch der Höhe
+  nach beeinflussen.« Das Modell bildet das ab: Steuer und Fassung hängen am Tag der Entgegennahme (`fassung`); ein späterer Nachlass allein berechtigt nicht zur Erstattung (`nachlass_keine_erstattung`).
 * **VwGH 1541/73, 6. 12. 1973** (`ECLI:AT:VWGH:1973:1973001541.X01`): „Ausführungen zur Frage des Versicherungsentgeltes.“ Eine Aussage, auf der das Modell aufbauen könnte, enthält der Rechtssatz nicht.
 
 ## Modellannahmen

@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 73a (1 Treffer). Nicht abgefragt: VwGH und VfGH. Rechtssätze im Wortlaut:
-* § 73a, OGH **RS0133001** (`ECLI:AT:OGH0002:2020:RS0133001`, 3Ob242/19p; 2020-01-22): »§ 73a ZPO bezieht sich ausschließlich auf die Kommunikation des Betroffenen mit dem Gericht, sei es in oder außerhalb einer Verhandlung (Tagsatzung), sodass seine Anwendung auf die Kommunikation des Betroffenen mit seinem gesetzlichen Vertreter keinesfalls in Betracht kommt. Nach § 73a Abs 2 ZPO muss die Partei selbst für einen Dolmetscher sorgen und dessen Gebühren vorerst selbst tragen.« Modelliert: Kosten des Kontakts mit dem gesetzlichen Vertreter trägt der Bund nach § 73a nicht (`bundTraegtKontaktkosten`, Rechtsprechung); „vorerst selbst tragen“ (Vorfinanzierung durch die Partei) ist nicht modelliert.
+* § 73a, OGH **RS0133001** (`ECLI:AT:OGH0002:2020:RS0133001`, 3Ob242/19p; 2020-01-22): »§ 73a ZPO bezieht sich ausschließlich auf die Kommunikation des Betroffenen mit dem Gericht, sei es in oder außerhalb einer Verhandlung (Tagsatzung), sodass seine Anwendung auf die Kommunikation des Betroffenen mit seinem gesetzlichen Vertreter keinesfalls in Betracht kommt. Nach § 73a Abs 2 ZPO muss die Partei selbst für einen Dolmetscher sorgen und dessen Gebühren vorerst selbst tragen.« Modelliert: Kosten des Kontakts mit dem gesetzlichen Vertreter trägt der Bund nach § 73a nicht (`bundTraegtKontaktkosten`, Rechtsprechung); »vorerst selbst tragen« (Vorfinanzierung durch die Partei) ist nicht modelliert.
 
 ## Spannungen
 

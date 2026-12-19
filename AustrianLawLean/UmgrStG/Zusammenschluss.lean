@@ -33,15 +33,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "UmgrStG §23"` und `"UmgrStG §29"` (Vwgh, Volltext).
 
-* **VwGH Ra 2025/13/0080 (ECLI:AT:VWGH:2026:RA2025130080.L04):** „§ 23 UmgrStG ist dahingehend zu interpretieren, dass diese Bestimmung auch einen Zusammenschluss von begünstigtem Vermögen im Sinn des § 23 Abs. 2 UmgrStG einerseits
-  mit nicht begünstigtem Vermögen andererseits erfasst.“ Das Modell lässt daher bei einem Zusammenschluss nicht begünstigtes Vermögen neben begünstigtem zu (`nicht_beguenstigtes_neben_beguenstigtem`); verlangt ist mindestens
-  ein begünstigtes Vermögen. Das nicht begünstigte Vermögen unterliegt dem allgemeinen Ertragsteuerrecht (VwGH 2012/13/0013, ECLI:AT:VWGH:2016:2012130013.X02: „Eine gesetzliche Anordnung für den für die Bewertung der in Rede
-  stehenden (kein begünstigtes Vermögen nach § 23 Abs. 2 UmgrStG bildenden) Wirtschaftsgüter nach § 6 Z 5 EStG 1988 maßgeblichen Zeitpunkt enthält das UmgrStG nicht“); das ist nicht modelliert.
-* **VwGH 2008/16/0126 (ECLI:AT:VWGH:2009:2008160126.X01):** „Unter Zusammenschluss im Sinn des UmgrStG ist die Vereinigung zweier oder mehrerer Personen zu einer Mitunternehmerschaft gegen Gewährung von Gesellschafterrechten
-  unter gleichzeitiger Übertragung von Unternehmen, Betrieben, Teilbetrieben oder Anteilen an Mitunternehmerschaften zu verstehen“.
-* **VwGH 2011/15/0046 (ECLI:AT:VWGH:2013:2011150046.X05):** „Die bei den Nachfolgeunternehmern eingestellten Ausgleichsposten sind ab dem Wirtschaftsjahr, das dem Teilungsstichtag folgt, gleichmäßig verteilt auf fünfzehn
-  Wirtschaftsjahre abzusetzen oder aufzulösen.“ Und: „Es entspricht der herrschenden Auffassung, dass sich Ausgleichsposten iSd § 29 Abs. 1 Z 2 UmgrStG nur auf stille Reserven beziehen, die aus der Differenz zwischen
-  Teilwerten und bilanzierten Buchwerten resultieren“.
+* **VwGH Ra 2025/13/0080 (ECLI:AT:VWGH:2026:RA2025130080.L04):** »§ 23 UmgrStG ist dahingehend zu interpretieren, dass diese Bestimmung auch einen Zusammenschluss von begünstigtem Vermögen im Sinn des § 23 Abs. 2 UmgrStG einerseits
+  mit nicht begünstigtem Vermögen andererseits erfasst.« Das Modell lässt daher bei einem Zusammenschluss nicht begünstigtes Vermögen neben begünstigtem zu (`nicht_beguenstigtes_neben_beguenstigtem`); verlangt ist mindestens
+  ein begünstigtes Vermögen. Das nicht begünstigte Vermögen unterliegt dem allgemeinen Ertragsteuerrecht (VwGH 2012/13/0013, ECLI:AT:VWGH:2016:2012130013.X02: »Eine gesetzliche Anordnung für den für die Bewertung der in Rede
+  stehenden (kein begünstigtes Vermögen nach § 23 Abs. 2 UmgrStG bildenden) Wirtschaftsgüter nach § 6 Z 5 EStG 1988 maßgeblichen Zeitpunkt enthält das UmgrStG nicht«); das ist nicht modelliert.
+* **VwGH 2008/16/0126 (ECLI:AT:VWGH:2009:2008160126.X01):** »Unter Zusammenschluss im Sinn des UmgrStG ist die Vereinigung zweier oder mehrerer Personen zu einer Mitunternehmerschaft gegen Gewährung von Gesellschafterrechten
+  unter gleichzeitiger Übertragung von Unternehmen, Betrieben, Teilbetrieben oder Anteilen an Mitunternehmerschaften zu verstehen«.
+* **VwGH 2011/15/0046 (ECLI:AT:VWGH:2013:2011150046.X05):** »Die bei den Nachfolgeunternehmern eingestellten Ausgleichsposten sind ab dem Wirtschaftsjahr, das dem Teilungsstichtag folgt, gleichmäßig verteilt auf fünfzehn Wirtschaftsjahre abzusetzen oder aufzulösen.« Und: »Es entspricht der herrschenden Auffassung, dass sich Ausgleichsposten iSd § 29 Abs. 1 Z 2 UmgrStG nur auf stille Reserven beziehen, die aus der Differenz zwischen
+  Teilwerten und bilanzierten Buchwerten resultieren«.
 
 ## Befunde
 

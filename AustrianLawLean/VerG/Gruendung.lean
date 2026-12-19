@@ -67,19 +67,18 @@ Quelle der Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Alle Zitate sind aus dem RIS gelesen.
 
 * **Kernbereich der Vereinsfreiheit.** VwGH 27. 2. 2018, Ra 2017/01/0105 (Rechtssatz
-  `JWR_2017010105_20180227L02`): „Die behördliche Auflösung eines Vereins selbst (§ 29 VerG) wie auch die
+  `JWR_2017010105_20180227L02`): »Die behördliche Auflösung eines Vereins selbst (§ 29 VerG) wie auch die
   Erklärung, dass die Vereinsgründung nicht gestattet ist (§ 12 VerG), sind, so wie die Beurteilung der Frage,
   ob überhaupt ein Verein iSd Art. 11 EMRK vorliegt, Entscheidungen, die den Kernbereich der Vereinsfreiheit
   betreffen. Eingriffe sind nur zulässig, wenn sie zur Erreichung der in Art. 11 Abs. 2 EMRK genannten Ziele
   zwingend notwendig sind. Eine Entscheidung darüber obliegt (Anm: wie bisher) dem VfGH […]. Fragen des
   Eingriffs in den Kernbereich der Grundrechte auf Versammlungs- und Vereinsfreiheit betreffen sohin
   Rechtssachen, die gemäß Art. 133 Abs. 5 B-VG (nach wie vor) von der Zuständigkeit des VwGH ausgeschlossen
-  sind“. Dasselbe Ergebnis später etwa in VwGH 9. 11. 2020, Ra 2020/01/0370 (Rechtssatz
+  sind«. Dasselbe Ergebnis später etwa in VwGH 9. 11. 2020, Ra 2020/01/0370 (Rechtssatz
   `JWR_2020010370_20201109L01`).
 * **Kein Rechtsanspruch auf Untersagung.** VwGH 20. 1. 2004, 2003/01/0611 (Rechtssatz
-  `JWR_2003010611_20040120X01`): „auf die Untersagung eines Vereins [habe] niemand einen Rechtsanspruch“; die
-  Maßnahme „diene nicht den Interessen Einzelner, sondern dem öffentlichen Interesse“; „Subjektive Rechte eines
-  Einzelnen seien von diesem selbst gegenüber dem Verein geltend zu machen“. (Der Rechtssatz gibt die
+  `JWR_2003010611_20040120X01`): »auf die Untersagung eines Vereins [habe] niemand einen Rechtsanspruch«; die Maßnahme »diene nicht den Interessen Einzelner, sondern dem öffentlichen Interesse«; »Subjektive Rechte eines
+  Einzelnen seien von diesem selbst gegenüber dem Verein geltend zu machen«. (Der Rechtssatz gibt die
   Auffassung des Schrifttums wieder, auf die der VwGH sich stützt.)
 
 ## Befunde

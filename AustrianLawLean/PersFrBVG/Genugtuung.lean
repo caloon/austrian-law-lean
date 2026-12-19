@@ -15,17 +15,16 @@ Zitat:
 
 Zu Art 7 PersFrBVG selbst gibt es im Justiz-RIS keine eigene Entscheidung (Abfrage der Schreibweisen „PersFrSchG Art7“, „PersFrschG Art7“: 0 Treffer). Die Zivilgerichte entscheiden über den gleichen Gedanken auf Grund
 des Art 5 Abs 5 EMRK. **Das Modell überträgt diese Rechtsprechung auf Art 7 (Spannung unten).**
-* **OGH RS0037896** (ECLI:AT:OGH0002:1975:RS0037896, Rechtssatz im RIS gelesen): „Art 5 Abs 5 MRK gewährt jedermann, dem seine Freiheit durch Festnahme oder Haft durch einen Träger öffentlicher Gewalt entzogen wurde, selbständige, unmittelbare, in
+* **OGH RS0037896** (ECLI:AT:OGH0002:1975:RS0037896, Rechtssatz im RIS gelesen): »Art 5 Abs 5 MRK gewährt jedermann, dem seine Freiheit durch Festnahme oder Haft durch einen Träger öffentlicher Gewalt entzogen wurde, selbständige, unmittelbare, in
   Österreich ohne weiteres Ausführungsgesetz unter Anwendung der Bestimmungen des Amtshaftungsgesetzes gegen den Rechtsträger, dessen Organe Art 5 MRK in Vollziehung der Gesetze verletzen, geltend zu machende, vom Verschulden der Organe unabhängige
-  Schadenersatzansprüche. Zu ersetzen sind nicht nur materielle Schäden, sondern auch der durch die Verletzung des Rechtsgutes der Freiheit entstandene immaterielle Schaden.“
-* **OGH RS0050017** (ECLI:AT:OGH0002:1992:RS0050017): „Art 5 Abs 5 MRK gewährt demjenigen, der entgegen den Bestimmungen des Art 5 Abs 1 bis 4 MRK von Festnahme oder Haft betroffen worden ist, einen auch immateriellen Schaden umfassenden,
-  vom Verschulden des Organes unabhängigen Schadenersatzanspruch, der im Amtshaftungsverfahren geltend zu machen ist.“
-* **OGH RS0022442** (ECLI:AT:OGH0002:1975:RS0022442): „Bei der Ermittlung des Ausmaßes des eine Genugtuungsfunktion besitzenden Ersatzanspruchs für immateriellen Schaden bilden Dauer und Intensität des erlittenen Ungemachs einen bestimmenden Faktor.“
+  Schadenersatzansprüche. Zu ersetzen sind nicht nur materielle Schäden, sondern auch der durch die Verletzung des Rechtsgutes der Freiheit entstandene immaterielle Schaden.«
+* **OGH RS0050017** (ECLI:AT:OGH0002:1992:RS0050017): »Art 5 Abs 5 MRK gewährt demjenigen, der entgegen den Bestimmungen des Art 5 Abs 1 bis 4 MRK von Festnahme oder Haft betroffen worden ist, einen auch immateriellen Schaden umfassenden,
+  vom Verschulden des Organes unabhängigen Schadenersatzanspruch, der im Amtshaftungsverfahren geltend zu machen ist.«
+* **OGH RS0022442** (ECLI:AT:OGH0002:1975:RS0022442): »Bei der Ermittlung des Ausmaßes des eine Genugtuungsfunktion besitzenden Ersatzanspruchs für immateriellen Schaden bilden Dauer und Intensität des erlittenen Ungemachs einen bestimmenden Faktor.«
   Die Höhe ist daher keine Rechenregel des Modells (`Umfang.nichtVermoegen` sagt nur, dass er zu ersetzen ist).
-* **OGH RS0027498** (ECLI:AT:OGH0002:1981:RS0027498): Bei einem Anspruch nach Art 5 Abs 5 MRK auf Grund einer vom Verfassungsgerichtshof bindend festgestellten Verletzung des Rechts auf persönliche Freiheit bleibt pflichtgemäßes Alternativverhalten außer Betracht
-  (der Einwand, ein Richter hätte die Haft auch verhängt, ist „zumindest dann, wenn nicht ein Fall des § 180 Abs 7 StPO vorliegt, unbeachtlich“). Im Modell nicht abgebildet (`Nicht modelliert`).
-* **VfGH G235/2015** (ECLI:AT:VFGH:2016:G235.2015, 2. 7. 2016, Rechtssatz im RIS gelesen): „Weder aus Art5 Abs5 EMRK noch aus Art7 BVG über den Schutz der persönlichen Freiheit (PersFrSchG 1988) ergibt sich ein Anspruch darauf, nach einem Freispruch oder einer sonstigen
-  Außerverfolgungssetzung Entschädigung für die Zeit der vorausgegangenen Untersuchungshaft, also eines zunächst gesetzmäßigen, nachträglich als ungerechtfertigt erkannten Freiheitsentzuges, zu erlangen.“ Das Modell macht daraus `KeinAnspruchGrund.nurNachtraeglichUngerechtfertigt`.
+* **OGH RS0027498** (ECLI:AT:OGH0002:1981:RS0027498): Bei einem Anspruch nach Art 5 Abs 5 MRK auf Grund einer vom Verfassungsgerichtshof bindend festgestellten Verletzung des Rechts auf persönliche Freiheit bleibt pflichtgemäßes Alternativverhalten außer Betracht (der Einwand, ein Richter hätte die Haft auch verhängt, ist »zumindest dann, wenn nicht ein Fall des § 180 Abs 7 StPO vorliegt, unbeachtlich«). Im Modell nicht abgebildet (`Nicht modelliert`).
+* **VfGH G235/2015** (ECLI:AT:VFGH:2016:G235.2015, 2. 7. 2016, Rechtssatz im RIS gelesen): »Weder aus Art5 Abs5 EMRK noch aus Art7 BVG über den Schutz der persönlichen Freiheit (PersFrSchG 1988) ergibt sich ein Anspruch darauf, nach einem Freispruch oder einer sonstigen
+  Außerverfolgungssetzung Entschädigung für die Zeit der vorausgegangenen Untersuchungshaft, also eines zunächst gesetzmäßigen, nachträglich als ungerechtfertigt erkannten Freiheitsentzuges, zu erlangen.« Das Modell macht daraus `KeinAnspruchGrund.nurNachtraeglichUngerechtfertigt`.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 

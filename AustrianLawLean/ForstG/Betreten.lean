@@ -31,7 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: nicht abgefragt (der Wortlaut nennt die Zahlen; die Rechtsprechung zu § 33 und § 34 betrifft vor allem Zufahrten und Einzelfälle, für die das Modell keine Zahlen braucht). Eine Rechtsprechungsabfrage ist als offen vermerkt.
 
-Zu § 33 Abs 3 (Issue #138): OGH 10 Ob 36/18v, 23. 5. 2018 (RS0132089, ECLI:AT:OGH0002:2018:RS0132089): „Jede Nutzung, die nicht von § 33 Abs 1 ForstG gedeckt ist, weil sie entweder nicht der Erholung dient oder nicht auf das Betreten und den Aufenthalt beschränkt ist, ist nach § 33 Abs 3 ForstG nur mit Zustimmung zulässig.“ Der Rechtssatz sagt nichts über Flächen nach Abs 2.
+Zu § 33 Abs 3 (Issue #138): OGH 10 Ob 36/18v, 23. 5. 2018 (RS0132089, ECLI:AT:OGH0002:2018:RS0132089): »Jede Nutzung, die nicht von § 33 Abs 1 ForstG gedeckt ist, weil sie entweder nicht der Erholung dient oder nicht auf das Betreten und den Aufenthalt beschränkt ist, ist nach § 33 Abs 3 ForstG nur mit Zustimmung zulässig.« Der Rechtssatz sagt nichts über Flächen nach Abs 2.
 
 ## Modellannahmen
 

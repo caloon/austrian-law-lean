@@ -45,17 +45,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "WerbeabgabeG 2000 §1" --gericht Vwgh` (15 Treffer, zehn gelesen), `"WerbeabgabeG 2000 §2"`
 (5 Treffer), `"WerbeabgabeG 2000 §3"` (2 Treffer), `"WerbeabgabeG 2000 §4"` (kein Treffer), ferner beim VfGH und OGH die
-Suchworte „Werbeabgabe“ (Rechtssätze des VfGH zur Verfassungsmäßigkeit, des OGH zum Mediengesetz). Das RIS führt das
+Suchworte ‚Werbeabgabe‘ (Rechtssätze des VfGH zur Verfassungsmäßigkeit, des OGH zum Mediengesetz). Das RIS führt das
 Gesetz in der Normenkette als „WerbeabgabeG 2000“.
-* VwGH 2005/17/0053 vom 22. 2. 2006, `ECLI:AT:VWGH:2006:2005170053.X03`: „Das Gesetz will somit nur Werbeleistungen, die
+* VwGH 2005/17/0053 vom 22. 2. 2006, `ECLI:AT:VWGH:2006:2005170053.X03`: »Das Gesetz will somit nur Werbeleistungen, die
   im Austausch gegen andere Leistungen erfolgen, der Werbeabgabe unterwerfen. Ein derartiger Leistungsaustausch liegt
-  aber gerade bei der „Eigenwerbung“ nicht vor.“ Das Modell übernimmt das: Wer die Werbebotschaft ohne Entgelt für sich
+  aber gerade bei der „Eigenwerbung“ nicht vor.« Das Modell übernimmt das: Wer die Werbebotschaft ohne Entgelt für sich
   selbst verbreitet, löst keine Abgabe aus (`unentgeltlich_nicht_steuerbar`).
 * VwGH 2010/17/0104 vom 28. 6. 2011, `ECLI:AT:VWGH:2011:2010170104.X01`, und VwGH 2013/17/0093 vom 26. 3. 2015
-  (`ECLI:AT:VWGH:2015:2013170093.X02` und `.X03`): Bemessungsgrundlage ist bei § 1 Abs 2 Z 1 das „für die Veröffentlichung
-  dem Werbeinteressenten (Auftraggeber) in Rechnung gestellte Entgelt“, „nicht aber sonstige mit der Erstellung
-  aufgelaufene und in Rechnung gestellte Kosten“. Ebenso VwGH 2003/17/0090 vom 25. 11. 2003 (`ECLI:AT:VWGH:2003:2003170090.X01`),
-  nach dem unter „Entgelt“ nicht das für „die Produktion des Werbespots“ verlangte fällt. Das Modell trennt deshalb
+  (`ECLI:AT:VWGH:2015:2013170093.X02` und `.X03`): Bemessungsgrundlage ist bei § 1 Abs 2 Z 1 das »für die Veröffentlichung
+  dem Werbeinteressenten (Auftraggeber) in Rechnung gestellte Entgelt«, »nicht aber sonstige mit der Erstellung
+  aufgelaufene und in Rechnung gestellte Kosten«. Ebenso VwGH 2003/17/0090 vom 25. 11. 2003 (`ECLI:AT:VWGH:2003:2003170090.X01`), nach dem unter „Entgelt“ nicht das für »die Produktion des Werbespots« verlangte fällt. Das Modell trennt deshalb
   `Rechnung.veroeffentlichung` von `Rechnung.herstellung` (`herstellung_aendert_nichts`).
 * VwGH 2013/17/0076 vom 26. 3. 2015, `ECLI:AT:VWGH:2015:2013170076.X01`: Die umsatzsteuerliche Organschaft gilt für
   das Werbeabgabegesetz nicht; auch Leistungen zwischen Organgesellschaften sind daher abgabepflichtig. Im Modell ist

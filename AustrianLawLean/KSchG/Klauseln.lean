@@ -47,9 +47,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KSchG §6" --gericht Justiz` (249 Treffer, 10 gesichtet, Rechtssätze mit Text
 gelesen).
-* **OGH RS0110647** (`ECLI:AT:OGH0002:1998:RS0110647`, zu § 6 Abs 1 Z 1): „Die übermäßig lange Bindung an
+* **OGH RS0110647** (`ECLI:AT:OGH0002:1998:RS0110647`, zu § 6 Abs 1 Z 1): »Die übermäßig lange Bindung an
   eine Vereinsmitgliedschaft ist sittenwidrig und widerspricht im Verhältnis zu Verbrauchern im besonderen
-  § 6 Abs 1 Z 1 KSchG.“ Die Frage, was „unangemessen lang“ ist, bleibt Parameter.
+  § 6 Abs 1 Z 1 KSchG.« Die Frage, was „unangemessen lang“ ist, bleibt Parameter.
 * Die zahlreichen Rechtssätze zur Transparenzkontrolle (Abs 3, etwa RS0115217, RS0115219) und zur
   Entgeltänderung (Abs 1 Z 5, RS0016590) wurden nicht im Wortlaut ausgewertet; das Modell übernimmt aus ihnen
   nichts. Eine Auswertung ist offen.

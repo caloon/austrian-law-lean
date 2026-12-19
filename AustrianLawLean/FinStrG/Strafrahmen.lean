@@ -51,9 +51,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen wie in `FinStrG/Tatbestand.lean` und `FinStrG/Zustaendigkeit.lean` (`ris.py judikatur "FinStrG §33"`
 bei Vwgh und Justiz). Für den Strafrahmen wird nur Wortlaut umgesetzt.
-* **OGH RS0086282** (Auslegung zu § 33 Abs 5 und § 23 Abs 2): „Ein Zurückbleiben des Tätervorsatzes hinter der
+* **OGH RS0086282** (Auslegung zu § 33 Abs 5 und § 23 Abs 2): »Ein Zurückbleiben des Tätervorsatzes hinter der
   objektiven Höhe des Verkürzungsbetrages kann nur beim Abwägen der Strafzumessungs-Schuld innerhalb des
-  Strafrahmens (§ 23 Abs 2 FinStrG in Verbindung mit § 32 Abs 3 StGB) Berücksichtigung finden“. Das betrifft die
+  Strafrahmens (§ 23 Abs 2 FinStrG in Verbindung mit § 32 Abs 3 StGB) Berücksichtigung finden«. Das betrifft die
   Gerichtsgrenze (`FinStrG/Zustaendigkeit.lean`); der Wortlaut des § 33 Abs 5 Satz 3 (Vorsatz bezieht sich auf die
   Unrichtigkeiten) wird in `wertbetrag` umgesetzt. Wie beides zusammenpasst, sagt die Fundstelle nicht (offen).
 

@@ -61,8 +61,8 @@ oder des Verstorbenen wirksam weitergeben können.
 Abgefragt (Issue #47, Stand 9. 12. 2026): Vorgängerbestimmung § 62a KAKuG (NOR40096665, Fassung vom 20. 3. 2008 bis 13. 12. 2012)
 wörtlich gelesen: Abs 1 Satz 2 „Die Entnahme ist unzulässig, wenn den Ärzten eine Erklärung vorliegt, mit der der Verstorbene oder, vor
 dessen Tod, sein gesetzlicher Vertreter eine Organspende ausdrücklich abgelehnt hat.“ Auch dort kommen Angehörige nicht vor und es gibt
-keine Regel zu Boten. OGD-API (Justiz, VwGH, VfGH) mit den Suchworten „Organentnahme Widerspruch“, „62a KAKuG“, „Organspende
-Angehörige“ und „Widerspruchsregister“: je 0 Treffer. Landesverwaltungsgerichte: wenige Treffer, nach den Metadaten zu
+keine Regel zu Boten. OGD-API (Justiz, VwGH, VfGH) mit den Suchworten „Organentnahme Widerspruch“, ‚62a KAKuG‘, „Organspende
+Angehörige“ und ‚Widerspruchsregister‘: je 0 Treffer. Landesverwaltungsgerichte: wenige Treffer, nach den Metadaten zu
 Krankenanstaltsgebühren in Tirol. BVwG: 84 bzw. 28 Treffer für „Organentnahme Widerspruch“ und „Organspende Angehörige“, nur nach
 den Metadaten gesichtet, Texte nicht gelesen. Keine Rechtsprechung und keine weiteren Materialien zum Boten-Fall gefunden.
 

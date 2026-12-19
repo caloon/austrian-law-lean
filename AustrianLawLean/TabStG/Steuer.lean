@@ -86,7 +86,7 @@ Quelle aller NOR-Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "TabStG 1995 §5" --gericht Vwgh` (3 Treffer, alle gesichtet), `... "TabStG 1995 §3"` (9 Treffer, gesichtet);
 zu § 4 (Sätze, Mindeststeuer, Durchschnittspreise) gibt es keine Rechtsprechung des VwGH zum TabStG 2022 (Abfrage `TabStG 1995 §4`
 ohne Treffer zur Höhe). Zu § 5 Abs 2 letzter Satz (Kleinverkaufspreis, wenn kein Verkaufspreis besteht): VwGH Ra 2025/16/0092,
-3. September 2026, `ECLI:AT:VWGH:2026:RA2025160092.L03` (Weiterverarbeitung nur in „besonders gelagerten Ausnahmefällen“, Rechtssatz zur
+3. September 2026, `ECLI:AT:VWGH:2026:RA2025160092.L03` (Weiterverarbeitung nur in »besonders gelagerten Ausnahmefällen«, Rechtssatz zur
 Fassung des TabStG 1995), `.L04` (Tabakwaren sind zur Abgabe an Verbraucher bestimmt, wenn sie keiner industriellen Bearbeitung im Sinne
 des Art 5 Abs 1 lit a der Tabaksteuerrichtlinie bedürfen, um zum Rauchen geeignet zu sein), `.L06` („Ob die zur Abgabe an Verbraucher
 bestimmte Ware in Österreich tatsächlich im gewöhnlichen Geschäftsverkehr an Verbraucher abgegeben wird oder es im Inland für die Ware

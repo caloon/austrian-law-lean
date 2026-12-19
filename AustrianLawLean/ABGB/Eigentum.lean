@@ -24,17 +24,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Vier Rechtssätze des OGH, jeder an einer Stelle des Modells:
 
-* RS0010872 (ECLI:AT:OGH0002:1980:RS0010872, zuletzt 5 Ob 52/24v): Gutgläubiger Erwerb „ist nur
+* RS0010872 (ECLI:AT:OGH0002:1980:RS0010872, zuletzt 5 Ob 52/24v): Gutgläubiger Erwerb »ist nur
   möglich, wenn jemand aufgrund eines gültigen Titelgeschäftes zwischen ihm und dem potentiellen Erwerber
-  im eigenen Namen verfügt“. Als Satz: `gutglaeubig_braucht_titel`.
-* RS0075168 (ECLI:AT:OGH0002:1994:RS0075168): „Als Vertrauensmann ist nur jener anzusehen, in dessen
-  Hände die Sache mit Willen des Eigentümers gelangt ist.“ Im Modell: der Umstand `anvertraut`.
-* RS0116643 (ECLI:AT:OGH0002:2002:RS0116643): „gegen Entgelt“ heißt bloße Entgeltlichkeit, sodass „ein
+  im eigenen Namen verfügt«. Als Satz: `gutglaeubig_braucht_titel`.
+* RS0075168 (ECLI:AT:OGH0002:1994:RS0075168): »Als Vertrauensmann ist nur jener anzusehen, in dessen
+  Hände die Sache mit Willen des Eigentümers gelangt ist.« Im Modell: der Umstand `anvertraut`.
+* RS0116643 (ECLI:AT:OGH0002:2002:RS0116643): „gegen Entgelt“ heißt bloße Entgeltlichkeit, sodass »ein
   bei Übergabe Gutgläubiger auch dann Eigentümer wird, wenn das Entgelt nur teilweise oder noch gar nicht
-  gezahlt wurde“. Im Modell: das Feld `entgelt`.
-* RS0012000 (ECLI:AT:OGH0002:1954:RS0012000, zuletzt 5 Ob 52/24v): „Daß der Nachmann des Erwerbers,
+  gezahlt wurde«. Im Modell: das Feld `entgelt`.
+* RS0012000 (ECLI:AT:OGH0002:1954:RS0012000, zuletzt 5 Ob 52/24v): »Daß der Nachmann des Erwerbers,
   der vom Vertrauensmann gemäß § 367 ABGB Eigentum erworben hat, vom Mangel des Eigentums des
-  Vertrauensmannes wußte, schadet nicht.“ Als Satz: `nachmann_wissen_schadet_nicht`.
+  Vertrauensmannes wußte, schadet nicht.« Als Satz: `nachmann_wissen_schadet_nicht`.
 
 ## Nicht modelliert
 

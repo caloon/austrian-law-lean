@@ -50,25 +50,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "IO §199"`, Gericht `Justiz`: keine Treffer unter diesem Normkürzel;
 `"IO §194"`, Gericht `Justiz`: zwei Rechtssätze (unten). Für das Zusammenspiel mit dem Unterhalt: OGH
 RS0128751 und RS0125930 (siehe `EO/Unterhaltsexekution.lean` und unten).
-* **OGH RS0126627** (ECLI:AT:OGH0002:2011:RS0126627, IO § 194, KO § 194), im Wortlaut: „Für die
+* **OGH RS0126627** (ECLI:AT:OGH0002:2011:RS0126627, IO § 194, KO § 194), im Wortlaut: »Für die
   Bestätigung eines Zahlungsplans können keine zusätzlichen Unzulässigkeits- oder Versagungsgründe
   wirksam vereinbart werden. Die Unzulässigkeits- und Versagungsgründe sind in den §§ 194 und 195 KO
   taxativ geregelt, sodass die voraussichtliche Nichterfüllbarkeit des Zahlungsplans keinen
-  Unzulässigkeitsgrund darstellt.“ Das deckt, dass `zahlungsplan_zulaessig` die Unzulässigkeitsgründe
+  Unzulässigkeitsgrund darstellt.« Das deckt, dass `zahlungsplan_zulaessig` die Unzulässigkeitsgründe
   abschließend aufzählt (Rechtssatz zur KO, wortgleiche Gründe: Analogie für die IO).
-* **OGH RS0130880** (ECLI:AT:OGH0002:2016:RS0130880, IO § 194), im Wortlaut: „Nach Abschluss des
+* **OGH RS0130880** (ECLI:AT:OGH0002:2016:RS0130880, IO § 194), im Wortlaut: »Nach Abschluss des
   Vorprüfungsverfahrens besteht keine amtswegige Überprüfungsmöglichkeit mehr, ob Einleitungshindernisse
   vorlagen und ob der vorgelegte Zahlungsplan zulässig ist. Den Gläubigern steht es jedoch zu, ihre
   Einwendungen über die Zulässigkeit des Zahlungsplans in der Prüfungstagsatzung zu erheben und
   substanziiert vorzubringen, dass und warum der angebotene Zahlungsplan gegen gesetzliche Bestimmungen
-  verstößt.“ (Verfahrensfrage, nicht modelliert.) Zu den 13. und 14. Gehältern in der Einkommenslage des
+  verstößt.« (Verfahrensfrage, nicht modelliert.) Zu den 13. und 14. Gehältern in der Einkommenslage des
   § 194 Abs 1 gibt es keinen Rechtssatz; ihre Einbeziehung in die Mindestquote (Fall 4.2) ist
   **Anwendung**.
-* **OGH RS0125930** (ECLI:AT:OGH0002:2010:RS0125930), im Wortlaut: „Der Umstand, dass dem
+* **OGH RS0125930** (ECLI:AT:OGH0002:2010:RS0125930), im Wortlaut: »Der Umstand, dass dem
   Unterhaltspflichtigen sein Erwerbseinkommen aufgrund der Eröffnung des Konkurses über sein Vermögen
   oder daran anschließender insolvenzrechtlicher Konsequenzen (Abschöpfungsverfahren, Zahlungsplan,
   Zwangsausgleich) nicht zur Gänze zur Verfügung steht, führt für sich allein nicht zu einer
-  Verminderung seiner Unterhaltspflicht.“
+  Verminderung seiner Unterhaltspflicht.«
 
 ## Befunde
 

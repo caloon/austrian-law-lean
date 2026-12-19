@@ -42,8 +42,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt (RIS): Norm `Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §69` beim VwGH 2 Rechtssätze, bei der Justiz keine.
-VwGH 93/12/0297 vom 19. 10. 1994 (ECLI:AT:VWGH:1994:1993120297.X02, Rechtssatz): „Der im § 69 Wr Wohnbauförderungs- und
-WohnhaussanierungsG 1989 normierte Beitrag ist seinem Wesen nach eine Einmalzahlung.“ Er betrifft die Fassung nach LGBl. Nr.
+VwGH 93/12/0297 vom 19. 10. 1994 (ECLI:AT:VWGH:1994:1993120297.X02, Rechtssatz): »Der im § 69 Wr Wohnbauförderungs- und
+WohnhaussanierungsG 1989 normierte Beitrag ist seinem Wesen nach eine Einmalzahlung.« Er betrifft die Fassung nach LGBl. Nr.
 39/1994 und die Wiener Dienstordnung 1966 (Entschädigung bei Wohnungswechsel), nicht die Rückzahlung; er geht im Modell in keinen
 Satz ein und steht hier als Quelle. Zur Rückzahlung nach Abs 2 und zur Abtretung nach § 17 Abs 5 hat die Abfrage keinen
 Rechtssatz ergeben: Suchworte `Finanzierungsbeitrag WWFSG` bei der Justiz und beim VwGH 0 Treffer, bei den Landesverwaltungsgerichten ein

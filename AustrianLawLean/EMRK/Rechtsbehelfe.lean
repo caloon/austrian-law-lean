@@ -15,8 +15,8 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VfGH G1743/2023 ua** (28. 2. 2024, ECLI:AT:VFGH:2024:G1743.2023): „Dem Recht auf eine (faktisch und rechtlich) wirksame Beschwerde gem Art6 iVm Art13 EMRK kann entweder durch verfahrensbeschleunigende oder durch nachfolgende Rechtsbehelfe Rechnung getragen werden“. Das Modell: Die Wirksamkeit hat zwei Wertungen, faktisch und rechtlich (`Beschwerde13`).
-* **VfGH G235/2015** (2. 7. 2016, ECLI:AT:VFGH:2016:G235.2015, RIS-Rechtssatz): „Art3 7. ZPEMRK gewährleistet ein Recht auf Entschädigung lediglich bei Fehlurteilen und ist daher auf Fälle von Haft, die sich im Nachhinein wegen eines Freispruches als ungerechtfertigt erweisen, ebenfalls nicht anwendbar.“
+* **VfGH G1743/2023 ua** (28. 2. 2024, ECLI:AT:VFGH:2024:G1743.2023): »Dem Recht auf eine (faktisch und rechtlich) wirksame Beschwerde gem Art6 iVm Art13 EMRK kann entweder durch verfahrensbeschleunigende oder durch nachfolgende Rechtsbehelfe Rechnung getragen werden«. Das Modell: Die Wirksamkeit hat zwei Wertungen, faktisch und rechtlich (`Beschwerde13`).
+* **VfGH G235/2015** (2. 7. 2016, ECLI:AT:VFGH:2016:G235.2015, RIS-Rechtssatz): »Art3 7. ZPEMRK gewährleistet ein Recht auf Entschädigung lediglich bei Fehlurteilen und ist daher auf Fälle von Haft, die sich im Nachhinein wegen eines Freispruches als ungerechtfertigt erweisen, ebenfalls nicht anwendbar.«
 * Die Rechtsprechung des EGMR zu Art 13 (vertretbare Behauptung der Verletzung, Anforderungen an die Wirksamkeit, Verhältnis zu Art 6 und 35), zu Art 2 des 7. ZP (Umfang der Nachprüfung, Tatfragen) und zu Art 3 des 7. ZP (Begriff des Fehlurteils) ist hier **nicht geprüft**. Zur Gültigkeit der Erklärung Österreichs zu Art 2 Abs 1 des 7. ZP gibt es in den gelesenen Entscheidungen keine Aussage (anders als zur Erklärung zu Art 4, siehe `EMRK.Doppelbestrafung`).
 
 ## Modell

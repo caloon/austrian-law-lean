@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "RAO §21a" --gericht Justiz --text` (5 Rechtssätze gelesen).
-* **OGH RS0133397 (1 Ob 137/20h):** Die Vertrauensschadenversicherung der Kammer schließt eine „Lücke“ der Berufshaftpflichtversicherung: „In deren Rahmen besteht nämlich keine Deckung für Schäden, die durch wissentliches Abweichen von Gesetz, Vorschrift, Anweisung oder Bedingungen des Machtgebers oder durch sonstige wissentliche Pflichtverletzung verursacht werden.“ Das Modell rechnet nur die Mindestsumme je Versicherungsfall, nicht den Deckungsumfang.
+* **OGH RS0133397 (1 Ob 137/20h):** Die Vertrauensschadenversicherung der Kammer schließt eine „Lücke“ der Berufshaftpflichtversicherung: »In deren Rahmen besteht nämlich keine Deckung für Schäden, die durch wissentliches Abweichen von Gesetz, Vorschrift, Anweisung oder Bedingungen des Machtgebers oder durch sonstige wissentliche Pflichtverletzung verursacht werden.« Das Modell rechnet nur die Mindestsumme je Versicherungsfall, nicht den Deckungsumfang.
 * **OGH RS0129673 (7 Ob 70/14s):** Ein Dauerverstoß ist nur ein einziger Versicherungsfall. Das ist für die Frage wichtig, wie oft die Mindestsumme zur Verfügung steht (Modell: je Versicherungsfall eine Summe; was ein Versicherungsfall ist, ist nicht modelliert).
 
 ## Befunde

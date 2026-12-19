@@ -58,8 +58,8 @@ Abgefragt (13. 12. 2026): `ris.py judikatur "HeimarbG" --gericht Justiz --text` 
 Heimarbeiters, zu Tarifen und zu den Abfertigungszeiten), `"HeimArbG §18"` (ein Treffer: RS0062881, OGH 4 Ob 49/63, 12. 11. 1963, nur
 Normenzeile, kein Rechtssatztext; die Fassung war eine frühere) und `"HeimArbG §22"` (0 Treffer). **Keine Entscheidung zur Berechnung
 der Zuschläge, der Wartezeitvergütung oder des Wochendurchschnitts (§§ 13, 18, 22, 25, 27, 27a) gefunden**; die Rechenregeln dieses
-Moduls stützen sich allein auf den Wortlaut. Grundsätzliches: OGH RS0037812 (`ECLI:AT:OGH0002:1954:RS0037812`): „Keine Anwendung der
-dienstrechtlichen Bestimmungen des ABGB auf Heimarbeiter.“ (daher die Zuschläge statt der Arbeitnehmeransprüche); RS0108698
+Moduls stützen sich allein auf den Wortlaut. Grundsätzliches: OGH RS0037812 (`ECLI:AT:OGH0002:1954:RS0037812`): »Keine Anwendung der
+dienstrechtlichen Bestimmungen des ABGB auf Heimarbeiter.« (daher die Zuschläge statt der Arbeitnehmeransprüche); RS0108698
 (`ECLI:AT:OGH0002:1997:RS0108698`) begründet das mit der fehlenden Eingliederung in die Betriebsorganisation.
 
 ## Befunde

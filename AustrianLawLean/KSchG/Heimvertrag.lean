@@ -84,18 +84,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz`.
-* **RS0130860** (OGH 7 Ob 102/16z, ECLI:AT:OGH0002:2016:RS0130860): „§ 27i Abs 1 KSchG zählt die
+* **RS0130860** (OGH 7 Ob 102/16z, ECLI:AT:OGH0002:2016:RS0130860): »§ 27i Abs 1 KSchG zählt die
   praktisch bedeutsamen Kündigungsgründe demonstrativ auf. Das Gericht hat zu werten, ob den gesetzlich
   nicht geregelten Fällen dieselbe Bedeutung zukommt wie den gesetzlich geregelten
-  Kündigungstatbeständen.“ Im Modell: `Grund.sonstiger` mit dem Parameter `gleichwertig`.
+  Kündigungstatbeständen.« Im Modell: `Grund.sonstiger` mit dem Parameter `gleichwertig`.
 * **RS0130861** (ECLI:AT:OGH0002:2016:RS0130861): Der Grad der Zumutbarkeit ist bei der Kündigung nach
   § 27i Abs 1 Z 3 KSchG stark angehoben (Normzweck: auch dementen, depressiven, verwirrten oder an
   starken Schmerzen leidenden Bewohnern den Platz zu erhalten). Im Modell: `unzumutbar` ist Parameter (seit AP 209c eine
   `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`).
 * **RS0124627, RS0124628** (OGH 8 Ob 119/08w; 7 Ob 91/09x, ECLI:AT:OGH0002:2009:RS0124627,
-  ECLI:AT:OGH0002:2009:RS0124628): Beide Rechtssätze betreffen je eine bestimmte AGB-Klausel: „Der
+  ECLI:AT:OGH0002:2009:RS0124628): Beide Rechtssätze betreffen je eine bestimmte AGB-Klausel: »Der
   Heimträger ist weiters berechtigt, den Vertrag bei besonders schwerwiegenden Verstößen des
-  Heimbewohners mit sofortiger Wirkung vorzeitig aufzulösen.“ mit dem Zusatz „insbesondere“ bei
+  Heimbewohners mit sofortiger Wirkung vorzeitig aufzulösen.« mit dem Zusatz „insbesondere“ bei
   unmittelbar drohender Gefahr (RS0124628) beziehungsweise bei einer mit mehr als einjähriger Freiheitsstrafe
   bedrohten Tat (RS0124627); die Klausel ist unzulässig. Dass jede Klausel mit sofortiger Auflösung
   unzulässig wäre, steht nicht im Wortlaut (Analogie). Im Modell: Die Kündigung ohne Gründe aus
@@ -106,32 +106,16 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   (ECLI:AT:OGH0002:2007:RS0121719): Die Minderung darf schon im Heimvertrag mit pauschalen, den
   Durchschnittsverhältnissen angemessenen Tagessätzen festgelegt werden. Im Modell: Die Ersparnis je
   Tag ist Parameter.
-* **OGH 3 Ob 180/08d** (Entscheidungstext zu RS0124338, 19. November 2008; kein Rechtssatz): Das
-  Gericht bezeichnet die Bestimmung des § 27f zweiter Satz KSchG als „einigermaßen unklar“ und lässt in
-  einem Nebensatz offen, „auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen
-  Abwesenheit die Klausel den Bewohner besser stellte als § 27f KSchG“. Das spricht dafür, dass die
+* **OGH 3 Ob 180/08d** (Entscheidungstext zu RS0124338, 19. November 2008; kein Rechtssatz): Das Gericht bezeichnet die Bestimmung des § 27f zweiter Satz KSchG als „einigermaßen unklar“ und lässt in einem Nebensatz offen, (`ECLI:AT:OGH0002:2008:0030OB00180.08D.1119.000`) »auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen
+  Abwesenheit die Klausel den Bewohner besser stellte als § 27f KSchG«. Das spricht dafür, dass die
   ersten drei Tage nach § 27f nicht gemindert würden (Lesart B unten), entscheidet es aber nicht.
   **Issue #46, teilweise (Entscheidungstext JJT_20081119_OGH0002_0030OB00180_08D0000_000 am RIS gelesen, Stand
-  9. 12. 2026):** Die Streitfrage steht im Sachverhaltsteil als **Parteivorbringen**, nicht als Wertung des
-  Gerichts. Der Verband (klagende Partei) trug zur Abwesenheitsklausel vor: „Darüber hinaus umfasse die
-  Entgeltminderung bei einer mehr als dreitägigen Abwesenheit den gesamten Zeitraum der Abwesenheit und sei
-  nicht erst, wie in der angefochtenen Klausel vereinbart, ab dem zweiten Tag zu gewähren.“ (Lesart A). Die
-  beklagte Heimträgerin trug vor: „Nach der vertraglichen Bestimmung erhalte der Heimbewohner bereits ab dem
-  ersten Tag der Abwesenheit die ersparten Kosten gutgeschrieben, während dies nach dem Gesetz erst bei mehr als
-  dreitägiger Abwesenheit der Fall sei.“ (näher an Lesart B). Die Klausel im Vertrag (Klagebegehren Punkt 3) lautete: „Für die Dauer
-  von Abwesenheiten vermindern sich ab jedem vollen Tag der Abwesenheit die [...] Heimentgelte um den [...]
-  Betrag (Lebensmitteleinsatz je Tag für eine Vollverpflegung). Die Höhe dieses Betrags zum Zeitpunkt des
-  Heimeintritts: 3,04 Euro.“ Sie unterscheidet nicht nach der Dauer der Abwesenheit. Das Erstgericht hatte sie
-  nur in einer umformulierten Fassung („bei einer Abwesenheit von mehr als drei Tagen ab jedem weiteren vollen
-  Tag“) untersagt; der OGH lehnte diese Umformulierung ab („bei der nicht nach der Dauer der Abwesenheit
-  differenzierenden Klausel“) und untersagte die Klausel wegen zu geringer Ersparnis (nur Verpflegung berücksichtigt), ohne den Beginn der Minderung zu entscheiden:
-  „auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen Abwesenheit die Klausel den Bewohner
-  besser stellte als § 27f KSchG“. Parteivorbringen bindet nicht; die Frage bleibt offen. Die weiteren
-  Entscheidungstexte zu § 27f Satz 2 sind für den Beginn ohne Aussage: 1 Ob 230/06i (JJT_20070123_OGH0002_0010OB00230_06I0000_000,
-  Klausel „von mehr als einem Tag“, nur Pauschalierung und Höhe), 3 Ob 268/09x (JJT_20100224_OGH0002_0030OB00268_09X0000_000,
+  9. 12. 2026):** Die Streitfrage steht im Sachverhaltsteil als **Parteivorbringen**, nicht als Wertung des Gerichts. Der Verband (klagende Partei) trug zur Abwesenheitsklausel vor: »Darüber hinaus umfasse die Entgeltminderung bei einer mehr als dreitägigen Abwesenheit den gesamten Zeitraum der Abwesenheit und sei nicht erst, wie in der angefochtenen Klausel vereinbart, ab dem zweiten Tag zu gewähren.« (Lesart A). Die beklagte Heimträgerin trug vor: »Nach der vertraglichen Bestimmung erhalte der Heimbewohner bereits ab dem ersten Tag der Abwesenheit die ersparten Kosten gutgeschrieben, während dies nach dem Gesetz erst bei mehr als dreitägiger Abwesenheit der Fall sei.« (näher an Lesart B). Die Klausel im Vertrag (Klagebegehren Punkt 3) lautete: »Für die Dauer von Abwesenheiten vermindern sich ab jedem vollen Tag der Abwesenheit die [...] Heimentgelte um den [...] Betrag (Lebensmitteleinsatz je Tag für eine Vollverpflegung). Die Höhe dieses Betrags zum Zeitpunkt des Heimeintritts: 3,04 Euro.« Sie unterscheidet nicht nach der Dauer der Abwesenheit. Das Erstgericht hatte sie nur in einer umformulierten Fassung (»bei einer Abwesenheit von mehr als drei Tagen ab jedem weiteren vollen Tag«) untersagt; der OGH lehnte diese Umformulierung ab (»bei der nicht nach der Dauer der Abwesenheit differenzierenden Klausel«) und untersagte die Klausel wegen zu geringer Ersparnis (nur Verpflegung berücksichtigt), ohne den Beginn der Minderung zu entscheiden: »auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen Abwesenheit die Klausel den Bewohner
+  besser stellte als § 27f KSchG«. Parteivorbringen bindet nicht; die Frage bleibt offen. Die weiteren
+  Entscheidungstexte zu § 27f Satz 2 sind für den Beginn ohne Aussage: 1 Ob 230/06i (JJT_20070123_OGH0002_0010OB00230_06I0000_000, Klausel »von mehr als einem Tag«, nur Pauschalierung und Höhe), 3 Ob 268/09x (JJT_20100224_OGH0002_0030OB00268_09X0000_000,
   Energieersparnis bei Einzelzimmern), 1 Ob 102/10x (JJT_20100706_OGH0002_0010OB00102_10X0000_000, Entgelt nach Tod; nennt „mehr als drei Tagen“
-  nur im Wortlaut). Abgefragt (Stand 9. 12. 2026): OGD-Volltextsuche Justiz mit „27f KSchG“, „Heimbewohner Abwesenheit“,
-  „Heimvertrag Abwesenheit Tage“, „Heimträger erspart Abwesenheit“; Treffer nur diese vier Entscheidungen
+  nur im Wortlaut). Abgefragt (Stand 9. 12. 2026): OGD-Volltextsuche Justiz mit ‚27f KSchG‘, ‚Heimbewohner Abwesenheit‘,
+  ‚Heimvertrag Abwesenheit Tage‘, ‚Heimträger erspart Abwesenheit‘; Treffer nur diese vier Entscheidungen
   (RS0121719, RS0124338 und der Rechtssatz zu 3 Ob 268/09x).
 * **§ 27g Abs 1 KSchG** (Stand 15. 12. 2026): `ris.py judikatur "KSchG §27g"` Justiz: 0 Treffer; Volltextsuche „Heimvertrag Kaution“: nur allgemeine Rechtssätze zur Klauselkontrolle (§ 879 Abs 3 ABGB, § 6 KSchG), keiner zur Höhe der Kaution. Die Fassung ist seit dem Inkrafttreten (`--datum 2004-07-01`) unverändert. Materialien zur Höhe (Lesart bei Sozialhilfe, Befund 15 von Offenes Recht): ErläutRV 202 BlgNR XXII. GP, zu § 27g: »Die Höhe der Kaution soll jedoch im Interesse der Heimbewohner beschränkt werden, sie darf den Betrag von 400 Euro nicht übersteigen.«; Justizausschussbericht 377 BlgNR XXII. GP (`https://www.parlament.gv.at/dokument/XXII/I/377/fname_014419.pdf`), zu Z 3: »Bei solchen Bewohnern soll die Obergrenze mit dem Betrag von 300 Euro limitiert werden.« (volle Stelle bei den Befunden).
 * **ErläutRV 202 BlgNR XXII. GP** (Heimvertragsgesetz, `https://www.parlament.gv.at/dokument/XXII/I/202/fname_007567.pdf`,

@@ -76,23 +76,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "KFG 1967 §134 Abs4" --gericht Vwgh --text` (2 Treffer), `"Abs3"` (1),
 `"Abs3a"` (2), `"Abs1b"` (10, die zehn neuesten gelesen). Wortlaut:
-* VwGH Ra 2016/02/0139 (18. Mai 2018, `ECLI:AT:VWGH:2018:RA2016020139.L02`): „Nach den Materialien zum
+* VwGH Ra 2016/02/0139 (18. Mai 2018, `ECLI:AT:VWGH:2018:RA2016020139.L02`): »Nach den Materialien zum
   Güterbeförderungsgesetz (ErläutRV 506 BlgNR 18. GP 6) und zum BStMG 2002 (ErläutRV 1139 BlgNR 21. GP
   23f) soll allein die Möglichkeit der Verfügung der Unterbrechung der Weiterfahrt generalpräventive
   Wirkung gegen dort genannte Verstöße erzielen und es soll die Fahrtunterbrechung Lenker sowie
   Zulassungsbesitzer doch noch zur Leistung der vorläufigen Sicherheit bewegen. Einer zusätzlichen
   Beschlagnahme nach § 134 Abs. 4b KFG 1967 oder des Verfalls nach § 37 Abs. 5 iVm § 17 VStG bedarf es
-  dazu noch nicht.“ Das ist eine Auslegung des Zwecks, keine Änderung des Wortlauts; das Modell bildet
+  dazu noch nicht.« Das ist eine Auslegung des Zwecks, keine Änderung des Wortlauts; das Modell bildet
   nur Voraussetzungen ab, nicht die Verhältnismäßigkeit.
-* VwGH Ra 2022/02/0005 (16. Oktober 2024, `ECLI:AT:VWGH:2024:RA2022020005.L04`): Übertretungen von
-  Art 34 Abs 1 (Schaublatt über 24 Stunden ohne Datenverlust) und Abs 6 der VO (EU) Nr. 165/2014 „sind
+* VwGH Ra 2022/02/0005 (16. Oktober 2024, `ECLI:AT:VWGH:2024:RA2022020005.L04`): Übertretungen von Art 34 Abs 1 (Schaublatt über 24 Stunden ohne Datenverlust) und Abs 6 der VO (EU) Nr. 165/2014 »sind
   im Anhang III der Richtlinie 2006/22/EG […] nicht enthalten, sodass der Strafrahmen nicht von der im
   genannten im Anhang III vorgenommenen Kategorisierung nach der Schwere der Übertretung abhängt und §
-  134 Abs. 1b KFG 1967 nicht als Strafsanktionsnorm anzuwenden ist.“ Das folgt dem Wortlaut („anhand
+  134 Abs. 1b KFG 1967 nicht als Strafsanktionsnorm anzuwenden ist.« Das folgt dem Wortlaut („anhand
   des Anhanges III“) und wird als Ausgang `nichtEingestuft` abgebildet.
-* VwGH Ra 2022/02/0085 (15. März 2024, `ECLI:AT:VWGH:2024:RA2022020085.L02`): „§ 134 Abs. 3a KFG 1967
+* VwGH Ra 2022/02/0085 (15. März 2024, `ECLI:AT:VWGH:2024:RA2022020085.L02`): »§ 134 Abs. 3a KFG 1967
   hingegen legt fest, wie eine Überschreitung einer ziffernmäßig festgesetzten Höchstgeschwindigkeit
-  festgestellt werden kann und welcher Ort dabei als Ort der Begehung der Übertretung gelten kann.“
+  festgestellt werden kann und welcher Ort dabei als Ort der Begehung der Übertretung gelten kann.«
   Die Strafsanktionsnorm bleibt Abs 1.
 
 ## Befunde

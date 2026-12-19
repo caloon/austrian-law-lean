@@ -35,18 +35,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "DHG §4" --gericht Justiz --text` und `"DHG §6"` (je die zehn ersten Rechtssätze). Aus dem Wortlaut der Rechtssätze:
-* **OGH RS0054917** (Norm DHG § 3; DHG § 4): „Die Fassung der Bestimmung des § 4 Abs 2 DHG („Hat der Dienstgeber .... ersetzt, so hat er einen .... Rückgriffsanspruch gegen den Dienstnehmer“) läßt nur den (Umkehrschluß)
-  Schluß zu, daß eine Ersatzleistung des Arbeitgebers ohne Einverständnis mit dem Arbeitnehmer und ohne rechtskräftiges Urteil den Rückgriffsanspruch gegen den Arbeitnehmer überhaupt ausschließt (entgegen Rainer in JBl 1980,469 ff).“
+* **OGH RS0054917** (Norm DHG § 3; DHG § 4): »Die Fassung der Bestimmung des § 4 Abs 2 DHG („Hat der Dienstgeber .... ersetzt, so hat er einen .... Rückgriffsanspruch gegen den Dienstnehmer“) läßt nur den (Umkehrschluß)
+  Schluß zu, daß eine Ersatzleistung des Arbeitgebers ohne Einverständnis mit dem Arbeitnehmer und ohne rechtskräftiges Urteil den Rückgriffsanspruch gegen den Arbeitnehmer überhaupt ausschließt (entgegen Rainer in JBl 1980,469 ff).«
   Das Modell folgt dem: `Zahlungsgrund.ohneEinverstaendnisOderUrteil` gibt keinen Anspruch.
-* **OGH RS0054490** (Norm DHG § 4 Abs 2): „„Auf Grund eines Urteils“ gemäß § 4 Abs 2 DHG setzt voraus, daß die Zahlungspflicht durch ein Urteil auferlegt wurde; daher bewirkt eine Leistung auf Grund eines außergerichtlichen Vergleiches aus
-  Anlaß und im Zuge des Schadenersatzprozesses den Verlust des Rückgriffsrechtes.“ Ein solcher Vergleich ohne Einverständnis des Dienstnehmers ist im Modell der Zahlungsgrund `ohneEinverstaendnisOderUrteil`.
-* **OGH RS0038121** (Norm DHG § 3; DHG § 4; DHG § 6): „Der Rückgriffsanspruch entsteht erst nach Ersatzleistung des Dienstgebers an den Dritten. Solange der Dienstgeber dem Dritten den Schaden nicht ersetzt hat, steht ihm ein
-  Rückgriffsanspruch gegen den Dienstnehmer daher nicht zu.“ Im Modell der Parameter `geleistetCent` (0 heißt: noch nicht ersetzt).
-* **OGH RS0035598** (Norm DHG § 3; DHG § 4): „Im Falle der Unterlassung einer Streitverkündigung bleiben der Anspruch des einen Teiles, aber auch die Einwendungen des anderen Teiles, die gegen den Dritten zu seinem Nachteil
+* **OGH RS0054490** (Norm DHG § 4 Abs 2): »„Auf Grund eines Urteils“ gemäß § 4 Abs 2 DHG setzt voraus, daß die Zahlungspflicht durch ein Urteil auferlegt wurde; daher bewirkt eine Leistung auf Grund eines außergerichtlichen Vergleiches aus
+  Anlaß und im Zuge des Schadenersatzprozesses den Verlust des Rückgriffsrechtes.« Ein solcher Vergleich ohne Einverständnis des Dienstnehmers ist im Modell der Zahlungsgrund `ohneEinverstaendnisOderUrteil`.
+* **OGH RS0038121** (Norm DHG § 3; DHG § 4; DHG § 6): »Der Rückgriffsanspruch entsteht erst nach Ersatzleistung des Dienstgebers an den Dritten. Solange der Dienstgeber dem Dritten den Schaden nicht ersetzt hat, steht ihm ein
+  Rückgriffsanspruch gegen den Dienstnehmer daher nicht zu.« Im Modell der Parameter `geleistetCent` (0 heißt: noch nicht ersetzt).
+* **OGH RS0035598** (Norm DHG § 3; DHG § 4): »Im Falle der Unterlassung einer Streitverkündigung bleiben der Anspruch des einen Teiles, aber auch die Einwendungen des anderen Teiles, die gegen den Dritten zu seinem Nachteil
   nicht angeführt wurden, gewahrt; im Falle einer freiwilligen Zahlung ohne Einverständnis des anderen Partners und ohne Vorliegen eines rechtskräftigen Urteils aus dem sich die Zahlungspflicht ergibt, besteht der
-  Rückgriffsanspruch überhaupt nicht […].“
-* **OGH RS0117947** (Norm DHG § 2; DHG § 4): „Der Rückgriffsanspruch eines Dienstgebers, der ohne Einverständnis mit dem schadensverursachenden Dienstnehmer dem Geschädigten Ersatz leistet, ist nur bei Leistungen nach
-  Schadenersatzrecht ausgeschlossen, nicht aber bei erbrachten Erfüllungshandlungen und (oder) erfüllten Gewährleistungsansprüchen. Hier liegt kein Drittschaden sondern ein Eigenschaden des Dienstgebers vor.“
+  Rückgriffsanspruch überhaupt nicht […].«
+* **OGH RS0117947** (Norm DHG § 2; DHG § 4): »Der Rückgriffsanspruch eines Dienstgebers, der ohne Einverständnis mit dem schadensverursachenden Dienstnehmer dem Geschädigten Ersatz leistet, ist nur bei Leistungen nach
+  Schadenersatzrecht ausgeschlossen, nicht aber bei erbrachten Erfüllungshandlungen und (oder) erfüllten Gewährleistungsansprüchen. Hier liegt kein Drittschaden sondern ein Eigenschaden des Dienstgebers vor.«
   Ob eine Leistung Ersatz eines Drittschadens oder Erfüllung ist, ist Einzelfall; das Modell nimmt einen Drittschaden an (siehe Parameter).
 
 Kein Praxisfall: Zu den Beträgen gibt es keinen gefestigten Rechtssatz mit Zahlen; die Mäßigung im Rückgriff folgt § 2 Abs 2 und ist Ermessen (siehe `DHG.Haftung`).

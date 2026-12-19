@@ -70,11 +70,11 @@ Abgefragt: `ris.py judikatur "BTVG §10"`, `"BTVG §14"`, `"BTVG §1"` (0 Treffe
 Suche der RIS-Webseite (Justiz, Norm `BTVG §10`, `§14`, `§7`, Rechtssätze und Entscheidungstexte) am 11. 12. 2026: 7, 4 und 5
 Treffer. Die Entscheidungen hinter den unten verwendeten Rechtssätzen sind im Volltext gelesen. Nicht verwendet, weil sie
 nicht Modelliertes betreffen: RS0119705 (sinngemäße Anwendung des § 10 auf Altbausanierungen, § 10 Abs 4), RS0134749 und
-RS0134750 (Freistellungsverpflichtung, § 9 Abs 3), RS0132311 (§ 9 Abs 2). RS0119706 („Gewährleistungsansprüche sind nicht
-Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und Mängeln, siehe „Nicht modelliert“.
-* **OGH RS0129938** (1 Ob 121/14x, ECLI:AT:OGH0002:2014:RS0129938; zuletzt 4 Ob 128/23m): „Auch bei Vereinbarung der Zahlung
+RS0134750 (Freistellungsverpflichtung, § 9 Abs 3), RS0132311 (§ 9 Abs 2). RS0119706 (»Gewährleistungsansprüche sind nicht
+Gegenstand der Sicherungspflicht.«) stützt die Trennung von Fälligkeit und Mängeln, siehe „Nicht modelliert“.
+* **OGH RS0129938** (1 Ob 121/14x, ECLI:AT:OGH0002:2014:RS0129938; zuletzt 4 Ob 128/23m): »Auch bei Vereinbarung der Zahlung
   nach Ratenplan gemäß § 10 BTVG kann jedenfalls ein Verbraucher die Zahlung der letzten, bei Fertigstellung der Gesamtanlage
-  fälligen, Kaufpreisrate nach § 1052 ABGB verweigern, wenn der Bauträger die vorhandenen Mängel nicht behebt.“ Satz
+  fälligen, Kaufpreisrate nach § 1052 ABGB verweigern, wenn der Bauträger die vorhandenen Mängel nicht behebt.« Satz
   `rechtsprechung_faellig_heisst_nicht_zahlen` (`zahlungVerlangbar`). Der Volltext von 1 Ob 121/14x (22. 10. 2014,
   ECLI:AT:OGH0002:2014:0010OB00121.14X.1022.000) ist enger: der Erwerber kann „bei Vorliegen ins Gewicht fallender Mängel unter
   Berufung auf § 1052 ABGB jedenfalls die - abgesehen vom Haftrücklassbetrag - (bei vollständiger Fertigstellung fällige) letzte
@@ -84,8 +84,8 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   verkürzend“ (Rz 9) und begrenzt die
   Zurückbehaltung durch das Schikaneverbot (Rz 17) und durch die nötige Mitwirkung des Erwerbers an der Behebung (Rz 21). Das
   Modell fasst diese Voraussetzungen in eine Wertung (`maengelTragenZurueckbehaltung`).
-* **OGH RS0134756** (4 Ob 128/23m, ECLI:AT:OGH0002:2024:RS0134756): „Das Zurückbehaltungsrecht des Erwerbers nach § 1052 ABGB in
-  Hinblick auf einen Ratenplan nach § 10 BTVG kann sich auch auf frühere als die letzte der Raten erstrecken.“ Das „kann“
+* **OGH RS0134756** (4 Ob 128/23m, ECLI:AT:OGH0002:2024:RS0134756): »Das Zurückbehaltungsrecht des Erwerbers nach § 1052 ABGB in
+  Hinblick auf einen Ratenplan nach § 10 BTVG kann sich auch auf frühere als die letzte der Raten erstrecken.« Das „kann“
   entscheidet nicht, wann; das Modell lässt frühere Raten bei unbehobenen Mängeln offen (`Verlangbar.offen`). Im Fall selbst
   (4 Ob 128/23m) ging es um einen Teil der Rate nach Bezugsfertigstellung (lit e), die nach der Übergabe noch offen war; der OGH
   bejahte dort „das grundsätzliche Zurückbehaltungsrecht“ (Rz 15). Dabei hält der 4. Senat fest, dass schon 1 Ob 121/14x
@@ -101,9 +101,9 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   deshalb zurückbehalten wurde. Die Lage nach Übergabe ist durch 4 Ob 128/23m also entschieden; das Modell lässt frühere Raten
   weiterhin offen, weil es die Übergabe nicht als eigene Bedingung führt und nicht abbildet, unter welchen Umständen eine frühere
   Rate allgemein erfasst ist.
-* **OGH RS0129152** (3 Ob 123/13d, ECLI:AT:OGH0002:2013:RS0129152; zuletzt 7 Ob 177/25t): „Der Erwerber kann zwar das Kapital
+* **OGH RS0129152** (3 Ob 123/13d, ECLI:AT:OGH0002:2013:RS0129152; zuletzt 7 Ob 177/25t): »Der Erwerber kann zwar das Kapital
   nicht mehr zurückverlangen, wenn die Fälligkeit inzwischen eingetreten ist, dann aber noch immer die bis zum Zeitpunkt der
-  Fälligkeit aufgelaufenen Zinsen.“ Satz `rechtsprechung_nach_faelligkeit_nur_zinsen` (`rueckforderung`). Der Volltext von
+  Fälligkeit aufgelaufenen Zinsen.« Satz `rechtsprechung_nach_faelligkeit_nur_zinsen` (`rueckforderung`). Der Volltext von
   3 Ob 123/13d (29. 10. 2013, ECLI:AT:OGH0002:2013:0030OB00123.13D.1029.000) stützt das auf den Wortlaut des § 14
   Abs 1, die Materialien (RV 312 BlgNR 20. GP 26), die Lehre und die Generalprävention und rechnet den Zinsenlauf vom Zahlungstag
   bis zum „Tag vor Eintritt der Fälligkeit“. Anwendung: Zählt man beide Endtage mit, sind das so viele Tage, wie `rueckforderung`
@@ -111,24 +111,24 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   Fälligkeit“, die Zählung der Tage ist die des Modells. 7 Ob 177/25t (17. 12. 2025,
   ECLI:AT:OGH0002:2025:0070OB00177.25T.1217.000) bestätigt: Der Rückforderungsanspruch ist von einem Rücktritt unabhängig
   (RS0129152 [T1]).
-* **OGH RS0132450** (8 Ob 121/18d, ECLI:AT:OGH0002:2018:RS0132450): „Eine gegen das BTVG verstoßende Zahlung iSd § 14 Abs 1
+* **OGH RS0132450** (8 Ob 121/18d, ECLI:AT:OGH0002:2018:RS0132450): »Eine gegen das BTVG verstoßende Zahlung iSd § 14 Abs 1
   BTVG liegt insbesondere dann vor, wenn sie ohne ausreichende Sicherheit (§ 7 Abs 4 BTVG) oder verfrüht entgegen dem
-  Ratenplan geleistet wurde.“ Das Modell fasst beide Fälle in `pruefen` (Sicherung fehlt: Höchstbetrag null; verfrüht: über
+  Ratenplan geleistet wurde.« Das Modell fasst beide Fälle in `pruefen` (Sicherung fehlt: Höchstbetrag null; verfrüht: über
   dem Höchstbetrag des erreichten Abschnitts).
-* **OGH RS0119704** (8 Ob 113/04g, ECLI:AT:OGH0002:2005:RS0119704): „Für die Fälligkeit im Sinne des § 10 Abs 3 BTVG ist das
-  Vorliegen einer Baubewilligung nicht erforderlich.“ Das geht über den Wortlaut hinaus (lit a spricht von „Baubeginn auf Grund
+* **OGH RS0119704** (8 Ob 113/04g, ECLI:AT:OGH0002:2005:RS0119704): »Für die Fälligkeit im Sinne des § 10 Abs 3 BTVG ist das
+  Vorliegen einer Baubewilligung nicht erforderlich.« Das geht über den Wortlaut hinaus (lit a spricht von „Baubeginn auf Grund
   einer rechtskräftigen Baubewilligung“); `hoechstProzentVorBaubeginn` fragt deshalb keine Baubewilligung ab. Die Entscheidung
   (8 Ob 113/04g, 17. 2. 2005) erging zur damals geltenden Fassung (erste Rate 30 % bei Übertragung von Wohnungseigentum); der
   Rechtssatz ist im RIS
   zuletzt mit 25. 10. 2018 verzeichnet.
-* **OGH RS0134870** (10 Ob 29/24y, ECLI:AT:OGH0002:2024:RS0134870): „Das Optionsentgelt ist nach § 7 Abs 1 BTVG zu sichern und
-  diese Sicherungspflicht endet bis zur Sicherung der Erlangung der vereinbarten Rechtsstellung auch nicht.“ Gesichtet; Options-
+* **OGH RS0134870** (10 Ob 29/24y, ECLI:AT:OGH0002:2024:RS0134870): »Das Optionsentgelt ist nach § 7 Abs 1 BTVG zu sichern und
+  diese Sicherungspflicht endet bis zur Sicherung der Erlangung der vereinbarten Rechtsstellung auch nicht.« Gesichtet; Options-
   und Reservierungsentgelte sind nicht eigens modelliert.
 * Als Quellen, die das Modell stützen, ohne über den Wortlaut hinauszugehen: **OGH RS0119703** (8 Ob 113/04g,
-  ECLI:AT:OGH0002:2005:RS0119703): „Wesentlich ist nur, ob die Zahlungen inhaltlich den gesetzlichen Vorgaben entsprechen.“
+  ECLI:AT:OGH0002:2005:RS0119703): »Wesentlich ist nur, ob die Zahlungen inhaltlich den gesetzlichen Vorgaben entsprechen.«
   (`pruefen` sieht nur Beträge und Bauabschnitte, keine Bezeichnung der Zahlung); **OGH RS0134751** (4 Ob 158/23y,
-  ECLI:AT:OGH0002:2024:RS0134751): „Der Wortlaut von § 10 Abs 3 BTVG stellt klar, dass die Rate nach dessen Abs 2 Z 1 bzw 3
-  lit a zwingend die erste Rate sein muss.“ (so im Rechtssatz; § 10 Abs 3 nennt „Abs. 2 Z 1 lit. a und Z 2 lit. a“).
+  ECLI:AT:OGH0002:2024:RS0134751): »Der Wortlaut von § 10 Abs 3 BTVG stellt klar, dass die Rate nach dessen Abs 2 Z 1 bzw 3
+  lit a zwingend die erste Rate sein muss.« (so im Rechtssatz; § 10 Abs 3 nennt „Abs. 2 Z 1 lit. a und Z 2 lit. a“).
 
 ## Befunde
 

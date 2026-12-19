@@ -31,13 +31,13 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GRBG §1"`, „GRBG §2“, „GRBG §3“, „GRBG §4“ (Justiz, mit Text); die folgenden Rechtssätze sind im RIS gelesen (Wortlaut nur in den kurzen Anführungen).
-* **OGH RS0122464** (ECLI:AT:OGH0002:2007:RS0122464): „Ein nach §§ 1 Abs 1, 2 Abs 1 GRBG fassbarer Beschwerdegegenstand setzt eine strafgerichtlich angeordnete Freiheitsentziehung voraus.“ Gerichtlich angeordnete Auflagen (Meldepflicht, Abnahme des Reisepasses) „werden aber [...] vom
-  spezifischen Schutzzweck des Grundrechtsbeschwerdegesetzes nicht erfasst“ (`Beschwerde.freiheitsentziehung`).
-* **OGH RS0110492** (ECLI:AT:OGH0002:1998:RS0110492): „Bei einem durch einen Verteidiger vertretenen Beschuldigten (Angeklagten) beginnt die 14-tägige Frist für die Grundrechtsbeschwerde nicht schon mit der Zustellung an den Beschuldigten selbst, sondern erst mit jener an den Verteidiger.“ Im Modell ist
+* **OGH RS0122464** (ECLI:AT:OGH0002:2007:RS0122464): »Ein nach §§ 1 Abs 1, 2 Abs 1 GRBG fassbarer Beschwerdegegenstand setzt eine strafgerichtlich angeordnete Freiheitsentziehung voraus.« Gerichtlich angeordnete Auflagen (Meldepflicht, Abnahme des Reisepasses) »werden aber [...] vom
+  spezifischen Schutzzweck des Grundrechtsbeschwerdegesetzes nicht erfasst« (`Beschwerde.freiheitsentziehung`).
+* **OGH RS0110492** (ECLI:AT:OGH0002:1998:RS0110492): »Bei einem durch einen Verteidiger vertretenen Beschuldigten (Angeklagten) beginnt die 14-tägige Frist für die Grundrechtsbeschwerde nicht schon mit der Zustellung an den Beschuldigten selbst, sondern erst mit jener an den Verteidiger.« Im Modell ist
   `zustellung` bei vertretenen Beschuldigten der Tag der Zustellung an den Verteidiger.
-* **OGH RS0121605** (ECLI:AT:OGH0002:2006:RS0121605): „§ 2 Abs 1 GRBG bezeichnet nur unrichtige Gesetzesanwendung als Grundrechtsverletzung“; der Oberste Gerichtshof sei „nicht dazu aufgerufen, als weitere Haftbeschwerdeinstanz eigenes Ermessen an die Stelle desjenigen der angefochtenen Entscheidung zu setzen“.
+* **OGH RS0121605** (ECLI:AT:OGH0002:2006:RS0121605): »§ 2 Abs 1 GRBG bezeichnet nur unrichtige Gesetzesanwendung als Grundrechtsverletzung«; der Oberste Gerichtshof sei »nicht dazu aufgerufen, als weitere Haftbeschwerdeinstanz eigenes Ermessen an die Stelle desjenigen der angefochtenen Entscheidung zu setzen«.
   Darum sind die Gründe der Verletzung (§ 2 Abs 1) im Modell Wertungen über Rechtsfehler, nicht über Ermessen.
-* **OGH RS0061460** (ECLI:AT:OGH0002:1993:RS0061460): Eine Beschwerde, die weder die angefochtene Entscheidung präzisiert noch den für den Beginn der Beschwerdefrist maßgeblichen Tag anführt, ist „wegen dieser nicht verbesserungsfähigen Formmängel als unzulässig zurückzuweisen“, weil von allen formellen
+* **OGH RS0061460** (ECLI:AT:OGH0002:1993:RS0061460): Eine Beschwerde, die weder die angefochtene Entscheidung präzisiert noch den für den Beginn der Beschwerdefrist maßgeblichen Tag anführt, ist »wegen dieser nicht verbesserungsfähigen Formmängel als unzulässig zurückzuweisen«, weil von allen formellen
   Beschwerdevoraussetzungen nur die Unterschrift eines Verteidigers nachgeholt werden kann (`Beschwerde.formmangelNichtVerbesserbar`). **OGH RS0114092** (ECLI:AT:OGH0002:2000:RS0114092): Das Fehlen allein des Tages führt nicht zur Zurückweisung, wenn sich die Rechtzeitigkeit aus den Akten ergibt.
 
 ## Rechenregel: Frist des § 4 Abs 1

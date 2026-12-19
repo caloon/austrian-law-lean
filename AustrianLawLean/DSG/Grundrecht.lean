@@ -54,15 +54,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "DSG §24" --gericht Vwgh`.
-* **VwGH Ra 2021/04/0009** (ECLI:AT:VWGH:2026:RA2021040009.L01, DSG § 24 Abs 4), im Wortlaut: „§ 24
+* **VwGH Ra 2021/04/0009** (ECLI:AT:VWGH:2026:RA2021040009.L01, DSG § 24 Abs 4), im Wortlaut: »§ 24
   Abs. 4 DSG stellt für den Beginn der Präklusionsfrist darauf ab, wann der Beschwerdeführer Kenntnis
   vom beschwerenden Ereignis erlangt hat. Das beschwerende Ereignis in Zusammenhang mit einer
   Verletzung im Recht auf Löschung ist die Kenntnis von der Weigerung, dem Löschungsbegehren
-  nachzukommen.“ Das Modell macht daraus nichts Eigenes: Der Aufrufer setzt den Zeitpunkt des
+  nachzukommen.« Das Modell macht daraus nichts Eigenes: Der Aufrufer setzt den Zeitpunkt des
   beschwerenden Ereignisses ein (bei einem Löschungsbegehren also die Ablehnung).
-* **VwGH Ra 2024/04/0586** (ECLI:AT:VWGH:2026:RA2024040586.L05, DSG § 1 Abs 1, § 24 Abs 5 und 6), im
-  Wortlaut: „Die Geltendmachung einer Verletzung im Recht auf Geheimhaltung ist nicht auf eine
-  Handlung des Verantwortlichen ausgerichtet.“ (Nicht modelliert: § 24 Abs 5 und 6.)
+* **VwGH Ra 2024/04/0586** (ECLI:AT:VWGH:2026:RA2024040586.L05, DSG § 1 Abs 1, § 24 Abs 5 und 6), im Wortlaut: »Die Geltendmachung einer Verletzung im Recht auf Geheimhaltung ist nicht auf eine
+  Handlung des Verantwortlichen ausgerichtet.« (Nicht modelliert: § 24 Abs 5 und 6.)
 
 ## Befunde
 

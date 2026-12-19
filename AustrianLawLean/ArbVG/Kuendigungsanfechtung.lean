@@ -67,25 +67,20 @@ Vergleich sozialer Gesichtspunkte sind unbestimmte Rechtsbegriffe, die das Geric
 füllt; sie sind hier Parameter (die Wertung „wesentliche Interessen beeinträchtigt“ seit AP 209c vom Typ
 `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`). Die Rechtssätze zeigen, wie das Gericht sie füllt.
 
-* **OGH RS0109390** (ECLI:AT:OGH0002:1998:RS0109390, zuletzt 2013-11-29): „Als "keine Stellungnahme"
+* **OGH RS0109390** (ECLI:AT:OGH0002:1998:RS0109390, zuletzt 2013-11-29): »Als "keine Stellungnahme"
   ist jede Stellungnahme des Betriebsrates anzusehen, die weder als ausdrücklicher Widerspruch, noch
-  als ausdrückliche Zustimmung zu qualifizieren ist.“ Das ist die Bedeutung von
+  als ausdrückliche Zustimmung zu qualifizieren ist.« Das ist die Bedeutung von
   `BrStellung.keineStellungnahme`.
-* **OGH RS0052036** (zuletzt 2022-04-22): „Im Fall des rechtzeitigen Widerspruches des Betriebsrates
+* **OGH RS0052036** (zuletzt 2022-04-22): »Im Fall des rechtzeitigen Widerspruches des Betriebsrates
   gegen die Kündigungsabsicht hat der Arbeitnehmer nur ein subsidiäres Anfechtungsrecht (§ 48
-  ASGG).“ **RS0102517** (zuletzt 2022-08-31): Das Verlangen des Arbeitnehmers auf Anfechtung könne
-  „bereits vor Beginn der Anfechtungsfrist gestellt werden“, es müsse „nur mit dem Kündigungsfall in
-  einem zeitlichen und rechtlichen Zusammenhang stehen“. **RS0133000** (zuletzt 2020-01-24): „Das
+  ASGG).« **RS0102517** (zuletzt 2022-08-31): Das Verlangen des Arbeitnehmers auf Anfechtung könne »bereits vor Beginn der Anfechtungsfrist gestellt werden«, es müsse »nur mit dem Kündigungsfall in
+  einem zeitlichen und rechtlichen Zusammenhang stehen«. **RS0133000** (zuletzt 2020-01-24): »Das
   Recht auf Kündigungsanfechtung geht auch dann nicht auf den Arbeitnehmer über, wenn sich
   herausstellt, dass der Betriebsrat einem (tatsächlich nicht gestellten) Verlangen auf Anfechtung
-  der Kündigung jedenfalls nicht entsprochen hätte.“ Im Modell: `arbeitnehmerLetzterTag`.
-* **OGH RS0116698** (zuletzt 2025-11-27): Bei der Anfechtung wegen Sozialwidrigkeit sei zunächst zu
-  prüfen, ob wesentliche Interessen beeinträchtigt werden, dann das Vorliegen von
-  Rechtfertigungsgründen und eine Interessenabwägung; wer weiterbeschäftigt werden könne, dem sei
-  ein freier Arbeitsplatz anzubieten („Unterlässt der Arbeitgeber dieses Anbot, so ist die
-  Kündigung sozial ungerechtfertigt.“). **RS0051942** (zuletzt 2025-11-27): Die Kündigung sei nur
-  gerechtfertigt, wenn im gesamten Betrieb „gerade für den betroffenen Arbeitnehmer kein Bedarf
-  mehr gegeben ist“. Beides füllt die Parameter `personRechtfertigt` und `betriebRechtfertigt` und
+  der Kündigung jedenfalls nicht entsprochen hätte.« Im Modell: `arbeitnehmerLetzterTag`.
+* **OGH RS0116698** (zuletzt 2025-11-27): Bei der Anfechtung wegen Sozialwidrigkeit sei zunächst zu prüfen, ob wesentliche Interessen beeinträchtigt werden, dann das Vorliegen von Rechtfertigungsgründen und eine Interessenabwägung; wer weiterbeschäftigt werden könne, dem sei ein freier Arbeitsplatz anzubieten (»Unterlässt der Arbeitgeber dieses Anbot, so ist die
+  Kündigung sozial ungerechtfertigt.«). **RS0051942** (zuletzt 2025-11-27): Die Kündigung sei nur gerechtfertigt, wenn im gesamten Betrieb »gerade für den betroffenen Arbeitnehmer kein Bedarf
+  mehr gegeben ist«. Beides füllt die Parameter `personRechtfertigt` und `betriebRechtfertigt` und
   ist im Modell nicht abgebildet; **RS0051818** verlangt zudem eine Abwägung der Interessen, wenn
   Umstände in der Person betriebliche Interessen berühren (siehe `Nicht modelliert`).
 

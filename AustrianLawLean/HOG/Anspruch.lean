@@ -33,15 +33,15 @@ Zitate (Auszüge, wörtlich):
 
 Abfrage `ris.py judikatur "HOG §1" --text` (Justiz; Vwgh und Vfgh: keine Treffer zum HOG). Drei Rechtssätze
 des OGH zu § 1 HOG, die über den Wortlaut hinausgehen:
-* **RS0143764** (OGH 19. 5. 2026, 10 ObS 41/26s, ECLI:AT:OGH0002:2026:RS0143764): „Der Anspruch auf eine
+* **RS0143764** (OGH 19. 5. 2026, 10 ObS 41/26s, ECLI:AT:OGH0002:2026:RS0143764): »Der Anspruch auf eine
   Rentenleistung nach dem Heimopferrentengesetz hängt auch für die in § 1 Abs 4 HOG genannten Personen davon
   ab, dass sie nicht im Erwerbsleben stehen, also das Regelpensionsalter erreicht haben, eine Eigenpension
-  beziehen oder Beziehern einer Eigenpension gemäß § 1 Abs 3 oder 3a HOG gleichgestellt sind.“ Das Modell
+  beziehen oder Beziehern einer Eigenpension gemäß § 1 Abs 3 oder 3a HOG gleichgestellt sind.« Das Modell
   verlangt die Pensionsvoraussetzung daher auch für Abs 4 (`pensionErfuellt`).
-* **RS0133504** (OGH 19. 1. 2021, 10 ObS 148/20t u. a., ECLI:AT:OGH0002:2021:RS0133504): „Das für den
+* **RS0133504** (OGH 19. 1. 2021, 10 ObS 148/20t u. a., ECLI:AT:OGH0002:2021:RS0133504): »Das für den
   Anspruch auf eine Heimopferrente erforderliche Tatbestandsmerkmal „im Rahmen einer Unterbringung“ nach
   § 1 Abs 1 HOG ist im Falle einer Klägerin, die als „Lehrling“ in einem Kloster beschäftigt war und während
-  ihrer Beschäftigung dort in einem Knabeninternat untergebracht war, nicht erfüllt.“ Das ist eine
+  ihrer Beschäftigung dort in einem Knabeninternat untergebracht war, nicht erfüllt.« Das ist eine
   Anwendung auf einen Sachverhalt; das Modell kennt die Unterbringung nur als Ort (`Ort`).
 * **RS0133915** (OGH 25. 1. 2022, 10 ObS 103/21a, ECLI:AT:OGH0002:2022:RS0133915): Ein Schadenersatzanspruch
   gegen den Schädiger steht dem Anspruch auf Heimopferrente nicht entgegen. Nicht modelliert (kein Feld).

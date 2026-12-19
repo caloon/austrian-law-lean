@@ -26,23 +26,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "DHG §6" --gericht Justiz --text` und `"DHG §7"` (je die ersten Rechtssätze, zehn bzw. neun). Aus dem Wortlaut der Rechtssätze:
-* **OGH RS0055092** (Norm DHG § 6): „Mit der Präklusivfrist des § 6 DHG soll das im Arbeitsleben wünschenswerte Ziel erreicht werden, daß über das allfällige Bestehen oder Nichtbestehen von Ansprüchen möglichst rasch Klarheit
-  geschaffen wird.“ Und: „Das Erlöschen des Anspruches nach Ablauf der Ausschlußfrist hat daher zur Folge, daß dieser Anspruch nach diesem Zeitpunkt auch nicht mehr im Wege der Aufrechnung geltend gemacht werden kann.“
-* **OGH RS0055081** (Norm DHG § 6): „Die Ausschlußfrist des § 6 DHG beginnt erst dann, wenn der Schade wirklich entsteht oder doch mit Sicherheit voraussehbar ist.“ **OGH RS0055119** (Norm DHG § 6): „Die Sechsmonatsfrist beginnt
-  auch zu laufen, wenn Schädiger und Schaden, nicht aber dessen Höhe bekannt sind.“
-* **OGH RS0055011** (Norm DHG § 6): „Die zu § 1489 ABGB entwickelten Grundsätze, daß die Möglichkeit der Schadensermittlung genüge und für den Beginn der Verjährungsfrist nicht entscheidend sei, ob sich der Anspruchsberechtigte subjektiv in
+* **OGH RS0055092** (Norm DHG § 6): »Mit der Präklusivfrist des § 6 DHG soll das im Arbeitsleben wünschenswerte Ziel erreicht werden, daß über das allfällige Bestehen oder Nichtbestehen von Ansprüchen möglichst rasch Klarheit geschaffen wird.« Und: »Das Erlöschen des Anspruches nach Ablauf der Ausschlußfrist hat daher zur Folge, daß dieser Anspruch nach diesem Zeitpunkt auch nicht mehr im Wege der Aufrechnung geltend gemacht werden kann.«
+* **OGH RS0055081** (Norm DHG § 6): »Die Ausschlußfrist des § 6 DHG beginnt erst dann, wenn der Schade wirklich entsteht oder doch mit Sicherheit voraussehbar ist.« **OGH RS0055119** (Norm DHG § 6): »Die Sechsmonatsfrist beginnt
+  auch zu laufen, wenn Schädiger und Schaden, nicht aber dessen Höhe bekannt sind.«
+* **OGH RS0055011** (Norm DHG § 6): »Die zu § 1489 ABGB entwickelten Grundsätze, daß die Möglichkeit der Schadensermittlung genüge und für den Beginn der Verjährungsfrist nicht entscheidend sei, ob sich der Anspruchsberechtigte subjektiv in
   einem Irrtum befunden habe, sondern ob ihm objektiv alle für das Entstehen des Anspruches maßgebenden Tatbestände bekannt gewesen seien, sowie, daß für den Beginn der Verjährung genüge, wenn der Verletzte solche Umstände kenne, die ihm
-  ermöglichen, den Verletzer in zumutbarer Weise ohne besondere Mühe festzustellen, sind auch auf den Beginn der Frist des § 6 DHG anzuwenden.“
-* **OGH RS0038121** (Norm DHG § 3; DHG § 4; DHG § 6): „Der Rückgriffsanspruch entsteht erst nach Ersatzleistung des Dienstgebers an den Dritten. Solange der Dienstgeber dem Dritten den Schaden nicht ersetzt hat, steht ihm ein
-  Rückgriffsanspruch gegen den Dienstnehmer daher nicht zu. Daraus folgt, daß die im § 6 DHG festgelegte Frist von sechs Monaten nicht vor diesem Zeitpunkt zu laufen beginnt.“
-* **OGH RS0034575** (Norm ABGB § 1497; DHG § 2; DHG § 6): „Ein bloß deklaratives Anerkenntnis unterbricht entsprechend den Umständen - ebenso wie ein konstitutives - den Lauf der Fallfrist des § 6 DHG im Sinne des § 1497 ABGB; die Anwendung
-  des richterlichen Mäßigungsrechtes im Sinne des § 2 DHG wird dadurch aber nicht ausgeschlossen.“
-* **OGH RS0054892** (Norm DHG § 3; DHG § 6; 4 Ob 2/80, 25. 3. 1980; ECLI:AT:OGH0002:1980:RS0054892; RIS-Dokumentnummer JJR_19800325_OGH0002_0040OB00002_8000000_004): „Die Frist des § 6 DHG zur Geltendmachung eines Vergütungsanspruches gemäß § 3 DHG wird durch den aufrechten Bestand des Dienstverhältnisses nicht gehemmt.“ Der Rechtssatz nennt weder Abs 2 noch Abs 3 von § 3 und den Grad des Versehens nicht; ein Entscheidungstext zu 4 Ob 2/80 ist im RIS nicht abrufbar.
-* **OGH RS0055172** (Norm DHG § 7): „Es bedarf eines ausdrücklichen Widerspruches gegen eine Aufrechnungserklärung des Dienstgebers während des Bestandes des Dienstverhältnisses, um eine Aufrechnung von Ansprüchen nach dem DHG gegen den
-  Dienstnehmer zu verhindern.“ **OGH RS0055187** (Norm DHG § 7): „Nach Beendigung des Dienstverhältnisses ist eine Aufrechnung - abgesehen von sonstigen Hindernissen (zB § 293 Abs 3 EO) - zulässig.“
-* **OGH RS0116554** (Norm DHG § 7 Abs 1): „§7 DHG eröffnet dem Dienstnehmer die Möglichkeit, durch Widerspruch zu erreichen, dass der Dienstgeber seine (behaupteten) Schadenersatzansprüche einklagen muss.“
-* **OGH RS0055178** (Norm DHG § 7): „§ 7 DHG ist auf den Zeitpunkt der Aufrechnungserklärung und nicht auf deren Folgen, also auch nicht darauf abgestellt, daß die Aufrechnung auf den Zeitpunkt zurückwirkt, zu dem sich Forderung und Gegenforderung
-  aufrecht gegenüberstanden.“
+  ermöglichen, den Verletzer in zumutbarer Weise ohne besondere Mühe festzustellen, sind auch auf den Beginn der Frist des § 6 DHG anzuwenden.«
+* **OGH RS0038121** (Norm DHG § 3; DHG § 4; DHG § 6): »Der Rückgriffsanspruch entsteht erst nach Ersatzleistung des Dienstgebers an den Dritten. Solange der Dienstgeber dem Dritten den Schaden nicht ersetzt hat, steht ihm ein
+  Rückgriffsanspruch gegen den Dienstnehmer daher nicht zu. Daraus folgt, daß die im § 6 DHG festgelegte Frist von sechs Monaten nicht vor diesem Zeitpunkt zu laufen beginnt.«
+* **OGH RS0034575** (Norm ABGB § 1497; DHG § 2; DHG § 6): »Ein bloß deklaratives Anerkenntnis unterbricht entsprechend den Umständen - ebenso wie ein konstitutives - den Lauf der Fallfrist des § 6 DHG im Sinne des § 1497 ABGB; die Anwendung
+  des richterlichen Mäßigungsrechtes im Sinne des § 2 DHG wird dadurch aber nicht ausgeschlossen.«
+* **OGH RS0054892** (Norm DHG § 3; DHG § 6; 4 Ob 2/80, 25. 3. 1980; ECLI:AT:OGH0002:1980:RS0054892; RIS-Dokumentnummer JJR_19800325_OGH0002_0040OB00002_8000000_004): »Die Frist des § 6 DHG zur Geltendmachung eines Vergütungsanspruches gemäß § 3 DHG wird durch den aufrechten Bestand des Dienstverhältnisses nicht gehemmt.« Der Rechtssatz nennt weder Abs 2 noch Abs 3 von § 3 und den Grad des Versehens nicht; ein Entscheidungstext zu 4 Ob 2/80 ist im RIS nicht abrufbar.
+* **OGH RS0055172** (Norm DHG § 7): »Es bedarf eines ausdrücklichen Widerspruches gegen eine Aufrechnungserklärung des Dienstgebers während des Bestandes des Dienstverhältnisses, um eine Aufrechnung von Ansprüchen nach dem DHG gegen den
+  Dienstnehmer zu verhindern.« **OGH RS0055187** (Norm DHG § 7): »Nach Beendigung des Dienstverhältnisses ist eine Aufrechnung - abgesehen von sonstigen Hindernissen (zB § 293 Abs 3 EO) - zulässig.«
+* **OGH RS0116554** (Norm DHG § 7 Abs 1): »§7 DHG eröffnet dem Dienstnehmer die Möglichkeit, durch Widerspruch zu erreichen, dass der Dienstgeber seine (behaupteten) Schadenersatzansprüche einklagen muss.«
+* **OGH RS0055178** (Norm DHG § 7): »§ 7 DHG ist auf den Zeitpunkt der Aufrechnungserklärung und nicht auf deren Folgen, also auch nicht darauf abgestellt, daß die Aufrechnung auf den Zeitpunkt zurückwirkt, zu dem sich Forderung und Gegenforderung
+  aufrecht gegenüberstanden.«
 
 Kein Praxisfall: Die Rechtssätze zu §§ 6 und 7 nennen keine Zahlen, die eine Rechnung tragen.
 

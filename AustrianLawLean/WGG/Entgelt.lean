@@ -93,14 +93,13 @@ Vorgabewerte (`{}`, 175, 5000) bleiben die Nominalbeträge des Gesetzestextes. D
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im Wortlaut steht:
-* **OGH RS0118036** (`ECLI:AT:OGH0002:2003:RS0118036`): „Es geht nicht um irgendwelche "angemessene" im
+* **OGH RS0118036** (`ECLI:AT:OGH0002:2003:RS0118036`): »Es geht nicht um irgendwelche "angemessene" im
   Sinn von ortsüblichenund branchenüblichen Zinsen, sondern um den Zinssatz vergleichbarer
-  Zinssatzobergrenzen auf Grund förderungsrechtlicher Vorschriften der Länder.“ (zu § 14 Abs 1 Z 2; hier
+  Zinssatzobergrenzen auf Grund förderungsrechtlicher Vorschriften der Länder.« (zu § 14 Abs 1 Z 2; hier
   nicht modelliert, die Angemessenheit der Fremdmittelzinsen ist Parameter).
-* **OGH RS0133453** (`ECLI:AT:OGH0002:2021:RS0133453`): Die Bauvereinigung hat nicht verbrauchte
-  Erhaltungs- und Verbesserungsbeiträge „unverzüglich zuzüglich der gesetzlichen Verzinsung (§ 1000 ABGB)
+* **OGH RS0133453** (`ECLI:AT:OGH0002:2021:RS0133453`): Die Bauvereinigung hat nicht verbrauchte Erhaltungs- und Verbesserungsbeiträge »unverzüglich zuzüglich der gesetzlichen Verzinsung (§ 1000 ABGB)
   zurückzuerstatten, wenn sie diese nicht innerhalb einer Frist von 20 Kalenderjahren ab deren
-  Einhebung zur Finanzierung einer Erhaltungs- oder Verbesserungsarbeit verwendet hat oder verwendet.“
+  Einhebung zur Finanzierung einer Erhaltungs- oder Verbesserungsarbeit verwendet hat oder verwendet.«
   (Übergangsfall des § 39 Abs 33 WGG; die Frist läuft je Einhebung.)
 
 ## Befunde

@@ -63,20 +63,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (4. Dezember 2026), jeweils `--gericht Justiz`: `ris.py judikatur "AktG §7"` (keine Treffer),
 `"AktG §34"`, `"AktG §84"`.
 
-* **OGH RS0022293** (`ECLI:AT:OGH0002:1981:RS0022293`), zu § 34 Abs 1 AktG und § 1175 ABGB: „Nehmen Personen, die zu
+* **OGH RS0022293** (`ECLI:AT:OGH0002:1981:RS0022293`), zu § 34 Abs 1 AktG und § 1175 ABGB: »Nehmen Personen, die zu
   einem bestimmten Zweck eine Gesellschaft mit eigener Rechtspersönlichkeit gründen wollen, eine diesem Zweck
   dienende Geschäftstätigkeit auf, bevor sie noch einen formgültigen Vorgründungsvertrag oder
   Gesellschaftsvertrag abgeschlossen haben, so entsteht eine Gesellschaft bürgerlichen Rechts oder offene
-  Handelsgesellschaft […].“ Das Modell fasst nur die Haftung der Handelnden (§ 34 Abs 1); die Einordnung als
+  Handelsgesellschaft […].« Das Modell fasst nur die Haftung der Handelnden (§ 34 Abs 1); die Einordnung als
   Gesellschaft bürgerlichen Rechts steht in `ABGB/Gesellschaft.lean`.
-* **OGH RS0123385** (2Ob65/08k, `ECLI:AT:OGH0002:2008:RS0123385`), zu §§ 21, 34 AktG: „Die Voraktiengesellschaft
-  wird durch den Vorstand der Aktiengesellschaft vertreten.“ Nicht modelliert.
-* **OGH RS0049459** (`ECLI:AT:OGH0002:1973:RS0049459`), zu § 84 AktG: „Das Vorstandsmitglied ist auch bei nur
+* **OGH RS0123385** (2Ob65/08k, `ECLI:AT:OGH0002:2008:RS0123385`), zu §§ 21, 34 AktG: »Die Voraktiengesellschaft
+  wird durch den Vorstand der Aktiengesellschaft vertreten.« Nicht modelliert.
+* **OGH RS0049459** (`ECLI:AT:OGH0002:1973:RS0049459`), zu § 84 AktG: »Das Vorstandsmitglied ist auch bei nur
   leichtem Verschulden zum Ersatz des von ihm herbeigeführten Schadens verpflichtet, seine Haftung ist aber
-  keine Erfolgshaftung.“ Im Modell: `vorstandHaftet` ohne Abstufung nach Verschuldensgrad.
-* **OGH RS0049458** (`ECLI:AT:OGH0002:1973:RS0049458`): „Eine Sorgfaltsverletzung liegt daher nicht vor, wenn im
+  keine Erfolgshaftung.« Im Modell: `vorstandHaftet` ohne Abstufung nach Verschuldensgrad.
+* **OGH RS0049458** (`ECLI:AT:OGH0002:1973:RS0049458`): »Eine Sorgfaltsverletzung liegt daher nicht vor, wenn im
   Zeitpunkt der Vornahme des Geschäfts die Möglichkeit oder die naheliegende Wahrscheinlichkeit bestand, daß
-  sich das Geschäft für die Gesellschaft als günstig erweisen werde.“ Im Modell Teil des Parameters
+  sich das Geschäft für die Gesellschaft als günstig erweisen werde.« Im Modell Teil des Parameters
   `sorgfaltBewiesen`.
 
 ## Befunde

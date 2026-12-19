@@ -50,19 +50,19 @@ dieser Liste, weil seine Normenzeile „Gesetz über die religiöse Kindererzieh
 Volltextsuche: `ris.py judikatur --suchworte "religionsmündigen Kindern Religionsfrage gesetzliche Vertretung"`).
 
 * **Religionsmündige Kinder, keine Vertretung.** OGH RS0048112 (7Ob543/86; 5Ob175/12i,
-  `ECLI:AT:OGH0002:1986:RS0048112`, zu § 5): „Bei religionsmündigen Kindern gibt es in der Religionsfrage keine gesetzliche
-  Vertretung mehr.“
-* **Mitnahme zu religiösen Veranstaltungen.** OGH RS0048000 (7Ob543/86; 5Ob175/12i, `ECLI:AT:OGH0002:1986:RS0048000`, zu § 5): „In
+  `ECLI:AT:OGH0002:1986:RS0048112`, zu § 5): »Bei religionsmündigen Kindern gibt es in der Religionsfrage keine gesetzliche
+  Vertretung mehr.«
+* **Mitnahme zu religiösen Veranstaltungen.** OGH RS0048000 (7Ob543/86; 5Ob175/12i, `ECLI:AT:OGH0002:1986:RS0048000`, zu § 5): »In
   einem Besuchsrechtstitel kann dem Besuchsberechtigten verboten werden, das religionsmündige Kind gegen dessen Willen zu
-  religiösen Veranstaltungen mitzunehmen.“
-* **Lex specialis; Religionsfreiheit auch des unmündigen Kindes.** OGH 6Ob177/20b (22. 10. 2020, RS0133346, zu § 3 Abs 2): „Das
+  religiösen Veranstaltungen mitzunehmen.«
+* **Lex specialis; Religionsfreiheit auch des unmündigen Kindes.** OGH 6Ob177/20b (22. 10. 2020, RS0133346, zu § 3 Abs 2): »Das
   Gesetz über die religiöse Kindererziehung ist lex specialis zu den Bestimmungen des ABGB über die gerichtliche Genehmigung von
-  wichtigen, die Person des Kindes betreffenden Angelegenheiten.“ RS0133347 (`ECLI:AT:OGH0002:2020:RS0133347`): „Aus grundrechtlichen
+  wichtigen, die Person des Kindes betreffenden Angelegenheiten.« RS0133347 (`ECLI:AT:OGH0002:2020:RS0133347`): »Aus grundrechtlichen
   Überlegungen ist die Religionsfreiheit (auch) eines unmündigen Kindes zu schützen, gegebenenfalls auch gegenüber sonstigen
   Erziehungsberechtigten, also auch gegenüber dem KJHT; den Maßstab hiefür bieten die Bestimmungen des Gesetzes über die
-  religiöse Kindererziehung.“
-* **Missachtung von § 2 Abs 2.** OGH RS0048788 (3Ob521/93, 12. 5. 1993): „Die Mißachtung der Bestimmung des § 2 Abs 2 RelKEG läßt
-  erkennen, daß der Elternteil nicht gewillt ist, bei der Erziehung des Kindes gesetzeskonform vorzugehen“ (Erstzuteilung
+  religiöse Kindererziehung.«
+* **Missachtung von § 2 Abs 2.** OGH RS0048788 (3Ob521/93, 12. 5. 1993): »Die Mißachtung der Bestimmung des § 2 Abs 2 RelKEG läßt
+  erkennen, daß der Elternteil nicht gewillt ist, bei der Erziehung des Kindes gesetzeskonform vorzugehen« (Erstzuteilung
   der Obsorge).
 
 Zur Vollendung des Lebensjahres im RelKEG wurde im RIS keine Entscheidung gefunden (Abfrage der Rechtssätze zu `RelKEG`, 11. 12. 2026);

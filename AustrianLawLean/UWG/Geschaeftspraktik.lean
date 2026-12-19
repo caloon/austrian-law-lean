@@ -90,19 +90,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage `ris.py judikatur "UWG §2" --gericht Justiz` (736 Treffer, 10 gezeigt). Nur was im Wortlaut
 steht:
-* **RS0121669 (OGH):** „Unvollständige Angaben verstoßen gegen § 2 UWG, wenn durch das Verschweigen
+* **RS0121669 (OGH):** »Unvollständige Angaben verstoßen gegen § 2 UWG, wenn durch das Verschweigen
   wesentlicher Umstände ein falscher Gesamteindruck hervorgerufen wird, so dass die Unvollständigkeit
-  geeignet ist, das Publikum in für den Kaufentschluss erheblicher Weise irrezuführen.“ Das Modell
+  geeignet ist, das Publikum in für den Kaufentschluss erheblicher Weise irrezuführen.« Das Modell
   übersetzt das in den Parameter `veranlasstEntscheidung` neben den fehlenden Informationen; der
   Rechtssatz betrifft § 2 in der Fassung vor dem 27. September 2026 (Anwendung auf die neue Fassung
   ist **Analogie**).
 
 Abfragen `ris.py judikatur "UWG Anh" --gericht Justiz` (17 Treffer) und im RIS Entscheidungstexte; dazu
 die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
-* **RS0123062 (OGH, 4 Ob 177/07v vom 22.1.2008, zuletzt 4 Ob 68/18f):** „Seit der UWG-Novelle 2007 muss
+* **RS0123062 (OGH, 4 Ob 177/07v vom 22.1.2008, zuletzt 4 Ob 68/18f):** »Seit der UWG-Novelle 2007 muss
   in folgender Reihenfolge geprüft werden, ob eine Geschäftspraktik unlauter ist: Fällt sie unter die
   „Liste“ des Anhangs? Wenn nein: Liegt sonst eine aggressive (§ 1a UWG) oder irreführende (§ 2 UWG)
-  Geschäftspraktik vor? Wenn nein: Fällt sie unter die Generalklausel des § 1 UWG?“ Das stützt
+  Geschäftspraktik vor? Wenn nein: Fällt sie unter die Generalklausel des § 1 UWG?« Das stützt
   `schwarze_liste_geht_vor`; zum Unterlassungsanspruch nach § 1 Abs 1 Z 2 sagt der Rechtssatz nichts.
 * **RS0135297 (OGH, 4 Ob 76/24s vom 17.12.2024, zu Z 20):** nennt Z 20 „das per se Verbot“.
 * **Richtlinie 2005/29/EG, Art 5 Abs 5:** „Anhang I enthält eine Liste jener Geschäftspraktiken, die unter
@@ -120,25 +120,21 @@ die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
   der Richtlinie als unlauter gelten können“. Art 5 Abs 2 der Richtlinie (berufliche Sorgfalt und
   wesentliche Beeinflussung) gehört zu diesen Bestimmungen; § 1 Abs 1 Z 2 UWG gibt ihn wieder.
 * **OGH, 29.5.2018, 4 Ob 68/18f (Z 29, Anhang), ECLI:AT:OGH0002:2018:0040OB00068.18F.0529.000
-  (`JJT_20180529_OGH0002_0040OB00068_18F0000_000`, Rechtliche Beurteilung 1.):** „Nach den
-  unionsrechtlichen Vorgaben gelten die im Anhang zum UWG genannten Geschäftspraktiken jedenfalls als
-  unlauter, ohne dass eine weitere Beurteilung nach den allgemeinen Verbotsnormen erforderlich wäre
-  (4 Ob 183/13k).“ Das gilt nach dem Wortlaut für den ganzen Anhang einschließlich der aggressiven Z 29.
-  Dass die Sorgfaltswidrigkeit und die wesentliche Beeinflussung des § 1 Abs 1 Z 2 UWG gemeint sind,
-  steht dort nicht ausdrücklich (die „allgemeinen Verbotsnormen“ sind nicht einzeln benannt); die
+  (`JJT_20180529_OGH0002_0040OB00068_18F0000_000`, Rechtliche Beurteilung 1.):** »Nach den
+  unionsrechtlichen Vorgaben gelten die im Anhang zum UWG genannten Geschäftspraktiken jedenfalls als unlauter, ohne dass eine weitere Beurteilung nach den allgemeinen Verbotsnormen erforderlich wäre (4 Ob 183/13k).« Das gilt nach dem Wortlaut für den ganzen Anhang einschließlich der aggressiven Z 29. Dass die Sorgfaltswidrigkeit und die wesentliche Beeinflussung des § 1 Abs 1 Z 2 UWG gemeint sind, steht dort nicht ausdrücklich (die »allgemeinen Verbotsnormen« sind nicht einzeln benannt); die
   Generalklausel mit Z 2 gehört dazu (**Auslegung**).
 * **OGH, 11.8.2015, 4 Ob 121/15w (Forellenfilets, Z 2 und Z 4), ECLI:AT:OGH0002:2015:0040OB00121.15W.0811.000
-  (`JJT_20150811_OGH0002_0040OB00121_15W0000_000`, A.1.):** „Eine weitere Prüfung von
+  (`JJT_20150811_OGH0002_0040OB00121_15W0000_000`, A.1.):** »Eine weitere Prüfung von
   Tatbestandsvoraussetzungen oder Abwägungen im Einzelfall ist daher nicht erforderlich. Dementsprechend
   entfällt auch die Prüfung der Spürbarkeit gemäß § 1 Abs 1 UWG sowie die Relevanzprüfung nach § 2 Abs 1
   UWG. Somit sind auch Geschäftspraktiken unterhalb der Erheblichkeitsschwelle als unlauter zu
-  qualifizieren“. Enger **OGH, 28.9.2021, 4 Ob 86/21g (Z 7), Rn 51** (ECLI:AT:OGH0002:2021:E133084,
-  `JJT_20210928_OGH0002_0040OB00086_21G0000_000`), der 4 Ob 121/15w zitiert, aber nur sagt: „ebenso
-  entfällt die Relevanzprüfung nach § 2 Abs 1 UWG“. Diese Entscheidungen sprechen von der Spürbarkeit
+  qualifizieren«. Enger **OGH, 28.9.2021, 4 Ob 86/21g (Z 7), Rn 51** (ECLI:AT:OGH0002:2021:E133084,
+  `JJT_20210928_OGH0002_0040OB00086_21G0000_000`), der 4 Ob 121/15w zitiert, aber nur sagt: »ebenso
+  entfällt die Relevanzprüfung nach § 2 Abs 1 UWG«. Diese Entscheidungen sprechen von der Spürbarkeit
   nach § 1 Abs 1 UWG (nur 4 Ob 121/15w) und von § 2 Abs 1 (Relevanz), nicht ausdrücklich von der
   beruflichen Sorgfalt nach § 1 Abs 1 Z 2.
-* **OGH, 17.12.2024, 4 Ob 76/24s (Z 20)** (`JJT_20241217_OGH0002_0040OB00076_24S0000_000`, Rn 20): „Nach Z 20
-  des Anhangs zum UWG ist eine irreführende Geschäftspraktik, die unter allen Umständen als unlauter gilt“.
+* **OGH, 17.12.2024, 4 Ob 76/24s (Z 20)** (`JJT_20241217_OGH0002_0040OB00076_24S0000_000`, Rn 20): »Nach Z 20
+  des Anhangs zum UWG ist eine irreführende Geschäftspraktik, die unter allen Umständen als unlauter gilt«.
 * **Issue 29, Stand 9. 12. 2026:** Eine inländische Entscheidung, die § 1 Abs 1 Z 2 UWG bei einer Praktik
   des Anhangs ausdrücklich nennt, wurde nicht gefunden (Volltextsuche OGH und OLG im RIS; Suchworte Anhang,
   jedenfalls unlauter, per se, schwarze Liste, berufliche Sorgfalt, Spürbarkeit). Die drei Entscheidungen

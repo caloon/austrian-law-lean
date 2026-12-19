@@ -35,9 +35,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AsylG 2005 §8" --gericht Vwgh` (Treffer zu § 34 darunter).
-* **VwGH Ra 2025/19/0354** (ECLI:AT:VWGH:2026:RA2025190354.L02, 5. Oktober 2026), im Wortlaut: „§ 34 AsylG
+* **VwGH Ra 2025/19/0354** (ECLI:AT:VWGH:2026:RA2025190354.L02, 5. Oktober 2026), im Wortlaut: »§ 34 AsylG
   2005 hat aber nicht zur Folge, dass eine einzelfallbezogene Prüfung des Vorbringens zu unterlassen
-  wäre.“ Der Rechtssatz erging zur Rechtslage vor der Statusverordnung. Das Modell legt deshalb den
+  wäre.« Der Rechtssatz erging zur Rechtslage vor der Statusverordnung. Das Modell legt deshalb den
   Familienverfahrensweg nicht als einziges Ergebnis fest: scheitert er, bleibt der eigene Antrag zu
   prüfen (`Ergebnis.eigenerAntrag`, **Anwendung**).
 

@@ -38,8 +38,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * **VwGH Ra 2020/04/0107 (6. September 2021), Rechtssatz L01:** Der Beschluss über die Grundumlage (§ 123 Abs 3) ist als Verordnung zu qualifizieren; § 131 WKG verlangt, dass die Grundumlagen nur in solcher
-  Höhe festzusetzen sind, dass ihr Aufkommen den genehmigten Voranschlag deckt und „unter Bedachtnahme auf die unterschiedliche wirtschaftliche Leistungsfähigkeit der Unternehmungen der Grundsatz der
-  Verhältnismäßigkeit gewahrt wird“; „die Abs. 10 bis 13 des § 123 WKG enthalten nähere Regelungen über die Festsetzung der Grundumlage“.
+  Höhe festzusetzen sind, dass ihr Aufkommen den genehmigten Voranschlag deckt und »unter Bedachtnahme auf die unterschiedliche wirtschaftliche Leistungsfähigkeit der Unternehmungen der Grundsatz der
+  Verhältnismäßigkeit gewahrt wird«; »die Abs. 10 bis 13 des § 123 WKG enthalten nähere Regelungen über die Festsetzung der Grundumlage«.
 * **VwGH 2009/04/0170 (22. November 2011), Rechtssätze X02 und X03:** Eine „mehrfache Kombination“ der Varianten ist zulässig (auch mehrere Bemessungsgrundlagen nach Z 1); § 131 WKG ist eine
   Gebarungsrichtlinie neben den gesetzlichen Bemessungsgrundlagen und Höchstgrenzen (damals Abs 8 und 10).
 * **VwGH Ra 2020/04/0089 (20. Juni 2022), Rechtssatz L01, und Ra 2019/04/0072 (14. Juni 2022), L06:** § 123 Abs 10 WKG „ist an den Verordnungsgeber gerichtet und räumt dem einzelnen Fachgruppenmitglied

@@ -31,13 +31,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH zu § 10 UrlG (38 Treffer am 4. 12. 2026).
-* **OGH RS0133974** (`ECLI:AT:OGH0002:2022:RS0133974`, 8ObA95/21k, 8ObA99/21y, 8ObA37/22g, 8ObA31/22z):
-  Art 7 Abs 2 der Richtlinie 2003/88/EG räume einen Mindesturlaubsanspruch von nur vier Wochen ein; „Um den
+* **OGH RS0133974** (`ECLI:AT:OGH0002:2022:RS0133974`, 8ObA95/21k, 8ObA99/21y, 8ObA37/22g, 8ObA31/22z): Art 7 Abs 2 der Richtlinie 2003/88/EG räume einen Mindesturlaubsanspruch von nur vier Wochen ein; »Um den
   unionsrechtlichen Vorgaben des EuGH (C‑233/20) […] gerecht zu werden und dafür Sorge zu tragen, dass die
   Klägerin für den zum Zeitpunkt der Beendigung des Arbeitsverhältnisses offenen Resturlaub eine finanzielle
   Vergütung erhält, genügt es nach dem Grundsatz des Vorrangs des Unionsrechts, § 10 Abs 2 UrlG (nur)
   insoweit unangewendet zu lassen, als die Klägerin eine Urlaubsersatzleistung auf Grundlage des
-  unionsrechtlich garantierten Mindesturlaubs von vier Wochen erhält.“ **Schluss, nicht Wortlaut:** Die
+  unionsrechtlich garantierten Mindesturlaubs von vier Wochen erhält.« **Schluss, nicht Wortlaut:** Die
   Entscheidungen stammen aus dem Jahr 2022 und betreffen die damals noch geltende Fassung des Abs 2
   (kein Ersatz bei Austritt ohne wichtigen Grund); die geltende Fassung nimmt nur die fünfte und sechste
   Woche aus, und das passt zu den vier Wochen des Unionsrechts.
@@ -55,9 +54,9 @@ Abgefragt: OGH zu § 10 UrlG (38 Treffer am 4. 12. 2026).
   aber gesicherten Rest ohne Hinweis des Arbeitgebers. Das Modell zählt ihn daher mit
   (`vorjahreWerktageUnion`); die Höhe des gesicherten Teils (höchstens vier Wochen je Urlaubsjahr) bleibt
   Parameter.
-* **OGH RS0077943** (`ECLI:AT:OGH0002:1995:RS0077943`): „Ansprüche auf Urlaubsentschädigung verjähren nicht
+* **OGH RS0077943** (`ECLI:AT:OGH0002:1995:RS0077943`): »Ansprüche auf Urlaubsentschädigung verjähren nicht
   im Sinne des § 4 Abs 5 UrlG in zwei Jahren, sondern gemäß § 1486 Z 5 ABGB in drei Jahren ab Fälligkeit
-  (= Ende des Arbeitsverhältnisses).“ (Nicht modelliert.)
+  (= Ende des Arbeitsverhältnisses).« (Nicht modelliert.)
 * **OGH RS0058728** (`ECLI:AT:OGH0002:1988:RS0058728`): Ausfallprinzip auch für § 10 (siehe
   `UrlG.Urlaubsentgelt`).
 

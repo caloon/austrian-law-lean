@@ -25,15 +25,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "StbG §27" --gericht Vwgh`.
-* **VwGH Ra 2025/01/0217** (ECLI:AT:VWGH:2025:RA2025010217.L02, StbG § 27 und § 28), im Wortlaut: „In
+* **VwGH Ra 2025/01/0217** (ECLI:AT:VWGH:2025:RA2025010217.L02, StbG § 27 und § 28), im Wortlaut: »In
   der Konstellation des möglichen Verlusts der Staats- und damit Unionsbürgerschaft des
   Antragstellers im Falle des Erwerbs der fremden Staatsangehörigkeit gemäß § 27 StbG hat bereits im
   Vorfeld, nämlich im Rahmen des Beibehaltungsverfahrens nach § 28 StbG, die unionsrechtlich gebotene
-  Verhältnismäßigkeitsprüfung […] vor dem Hintergrund von Art. 8 EMRK zu erfolgen“. Die Bewilligung
+  Verhältnismäßigkeitsprüfung […] vor dem Hintergrund von Art. 8 EMRK zu erfolgen«. Die Bewilligung
   der Beibehaltung (§ 28) ist im Modell ein Parameter.
-* **VwGH Ra 2025/01/0244** (ECLI:AT:VWGH:2025:RA2025010244.L04, Stammrechtssatz Ra 2025/01/0097): Hat
-  der Betroffene die ihm nach § 28 StbG eingeräumte Möglichkeit zur Beibehaltung nicht
-  wahrgenommen, sei es „nicht zu beanstanden“, wenn das Verwaltungsgericht davon ausgeht, dass die
+* **VwGH Ra 2025/01/0244** (ECLI:AT:VWGH:2025:RA2025010244.L04, Stammrechtssatz Ra 2025/01/0097): Hat der Betroffene die ihm nach § 28 StbG eingeräumte Möglichkeit zur Beibehaltung nicht wahrgenommen, sei es »nicht zu beanstanden«, wenn das Verwaltungsgericht davon ausgeht, dass die
   öffentlichen Interessen an der Vermeidung mehrfacher Staatsangehörigkeiten überwiegen. Das Modell
   folgt dem: ohne Bewilligung kein Schutz vor dem Verlust.
 

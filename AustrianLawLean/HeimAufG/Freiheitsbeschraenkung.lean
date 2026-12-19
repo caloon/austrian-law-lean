@@ -33,13 +33,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "HeimAufG §3" --gericht Justiz --text` (14 Treffer, die ersten zehn gelesen), `"HeimAufG §4"` (5 Treffer) und `"HeimAufG §5"` (6 Treffer).
-* **OGH RS0121662** (ECLI:AT:OGH0002:2006:RS0121662): „Eine Freiheitsbeschränkung iSd HeimAufG liegt immer dann vor, wenn es einer Person unmöglich gemacht wird, ihren Aufenthalt nach ihrem freien Willen zu verändern.“ Im Rechtssatz heißt es weiter: „Der räumliche Umfang der
-  Beschränkung spielt für die Freiheitsbeschränkung keine Rolle.“
-* **OGH RS0121227** (ECLI:AT:OGH0002:2006:RS0121227): „Eine Freiheitsbeschränkung durch medikamentöse Mittel ist nur zu bejahen, wenn die Behandlung unmittelbar die Unterbindung des Bewegungsdranges bezweckt, nicht jedoch bei unvermeidlichen bewegungsdämpfenden Nebenwirkungen, die sich bei der
-  Verfolgung anderer therapeutischer Ziele ergeben können.“ Das Modell hat dafür den Konstruktor `Mittel.medikamentoes` mit einem Parameter; es ist ein Rechtsprechungssatz, der den Wortlaut „medikamentöse Maßnahmen“ einschränkt.
-* **OGH RS0121221** (ECLI:AT:OGH0002:2006:RS0121221): „Wenn eine Bewohnerin auf Grund ihrer fortgeschrittenen Altersdemenz und der daraus resultierenden Orientierungslosigkeit zu einer selbständigen Fortbewegung nicht mehr in der Lage ist, bedarf die Anbringung von Seitengittern am Bett der betroffenen
-  Bewohnerin einer gerichtlichen Kontrolle.“
-* **OGH RS0135232** (ECLI:AT:OGH0002:2024:RS0135232): „Der nicht einschlägig ausgebildete Einrichtungsleiter einer Behinderteneinrichtung hat keine Anordnungsbefugnis für rein pflegerische freiheitsbeschränkende Maßnahmen.“
+* **OGH RS0121662** (ECLI:AT:OGH0002:2006:RS0121662): »Eine Freiheitsbeschränkung iSd HeimAufG liegt immer dann vor, wenn es einer Person unmöglich gemacht wird, ihren Aufenthalt nach ihrem freien Willen zu verändern.« Im Rechtssatz heißt es weiter: »Der räumliche Umfang der
+  Beschränkung spielt für die Freiheitsbeschränkung keine Rolle.«
+* **OGH RS0121227** (ECLI:AT:OGH0002:2006:RS0121227): »Eine Freiheitsbeschränkung durch medikamentöse Mittel ist nur zu bejahen, wenn die Behandlung unmittelbar die Unterbindung des Bewegungsdranges bezweckt, nicht jedoch bei unvermeidlichen bewegungsdämpfenden Nebenwirkungen, die sich bei der
+  Verfolgung anderer therapeutischer Ziele ergeben können.« Das Modell hat dafür den Konstruktor `Mittel.medikamentoes` mit einem Parameter; es ist ein Rechtsprechungssatz, der den Wortlaut „medikamentöse Maßnahmen“ einschränkt.
+* **OGH RS0121221** (ECLI:AT:OGH0002:2006:RS0121221): »Wenn eine Bewohnerin auf Grund ihrer fortgeschrittenen Altersdemenz und der daraus resultierenden Orientierungslosigkeit zu einer selbständigen Fortbewegung nicht mehr in der Lage ist, bedarf die Anbringung von Seitengittern am Bett der betroffenen
+  Bewohnerin einer gerichtlichen Kontrolle.«
+* **OGH RS0135232** (ECLI:AT:OGH0002:2024:RS0135232): »Der nicht einschlägig ausgebildete Einrichtungsleiter einer Behinderteneinrichtung hat keine Anordnungsbefugnis für rein pflegerische freiheitsbeschränkende Maßnahmen.«
 * **OGH 7Ob141/24x** (23. 10. 2024, ECLI:AT:OGH0002:2024:0070OB00141.24X.1023.000, Entscheidung zu § 5 Abs 1 HeimAufG; Rechtssatz RS0135232 betrifft nur den Einrichtungsleiter, die Rz 17 und 21 stehen in den Entscheidungsgründen): siehe Annahmen zur Anordnungsbefugnis (Issue #131).
 * **OGH RS0123874** (ECLI:AT:OGH0002:2008:RS0123874): siehe Spannungen.
 * **OGH RS0075908** (zum UbG, siehe `UbG.Voraussetzungen`): Beim UbG genügt die geistige Behinderung allein nicht; nach § 4 Z 1 HeimAufG genügt sie (`behinderung_genuegt_nur_im_heim`).

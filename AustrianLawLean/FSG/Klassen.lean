@@ -61,9 +61,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: VwGH, Norm „FSG 1997 §2“ (4 Treffer am 10. Dezember 2026, gelesen).
 
-* **VwGH 99/03/0001** (17. März 1999, `ECLI:AT:VWGH:1999:1999030001.X02`): „Ist der Besch nicht im Besitz der nach § 2 Abs 2 Z 4 FSG 1997 erforderlichen Lenkberechtigung der Klasse
+* **VwGH 99/03/0001** (17. März 1999, `ECLI:AT:VWGH:1999:1999030001.X02`): »Ist der Besch nicht im Besitz der nach § 2 Abs 2 Z 4 FSG 1997 erforderlichen Lenkberechtigung der Klasse
   B+E für das Ziehen eines nicht unter § 2 Abs 2 Z 2 lit a oder b FSG 1997 fallenden Anhängers, ist durch das Lenken eines Lastkraftwagens und das damit verbundene Ziehen eines Anhängers § 1
-  Abs 3 iVm § 2 Abs 2 Z 4 FSG 1997 verletzt.“ Der Rechtssatz stammt aus der Fassung von 1999 (die Zählung des Abs 2 und die Klassenbezeichnung „B+E“ sind heute anders) und bestätigt nur
+  Abs 3 iVm § 2 Abs 2 Z 4 FSG 1997 verletzt.« Der Rechtssatz stammt aus der Fassung von 1999 (die Zählung des Abs 2 und die Klassenbezeichnung „B+E“ sind heute anders) und bestätigt nur
   den Grundsatz des § 1 Abs 3 (Lenken mit Anhänger braucht die Klasse für den Anhängerzug); er ist deshalb nur Quelle, kein Rechtsprechungssatz des Modells.
 * Die übrigen drei Treffer (VwGH 2003/11/0143, 2003/11/0144, 2001/11/0109) sagen nur, dass die Lenkberechtigung kein zivilrechtlicher Anspruch im Sinn des Art 6 EMRK ist; das betrifft
   den Umfang nicht.

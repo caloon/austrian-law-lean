@@ -27,8 +27,7 @@ Zitate:
 ## Rechtsprechung
 
 Für die Wahrscheinlichkeit in § 4 Abs 1 gibt die Abfrage `KOVG §4` (VwGH, 661 Treffer, nicht vollständig gesichtet) keinen
-Rechtssatz, der die Schwelle bestimmt. Der Satz VwGH 2012/11/0001 (ECLI:AT:VWGH:2013:2012110001.X01), wonach eine
-ausreichende Wahrscheinlichkeit erst besteht, wenn „erheblich mehr für als gegen“ spricht, betrifft die Vorsatztat nach
+Rechtssatz, der die Schwelle bestimmt. Der Satz VwGH 2012/11/0001 (ECLI:AT:VWGH:2013:2012110001.X01), wonach eine ausreichende Wahrscheinlichkeit erst besteht, wenn »erheblich mehr für als gegen« spricht, betrifft die Vorsatztat nach
 § 1 Abs 1 VOG 1972 und wird hier **nicht** als Auslegung des § 4 KOVG verwendet; er wäre eine Analogie. Deshalb ist die
 Kausalität eine Wertung (`ursaechlich`) und kein Rechenschritt.
 

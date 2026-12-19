@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` für alle Dokumente des Pakets (35), jeweils 0 Treffer (das RIS ordnet die Schlussbestimmungen der Änderungsgesetze keinem ABGB-Paragraphen als Norm zu). Stichproben mit Suchworten (`ris.py judikatur --suchworte`, 10 Treffer je Seite): „Löschungsverpflichtung“ (10 Treffer) und „Amtsvormundschaft“ (8 Treffer) gelesen, „Entmündigung Sachwalter“ (3 Treffer), „Handelsrechts-Änderungsgesetz“ (3 Treffer) und „Mitvormundschaft“ (0 Treffer) nur gezählt. Die gelesenen Rechtssätze betreffen die geänderten Paragraphen (etwa RS0107990 zu § 469a, zur Antragslegitimation für die Löschung), nicht die Übergangsbestimmungen; es wird keiner übernommen. Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` für alle Dokumente des Pakets (35), jeweils 0 Treffer (das RIS ordnet die Schlussbestimmungen der Änderungsgesetze keinem ABGB-Paragraphen als Norm zu). Stichproben mit Suchworten (`ris.py judikatur --suchworte`, 10 Treffer je Seite): ‚Löschungsverpflichtung‘ (10 Treffer) und ‚Amtsvormundschaft‘ (8 Treffer) gelesen, „Entmündigung Sachwalter“ (3 Treffer), „Handelsrechts-Änderungsgesetz“ (3 Treffer) und „Mitvormundschaft“ (0 Treffer) nur gezählt. Die gelesenen Rechtssätze betreffen die geänderten Paragraphen (etwa RS0107990 zu § 469a, zur Antragslegitimation für die Löschung), nicht die Übergangsbestimmungen; es wird keiner übernommen. Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 

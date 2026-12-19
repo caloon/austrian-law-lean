@@ -22,7 +22,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen am 14. 12. 2026: `ris.py judikatur "StGB §33 Abs2" --gericht Justiz` (2 Treffer, gelesen) und die Volltextsuchen „sonstige strafbare Handlung unter Anwendung von Gewalt“ und „gefährlicher Drohung“ mit „Erschwerungsgrund“ (kein Treffer). **Zur Frage, ob
 „vorsätzliche“ auch die sonstige Gewalttat erfasst, fand sich keine Entscheidung.** Die beiden Rechtssätze betreffen andere Fragen:
 * **OGH RS0134002** (11 Os 16/22w u. a., zuletzt 11 Os 48/26g): Zu § 33 Abs 2 Z 6: „Waffe“ ist im Kontext der Strafbemessung „wie in § 143 StGB“ im funktionalen Sinn zu verstehen.
-* **OGH RS0142736** (15 Os 117/25g, 19. 11. 2025): Der Erschwerungsgrund der Z 1 „setzt keine Feststellungen zu einem auf die Minderjährigkeit des Opfers gerichteten Vorsatz des Täters voraus“. Das betrifft den Vorsatz zur Minderjährigkeit des Opfers, nicht
+* **OGH RS0142736** (15 Os 117/25g, 19. 11. 2025): Der Erschwerungsgrund der Z 1 »setzt keine Feststellungen zu einem auf die Minderjährigkeit des Opfers gerichteten Vorsatz des Täters voraus«. Das betrifft den Vorsatz zur Minderjährigkeit des Opfers, nicht
   den Vorsatz der Anlasstat, und entscheidet die Frage hier nicht.
 **Materialien:** Die Begründung des Initiativantrags 970/A XXVI. GP, zu Artikel 4 Z 1 und 2 (§ 33 Abs 2 und 3 StGB; im Original gelesen, parlament.gv.at), beschreibt die Zusammenführung als „Vereinheitlichung“ der beiden bisherigen Kriterien (Zugehörigkeit zum
 ersten bis dritten oder zehnten Abschnitt einerseits, Begehung unter Anwendung von Gewalt oder gefährlicher Drohung andererseits) und hebt als „wesentlichen Unterschied“ zum geltenden Recht hervor, dass auf Minderjährige statt auf Unmündige abgestellt wird; das

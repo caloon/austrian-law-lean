@@ -52,14 +52,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: VwGH, Norm „FSG 1997 §10“ (10 von 22 gelesen), „FSG 1997 §11“ (6 Treffer, keiner zu Prüfungsfristen oder Prüfungsfahrt) und „FSG 1997 §13“ am 10. Dezember 2026.
 
-* **VwGH 2000/11/0081** (11. April 2000, `ECLI:AT:VWGH:2000:2000110081.X01`): „Die Frist des § 10 Abs 4 Z 1 FSG 1997 ist demnach keine verfahrensrechtliche Frist. Eine Wiedereinsetzung in den vorigen Stand gegen
-  ihre Versäumung ist daher unzulässig.“ Anwendung: `ohneGutachtenWiedererteilung` verliert nach 18 Monaten den Anspruch endgültig (Befund `wiedererteilung_grenzen`).
-* **VwGH Ra 2015/11/0019** (10. Juni 2015, `ECLI:AT:VWGH:2015:RA2015110019.L05`): „[…] die Abs. 3 und 4 des § 10 FSG 1997 - dem Grundsatz folgend, wonach Ausnahmen im Zweifel restriktiv auszulegen sind - dahin zu
-  verstehen, dass sich auf sie nur berufen kann, wer die darin umschriebenen Voraussetzungen erfüllt.“ Anwendung: Das Modell kennt nur die Fälle des Abs 4 (`ohneGutachtenWiedererteilung`); Besitzer ausländischer
+* **VwGH 2000/11/0081** (11. April 2000, `ECLI:AT:VWGH:2000:2000110081.X01`): »Die Frist des § 10 Abs 4 Z 1 FSG 1997 ist demnach keine verfahrensrechtliche Frist. Eine Wiedereinsetzung in den vorigen Stand gegen
+  ihre Versäumung ist daher unzulässig.« Anwendung: `ohneGutachtenWiedererteilung` verliert nach 18 Monaten den Anspruch endgültig (Befund `wiedererteilung_grenzen`).
+* **VwGH Ra 2015/11/0019** (10. Juni 2015, `ECLI:AT:VWGH:2015:RA2015110019.L05`): »[…] die Abs. 3 und 4 des § 10 FSG 1997 - dem Grundsatz folgend, wonach Ausnahmen im Zweifel restriktiv auszulegen sind - dahin zu
+  verstehen, dass sich auf sie nur berufen kann, wer die darin umschriebenen Voraussetzungen erfüllt.« Anwendung: Das Modell kennt nur die Fälle des Abs 4 (`ohneGutachtenWiedererteilung`); Besitzer ausländischer
   Lenkberechtigungen, deren Umschreibung scheiterte, fallen nicht darunter.
-* **VwGH Ra 2020/11/0115** (11. September 2020, `ECLI:AT:VWGH:2020:RA2020110115.L02`): Einschränkungen aus dem amtsärztlichen Gutachten, „die - wie etwa eine Befristung derselben - nach der erfolgreichen Absolvierung
-  der Fahrprüfung und der Aushändigung des vorläufigen Führerscheines fortbestehen (§ 13 Abs. 1 erster Satz FSG 1997)“, kann der Kandidat „im Wege des im 4. Satz dieser Bestimmung (ausdrücklich) vorgesehenen
-  Feststellungsbegehrens“ bekämpfen. Anwendung: `feststellungsantragRechtzeitig`.
+* **VwGH Ra 2020/11/0115** (11. September 2020, `ECLI:AT:VWGH:2020:RA2020110115.L02`): Einschränkungen aus dem amtsärztlichen Gutachten, »die - wie etwa eine Befristung derselben - nach der erfolgreichen Absolvierung der Fahrprüfung und der Aushändigung des vorläufigen Führerscheines fortbestehen (§ 13 Abs. 1 erster Satz FSG 1997)«, kann der Kandidat »im Wege des im 4. Satz dieser Bestimmung (ausdrücklich) vorgesehenen
+  Feststellungsbegehrens« bekämpfen. Anwendung: `feststellungsantragRechtzeitig`.
 
 ## Befunde
 

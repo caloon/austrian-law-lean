@@ -35,10 +35,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "KommStG 1993 §9" --gericht Vwgh` (3 Treffer).
-* VwGH 26.2.2004, 2000/15/0015, ECLI:AT:VWGH:2004:2000150015.X04: „Bei § 9 KommStG idF BGBl. Nr.
+* VwGH 26.2.2004, 2000/15/0015, ECLI:AT:VWGH:2004:2000150015.X04: »Bei § 9 KommStG idF BGBl. Nr.
   819/1993 handelt es sich um eine auf einfache Handhabung Bedacht nehmende typisierende Regelung für
   Unternehmen geringen Umfanges, die im Rahmen einer Objektsteuer, die an den Begriff der
-  Betriebsstätte anknüpft und der Abgeltung von Gemeindelasten dient, sachlich gerechtfertigt ist“. Der
+  Betriebsstätte anknüpft und der Abgeltung von Gemeindelasten dient, sachlich gerechtfertigt ist«. Der
   Rechtssatz bezieht sich auf die Fassung BGBl. 819/1993 (damals war der Freibetrag auf Unternehmen mit
   einer Betriebsstätte beschränkt, so der Rechtssatz X03); der heutige Wortlaut von § 9 spricht nur
   von „einem Unternehmen“. Im Modell wird die Betriebsstättenzahl nicht geprüft.

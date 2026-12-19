@@ -40,7 +40,7 @@ Vornahme der Bestattung erhoben werden (§ 10 Abs. 2).“
 
 ## Rechtsprechung
 
-Abgefragt am 14. Dezember 2026 (Lvwg und Vwgh, Suchworte „Bestattung“ und „Bestattungsgesetz“): Keine gefundene
+Abgefragt am 14. Dezember 2026 (Lvwg und Vwgh, Suchworte ‚Bestattung‘ und ‚Bestattungsgesetz‘): Keine gefundene
 Entscheidung legt die 72-Stunden-Frist des § 22 Abs 1 aus. Der VwGH 2001/11/0286 vom 18. März 2003 (ECLI:AT:VWGH:2003:2001110286.X00)
 gibt den Wortlaut von § 22 Abs 1 und § 3 Abs 1 (Angehörige) in der Fassung LGBl.Nr. 41/1996 wieder, ohne die Frist
 auszulegen; er ist nur als Quelle des Wortlauts

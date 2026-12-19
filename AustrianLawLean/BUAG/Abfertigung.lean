@@ -40,9 +40,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BUAG §13b" --gericht Justiz --text` (sechs Rechtssätze), `"BUAG §13d"` (keine Treffer).
-* **RS0052540** (OGH 9 ObA 116/90, 23.5.1990, zu § 13b): „Werden aber die Beschäftigungszeiten aus einem den Abfertigungsbestimmungen des BUAG unterliegenden Arbeitsverhältnis bei der Übernahme ins Angestelltenverhältnis als Vordienstzeiten gemäß § 23 Abs 1 AngG angerechnet und in die Berechnung der Angestelltenabfertigung einbezogen,
-  so können sie nicht mehr für die Berechnung einer Abfertigung nach dem BUAG herangezogen werden.“ (in `zaehltFuerBuag` modelliert)
-* **RS0029058** (OGH 9 ObA 182/94 u. a., zu § 13b): „Die Zeiten der Aussetzung der Arbeitspflicht und Entgeltpflicht während der Winterszeit sind für den Erwerb eines Abfertigungsanspruches nicht anzurechnen“ (nicht modelliert: betrifft Zeiten vor dem 1.10.1987, Art V Abs 4).
+* **RS0052540** (OGH 9 ObA 116/90, 23.5.1990, zu § 13b): »Werden aber die Beschäftigungszeiten aus einem den Abfertigungsbestimmungen des BUAG unterliegenden Arbeitsverhältnis bei der Übernahme ins Angestelltenverhältnis als Vordienstzeiten gemäß § 23 Abs 1 AngG angerechnet und in die Berechnung der Angestelltenabfertigung einbezogen,
+  so können sie nicht mehr für die Berechnung einer Abfertigung nach dem BUAG herangezogen werden.« (in `zaehltFuerBuag` modelliert)
+* **RS0029058** (OGH 9 ObA 182/94 u. a., zu § 13b): »Die Zeiten der Aussetzung der Arbeitspflicht und Entgeltpflicht während der Winterszeit sind für den Erwerb eines Abfertigungsanspruches nicht anzurechnen« (nicht modelliert: betrifft Zeiten vor dem 1.10.1987, Art V Abs 4).
 Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
 
 ## Annahmen (Lesart)

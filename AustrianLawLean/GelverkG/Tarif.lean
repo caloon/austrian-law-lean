@@ -41,8 +41,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "GelVerkG 1996 §14" --gericht Vwgh --text` (0 Treffer) und `ris.py judikatur "GelverkG §14" --gericht Vwgh --text` (17 Treffer, die ersten zehn gelesen: Entscheidungen der Jahre 1995 und 1996 zu § 14 Abs 1
 Z 6 in der damaligen Fassung, also zur Betriebsordnung, nicht zu den Tarifen). Keine Rechtsprechung des VwGH zur geltenden Fassung des § 14 Abs 1a bis 4 (zur Rechtsprechung des VfGH siehe unten). Zu Abs 1 (Verordnungsermächtigung, frühere Fassung) hat der OGH Bedenken gegen die Verfassungsmäßigkeit geäußert
-(Review 9. 12. 2026, `ris.py judikatur "GelverkG §14" --gericht Justiz --text`, 2 Treffer): **OGH RS0113440** (4 Ob 57/00m): „Bedenken gegen die Verfassungsmäßigkeit der Verordnungsermächtigung in § 14 Abs 1 GelVerkG wegen
-Verstoßes gegen den Grundsatz der Erwerbsausübungsfreiheit.“ und **RS0115199** (4 Ob 86/01b): „Der Oberste Gerichtshof hat gegen die Verfassungsmäßigkeit des § 14 Abs 1 GelVerkG 1996 bedenken.“ Beide sagen nichts zu Abs 1b oder
+(Review 9. 12. 2026, `ris.py judikatur "GelverkG §14" --gericht Justiz --text`, 2 Treffer): **OGH RS0113440** (4 Ob 57/00m): »Bedenken gegen die Verfassungsmäßigkeit der Verordnungsermächtigung in § 14 Abs 1 GelVerkG wegen
+Verstoßes gegen den Grundsatz der Erwerbsausübungsfreiheit.« und **RS0115199** (4 Ob 86/01b): »Der Oberste Gerichtshof hat gegen die Verfassungsmäßigkeit des § 14 Abs 1 GelVerkG 1996 bedenken.« Beide sagen nichts zu Abs 1b oder
 zum Preisnachlassverbot des Abs 4; das Modell übernimmt daraus nichts.
 
 Zur geltenden Fassung gibt es Rechtsprechung des VfGH (abgefragt mit `ris.py judikatur "GelverkG §14" --gericht Vfgh --text`, 10 Treffer; AP 148g, Volltexte gelesen):
@@ -51,8 +51,8 @@ Zur geltenden Fassung gibt es Rechtsprechung des VfGH (abgefragt mit `ris.py jud
   verbindliche Tarife und somit Fixpreise sowie ein damit einhergehendes Rabattverbot (§14 Abs4 GelverkG) nur mehr für solche Fahrten festgeschrieben, bei denen dies im Hinblick auf Transparenz und Konsumentenschutz sachlich
   begründet ist.“ Davor (Rz 72): „Durch die Festlegung eines Preisbandes in §8 Abs1 Wiener Taxitarif ist überdies auch gewährleistet, dass der Preis für die Fahrt auf einer nachvollziehbaren Berechnung beruht.“ Der VfGH
   entscheidet damit eine Gleichheitsfrage; ob ein Vereinsrabatt auf einer nach Abs 1b bestellten Fahrt zulässig ist, spricht er nicht ausdrücklich an.
-* **VfGH 30. 11. 2021, G 79/2021 (RS JFR_20211130_21G00079_01):** Zurückweisung wegen zu engen Anfechtungsumfangs; in der Wiedergabe der Rechtslage steht: „Werden Mindestentgelte nicht verordnet, kommt subsidiär die Regelung des
-  Mindestentgeltes nach §14 Abs1b GelverkG zur Anwendung.“ Das ist keine Entscheidung zu dieser Frage.
+* **VfGH 30. 11. 2021, G 79/2021 (RS JFR_20211130_21G00079_01):** Zurückweisung wegen zu engen Anfechtungsumfangs; in der Wiedergabe der Rechtslage steht: »Werden Mindestentgelte nicht verordnet, kommt subsidiär die Regelung des
+  Mindestentgeltes nach §14 Abs1b GelverkG zur Anwendung.« Das ist keine Entscheidung zu dieser Frage.
 
 ## Tarifverordnung
 

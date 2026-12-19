@@ -35,13 +35,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur` zu „PStG 2013 §14“, „§16“, „§17“, „§24“ beim VwGH und beim OGH (Justiz) sowie zu „§14“ und „§17“ beim VfGH: jeweils 0 Treffer. Zu „PStG 2013 §18“ (VwGH) 5
 Treffer, die Rechtssätze im Wortlaut:
-* **VwGH Ra 2018/01/0264, 25. 9. 2018** (`ECLI:AT:VWGH:2018:RA2018010264.L03`): „Es obliegt der (jeweiligen) Personenstandsbehörde, den Ort zu bestimmen, wo eine Trauung stattfinden
-  kann.“ Und: „Nach den Vorgaben des Gesetzes muss dieser Ort "der Bedeutung der Ehe entsprechen".“ (Rechtssatz L05, `ECLI:AT:VWGH:2018:RA2018010264.L05`): „Den Verlobten steht gemäß § 18 PStG 2013 alleine
-  das Recht auf Vornahme der Trauung an einem Ort zu, "welcher der Bedeutung der Ehe entspricht".“ Das Modell bildet das nicht ab: Der Trauungsort ist keine Rechenregel, sondern ein Wertungsbegriff
+* **VwGH Ra 2018/01/0264, 25. 9. 2018** (`ECLI:AT:VWGH:2018:RA2018010264.L03`): »Es obliegt der (jeweiligen) Personenstandsbehörde, den Ort zu bestimmen, wo eine Trauung stattfinden kann.« Und: »Nach den Vorgaben des Gesetzes muss dieser Ort "der Bedeutung der Ehe entsprechen".« (Rechtssatz L05, `ECLI:AT:VWGH:2018:RA2018010264.L05`): »Den Verlobten steht gemäß § 18 PStG 2013 alleine
+  das Recht auf Vornahme der Trauung an einem Ort zu, "welcher der Bedeutung der Ehe entspricht".« Das Modell bildet das nicht ab: Der Trauungsort ist keine Rechenregel, sondern ein Wertungsbegriff
   der Behörde (siehe „Nicht modelliert“); ein Rechtsanspruch auf einen bestimmten Ort besteht nach diesen Rechtssätzen nicht.
-* **VwGH Ra 2016/01/0060, 24. 5. 2016** (`ECLI:AT:VWGH:2016:RA2016010060.L01`): Nach dem Begriffsverständnis des Personenstandsgesetzgebers sei unter einer Ehe ein Vertrag zwischen zwei Personen
-  verschiedenen Geschlechts zu verstehen. Dieser Rechtssatz betrifft die Rechtslage vor der Aufhebung der Wortfolge „verschiedenen Geschlechtes“ in § 44 ABGB durch den VfGH (G 258-259/2017, 4. 12. 2017,
-  `ECLI:AT:VFGH:2017:G258.2017`, Aufhebung der Wortfolge „verschiedenen Geschlechtes“ in § 44 ABGB); § 44 ABGB lautet heute „zwey Personen“. Das Modell übernimmt ihn nicht.
+* **VwGH Ra 2016/01/0060, 24. 5. 2016** (`ECLI:AT:VWGH:2016:RA2016010060.L01`): Nach dem Begriffsverständnis des Personenstandsgesetzgebers sei unter einer Ehe ein Vertrag zwischen zwei Personen verschiedenen Geschlechts zu verstehen. Dieser Rechtssatz betrifft die Rechtslage vor der Aufhebung der Wortfolge „verschiedenen Geschlechtes“ in § 44 ABGB durch den VfGH (G 258-259/2017, 4. 12. 2017,
+  `ECLI:AT:VFGH:2017:G258.2017`, Aufhebung der Wortfolge »verschiedenen Geschlechtes« in § 44 ABGB); § 44 ABGB lautet heute „zwey Personen“. Das Modell übernimmt ihn nicht.
 
 * **VfGH G 18/2013 ua, 19. 6. 2013** (VfSlg 19758, `ECLI:AT:VFGH:2013:G18.2013`, Entscheidungstext `JFT_20130619_13G00018_00`; Issue #183 gelöst): Zur Begründung der eingetragenen Partnerschaft (§ 47a PStG, Vorläufer
   des § 25; § 6 EPG): „Dass der Gesetzgeber die entsprechenden Rechtswirkungen bei der Trauung von Eheleuten am mündlichen Eheversprechen, bei der Begründung einer eingetragenen Partnerschaft an der Unterfertigung der Niederschrift –

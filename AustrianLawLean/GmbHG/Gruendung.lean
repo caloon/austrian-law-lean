@@ -80,10 +80,12 @@ Keine eigene; zur Form der Anteilsabtretung siehe `GmbHG.Gesellschafter`.
   gemeldet; die Rechtsfolge (nicht zustande gekommener Vertrag, keine Eintragung nach § 3 Abs 1 Z 1)
   steht im Modell nicht als Zusatzregel, nur als Befund.
 
-**Annahmen:** Beträge in Cent. „Bar zu leistende Einlage“ und „Sacheinlage (Anrechnung der Vergütung
-für Vermögensgegenstände)“ sind getrennte Felder einer Einlage; die Ausnahmen des § 6a Abs 2 bis 4
-(Unternehmensfortführung, Sacheinlagen nach Aktienrecht) sind ein Parameter (`ausnahme6a`), nicht
-ausdefiniert.
+**Annahmen:** Beträge in Cent. „Bar zu leistende Einlage“ und ‚Sacheinlage (Anrechnung der Vergütung
+für Vermögensgegenstände)‘ sind getrennte Felder einer Einlage; die Ausnahmen des § 6a Abs 2 bis 4
+(Unternehmensfortführung, Sacheinlagen nach Aktienrecht) sind ein Parameter (`ausnahme6a`), ihre
+Voraussetzungen nicht ausdefiniert; im Fall des Abs 2 und 3 gilt Abs 1 für den Teil weiter, der nicht durch
+die Anrechnung des Unternehmens aufgebracht wird (`anrechnungUnternehmen6a`). Ob nach § 9a Abs 2 genau oder
+mindestens 5 000 Euro bar einzuzahlen sind, ist eine Lesart (`bareinzahlung9a`, Voreinstellung `genau`).
 
 ## Nicht modelliert
 
@@ -96,7 +98,7 @@ ausdefiniert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 6, 6a, 9a, 10 GmbHG | `viertel_und_fuenftausend`, `vereinfacht_nur_fuer_einzelperson`, `zwei_gruenderinnen_notariatsakt`
+-- Modultabelle: §§ 3, 4, 6, 6a, 9a, 10 GmbHG | `viertel_und_fuenftausend`, `vereinfacht_nur_fuer_einzelperson`, `zwei_gruenderinnen_notariatsakt`, `barAnteil_abs2_teilausnahme`, `vereinfacht_bareinzahlung_lesarten`, `maengel_jeder_an_seiner_stelle`
 
 namespace AustrianLawLean.GmbHG.Gruendung
 
@@ -153,9 +155,18 @@ def stammeinlagenOk (minBetrag : Nat) (es : List Einlage) : Bool :=
   es.all fun e => decide (minBetrag ≤ e.stammeinlage)
 
 /-- § 6a Abs 1: Mindestens die Hälfte des Stammkapitals durch bar zu leistende Einlagen. `ausnahme`
-    steht für die Fälle des § 6a Abs 2 bis 4 (Parameter, nicht ausdefiniert). -/
-def barAnteilOk (ausnahme : Bool) (es : List Einlage) : Bool :=
-  ausnahme || decide (stammkapital es ≤ 2 * summe Einlage.bar es)
+    steht für die Fälle des § 6a Abs 2 bis 4 (Voraussetzungen als Parameter, nicht ausdefiniert).
+    `anrechnungUnternehmen`: im Fall des § 6a Abs 2 und 3 der Betrag, der durch die Anrechnung des
+    Unternehmens aufgebracht wird (`some a`); Abs 1 gilt dann für den übrigen Teil des Stammkapitals
+    weiter (§ 6a Abs 2 Satz 1). `none`: Fall des Abs 4 (alle nicht bar zu leistenden Stammeinlagen nach
+    den aktienrechtlichen Vorschriften aufgebracht), Abs 1 ist nicht anzuwenden. Die genaue Rechnung
+    beider Absätze steht in `GmbHG.Gesellschaftsvertrag4` (`barAnteilErfuellt6a`). -/
+def barAnteilOk (ausnahme : Bool) (es : List Einlage) (anrechnungUnternehmen : Option Nat := none) : Bool :=
+  if ausnahme then
+    match anrechnungUnternehmen with
+    | none => true
+    | some a => decide (stammkapital es - a ≤ 2 * summe Einlage.bar es)
+  else decide (stammkapital es ≤ 2 * summe Einlage.bar es)
 
 /-- § 10 Abs 1 Satz 1 und 3: Einzahlung auf eine einzelne Einlage. Auf die Bareinlage mindestens ein
     Viertel, jedenfalls `minBetrag` (70 Euro bei der GmbH, 1 Euro bei der FlexKapG, § 5 FlexKapGG);
@@ -203,6 +214,14 @@ inductive Mangel where
   | formfehler
   deriving DecidableEq, Repr
 
+/-- Lesart des § 9a Abs 2 („darauf sind 5 000 Euro bar einzuzahlen“). -/
+inductive Bareinzahlung9a where
+  /-- Genau 5 000 Euro. -/
+  | genau
+  /-- Mindestens 5 000 Euro. -/
+  | mindestens
+  deriving DecidableEq, Repr
+
 /-- Ein Gesellschaftsvertrag (oder die Errichtungserklärung nach § 3 Abs 2) in dem Stand, in dem er
     geprüft wird. -/
 structure Vertrag where
@@ -220,17 +239,28 @@ structure Vertrag where
   form : Form
   /-- Ausnahme nach § 6a Abs 2 bis 4 (Parameter). -/
   ausnahme6a : Bool := false
+  /-- Bei der Ausnahme: Betrag der Anrechnung des Unternehmens nach § 6a Abs 2 und 3 (`some a`) oder
+      Fall des Abs 4 (`none`). Ohne Ausnahme ohne Bedeutung. -/
+  anrechnungUnternehmen6a : Option Nat := none
+  /-- Lesart von „darauf sind 5 000 Euro bar einzuzahlen“ (§ 9a Abs 2): genau 5 000 Euro oder
+      mindestens 5 000 Euro. Der Text entscheidet das nicht; `GmbHG.Anmeldung9` rechnet die Frage als
+      `offen`. Die Voreinstellung `genau` erhält die bisherigen Ergebnisse der Prüfungen. -/
+  bareinzahlung9a : Bareinzahlung9a := .genau
   /-- Die Voraussetzungen des § 9a Abs 1 sind erfüllt: einzige Gesellschafterin eine natürliche
       Person und zugleich einzige Geschäftsführerin, Kreditinstitut erbringt die Leistungen. -/
   vereinfachtVoraussetzungen : Bool := false
   deriving DecidableEq, Repr
 
 /-- § 9a Abs 1 und 2: Vereinfacht gründen kann nur, wer als einzige natürliche Person Gesellschafter
-    und Geschäftsführer ist (eine Einlage), bei 10 000 Euro Stammkapital und 5 000 Euro Bareinzahlung. -/
+    und Geschäftsführer ist (eine Einlage), bei 10 000 Euro Stammkapital und 5 000 Euro Bareinzahlung
+    (nach der Lesart `bareinzahlung9a` genau oder mindestens 5 000 Euro, höchstens das Stammkapital). -/
 def vereinfachtMoeglich (v : Vertrag) : Bool :=
   v.vereinfachtVoraussetzungen &&
   (match v.einlagen with
-   | [e] => decide (stammkapital [e] = mindestStammkapital) && decide (e.eingezahlt = 500000)
+   | [e] => decide (stammkapital [e] = mindestStammkapital) &&
+       (match v.bareinzahlung9a with
+        | .genau => decide (e.eingezahlt = 500000)
+        | .mindestens => decide (500000 ≤ e.eingezahlt) && decide (e.eingezahlt ≤ stammkapital [e]))
    | _ => false)
 
 /-- § 4 Abs 3 und § 9a Abs 4: Form des Gesellschaftsvertrags: Notariatsakt, bei der vereinfachten
@@ -251,7 +281,7 @@ def maengel (minBetrag : Nat) (v : Vertrag) : List Mangel :=
                (if k = stammkapital v.einlagen then [] else [.summeStimmtNicht])) ++
   (if v.einlagen.isEmpty then [.stammeinlageFehlt] else []) ++
   (if stammeinlagenOk minBetrag v.einlagen then [] else [.stammeinlageZuGering]) ++
-  (if barAnteilOk v.ausnahme6a v.einlagen then [] else [.barAnteilZuGering]) ++
+  (if barAnteilOk v.ausnahme6a v.einlagen v.anrechnungUnternehmen6a then [] else [.barAnteilZuGering]) ++
   (if einzahlungOk minBetrag v.ausnahme6a v.einlagen then [] else [.einzahlungZuGering]) ++
   (if formOk v then [] else [.formfehler])
 
@@ -365,6 +395,44 @@ theorem frage_einzahlung_10000 :
     einzahlungOk mindestStammeinlage false [bareinlage 1000000 499900] = false ∧
     einzahlungOk mindestStammeinlage false [bareinlage 3000000 500000] = false ∧
     einzahlungOk mindestStammeinlage false [bareinlage 3000000 750000] = true := by
+  decide
+
+/-- § 6a Abs 2 Satz 1 (Teilausnahme): Wird die Hälfte des Stammkapitals durch die Anrechnung eines
+    Unternehmens aufgebracht und die andere Hälfte durch eine weitere Sacheinlage, gilt Abs 1 für diese
+    andere Hälfte weiter: ohne Bareinlage ein Mangel, mit 2 500 Euro bar (die Hälfte von 5 000 Euro)
+    keiner. Im Fall des Abs 4 (`none`) ist Abs 1 nicht anzuwenden; ohne Ausnahme zählt die Anrechnung
+    nicht; ohne Ausnahme genügt genau die Hälfte bar, ein Cent weniger nicht. -/
+theorem barAnteil_abs2_teilausnahme :
+    barAnteilOk true [{ bar := 0, sach := 1000000 }] (some 500000) = false ∧
+    barAnteilOk true [{ bar := 250000, sach := 750000 }] (some 500000) = true ∧
+    barAnteilOk true [{ bar := 249999, sach := 750001 }] (some 500000) = false ∧
+    barAnteilOk true [{ bar := 0, sach := 1000000 }] none = true ∧
+    barAnteilOk false [{ bar := 250000, sach := 750000 }] (some 500000) = false ∧
+    barAnteilOk false [{ bar := 500000, sach := 500000 }] none = true ∧
+    barAnteilOk false [{ bar := 499999, sach := 500001 }] none = false := by
+  decide
+
+/-- § 9a Abs 2, beide Lesarten: 5 000 Euro Bareinzahlung genügen in beiden; 6 000 Euro nur, wenn
+    „5 000 Euro“ ein Mindestbetrag ist, dann bis zum ganzen Stammkapital; 4 999,99 Euro und mehr als das Stammkapital in keiner. -/
+theorem vereinfacht_bareinzahlung_lesarten :
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, einlagen := [bareinlage 1000000 500000] } = true ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, bareinzahlung9a := .mindestens, einlagen := [bareinlage 1000000 500000] } = true ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, einlagen := [bareinlage 1000000 600000] } = false ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, bareinzahlung9a := .mindestens, einlagen := [bareinlage 1000000 600000] } = true ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, bareinzahlung9a := .mindestens, einlagen := [bareinlage 1000000 499999] } = false ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, bareinzahlung9a := .mindestens, einlagen := [bareinlage 1000000 1000000] } = true ∧
+    vereinfachtMoeglich { beispielVertrag with vereinfachtVoraussetzungen := true, bareinzahlung9a := .mindestens, einlagen := [bareinlage 1000000 1000001] } = false := by
+  decide
+
+/-- Jeder Mangel der Prüfung an seiner Stelle: Ohne Firma, Sitz, Gegenstand, Stammkapital und Einlagen meldet die Prüfung genau diese
+    fünf Mängel und die fehlende Einzahlung; bei einem angegebenen Stammkapital, das nicht die Summe der Einlagen ist, einer Einlage von
+    einem Cent und fast nur Sacheinlagen die abweichende Summe, die zu geringe Stammeinlage, den zu geringen Baranteil und die zu geringe
+    Einzahlung. -/
+theorem maengel_jeder_an_seiner_stelle :
+    maengel mindestStammeinlage { beispielVertrag with firma := false, sitz := false, gegenstand := false, stammkapitalAngabe := none, einlagen := [] } =
+      [.firmaFehlt, .sitzFehlt, .gegenstandFehlt, .stammkapitalFehlt, .stammeinlageFehlt, .einzahlungZuGering] ∧
+    maengel mindestStammeinlage { beispielVertrag with stammkapitalAngabe := some 1000001, einlagen := [{ bar := 0, sach := 999999, sachBewirkt := true }, bareinlage 1 1] } =
+      [.summeStimmtNicht, .stammeinlageZuGering, .barAnteilZuGering, .einzahlungZuGering] := by
   decide
 
 end AustrianLawLean.GmbHG.Gruendung

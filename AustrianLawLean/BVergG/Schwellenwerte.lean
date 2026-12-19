@@ -58,11 +58,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "BVergG 2018 §12" --gericht Vwgh` (1 Treffer). Nur was im Wortlaut steht:
-* **Ra 2021/04/0127 (VwGH, 25.6.2024, Rechtssatz, Stammrechtssatz Ro 2016/04/0053 RS 2):** „Bei
-  Auftragsvergaben im Unterschwellenbereich sind (unter der Voraussetzung eines eindeutigen
-  grenzüberschreitenden Interesses) die allgemeinen Grundregeln des AEUV sowie die daraus folgenden
-  Grundsätze der Gleichbehandlung, der Nichtdiskriminierung und der Transparenz zu berücksichtigen
-  […]“ Das Modell kennt weder das grenzüberschreitende Interesse noch die Grundregeln des AEUV (nicht
+* **Ra 2021/04/0127 (VwGH, 25.6.2024, Rechtssatz, Stammrechtssatz Ro 2016/04/0053 RS 2):** »bei Auftragsvergaben im Unterschwellenbereich (unter der Voraussetzung eines eindeutigen grenzüberschreitenden Interesses) die allgemeinen Grundregeln des AEUV sowie die daraus folgenden Grundsätze der Gleichbehandlung, der Nichtdiskriminierung und der Transparenz zu berücksichtigen
+  […]« Das Modell kennt weder das grenzüberschreitende Interesse noch die Grundregeln des AEUV (nicht
   modelliert); es sagt nur, in welchem Bereich ein Auftrag liegt.
 
 Materialien (parlament.gv.at, ErläutRV 69 BlgNR XXVI. GP, Erläuterungen zu § 13 BVergG 2018; keine
@@ -78,23 +75,14 @@ Ergebnis: Satz 2 gilt nach den Materialien „für jede Form von Aufteilung“, 
 Losregeln der §§ 14, 15 (Issue 30).
 
 **Issue #30, Rechtsprechung zur Vorgängerbestimmung (Stand 9. 12. 2026):** Zu § 13 Abs 5 BVergG 2018 selbst
-fand die Abfrage (VwGH, BVwG, LVwG; Suchworte „Splitting“, „Umgehung“, „Lose“, „Auftragswert“) keine
+fand die Abfrage (VwGH, BVwG, LVwG; Suchworte ‚Splitting‘, ‚Umgehung‘, ‚Lose‘, ‚Auftragswert‘) keine
 Entscheidung. Der VwGH hat aber das Verhältnis des Aufteilungsverbots zu den Losregeln zu § 13 Abs 4 BVergG
 2006 entschieden, dessen Satz 1 („Die Wahl der angewandten Berechnungsmethode darf nicht den Zweck
 verfolgen, die Anwendung der Vorschriften dieses Bundesgesetzes zu umgehen.“, `NOR40092256`) wörtlich mit § 13
 Abs 5 Satz 1 BVergG 2018 übereinstimmt; Satz 2 des Abs 5 gibt es in der Fassung 2006 nicht.
 * **Ro 2014/04/0071 (VwGH, 20.4.2016, Erkenntnis; Rechtssätze JWR_2014040071_20160420J01
-  bis J03; Entscheidungstext JWT_2014040071_20160420J00):** Abschnitt
-  5.7: „Es trifft zu, dass der öffentliche Auftraggeber selbst entscheiden kann, ob er ein Vergabevorhaben,
-  das in der Erbringung gleichartiger Leistungen in einem sachlichen und zeitlichen Zusammenhang besteht,
-  nun in einem (an einen einzigen Bieter) oder getrennt in Form von Losen (an verschiedene Bieter) vergeben
-  will. Nicht zulässig ist es aber - wie § 13 Abs. 4 BVergG 2006 normiert - ohne sachliche Rechtfertigung
-  ein Vergabevorhaben aufzuteilen, nicht nur um die Anwendung der Bestimmungen des BVergG 2006 an sich zu
-  umgehen, sondern auch um in den Genuss von Sonderverfahren mit vereinfachten Regeln zu kommen“. Abschnitt
-  5.6.3: Der Auftraggeber sei verpflichtet, „die Kostenschätzung ex ante unter Einbeziehung aller zu dem
-  Vorhaben gehöriger Leistungen vorzunehmen, und diesem Ergebnis entsprechend die Wahl des Vergabeverfahrens
-  auszurichten“. Rechtssatz J03: Ob ein einheitliches Vorhaben vorliegt, ist nach einer „in wirtschaftlicher
-  und technischer Hinsicht“ funktionellen Betrachtung zu beurteilen (örtlicher Zusammenhang, gemeinsamer
+  bis J03; Entscheidungstext JWT_2014040071_20160420J00):** Abschnitt 5.7: »Es trifft zu, dass der öffentliche Auftraggeber selbst entscheiden kann, ob er ein Vergabevorhaben, das in der Erbringung gleichartiger Leistungen in einem sachlichen und zeitlichen Zusammenhang besteht, nun in einem (an einen einzigen Bieter) oder getrennt in Form von Losen (an verschiedene Bieter) vergeben will. Nicht zulässig ist es aber - wie § 13 Abs. 4 BVergG 2006 normiert - ohne sachliche Rechtfertigung ein Vergabevorhaben aufzuteilen, nicht nur um die Anwendung der Bestimmungen des BVergG 2006 an sich zu umgehen, sondern auch um in den Genuss von Sonderverfahren mit vereinfachten Regeln zu kommen«. Abschnitt 5.6.3: Der Auftraggeber sei verpflichtet, »die Kostenschätzung ex ante unter Einbeziehung aller zu dem Vorhaben gehöriger Leistungen vorzunehmen, und diesem Ergebnis entsprechend die Wahl des Vergabeverfahrens auszurichten«. Rechtssatz J03: Ob ein einheitliches Vorhaben vorliegt, ist nach einer »in wirtschaftlicher
+  und technischer Hinsicht« funktionellen Betrachtung zu beurteilen (örtlicher Zusammenhang, gemeinsamer
   Zweck, gemeinsame Planung, gleiche Fachgebiete, wirtschaftlicher Zusammenhang), mit Verweis auf EuGH
   C-574/10, Kommission/Deutschland, Rn 36 ff (so zitiert vom VwGH; der Urteilstext selbst wurde hier nicht
   nachgelesen). Sachverhalt: Direktvergaben von Bauaufträgen (Grenze damals 100 000 Euro, § 41 Abs 2

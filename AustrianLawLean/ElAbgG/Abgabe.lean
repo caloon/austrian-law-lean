@@ -82,7 +82,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ElAbgG §1"`, `"ElAbgG §2"` und `"ElAbgG"` (Vwgh): je 0 Treffer, die Bezeichnung im RIS ist offenbar eine andere;
-daher eine Volltextsuche (OGD-Schnittstelle, Rechtssätze des VwGH) nach „Elektrizitätsabgabegesetz“: 1 Treffer, VwGH 2013/15/0168,
+daher eine Volltextsuche (OGD-Schnittstelle, Rechtssätze des VwGH) nach ‚Elektrizitätsabgabegesetz‘: 1 Treffer, VwGH 2013/15/0168,
 15. September 2016 (Rechtssatz `JWR_2013150168_20160915X01`, zum Verhältnis von Energieabgabenvergütung und Elektrizitätsabgabe,
 siehe `EnAbgVergG.Verguetung`). Keine Entscheidung zu den Tatbeständen, Befreiungen und Sätzen des ElAbgG. Alles Weitere ist
 Wortlaut.

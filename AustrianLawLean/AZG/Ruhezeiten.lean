@@ -35,12 +35,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: OGH zu § 11 AZG (8 Treffer) und zu § 12 AZG (6 Treffer) am 4. 12. 2026.
-* **OGH RS0118915** (`ECLI:AT:OGH0002:2004:RS0118915`): „Die zeitliche Lage der Ruhepause bestimmt das Gesetz
+* **OGH RS0118915** (`ECLI:AT:OGH0002:2004:RS0118915`): »Die zeitliche Lage der Ruhepause bestimmt das Gesetz
   nicht näher, doch ist aus Wortlaut und Zweck der Ruhepause abzuleiten, dass sie nicht am Beginn oder Ende
   der Arbeitszeit liegen darf, sondern dem Erholungsbedarf gerecht werden muss. Sie ist spätestens nach
-  einer 6-stündigen Arbeitszeit zu gewähren.“ (Lage der Pause: nicht modelliert.)
-* **OGH RS0051930** (`ECLI:AT:OGH0002:1983:RS0051930`): „Bestimmt der KollV nichts Abweichendes, so gilt der
-  allgemeine Grundsatz, dass Ruhepausen nicht in die Arbeitszeit einzurechnen sind.“ Daher zählen die
+  einer 6-stündigen Arbeitszeit zu gewähren.« (Lage der Pause: nicht modelliert.)
+* **OGH RS0051930** (`ECLI:AT:OGH0002:1983:RS0051930`): »Bestimmt der KollV nichts Abweichendes, so gilt der
+  allgemeine Grundsatz, dass Ruhepausen nicht in die Arbeitszeit einzurechnen sind.« Daher zählen die
   Pausen im Modell nicht zur Arbeitszeit (`pauseErforderlich` bekommt die Arbeitszeit ohne Pausen).
 * **OGH RS0018206** (`ECLI:AT:OGH0002:1980:RS0018206`): Das Einverständnis der betroffenen Arbeitnehmer
   rechtfertigt keinen Verstoß gegen § 12 AZG. Im Modell: Es gibt keinen „Einverständnis“-Parameter.

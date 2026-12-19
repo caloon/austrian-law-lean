@@ -67,12 +67,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zehn gesichtet).
-* **RS0125915** (OGH 5 Ob 193/09g; 3 Ob 17/11p; 10 Ob 36/21y), zu § 3 Abs 1: „Erfolgt für jeden
+* **RS0125915** (OGH 5 Ob 193/09g; 3 Ob 17/11p; 10 Ob 36/21y), zu § 3 Abs 1: »Erfolgt für jeden
   Wärmeabnehmer gesondert eine unmittelbare und vom Verbrauch anderer Wärmeabnehmer derselben
   wirtschaftlichen Einheit völlig unabhängige und unbeeinflussbare Ermittlung der Verbrauchsanteile
   aufgrund von Einzelverträgen, kommt es also gar nicht zu einer Aufteilung einer Gesamtsumme an
   Verbrauch oder Kosten für mehrere Nutzungsobjekte/Wärmeabnehmer, ist die Anwendbarkeit des HeizKG von
-  vornherein zu verneinen.“ Im Modell: Konstruktor `Geltung.einzelvertraege`.
+  vornherein zu verneinen.« Im Modell: Konstruktor `Geltung.einzelvertraege`.
 * Weitere Rechtssätze zu § 6 Abs 1 Z 2 (RS0115397, RS0115398) und § 2 Z 3 (RS0131809) wurden nicht
   ausgewertet.
 

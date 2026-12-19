@@ -68,38 +68,38 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "EisenbahnG 1957 §48" --gericht Vwgh --text` (194 Treffer, die ersten zehn gelesen) und `"EisenbahnG 1957 §49"`
 (126 Treffer, die ersten zehn gelesen). Der VwGH ist zuständig (Bescheid der Eisenbahnbehörde, Erkenntnis des Verwaltungsgerichts).
-* **VwGH Ra 2024/03/0114** (ECLI:AT:VWGH:2026:RA2024030114.L03, Stammrechtssatz), im Wortlaut: „Ist im Fall der Auflassung einer
+* **VwGH Ra 2024/03/0114** (ECLI:AT:VWGH:2026:RA2024030114.L03, Stammrechtssatz), im Wortlaut: »Ist im Fall der Auflassung einer
   Eisenbahnkreuzung keine Umgestaltung des Wegenetzes oder sonstige Ersatzmaßnahme erforderlich, sondern erschöpfen sich die zu treffenden
   Maßnahmen in den im Zusammenhang mit der Auflassung erforderlichen Abtragungen und Absperrungen, so sind diese Kosten gemäß § 48 Abs. 2
-  EisenbahnG 1957 zur Gänze vom Eisenbahnunternehmen und nicht (auch nur teilweise) vom Träger der Straßenbaulast zu tragen“. Das Modell
+  EisenbahnG 1957 zur Gänze vom Eisenbahnunternehmen und nicht (auch nur teilweise) vom Träger der Straßenbaulast zu tragen«. Das Modell
   trägt Abtragungen und Absperrungen getrennt (`Massnahme.abtragungAbsperrung`).
-* **VwGH Ro 2025/03/0007** (ECLI:AT:VWGH:2025:RO2025030007.J01), im Wortlaut: „Folglich erstreckt sich die sinngemäße Anwendung weder auf
+* **VwGH Ro 2025/03/0007** (ECLI:AT:VWGH:2025:RO2025030007.J01), im Wortlaut: »Folglich erstreckt sich die sinngemäße Anwendung weder auf
   die im vorletzten Satz des § 48 Abs. 1 EisbG geregelte Bestimmung einer Frist für die Durchführung der baulichen Umgestaltung bzw.
-  Auflassung noch auf den - mit BGBl. I Nr. 115/2024 angefügten - letzten Satz dieser Regelung“. Die Mindestfrist von zwei Jahren
+  Auflassung noch auf den - mit BGBl. I Nr. 115/2024 angefügten - letzten Satz dieser Regelung«. Die Mindestfrist von zwei Jahren
   (`durchfuehrungsfristZulaessig`) gilt deshalb nur für die Anordnung nach § 48 Abs 1, nicht für die Sicherung nach § 49 Abs 2.
-* **VwGH Ra 2024/03/0069** (ECLI:AT:VWGH:2026:RA2024030069.L02), im Wortlaut: „Für die Bestimmung des Trägers der Straßenbaulast kommt es nicht
+* **VwGH Ra 2024/03/0069** (ECLI:AT:VWGH:2026:RA2024030069.L02), im Wortlaut: »Für die Bestimmung des Trägers der Straßenbaulast kommt es nicht
   auf die Eigentumsverhältnisse an den Grundstücken, sondern vorrangig auf gesetzliche oder vertragliche Verpflichtungen zum (Um-)Bau der durch
-  die Sicherungsentscheidung betroffenen Straßen an“. Wer Träger der Straßenbaulast ist, ist im Modell kein Rechenwert, sondern gehört zur
+  die Sicherungsentscheidung betroffenen Straßen an«. Wer Träger der Straßenbaulast ist, ist im Modell kein Rechenwert, sondern gehört zur
   Zuordnung der Anteile (`Anteile.strasse`).
-* **VwGH Ra 2024/03/0126** (ECLI:AT:VWGH:2026:RA2024030126.L02), im Wortlaut: „Die Entscheidung über die zur Anwendung kommende Sicherung
+* **VwGH Ra 2024/03/0126** (ECLI:AT:VWGH:2026:RA2024030126.L02), im Wortlaut: »Die Entscheidung über die zur Anwendung kommende Sicherung
   einer Eisenbahnkreuzung ist einerseits nach Maßgabe der §§ 35 bis 39 EisbKrV (vgl. dazu den 6. Abschnitt der EisbKrV: "Zulässigkeit der
-  Sicherungsarten") und andererseits nach Maßgabe der örtlichen Verhältnisse und Verkehrserfordernisse zu treffen.“ Die Zulässigkeitsprüfungen
+  Sicherungsarten") und andererseits nach Maßgabe der örtlichen Verhältnisse und Verkehrserfordernisse zu treffen.« Die Zulässigkeitsprüfungen
   des Modells (`sichtraumZulaessig`, `lichtzeichenZulaessig`, `schrankenPflicht`, `bewachungZulaessig`) sind nur der erste Teil dieser Entscheidung;
   die Wertung nach den örtlichen Verhältnissen steckt im Parameter `Lage.entgegensteht`.
-* **VwGH Ra 2024/03/0085** (ECLI:AT:VWGH:2025:RA2024030085.L01), im Wortlaut: „Entscheidet die Behörde gemäß § 49 Abs. 2 EisbG über die im
-  Einzelfall zur Anwendung kommende Sicherung, sind die Bestimmungen des § 48 Abs. 2 bis 4 EisbG sinngemäß anzuwenden.“ Das trägt die Kostenteilung
+* **VwGH Ra 2024/03/0085** (ECLI:AT:VWGH:2025:RA2024030085.L01), im Wortlaut: »Entscheidet die Behörde gemäß § 49 Abs. 2 EisbG über die im
+  Einzelfall zur Anwendung kommende Sicherung, sind die Bestimmungen des § 48 Abs. 2 bis 4 EisbG sinngemäß anzuwenden.« Das trägt die Kostenteilung
   bei der Sicherung (`sicherungskostenNachEntscheidung`).
-* **VwGH Ro 2021/03/0016** (ECLI:AT:VWGH:2022:RO2021030016.J02), im Wortlaut: „Kommt es nicht zu der entsprechend § 48 Abs. 2 erster Halbsatz
+* **VwGH Ro 2021/03/0016** (ECLI:AT:VWGH:2022:RO2021030016.J02), im Wortlaut: »Kommt es nicht zu der entsprechend § 48 Abs. 2 erster Halbsatz
   EisenbahnG 1957 im Vordergrund stehenden einvernehmlichen Regelung der Kostenfrage und will sich einer der beteiligten Verkehrsträger nicht mit
   der subsidiären gesetzlichen Regelung des § 48 Abs. 2 zweiter Halbsatz EisenbahnG 1957 "begnügen", die eine Kostenaufteilung je zur Hälfte vorsieht,
-  obliegt es ihm, durch rechtzeitige Antragstellung nach § 48 Abs. 3 EisenbahnG 1957 eine andere (ihn begünstigende) Kostenaufteilung zu erwirken.“
+  obliegt es ihm, durch rechtzeitige Antragstellung nach § 48 Abs. 3 EisenbahnG 1957 eine andere (ihn begünstigende) Kostenaufteilung zu erwirken.«
   Die Hälfte ist die gesetzliche Auffangregel; die abweichende Aufteilung nach § 48 Abs 3 braucht einen Antrag (nicht modelliert).
-* **VwGH Ra 2021/03/0091** (ECLI:AT:VWGH:2021:RA2021030091.L01), im Wortlaut: „Wird von der Behörde im "neuen" Sicherungsbescheid ausgesprochen, dass
+* **VwGH Ra 2021/03/0091** (ECLI:AT:VWGH:2021:RA2021030091.L01), im Wortlaut: »Wird von der Behörde im "neuen" Sicherungsbescheid ausgesprochen, dass
   die bisherige Sicherungsart der Eisenbahnkreuzung beibehalten werden könne, kommt die sinngemäße Anwendung des § 48 Abs. 2 bis 4 EisenbahnG 1957 nicht
-  zum Tragen“. Bei bloßer Beibehaltung der bisherigen Sicherung gibt es also keine Kostenteilung nach § 48 Abs 2 (`Sicherungsentscheidung`).
-* **VwGH Ra 2020/03/0079** (ECLI:AT:VWGH:2020:RA2020030079.L04), im Wortlaut: „[…] wobei die Antragstellung nur innerhalb einer Frist von drei Jahren ab
+  zum Tragen«. Bei bloßer Beibehaltung der bisherigen Sicherung gibt es also keine Kostenteilung nach § 48 Abs 2 (`Sicherungsentscheidung`).
+* **VwGH Ra 2020/03/0079** (ECLI:AT:VWGH:2020:RA2020030079.L04), im Wortlaut: »[…] wobei die Antragstellung nur innerhalb einer Frist von drei Jahren ab
   Rechtskraft einer behördlichen Anordnung nach § 48 Abs 1 EisenbahnG 1957 bzw - auf Grund der Verweisung in § 49 Abs 2 EisenbahnG 1957 - nach § 49 Abs 2
-  EisenbahnG 1957 zulässig ist.“ Die Dreijahresfrist läuft bei der Sicherung ab Rechtskraft der Entscheidung nach § 49 Abs 2; wie das Fristende zu rechnen ist,
+  EisenbahnG 1957 zulässig ist.« Die Dreijahresfrist läuft bei der Sicherung ab Rechtskraft der Entscheidung nach § 49 Abs 2; wie das Fristende zu rechnen ist,
   sagt der Rechtssatz nicht (Annahme 4).
 
 ## Befunde

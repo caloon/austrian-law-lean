@@ -20,7 +20,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * **VwGH 2007/07/0076, 24. 4. 2008, Rechtssatz `X01`** (IG-L 1997 § 10, § 14, § 16 Abs 1 Z 4, § 30 Abs 1 Z 4): „Nach § 30 Abs 1 Z 4 IG-L 1997 begeht eine Verwaltungsübertretung, wer einer gemäß § 14 und § 16 Abs 1 Z 4 erlassenen und entsprechend kundgemachten Anordnung des Maßnahmenkatalogs gemäß § 10 zuwider handelt.“ Das Modell rechnet die Ausnahmen; die Strafe steht in `IGL.Strafen`.
-* **VwGH Ra 2025/11/0105, 31. 3. 2026, Rechtssatz `L02`** (IG-L 1997 § 14 Abs 2a Z 2): „Die nach § 14 IG-L angeordneten Geschwindigkeitsbeschränkungen gelten weiterhin für alle nicht von § 14 Abs. 2a Z 2 IG-L erfassten Fahrzeuge.“ Die Ausnahme für reine Elektrofahrzeuge von Geschwindigkeitsbeschränkungen (Abs 2a) ist nicht modelliert; für Geschwindigkeitsbeschränkungen gilt Abs 2a, nicht Abs 2.
+* **VwGH Ra 2025/11/0105, 31. 3. 2026, Rechtssatz `L02`** (IG-L 1997 § 14 Abs 2a Z 2): »die nach § 14 IG-L angeordneten Geschwindigkeitsbeschränkungen weiterhin für alle nicht von § 14 Abs. 2a Z 2 IG-L erfassten Fahrzeuge.« Die Ausnahme für reine Elektrofahrzeuge von Geschwindigkeitsbeschränkungen (Abs 2a) ist nicht modelliert; für Geschwindigkeitsbeschränkungen gilt Abs 2a, nicht Abs 2.
 
 ## Materialien (Issue 140, teilweise: 30 plus 10 oder 35 plus 10)
 

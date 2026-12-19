@@ -24,10 +24,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "VOG §10" --gericht Vwgh` (5. 12. 2026): 3 Treffer, alle gelesen.
-* **VwGH Ra 2024/11/0181 (ECLI:AT:VWGH:2025:RA2024110181.L01):** „Bei der Pauschalentschädigung für
+* **VwGH Ra 2024/11/0181 (ECLI:AT:VWGH:2025:RA2024110181.L01):** »Bei der Pauschalentschädigung für
   Schmerzengeld iSd § 2 Z 10 VOG 1972 handelt es sich, wie bei den anderen Hilfeleistungen nach dem VOG
   1972, um einen verschuldensunabhängigen Schadenersatzanspruch aus der Übernahme eines fremden Risikos
-  und somit um ein ‚civil right‘ iSd Art. 6 Abs. 1 MRK.“ (Stammrechtssatz Ra 2020/11/0034, hier ohne
+  und somit um ein ‚civil right‘ iSd Art. 6 Abs. 1 MRK.« (Stammrechtssatz Ra 2020/11/0034, hier ohne
   Bezugnahme auf die Pauschalentschädigung).
 * Ra 2021/11/0187 und Ra 2017/11/0292 betreffen das Ruhen der Pflegezulage nach § 10 Abs 4; sie sind nicht
   modelliert. Keine Rechtsprechung des VwGH zur Dreijahresfrist des Abs 1 und zu Abs 1a gefunden.

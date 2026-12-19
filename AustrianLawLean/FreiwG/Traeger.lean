@@ -67,7 +67,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "FreiwG"` bei Justiz und VwGH (je 0 Treffer), Volltextsuche „Freiwilliges Sozialjahr“
+Abgefragt: `ris.py judikatur "FreiwG"` bei Justiz und VwGH (je 0 Treffer), Volltextsuche ‚Freiwilliges Sozialjahr‘
 beim VwGH (0) und BVwG (23 Treffer, keiner zu §§ 8, 9 oder 27 Z 8 als Rechtsfrage). Zur Bedeutung der Anerkennung
 für die Folgen in anderen Gesetzen: BVwG W213 2194699-1 (siehe `ZDG.Freiwilligendienst`).
 

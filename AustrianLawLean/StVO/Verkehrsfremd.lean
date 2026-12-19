@@ -48,71 +48,49 @@ bleiben unberührt.
 Alle Zitate sind aus dem RIS gelesen.
 
 * **Versammlung braucht keine Bewilligung nach § 82.** VwGH 14. 12. 1988, 88/02/0034 (VwSlg 12826 A/1988,
-  Rechtssatz 1, `JWR_1988020034_19881214X01`): „Die Benützung einer Straße zur Durchführung einer Versammlung
-  unterliegt nicht der Bewilligungspflicht nach § 82 StVO, sondern nur der Anzeigepflicht nach dem
-  Versammlungsgesetz 1953 und allenfalls nach § 86 StVO“. Und: „Es erfüllt aber das Aufstellen und Benützen
+  Rechtssatz 1, `JWR_1988020034_19881214X01`): »Die Benützung einer Straße zur Durchführung einer Versammlung unterliegt nicht der Bewilligungspflicht nach § 82 StVO, sondern nur der Anzeigepflicht nach dem Versammlungsgesetz 1953 und allenfalls nach § 86 StVO«. Und: »Es erfüllt aber das Aufstellen und Benützen
   eines Informationsstandes für sich allein noch nicht die Voraussetzungen für eine Versammlung iSd
-  verfassungsgesetzlich geschützten Grundrechtes.“ Rechtssatz 2 (`JWR_1988020034_19881214X02`): Der Tisch im
-  Rahmen einer politischen Veranstaltung ist bewilligungspflichtig, „sofern keine Versammlung vorliegt“. Das ist
+  verfassungsgesetzlich geschützten Grundrechtes.« Rechtssatz 2 (`JWR_1988020034_19881214X02`): Der Tisch im Rahmen einer politischen Veranstaltung ist bewilligungspflichtig, »sofern keine Versammlung vorliegt«. Das ist
   eine Konkurrenzregel, die im Gesetz selbst angelegt ist: § 86 verlangt für „Versammlungen unter freiem Himmel“
   nur die Anzeige, nicht die Bewilligung; daher keine Spannung nach AGENTS.md 4.8. Ebenso der VfGH 12. 3. 1988,
-  B970/87 (Leitsatz, `JFT_10119688_87B00970_00`): „Versammlungen (im engeren Sinn) unterliegen nicht der
-  Bewilligungspflicht sondern der Anzeigepflicht“. Verfassungsrechtlicher Hintergrund (Landesrecht, nicht
-  § 82): VfGH 23. 6. 2005, B1297/04 (VfSlg 17600/2005, Rechtssatz `JFR_09949377_04B01297_01`): „Eine
+  B970/87 (Leitsatz, `JFT_10119688_87B00970_00`): »Versammlungen (im engeren Sinn) unterliegen nicht der
+  Bewilligungspflicht sondern der Anzeigepflicht«. Verfassungsrechtlicher Hintergrund (Landesrecht, nicht
+  § 82): VfGH 23. 6. 2005, B1297/04 (VfSlg 17600/2005, Rechtssatz `JFR_09949377_04B01297_01`): »Eine
   vorausgehende behördliche Genehmigung von Versammlungen wäre - seit dem Inkrafttreten des Beschlusses der
   Provisorischen Nationalversammlung vom 30.10.1918, StGBl Nr 3/1918 - mit dem Grundrecht auf
-  Versammlungsfreiheit unvereinbar.“
+  Versammlungsfreiheit unvereinbar.«
 * **§ 86 ist eine Ordnungsvorschrift.** VfGH 21. 3. 1979, B203/78 (VfSlg 8532/1979, Rechtssatz
   `JFR_19790321_78B00203_01`): „Die StVO bietet keine Möglichkeit, Versammlungen unter freiem Himmel zu
   untersagen. Die Anzeige nach § 86 StVO ist keine Voraussetzung für die Zulässigkeit der Straßenbenützung;
   diese Gesetzesbestimmung ist lediglich eine Ordnungsvorschrift.“
 * **Flugzettel und Meinungsfreiheit.** VfGH 12. 3. 1988, B970/87 (VfSlg 11651/1988, Rechtssatz
-  `JFR_10119688_87B00970_01`): „Keine Bedenken gegen §82 Abs1 und 5 und §99 Abs3 litd StVO 1960
-  hinsichtlich Meinungsäußerungsfreiheit.“ Und: „Allerdings kann sie in manchen Fällen (etwa wenn die Straße
-  zum Flugzettelverteilen benützt werden soll) das Recht auf Meinungsäußerungsfreiheit berühren“. Der
-  Beschwerdeführer hatte „keine Versammlung iSd VersG 1953 veranstaltet“. VfGH 30. 11. 1967, B100/67
-  (VfSlg 5616/1967, Rechtssatz `JFR_19671130_67B00100_01`) hatte noch gesagt, § 82 berühre das Grundrecht der
-  freien Meinungsäußerung „überhaupt nicht“. B970/87 sagt: „soweit aus der älteren Judikatur - VfSlg.
+  `JFR_10119688_87B00970_01`): »Keine Bedenken gegen §82 Abs1 und 5 und §99 Abs3 litd StVO 1960 hinsichtlich Meinungsäußerungsfreiheit.« Und: »Allerdings kann sie in manchen Fällen (etwa wenn die Straße zum Flugzettelverteilen benützt werden soll) das Recht auf Meinungsäußerungsfreiheit berühren«. Der Beschwerdeführer hatte »keine Versammlung iSd VersG 1953 veranstaltet«. VfGH 30. 11. 1967, B100/67
+  (VfSlg 5616/1967, Rechtssatz `JFR_19671130_67B00100_01`) hatte noch gesagt, § 82 berühre das Grundrecht der freien Meinungsäußerung „überhaupt nicht“. B970/87 sagt (`JFR_10119688_87B00970_01`): »soweit aus der älteren Judikatur - VfSlg.
   5619/1967, 5663/1968, 8461/1978 - in Bezug auf die Meinungsäußerungsfreiheit ein anderes Ergebnis ableitbar
-  ist, wird sie nicht aufrechterhalten“; die Nummer 5616/1967 (B100/67) nennt B970/87 nicht, ob diese
+  ist, wird sie nicht aufrechterhalten«; die Nummer 5616/1967 (B100/67) nennt B970/87 nicht, ob diese
   Entscheidung gemeint ist, bleibt offen. Im
   Fall B970/87 stand ein Informationstisch (3 x 1 m) in der Schottentorpassage, um 17 Uhr, mit zwei
   anwesenden Personen (Entscheidungstext); es ging nicht um eine einzelne Person mit Flugblättern auf einem
-  Gehsteig. VwGH 23. 6. 2014, 2013/02/0249 (Rechtssatz `JWR_2013020249_20140623X01`): Der VfGH hege gegen
-  die Einschränkung „im Einzelfall nach einer Abwägung der Interessen des gesetzlich verfolgten Ziels der
+  Gehsteig. VwGH 23. 6. 2014, 2013/02/0249 (Rechtssatz `JWR_2013020249_20140623X01`): Der VfGH hege gegen die Einschränkung »im Einzelfall nach einer Abwägung der Interessen des gesetzlich verfolgten Ziels der
   Wahrung der Sicherheit, Leichtigkeit und Flüssigkeit des Straßenverkehrs und jener der Meinungsfreiheit
-  gemäß Art. 10 MRK“ keine Bedenken, „was der VwGH teilt“.
+  gemäß Art. 10 MRK« keine Bedenken, „was der VwGH teilt“.
 * **Einzelne Person, Flugblätter, Gehsteig.** VwGH 28. 4. 1993, 92/02/0204 (VwSlg 13827 A/1993, Rechtssatz 2,
-  `JWR_1992020204_19930428X02`): „In einem Fall wie dem vorliegenden, in dem das Verteilen politischer
+  `JWR_1992020204_19930428X02`): »In einem Fall wie dem vorliegenden, in dem das Verteilen politischer
   Flugblätter durch eine einzelne Person auf einem drei bis vier Meter breiten Gehsteig die Sicherheit und
   Leichtigkeit des Verkehrs - anders als etwa beim Verteilen auf der Fahrbahn - von vornherein nur in einem
   ganz geringfügigen Maß beeinträchtigen kann, ist daher zugunsten des Rechtes auf freie Meinungsäußerung
-  bereits die Bewilligungspflicht gemäß § 82 Abs 1 erster Satz StVO zu verneinen.“ Rechtssatz 3
-  (`JWR_1992020204_19930428X03`): auch nach dem zweiten Satz „keine Bewilligungspflicht“, denn es komme
-  nicht darauf an, „ob es im konkreten Fall tatsächlich zu einer Menschenansammlung gekommen ist“, sondern
+  bereits die Bewilligungspflicht gemäß § 82 Abs 1 erster Satz StVO zu verneinen.« Rechtssatz 3
+  (`JWR_1992020204_19930428X03`): auch nach dem zweiten Satz »keine Bewilligungspflicht«, denn es komme nicht darauf an, »ob es im konkreten Fall tatsächlich zu einer Menschenansammlung gekommen ist«, sondern
   auf die „(abstrakte) Eignung“.
-  Im Entscheidungstext (`JWT_1992020204_19930428X00`, Flugblätter zum Golfkrieg 1991 vor einem Schuleingang):
-  „Eine wörtlich-grammatikalische Interpretation dieser Bestimmung [...] hätte zur Folge, daß (abgesehen von
-  gesetzlichen Ausnahmeregelungen; vgl. § 82 Abs. 3 und 4 StVO) jedwede verkehrsfremde Tätigkeit auf der
-  Straße bewilligungspflichtig wäre. Der Verwaltungsgerichtshof hat demgegenüber eine teleologische Reduktion
-  für erforderlich gehalten.“ Und: Bewilligungspflicht „bei jeder noch so geringfügigen abstrakten
-  Gefährdung“ würde „allein durch die Dauer des Bewilligungsverfahrens eine sofortige Reaktion auf aktuelle
-  Ereignisse durch das Verteilen politischer Druckschriften“ verhindern. Gesagt ist das für das Verteilen
+  Im Entscheidungstext (`JWT_1992020204_19930428X00`, Flugblätter zum Golfkrieg 1991 vor einem Schuleingang): »Eine wörtlich-grammatikalische Interpretation dieser Bestimmung [...] hätte zur Folge, daß (abgesehen von gesetzlichen Ausnahmeregelungen; vgl. § 82 Abs. 3 und 4 StVO) jedwede verkehrsfremde Tätigkeit auf der Straße bewilligungspflichtig wäre. Der Verwaltungsgerichtshof hat demgegenüber eine teleologische Reduktion für erforderlich gehalten.« Und: Bewilligungspflicht »bei jeder noch so geringfügigen abstrakten Gefährdung« würde »allein durch die Dauer des Bewilligungsverfahrens eine sofortige Reaktion auf aktuelle
+  Ereignisse durch das Verteilen politischer Druckschriften« verhindern. Gesagt ist das für das Verteilen
   von Flugblättern durch eine einzelne Person ohne Tisch oder andere Hilfsmittel; für Plakate, Schilder oder
   Transparente wurde keine Entscheidung gefunden.
-* **Grenzen dieser Ausnahme.** VwGH 5. 7. 1996, 95/02/0291 (`JWR_1995020291_19960705X01`): Das Vorzeigen
-  religiöser Zeitschriften löst die Bewilligungspflicht aus, weil es sich um „einen der "Werbung" zumindest
-  gleichzuhaltenden Zweck“ handelt; im Fall der politischen Flugblätter „fehlt das Erfordernis einer sofortigen
-  Reaktion auf aktuelle Ereignisse“; im Entscheidungstext (`JWT_1995020291_19960705X00`) war der Umstand, dass
-  das Bewilligungsverfahren eine sofortige Reaktion auf aktuelle Ereignisse verhindern würde, „ein wesentliches
-  Argument des Gerichtshofes“ in 92/02/0204. VwGH 7. 9. 1988, 88/18/0097 (`JWR_1988180097_19880907X01`): Die
-  Kundgebung einer internationalen Organisation „mittels Aufstellung eines Tisches“ ist nach § 82 Abs 1
-  bewilligungspflichtig und erfüllt ohne Bewilligung „das Tatbild des § 99 Abs 3 lit d StVO“.
+* **Grenzen dieser Ausnahme.** VwGH 5. 7. 1996, 95/02/0291 (`JWR_1995020291_19960705X01`): Das Vorzeigen religiöser Zeitschriften löst die Bewilligungspflicht aus, weil es sich um »einen der "Werbung" zumindest gleichzuhaltenden Zweck« handelt; im Fall der politischen Flugblätter »fehlt das Erfordernis einer sofortigen
+  Reaktion auf aktuelle Ereignisse«; im Entscheidungstext (`JWT_1995020291_19960705X00`) war der Umstand, dass das Bewilligungsverfahren eine sofortige Reaktion auf aktuelle Ereignisse verhindern würde, »ein wesentliches
+  Argument des Gerichtshofes« in 92/02/0204. VwGH 7. 9. 1988, 88/18/0097 (`JWR_1988180097_19880907X01`): Die Kundgebung einer internationalen Organisation »mittels Aufstellung eines Tisches« ist nach § 82 Abs 1 bewilligungspflichtig und erfüllt ohne Bewilligung »das Tatbild des § 99 Abs 3 lit d StVO«.
 * **Verkauf auf der Fahrbahn und eine Untergerichts-Anwendung (Issue #106, teilweise).** VfGH 16. 6. 1988, B11/87
-  (VfSlg 11733/1988, Rechtssatz `JFR_10119384_87B00011_01`): Verwaltungsstrafe nach § 82 Abs 1 iVm § 99 Abs 3
-  lit d StVO, „weil der Beschwerdeführer in zwei Fällen Zeitungen auf der Fahrbahn verkauft hatte, ohne im Besitz
-  einer entsprechenden behördlichen Bewilligung zu sein; keine Verletzung des Eigentumsrechts und der
-  Meinungsäußerungsfreiheit“; Leitsatz: „§82 Abs1 unbedenklich im Hinblick auf Art10 Abs2 MRK“. Das betrifft
+  (VfSlg 11733/1988, Rechtssatz `JFR_10119384_87B00011_01`): Verwaltungsstrafe nach § 82 Abs 1 iVm § 99 Abs 3 lit d StVO, »weil der Beschwerdeführer in zwei Fällen Zeitungen auf der Fahrbahn verkauft hatte, ohne im Besitz einer entsprechenden behördlichen Bewilligung zu sein; keine Verletzung des Eigentumsrechts und der Meinungsäußerungsfreiheit«; Leitsatz: »§82 Abs1 unbedenklich im Hinblick auf Art10 Abs2 MRK«. Das betrifft
   den Verkauf auf der Fahrbahn, nicht eine Meinungskundgebung ohne Hilfsmittel auf dem Gehsteig; zu Schild,
   Plakat oder Transparent sagt es nichts. Das Verwaltungsgericht Wien (VGW-031/079/10773/2022, 9. 11. 2023,
   `ECLI:AT:LVWGWI:2023:VGW.031.079.10773.2022`, `LVWGT_WI_20231109_VGW_031_079_10773_2022_00`; kein Höchstgericht,
@@ -126,8 +104,8 @@ Alle Zitate sind aus dem RIS gelesen.
   Person (VwGH, VfGH, LVwG; auch LVwG-S-2090/001-2024, NÖ, 15. 7. 2025: Informationsstand zweier Personen, keine
   Frage der Ausnahme).
 * **Informationsstand ohne Versammlung.** VfGH 7. 10. 1985, B99/84 (VfSlg 10608/1985, Rechtssatz
-  `JFR_10148993_84B00099_01`): „Aufstellung eines Informationsstandes für die Dauer von zwei Tagen - keine
-  Versammlung iS des VersammlungsG 1953“.
+  `JFR_10148993_84B00099_01`): »Aufstellung eines Informationsstandes für die Dauer von zwei Tagen - keine
+  Versammlung iS des VersammlungsG 1953«.
 
 ## Spannungen
 

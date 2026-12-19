@@ -43,7 +43,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "DiStG 2020 §1"`, `"DigitalsteuerG 2020 §1"` und `"DigitalsteuerG 2020 §2"` bei VwGH und
-VfGH sowie die Suchworte „Digitalsteuer“ bei VwGH, VfGH und BVwG: Es gibt keine Rechtssätze und keine Entscheidung des VwGH oder
+VfGH sowie die Suchworte ‚Digitalsteuer‘ bei VwGH, VfGH und BVwG: Es gibt keine Rechtssätze und keine Entscheidung des VwGH oder
 des VfGH zur Digitalsteuer (ein Beschluss des BVwG betrifft eine Auskunftsfrage nach dem Auskunftspflichtgesetz). Die
 Auslegungsfragen unten sind daher ungeklärt und als Lesart oder Annahme gekennzeichnet.
 

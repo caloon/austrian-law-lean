@@ -39,14 +39,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "MedienG §6" --gericht Justiz` (60 Treffer, zehn gesichtet):
-* **RS0111733** (zu § 6 Abs 2 Z 4, auch ABGB § 1330): Unter der Voraussetzung, dass „das bekämpfte
+* **RS0111733** (zu § 6 Abs 2 Z 4, auch ABGB § 1330): Unter der Voraussetzung, dass »das bekämpfte
   Zitat in einer wahrheitsgetreuen Wiedergabe der Äußerung des Dritten besteht und keine Identifikation
-  des Verbreiters mit der veröffentlichten Meinung des Zitierten stattfand“, sei zu prüfen, ob sich aus
+  des Verbreiters mit der veröffentlichten Meinung des Zitierten stattfand«, sei zu prüfen, ob sich aus
   der gebotenen Interessenabwägung ein Rechtfertigungsgrund ergibt. Das Modell nimmt die
   Abwägung nicht vor: Der Aufrufer übergibt den Grund `Grund.zitatDritter` in `gruende`, wenn die
   Voraussetzungen (wahrheitsgetreue Wiedergabe, keine Identifikation, Interessenabwägung) vorliegen.
-* **RS0115694** (zu § 6 Abs 2 Z 2): „Unwahr ist eine Äußerung dann, wenn ihr sachlicher Kern im
-  Zeitpunkt der Äußerung nicht mit der Wirklichkeit übereinstimmt.“ Im Modell: Der Aufrufer
+* **RS0115694** (zu § 6 Abs 2 Z 2): »Unwahr ist eine Äußerung dann, wenn ihr sachlicher Kern im
+  Zeitpunkt der Äußerung nicht mit der Wirklichkeit übereinstimmt«. Im Modell: Der Aufrufer
   übergibt `Grund.wahrheit` in `gruende`, wenn der Wahrheitsbeweis gelingt.
 
 ## Befunde

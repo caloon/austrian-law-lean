@@ -55,22 +55,22 @@ Verlautbarungen).
 
 Abgefragt am 6. Dezember 2026: OGH (Justiz) zu ASVG § 125 (6 Treffer, alle gelesen), VwGH zu § 125
 (0 Treffer). Die Rechtssätze wurden im RIS im Wortlaut gelesen.
-* **OGH RS0134938** (10ObS25/24k, 10ObS74/24s): „Der nach § 125 Abs 1 Satz 1 ASVG heranzuziehende
+* **OGH RS0134938** (10ObS25/24k, 10ObS74/24s): »Der nach § 125 Abs 1 Satz 1 ASVG heranzuziehende
   Beitragszeitraum (der gemäß § 44 Abs 2 ASVG mit 30 Tagen anzunehmende Kalendermonat) ist auch dann
   der unmittelbar dem Ende des vollen Entgeltanspruchs vorangegangene Kalendermonat, wenn in diesem
   Monat zwar mindestens an einem, aber nicht an allen Tagen Anspruch auf volle Entgelt(fort)zahlung
-  bestand.“ Das Modell nimmt den Monatsverdienst als Eingabe (`basisMonat`).
-* **OGH RS0135219** (10ObS95/24d u. a.): „Fehlt es insoweit an einem auszugleichenden
+  bestand.« Das Modell nimmt den Monatsverdienst als Eingabe (`basisMonat`).
+* **OGH RS0135219** (10ObS95/24d u. a.): »Fehlt es insoweit an einem auszugleichenden
   Einkommensausfall des Versicherten, als diesem – aufgrund kollektivvertraglicher oder
   einzelvertraglicher Regelung – ausnahmsweise auch noch im Zeitraum des Krankengeldbezugs ein
   Anspruch auf ungeschmälerte Fortzahlung der Sonderzahlungen gegenüber seinem Arbeitgeber zukommt, so
   haben Sonderzahlungen bei der Ermittlung der Bemessungsgrundlage des Krankengeldes nach § 125 ASVG
   überhaupt außer Betracht zu bleiben. § 125 Abs 3 ASVG ist insoweit teleologisch zu reduzieren und
-  gelangt diesfalls nicht zur Anwendung.“ (siehe Spannungen)
-* **OGH RS0134864** (10ObS36/24b, zum Rehabilitationsgeld): „Eine kollektivvertragliche Lohnerhöhung
+  gelangt diesfalls nicht zur Anwendung.« (siehe Spannungen)
+* **OGH RS0134864** (10ObS36/24b, zum Rehabilitationsgeld): »Eine kollektivvertragliche Lohnerhöhung
   ist beim Rehabilitationsgeld (§ 143a ASVG) gemäß § 125 Abs 1 letzter Satz ASVG nur dann zu
   berücksichtigen, wenn sie im Bemessungszeitraum - nicht jedoch während des laufenden Bezugs -
-  eintritt.“ Das Modell rechnet keine Lohnerhöhungen (Eingabe ist der Verdienst, der im
+  eintritt.« Das Modell rechnet keine Lohnerhöhungen (Eingabe ist der Verdienst, der im
   Bemessungszeitraum nach Berücksichtigung der Erhöhung gebührte).
 * **OGH 10ObS25/24k** (Entscheidungstext, Rz 29; im RIS im Volltext gelesen) zitiert die Materialien zur
   60. ASVG-Novelle (ErläutRV 1183 BlgNR 21. GP 24): Der Ausdruck „für die Beitragsermittlung heranzuziehende

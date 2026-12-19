@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` für alle Dokumente des Pakets (35), jeweils 0 Treffer (das RIS führt die Schlussbestimmungen der Änderungsgesetze nicht als Norm des ABGB-Paragraphen). Stichproben mit Suchworten: „Amtsvormundschaft“ ergab 8 Treffer und „Mitvormundschaft“ 0; die 8 Treffer wurden gelesen, keiner betrifft die Überleitung von 1989; nichts übernommen. Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 15. 12. 2026, Justiz, mit Text: `ris.py judikatur "ABGB Art. …"` für alle Dokumente des Pakets (35), jeweils 0 Treffer (das RIS führt die Schlussbestimmungen der Änderungsgesetze nicht als Norm des ABGB-Paragraphen). Stichproben mit Suchworten: ‚Amtsvormundschaft‘ ergab 8 Treffer und ‚Mitvormundschaft‘ 0; die 8 Treffer wurden gelesen, keiner betrifft die Überleitung von 1989; nichts übernommen. Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 

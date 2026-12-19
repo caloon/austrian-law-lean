@@ -21,8 +21,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ApG §13" --gericht Vwgh` und `"ApG §41"`, 9. Dezember 2026.
-* **VwGH 2009/10/0251** (13. Dezember 2010), ECLI:AT:VWGH:2010:2009100251.X01, zu § 13 Abs 1: „§ 13 Abs. 1 ApG 1907 verpflichtet öffentliche Apotheken zu einem ununterbrochenen Betrieb, aber keinesweges zu einem ununterbrochenen Offenhalten.“ Das Modul unterscheidet deshalb die Unterbrechung des Betriebs (§ 13 Abs 1) vom Verstoß gegen die Öffnungszeiten (§ 41 Abs 2).
-* **VwGH 84/08/0117** (18. Dezember 1986), ECLI:AT:VWGH:1986:1984080117.X02, zu § 41 Abs 1: „wird diese Apotheke nach dem Ausscheiden des Konzessionärs unbefugt betrieben.“ (Betrieb ohne Konzession nach § 41 Abs 1; die Zurechnung an Gesellschafter und Konzessionär ist nicht modelliert.)
+* **VwGH 2009/10/0251** (13. Dezember 2010), ECLI:AT:VWGH:2010:2009100251.X01, zu § 13 Abs 1: »§ 13 Abs. 1 ApG 1907 verpflichtet öffentliche Apotheken zu einem ununterbrochenen Betrieb, aber keinesweges zu einem ununterbrochenen Offenhalten.« Das Modul unterscheidet deshalb die Unterbrechung des Betriebs (§ 13 Abs 1) vom Verstoß gegen die Öffnungszeiten (§ 41 Abs 2).
+* **VwGH 84/08/0117** (18. Dezember 1986), ECLI:AT:VWGH:1986:1984080117.X02, zu § 41 Abs 1: »wird diese Apotheke nach dem Ausscheiden des Konzessionärs unbefugt betrieben.« (Betrieb ohne Konzession nach § 41 Abs 1; die Zurechnung an Gesellschafter und Konzessionär ist nicht modelliert.)
 
 ## Annahmen (Lesart)
 

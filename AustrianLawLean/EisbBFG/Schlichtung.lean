@@ -154,10 +154,7 @@ noch § 20 Abs 8 nennen eine ausdrückliche Präklusionsfolge bei Überschreitun
 Abgefragt am 10. Dezember 2026 (`ris.py judikatur` nach Norm und Suchworten):
 
 * **VwGH zu § 22a EisbG** (Norm `EisenbahnG 1957 §22a`): VwGH 23. 10. 2013, 2013/03/0105
-  (`ECLI:AT:VWGH:2013:2013030105.X01`, `.X03`, `.X05`, gestützt auf EuGH 26. 9. 2013, C-509/11,
-  ÖBB-Personenverkehr): Rechtssatz `.X01`: Der Ausschluss einer Fahrpreisentschädigung in Fällen höherer Gewalt
-  in den Entschädigungsbedingungen sei „nicht mit Art 17 der Verordnung (EG) 1371/2007 … vereinbar“. Rechtssatz
-  `.X03`: Die Entschädigungsbedingungen seien „Bedingungen des Eisenbahnunternehmens“, die das Unternehmen nach
+  (`ECLI:AT:VWGH:2013:2013030105.X01`, `.X03`, `.X05`, gestützt auf EuGH 26. 9. 2013, C-509/11, ÖBB-Personenverkehr): Rechtssatz `.X01`: Der Ausschluss einer Fahrpreisentschädigung in Fällen höherer Gewalt in den Entschädigungsbedingungen sei »nicht mit Art 17 der Verordnung (EG) 1371/2007 … vereinbar«. Rechtssatz `.X03`: Die Entschädigungsbedingungen seien „Bedingungen des Eisenbahnunternehmens“, die das Unternehmen nach
   § 22a EisenbahnG 1957 in die Tarife aufnehmen müsse; der Schienen-Control-Kommission obliege es, sie nach dem
   Maßstab des Art 17 der VO 1371/2007 zu prüfen und gegebenenfalls ganz oder teilweise für unwirksam zu erklären.
   Beide Rechtssätze betreffen die Fassung 2010 und die VO (EG) 1371/2007; die neue VO (EU) 2021/782 (CELLAR,

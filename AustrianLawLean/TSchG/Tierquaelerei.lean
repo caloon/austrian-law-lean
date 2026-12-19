@@ -37,16 +37,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "TierschutzG §5" --gericht Vwgh` (68 Treffer) und `"TierschutzG §38"`
 (59 Treffer), jeweils die ersten zehn Rechtssätze.
-* **VwGH Ra 2024/02/0211 (ECLI:AT:VWGH:2025:RA2024020211.L01):** „Der Straftatbestand der
-  Tierquälerei nach § 38 Abs. 1 Z 1 iVm § 5 Abs. 1 TSchG ist dem Tatbild nach ein Erfolgsdelikt.“
-* **VwGH Ra 2025/02/0044 (ECLI:AT:VWGH:2025:RA2025020044.L02):** Der Straftatbestand nach § 38
-  Abs 1 Z 1 iVm § 5 Abs 1 und Abs 2 Z 13 TSchG „ist dem Tatbild nach ein Erfolgsdelikt, weil zur
+* **VwGH Ra 2024/02/0211 (ECLI:AT:VWGH:2025:RA2024020211.L01):** »Der Straftatbestand der
+  Tierquälerei nach § 38 Abs. 1 Z 1 iVm § 5 Abs. 1 TSchG ist dem Tatbild nach ein Erfolgsdelikt.«
+* **VwGH Ra 2025/02/0044 (ECLI:AT:VWGH:2025:RA2025020044.L02):** Der Straftatbestand nach § 38 Abs 1 Z 1 iVm § 5 Abs 1 und Abs 2 Z 13 TSchG »ist dem Tatbild nach ein Erfolgsdelikt, weil zur
   Vernachlässigung des Tieres noch Schmerzen, Leiden, Schäden oder schwere Angst des Tieres hinzukommen
-  müssen“.
-* **VwGH Ra 2024/02/0247 (ECLI:AT:VWGH:2026:RA2024020247.L01):** „Das TSchG stellt explizit auch den
-  Versuch jeder Übertretung des § 5 TSchG unter Strafe (§ 38 Abs. 5 TSchG).“
-* **VwGH Ra 2026/02/0083 (ECLI:AT:VWGH:2026:RA2026020083.L01):** Ob der Tatbestand einer Tierquälerei
-  erfüllt ist, „ist im jeweiligen Einzelfall“ zu beurteilen. Deshalb sind Erfolg und Rechtfertigung
+  müssen«.
+* **VwGH Ra 2024/02/0247 (ECLI:AT:VWGH:2026:RA2024020247.L01):** »Das TSchG stellt explizit auch den
+  Versuch jeder Übertretung des § 5 TSchG unter Strafe (§ 38 Abs. 5 TSchG).«
+* **VwGH Ra 2026/02/0083 (ECLI:AT:VWGH:2026:RA2026020083.L01):** Ob der Tatbestand einer Tierquälerei erfüllt ist, »ist im jeweiligen Einzelfall« zu beurteilen. Deshalb sind Erfolg und Rechtfertigung
   Parameter des Modells.
 * **VwGH 2009/02/0344 (28.7.2010, ECLI:AT:VWGH:2010:2009020344.X01):** Die Tathandlungen des Abs 2
   „stellen demnach keine selbstständigen, unter Strafe stehenden Tatbestände dar“; das Verbot stehe in
@@ -56,15 +54,15 @@ Abgefragt: `ris.py judikatur "TierschutzG §5" --gericht Vwgh` (68 Treffer) und 
   wird bei diesen konkreten Tatbeständen gesetzlich vermutet.“ (Text der Materialien zu § 5 Abs 2,
   Seite 9 von 32 des Parlaments-PDFs, selbst nachgelesen.) Entschieden wurde dort ein Fall der Z 10
   und 13, nicht der Z 3 oder 14.
-* **VwGH Ra 2025/02/0139 (11.12.2025, ECLI:AT:VWGH:2025:RA2025020139.L01):** „Die einzelnen, in § 5 Abs. 2
+* **VwGH Ra 2025/02/0139 (11.12.2025, ECLI:AT:VWGH:2025:RA2025020139.L01):** »Die einzelnen, in § 5 Abs. 2
   TSchG demonstrativ aufgezählten Tathandlungen stellen keine selbstständigen, unter Strafe stehenden
   Tatbestände dar. § 5 Abs. 2 TSchG enthält vielmehr eine demonstrative Auflistung von Verstößen gegen
-  § 5 Abs. 1 TSchG.“ Der Rechtssatz nennt Z 13 als Beispiel (mit Verweis auf VwGH 1.10.2019,
+  § 5 Abs. 1 TSchG.« Der Rechtssatz nennt Z 13 als Beispiel (mit Verweis auf VwGH 1.10.2019,
   Ra 2018/02/0321) und sagt nichts zu Z 3 oder Z 14; wie 2009/02/0344 ist er allgemein gehalten und
   entscheidet nicht, ob ein Verstoß nach Z 3 lit a ohne Erfolg nach § 38 Abs 3 strafbar ist.
   (Abfrage `ris.py judikatur "TierschutzG §5 Abs2" --gericht Vwgh`, 20 Treffer, gelesen.)
-* **VwGH 2011/02/0284 (27.4.2012, ECLI:AT:VWGH:2012:2011020284.X01):** „Bei der Tierquälerei gemäß
-  § 5 iVm § 38 TierschutzG 2005 handelt es sich um ein Erfolgsdelikt.“ Allgemein gesagt, ohne
+* **VwGH 2011/02/0284 (27.4.2012, ECLI:AT:VWGH:2012:2011020284.X01):** »Bei der Tierquälerei gemäß
+  § 5 iVm § 38 TierschutzG 2005 handelt es sich um ein Erfolgsdelikt.« Allgemein gesagt, ohne
   Aussage zu einzelnen Ziffern des Abs 2.
 * **Landesverwaltungsgerichte (ordentliche Revision möglich, keine Bindung):** LVwG Steiermark
   30.6-1486/2019 (20.9.2019, Z 3 lit a, elektrisierendes Dressurgerät): „Bei (§ 5 Abs 2) Z 2-7, 12,

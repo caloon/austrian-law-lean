@@ -79,16 +79,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AsylG 2005 §8" --gericht Vwgh` (865 Treffer, die ersten zehn gesichtet).
-* **VwGH Ra 2025/19/0354** (ECLI:AT:VWGH:2026:RA2025190354.L01, 5. Oktober 2026), im Wortlaut: „Wird ein
+* **VwGH Ra 2025/19/0354** (ECLI:AT:VWGH:2026:RA2025190354.L01, 5. Oktober 2026), im Wortlaut: »Wird ein
   Antrag auf internationalen Schutz gestellt, ist in einem ersten Schritt zu prüfen, ob dem Antragsteller
   gemäß § 3 AsylG 2005 der Status eines Asylberechtigten zuzuerkennen ist. Im Fall der Abweisung des
   Antrags hinsichtlich der Zuerkennung des Asylstatus sind gemäß § 8 Abs. 1 AsylG 2005 die
-  Voraussetzungen für die Zuerkennung des Status eines subsidiär Schutzberechtigten zu prüfen.“ Das
+  Voraussetzungen für die Zuerkennung des Status eines subsidiär Schutzberechtigten zu prüfen.« Das
   entspricht der Reihenfolge in `entscheidung`. (Die Entscheidung erging zur Rechtslage vor der
   Anpassung an die Statusverordnung; als Reihenfolge-Satz gilt sie nach § 8 Abs 1 und 2 in der geltenden
   Fassung weiter, das ist eine **Anwendung**, nicht Wortlaut.)
-* **VwGH Ra 2026/20/0329** (12. November 2026, ECLI:AT:VWGH:2026:RA2026200329.L04, §§ 3 und 8 Abs 1 AsylG, mit
-  Geschäftsverteilung des BVwG): „Da es sich dabei um unterschiedliche Prozessgegenstände handelt“, beziehen sich
+* **VwGH Ra 2026/20/0329** (12. November 2026, ECLI:AT:VWGH:2026:RA2026200329.L04, §§ 3 und 8 Abs 1 AsylG, mit Geschäftsverteilung des BVwG): »Da es sich dabei um unterschiedliche Prozessgegenstände handelt«, beziehen sich
   Verfahren über den Asylstatus und über den Status des subsidiär Schutzberechtigten nicht auf dieselbe
   Rechtssache (zur rechtlichen Trennbarkeit der Spruchpunkte Ra 2014/20/0121). Das Modell kennt die beiden
   Status als verschiedene Ergebnisse von `entscheidung` und ändert sich dadurch
@@ -127,7 +126,7 @@ Bundesgesetzes BGBl. I Nr. 39/2026 gilt ab diesem Stichtag unbefristet weiter.�
 24. 8. 2026, W182 2335874-1 (ECLI:AT:BVWG:2026:W182.2335874.1.00, `BVWGT_20260824_W182_2335874_1_00`) geht
 im entschiedenen Fall von Abs 34 aus (Eltern mit am Stichtag befristeter Aufenthaltsberechtigung nach altem § 3 Abs 4 Satz 1): Sie gilt
 „unbefristet weiter“ (eine Auslegung über den Wortlaut hinaus findet sich dort nicht). Höchstgerichtliche Rechtsprechung zu § 75 Abs 33 bis 36 wurde bis 9. 12. 2026 nicht
-gefunden (VwGH-Volltextsuche „Statusverordnung“ „Art. 24“ seit 12. 6. 2026: 0 Treffer; BVwG: Entscheidungen
+gefunden (VwGH-Volltextsuche ‚Statusverordnung‘ ‚Art. 24‘ seit 12. 6. 2026: 0 Treffer; BVwG: Entscheidungen
 zitieren die Absätze, ohne sie auszulegen). Issue #44: Übergangsrecht abgebildet, soweit der Wortlaut reicht.
 
 ## Befunde

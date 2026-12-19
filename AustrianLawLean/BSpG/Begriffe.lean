@@ -39,14 +39,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "BSpG"` und `"BSpG §7"` sowie `"Bausparkassengesetz"`, Gericht `Justiz`. Ein Treffer:
-* **OGH RS0119033** (5 Ob 45/04k, 29. 3. 2004, ECLI:AT:OGH0002:2004:RS0119033, BSpG § 1 Abs 2), im Wortlaut: „Schließt
+* **OGH RS0119033** (5 Ob 45/04k, 29. 3. 2004, ECLI:AT:OGH0002:2004:RS0119033, BSpG § 1 Abs 2), im Wortlaut: »Schließt
   der Erziehungsberechtigte im Namen des Minderjährigen einen Bausparvertrag ab und leistet er in der Folge aus
   seinem Vermögen Einzahlungen auf das Ansparkonto, so macht es für die Bausparkasse keinen Unterschied, ob der
   Erziehungsberechtigte bei seinen Einzahlungen im Namen des Minderjährigen oder als Drittzahler iSd § 1422 ABGB
   handelte. Ob dem Minderjährigen die auf das Bausparkonto gelangten Vermögenswerte vom Erziehungsberechtigten
   rechtswirksam zugewendet (geschenkt) wurden, betrifft allein das zwischen den beiden bestehende Innenverhältnis,
   beeinträchtigt also die Gläubigerstellung des Minderjährigen gegenüber der Bausparkasse (das Außenverhältnis)
-  nicht.“ Modell: `glaeubiger` (Anwendung auf eine vereinfachte Einzahlung, nur die Aussage über die
+  nicht.« Modell: `glaeubiger` (Anwendung auf eine vereinfachte Einzahlung, nur die Aussage über die
   Gläubigerstellung). Zu § 7 und § 10 BSpG fand die Abfrage keine Rechtssätze.
 
 ## Befunde

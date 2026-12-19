@@ -86,9 +86,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "AußStrG §153" --gericht Justiz` am 4. Dezember 2026.
-* **OGH RS0135437** (`ECLI:AT:OGH0002:2025:RS0135437`): „Nach Überlassung an Zahlungs statt ist die
+* **OGH RS0135437** (`ECLI:AT:OGH0002:2025:RS0135437`): »Nach Überlassung an Zahlungs statt ist die
   Abgabe einer Erbantrittserklärung nur bei Fortsetzung des Verfahrens aufgrund des Bekanntwerdens
-  weiterer Vermögenswerte (§ 183 AußStrG) zulässig.“ Im Modell: `erbantrittNachUeberlassung`.
+  weiterer Vermögenswerte (§ 183 AußStrG) zulässig.« Im Modell: `erbantrittNachUeberlassung`.
 * Zur Klammerung in § 153 Abs 1 (ob „keine Eintragungen“ nur die dritte Alternative betrifft) fand die
   Abfrage keinen Rechtssatz; das Modell liest den Wortlaut so, dass „und sind keine Eintragungen in die
   öffentlichen Bücher erforderlich“ nur zur Rechtsnachfolge von Gesetzes wegen gehört (**Lesart des
@@ -111,24 +111,23 @@ Abfrage `ris.py judikatur "AußStrG §153" --gericht Justiz` am 4. Dezember 2026
   2003 sprechen eher dafür, dass die Eintragungsvoraussetzung auch für Aktiven bis 5 000 Euro gilt
   (**Vermutung**, nicht belegt). Das Modell behält die Lesart des Wortlauts und ist insoweit großzügiger.
 * **Issue 32, teilweise (Stand 9. 12. 2026): Entscheidungstexte nach 2017.** Volltextsuche der RIS-OGD-API
-  (Justiz, Entscheidungstexte, ab 1. 1. 2017; Suchworte „Abhandlung unterbleibt Liegenschaft“, „§ 153
-  AußStrG Abhandlung unterbleibt“, „Unterbleiben der Abhandlung“ (zu viele Treffer, nicht alle durchgesehen), „Eintragungen in die
+  (Justiz, Entscheidungstexte, ab 1. 1. 2017; Suchworte ‚Abhandlung unterbleibt Liegenschaft‘, ‚§ 153
+  AußStrG Abhandlung unterbleibt‘, ‚Unterbleiben der Abhandlung‘ (zu viele Treffer, nicht alle durchgesehen), „Eintragungen in die
   öffentlichen Bücher“).
   Keine Entscheidung nach 2017 hat eine Liegenschaft in einem Nachlass bis 5 000 Euro zum Gegenstand und
   entscheidet die Klammerung; zwei Entscheidungen geben Abs 1 mit der Wertgrenze **nur beiläufig** wieder,
   verschieden:
-  * **OGH 2 Ob 83/19y**, 29. 6. 2020 (`ECLI:AT:OGH0002:2021:E128506`, `JJT_20200629_OGH0002_0020OB00083_19Y0000_000`,
-    Ermächtigung nach Abs 2; Aktiven ein Bankguthaben von 2 011,65 Euro, keine Liegenschaft): „Gemäß § 153
+  * **OGH 2 Ob 83/19y**, 29. 6. 2020 (`ECLI:AT:OGH0002:2021:E128506`, `JJT_20200629_OGH0002_0020OB00083_19Y0000_000`, Ermächtigung nach Abs 2; Aktiven ein Bankguthaben von 2 011,65 Euro, keine Liegenschaft): »Gemäß § 153
     Abs 1 AußStrG unterbleibt die Abhandlung unter anderem dann, wenn die Aktiven der Verlassenschaft
     5.000 EUR nicht übersteigen, keine Eintragungen in die öffentlichen Bücher erforderlich sind und kein
-    Antrag auf Fortsetzung des Verlassenschaftsverfahrens gestellt wird.“ Das liest die Eintragungsvoraussetzung
+    Antrag auf Fortsetzung des Verlassenschaftsverfahrens gestellt wird.« Das liest die Eintragungsvoraussetzung
     als Bedingung auch der Wertgrenze (`abhandlungUnterbleibtStreng`), die Frage war aber nicht
     entscheidungserheblich.
   * **OGH 2 Ob 21/26s**, 26. 3. 2026 (`ECLI:AT:OGH0002:2026:0020OB00021.26S.0326.000`,
-    `JJT_20260326_OGH0002_0020OB00021_26S0000_000`, Fortsetzungsantrag eines Pflichtteilsverzichters): „Nach
+    `JJT_20260326_OGH0002_0020OB00021_26S0000_000`, Fortsetzungsantrag eines Pflichtteilsverzichters): »Nach
     § 153 Abs 1 AußStrG unterbleibt (unter anderem) für den Fall, dass die Aktiven der Verlassenschaft den
     Wert von 5.000 EUR nicht übersteigen, die Abhandlung, wenn kein Antrag auf Fortsetzung des
-    Verlassenschaftsverfahrens gestellt wird.“ Das nennt für die Wertgrenze keine Eintragungsvoraussetzung
+    Verlassenschaftsverfahrens gestellt wird.« Das nennt für die Wertgrenze keine Eintragungsvoraussetzung
     (so das Modell), auch hier ohne Entscheidung der Klammerung.
   Beides sind Wiedergaben des Gesetzes, kein Rechtssatz und keine Auslegung; die Frage bleibt **offen**, das
   Modell bleibt bei der Lesart des Wortlauts. `abhandlungUnterbleibtStreng` zeigt die Gegenlesart und den

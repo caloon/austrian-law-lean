@@ -86,9 +86,9 @@ November 415 und 330 Euro je 1 000 l) stehen im Wortlaut in den jeweiligen Veror
 Abgefragt: `ris.py judikatur "MinStG 1995 §3" --gericht Vwgh` (2 Treffer, beide gesichtet) und
 `ris.py judikatur "MinStG 1995 §21" --gericht Vwgh` (5 Treffer). Zu den Beträgen des § 3 und zu § 64 gibt es keine
 Rechtsprechung. Zur Kennzeichnung nach § 3 Abs 1 Z 5 (Rechtssätze zur Fassung 1996): VwGH 2000/17/0187, 9. April 2001,
-`ECLI:AT:VWGH:2001:2000170187.X02`: „Für die Beurteilung, ob eine gleichmäßige Verteilung von Kennzeichnungsstoffen vorliegt,
+`ECLI:AT:VWGH:2001:2000170187.X02`: »Für die Beurteilung, ob eine gleichmäßige Verteilung von Kennzeichnungsstoffen vorliegt,
 ist auf jenes Behältnis abzustellen, in dem sich das Mineralöl im Zeitpunkt der Verwirklichung des Abgabentatbestandes
-befunden hat.“ Das Modell hat „gleichmäßig verteilt“ als Eingabe (`Beschaffenheit.gleichmaessig`) und beurteilt sie nicht;
+befunden hat.« Das Modell hat „gleichmäßig verteilt“ als Eingabe (`Beschaffenheit.gleichmaessig`) und beurteilt sie nicht;
 dass sich der Rechtssatz auf die Kennzeichnungsstoffe nach der GasölkennzeichnungsV bezieht und nicht auf den Schwefel- oder
 Bio-Gehalt der Z 1 und 4, ist hier **Analogie** (die Worte „sofern gleichmäßig verteilt“ stehen in allen drei Ziffern).
 

@@ -18,7 +18,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "PartG 2012 §4" --gericht Vwgh` (kein Treffer) und `ris.py judikatur "PartG 2012 §12" --gericht Vwgh` (zwei Treffer, beide zu § 12 Abs 1 in der Fassung vor 2023 und zu Spenden, nicht zur Staffel) sowie `--gericht Bvwg` und `--gericht Vfgh` (keine Treffer). Zur Frage, was „dieses zweiten Überschreitungsbetrages“ bedeutet,
 wurde keine Rechtsprechung gefunden.
-* **VwGH Ro 2023/03/0029** (ECLI:AT:VWGH:2023:RO2023030029.J10, zu § 10 Abs 7 in der Fassung vor 2023, heute § 12 Abs 3): „Das Verfahren zur Verhängung einer Geldbuße nach dem PartG 2012 ist nicht als Strafverfahren zu qualifizieren. Die Verhängung einer Geldbuße setzt auch kein Verschulden voraus“. Das Modell gibt die Höchstgrenze der Geldbuße ohne Schuldprüfung an; dass dieselbe Auslegung für die Staffel des heutigen § 12 Abs 4 gilt, ist Anwendung, nicht Rechtssatz.
+* **VwGH Ro 2023/03/0029** (ECLI:AT:VWGH:2023:RO2023030029.J10, zu § 10 Abs 7 in der Fassung vor 2023, heute § 12 Abs 3): »Das Verfahren zur Verhängung einer Geldbuße nach dem PartG 2012 ist nicht als Strafverfahren zu qualifizieren. Die Verhängung einer Geldbuße setzt auch kein Verschulden voraus«. Das Modell gibt die Höchstgrenze der Geldbuße ohne Schuldprüfung an; dass dieselbe Auslegung für die Staffel des heutigen § 12 Abs 4 gilt, ist Anwendung, nicht Rechtssatz.
 
 ## Befunde
 

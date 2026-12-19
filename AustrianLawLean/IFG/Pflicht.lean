@@ -65,9 +65,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "IFG §4"` bei VwGH (ein Rechtssatz) und VfGH (kein Treffer).
-* **VwGH Ra 2026/09/0032** (ECLI:AT:VWGH:2026:RA2026090032.L01), Rechtssatz: „Informationen von
+* **VwGH Ra 2026/09/0032** (ECLI:AT:VWGH:2026:RA2026090032.L01), Rechtssatz: »Informationen von
   allgemeinem Interesse (Art. 22a Abs. 1 B-VG) sind vielmehr bereits nach §§ 4 f IFG ‚proaktiv‘ in einem
-  Informationsregister zu veröffentlichen.“ Das Modell kennt das Register nicht (nicht modelliert), nur die
+  Informationsregister zu veröffentlichen.« Das Modell kennt das Register nicht (nicht modelliert), nur die
   Pflicht. Der Satz sagt auch, dass für das Informationsbegehren ein öffentliches Interesse nicht
   vorausgesetzt ist (siehe `Zugang.lean`).
 Siehe auch die Hinweise in `Geheimhaltung.lean`, `Zugang.lean` und `Verfahren.lean`.

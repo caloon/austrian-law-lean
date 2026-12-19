@@ -51,7 +51,7 @@ Zitate (Wortlaut RIS):
 
 ## Rechtsprechung
 
-* VwGH 23. 10. 2025, Ro 2025/13/0004 (Tiroler Tourismusgesetz 2006, Beitragspflichtiger Umsatz): Rechtssatz: „Mit den Bestimmungen der § 31 Abs. 1 lit. b und c TTG 2006 sollen Umsätze, die außerhalb Tirols erbracht werden, von der Beitragspflicht ausgenommen werden.“ Das Modell nimmt als Umsatz den beitragspflichtigen Umsatz als Eingabe (keine Ermittlung nach § 31).
+* VwGH 23. 10. 2025, Ro 2025/13/0004 (Tiroler Tourismusgesetz 2006, Beitragspflichtiger Umsatz): Rechtssatz: »Mit den Bestimmungen der § 31 Abs. 1 lit. b und c TTG 2006 sollen Umsätze, die außerhalb Tirols erbracht werden, von der Beitragspflicht ausgenommen werden.« Das Modell nimmt als Umsatz den beitragspflichtigen Umsatz als Eingabe (keine Ermittlung nach § 31).
 * Weitere Entscheidungen zu Pflichtbeiträgen (VwGH, 1999 bis 2018, Fremdenverkehrsabgaben nach älteren Gesetzen) wurden nicht gelesen; **kein Praxisfall** (keine gefestigte Rechtsprechung mit Zahlen zur geltenden Fassung gefunden).
 
 ## Spannungen

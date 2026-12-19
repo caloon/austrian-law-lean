@@ -20,13 +20,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "UbG §3" --gericht Justiz --text` (die ersten zehn Rechtssätze, davon sind die folgenden zu § 33 einschlägig) und `"HeimAufG §4"` (5 Treffer).
-* **OGH RS0105728** (ECLI:AT:OGH0002:1996:RS0105728): „Wenngleich der allgemeine Bewegungsspielraum nach § 33 Abs 2 UbG in Anwendung der Kriterien des § 33 Abs 1 UbG individuell festzulegen ist, unterliegen lediglich weitergehende
-  Beschränkungen im Sinne des § 33 Abs 3 UbG einer gerichtlichen Überprüfung.“
-* **OGH RS0105729** (ECLI:AT:OGH0002:1996:RS0105729): „Die allgemeinen Bewegungsbeschränkungen des § 33 Abs 2 UbG (auf mehrere Räume oder auf bestimmte räumliche Bereiche) konstituieren den freiheitsentziehenden Charakter der
-  Unterbringung, sie bedürfen daher - weil der Unterbringung begrifflich immanent - weder einer besonderen Anordnung noch unterliegen sie besonderen Zulässigkeitsbedingungen. Ihr Rechtstitel ist die Unterbringung selbst.“ (Dort heißt es
-  vorher: „Für die Beschränkung der Bewegungsfreiheit gelten die Prinzipien der Unerläßlichkeit und der Verhältnismäßigkeit.“) Das Modell folgt dem für die besondere Anordnung (`bereich_ohne_abs3_pflichten`); das Gebot der Unerlässlichkeit und Verhältnismäßigkeit gilt nach RS0105729 aber auch hier.
-* **OGH RS0102782** (ECLI:AT:OGH0002:1996:RS0102782): Zur Fesselung einer Patientin an Händen und Füßen, um das Rauchen im Bett zu verhindern: Das Betreuungspersonal soll und muss sich „für eine weniger in die Freiheitsrechte und Bewegungsrechte eingreifende Abwehrmethode entscheiden“; dass
-  „eine solche etwa mit der Personallage nicht leicht zu bewältigen wäre“, ändere daran nichts. Das Modell hat dafür den Parameter „unerlässlich“; die Wertung ist Sache des Gerichts.
+* **OGH RS0105728** (ECLI:AT:OGH0002:1996:RS0105728): »Wenngleich der allgemeine Bewegungsspielraum nach § 33 Abs 2 UbG in Anwendung der Kriterien des § 33 Abs 1 UbG individuell festzulegen ist, unterliegen lediglich weitergehende
+  Beschränkungen im Sinne des § 33 Abs 3 UbG einer gerichtlichen Überprüfung.«
+* **OGH RS0105729** (ECLI:AT:OGH0002:1996:RS0105729): »Die allgemeinen Bewegungsbeschränkungen des § 33 Abs 2 UbG (auf mehrere Räume oder auf bestimmte räumliche Bereiche) konstituieren den freiheitsentziehenden Charakter der Unterbringung, sie bedürfen daher - weil der Unterbringung begrifflich immanent - weder einer besonderen Anordnung noch unterliegen sie besonderen Zulässigkeitsbedingungen. Ihr Rechtstitel ist die Unterbringung selbst.« (Dort heißt es vorher: »Für die Beschränkung der Bewegungsfreiheit gelten die Prinzipien der Unerläßlichkeit und der Verhältnismäßigkeit.«) Das Modell folgt dem für die besondere Anordnung (`bereich_ohne_abs3_pflichten`); das Gebot der Unerlässlichkeit und Verhältnismäßigkeit gilt nach RS0105729 aber auch hier.
+* **OGH RS0102782** (ECLI:AT:OGH0002:1996:RS0102782): Zur Fesselung einer Patientin an Händen und Füßen, um das Rauchen im Bett zu verhindern: Das Betreuungspersonal soll und muss sich »für eine weniger in die Freiheitsrechte und Bewegungsrechte eingreifende Abwehrmethode entscheiden«; dass »eine solche etwa mit der Personallage nicht leicht zu bewältigen wäre«, ändere daran nichts. Das Modell hat dafür den Parameter „unerlässlich“; die Wertung ist Sache des Gerichts.
 
 ## Befunde
 

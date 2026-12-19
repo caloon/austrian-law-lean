@@ -42,9 +42,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "DMSG §5"` beim VwGH (112 Treffer, die ersten zehn gesichtet). Die Rechtssätze
 beziehen sich teils auf die Fassung vor 2024.
-* **VwGH Ra 2025/09/0024** (ECLI:AT:VWGH:2025:RA2025090024.L05, Norm §§ 3, 4, 5 DMSG): „Der in den §§ 4 und
+* **VwGH Ra 2025/09/0024** (ECLI:AT:VWGH:2025:RA2025090024.L05, Norm §§ 3, 4, 5 DMSG): »Der in den §§ 4 und
   5 DMSG enthaltene Gesetzesbefehl, die Zerstörung oder Veränderung von Denkmalen zu unterlassen, richtet
-  sich ausschließlich gegen den Eigentümer oder Besitzer eines solchen Denkmals“. Im Modell ist der
+  sich ausschließlich gegen den Eigentümer oder Besitzer eines solchen Denkmals«. Im Modell ist der
   Adressat nicht abgebildet (**Nicht modelliert**: auch die Handwerkerfirma ist nicht Adressat des Verbots,
   anders als bei § 8 Abs 3 für die Meldung).
 * **VwGH Ra 2023/09/0125** (ECLI:AT:VWGH:2023:RA2023090125.L02): Fragen der Wirtschaftlichkeit sind im

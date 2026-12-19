@@ -31,11 +31,11 @@ weil § 11 Abs 3 HeimAufG das Außerstreitgesetz für anwendbar erklärt und § 
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "HeimAufG §15" --gericht Justiz --text` (fünf Treffer; die Rechtssätze zu § 15 Abs 4 betreffen die Feststellung nach Aufhebung, nicht modelliert).
-* **OGH RS0132278** (7 Ob 141/18p, ECLI:AT:OGH0002:2018:RS0132278): „Die Frist des § 15 Abs 2 HeimAufG ist ab dem Zeitpunkt zu berechnen zu dem der Beschluss über die Zulässigerklärung der Freiheitsbeschränkung mündlich zu verkünden ist.“ Das Modell rechnet die sechs Monate daher ab dem Tag der mündlichen Verkündung
+* **OGH RS0132278** (7 Ob 141/18p, ECLI:AT:OGH0002:2018:RS0132278): »Die Frist des § 15 Abs 2 HeimAufG ist ab dem Zeitpunkt zu berechnen zu dem der Beschluss über die Zulässigerklärung der Freiheitsbeschränkung mündlich zu verkünden ist.« Das Modell rechnet die sechs Monate daher ab dem Tag der mündlichen Verkündung
   (`hoechstesEnde`), nicht ab der Anordnung der Freiheitsbeschränkung (Rechtsprechungssatz, anders als bei § 26 Abs 2 UbG, der ab Beginn der Unterbringung rechnet).
-* **OGH RS0132722** (7 Ob 80/19v, ECLI:AT:OGH0002:2019:RS0132722): „Das Gericht hat die näheren Umstände sowie das zulässige Ausmaß der Freiheitsbeschränkungen genau zu bestimmen. Die zulässige Freiheitsbeschränkung ist daher materiell, etwa nach der Art des Eingriffs, seiner Intensität, der täglichen Dauer etc möglichst exakt festzulegen.“
+* **OGH RS0132722** (7 Ob 80/19v, ECLI:AT:OGH0002:2019:RS0132722): »Das Gericht hat die näheren Umstände sowie das zulässige Ausmaß der Freiheitsbeschränkungen genau zu bestimmen. Die zulässige Freiheitsbeschränkung ist daher materiell, etwa nach der Art des Eingriffs, seiner Intensität, der täglichen Dauer etc möglichst exakt festzulegen.«
   Das ist eine Anforderung an den Inhalt des Beschlusses, nicht an die Frist; nicht modelliert.
-* **OGH RS0123718** (ECLI:AT:OGH0002:2008:RS0123718): „Ein Rekurs des Leiters der Einrichtung gegen eine Entscheidung, die eine freiheitsbeschränkende Maßnahme für unzulässig erklärt, ist nur zulässig, wenn das Rechtsmittel (in Anlehnung an die Vorbildbestimmung des § 28 iVm § 26 UbG) in der mündlichen Verhandlung angemeldet wurde.“
+* **OGH RS0123718** (ECLI:AT:OGH0002:2008:RS0123718): »Ein Rekurs des Leiters der Einrichtung gegen eine Entscheidung, die eine freiheitsbeschränkende Maßnahme für unzulässig erklärt, ist nur zulässig, wenn das Rechtsmittel (in Anlehnung an die Vorbildbestimmung des § 28 iVm § 26 UbG) in der mündlichen Verhandlung angemeldet wurde.«
   Das Modell hat dafür den Parameter angemeldet bei `rekurs` (Rechtsprechungssatz zu § 15 Abs 3 und § 16 Abs 2).
 
 ## Befunde

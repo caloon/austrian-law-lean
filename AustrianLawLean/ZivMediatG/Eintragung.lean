@@ -76,7 +76,7 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "ZivMediatG 2003 §N"` bei VwGH für die §§ 9 (5 Rechtssätze), 13 (3), 14, 15, 16, 17, 18, 19, 20,
-22, 31 und 32 (je 0 außer § 22 mit 1) und bei Justiz für `ZivMediatG` und `§9`, `§16`, `§18`, `§22` (je 0 Treffer); Volltextsuche „Mediator“
+22, 31 und 32 (je 0 außer § 22 mit 1) und bei Justiz für `ZivMediatG` und `§9`, `§16`, `§18`, `§22` (je 0 Treffer); Volltextsuche ‚Mediator‘
 bei Justiz (0), VwGH (4 Rechtssätze) und BVwG (99 Treffer, keiner zu §§ 9, 10, 13, 14, 19 oder 20 als Rechtsfrage, soweit die Titel
 erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut gelesen.
 

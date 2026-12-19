@@ -24,13 +24,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen am 14. 12. 2026: `ris.py judikatur "AVG §73 Abs3" --gericht Vwgh --text` (10 Treffer, alle gelesen), `ris.py judikatur "AVG §32 Abs2" --gericht Vwgh --suchworte Entscheidungsfrist` (ein Treffer), dazu der Entscheidungstext
 VwGH 2001/17/0207 im RIS (`JWT_2001170207_20020625X00`). **Zu § 73 Abs 3 AVG selbst fand sich keine Entscheidung, die das Fristende berechnet.** Zur gleich gebauten Regelung in § 27 Abs 1 VwGG (alt) gibt es eine:
-* **VwGH 2001/17/0207** (25. 6. 2002, Rechtssatz `ECLI:AT:VWGH:2002:2001170207.X01`): Der Devolutionsantrag war am 11. Juni 2001 bei der Behörde eingelangt. Der VwGH: „Aus dem Grunde des § 27 Abs. 1 letzter Satz VwGG ist dieser Tag der Beginn
-  der sechsmonatigen Entscheidungsfrist des § 27 Abs. 1 VwGG. Der letzte Tag dieser Frist war daher der 11. Dezember 2001. Die Frist lief somit um 24.00 Uhr des 11. Dezember 2001 ab.“ Das ist die Rechnung der Lesart `nichtGezaehlt`
+* **VwGH 2001/17/0207** (25. 6. 2002, Rechtssatz `ECLI:AT:VWGH:2002:2001170207.X01`): Der Devolutionsantrag war am 11. Juni 2001 bei der Behörde eingelangt. Der VwGH (Entscheidungstext `ECLI:AT:VWGH:2002:2001170207.X00`): »Aus dem Grunde des § 27 Abs. 1 letzter Satz VwGG ist dieser Tag der Beginn
+  der sechsmonatigen Entscheidungsfrist des § 27 Abs. 1 VwGG. Der letzte Tag dieser Frist war daher der 11. Dezember 2001. Die Frist lief somit um 24.00 Uhr des 11. Dezember 2001 ab.« Das ist die Rechnung der Lesart `nichtGezaehlt`
   (`vwgh_2001_17_0207`). Die Norm dort lautet nicht wie § 73 Abs 3 AVG (sie spricht vom Tag, an dem der Antrag eingelangt ist: „Die Frist läuft von dem Tag, an dem der Antrag auf Sachentscheidung bei der Stelle eingelangt ist, bei der er
   einzubringen war“, wie der VwGH sie wiedergibt); die Übertragung auf § 73 Abs 3 ist **Analogie**. Der Gerichtshof nennt dort außerdem § 32 Abs 2 AVG und die entsprechende Bestimmung der Burgenländischen Landesabgabenordnung
   (gleichlautend zu § 32 Abs 2 AVG).
-* **VwGH 2012/12/0138** (17. 4. 2013, Rechtssatz `ECLI:AT:VWGH:2013:2012120138.X01`): Der Gerichtshof hat „die dem § 73 Abs. 1 AVG entsprechende Regelung des Abs. 3 leg. cit. dahingehend ausgelegt, dass die Entscheidungsfrist über
-  einen Devolutionsantrag mit Einlangen desselben bei der obersten Dienstbehörde zu laufen beginnt“. Abs 3 wird also als gleichartig zu Abs 1 verstanden (dort: „sechs Monate nach deren Einlangen“), nicht als Sonderregel für den Tag.
+* **VwGH 2012/12/0138** (17. 4. 2013, Rechtssatz `ECLI:AT:VWGH:2013:2012120138.X01`): Der Gerichtshof hat »die dem § 73 Abs. 1 AVG entsprechende Regelung des Abs. 3 leg. cit. dahingehend ausgelegt, dass die Entscheidungsfrist über
+  einen Devolutionsantrag mit Einlangen desselben bei der obersten Dienstbehörde zu laufen beginnt«. Abs 3 wird also als gleichartig zu Abs 1 verstanden (dort: „sechs Monate nach deren Einlangen“), nicht als Sonderregel für den Tag.
 * **VwGH 90/11/0212** (8. 3. 1991) und **87/07/0038** (16. 6. 1987): Mit dem zeitgerechten Einlangen des Devolutionsantrags bei der Oberbehörde verliert die Unterbehörde die Zuständigkeit; allein maßgebend ist der Zeitpunkt des Einlangens
   bei der in Betracht kommenden Oberbehörde. Sie sagen nichts zum Fristende.
 * **Gesetzgebung:** § 8 Abs 1 Satz 2 VwGVG sagt für die Säumnisbeschwerde dasselbe in der Fassung „Zeitpunkt, in dem der Antrag … eingelangt ist“; das Modell dazu (`VwGVG.Beschwerde.entscheidungsfristEnde`) rechnet das Ende mit dem Monatsende nach

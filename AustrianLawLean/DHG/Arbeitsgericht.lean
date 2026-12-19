@@ -21,11 +21,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ASGG §50" --gericht Justiz --text` (die zehn ersten Rechtssätze) und `"ASGG §4"` (sieben Rechtssätze). Aus dem Wortlaut der Rechtssätze:
-* **OGH RS0086019** (Norm ASGG § 50 Abs 1): „Die in § 50 Abs 1 ASGG aufgezählten Rechtsstreitigkeiten müssen jedoch, um Arbeitsrechtssachen im Sinne dieser Gesetzesstelle zu sein, bürgerliche Rechtsstreitigkeiten, also Streitigkeiten des Privatrechtes, sein; Streitigkeiten aus dem
-  öffentlich-rechtlichen Dienstverhältnis von Beamten sind daher im Verwaltungsweg auszutragen.“ Das Modell kennt diese Voraussetzung als Parameter (Feld buergerlicheRechtsstreitigkeit von `Streit`).
-* **OGH RS0128408** (Norm ASGG § 4; nö LVBG § 1 Abs 4): „Das ASGG begründet mit § 4 eine besondere Zuständigkeitsordnung, die neben der allgemeinen Zuständigkeitsordnung der JN besteht. Die besonderen Gerichtsstände des § 4 Abs 1 Z 1 ASGG sind keine Zwangsgerichtsstände. Sie können neben den
-  in der JN normierten Gerichtsständen (gleichrangig) in Anspruch genommen werden und werden nur durch gesetzliche Zwangsgerichtsstände verdrängt.“ Im Modell tritt der allgemeine Gerichtsstand der JN als weiterer Anknüpfungspunkt hinzu (Feld allgemeinerGerichtsstand von `Anknuepfung`), nur nicht in den Fällen der Z 5 bis 7 („nur“).
-* **OGH RS0085475** (Norm ASGG § 4 Abs 1 Z 1 lit a): „Der besondere Gerichtsstand nach § 4 Abs 1 Z 1 lit a ASGG nimmt auf die Interessen der Arbeitnehmer Bedacht und soll die Rechtsdurchsetzung in Arbeitsrechtssachen für Arbeitnehmer erleichtern.“
+* **OGH RS0086019** (Norm ASGG § 50 Abs 1): »Die in § 50 Abs 1 ASGG aufgezählten Rechtsstreitigkeiten müssen jedoch, um Arbeitsrechtssachen im Sinne dieser Gesetzesstelle zu sein, bürgerliche Rechtsstreitigkeiten, also Streitigkeiten des Privatrechtes, sein; Streitigkeiten aus dem
+  öffentlich-rechtlichen Dienstverhältnis von Beamten sind daher im Verwaltungsweg auszutragen.« Das Modell kennt diese Voraussetzung als Parameter (Feld buergerlicheRechtsstreitigkeit von `Streit`).
+* **OGH RS0128408** (Norm ASGG § 4; nö LVBG § 1 Abs 4): »Das ASGG begründet mit § 4 eine besondere Zuständigkeitsordnung, die neben der allgemeinen Zuständigkeitsordnung der JN besteht. Die besonderen Gerichtsstände des § 4 Abs 1 Z 1 ASGG sind keine Zwangsgerichtsstände. Sie können neben den
+  in der JN normierten Gerichtsständen (gleichrangig) in Anspruch genommen werden und werden nur durch gesetzliche Zwangsgerichtsstände verdrängt.« Im Modell tritt der allgemeine Gerichtsstand der JN als weiterer Anknüpfungspunkt hinzu (Feld allgemeinerGerichtsstand von `Anknuepfung`), nur nicht in den Fällen der Z 5 bis 7 („nur“).
+* **OGH RS0085475** (Norm ASGG § 4 Abs 1 Z 1 lit a): »Der besondere Gerichtsstand nach § 4 Abs 1 Z 1 lit a ASGG nimmt auf die Interessen der Arbeitnehmer Bedacht und soll die Rechtsdurchsetzung in Arbeitsrechtssachen für Arbeitnehmer erleichtern.«
 
 Zahlen: keine; kein Praxisfall.
 

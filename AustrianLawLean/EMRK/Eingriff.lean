@@ -37,46 +37,34 @@ Bundesrecht (Gesetzesnummer 10000308; Art 8 `NOR12016939`, Art 10 `NOR12016941`,
 
 VfGH (abgefragt: `ris.py judikatur "EMRK Art11" --gericht Vfgh`):
 
-* **VfGH E1446/2025 ua** (ECLI:AT:VFGH:2025:E1446.2025, 27. 11. 2025): „Die Untersagung einer
-  Versammlung ist nur zulässig, wenn sie zur Erreichung der in Art11 Abs2 EMRK genannten Ziele
-  zwingend notwendig ist. Sie kann stets nur ultima ratio sein.“ Dort auch: „In der Abwägung zwischen
-  dem Interesse des Veranstalters an der Abhaltung der Versammlung und dem öffentlichen Interesse an
-  der Aufrechterhaltung der öffentlichen Sicherheit kommt letzterem in diesem Fall der Vorrang zu.“
-  Das ist die Abwägung im Einzelfall; sie bleibt im Modell eine Wertung (`Sachverhalt.verhaeltnismaessig`). Derselbe Rechtssatz prüft
-  das Ziel als eigene Stufe: „Der durch die Untersagung bewirkte Eingriff in das Grundrecht auf Versammlungsfreiheit dient einem
-  legitimen Ziel iSd Art11 Abs2 EMRK, in concreto (jedenfalls) der Aufrechterhaltung der öffentlichen Sicherheit.“ Das ist die Stufe
+* **VfGH E1446/2025 ua** (ECLI:AT:VFGH:2025:E1446.2025, 27. 11. 2025): »Die Untersagung einer Versammlung ist nur zulässig, wenn sie zur Erreichung der in Art11 Abs2 EMRK genannten Ziele zwingend notwendig ist. Sie kann stets nur ultima ratio sein.« Dort auch: »In der Abwägung zwischen dem Interesse des Veranstalters an der Abhaltung der Versammlung und dem öffentlichen Interesse an der Aufrechterhaltung der öffentlichen Sicherheit kommt letzterem in diesem Fall der Vorrang zu.« Das ist die Abwägung im Einzelfall; sie bleibt im Modell eine Wertung (`Sachverhalt.verhaeltnismaessig`). Derselbe Rechtssatz prüft das Ziel als eigene Stufe: »Der durch die Untersagung bewirkte Eingriff in das Grundrecht auf Versammlungsfreiheit dient einem
+  legitimen Ziel iSd Art11 Abs2 EMRK, in concreto (jedenfalls) der Aufrechterhaltung der öffentlichen Sicherheit.« Das ist die Stufe
   „Zielverfolgung“ im Modell (`Sachverhalt.zielVerfolgt`).
-* **VfGH E1396/2026** (ECLI:AT:VFGH:2026:E1396.2026, 30. 9. 2026, Ablehnung der Behandlung einer Beschwerde): „Nach dem Wortlaut der – auf das Nö
+* **VfGH E1396/2026** (ECLI:AT:VFGH:2026:E1396.2026, 30. 9. 2026, Ablehnung der Behandlung einer Beschwerde): »Nach dem Wortlaut der – auf das Nö
   Veranstaltungsgesetz gestützten – Anmeldung war auch offenkundig keine Versammlung iSd Art11 EMRK
-  geplant.“ Der Beschluss entscheidet die Sache nicht (die gerügten Rechtsverletzungen wären nur die Folge einer allenfalls grob unrichtigen
+  geplant.« Der Beschluss entscheidet die Sache nicht (die gerügten Rechtsverletzungen wären nur die Folge einer allenfalls grob unrichtigen
   Anwendung des einfachen Gesetzes); der Satz zeigt, dass der VfGH die Frage, ob überhaupt eine Versammlung iSd Art 11 EMRK vorliegt, vor
   allem anderen stellt. Im Modell ist das der Schutzbereich (`schutzbereich`); dass er eine eigene Vorfrage ist, ist Lehre und Schema, nicht Inhalt des Rechtssatzes.
-* **VfGH E3165/2025** (ECLI:AT:VFGH:2026:E3165.2025): „Ein Eingriff in die verfassungsgesetzlich
+* **VfGH E3165/2025** (ECLI:AT:VFGH:2026:E3165.2025): »Ein Eingriff in die verfassungsgesetzlich
   gewährleistete Versammlungsfreiheit liegt nicht nur dann vor, wenn die Versammlungsbehörde eine
   Versammlung förmlich untersagt, sondern auch dann, wenn sie die Teilnahme an einer gesetzmäßig
-  veranstalteten Versammlung intentional verunmöglicht“ (Rechtssatz vom 1. 7. 2026). Der Eingriff ist im Modell eine `Wertung`
+  veranstalteten Versammlung intentional verunmöglicht« (Rechtssatz vom 1. 7. 2026). Der Eingriff ist im Modell eine `Wertung`
   (`Sachverhalt.eingriff`, AP 204, Issue #572): Ob ein Verhalten der Behörde als Eingriff zählt (hier: das intentionale Verunmöglichen der Teilnahme,
   nicht nur die förmliche Untersagung), ist eine Rechtsfrage, die der Aufrufer nach der Rechtsprechung einordnet; das Modell rechnet es nicht.
   Bleibt die Einordnung offen, ist es auch das Ergebnis (`Ergebnis.offen .eingriff`).
-* **VfGH G26/2025** (ECLI:AT:VFGH:2025:G26.2025, Rechtssatz vom 7. 10. 2025, Art 10 EMRK; RIS-Dokumentnummer `JFR_20251007_25G00026_01`): „§21 Abs5
+* **VfGH G26/2025** (ECLI:AT:VFGH:2025:G26.2025, Rechtssatz vom 7. 10. 2025, Art 10 EMRK; RIS-Dokumentnummer `JFR_20251007_25G00026_01`): »§21 Abs5
   BilDokG 2020 greift in Art10 Abs1 EMRK ein, weil die Anordnung, dass eine Auskunft auf Grund eines Verbotes wie in §21 Abs5 BilDokG 2020 nicht
-  zu erteilen ist, auch auf Fälle zur Anwendung kommt, in denen nach Art10 Abs1 EMRK ein Recht auf Zugang zu Informationen besteht.“ Der Eingriff
+  zu erteilen ist, auch auf Fälle zur Anwendung kommt, in denen nach Art10 Abs1 EMRK ein Recht auf Zugang zu Informationen besteht.« Der Eingriff
   (hier durch ein Gesetz) hängt dort an der Reichweite des Rechts auf Zugang zu Informationen, also des Schutzbereichs; daraus schließt das Modell (Schluss, nicht Inhalt
   des Rechtssatzes), dass die Einordnung als Eingriff eine Rechtsfrage und nicht bloß eine Tatsache ist. Ein Rechtssatz, der den Eingriffsbegriff des Art 10 allgemein
   umschreibt, wurde im RIS nicht gefunden (abgefragt: `ris.py judikatur "EMRK Art10" --gericht Vfgh --anzahl 20 --text`).
-* **VfGH E2102/2025** (ECLI:AT:VFGH:2026:E2102.2025, Rechtssatz vom 16. 6. 2026, Art 8 EMRK; RIS-Dokumentnummer `JFR_20260616_25E02102_01`): Der
-  Rechtssatz gibt eine Aussage des VwGH wieder, nach der die Beschwerdeführerin hinsichtlich ihres Waffenschranks und Spinds „legitime Erwartungen
-  der Privatheit haben können“ und die bekämpften Maßnahmen daher „(durchaus) einen Eingriff in das durch Art8 Abs1 EMRK gewährleistete Recht auf
-  Achtung des Privatlebens darstellen“ könnten; das Verwaltungsgericht habe zu klären, „inwieweit der Waffenschrank und der Spind der
-  Revisionswerberin tatsächlich auch zur Aufbewahrung privater Gegenstände vorgesehen gewesen seien“. Das ist ein Fall, in dem der Eingriff **noch
-  offen** ist, bis feststeht, ob die Behältnisse auch für Privates bestimmt waren (dort eine Tatfrage; ob daraus „legitime Erwartungen der Privatheit“ folgen, ist die Rechtsfrage; Wiedergabe der Aussage des VwGH im Rechtssatz des VfGH, keine
+* **VfGH E2102/2025** (ECLI:AT:VFGH:2026:E2102.2025, Rechtssatz vom 16. 6. 2026, Art 8 EMRK; RIS-Dokumentnummer `JFR_20260616_25E02102_01`): Der Rechtssatz gibt eine Aussage des VwGH wieder, nach der die Beschwerdeführerin hinsichtlich ihres Waffenschranks und Spinds »legitime Erwartungen der Privatheit haben können« und die bekämpften Maßnahmen daher »(durchaus) einen Eingriff in das durch Art8 Abs1 EMRK gewährleistete Recht auf Achtung des Privatlebens darstellen« könnten; das Verwaltungsgericht habe zu klären, »inwieweit der Waffenschrank und der Spind der Revisionswerberin tatsächlich auch zur Aufbewahrung privater Gegenstände vorgesehen gewesen seien«. Das ist ein Fall, in dem der Eingriff **noch offen** ist, bis feststeht, ob die Behältnisse auch für Privates bestimmt waren (dort eine Tatfrage; ob daraus »legitime Erwartungen der Privatheit« folgen, ist die Rechtsfrage; Wiedergabe der Aussage des VwGH im Rechtssatz des VfGH, keine
   eigene Aussage des VfGH zum Eingriffsbegriff; abgefragt: `ris.py judikatur "EMRK Art8" --gericht Vfgh --anzahl 20 --text`). Ein Rechtssatz, der den
   Eingriffsbegriff des Art 8 allgemein umschreibt, wurde nicht gefunden.
-* **VfGH E1498/2026** (ECLI:AT:VFGH:2026:E1498.2026, 22. 9. 2026, Ablehnung der Behandlung einer Beschwerde zur
-  Kollektivvertragsfähigkeit nach § 4 Abs 2 Z 2 ArbVG): „Nach der Rsp des EGMR kommt den Mitgliedstaaten bei Eingriffen
+* **VfGH E1498/2026** (ECLI:AT:VFGH:2026:E1498.2026, 22. 9. 2026, Ablehnung der Behandlung einer Beschwerde zur Kollektivvertragsfähigkeit nach § 4 Abs 2 Z 2 ArbVG): »Nach der Rsp des EGMR kommt den Mitgliedstaaten bei Eingriffen
   in die – von Art11 EMRK mitumfasste – Koalitionsfreiheit angesichts dessen, dass in diesem Bereich ‚heikle soziale und
   politische Fragestellungen berührt werden und ein angemessener Ausgleich zwischen den Interessen von Arbeitnehmern und
-  Arbeitgebern gefunden werden muss‘, grundsätzlich ein weiter Beurteilungsspielraum zu.“ Das betrifft die Koalitionsfreiheit
+  Arbeitgebern gefunden werden muss‘, grundsätzlich ein weiter Beurteilungsspielraum zu.« Das betrifft die Koalitionsfreiheit
   (Art 11 Abs 1, Gewerkschaften), nicht die Versammlungsfreiheit; das Modell prüft Art 11 nur im Schema (Schutzbereich,
   Eingriff, gesetzliche Grundlage, Ziel, Verhältnismäßigkeit). Den Beurteilungsspielraum der Staaten rechnet es nicht
   (siehe „Nicht modelliert“); die Verhältnismäßigkeit bleibt eine Wertung. Der Beschluss lehnt die Behandlung ab und

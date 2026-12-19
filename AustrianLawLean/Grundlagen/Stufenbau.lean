@@ -107,25 +107,23 @@ der derogatorischen Kraft, soweit der Wortlaut (RS0008916, Art 44) sie stützt, 
 
 ## Rechtsprechung
 
-* **Rangordnung und Derogation.** OGH 5 Ob 736/82 (1. 3. 1983), RS0008916 (`JJR_19830301_OGH0002_0050OB00736_8200000_001`):
-  „Aus dem Umstand, daß die Rechtordnung verschiedener Formen des Rechts, wie Verfassungsgesetze, Gesetze,
+* **Rangordnung und Derogation.** OGH 5 Ob 736/82 (1. 3. 1983), RS0008916 (`JJR_19830301_OGH0002_0050OB00736_8200000_001`): »Aus dem Umstand, daß die Rechtordnung verschiedener Formen des Rechts, wie Verfassungsgesetze, Gesetze,
   Verordnungen kennt, ergibt sich ein Stufenbau der Rechtserzeugung (Rang der Rechtsquellen), der zur Folge hat,
   daß Normen höherer Stufe wohl solcher niedrigerer Rechtsform aufheben können, nicht aber von diesen aufgehoben
-  werden können.“ Das stützt `derogationsbefugt`.
+  werden können.« Das stützt `derogationsbefugt`.
 * **Lex posterior.** § 9 ABGB: „Gesetze behalten so lange ihre Kraft, bis sie von dem Gesetzgeber abgeändert oder
-  ausdrücklich aufgehoben werden.“ OGH RS0082334 (1 Ob 8/95): „§ 9 ABGB enthält in der Sache den Grundsatz „lex
-  posterior derogat legi priori“, der positivrechtliche Geltung besitzt.“ RS0082338: „Die Frage, ob ein späteres
-  Gesetz dem früheren widerspricht, ist mit den Mitteln der Auslegung festzustellen.“ RS0128452 (2 Ob 92/11k):
-  „Sie treten durch ausdrückliche Aufhebung (formelle Derogation) oder inhaltliche Änderung (materielle Derogation)
-  außer Kraft.“
-* **Lex specialis und lex posterior zugleich.** RS0008785 (4 Ob 301/73): „Das zeitlich spätere Spezialgesetz geht
-  den grundsätzlichen Regeln des ABGB vor.“ RS0008900 (1 Ob 36/79 u. a.): „Im Zweifel hebt das spätere Gesetz alle,
+  ausdrücklich aufgehoben werden.“ OGH RS0082334 (1 Ob 8/95): »§ 9 ABGB enthält in der Sache den Grundsatz „lex
+  posterior derogat legi priori“, der positivrechtliche Geltung besitzt.« RS0082338: »Die Frage, ob ein späteres
+  Gesetz dem früheren widerspricht, ist mit den Mitteln der Auslegung festzustellen.« RS0128452 (2 Ob 92/11k): »Sie treten durch ausdrückliche Aufhebung (formelle Derogation) oder inhaltliche Änderung (materielle Derogation)
+  außer Kraft.«
+* **Lex specialis und lex posterior zugleich.** RS0008785 (4 Ob 301/73): »Das zeitlich spätere Spezialgesetz geht
+  den grundsätzlichen Regeln des ABGB vor.« RS0008900 (1 Ob 36/79 u. a.): »Im Zweifel hebt das spätere Gesetz alle,
   auch die spezielleren Gesetze eines bestimmten Rechtsgebietes dann auf, wenn es selbst eine sogenannte
   Kodifikation ist, also eine beabsichtigte vollständige und abschließende Regelung eines ganzen Rechtsgebietes;
   in diesem Fall schließt nur eine allgemeine Klausel, wie zum Beispiel „unberührt bleiben ...“ diese Wirkung
-  aus.“ RS0108891 (1 Ob 61/97w u. a., Gesellschaftsvertrag): „[…] durch eine spätere lex generalis umfassend und
+  aus.« RS0108891 (1 Ob 61/97w u. a., Gesellschaftsvertrag): »[…] durch eine spätere lex generalis umfassend und
   daher auch abschließend neu geordnet, ist eine dieser Änderung inhaltlich widersprechende lex specialis im
-  Zweifel nicht mehr weiter anwendbar“. Ein ausdrücklicher Satz „lex specialis derogat legi generali“ wurde in
+  Zweifel nicht mehr weiter anwendbar«. Ein ausdrücklicher Satz „lex specialis derogat legi generali“ wurde in
   der Abfrage `ris.py judikatur "ABGB §9"` und `"ABGB §7"` (Justiz) nicht gefunden; für die Spezialitätsregel bleibt
   es bei Annahme und Auslegungspraxis.
 * **Fehlerkalkül.** `ris.py judikatur "B-VG Art140" --gericht Vfgh` (50 Treffer, Volltext durchsucht nach „bis zur
@@ -140,22 +138,20 @@ der derogatorischen Kraft, soweit der Wortlaut (RS0008916, Art 44) sie stützt, 
   anzuwenden und die Rechte, die es den einzelnen verleiht, zu schützen, indem er jede möglicherweise
   entgegenstehende Bestimmung des nationalen Rechts, gleichgültig, ob sie früher oder später als die
   Gemeinschaftsnorm ergangen ist, unangewendet lässt.“ VfGH E 4329/2019 (26. 6. 2020), Rechtssatz (RIS,
-  `JFR_20200626_19E04329_01`): „Das Landesverwaltungsgericht Tirol (LVwG) hat dem angefochtenen Erkenntnis damit
+  `JFR_20200626_19E04329_01`): »Das Landesverwaltungsgericht Tirol (LVwG) hat dem angefochtenen Erkenntnis damit
   innerstaatliche gesetzliche Vorschriften zugrunde gelegt, die offenkundig dem Unionsrecht widersprechen, deren
   Anwendung also der Anwendungsvorrang unmittelbar anwendbaren Unionsrechts entgegensteht (EuGH 12.09.2019, Rs
-  C-64/18 ua, Maksimovic). Eine derartige Gesetzesanwendung ist einer Gesetzlosigkeit gleichzuhalten […]“. Der
+  C-64/18 ua, Maksimovic). Eine derartige Gesetzesanwendung ist einer Gesetzlosigkeit gleichzuhalten […]«. Der
   VfGH-Rechtssatz betrifft einfache Gesetze; eine VfGH-Aussage zum Verhältnis des Unionsrechts zu Bundesverfassung
   und Baugesetzen wurde nicht gefunden. Die Erstreckung des Anwendungsvorrangs auf Verfassungsrecht (`anwendungsvorrang`
   gilt für alle nationalen Stufen) ist deshalb im Modell eine **Annahme**, getragen nur vom Wortlaut „keine wie immer
   gearteten innerstaatlichen Rechtsvorschriften“ (EuGH).
 
 * **Grundsatzgesetz als Prüfungsmaßstab (Issue #112).** VfGH G 122/2023 ua (12. 3. 2024), Rechtssatz (RIS,
-  `JFR_20240312_23G00122_01`, ECLI:AT:VFGH:2024:G122.2023): „Ein Ausführungsgesetz darf dem Grundsatzgesetz nicht widersprechen, es
+  `JFR_20240312_23G00122_01`, ECLI:AT:VFGH:2024:G122.2023): »Ein Ausführungsgesetz darf dem Grundsatzgesetz nicht widersprechen, es
   also auch nicht in seiner rechtlichen Wirkung verändern oder einschränken. Denn die durch das Bundesgrundsatzgesetz aufgestellten
-  Grundsätze sind für die Landesgesetzgebung unbedingt und in vollem Ausmaß verbindlich.“ VfGH G 270/2022 ua (15. 3. 2023), Rechtssatz
-  (RIS, `JFR_20230315_22G00270_01`, ECLI:AT:VFGH:2023:G270.2022): Das Wr MindestsicherungsG wurde wegen Überschreitung der im SozialhilfegrundsatzG
-  festgelegten Höchstgrenze (Verstoß „des Ausführungsgesetzes gegen das Grundsatzgesetz“) in einer Bestimmung aufgehoben; „im Zweifelsfall“
-  sei die Auslegung des Grundsatzgesetzes maßgeblich, „die der Ausführungsgesetzgebung den weiteren Spielraum lässt“. Das trägt `massstab`.
+  Grundsätze sind für die Landesgesetzgebung unbedingt und in vollem Ausmaß verbindlich.« VfGH G 270/2022 ua (15. 3. 2023), Rechtssatz
+  (RIS, `JFR_20230315_22G00270_01`, ECLI:AT:VFGH:2023:G270.2022): Das Wr MindestsicherungsG wurde wegen Überschreitung der im SozialhilfegrundsatzG festgelegten Höchstgrenze (Verstoß »des Ausführungsgesetzes gegen das Grundsatzgesetz«) in einer Bestimmung aufgehoben; „im Zweifelsfall“ sei die Auslegung des Grundsatzgesetzes maßgeblich, »die der Ausführungsgesetzgebung den weiteren Spielraum lässt«. Das trägt `massstab`.
   Nicht in diesen Rechtssätzen (und nicht modelliert): ob ein Bundes-Ausführungsgesetz nach Art 15 Abs 6 neben einem schon bestehenden
   Landesgesetz weitergilt; das sagt nur der Wortlaut (Satz 4).
 

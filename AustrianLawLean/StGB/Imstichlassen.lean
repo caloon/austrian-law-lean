@@ -33,23 +33,20 @@ werden hier getrennt geprüft; wie sie zusammentreffen, regelt das Modell nicht 
 OGH (Justiz) „StGB §94“ (45 Treffer, 10 gelesen), geprüft im Review am 10. Dezember 2026. Zu § 95 StGB wurde nichts abgefragt. Die Wortlaute stehen im RIS; hier nur, was im
 Rechtssatz steht (RS-Nummer, ECLI wie im RIS angegeben).
 
-* **Nur vorsätzlich, und zwar mit Wissen oder ernstlichem Für-möglich-Halten (OGH RS0093408 `ECLI:AT:OGH0002:1976:RS0093408`, RS0093422 `ECLI:AT:OGH0002:1976:RS0093422`):**
-  „Das Delikt des Imstichlassens eines Verletzten nach dem § 94 StGB kann nur vorsätzlich begangen werden.“ Der Vorsatz „muß nicht nur das Wissen des Täters erfassen, daß er
-  jemanden verletzt hat und das Opfer der Hilfe bedarf, der Täter muß vielmehr auch die erforderliche Hilfe unterlassen wollen.“ Und: „§ 94 Abs 1 StGB verlangt (zumindest bedingten)
-  Vorsatz: der Täter muß wissen oder es doch ernstlich für möglich halten, daß er einem anderen eine Verletzung zugefügt hat und dieser deshalb einer Hilfe bedarf.“ Das trägt das
+* **Nur vorsätzlich, und zwar mit Wissen oder ernstlichem Für-möglich-Halten (OGH RS0093408 `ECLI:AT:OGH0002:1976:RS0093408`, RS0093422 `ECLI:AT:OGH0002:1976:RS0093422`):** (`ECLI:AT:OGH0002:1976:RS0093408`) »Das Delikt des Imstichlassens eines Verletzten nach dem § 94 StGB kann nur vorsätzlich begangen werden.« Der Vorsatz (`ECLI:AT:OGH0002:1976:RS0093408`) »muß nicht nur das Wissen des Täters erfassen, daß er jemanden verletzt hat und das Opfer der Hilfe bedarf, der Täter muß vielmehr auch die erforderliche Hilfe unterlassen wollen.« Und (`ECLI:AT:OGH0002:1976:RS0093422`): »§ 94 Abs 1 StGB verlangt (zumindest bedingten)
+  Vorsatz: der Täter muß wissen oder es doch ernstlich für möglich halten, daß er einem anderen eine Verletzung zugefügt hat und dieser deshalb einer Hilfe bedarf.« Das trägt das
   Feld `vorsatz` (Wertung). **Anders als bei § 4 StVO** (`StVO.Unfall`: Wissenmüssen genügt) reicht Fahrlässigkeit hier nicht.
-* **Hilfsbedürftigkeit objektiv und erkennbar (OGH RS0093506 `ECLI:AT:OGH0002:1984:RS0093506`, RS0093466 `ECLI:AT:OGH0002:1984:RS0093466`):** „Der Tatbestand des § 94 Abs 1 StGB setzt
-  objektiv voraus, daß das Opfer hilfsbedürftig ist; subjektiv muß für den Täter im Tatzeitpunkt diese Hilfsbedürftigkeit erkennbar gewesen sein […].“ Und: „Eine Verletzung am Körper
+* **Hilfsbedürftigkeit objektiv und erkennbar (OGH RS0093506 `ECLI:AT:OGH0002:1984:RS0093506`, RS0093466 `ECLI:AT:OGH0002:1984:RS0093466`):** (`ECLI:AT:OGH0002:1984:RS0093506`) »Der Tatbestand des § 94 Abs 1 StGB setzt objektiv voraus, daß das Opfer hilfsbedürftig ist; subjektiv muß für den Täter im Tatzeitpunkt diese Hilfsbedürftigkeit erkennbar gewesen sein […].« Und (`ECLI:AT:OGH0002:1984:RS0093466`): »Eine Verletzung am Körper
   indiziert in der Regel die (objektive) Hilfsbedürftigkeit des Opfers; bei einer bloß unerheblichen Beeinträchtigung der körperlichen Integrität des Opfers, mag diese auch dem Begriff der
-  Verletzung am Körper entsprechen (sogenannte „Bagatellverletzung“), kann es jedoch (objektiv) an einer Hilfsbedürftigkeit fehlen.“ Das ist die Wertung `hilfeErforderlich`; das Modell
+  Verletzung am Körper entsprechen (sogenannte „Bagatellverletzung“), kann es jedoch (objektiv) an einer Hilfsbedürftigkeit fehlen.« Das ist die Wertung `hilfeErforderlich`; das Modell
   entscheidet sie nicht (bei einer Bagatellverletzung `offen`).
-* **Kein Verschulden an der Verletzung nötig (OGH RS0093449 `ECLI:AT:OGH0002:1976:RS0093449`):** „Die Hilfeleistungspflicht setzt kein Verschulden an der Verletzung voraus.“ Das bestätigt
+* **Kein Verschulden an der Verletzung nötig (OGH RS0093449 `ECLI:AT:OGH0002:1976:RS0093449`):** »Die Hilfeleistungspflicht setzt kein Verschulden an der Verletzung voraus.« Das bestätigt
   den Wortlaut („wenn auch nicht widerrechtlich“) und steht nur als Quelle hier.
-* **Die Verständigung der Rettung genügt nicht (OGH RS0093431 `ECLI:AT:OGH0002:1976:RS0093431`):** „Der in § 94 Abs 1 StGB normierten Pflicht wird nicht schon entsprochen, wenn der Täter oder
+* **Die Verständigung der Rettung genügt nicht (OGH RS0093431 `ECLI:AT:OGH0002:1976:RS0093431`):** »Der in § 94 Abs 1 StGB normierten Pflicht wird nicht schon entsprochen, wenn der Täter oder
   ein Dritter die Rettung verständigt oder ärztliche Hilfe anfordert; der primär hilfeleistungspflichtige Täter ist dieser gesetzlichen Verpflichtung erst dann entbunden, wenn der Verletzte
-  sachkundige Hilfe von anderer Seite tatsächlich erhält.“ Das ist eine **Präzisierung** von „Hilfe leisten“ (`hilfeGeleistet`: nur wenn der Verletzte die Hilfe tatsächlich erhält).
-* **Selbständiges Vorsatzdelikt (OGH RS0091346 `ECLI:AT:OGH0002:1980:RS0091346`):** Das Imstichlassen „stellt keine Qualifizierung einer Fahrlässigkeitstat, sondern eine (allenfalls) mit dem
-  vorangegangenen Vorsatzdelikt oder Fahrlässigkeitsdelikt realkonkurrierende selbständige Vorsatzstraftat dar“ (Konkurrenz; nicht modelliert, siehe auch Abs 4).
+  sachkundige Hilfe von anderer Seite tatsächlich erhält.« Das ist eine **Präzisierung** von „Hilfe leisten“ (`hilfeGeleistet`: nur wenn der Verletzte die Hilfe tatsächlich erhält).
+* **Selbständiges Vorsatzdelikt (OGH RS0091346 `ECLI:AT:OGH0002:1980:RS0091346`):** Das Imstichlassen »stellt keine Qualifizierung einer Fahrlässigkeitstat, sondern eine (allenfalls) mit dem
+  vorangegangenen Vorsatzdelikt oder Fahrlässigkeitsdelikt realkonkurrierende selbständige Vorsatzstraftat dar« (Konkurrenz; nicht modelliert, siehe auch Abs 4).
 
 Zu den übrigen unbestimmten Begriffen („zuzumuten“, „überwiegende Interessen“, § 95: „offensichtlich erforderlich“) wurde nichts gelesen; sie bleiben Wertungen des Aufrufers.
 

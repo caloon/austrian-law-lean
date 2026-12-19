@@ -84,12 +84,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FM-GwG §6" --gericht Vwgh --text` (6 Treffer), `"FM-GwG §5"` (0 Treffer).
-* **VwGH Ro 2026/02/0005, Rechtssatz J02 (ECLI:AT:VWGH:2026:RO2026020005.J02):** „Bereits die klare Wortwahl des Gesetzgebers
-  indiziert daher die jeweils auferlegte Verpflichtung.“ und „Die Verletzung von Sorgfaltspflichten gemäß § 6 FM-GwG unterliegt
-  eindeutig der Strafdrohung des § 34 Abs. 1 Z 2 FM-GwG.“ Das Modell macht daraus: Fehlt die Einstufung eines Kunden in eine
+* **VwGH Ro 2026/02/0005, Rechtssatz J02 (ECLI:AT:VWGH:2026:RO2026020005.J02):** »Bereits die klare Wortwahl des Gesetzgebers indiziert daher die jeweils auferlegte Verpflichtung.« und »Die Verletzung von Sorgfaltspflichten gemäß § 6 FM-GwG unterliegt
+  eindeutig der Strafdrohung des § 34 Abs. 1 Z 2 FM-GwG.« Das Modell macht daraus: Fehlt die Einstufung eines Kunden in eine
   Risikoklasse, ist das ein eigener Ausgang (`Stufe.einstufungFehlt`), kein stillschweigendes „normal“.
-* **VwGH Ro 2026/02/0005, Rechtssatz J03 (ECLI:AT:VWGH:2026:RO2026020005.J03):** „Eine in vertretbarer Weise vorgenommene Auslegung
-  von Bestimmungen zur Einstufung eines Kunden in eine Risikoklasse kann nicht erfolgreich mittels Revision angefochten werden“.
+* **VwGH Ro 2026/02/0005, Rechtssatz J03 (ECLI:AT:VWGH:2026:RO2026020005.J03):** »Eine in vertretbarer Weise vorgenommene Auslegung
+  von Bestimmungen zur Einstufung eines Kunden in eine Risikoklasse kann nicht erfolgreich mittels Revision angefochten werden«.
   Ob eine Einstufung vertretbar ist, bewertet das Modell nicht (Parameter `Risiko`).
 
 ## Befunde

@@ -55,10 +55,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 10 gezeigt) und
 `ris.py judikatur "EStG 1988 §27a Abs4" --gericht Vwgh` (0 Treffer).
-* **VwGH Ro 2020/15/0016 (RS J03, ECLI:AT:VWGH:2020:RO2020150016.J03)**, im Wortlaut: „Dieses
+* **VwGH Ro 2020/15/0016 (RS J03, ECLI:AT:VWGH:2020:RO2020150016.J03)**, im Wortlaut: »Dieses
   ‚Realisieren‘ erfolgt grundsätzlich mit der Veräußerung (§ 27 Abs. 3 EStG 1988). Als
   steuerpflichtiges Realisieren der Veräußerung gleichgestellt ist die Entnahme […] oder das sonstige
-  Ausscheiden der Wertpapiere aus dem Depot.“ Das Modell folgt dem: Erst die Veräußerung
+  Ausscheiden der Wertpapiere aus dem Depot.« Das Modell folgt dem: Erst die Veräußerung
   (`einkuenfte`) löst die Steuer aus, nicht der Kursanstieg (`kein_ertrag_ohne_veraeusserung`).
   (Weiteres zur Entnahme: `EStG/Wegzug`.)
 * Zu § 27a Abs 4 keine Rechtsprechung des VwGH im RIS.

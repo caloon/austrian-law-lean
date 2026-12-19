@@ -28,7 +28,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten „BGBl. Nr. 605/1987“ (Volltext): 0 Treffer. Das ist kein Beleg dafür, dass es keine Rechtsprechung gibt, denn das RIS führt Rechtssätze unter den angewandten Normen, nicht unter dem Änderungsgesetz. Zum Günstigkeitsvergleich, auf den Abs 1 Satz 2 verweist, wurden zehn von 121 Treffern zu „StGB § 61“ gelesen (mehr als zehn Treffer: nur die ersten zehn); übernommen sind RS0112939 und RS0088953, beide in `StGB.Uebergang2001` wörtlich zitiert und eingeordnet (sie behandeln den Artikel selbst nicht). Zu Art. 20 selbst wurde kein Rechtssatz gelesen. Nicht abgefragt: VwGH und VfGH.
+RIS Justiz, abgefragt am 15. Dezember 2026: Suche mit den Suchworten ‚BGBl. Nr. 605/1987‘ (Volltext): 0 Treffer. Das ist kein Beleg dafür, dass es keine Rechtsprechung gibt, denn das RIS führt Rechtssätze unter den angewandten Normen, nicht unter dem Änderungsgesetz. Zum Günstigkeitsvergleich, auf den Abs 1 Satz 2 verweist, wurden zehn von 121 Treffern zu „StGB § 61“ gelesen (mehr als zehn Treffer: nur die ersten zehn); übernommen sind RS0112939 und RS0088953, beide in `StGB.Uebergang2001` wörtlich zitiert und eingeordnet (sie behandeln den Artikel selbst nicht). Zu Art. 20 selbst wurde kein Rechtssatz gelesen. Nicht abgefragt: VwGH und VfGH.
 
 ## Spannungen
 

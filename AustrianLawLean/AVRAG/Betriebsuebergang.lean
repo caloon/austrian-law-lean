@@ -65,24 +65,23 @@ Kündigungsfristen, die dort stehen. Lohn- und Sozialdumping (LSD-BG) ist nicht 
 ## Rechtsprechung
 
 OGH, Abfrage `ris.py judikatur "AVRAG §3" --gericht Justiz` (71 Treffer, die ersten zehn gelesen).
-* **RS0082749** (OGH, 8Ob15/95 u. a.), wörtlich: „Ob ein Betriebsübergang vorliegt, ist aufgrund der
+* **RS0082749** (OGH, 8Ob15/95 u. a.), wörtlich: »Ob ein Betriebsübergang vorliegt, ist aufgrund der
   den betreffenden Vorgang kennzeichnenden tatsächlichen Umstände zu beurteilen, wie etwa der
   Übernahme der materiellen und immateriellen Aktiva und des Großteils der Belegschaft, des
   Überganges der Kundschaft, des Grades der Ähnlichkeit zwischen der vor und nach dem Übergang
   verrichteten Tätigkeit und der Dauer einer eventuellen Einstellung dieser Tätigkeit im
-  Zusammenhang mit dem Übergang“. Daher ist der Betriebsübergang selbst ein **Parameter** des
+  Zusammenhang mit dem Übergang«. Daher ist der Betriebsübergang selbst ein **Parameter** des
   Modells und wird nicht aus Merkmalen berechnet.
-* **RS0110832** (OGH, 9ObA193/98t u. a.): „Es reicht aus, dass der für die Geschicke des Betriebes
-  Verantwortliche („Inhaber“) wechselt.“ Ob mit oder ohne Gegenleistung, ist nicht entscheidend.
-* **RS0126635** (OGH, 8ObA41/10b u. a.): „Es besteht kein allgemeines Widerspruchsrecht des
-  Arbeitnehmers gegen den Übergang seines Arbeitsverhältnisses.“ Das Modell kennt den Widerspruch
+* **RS0110832** (OGH, 9ObA193/98t u. a.): »Es reicht aus, dass der für die Geschicke des Betriebes
+  Verantwortliche („Inhaber“) wechselt.« Ob mit oder ohne Gegenleistung, ist nicht entscheidend.
+* **RS0126635** (OGH, 8ObA41/10b u. a.): »Es besteht kein allgemeines Widerspruchsrecht des
+  Arbeitnehmers gegen den Übergang seines Arbeitsverhältnisses.« Das Modell kennt den Widerspruch
   daher nur in den Fällen des § 3 Abs 4; die weiteren Fälle der Rechtsprechung (gleichgewichtige
   Gründe, Person des Arbeitgebers als Vertragsinhalt, Rechtsmissbrauch) sind nicht modelliert.
-* **RS0112978** (OGH, 9ObA213/99k u. a.): Die Haftungsbeschränkung des § 6 Abs 1 AVRAG kann sich
-  „nur auf solche nicht aufgrund des § 3 Abs 1 AVRAG übernommenen Verpflichtungen beziehen, sohin
-  auf solche aus zum Zeitpunkt des Überganges nicht mehr bestehenden Arbeitsverhältnissen“.
-* **RS0111017** (OGH, 9ObA240/98d u. a.): „Die Regelungen des AVRAG sind insoferne relativ
-  zwingend, als nicht zum Nachteil des Arbeitnehmers davon abgewichen werden kann.“
+* **RS0112978** (OGH, 9ObA213/99k u. a.): Die Haftungsbeschränkung des § 6 Abs 1 AVRAG kann sich »nur auf solche nicht aufgrund des § 3 Abs 1 AVRAG übernommenen Verpflichtungen beziehen, sohin
+  auf solche aus zum Zeitpunkt des Überganges nicht mehr bestehenden Arbeitsverhältnissen«.
+* **RS0111017** (OGH, 9ObA240/98d u. a.): »Die Regelungen des AVRAG sind insoferne relativ
+  zwingend, als nicht zum Nachteil des Arbeitnehmers davon abgewichen werden kann.«
 
 ## Befunde
 

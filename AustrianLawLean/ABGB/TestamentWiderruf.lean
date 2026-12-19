@@ -47,12 +47,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "ABGB §713" --gericht Justiz` am 4. Dezember 2026.
-* **OGH RS0012766** (`ECLI:AT:OGH0002:1956:RS0012766`): „Durch die Errichtung eines späteren
+* **OGH RS0012766** (`ECLI:AT:OGH0002:1956:RS0012766`): »Durch die Errichtung eines späteren
   Testamentes wird nach dem § 713 ABGB nur ein früheres Testament, nicht aber auch ein früheres
-  Kodizill aufgehoben.“ Im Modell: `aufhebung` für ein früheres Kodizill (Abs 2 bleibt
+  Kodizill aufgehoben.« Im Modell: `aufhebung` für ein früheres Kodizill (Abs 2 bleibt
   daneben im Wortlaut: nur im Zweifel und nur bei Verfügung über die gesamte Verlassenschaft).
-* **OGH RS0012770** (`ECLI:AT:OGH0002:1977:RS0012770`): „Die Bestimmungen der §§ 713 ff ABGB gelten auch
-  für wechselseitige Testamente von Ehegatten.“
+* **OGH RS0012770** (`ECLI:AT:OGH0002:1977:RS0012770`): »Die Bestimmungen der §§ 713 ff ABGB gelten auch
+  für wechselseitige Testamente von Ehegatten.«
 
 Zum Widerruf durch Zerstören (Abfrage `ris.py judikatur "ABGB §721" --gericht Justiz --text` am 13. Dezember 2026 (12 Treffer);
 sinngemäß wiedergegeben, die Rechtssätze sind nicht im Modell):

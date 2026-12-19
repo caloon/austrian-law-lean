@@ -55,27 +55,17 @@ Zitate:
 
 ## Rechtsprechung
 
-* **OGH RS0102743** (10ObS172/03x; 10ObS58/03g; 9Ob56/12v, `ECLI:AT:OGH0002:2003:RS0102743`, Normen: „IVF-Fonds-Gesetz §4
-  Abs1 Z2; IVF-Fonds-Gesetz §6“): „§ 4 Abs 1 Z 2 IVF-Fonds-Gesetz ist daher so zu verstehen, dass bei zumindest einem der
-  beiden Partner die genannte Leistungszuständigkeit vorliegen muss.“ Der Rechtssatz betrifft die Fassung von 2003 (Zitat
+* **OGH RS0102743** (10ObS172/03x; 10ObS58/03g; 9Ob56/12v, `ECLI:AT:OGH0002:2003:RS0102743`, Normen: „IVF-Fonds-Gesetz §4 Abs1 Z2; IVF-Fonds-Gesetz §6“): »§ 4 Abs 1 Z 2 IVF-Fonds-Gesetz ist daher so zu verstehen, dass bei zumindest einem der
+  beiden Partner die genannte Leistungszuständigkeit vorliegen muss.« Der Rechtssatz betrifft die Fassung von 2003 (Zitat
   oben, ohne Angabe, für wen die Leistungszuständigkeit vorliegen muss). Schon die Fassung vom 1. 6. 2004 (`NOR40051549`)
   verlangt in § 4 Abs 4 Z 2 die Leistungszuständigkeit „sowohl für die Frau als auch den Mann“; zwischen den Fassungen von
-  2003 und 2004 liegt nach § 0 nur die IVF-Fonds-Gesetz-Novelle 2004 (BGBl. I Nr. 42/2004). Der Rechtssatz nennt als dritte
-  Entscheidung 9Ob56/12v (29. 1. 2013), also rund neun Jahre nach dieser Änderung. Das Modell folgt dem geltenden Wortlaut;
-  die Rechnung des Rechtssatzes steht als `leistungszustaendigFassung2003` daneben (`fassung2003_weicht_ab`). Der
-  Volltext von 9Ob56/12v (Unterhalt, IVF-Kosten; RIS-Seite gelesen am 14. 12. 2026) nennt weder den Rechtssatz noch
-  § 4 Abs 4: er erwähnt das IVF-Fonds-Gesetz nur allgemein („vgl 10 ObS 172/03x mwN“, Voraussetzungen der Übernahme von
+  2003 und 2004 liegt nach § 0 nur die IVF-Fonds-Gesetz-Novelle 2004 (BGBl. I Nr. 42/2004). Der Rechtssatz nennt als dritte Entscheidung 9Ob56/12v (29. 1. 2013), also rund neun Jahre nach dieser Änderung. Das Modell folgt dem geltenden Wortlaut; die Rechnung des Rechtssatzes steht als `leistungszustaendigFassung2003` daneben (`fassung2003_weicht_ab`). Der Volltext von 9Ob56/12v (Unterhalt, IVF-Kosten; RIS-Seite gelesen am 14. 12. 2026) nennt weder den Rechtssatz noch § 4 Abs 4: er erwähnt das IVF-Fonds-Gesetz nur allgemein (»vgl 10 ObS 172/03x mwN«, Voraussetzungen der Übernahme von
   70 % der Kosten) und stützt sich auf RS0111045. Eine Anwendung auf die Fassung seit 2004 liegt darin nicht; eine
   Spannung ist daher nicht belegt.
-* **VwGH Ro 2025/13/0034** (29. 1. 2026, `ECLI:AT:VWGH:2026:RO2025130034.J03`, Normen: „EStG 1988 §34 Abs3; FMedG 1992“):
-  „Als außergewöhnliche Belastungen sind daher Kosten für eine künstliche Befruchtung nur dann zu berücksichtigen, wenn die
-  aufwandsbegründende Behandlung im Wesentlichen im Einklang mit dem FMedG steht.“ (`belastung_ausgeschlossen_wenn_unzulaessig`).
-  Im entschiedenen Fall ging es um die Kosten einer Leihmutterschaft in den Vereinigten Staaten; der VwGH verneint die
-  Zwangsläufigkeit: „Denn eine nach nationalem Recht verbotene Behandlung kann keinen zwangsläufigen Aufwand im Sinn des § 34
-  Abs. 3 EStG 1988 begründen.“ (Rn 15). Das Modell nimmt „im Wesentlichen im Einklang“ als Wertung; das Beispiel mit den
+* **VwGH Ro 2025/13/0034** (29. 1. 2026, `ECLI:AT:VWGH:2026:RO2025130034.J03`, Normen: „EStG 1988 §34 Abs3; FMedG 1992“): »Als außergewöhnliche Belastungen sind daher Kosten für eine künstliche Befruchtung nur dann zu berücksichtigen, wenn die aufwandsbegründende Behandlung im Wesentlichen im Einklang mit dem FMedG steht.« (`belastung_ausgeschlossen_wenn_unzulaessig`). Im entschiedenen Fall ging es um die Kosten einer Leihmutterschaft in den Vereinigten Staaten; der VwGH verneint die Zwangsläufigkeit: »Denn eine nach nationalem Recht verbotene Behandlung kann keinen zwangsläufigen Aufwand im Sinn des § 34 Abs. 3 EStG 1988 begründen.« (Rn 15). Das Modell nimmt »im Wesentlichen im Einklang« als Wertung; das Beispiel mit den
   Eizellen einer dritten Person ist **Anwendung**.
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "IVF-Fonds-Gesetz"` (Justiz: RS0102743; VwGH: kein Treffer; VfGH:
-  E1617/2022, nennt § 4 Abs 4a Z 6 nur beiläufig), Suchworte „IVF-Fonds“ (Justiz: RS0102743,
+  E1617/2022, nennt § 4 Abs 4a Z 6 nur beiläufig), Suchworte ‚IVF-Fonds‘ (Justiz: RS0102743,
   RS0111045 zur Krankenbehandlung nach § 133 Abs 2 ASVG, nicht modelliert).
 
 ## Befunde

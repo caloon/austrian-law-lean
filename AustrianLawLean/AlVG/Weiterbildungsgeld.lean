@@ -96,13 +96,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VwGH, Abfrage `ris.py judikatur "AVRAG §11" --gericht Vwgh --text` (zehn Treffer gesehen; die
 Entscheidungen betreffen § 26 AlVG in der damaligen Fassung). Im Wortlaut:
-* **VwGH 6. 9. 2023, Ra 2022/08/0010** (ECLI:AT:VWGH:2023:RA2022080010.L03): „Gehen die Parteien des
+* **VwGH 6. 9. 2023, Ra 2022/08/0010** (ECLI:AT:VWGH:2023:RA2022080010.L03): »Gehen die Parteien des
   Arbeitsvertrages von ihrer nach § 11 AVRAG 1993 abgeschlossenen Vereinbarung ab und wird somit in
   der Folge eine Bildungskarenz im Sinn des § 26 Abs. 1 AlVG 1977 nicht mehr in Anspruch genommen, fällt
   eine Voraussetzung des Anspruches auf Weiterbildungsgeld weg und ist die Leistung daher ab diesem
-  Zeitpunkt nach § 24 Abs. 1 AlVG 1977 einzustellen.“ (Nicht modelliert, nur genannt.)
-* **VwGH 13. 6. 2023, Ra 2021/08/0032** (ECLI:AT:VWGH:2023:RA2021080032.L02): keine „teleologische
-  Reduktion“ des § 26 Abs 2 AlVG für Saisonbetriebe (Zeiten, die für die Anwartschaft auf
+  Zeitpunkt nach § 24 Abs. 1 AlVG 1977 einzustellen.« (Nicht modelliert, nur genannt.)
+* **VwGH 13. 6. 2023, Ra 2021/08/0032** (ECLI:AT:VWGH:2023:RA2021080032.L02): keine »teleologische
+  Reduktion« des § 26 Abs 2 AlVG für Saisonbetriebe (Zeiten, die für die Anwartschaft auf
   Arbeitslosengeld herangezogen wurden, können für das Weiterbildungsgeld nicht nochmals berücksichtigt
   werden). Das Modell setzt die Anwartschaft als Eingabe (`anwartschaft`) und rechnet die
   Doppelverwertung nicht.

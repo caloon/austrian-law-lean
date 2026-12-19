@@ -32,9 +32,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ASchG §4" --gericht Vwgh` (8 Rechtssätze).
-* **VwGH Ra 2015/02/0145** (24. 1. 2017, ECLI:AT:VWGH:2017:RA2015020145.L02): „Es genügt zur Erfüllung
+* **VwGH Ra 2015/02/0145** (24. 1. 2017, ECLI:AT:VWGH:2017:RA2015020145.L02): »Es genügt zur Erfüllung
   des Tatbildes des § 4 ASchG 1994 die Feststellung der Missachtung der Verpflichtung des Arbeitgebers
-  zur Ermittlung und Beurteilung bestehender Gefahren“; welche konkreten Gefahren verabsäumt wurden,
+  zur Ermittlung und Beurteilung bestehender Gefahren«; welche konkreten Gefahren verabsäumt wurden,
   muss nicht vorgeworfen werden. Gleich VwGH 2013/02/0047 (11. 9. 2013). Das Modell setzt das so um,
   dass der Mangel „keine Ermittlung“ unabhängig von konkreten Gefahren eintritt.
 * **VwGH Ra 2015/02/0131** (20. 11. 2015, ECLI:AT:VWGH:2015:RA2015020131.L01 und L02): „besonders

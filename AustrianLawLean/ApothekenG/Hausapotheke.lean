@@ -28,10 +28,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ApG §29" --gericht Vwgh` und `"ApG §28"`, 9. Dezember 2026.
-* **VwGH, Ra 2019/10/0196** (9. November 2020), ECLI:AT:VWGH:2020:RA2019100196.L04, zu § 29 Abs 1: „Bei Erfüllung der Voraussetzungen des § 29 Abs. 1 ApG 1907 besteht ein Rechtsanspruch auf Erteilung der Bewilligung zur Haltung einer ärztlichen Hausapotheke (vgl. VwGH 28.1.2008, 2006/10/0152).“ Das Ergebnis `anspruch` bildet das ab.
-* **VwGH, Ra 2022/10/0168** (10. Februar 2026), ECLI:AT:VWGH:2026:RA2022100168.L01, zu § 29 Abs 1a: „Der Wortlaut von § 29 Abs. 1a Apothekengesetz stellt darauf ab, dass es auf den Berufssitz des hausapothekenführenden Arztes, also den Vorgänger des Antragstellers ankommt.“ Das Modul misst die Entfernung beim Nachfolger deshalb vom Berufssitz des Vorgängers (`Antrag.entfernungMeter`).
-* **VwGH, Ro 2019/10/0003** (27. März 2019), ECLI:AT:VWGH:2019:RO2019100003.J02, zu § 29 Abs 1a: „ist unter der in § 29 Abs. 1a ApG 1907 genannten "Betriebsstätte der nächstgelegenen öffentlichen Apotheke" bereits die im rechtskräftig abgeschlossenen Apothekenkonzessionsverfahren bzw. Standorterweiterungsverfahren bewilligte (noch nicht faktisch in Betrieb stehende) Betriebsstätte einer öffentlichen Apotheke
-  zu verstehen“. Die Entfernung zählt deshalb auch zu einer rechtskräftig bewilligten, noch nicht betriebenen Apotheke (Annahme des Moduls: sinngemäß auch für Abs 1 Z 3 und § 28 Abs 3, auf den der Rechtssatz verweist).
+* **VwGH, Ra 2019/10/0196** (9. November 2020), ECLI:AT:VWGH:2020:RA2019100196.L04, zu § 29 Abs 1: »Bei Erfüllung der Voraussetzungen des § 29 Abs. 1 ApG 1907 besteht ein Rechtsanspruch auf Erteilung der Bewilligung zur Haltung einer ärztlichen Hausapotheke (vgl. VwGH 28.1.2008, 2006/10/0152).« Das Ergebnis `anspruch` bildet das ab.
+* **VwGH, Ra 2022/10/0168** (10. Februar 2026), ECLI:AT:VWGH:2026:RA2022100168.L01, zu § 29 Abs 1a: »Der Wortlaut von § 29 Abs. 1a Apothekengesetz stellt darauf ab, dass es auf den Berufssitz des hausapothekenführenden Arztes, also den Vorgänger des Antragstellers ankommt.« Das Modul misst die Entfernung beim Nachfolger deshalb vom Berufssitz des Vorgängers (`Antrag.entfernungMeter`).
+* **VwGH, Ro 2019/10/0003** (27. März 2019), ECLI:AT:VWGH:2019:RO2019100003.J02, zu § 29 Abs 1a: »ist unter der in § 29 Abs. 1a ApG 1907 genannten "Betriebsstätte der nächstgelegenen öffentlichen Apotheke" bereits die im rechtskräftig abgeschlossenen Apothekenkonzessionsverfahren bzw. Standorterweiterungsverfahren bewilligte (noch nicht faktisch in Betrieb stehende) Betriebsstätte einer öffentlichen Apotheke
+  zu verstehen«. Die Entfernung zählt deshalb auch zu einer rechtskräftig bewilligten, noch nicht betriebenen Apotheke (Annahme des Moduls: sinngemäß auch für Abs 1 Z 3 und § 28 Abs 3, auf den der Rechtssatz verweist).
 
 ## Annahmen (Lesart)
 

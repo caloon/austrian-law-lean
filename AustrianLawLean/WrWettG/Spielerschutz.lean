@@ -53,36 +53,32 @@ Abgefragt (nur VwGH, im RIS unter „WettenG Wr 2016“): `ris.py judikatur "Wet
 Die zitierten Entscheidungen betreffen die Fassung vor und nach LGBl. Nr. 40/2018 (Z 5 heißt nunmehr Z 4).
 
 * **Livewetten.** Der Gesetzeswortlaut nimmt „Livewetten auf Teilergebnisse oder das Endergebnis“ aus. Der VwGH legt aus:
-  * Ro 2022/02/0003 (19. 11. 2024), ECLI:AT:VWGH:2024:RO2022020003.J03: „Bei einer Handicapwette handelt es sich nicht um eine
+  * Ro 2022/02/0003 (19. 11. 2024), ECLI:AT:VWGH:2024:RO2022020003.J03: »Bei einer Handicapwette handelt es sich nicht um eine
     zulässige Wette auf ein End- oder Teilergebnis iSd. § 25 Wr WettenG 2016, sondern um eine Wette auf ein fiktives, von einem
-    solchen Ergebnis abgeleitetes Ergebnis.“
-  * Ro 2022/02/0003, ECLI …J04: Die Over/Under-Wette auf die insgesamt erzielten Tore „bezieht sich […] nicht auf ein nach den
+    solchen Ergebnis abgeleitetes Ergebnis.«
+  * Ro 2022/02/0003, ECLI …J04: Die Over/Under-Wette auf die insgesamt erzielten Tore »bezieht sich […] nicht auf ein nach den
     Regeln des Fußballspiels vorgesehenes Ergebnis, sondern auf ein davon abgeleitetes Ergebnis und sind als unzulässige
-    Livewetten […] zu qualifizieren.“
+    Livewetten […] zu qualifizieren.«
   * Ro 2022/02/0003, ECLI …J02: „Bei der Wette ‚Wer steigt auf?‘ in einem K.-o.-System, in dem der Sieger des Spiels automatisch
     aufsteigt, handelt es sich um eine zulässige Livewette auf das Endergebnis“.
-  * Ro 2022/02/0006 (14. 3. 2024), ECLI:AT:VWGH:2024:RO2022020006.J02: „Wetten auf ‚Wer gewinnt die 2. Halbzeit?‘ konkret
+  * Ro 2022/02/0006 (14. 3. 2024), ECLI:AT:VWGH:2024:RO2022020006.J02: »Wetten auf ‚Wer gewinnt die 2. Halbzeit?‘ konkret
     bezeichneter Fußballspiele sind zulässig, weil es sich beim Ergebnis der zweiten Halbzeit um ein zulässiges Teilergebnis […]
-    handelt“.
-  * Ra 2022/02/0095 (27. 5. 2025), ECLI:AT:VWGH:2025:RA2022020095.L02: „die hier in Rede stehenden, vom Wiener Wettengesetz
-    verbotenen Livewetten auf Zwischenergebnisse („Wer erzielt den 15. Punkt in Satz 4?“ einer laufenden Tischtennispartie)“.
+    handelt«.
+  * Ra 2022/02/0095 (27. 5. 2025), ECLI:AT:VWGH:2025:RA2022020095.L02: »die hier in Rede stehenden, vom Wiener Wettengesetz
+    verbotenen Livewetten auf Zwischenergebnisse („Wer erzielt den 15. Punkt in Satz 4?“ einer laufenden Tischtennispartie)«.
   Modell: `Livewette`, `Livewette.zulaessig`, `livewette_zulaessig_gdw`. Die Zuordnung einer konkreten Wette zu einem Gegenstand
   ist Anwendung außerhalb des Modells.
-* **Ständige Aufsicht (§ 19 Abs 2).** Ra 2022/02/0141 (15. 9. 2022), ECLI:AT:VWGH:2022:RA2022020141.L03: Das Verwaltungsgericht
-  habe bereits die Auffassung vertreten, „dass die Anwesenheit von geschulten Mitarbeitern der Wettunternehmerin keine ständige
-  Aufsicht im Sinn von § 19 Abs. 2 Wr WettenG 2016 darstellt“; der VwGH habe diese Rechtsauffassung „unter Hinweis auf den
-  insofern klaren Gesetzeswortlaut“ (Ro 2020/02/0005 bis 0007) bestätigt. Modell: `Aufsicht`, `staendigeAufsicht`.
-* **Wettannahmeschalter (§ 13 Abs 3).** Ro 2021/02/0004 (19. 10. 2023), ECLI:AT:VWGH:2023:RO2021020004.J02: Zum Vorliegen eines
-  Wettannahmeschalters werde „nicht darauf abgestellt, ob dieser vom Wettunternehmer oder dessen Personal betrieben wird“; für
+* **Ständige Aufsicht (§ 19 Abs 2).** Ra 2022/02/0141 (15. 9. 2022), ECLI:AT:VWGH:2022:RA2022020141.L03: Das Verwaltungsgericht habe bereits die Auffassung vertreten, »dass die Anwesenheit von geschulten Mitarbeitern der Wettunternehmerin keine ständige Aufsicht im Sinn von § 19 Abs. 2 Wr WettenG 2016 darstellt«; der VwGH habe diese Rechtsauffassung »unter Hinweis auf den
+  insofern klaren Gesetzeswortlaut« (Ro 2020/02/0005 bis 0007) bestätigt. Modell: `Aufsicht`, `staendigeAufsicht`.
+* **Wettannahmeschalter (§ 13 Abs 3).** Ro 2021/02/0004 (19. 10. 2023), ECLI:AT:VWGH:2023:RO2021020004.J02: Zum Vorliegen eines Wettannahmeschalters werde »nicht darauf abgestellt, ob dieser vom Wettunternehmer oder dessen Personal betrieben wird«; für
   eine Analogie bleibe im Verwaltungsstrafrecht kein Raum. Modell: `Terminal.wettannahmeschalter` ist eine Tatsache ohne Bezug
   auf den Bediener.
-* **Zutrittskontrolle (§ 19 Abs 2).** Ra 2022/02/0136 (21. 3. 2024), ECLI:AT:VWGH:2024:RA2022020136.L01, Stammrechtssatz zur
-  Stammfassung: Ungehorsamsdelikt; es komme darauf an, dass die Wettunternehmerin oder der Wettunternehmer „nicht in geeigneter
-  Weise dafür sorgt“, dass der Zutritt nur Volljährigen, die sich ausweisen, und nicht Gesperrten ermöglicht wird. (Nicht
+* **Zutrittskontrolle (§ 19 Abs 2).** Ra 2022/02/0136 (21. 3. 2024), ECLI:AT:VWGH:2024:RA2022020136.L01, Stammrechtssatz zur Stammfassung: Ungehorsamsdelikt; es komme darauf an, dass die Wettunternehmerin oder der Wettunternehmer »nicht in geeigneter
+  Weise dafür sorgt«, dass der Zutritt nur Volljährigen, die sich ausweisen, und nicht Gesperrten ermöglicht wird. (Nicht
   modelliert: ob Maßnahmen „geeignet“ sind.)
-* **VwGH 11. 12. 2025, Ro 2024/02/0010** (ECLI:AT:VWGH:2025:RO2024020010.J09, RS J09): „Die Anwesenheit verantwortlicher Personen der
+* **VwGH 11. 12. 2025, Ro 2024/02/0010** (ECLI:AT:VWGH:2025:RO2024020010.J09, RS J09): »Die Anwesenheit verantwortlicher Personen der
   Wettunternehmerin oder dieser selbst ist lediglich für die in § 19 Abs. 2 Wiener Wettengesetz in der Fassung LGBl. Nr. 40/2018 vorgenommene
-  Unterscheidung zwischen einer Betriebsstätte mit ständiger Aufsicht und einer Betriebsstätte ohne ständige Aufsicht von Bedeutung“.
+  Unterscheidung zwischen einer Betriebsstätte mit ständiger Aufsicht und einer Betriebsstätte ohne ständige Aufsicht von Bedeutung«.
 
 ## Befunde
 

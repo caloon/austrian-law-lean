@@ -36,7 +36,7 @@ der Todesbescheinigung anzuzeigen.“
 
 ## Rechtsprechung
 
-Abgefragt am 14. Dezember 2026 (Lvwg, Vwgh und Justiz, Suchworte „Bestattungsgesetz“ und „Bestattung“). Keine
+Abgefragt am 14. Dezember 2026 (Lvwg, Vwgh und Justiz, Suchworte ‚Bestattungsgesetz‘ und ‚Bestattung‘). Keine
 gefundene Entscheidung legt die Fristen des § 6 Abs 1 oder des § 11 Abs 1 und 2 aus. Die Treffer des Lvwg NÖ betreffen
 Bestattungsanlagen und Grabstellen, der VwGH Ro 2023/11/0017 vom 23. September 2026
 (ECLI:AT:VWGH:2026:RO2023110017.J00) den Anlagenbegriff der §§ 20 und 21; sie betreffen andere Bestimmungen. Die Fristen sind deshalb im Modell nach dem Wortlaut gelesen, nicht nach einer Auslegung.

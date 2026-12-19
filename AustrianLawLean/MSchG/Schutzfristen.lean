@@ -46,25 +46,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 6. Dezember 2026 beim Gericht `Justiz` unter dem alten Kurztitel **„MuttSchG“** (unter
 „MSchG“ liefert das RIS das Markenschutzgesetz; `MSchG/Mutterschutz` nennt dieselben Rechtssätze): `ris.py judikatur "MuttSchG §5"` (22 Treffer) und `"MuttSchG §3"`
 (35 Treffer), die Rechtssätze im Wortlaut gelesen.
-* **OGH RS0106549** (10ObS2248/96b, 10ObS2249/96z, 10ObS41/99y): „Die Berechnung der Schutzfrist ist
+* **OGH RS0106549** (10ObS2248/96b, 10ObS2249/96z, 10ObS41/99y): »Die Berechnung der Schutzfrist ist
   jeweils so vorzunehmen, daß die Verkürzung der Schutzfrist vor der Geburt (§ 3 Abs 1) zu den in § 5 Abs
   1 Sätze 1 und 2 MSchG angeführten Fristen hinzuzurechnen ist, wobei die Höchstdauer nach der
-  Entbindung mit 16 Wochen begrenzt ist.“
-* **OGH RS0106550** (dieselben Entscheidungen): „Die Verlängerung der nach der Geburt liegenden
+  Entbindung mit 16 Wochen begrenzt ist.«
+* **OGH RS0106550** (dieselben Entscheidungen): »Die Verlängerung der nach der Geburt liegenden
   Schutzfrist darf nur im Ausmaß der durch die Geburt stattgefundenen Verkürzung der Achtwochenfrist des
   § 3 Abs 1 MSchG, höchstens aber auf 16 Wochen erfolgen, so daß nicht immer die volle Verkürzung der
-  Schutzfrist vor der Geburt nach der Geburt "nachgeliefert" wird.“
-* **OGH RS0106548** (dieselben): „Nach Wortlaut und Normzweck ist § 5 Abs 1 Satz 3 MSchG so auszulegen,
+  Schutzfrist vor der Geburt nach der Geburt "nachgeliefert" wird.«
+* **OGH RS0106548** (dieselben): »Nach Wortlaut und Normzweck ist § 5 Abs 1 Satz 3 MSchG so auszulegen,
   daß die Schutzfrist nach der Entbindung seit 1.1.1993 (Novellierung durch das ArbBG, BGBl 1992/833)
   höchstens 16 Wochen beträgt und die Schutzfrist insgesamt, also unter Einbeziehung der Schutzfrist vor
-  der Entbindung, länger als 16 Wochen sein kann.“
-* **OGH RS0070615** (10ObS181/89 u. a., zuletzt 10ObS41/99y): „Wurde die Dienstnehmerin infolge eines
+  der Entbindung, länger als 16 Wochen sein kann.«
+* **OGH RS0070615** (10ObS181/89 u. a., zuletzt 10ObS41/99y): »Wurde die Dienstnehmerin infolge eines
   Beschäftigungsverbotes nach § 3 Abs 3 MuttSchG vor der Entbindung insgesamt zumindest acht Wochen nicht
   beschäftigt, so verlängert sich die achtwöchige Schutzfrist nach der Entbindung auch dann nicht, wenn
   die Entbindung vor dem angenommenen Zeitpunkt stattfand. Der Dienstnehmerin gebührt daher Wochengeld
-  nur für die Dauer von acht Wochen nach der Entbindung.“
-* **OGH RS0070688** (4Ob57/75): „Die Verletzung der Mitteilungspflicht nach § 3 Abs 4 MuttSchG hat
-  keineswegs den Verlust des Kündigungsschutzes zur Folge.“ (Das Modell prüft die Meldung nach § 3 Abs 4
+  nur für die Dauer von acht Wochen nach der Entbindung.«
+* **OGH RS0070688** (4Ob57/75): »Die Verletzung der Mitteilungspflicht nach § 3 Abs 4 MuttSchG hat
+  keineswegs den Verlust des Kündigungsschutzes zur Folge.« (Das Modell prüft die Meldung nach § 3 Abs 4
   nur als Frist, nicht als Voraussetzung eines Rechts.)
 * Zu § 10 (Kündigungsschutz, Abfrage `"MuttSchG §10"`, 62 Treffer) und § 12 siehe
   `MSchG/Entlassungsschutz`. Zum **Ende der Viermonatsfrist** (Fristende am Tag, der dem Entbindungstag
@@ -74,7 +74,7 @@ Abgefragt am 6. Dezember 2026 beim Gericht `Justiz` unter dem alten Kurztitel **
   das Fristende des § 10 Abs 1 an einem Datum festmacht; auch die Websuche und die Entscheidungstexte
   9ObA207/93, 8ObS25/04s, 9ObA274/99f, 8Ob2092/96x, 9ObA133/19b nennen die Frist nur im Gesetzeswortlaut oder
   im Vorbringen der Parteien (in 8ObS25/04s trägt die Klägerin vor, bei Entbindung am 9. 1. 2001 hätte
-  „frühestens per 10. 5. 2001“ gekündigt werden können; das ist Parteivorbringen, der OGH entscheidet darüber
+  »frühestens per 10. 5. 2001« gekündigt werden können; das ist Parteivorbringen, der OGH entscheidet darüber
   nicht). Das Modul rechnet daher streng nach § 902 Abs 2 ABGB (`volleMonateSeit`,
   `geschuetztNachEntbindungAm`) und kennzeichnet den Gegenpunkt unter „Spannungen“.
 * Zu § 15 (Abfrage `"MuttSchG §15"`, 57 Treffer): kein Rechtssatz zur Berechnung des Endes des 22.

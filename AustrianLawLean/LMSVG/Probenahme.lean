@@ -23,13 +23,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §36" --gericht Vwgh` (vier Treffer, alle gelesen).
-* **VwGH Ra 2019/10/0001 (5. 11. 2020), Rechtssatz** (`ECLI:AT:VWGH:2020:RA2019100001.L01`): „§ 36 Abs. 2 LMSVG 2006 sieht als Regelfall die Teilung der entnommenen Warenproben in drei annähernd gleiche Teile
-  vor, wobei ein Teil als amtliche Probe der Untersuchung und Begutachtung zuzuführen ist und die (beiden) restlichen Teile im Unternehmen als Gegenprobe zurückzulassen sind. Gemäß Abs. 3
-  legcit. ist die Zuführung der Probe zur Untersuchung ohne vorherige Teilung nur dann zulässig, wenn die Teilung der entnommenen Probe ihrer Natur nach nicht möglich ist.“ Und weiter:
-  „Bereits im Fall eines (unzulässigen) Nichtzurücklassens einer Gegenprobe wird das Recht des Unternehmens auf Einholung eines Gegengutachtens nach Maßgabe der Rechtsprechung des EuGH verletzt“
+* **VwGH Ra 2019/10/0001 (5. 11. 2020), Rechtssatz** (`ECLI:AT:VWGH:2020:RA2019100001.L01`): »§ 36 Abs. 2 LMSVG 2006 sieht als Regelfall die Teilung der entnommenen Warenproben in drei annähernd gleiche Teile vor, wobei ein Teil als amtliche Probe der Untersuchung und Begutachtung zuzuführen ist und die (beiden) restlichen Teile im Unternehmen als Gegenprobe zurückzulassen sind. Gemäß Abs. 3 legcit. ist die Zuführung der Probe zur Untersuchung ohne vorherige Teilung nur dann zulässig, wenn die Teilung der entnommenen Probe ihrer Natur nach nicht möglich ist.« Und weiter: »Bereits im Fall eines (unzulässigen) Nichtzurücklassens einer Gegenprobe wird das Recht des Unternehmens auf Einholung eines Gegengutachtens nach Maßgabe der Rechtsprechung des EuGH verletzt«
   (Modell: `rechtAufGegengutachtenVerletzt`).
-* **VwGH Ra 2017/10/0100 (27. 3. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2017100100.L01`): „Der Frage, ob einem Lebensmittelunternehmer eine Gegenprobe nach Maßgabe des § 36 Abs. 2 und 3 LMSVG 2006 zurückgelassen
-  wurde, kommt Relevanz im Hinblick auf die Verwertbarkeit des amtlichen Gutachtens zu“. Das Modell zieht daraus keine Folge für die Verwertbarkeit (Annahme 3).
+* **VwGH Ra 2017/10/0100 (27. 3. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2017100100.L01`): »Der Frage, ob einem Lebensmittelunternehmer eine Gegenprobe nach Maßgabe des § 36 Abs. 2 und 3 LMSVG 2006 zurückgelassen
+  wurde, kommt Relevanz im Hinblick auf die Verwertbarkeit des amtlichen Gutachtens zu«. Das Modell zieht daraus keine Folge für die Verwertbarkeit (Annahme 3).
 
 ## Befunde
 

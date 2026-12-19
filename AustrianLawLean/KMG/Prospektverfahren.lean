@@ -39,9 +39,9 @@ Anlage A und Anlage D in der Fassung des Bundesgesetzes BGBl. I Nr. 27/2026 tret
 
 Abgefragt: `ris.py judikatur "KMG §11" --gericht Justiz --text` (13 Treffer, die ersten zehn Rechtssätze gelesen; `"KMG §22"` und `"KMG 2019 §22"` ergaben keinen Treffer). Die Rechtssätze stehen zu § 11 KMG, der Vorgängerbestimmung der Prospekthaftung (KMG 1991); ihre
 Anwendung auf § 22 KMG 2019 ist **Analogie**, das Modell rechnet aus ihnen nichts.
-* **OGH RS0108625 (6 Ob 2100/96h, ECLI:AT:OGH0002:1997:RS0108625):** „Voraussetzung für eine Prospekthaftung ist schon angesichts ihres schadenersatzrechtlichen Charakters, dass der in Anspruch Genommene die Unrichtigkeit der Prospektangaben kennt oder kennen musste.“
-* **OGH RS0108626 (ECLI:AT:OGH0002:1997:RS0108626):** „Die Ursächlichkeit ist gegeben, wenn sich der Anleger im Vertrauen auf den ihm bekannten Prospekt zum Kauf entschlossen hat“.
-* **OGH RS0108627 (ECLI:AT:OGH0002:1997:RS0108627):** „In der Frage des Kausalitätszusammenhanges zwischen mangelhaften Prospektangaben und dem Anlageentschluss eines Anlegers ist ein Anscheinsbeweis nicht zulässig.“
+* **OGH RS0108625 (6 Ob 2100/96h, ECLI:AT:OGH0002:1997:RS0108625):** »Voraussetzung für eine Prospekthaftung ist schon angesichts ihres schadenersatzrechtlichen Charakters, dass der in Anspruch Genommene die Unrichtigkeit der Prospektangaben kennt oder kennen musste.«
+* **OGH RS0108626 (ECLI:AT:OGH0002:1997:RS0108626):** »Die Ursächlichkeit ist gegeben, wenn sich der Anleger im Vertrauen auf den ihm bekannten Prospekt zum Kauf entschlossen hat«.
+* **OGH RS0108627 (ECLI:AT:OGH0002:1997:RS0108627):** »In der Frage des Kausalitätszusammenhanges zwischen mangelhaften Prospektangaben und dem Anlageentschluss eines Anlegers ist ein Anscheinsbeweis nicht zulässig.«
 
 ## Befunde
 

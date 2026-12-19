@@ -45,17 +45,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "VOG §6a" --gericht Vwgh` (5. 12. 2026): 4 Treffer, alle gelesen.
-* **VwGH 2011/11/0102 (ECLI:AT:VWGH:2012:2011110102.X03):** „Hat der Geschädigte unter dem Titel einer
+* **VwGH 2011/11/0102 (ECLI:AT:VWGH:2012:2011110102.X03):** »Hat der Geschädigte unter dem Titel einer
   Abgeltung von immateriellem Schaden vom Täter bereits zumindest so viel erhalten, als ihm nach § 6a VOG
-  1972 vom Bund zu leisten wäre, scheidet eine weitere Hilfeleistung durch den Bund aus.“
-* **VwGH 2011/11/0102 (ECLI:AT:VWGH:2012:2011110102.X04):** „Bereits vom Täter erhaltene Entschädigungen
+  1972 vom Bund zu leisten wäre, scheidet eine weitere Hilfeleistung durch den Bund aus.«
+* **VwGH 2011/11/0102 (ECLI:AT:VWGH:2012:2011110102.X04):** »Bereits vom Täter erhaltene Entschädigungen
   für Schmerzengeld sind sohin auf die allfällige Entschädigung nach § 6a VOG 1972 ‚anzurechnen‘, weil das
-  VOG 1972 keinen zusätzlichen Anspruch neben dem Schadenersatzanspruch gegen den Täter schafft.“ Die
+  VOG 1972 keinen zusätzlichen Anspruch neben dem Schadenersatzanspruch gegen den Täter schafft.« Die
   Beträge, die der Rechtssatz nennt (1 000 und 5 000 Euro), stammen aus der Fassung vor BGBl. I
   Nr. 58/2013; das Modell nimmt die heutigen Beträge des § 6a.
-* **VwGH Ro 2014/11/0017 (ECLI:AT:VWGH:2015:RO2014110017.J01):** „Was eine länger als 24 Tage
+* **VwGH Ro 2014/11/0017 (ECLI:AT:VWGH:2015:RO2014110017.J01):** »Was eine länger als 24 Tage
   dauernde Gesundheitsschädigung (erster Fall des § 84 Abs. 1 StGB) betrifft, so kommt es nicht nur auf
-  die Heilungsdauer an, sondern auf den Fortbestand einer pathologischen Veränderung des Körpers“. Das
+  die Heilungsdauer an, sondern auf den Fortbestand einer pathologischen Veränderung des Körpers«. Das
   Modell nimmt `gesundheitsschaedigungTage` des StGB-Moduls als gegeben (Dauer der
   Gesundheitsschädigung, nicht der Heilung, siehe auch OGH RS0092408 in `StGB/Koerperverletzung`).
 

@@ -24,22 +24,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ÄrzteG §51" --gericht Justiz --text` (4 Treffer, alle gelesen).
-* **OGH RS0026236** (`ECLI:AT:OGH0002:1994:RS0026236`, 30 Entscheidungen von 1Ob532/94 bis 9Ob80/24s):
-  „Die Beweislastumkehr greift auch bei der Verletzung von vertraglichen Nebenpflichten Platz. Es muss
-  allerdings nach Lage der Sache der Schluss gerechtfertigt sein, dass der kausal handelnde Schädiger eine
-  Sorgfaltspflicht verletzt hat.“ Und: „Verletzt der Arzt seine Dokumentationspflicht in Bezug auf Umstände,
-  die für den Schadeneintritt erheblich sein können, greift Beweislastumkehr Platz.“ Das Modell macht daraus
+* **OGH RS0026236** (`ECLI:AT:OGH0002:1994:RS0026236`, 30 Entscheidungen von 1Ob532/94 bis 9Ob80/24s): »Die Beweislastumkehr greift auch bei der Verletzung von vertraglichen Nebenpflichten Platz. Es muss allerdings nach Lage der Sache der Schluss gerechtfertigt sein, dass der kausal handelnde Schädiger eine Sorgfaltspflicht verletzt hat.« Und: »Verletzt der Arzt seine Dokumentationspflicht in Bezug auf Umstände,
+  die für den Schadeneintritt erheblich sein können, greift Beweislastumkehr Platz.« Das Modell macht daraus
   eine Beweislastregel (`beweislast`, `umkehr_braucht_alle_drei`); die Verbindung der beiden Sätze (Schluss auf
   die Sorgfaltspflichtverletzung als zusätzliche Bedingung) ist **Lesart** des Wortlauts.
-* **OGH RS0038270** (`ECLI:AT:OGH0002:1984:RS0038270`): „Die Verpflichtung zur Führung ärztlicher Aufzeichnungen
+* **OGH RS0038270** (`ECLI:AT:OGH0002:1984:RS0038270`): »Die Verpflichtung zur Führung ärztlicher Aufzeichnungen
   ergibt sich nicht nur aus Vorschriften des öffentlichen Rechts bzw Standesrechts, sondern ist auch
-  Bestandteil des zwischen dem Patienten und dem Arzt abgeschlossenen Behandlungsvertrages.“
-* **OGH RS0119345** (`ECLI:AT:OGH0002:2004:RS0119345`): „Die Dokumentationspflicht trifft jeden Arzt und
-  nicht nur die in Spitälern tätigen Ärzte.“
-* **OGH RS0108525** (`ECLI:AT:OGH0002:1997:RS0108525`): „Zweck der ärztlichen Dokumentationspflicht sind
+  Bestandteil des zwischen dem Patienten und dem Arzt abgeschlossenen Behandlungsvertrages.«
+* **OGH RS0119345** (`ECLI:AT:OGH0002:2004:RS0119345`): »Die Dokumentationspflicht trifft jeden Arzt und
+  nicht nur die in Spitälern tätigen Ärzte.«
+* **OGH RS0108525** (`ECLI:AT:OGH0002:1997:RS0108525`): »Zweck der ärztlichen Dokumentationspflicht sind
   Therapiesicherung, Beweissicherung und Rechenschaftslegung; alle wesentlichen diagnostischen Ergebnisse und
   therapeutischen Maßnahmen müssen spätestens am Ende des einzelnen Behandlungsabschnittes aufgezeichnet
-  werden.“
+  werden.«
 
 ## Befunde
 

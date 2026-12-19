@@ -21,18 +21,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VfGH (abgefragt: `ris.py judikatur "B-VG Art7 Abs2" --gericht Vfgh`, 47 Treffer; `… "B-VG Art7 Abs4"`, 7 Treffer):
 
-* **VfGH B803/2013** (12. 3. 2014, ECLI:AT:VFGH:2014:B803.2013): „Im Hinblick auf Art7 Abs1 Satz 2 B-VG müssen besondere Gründe vorliegen, um eine
-  am Geschlecht anknüpfende gesetzliche Differenzierung nicht als Diskriminierung zu erweisen. Eine solche besondere sachliche Rechtfertigung kann
-  sich insbesondere daraus ergeben, dass die gesetzliche Regelung iSd Art7 Abs2 B-VG Maßnahmen zur Förderung … enthält. Gesetzliche Maßnahmen, die
-  eine nachgewiesene strukturelle Ungleichheit von Männern und Frauen tatsächlich ausgleichen sollen, können daher als rechtliche
-  Ungleichbehandlung gerechtfertigt sein, …“ (Auslassungen wie im Rechtssatz). Der Rechtssatz sagt „können … gerechtfertigt sein“, der Wortlaut
+* **VfGH B803/2013** (12. 3. 2014, ECLI:AT:VFGH:2014:B803.2013): »Im Hinblick auf Art7 Abs1 Satz 2 B-VG müssen besondere Gründe vorliegen, um eine am Geschlecht anknüpfende gesetzliche Differenzierung nicht als Diskriminierung zu erweisen. Eine solche besondere sachliche Rechtfertigung kann sich insbesondere daraus ergeben, dass die gesetzliche Regelung iSd Art7 Abs2 B-VG Maßnahmen zur Förderung … enthält. Gesetzliche Maßnahmen, die eine nachgewiesene strukturelle Ungleichheit von Männern und Frauen tatsächlich ausgleichen sollen, können daher als rechtliche Ungleichbehandlung gerechtfertigt sein, …« (Auslassungen wie im Rechtssatz). Der Rechtssatz sagt »können … gerechtfertigt sein«, der Wortlaut
   „sind zulässig“ (siehe Spannung). Der Rechtssatz nennt die nachgewiesene strukturelle Ungleichheit als Fall, in dem eine besondere sachliche Rechtfertigung vorliegen
   „kann“ („insbesondere“); dass ohne diesen Nachweis nie ein Rechtfertigungsgrund nach Abs 2 vorliegt, steht dort **nicht** (Umkehrschluss, **Lesart** des Modells).
 * **VfGH B1886/99** (26. 9. 2000, ECLI:AT:VFGH:2000:B1886.1999): gibt den Wortlaut des Art 7 Abs 4 B-VG wieder (die ungeschmälerte Ausübung der
   politischen Rechte); mehr trägt der Rechtssatz für das Modell nicht.
-* **VfGH B1202/02** (10. 12. 2003, ECLI:AT:VFGH:2003:B1202.2002), sinngemäß: Einem öffentlich Bediensteten, der amtsführender Stadtrat (Mitglied einer Landesregierung) wurde, ist
-  nach der Verfassungsbestimmung des § 2 Abs 1 UnvereinbarkeitsG 1983 die Ausübung eines Berufes mit Erwerbsabsicht untersagt; seine Außerdienststellung ist daher
-  „bundesverfassungsgesetzlich geradezu geboten“, und gegen die dienstrechtlichen Konsequenzen bestehen mit Blick auf Art 7 Abs 4 B-VG keine verfassungsrechtlichen Bedenken. Das
+* **VfGH B1202/02** (10. 12. 2003, ECLI:AT:VFGH:2003:B1202.2002), sinngemäß: Einem öffentlich Bediensteten, der amtsführender Stadtrat (Mitglied einer Landesregierung) wurde, ist nach der Verfassungsbestimmung des § 2 Abs 1 UnvereinbarkeitsG 1983 die Ausübung eines Berufes mit Erwerbsabsicht untersagt; seine Außerdienststellung ist daher »bundesverfassungsgesetzlich geradezu geboten«, und gegen die dienstrechtlichen Konsequenzen bestehen mit Blick auf Art 7 Abs 4 B-VG keine verfassungsrechtlichen Bedenken. Das
   trägt die Ausnahme verfassungsrechtliche Gebotenheit in `abs4_pruefe` für diesen Fall (ein Regierungsamt mit Berufsverbot, nicht ein bloßes Mandat oder eine Kandidatur); eine weitere
   Ausnahme ist **nicht gelesen**.
 

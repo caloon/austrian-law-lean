@@ -39,26 +39,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* RS0101793 (ECLI:AT:OGH0002:1996:RS0101793, zuletzt 5 Ob 141/26k): „Die Feststellung des Bestehens
-  einer Grunddienstbarkeit (auf Grund einer actio confessoria) kann nur einheitlich von allen
-  Miteigentümern (des herrschenden Grundstücks) und gegen alle Miteigentümer (des dienenden
-  Grundstücks) gemeinsam verlangt werden.“ Und: „dies gilt auch bei einer Klage auf Feststellung des
-  Nichtbestehens einer Grunddienstbarkeit“. Im Modell: `feststellungsklageZulaessig`. Der
+* RS0101793 (ECLI:AT:OGH0002:1996:RS0101793, zuletzt 5 Ob 141/26k): »Die Feststellung des Bestehens einer Grunddienstbarkeit (auf Grund einer actio confessoria) kann nur einheitlich von allen Miteigentümern (des herrschenden Grundstücks) und gegen alle Miteigentümer (des dienenden Grundstücks) gemeinsam verlangt werden.« Und: »dies gilt auch bei einer Klage auf Feststellung des
+  Nichtbestehens einer Grunddienstbarkeit«. Im Modell: `feststellungsklageZulaessig`. Der
   Rechtssatz spricht von Grunddienstbarkeiten; die Übertragung auf Dienstbarkeiten insgesamt ist
   eine **Analogie**.
 
 Abgefragt (Review 6. 12. 2026, Norm § 523 ABGB): Für die Abwehr gilt anderes als für die Feststellung.
 
-* RS0012137 (ECLI:AT:OGH0002:1979:RS0012137, zuletzt 5 Ob 40/26g): „Die Negatorienklage kann auch vom
+* RS0012137 (ECLI:AT:OGH0002:1979:RS0012137, zuletzt 5 Ob 40/26g): »Die Negatorienklage kann auch vom
   Minderheitseigentümer (Wohnungseigentümer) nicht nur gegen einen Dritten, sondern auch gegenüber
-  anderen Miteigentümern (Wohnungseigentümern) erhoben werden.“
-* RS0013199 (zuletzt 5 Ob 40/26g): „Auch wenn keine Benützungsregelung vorliegt kann bei Störung des
+  anderen Miteigentümern (Wohnungseigentümern) erhoben werden.«
+* RS0013199 (zuletzt 5 Ob 40/26g): »Auch wenn keine Benützungsregelung vorliegt kann bei Störung des
   gemäß § 828 ABGB zustehenden Gebrauches der gestörte Miteigentümer im streitigen Verfahren sowohl
   die Beseitigung als auch die Unterlassung der widerrechtlichen Maßnahmen des anderen
-  Miteigentümers verlangen.“
-* RS0012112: Jeder Miteigentümer sei „berechtigt, eigenmächtige Eingriffe (auch eines anderen
+  Miteigentümers verlangen.«
+* RS0012112: Jeder Miteigentümer sei »berechtigt, eigenmächtige Eingriffe (auch eines anderen
   Miteigentümers) in das gemeinsame Eigentum mit der Eigentumsfreiheitsklage gegen der Störer -
-  gerichtet auf Beseitigung und Wiederherstellung des vorigen Zustandes - abzuwehren“.
+  gerichtet auf Beseitigung und Wiederherstellung des vorigen Zustandes - abzuwehren«.
 
 Im Modell: `Klageart`, `einzelneKlaegerLegitimiert`. Diese Rechtssätze handeln vom Miteigentum an
 der Sache (Eigentumsfreiheitsklage, Besitzstörung im Gemeinschaftsgebrauch); dass sie auf die

@@ -76,13 +76,13 @@ des Postlaufs werden in die Fristen nicht eingerechnet.“
 
 Abgefragt (11. 12. 2026): `ris.py judikatur "BundespräsidentenwahlG 1971 §21" --gericht Vfgh` (21 Treffer;
 das RIS führt das Gesetz unter dieser Bezeichnung, die Abfrage mit „BPräsWG 1971 §21“ ergibt 0 Treffer) und
-die Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze). Zur Mehrheit (§ 17) und zur engeren
+die Volltextsuche ‚Bundespräsidentenwahl‘ beim VfGH (16 Rechtssätze). Zur Mehrheit (§ 17) und zur engeren
 Wahl (§§ 18, 20) fand sich kein Rechtssatz. Dazu die Normsuche der VfGH-Judikatur auf der Webseite des RIS
 (11. 12. 2026, Rechtssätze und Entscheidungstexte): zu § 17 nur WI12/2016 (Anfechtungsfrist, unten), zu §§ 18
 und 20 keine Treffer; zu § 21 23 Entscheidungen, nach Datum absteigend, die jüngsten vom 14. 11. 2022 (WI11/2022,
 WI6/2022, WI9/2022).
 
-* **VfGH WI11/2022, 14. 11. 2022** (`ECLI:AT:VFGH:2022:WI11.2022`): „Die Berechnung der Frist für die
+* **VfGH WI11/2022, 14. 11. 2022** (`ECLI:AT:VFGH:2022:WI11.2022`): »Die Berechnung der Frist für die
   Einbringung einer Anfechtung der Wahl des Bundespräsidenten wird nicht im BPräsWG geregelt; das BPräsWG
   verweist in §24 Abs1 auf §123 NRWO. Nach dieser Bestimmung haben Samstage, Sonntage, gesetzliche Feiertage
   und der Karfreitag keinen Einfluss auf den Lauf sowie den Ablauf von Fristen (Abs1), zudem sind die Tage
@@ -91,39 +91,30 @@ WI6/2022, WI9/2022).
   Bundeswahlbehörde betreffend das Ergebnis der Wahl gemäß §21 Abs1 iVm §17 BPräsWG erfolgte am 17.10.2022).
   Obwohl das als Wahlanfechtung bezeichnete Anbringen bereits an diesem Tag zur Post gegeben wurde, ist die
   Frist damit nicht gewahrt, weil das Anbringen erst am Freitag, 28.10.2022, und damit verspätet beim VfGH
-  einlangte.“ Die Entscheidung wendet § 123 NRWO an; § 35 VfGG nennt sie weder im Rechtssatz noch im Volltext
+  einlangte.« Die Entscheidung wendet § 123 NRWO an; § 35 VfGG nennt sie weder im Rechtssatz noch im Volltext
   (Beschluss W I 11/2022 auf vfgh.gv.at, Rz 2 bis 6) (Rechtsprechungssatz `vfgh_wi11_2022`, Spannung unten).
 
-* **VfGH WI12/2016, 27. 7. 2016** (`ECLI:AT:VFGH:2016:WI12.2016`): „Mit Kundmachung der Bundeswahlbehörde
-  vom 01.06.2016 wurde das Ergebnis der Bundespräsidentenwahl gemäß §21 Abs1 BundespräsidentenwahlG 1971 -
-  BPräsWG verlautbart. Damit begann die einwöchige Anfechtungsfrist gemäß §21 Abs2 BPräsWG zu laufen […]; das
-  Ende der Anfechtungsfrist fiel somit […] für den ersten Wahlgang auf den 08.06.2016. Die vorliegende
-  Wahlanfechtung ist am 02.07.2016 - also verspätet - zur Post gegeben worden.“ Die Rechnung (Ende am
-  gleichen Wochentag der folgenden Woche) ist hier eine Anwendung (`vfgh_wi12_2016`); was die Entscheidung
-  über den Wortlaut hinaus sagt, steht in den ausgelassenen Stellen: „(§17 iVm §21 BPräsWG)“ und „auch unter
-  Bedachtnahme auf den Spruch des E v 01.07.2016, WI6/2016“; dass die Frist für den ersten Wahlgang mit der
+* **VfGH WI12/2016, 27. 7. 2016** (`ECLI:AT:VFGH:2016:WI12.2016`): »Mit Kundmachung der Bundeswahlbehörde vom 01.06.2016 wurde das Ergebnis der Bundespräsidentenwahl gemäß §21 Abs1 BundespräsidentenwahlG 1971 - BPräsWG verlautbart. Damit begann die einwöchige Anfechtungsfrist gemäß §21 Abs2 BPräsWG zu laufen […]; das Ende der Anfechtungsfrist fiel somit […] für den ersten Wahlgang auf den 08.06.2016. Die vorliegende Wahlanfechtung ist am 02.07.2016 - also verspätet - zur Post gegeben worden.« Die Rechnung (Ende am gleichen Wochentag der folgenden Woche) ist hier eine Anwendung (`vfgh_wi12_2016`); was die Entscheidung über den Wortlaut hinaus sagt, steht in den ausgelassenen Stellen: »(§17 iVm §21 BPräsWG)« und »auch unter
+  Bedachtnahme auf den Spruch des E v 01.07.2016, WI6/2016«; dass die Frist für den ersten Wahlgang mit der
   Verlautbarung nach dem ersten Wahlgang lief, ist nicht modelliert.
-* **VfGH WI-15/92, 10. 6. 1992** (`ECLI:AT:VFGH:1992:WI15.1992`), zur damaligen Fassung, die nur den
-  Vertreter eines „behördlich veröffentlichten Wahlvorschlags“ nannte: „§21 Abs2 BundespräsidentenwahlG 1971
+* **VfGH WI-15/92, 10. 6. 1992** (`ECLI:AT:VFGH:1992:WI15.1992`), zur damaligen Fassung, die nur den Vertreter eines „behördlich veröffentlichten Wahlvorschlags“ nannte (`JFR_10079390_92W0I015_01`): »§21 Abs2 BundespräsidentenwahlG 1971
   ist dahin zu verstehen, daß der tatsächlichen Veröffentlichung die rechtlich gebotene Publizierung
-  gleichgehalten werden muß.“ Ebenso **VfGH WI-6/04, 8. 6. 2004** (`ECLI:AT:VFGH:2004:WI6.2004`): „§21
+  gleichgehalten werden muß.« Ebenso **VfGH WI-6/04, 8. 6. 2004** (`ECLI:AT:VFGH:2004:WI6.2004`): »§21
   Abs2 BundespräsidentenwahlG 1971 ist dahin zu verstehen, dass den dem Gesetz entsprechenden
   Wahlvorschlägen jene gleichzuhalten sind, die bei rechtskonformer Durchführung des Wahlverfahrens dem
-  Gesetz entsprochen hätten.“ Und **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`): „Keine
+  Gesetz entsprochen hätten.« Und **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`) (`JFR_20160628_16W_I00005_01`): »Keine
   Legitimation der Zweit- und Drittanfechtungswerber, die die Wahl im eigenen Namen bzw als politische
   Partei des Wahlwerbers anfechten, aber keine zustellungsbevollmächtigten Vertreter eines Wahlvorschlags
-  sind“. Ebenso **VfGH WI14/2016, 9. 1. 2017** (`ECLI:AT:VFGH:2017:WI14.2016`), Rechtssatz: „Ausdrückliche
-  und abschließende Regelung über die Anfechtungslegitimation in §21 Abs2 BPräsWG“, und **VfGH WI6/2022,
-  14. 11. 2022** (`ECLI:AT:VFGH:2022:WI6.2022`), Volltext Punkt 3.1: „Die Legitimation zur Anfechtung der
+  sind«. Ebenso **VfGH WI14/2016, 9. 1. 2017** (`ECLI:AT:VFGH:2017:WI14.2016`), Rechtssatz: »Ausdrückliche
+  und abschließende Regelung über die Anfechtungslegitimation in §21 Abs2 BPräsWG«, und **VfGH WI6/2022,
+  14. 11. 2022** (`ECLI:AT:VFGH:2022:WI6.2022`), Volltext Punkt 3.1: »Die Legitimation zur Anfechtung der
   Wahl des Bundespräsidenten ist allein auf Grund dieser – gegenüber §67 Abs2 VfGG speziellen – Regelung (lex
-  specialis) des §21 Abs2 BPräsWG zu beurteilen“; der Anfechtungswerber focht „im eigenen Namen“ an (Punkt
+  specialis) des §21 Abs2 BPräsWG zu beurteilen«; der Anfechtungswerber focht „im eigenen Namen“ an (Punkt
   3.2). Eingeschränkt durch **VfGH WI9/2022, 14. 11. 2022**
-  (`ECLI:AT:VFGH:2022:WI9.2022`): „Die Anfechtungslegitimation des zustellungsbevollmächtigten Vertreters eines
+  (`ECLI:AT:VFGH:2022:WI9.2022`): »Die Anfechtungslegitimation des zustellungsbevollmächtigten Vertreters eines
   nicht veröffentlichten Wahlvorschlages betrifft lediglich die Überprüfung der Entscheidung, den
-  Wahlvorschlag nicht zuzulassen und zu veröffentlichen.“ (Rechtsprechungssatz `anfechtung_legitimation`).
-* **VfGH WI6/2016, 1. 7. 2016** (`ECLI:AT:VFGH:2016:WI6.2016`, VfSlg 20071): Aufhebung des zweiten Wahlgangs
-  2016 „zur Gänze“; „Wahlen zu einem Staatsoberhaupt fallen von vornherein nicht unter Art3 des 1. ZPEMRK.“
-  Die Prüfung, ob eine Rechtswidrigkeit auf das Ergebnis „von Einfluss sein konnte“, ist nicht modelliert. Zur
+  Wahlvorschlag nicht zuzulassen und zu veröffentlichen.« (Rechtsprechungssatz `anfechtung_legitimation`).
+* **VfGH WI6/2016, 1. 7. 2016** (`ECLI:AT:VFGH:2016:WI6.2016`, VfSlg 20071): Aufhebung des zweiten Wahlgangs 2016 „zur Gänze“; »Wahlen zu einem Staatsoberhaupt fallen von vornherein nicht unter Art3 des 1. ZPEMRK«. Die Prüfung, ob eine Rechtswidrigkeit auf das Ergebnis »von Einfluss sein konnte«, ist nicht modelliert. Zur
   Frist: „Daraus, dass es sich bei den in §21 Abs2 letzter Satz BPräsWG ausdrücklich für sinngemäß anwendbar
   erklärten §§68 Abs2, 69, 70 Abs1 und 4 VfGG um spezifische, die Anfechtung von Wahlen betreffende
   Verfahrensbestimmungen handelt, kann nicht geschlossen werden, dass die allgemeinen Bestimmungen betreffend

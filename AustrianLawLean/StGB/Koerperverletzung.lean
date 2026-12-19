@@ -110,54 +110,46 @@ Abgefragt mit `ris.py judikatur` beim OGH (Justiz): „StGB §83“ (126 Treffer
 „StGB §85“ (58), „StGB §86“ (33), „StGB §87“ (33), „StGB §88 Abs2“ (35), „StGB §88 Abs4“ (11); Rechtssätze
 im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
 
-* **OGH RS0092681** (`ECLI:AT:OGH0002:1978:RS0092681`): Die Fälle des § 88 Abs 2 sind „(teils persönliche,
-  teils sachliche) Strafausschließungsgründe (im engeren Sinn)“ (Gesetzessatz, bestätigt:
+* **OGH RS0092681** (`ECLI:AT:OGH0002:1978:RS0092681`): Die Fälle des § 88 Abs 2 sind »(teils persönliche,
+  teils sachliche) Strafausschließungsgründe (im engeren Sinn)« (Gesetzessatz, bestätigt:
   `n88Abs2Straflos`).
 * **Dauer der Gesundheitsschädigung, nicht der Heilung (OGH RS0092408,
-  `ECLI:AT:OGH0002:1987:RS0092408`):** „Als Gesundheitsschädigung ist jede nicht ganz unerhebliche
+  `ECLI:AT:OGH0002:1987:RS0092408`):** »Als Gesundheitsschädigung ist jede nicht ganz unerhebliche
   Beeinträchtigung des körperlichen oder seelischen Wohlbefindens einer Person anzusehen, wobei das
   Andauern diese Zustandes nicht mit der Heilungsdauer identisch sein muß. Sie liegt ua auch vor, so
-  lange ein Körperteil einen Gipsverband benötigt.“ Das legt „länger als vierundzwanzig Tage dauernde
+  lange ein Körperteil einen Gipsverband benötigt.« Das legt „länger als vierundzwanzig Tage dauernde
   Gesundheitsschädigung“ (§ 84 Abs 1) aus und widerspricht dem Wortlaut nicht, der keine Methode nennt
   (Präzisierung, keine Spannung). Das Feld `gesundheitsschaedigungTage` (in `StGB.Delikte` bis 6. 12. 2026
   `heilungsdauerTage`, umbenannt) zählt die Dauer des Zustands, bei Gips bis zur Abnahme
   (`gips_laenger_als_heilung`: 24 Tage sind keine, 25 Tage eine schwere Körperverletzung). Ebenso VwGH
   Ro 2014/11/0017 zum VOG (siehe `VOG/Leistungen`).
 * **„An sich schwere“ Verletzung (OGH RS0092473, `ECLI:AT:OGH0002:1961:RS0092473`, und RS0092554,
-  `ECLI:AT:OGH0002:1954:RS0092554`):** „Ob eine an sich schwere Verletzung vorliegt, ist unter
-  Berücksichtigung der Wichtigkeit des verletzten Organs, der Schwere des gesundheitlichen Nachteils, der
-  Gefährlichkeit der Verletzung und der Möglichkeit weiterer Folgen für den Verletzten, zu entscheiden.“
-  „Ob eine Verletzung schwer ist oder nicht, ist eine Rechtsfrage, die vom Richter und nicht vom
-  medizinischen Sachverständigen zu lösen ist.“ Das nennt Kriterien für den unbestimmten Begriff
+  `ECLI:AT:OGH0002:1954:RS0092554`):** (`ECLI:AT:OGH0002:1961:RS0092473`) »Ob eine an sich schwere Verletzung vorliegt, ist unter Berücksichtigung der Wichtigkeit des verletzten Organs, der Schwere des gesundheitlichen Nachteils, der Gefährlichkeit der Verletzung und der Möglichkeit weiterer Folgen für den Verletzten, zu entscheiden.« (`ECLI:AT:OGH0002:1954:RS0092554`) »Ob eine Verletzung schwer ist oder nicht, ist eine Rechtsfrage, die vom Richter und nicht vom
+  medizinischen Sachverständigen zu lösen ist.« Das nennt Kriterien für den unbestimmten Begriff
   (Präzisierung, keine Spannung); `anSichSchwer` ist deshalb ein Parameter, unabhängig von der Dauer
   (`an_sich_schwer_ohne_dauer`).
-* **„Für lange Zeit“ (§ 85; OGH RS0092616, `ECLI:AT:OGH0002:1978:RS0092616`):** „Der Begriff der langen
-  Zeit (§ 85 StGB) bedeutet einen langen Zeitraum, der sich deutlich von einer vierundzwanzig tägigen
-  Dauer einer Gesundheitsschädigung oder Berufsunfähigkeit (§ 84 Abs 1 StGB) abhebt und im Hinblick auf
-  die durchschnittliche Lebensdauer einen wesentlichen Teil des Lebens darstellt“; im entschiedenen Fall
-  kann „bei einer rund dreijährigen Berufsunfähigkeit eines zur Tatzeit vierzigjährigen Mannes“ davon „noch
-  nicht gesprochen werden“. Auch das legt einen unbestimmten Begriff aus (Präzisierung, keine Spannung).
-  `dauerfolge` ist ein Parameter (Rechtsfrage, RS0092584: „Ob Tatfolgen schwere Dauerfolgen im Sinne § 85
-  Z 1 StGB sind, ist eine Rechtsfrage.“); `drei_jahre_berufsunfaehigkeit_keine_dauerfolge`: Wird die
+* **„Für lange Zeit“ (§ 85; OGH RS0092616, `ECLI:AT:OGH0002:1978:RS0092616`):** »Der Begriff der langen Zeit (§ 85 StGB) bedeutet einen langen Zeitraum, der sich deutlich von einer vierundzwanzig tägigen Dauer einer Gesundheitsschädigung oder Berufsunfähigkeit (§ 84 Abs 1 StGB) abhebt und im Hinblick auf die durchschnittliche Lebensdauer einen wesentlichen Teil des Lebens darstellt«; im entschiedenen Fall kann »bei einer rund dreijährigen Berufsunfähigkeit eines zur Tatzeit vierzigjährigen Mannes« davon »noch
+  nicht gesprochen werden«. Auch das legt einen unbestimmten Begriff aus (Präzisierung, keine Spannung).
+  `dauerfolge` ist ein Parameter (Rechtsfrage, RS0092584: »Ob Tatfolgen schwere Dauerfolgen im Sinne § 85
+  Z 1 StGB sind, ist eine Rechtsfrage.«); `drei_jahre_berufsunfaehigkeit_keine_dauerfolge`: Wird die
   dreijährige Berufsunfähigkeit nicht als Dauerfolge gewertet, bleibt es bei § 84 Abs 1
   (Misshandlungsvorsatz, bis drei Jahre); mit `dauerfolge := true` wären es 6 Monate bis 5 Jahre (§ 85
   Abs 1).
 * **Konkurrenz der Beamtenqualifikation des § 84 Abs 2 (OGH RS0132358, `ECLI:AT:OGH0002:2018:RS0132358`,
   RS0090623, `ECLI:AT:OGH0002:1982:RS0090623`, RS0092697, `ECLI:AT:OGH0002:1975:RS0092697`):**
-  RS0132358: „Die (selbständige) Qualifikation des § 84 Abs 4 StGB und die (unselbständige)
+  RS0132358: »Die (selbständige) Qualifikation des § 84 Abs 4 StGB und die (unselbständige)
   Qualifikation des § 84 Abs 2 StGB konkurrieren echt. Es wird (wie hier bei Tat‑ und Opferidentität) ein
-  Verbrechen nach § 84 Abs 4 StGB und ein Vergehen nach §§ 83 Abs 1, 84 Abs 2 StGB begründet.“
-  RS0090623: „Die Qualifikation des § 84 Abs 2 StGB wird - anders als jene des § 84 Abs 1 StGB - durch die
-  Unterstellung der Tat unter die Bestimmung des § 86 StGB nicht verdrängt.“ RS0092697: Verletzt der Täter
-  „zunächst vorsätzlich schwer, woraus sodann dessen Tod erfolgt, so haftet er nach den §§ 83, 86 StGB und
-  nicht (auch) nach § 84 Abs 1 StGB“. Der Wortlaut sagt zum Verhältnis von Abs 2 zu den
+  Verbrechen nach § 84 Abs 4 StGB und ein Vergehen nach §§ 83 Abs 1, 84 Abs 2 StGB begründet.«
+  RS0090623: »Die Qualifikation des § 84 Abs 2 StGB wird - anders als jene des § 84 Abs 1 StGB - durch die
+  Unterstellung der Tat unter die Bestimmung des § 86 StGB nicht verdrängt.« RS0092697: Verletzt der Täter »zunächst vorsätzlich schwer, woraus sodann dessen Tod erfolgt, so haftet er nach den §§ 83, 86 StGB und
+  nicht (auch) nach § 84 Abs 1 StGB«. Der Wortlaut sagt zum Verhältnis von Abs 2 zu den
   Erfolgsqualifikationen nichts; die drei Rechtssätze ergänzen das Konkurrenzrecht und widersprechen sich
   nicht (Abs 1 wird verdrängt, Abs 2 nicht), und der Wortlaut geht nicht anders aus (keine Spannung).
   Im Modell liefert `beurteile` die Norm mit dem Strafrahmen nach dem Enderfolg; `echteKonkurrenzAbs2`
   zeigt das daneben stehende Vergehen, der Strafrahmen ändert sich nicht, weil Abs 2 (bis drei Jahre) unter
   der Hauptnorm liegt (`beamter_konkurriert_echt`).
-* **OGH RS0135350** (`ECLI:AT:OGH0002:2025:RS0135350`): „Die in § 84 Abs 1 StGB definierten Erfolge sind
-  untereinander gleichwertig.“ (Bestätigung: Dauer über 24 Tage und an sich schwere Verletzung führen im
+* **OGH RS0135350** (`ECLI:AT:OGH0002:2025:RS0135350`): »Die in § 84 Abs 1 StGB definierten Erfolge sind
+  untereinander gleichwertig.« (Bestätigung: Dauer über 24 Tage und an sich schwere Verletzung führen im
   Modell zur selben Folge, `folge`.)
 * **OGH RS0116244** (`ECLI:AT:OGH0002:2002:RS0116244`), **RS0112583**
   (`ECLI:AT:OGH0002:1999:RS0112583`), **RS0092585** (`ECLI:AT:OGH0002:1978:RS0092585`): Zu § 87 Abs 1
@@ -165,8 +157,7 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
   schwere Körperverletzung kann nur durch eine schwere Verletzung nach § 84 Abs 1 begangen werden, nicht
   nach Abs 2 oder 3; der Täter muss den schweren Erfolg bezweckt haben (Bestätigung des Wortlauts
   „(§ 84 Abs. 1) absichtlich“; `absicht_ohne_schwere_nur_versuch`).
-* **OGH RS0089559** (`ECLI:AT:OGH0002:1978:RS0089559`): Die schwere Dauerfolge muss beim Delikt nach § 87
-  „zumindest fahrlässig im Sinne des § 7 Abs 2 StGB verschuldet werden“ (Bestätigung von § 7 Abs 2; im
+* **OGH RS0089559** (`ECLI:AT:OGH0002:1978:RS0089559`): Die schwere Dauerfolge muss beim Delikt nach § 87 »zumindest fahrlässig im Sinne des § 7 Abs 2 StGB verschuldet werden« (Bestätigung von § 7 Abs 2; im
   Modell steckt das in den Parametern `dauerfolge` und `tod`: sie bedeuten „herbeigeführt und
   zurechenbar“).
 * **Verbrechen und erfolgsqualifizierte Delikte (Issue #96, teilweise: für § 85 beiläufig belegt, nicht
@@ -187,13 +178,13 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
   dritter Fall) StGB“; der OGH verwarf die Nichtigkeitsbeschwerde, ohne die Einteilung zu beanstanden (die
   Wiedergabe des Schuldspruchs ist keine eigene Aussage des OGH). Die Einordnung ist damit nicht Gegenstand
   der Entscheidung, sondern die stillschweigende Grundlage. Ein Rechtssatz, der § 17 Abs 1 auf
-  erfolgsqualifizierte Delikte anwendet, wurde nicht gefunden (RS0089253 sagt nur: „Bei den
+  erfolgsqualifizierte Delikte anwendet, wurde nicht gefunden (RS0089253 sagt nur: »Bei den
   erfolgsqualifizierten Delikten enthält die vorsätzliche Grundtat als selbständig strafbares Vorsatzdelikt
-  stets einen Verstoß gegen die gebotene Vorsicht im Hinblick auf die Vermeidung des Erfolges.“; der Schluss
+  stets einen Verstoß gegen die gebotene Vorsicht im Hinblick auf die Vermeidung des Erfolges.«; der Schluss
   auf § 17 ist Analogie). Beiläufig belegt ist auch § 84 Abs 4 und § 87 Abs 2, siehe
-  Befunde, und für § 86: OGH RS0092154: „Handelt der Täter mit (zumindest bedingtem) Tötungsvorsatz, so kommt
+  Befunde, und für § 86: OGH RS0092154: »Handelt der Täter mit (zumindest bedingtem) Tötungsvorsatz, so kommt
   ausschließlich ein vorsätzliches Tötungsdelikt, nicht aber das Verbrechen nach §§ 83, 86 StGB oder jenes
-  nach § 87 Abs 2 StGB in Betracht.“);
+  nach § 87 Abs 2 StGB in Betracht.«);
   Erläuterungen (RV 30 BlgNR XIII. GP; Bericht des Justizausschusses 959 BlgNR XIII. GP) wurden gesucht, der
   Bericht behandelt das Verbrechensmaß, nicht die Erfolgsqualifikation. Annahme des Modells
   (`vorsaetzlicheGrundtat`).

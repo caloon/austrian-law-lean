@@ -117,11 +117,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   `ABGB §782`): Vom Wert der Schenkung ist bei Berechnung des durch Schenkungen erhöhten
   Pflichtteils eine allenfalls zum Todeszeitpunkt bestandene **Überschuldung** des Nachlasses in
   Abzug zu bringen (`ueberschuldung_abzug_von_schenkung`).
-* **OGH RS0143694** (`2Ob162/25z`, 20. Jänner 2026, `ECLI:AT:OGH0002:2026:RS0143694`, Normen:
-  `ABGB §781; ABGB §788`): „Eine Hinzurechnung des einem Dritten vom Erblasser eingeräumten
+* **OGH RS0143694** (`2Ob162/25z`, 20. Jänner 2026, `ECLI:AT:OGH0002:2026:RS0143694`, Normen: `ABGB §781; ABGB §788`): »Eine Hinzurechnung des einem Dritten vom Erblasser eingeräumten
   Nutzungsrechts an einer hinzuzurechnenden (oder ohnehin in der Verlassenschaft verbliebenen)
   Liegenschaft findet im Hinblick auf den der Lebenszeit des Erblassers entsprechenden Zeitraum
-  nicht statt.“ (Hinweis zur Wortlauttreue: Der Rechtssatz spricht von einem „Dritten“; die
+  nicht statt.« (Hinweis zur Wortlauttreue: Der Rechtssatz spricht von einem „Dritten“; die
   Übertragung auf ein pflichtteilsberechtigtes Kind wie Sohn 1 in
   `fruchtgenuss_lebenszeit_nicht_hinzuzurechnen_rs0143694` ist eine naheliegende **Anwendung**.)
 * **OGH RS0133516** (`2Ob124/20d; 2Ob119/20v; 2Ob49/22b; 2Ob162/25z`, 20. Jänner 2026,

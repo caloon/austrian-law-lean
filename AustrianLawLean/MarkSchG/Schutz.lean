@@ -64,12 +64,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage `ris.py judikatur "MSchG §33a" --gericht Justiz` (27 Treffer, 10 gezeigt). Nur was im Wortlaut
 steht:
-* **RS0123518 (OGH):** „Der Beklagte muss im Verletzungsprozess nach Ablauf der Benutzungsschonfrist das
+* **RS0123518 (OGH):** »Der Beklagte muss im Verletzungsprozess nach Ablauf der Benutzungsschonfrist das
   Erlöschen der Marke wegen nicht ernsthafter Benutzung nur behaupten; dem Kläger (Markeninhaber)
   obliegt dann die Behauptung und der Beweis, dass er oder mit seiner Zustimmung ein Dritter die Marke
   ernsthaft benutzt habe. Bei Fehlen entsprechender Behauptungen oder einem non liquet auf der
   Sachverhaltsebene ist vom Vorliegen des Löschungstatbestands und damit auch vom Erlöschen des
-  Unterlassungsanspruchs auszugehen.“ Im Modell: Beweislast des Markeninhabers, `benutzung_unbewiesen`.
+  Unterlassungsanspruchs auszugehen.« Im Modell: Beweislast des Markeninhabers, `benutzung_unbewiesen`.
 
 ## Befunde
 

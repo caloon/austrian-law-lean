@@ -42,15 +42,15 @@ Abfrage: `ris.py judikatur "VStG §31" --gericht Vwgh` (1585 Treffer, die ersten
 „§ 33 AVG“ durchsucht, am 4. Dezember 2026 mit jeweils bis zu 100 Treffern erneut: in den Rechtssätzen
 keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die vier folgenden Erkenntnisse).
 * **VwGH Ra 2017/17/0456 (6. 9. 2018, Entscheidungstext; betrifft nicht § 31 VStG, sondern das Außerkrafttreten des Straferkenntnisses nach 15 Monaten, § 43 Abs 1 VwGVG, mit Hemmung von 114 Tagen nach § 86a VfGG; § 43 VwGVG ist nicht modelliert; die Fristrechnung mit § 33 Abs 2 AVG ist dieselbe):**
-  „Unter Hinzurechnung des Hemmungszeitraumes von 114 Tagen endete die Frist daher am Samstag, dem
+  »Unter Hinzurechnung des Hemmungszeitraumes von 114 Tagen endete die Frist daher am Samstag, dem
   23. April 2017. Gemäß § 33 Abs. 2 AVG ist jedoch, wenn das Ende der Frist auf einen Samstag fällt, der
   nächste Tag, der kein Samstag, Sonntag oder gesetzlicher Feiertag, Karfreitag oder 24. Dezember ist, als
-  letzter Tag der Frist anzusehen. Dies ist im vorliegenden Fall Montag, der 24. April 2017“
+  letzter Tag der Frist anzusehen. Dies ist im vorliegenden Fall Montag, der 24. April 2017«
   (ECLI:AT:VWGH:2018:RA2017170456.L00).
-* **VwGH Ra 2021/17/0092 (15. 9. 2021, Entscheidungstext):** „Die Frist für die Strafbarkeitsverjährung
+* **VwGH Ra 2021/17/0092 (15. 9. 2021, Entscheidungstext):** »Die Frist für die Strafbarkeitsverjährung
   endete somit - aufgrund des Fristablaufes am Sonntag, dem 11. April 2021, - am Montag, dem 12. April 2021
   (vgl. zur Berechnung der Fristen VwSlg. 12.570 A/1987; vgl. zur Anwendbarkeit des § 33 Abs. 2 AVG auf die
-  Verjährungsfristen des § 31 VStG VwSlg. 9758 A/1979 […])“ (ECLI:AT:VWGH:2021:RA2021170092.L00); ebenso
+  Verjährungsfristen des § 31 VStG VwSlg. 9758 A/1979 […])« (ECLI:AT:VWGH:2021:RA2021170092.L00); ebenso
   VwGH Ro 2022/02/0026 (8. 5. 2025: Fristablauf am Sonntag, Fristende am Montag).
 * **VwGH 2007/02/0271 (30. 11. 2007, Entscheidungstext, Frist des Abs 1, damals sechs Monate):** Die erste
   Verfolgungshandlung „hätte im Hinblick auf den Tattag 29. Juli 2004 somit spätestens am 31. Jänner 2005
@@ -60,11 +60,11 @@ keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die
   AVG die Frist an diesem Tag nicht endete, sondern erst am folgenden Montag, dem 30. August 1993.“
   Dass dies auch bei einem Fristende an einem Feiertag, Karfreitag oder 24. Dezember gilt, folgt aus dem
   Wortlaut des § 33 Abs 2 AVG (Anwendung, keine eigene Aussage der Erkenntnisse).
-* **VwGH Ro 2022/02/0026 (Stammrechtssatz Ra 2016/02/0150):** „Gemäß § 31 Abs. 2 VStG […] tritt
+* **VwGH Ro 2022/02/0026 (Stammrechtssatz Ra 2016/02/0150):** »Gemäß § 31 Abs. 2 VStG […] tritt
   Strafbarkeitsverjährung ein, wenn das Straferkenntnis bzw. das dieses bestätigende Erkenntnis des VwG
   erst nach Ablauf von drei Jahren, gerechnet ab dem in Abs. 1 genannten Zeitpunkt (Tatzeit), erlassen
   wird. Die Frist des § 31 Abs. 2 VStG ist nur dann gewahrt, wenn das Straferkenntnis […] innerhalb der
-  dort genannten dreijährigen Frist gegenüber dem Beschuldigten rechtswirksam erlassen wurde […]“
+  dort genannten dreijährigen Frist gegenüber dem Beschuldigten rechtswirksam erlassen wurde […]«
   (ECLI:AT:VWGH:2025:RO2022020026.J01). Als erlassen gilt die Entscheidung des Verwaltungsgerichts,
   wenn sie dem Beschuldigten rechtswirksam zugestellt oder mündlich verkündet wird. Das Modell prüft
   deshalb den Tag der rechtswirksamen Zustellung (`erlassen`) gegen das Ende der drei Jahre.
