@@ -101,15 +101,24 @@ Die verbindlichen Regeln stehen in [`AGENTS.md`](AGENTS.md), Abschnitt 3. Das Wi
 - **Offenes offen lassen:** Lässt der Wortlaut oder die Rechtsprechung eine Frage offen, ist das Ergebnis dort „offen“
   oder die Lesart eine Eingabe; nie still eine Seite im Code wählen.
 - **Fristen nur mit Kalender:** Fristenden über die Bausteine in `Grundlagen/Fristende.lean` (Feiertage, Karfreitag,
-  24. Dezember), nie von Hand.
+  24. Dezember), nie von Hand. Der Rahmen der Verschiebung (§ 126 Abs 2 ZPO, § 903 ABGB, § 33 Abs 2 AVG, Art 5 EuFrÜb)
+  ist ein Parameter. Entscheiden ihn weder Text noch Rechtsprechung, werden beide Enden gerechnet und das Ergebnis
+  ist dazwischen „offen“.
 - **Schweigen ist nicht „nein“:** Sagt der Text zu einem Fall nichts, ist das Ergebnis „offen“ bzw. `none`, nie `false`.
-  „nur … wenn“ nennt eine notwendige Bedingung, „höchstens“ eine Grenze und keinen festen Wert.
+  „nur … wenn“, „kann … nur“ und „nur dann“ nennen eine notwendige Bedingung: Fehlt sie, ist das Ergebnis „nein“
+  bzw. „ausgeschlossen“; ist sie erfüllt, ist es noch nicht „ja“. „höchstens“ nennt eine Grenze und keinen festen Wert.
+  Eine Ordnungsvorschrift ohne genannte Rechtsfolge („ist anzuschließen“, „soll“) ist kein Ausschlussgrund.
 - **Voraussetzungen vollständig:** Jede Voraussetzung des Textes ist Eingabe oder ausgewiesene Annahme, kein Parameter
   ohne Wirkung, und eine `@nicht-modelliert`-Begründung muss tragen (eine Rechenregel ist modellierbar).
+  Verweise („gilt sinngemäß“, „gemäß § …“) werden gerechnet, nicht nur zitiert. Unmögliche Eingaben (etwa mehr
+  Unterschriften als Mitglieder) fängt das Modell ab, statt still ein Ergebnis zu liefern.
 - **Zitatformen:** „…“ nur für den Wortlaut einer Norm, »…« für wörtliche Rechtsprechung (hinter RS-Nummer oder ECLI),
   ‚…‘ für alles andere (Materialien, Überschriften, eigene Wörter).
 - **Namen und Befunde halten, was bewiesen ist:** Ein Satzname, Befund oder eine Frage sagt nicht mehr als der
-  Beweis („nie“, „immer“, `_gdw` nur bei Äquivalenz); ein Zahlenbeispiel beweist keinen Allsatz.
+  Beweis („nie“, „immer“, `_gdw` nur bei Äquivalenz); ein Zahlenbeispiel beweist keinen Allsatz. Satznamen sind im
+  ganzen Projekt eindeutig. Lean-Namen in Code-Schrift im Modulkopf (etwa in „Spannungen“) müssen in der
+  API-Dokumentation eindeutig auflösbar sein: Parameter stehen in `site/code-ohne-api.txt`, mehrdeutige Namen
+  wie `nichtGeregelt` in Worten oder mit Modul. Ein Satz, der nur Einträge zählt, ist kein Rechtssatz.
 - **Ehrliche Ergebnistypen:** „nicht geregelt“ oder „nicht modelliert“ ist nie „erlaubt“.
 - **Fälle sind fiktiv**, ohne echte Personen und ohne selbst vergebene Fallnummer. Fragen beginnen mit Ja, Nein
   oder Offen.

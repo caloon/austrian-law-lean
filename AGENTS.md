@@ -175,6 +175,9 @@ prüfbar und aussagekräftig** ist:
        Verbot (keine höhere Fracht) erlaubt nicht schon das Gegenteil. Bezugsgrößen („ein Viertel seiner Mitglieder“, „je Anspruchsberechtigtem und
        Kind“, „wenn und soweit“ bei teilweiser Deckung) werden am Satzbau geprüft und sind Eingaben, nie feste Zahlen (Mitgliederzahl,
        Zahl der Kinder). Ist der Bezug nicht eindeutig, gilt die Regel zu offenen Lesarten.
+       Eine Ordnungsvorschrift ohne genannte Rechtsfolge („ist anzuschließen“, „soll“) ist kein Ausschlussgrund (ZPO § 549:
+       `reviews/2026-12-19-zpo-15-review.md`). Unmögliche Eingaben (mehr Unterschriften als Schiedsrichter, ZPO § 606:
+       `reviews/2026-12-19-zpo-16-review.md`) fängt das Modell ab, statt still ein Ergebnis zu liefern.
      * **Voraussetzungen und Rechtsfolge vollständig, keine Scheinparameter.** Jede Voraussetzung, die der Text an der Stelle nennt, ist eine
        Eingabe oder eine ausgewiesene Annahme, nie stillschweigend erfüllt (AVG § 4 Abs 1: „für diesen Fall nicht anderes bestimmt“). Das Ergebnis trägt,
        was der Text an derselben Stelle als Deckel, Mindestbetrag oder Ausnahme dazusetzt (StGB §§ 286 und 287: nicht strenger als für die Tat; BPGG § 44
@@ -245,7 +248,8 @@ prüfbar und aussagekräftig** ist:
      wenn alle Voraussetzungen geprüft sind (sonst „berechtigt zur …“ oder eine `Wertung`). Der Name eines `Bool` oder einer `Wertung` sagt, was `ja`
      bedeutet (`ohneRueckwirkung`, wenn `ja` „keine Rückwirkung“ heißt). Ein Zahlenbeispiel beweist keinen Allsatz: Eine Frage mit „immer“ oder „auch
      wenn“ braucht den Satz, sonst steht „im Modell“ oder „zum Beispiel“. Sätze, die nur eine Definition entfalten (`rfl`), sind im Docstring als
-     ausgewiesen gekennzeichnet und stehen nicht als Schlüsselsatz in der Modultabelle oder im Befund.
+     ausgewiesen gekennzeichnet und stehen nicht als Schlüsselsatz in der Modultabelle oder im Befund. Satznamen sind im ganzen Projekt eindeutig;
+     ein Satz, der nur Einträge zählt, ist kein Rechtssatz.
    * **Gruppen kleiner Vorschriften als Schema und Instanzen** (`reviews/2026-12-16-gruppen-pilot.md`, `…-gruppe-kaufkraft.md`). Jede Instanz trägt
      ihre Fundstelle (BGBl, `NOR…`). Was ein Erzeuger (`tools/gruppen_formal.py`) aus dem RIS-Text zieht, steht in einer als „erzeugt“ gekennzeichneten
      Datei; was ein Muster nicht sicher trifft, ist `none` und steht als Liste im Bericht, nie geraten. Der Wert der Sätze liegt in der Konsistenz

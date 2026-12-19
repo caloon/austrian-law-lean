@@ -114,6 +114,25 @@ Review      Prüfe fremde Arbeit unabhängig am angegebenen Commit nach
             .agents/skills/semantische-pruefung/SKILL.md. Belege jeden
             Fund an Quelle und Code. Benenne auch die Grenzen der Prüfung.
 
+Hausregeln (vollständig in CONTRIBUTING.md, Abschnitt „Inhalt“, und
+AGENTS.md, Abschnitt 3; sie gelten für jede Art von Aufgabe):
+- „…“ nur für Normtext, »…« für wörtliche Rechtsprechung hinter RS-Nummer
+  oder ECLI, ‚…‘ für alles andere. Jede zitierte RIS-Fassung steht in stand/.
+- Schweigt der Text, ist das Ergebnis „offen“ oder none, nie „nein“.
+- „nur wenn“, „kann … nur“: notwendige Bedingung. Fehlt sie, „nein“; ist sie
+  erfüllt, noch nicht „ja“. „ist anzuschließen“ ohne Rechtsfolge schließt
+  nichts aus.
+- Offene Fragen und Analogien sind Lesarten oder Eingaben ohne Vorgabe, je
+  mit einem Satz, der zeigt, wo sie auseinandergehen.
+- Fristen nur über Grundlagen/Fristende.lean. Den Rahmen der Verschiebung
+  (§ 126 ZPO, § 903 ABGB, § 33 AVG) nicht fest wählen, wenn ihn weder Text
+  noch Rechtsprechung entscheiden: beide Enden rechnen, dazwischen „offen“.
+- Verweise („sinngemäß“, „gemäß § …“) rechnen, nicht nur zitieren.
+  Unmögliche Eingaben abfangen.
+- Satznamen projektweit eindeutig, Namen sagen nicht mehr als der Beweis.
+  Lean-Namen in Code-Schrift im Modulkopf müssen in der API eindeutig sein.
+- Kein sorry, kein axiom, kein native_decide. Keine Namen von Privatpersonen.
+
 Trenne im Ergebnis Wortlaut, Lesart und Modell. Nenne Werkzeug, Modell,
 menschliche Prüfung (ja/nein) und tatsächlich ausgeführte Tests. Bei
 rechtlichen Aussagen ergänze „Inoffiziell, keine Rechtsauskunft.“
