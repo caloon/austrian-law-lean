@@ -1,3 +1,4 @@
+import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Darf ein am 29. Februar 2028 begonnenes Geschäftsjahr am 28. Februar 2029 enden?
+    **Antwort:** Genau dieser Grenztag bleibt offen. -/
+theorem steuerfrage_zeitraum1 :
+    AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨2028,2,29⟩ ⟨2029,2,28⟩ = .grenzfall := by decide +kernel
+
+/-- **Frage:** Kann ein Geschäftsjahr zehn Jahre umfassen?
+    **Antwort:** Das überschreitet die modellierte Höchstdauer auch vor dem Jahr 2000. -/
+theorem steuerfrage_zeitraum2 :
+    AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨1990,1,1⟩ ⟨1999,12,31⟩ = .zuLang := by decide +kernel
 
 end AustrianLawLean.Fragen
