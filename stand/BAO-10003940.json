@@ -146,6 +146,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
         "AustrianLawLean/FinStrG/Tatbestand.lean"
       ],
@@ -323,6 +324,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Einfuhr/Zoll.lean",
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean",

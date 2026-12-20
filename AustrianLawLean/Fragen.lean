@@ -1,3 +1,4 @@
+import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Entsteht im laufenden Modell bei null Werbeabgabe ein Zahlungstermin?
+    **Antwort:** Für den Nullfall wird kein Termin ausgegeben. -/
+theorem steuerfrage_zahlung1 :
+    AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 10 0 0 = .keinUmsatz := by decide +kernel
+
+/-- **Frage:** Wie behandelt das Modell einen Monat 13?
+    **Antwort:** Es weist die Eingabe zurück. -/
+theorem steuerfrage_zahlung2 :
+    AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 13 0 1 = .ungueltig := by decide +kernel
 
 end AustrianLawLean.Fragen
