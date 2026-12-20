@@ -791,6 +791,7 @@
 | [`EStG/Arbeitgeberleistungen.lean`](AustrianLawLean/EStG/Arbeitgeberleistungen.lean) | § 26 EStG 1988 | `lehrausbildung_nie_steuerfrei`, `tagesgeld_grenzfaelle`, `telearbeit_hoechstens_300`, `bv_kasse_beispiel` |
 | [`EStG/Bausparpraemie.lean`](AustrianLawLean/EStG/Bausparpraemie.lean) | § 108 EStG 1988 | `prozentsatz_grenzen`, `prozentsatz_monoton`, `rueckforderung_sechs_jahre`, `zwoelftel_beispiele` |
 | [`EStG/Belastung.lean`](AustrianLawLean/EStG/Belastung.lean) | §§ 34, 35 EStG, VwGH Ra 2024/13/0110, Ra 2019/15/0113 | `selbstbehalt_sprung`, `selbstbehalt_monoton`, `kind_senkt_selbstbehalt`, `abzug_antiton_einkommen`, `behinderung_ist_wahl` |
+| [`EStG/BetrieblicheMeldung.lean`](AustrianLawLean/EStG/BetrieblicheMeldung.lean) | Arbeitsplatz und Mitteilungen nach § 109a | `pauschale_obergrenze`, `lizenz_melden` |
 | [`EStG/Dienstverhaeltnis.lean`](AustrianLawLean/EStG/Dienstverhaeltnis.lean) | §§ 47, 48 EStG 1988 | `dienstverhaeltnis_beispiele`, `lohnsteuerabzug_beispiele`, `barzahlung_beispiele` |
 | [`EStG/Einkunftsarten.lean`](AustrianLawLean/EStG/Einkunftsarten.lean) | §§ 2, 15, 19, 21, 23 EStG 1988 (Einkunftsarten, Einkommen, Zufluss, Land- und Forstwirtschaft, Gewerbebetrieb) | `paragraphen_verschieden`, `ermittlung_je_einkunftsart`, `gewinn_gdw_ziffer_hoechstens_drei` |
 | [`EStG/Forschungspraemie.lean`](AustrianLawLean/EStG/Forschungspraemie.lean) | § 108c EStG 1988 | `praemie_keine_betriebseinnahme`, `auftragspraemie_hoechstens`, `forschung_antragsfrist` |

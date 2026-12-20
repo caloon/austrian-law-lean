@@ -43,6 +43,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BAO/Fristen.lean",
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean"
       ]

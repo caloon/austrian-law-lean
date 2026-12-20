@@ -1,3 +1,4 @@
+import AustrianLawLean.EStG.BetrieblicheMeldung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Kann eine geringe Lizenzgebühr ab 2026 allein wegen der Höhe von der Mitteilung ausgenommen werden?
+    **Antwort:** Nein. Die Ausnahme erfasst nur die Ziffern 1 bis 8. -/
+theorem praxis_BetrieblicheMeldung :
+    AustrianLawLean.EStG.BetrieblicheMeldung.honorar 2026 true [(.lizenz99a,1)] .lizenz99a = .melden := by decide +kernel
+
+/-- **Frage:** Gilt der bisherige Pauschalbetrag bei einem 2027 begonnenen Wirtschaftsjahr weiter?
+    **Antwort:** Der Modellzweig verweist auf die gesonderte Mobiliarprüfung. -/
+theorem praxis_BetrieblicheMeldung_grenze :
+    AustrianLawLean.EStG.BetrieblicheMeldung.wohnung 2027 12 0 false = .nurMobiliarPruefen := by decide +kernel
 
 end AustrianLawLean.Fragen

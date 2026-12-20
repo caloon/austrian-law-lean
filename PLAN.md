@@ -410,3 +410,7 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Geprüft (Methodenschicht):** AP 173 und AP 174 (`reviews/2026-12-10-ap173-ap174.md`), AP 176 mit dem Commit zu KSchG § 3 (Reihenfolge) und dem Abschnitt „Offenes Recht“ in `site/verwandte.md` (`reviews/2026-12-10-ap176.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
+
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] Arbeitsplatz und Mitteilungen nach § 109a (`AustrianLawLean/EStG/BetrieblicheMeldung.lean`). Die Fassung des § 4 vom 30. Juni 2026 (NOR40274822) ist wegen § 124b Z 495 einzubeziehen. § 1 der Verordnung im Vergleich mit NOR40274882. Bei gemischten Lizenz- und sonstigen Leistungen bleibt die Reichweite der Ausnahme offen. § 33 ist nur Bezugspunkt für den Grenzbetrag. Keine Tarifberechnung. Ab 2027 muss je Möbelaufwand die bereits erfolgte Berücksichtigung im Arbeitszimmer geprüft werden. Der Raum allein entscheidet darüber nicht.
