@@ -71,7 +71,7 @@ Keine.
 
 * **Amtsvermerk und Protokoll (`amtsvermerk_beispiele`, `protokoll_abs1_beispiele`, `protokollerstellung_beispiele`, `protokollabschluss_beispiele`):** Jeder fehlende Bestandteil erscheint als eigener Mangel; eine Rechtsfolge nennen die §§ 95 und 96 nicht.
 * **Wiedergabe und Abschrift (`aussage_abs3_beispiele`, `protokollabschrift_beispiele`):** Wörtlich nur, soweit erforderlich oder verlangt; Fragen nur soweit für das Verständnis nötig; die Abschrift gebührenfrei auf Verlangen, wenn die Person akteneinsichtsberechtigt ist und nichts entgegensteht.
-* **Aufnahmen (`tonbildaufnahme_beispiele`, `vernehmungszusammenfassung_beispiele`):** Die Aufnahme setzt ausdrückliche Information und vollständige Aufnahme voraus; der Zeuge kann ihr widersprechen, außer eine Sonderbestimmung gilt; die Zusammenfassung tritt an die Stelle des Protokolls.
+* **Aufnahmen (`tonbildaufnahme_beispiele`, `vernehmungszusammenfassung_beispiele`):** Die Aufnahme ist nach ausdrücklicher Information zulässig, sofern sie zur Gänze erfolgt (ohne Information nicht geregelt, ohne vollständige Aufnahme ausgeschlossen); der Zeuge kann ihr widersprechen, außer eine Sonderbestimmung gilt; die Zusammenfassung tritt an die Stelle des Protokolls.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Gebührenhöhen werden nicht gerechnet.
 
@@ -81,8 +81,9 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-04.md`).
 
 ## Nicht modelliert
 
+Der Verweis in § 96 Abs 5 Satz 3 auf § 271 Abs 6 ist gerechnet (für Kurzschriften und Tonaufnahmen gilt er, `paragraph271Abs6AufProtokollAnzuwenden`); den Inhalt des § 271 Abs 6 rechnet das Modul nicht, weil die Bestimmung (Protokoll der Hauptverhandlung) nicht zu diesem Paket gehört.
+
 * @nicht-modelliert p96/abs4/satz5: Durchgestrichene Stellen „sollen“ noch lesbar bleiben: eine Sollvorschrift ohne Voraussetzung, Frist oder Rechtsfolge.
-* @nicht-modelliert p96/abs5/satz3: Verweis auf § 271 Abs 6 (Protokoll der Hauptverhandlung); die Bestimmung ist im Projekt noch nicht formalisiert und gehört nicht zu diesem Paket, es gibt nichts, worauf der Verweis gerechnet werden könnte.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -211,14 +212,14 @@ inductive Aufzeichnungsform where
   deriving DecidableEq, Repr
 
 /-- § 96 Abs 2 Satz 2 und 4: Das Protokoll ist in Vollschrift abzufassen (Satz 2); es ist aber zulässig, „vorläufig“ Kurzschrift zu verwenden oder das Diktat mit einem technischen Hilfsmittel aufzunehmen (Satz 4).
-    Die Vollschrift ist stets zulässig (`besteht`); Kurzschrift und Tonaufnahme nur vorläufig, als endgültige Form sind sie `ausgeschlossen` (Satz 2 verlangt die Vollschrift).
+    Die Vollschrift ist stets zulässig (`besteht`); Kurzschrift und Tonaufnahme sind vorläufig ausdrücklich zulässig (`besteht`). Als endgültige Form nennt der Text keine Rechtsfolge: Satz 2 ist eine Ordnungsvorschrift („ist … abzufassen“), kein Ausschlussgrund; das Ergebnis ist `nichtGeregelt`, nicht `ausgeschlossen`.
     * @key p96/abs2/satz2
     * @key p96/abs2/satz4 -/
 def aufzeichnungZulaessig (f : Aufzeichnungsform) (vorlaeufig : Bool) : Ausgang :=
   match f, vorlaeufig with
   | .vollschrift, _ => .besteht
   | _, true => .besteht
-  | _, false => .ausgeschlossen
+  | _, false => .nichtGeregelt
 
 /-- Was bei der Erstellung des Protokolls nach Abs 2 Satz 3, 5 und 6 fehlt. -/
 inductive Erstellungsmangel where
@@ -229,11 +230,11 @@ inductive Erstellungsmangel where
   | tonaufnahmeNichtWiedergegeben
   deriving DecidableEq, Repr
 
-/-- Die Erstellung des Protokolls, wie sie ablief (alles Tatsachen). `vorlaeufigeForm` sagt, ob Kurzschrift oder Tonaufnahme verwendet wurde. -/
+/-- Die Erstellung des Protokolls, wie sie ablief (alles Tatsachen). `kurzschrift` sagt, ob Kurzschrift verwendet wurde, `tonaufnahme`, ob das Diktat aufgenommen wurde; beides sind vorläufige Formen (Satz 4), beide können zugleich vorliegen. -/
 structure Protokollerstellung where
   diktiert : Bool
   diktatHoerbarFuerAnwesende : Bool
-  vorlaeufigeForm : Bool
+  kurzschrift : Bool
   vorgangsweiseSogleichInVollschrift : Bool
   beschlussVerkuendet : Bool
   beschlussSogleichInVollschrift : Bool
@@ -250,25 +251,38 @@ structure Protokollerstellung where
     * @key p96/abs2/satz6 -/
 def erstellungsMaengel (e : Protokollerstellung) : List Erstellungsmangel :=
   (if e.diktiert && !e.diktatHoerbarFuerAnwesende then [.diktatNichtHoerbar] else []) ++
-  (if e.vorlaeufigeForm && !e.vorgangsweiseSogleichInVollschrift then [.vorgangsweiseNichtSogleichInVollschrift] else []) ++
+  (if (e.kurzschrift || e.tonaufnahme) && !e.vorgangsweiseSogleichInVollschrift then [.vorgangsweiseNichtSogleichInVollschrift] else []) ++
   (if e.beschlussVerkuendet && !e.beschlussSogleichInVollschrift then [.verkuendeterBeschlussNichtSogleichInVollschrift] else []) ++
-  (if e.vorlaeufigeForm && !e.unverzueglichInVollschriftUebertragen then [.nichtUnverzueglichInVollschriftUebertragen] else []) ++
+  (if (e.kurzschrift || e.tonaufnahme) && !e.unverzueglichInVollschriftUebertragen then [.nichtUnverzueglichInVollschriftUebertragen] else []) ++
   (if e.tonaufnahme && e.wiedergabeVerlangt && !e.tonaufnahmeWiedergegeben then [.tonaufnahmeNichtWiedergegeben] else [])
 
-/-- Beispiele zu Abs 2: Zulässige Ersteller und Formen; Vollschrift ohne Besonderheiten hat keinen Mangel; ein nicht hörbares Diktat, eine nicht sogleich festgehaltene Vorgangsweise oder ein nicht festgehaltener Beschluss, die nicht unverzügliche Übertragung und die nicht wiedergegebene Tonaufnahme
+/-- § 96 Abs 5 Satz 3: Auf Kurzschriften und Tonaufnahmen (Abs 2) ist „§ 271 Abs. 6 anzuwenden“: Für beide besteht die Anwendung (`besteht`); für die Vollschrift sagt der Satz nichts (`nichtGeregelt`).
+    Den Inhalt des § 271 Abs 6 rechnet das Modul nicht (Protokoll der Hauptverhandlung, nicht in diesem Paket); gerechnet wird, für welche Aufzeichnungen der Verweis gilt, wie bei § 97 Abs 2 Satz 2 (`aufZusammenfassungAnzuwenden`, Vorschrift `paragraph271Abs6`).
+    * @key p96/abs5/satz3 -/
+def paragraph271Abs6AufProtokollAnzuwenden (f : Aufzeichnungsform) : Ausgang :=
+  match f with
+  | .kurzschrift | .tonaufnahme => .besteht
+  | .vollschrift => .nichtGeregelt
+
+/-- Beispiele zu Abs 2: Zulässige Ersteller und Formen (Kurzschrift und Tonaufnahme als endgültige Form: keine Rechtsfolge im Text, `nichtGeregelt`); Vollschrift ohne Besonderheiten hat keinen Mangel; ein nicht hörbares Diktat, eine nicht sogleich festgehaltene Vorgangsweise oder ein nicht festgehaltener Beschluss, die nicht unverzügliche Übertragung (bei Kurzschrift oder bei Tonaufnahme, auch wenn nur die Tonaufnahme verwendet wurde) und die nicht wiedergegebene Tonaufnahme
     sind je ein Mangel (die Wiedergabe nur auf Verlangen). -/
 theorem protokollerstellung_beispiele :
     erstellerZulaessig .leiterDerAmtshandlung .nein = .besteht ∧ erstellerZulaessig .andereAlsSchriftfuehrer .ja = .besteht ∧
     erstellerZulaessig .andereAlsSchriftfuehrer .nein = .nichtGeregelt ∧ erstellerZulaessig .andereAlsSchriftfuehrer .offen = .offen ∧
     aufzeichnungZulaessig .vollschrift false = .besteht ∧ aufzeichnungZulaessig .kurzschrift true = .besteht ∧ aufzeichnungZulaessig .tonaufnahme true = .besteht ∧
-    aufzeichnungZulaessig .kurzschrift false = .ausgeschlossen ∧ aufzeichnungZulaessig .tonaufnahme false = .ausgeschlossen ∧
+    aufzeichnungZulaessig .kurzschrift false = .nichtGeregelt ∧ aufzeichnungZulaessig .tonaufnahme false = .nichtGeregelt ∧
+    paragraph271Abs6AufProtokollAnzuwenden .kurzschrift = .besteht ∧ paragraph271Abs6AufProtokollAnzuwenden .tonaufnahme = .besteht ∧ paragraph271Abs6AufProtokollAnzuwenden .vollschrift = .nichtGeregelt ∧
     erstellungsMaengel ⟨false, false, false, false, false, false, false, false, false, false⟩ = [] ∧
     erstellungsMaengel ⟨true, false, false, false, false, false, false, false, false, false⟩ = [.diktatNichtHoerbar] ∧
     erstellungsMaengel ⟨true, true, true, true, true, true, true, true, true, true⟩ = [] ∧
     erstellungsMaengel ⟨false, false, true, false, false, false, false, false, false, false⟩ = [.vorgangsweiseNichtSogleichInVollschrift, .nichtUnverzueglichInVollschriftUebertragen] ∧
     erstellungsMaengel ⟨false, false, false, false, true, false, false, false, false, false⟩ = [.verkuendeterBeschlussNichtSogleichInVollschrift] ∧
     erstellungsMaengel ⟨false, false, true, true, false, false, true, true, true, false⟩ = [.tonaufnahmeNichtWiedergegeben] ∧
-    erstellungsMaengel ⟨false, false, true, true, false, false, true, true, false, false⟩ = [] := by
+    erstellungsMaengel ⟨false, false, true, true, false, false, true, true, false, false⟩ = [] ∧
+    erstellungsMaengel ⟨false, false, false, false, false, false, false, true, false, false⟩ = [.vorgangsweiseNichtSogleichInVollschrift, .nichtUnverzueglichInVollschriftUebertragen] ∧
+    erstellungsMaengel ⟨false, false, false, true, false, false, true, true, false, false⟩ = [] ∧
+    erstellungsMaengel ⟨false, false, false, true, false, false, false, true, false, false⟩ = [.nichtUnverzueglichInVollschriftUebertragen] ∧
+    erstellungsMaengel ⟨false, false, true, true, false, false, false, false, false, false⟩ = [.nichtUnverzueglichInVollschriftUebertragen] := by
   decide
 
 /-- Die Wiedergabe einer Aussage im Protokoll (Abs 3): wörtlich, erzählungsweise oder noch offen. -/
@@ -423,11 +437,14 @@ inductive Sonderbestimmung where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 97 Abs 1 Satz 1: Nach ausdrücklicher Information der vernommenen Person ist es zulässig, eine Tonaufnahme oder Ton- und Bildaufnahme einer Vernehmung anzufertigen, „sofern diese zur Gänze aufgenommen wird“. Beides ist Voraussetzung: Sind die Person ausdrücklich informiert und die Vernehmung zur Gänze aufgenommen,
-    ist die Aufnahme zulässig (`besteht`); fehlt eines, ist sie es nicht (`ausgeschlossen`); ein feststehendes `nein` schlägt `offen`.
+/-- § 97 Abs 1 Satz 1: Nach ausdrücklicher Information der vernommenen Person ist es zulässig, eine Tonaufnahme oder Ton- und Bildaufnahme einer Vernehmung anzufertigen, „sofern diese zur Gänze aufgenommen wird“. Nur „zur Gänze“ ist durch „sofern“ eine Bedingung der Zulässigkeit: Wird nicht zur Gänze aufgenommen, ist die Aufnahme nach diesem Satz `ausgeschlossen`. Die Information steht ohne „nur“: Sie ist hinreichend, nicht notwendig. Sind die Person ausdrücklich informiert und die Vernehmung zur Gänze aufgenommen,
+    ist die Aufnahme zulässig (`besteht`); fehlt die Information bei vollständiger Aufnahme, sagt der Satz nichts (`nichtGeregelt`, kein Umkehrschluss); ein feststehendes `nein` bei „zur Gänze“ schlägt `offen`, ist es offen, bleibt das Ergebnis offen (die Fälle unterscheiden sich).
     * @key p97/abs1/satz1 -/
 def aufnahmeZulaessig (ausdruecklichInformiert zurGaenzeAufgenommen : Wertung) : Ausgang :=
-  vonWertungAusloesend (Wertung.und ausdruecklichInformiert zurGaenzeAufgenommen)
+  match zurGaenzeAufgenommen with
+  | .nein => .ausgeschlossen
+  | .ja => vonWertungHinreichend ausdruecklichInformiert
+  | .offen => .offen
 
 /-- § 97 Abs 1 Satz 2: Bei der Vernehmung eines Zeugen hat die Aufnahme, „unbeschadet besonderer gesetzlicher Bestimmungen“ (§§ 150, 165, 247a, 250 Abs 3), zu unterbleiben, „wenn und sobald der Zeuge der Aufnahme widerspricht“: Die Aufnahme ist dann `ausgeschlossen`.
     Widerspricht der Zeuge nicht oder wird eine andere Person vernommen, sagt der Satz nichts (`nichtGeregelt`); gilt eine Sonderbestimmung, wird der Satz nicht angewendet (`nichtGeregelt`).
@@ -435,10 +452,11 @@ def aufnahmeZulaessig (ausdruecklichInformiert zurGaenzeAufgenommen : Wertung) :
 def aufnahmeUnterbleibt (istZeuge zeugeWiderspricht : Bool) (s : Sonderbestimmung) : Ausgang :=
   if istZeuge && zeugeWiderspricht && s = .keine then .ausgeschlossen else .nichtGeregelt
 
-/-- Beispiele zu Abs 1: Die Aufnahme setzt ausdrückliche Information und vollständige Aufnahme voraus; der widersprechende Zeuge schließt sie aus, außer eine Sonderbestimmung gilt. -/
+/-- Beispiele zu Abs 1: Die Aufnahme ist bei ausdrücklicher Information und vollständiger Aufnahme zulässig, ohne Information sagt der Satz nichts, ohne vollständige Aufnahme ist sie ausgeschlossen; der widersprechende Zeuge schließt sie aus, außer eine Sonderbestimmung gilt. -/
 theorem tonbildaufnahme_beispiele :
-    aufnahmeZulaessig .ja .ja = .besteht ∧ aufnahmeZulaessig .nein .ja = .ausgeschlossen ∧ aufnahmeZulaessig .ja .nein = .ausgeschlossen ∧
-    aufnahmeZulaessig .offen .ja = .offen ∧ aufnahmeZulaessig .offen .nein = .ausgeschlossen ∧
+    aufnahmeZulaessig .ja .ja = .besteht ∧ aufnahmeZulaessig .nein .ja = .nichtGeregelt ∧ aufnahmeZulaessig .ja .nein = .ausgeschlossen ∧
+    aufnahmeZulaessig .offen .ja = .offen ∧ aufnahmeZulaessig .offen .nein = .ausgeschlossen ∧ aufnahmeZulaessig .nein .nein = .ausgeschlossen ∧
+    aufnahmeZulaessig .ja .offen = .offen ∧ aufnahmeZulaessig .nein .offen = .offen ∧
     aufnahmeUnterbleibt true true .keine = .ausgeschlossen ∧ aufnahmeUnterbleibt true true .paragraph165 = .nichtGeregelt ∧
     aufnahmeUnterbleibt true false .keine = .nichtGeregelt ∧ aufnahmeUnterbleibt false true .keine = .nichtGeregelt := by
   decide

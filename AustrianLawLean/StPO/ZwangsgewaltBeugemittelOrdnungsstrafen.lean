@@ -44,15 +44,15 @@ Keine.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚In wichtigen Fällen‘ (§ 93 Abs 4 Satz 1):** Die Wendung begrenzt die Freiheitsstrafe auf wichtige Fälle; das Modell liest sie als Begrenzung (`beugemittelInBetracht`: ohne wichtigen Fall `ausgeschlossen`), weil sie sonst keine Wirkung hätte. Ob ein Fall wichtig ist, ist eine Wertung (Eingabe).
+* **‚In wichtigen Fällen‘ (§ 93 Abs 4 Satz 1):** Die Wendung kann die Freiheitsstrafe auf wichtige Fälle begrenzen (‚nur in wichtigen Fällen‘) oder nur nennen, wann sie jedenfalls in Betracht kommt; der Text hat kein ‚nur‘, ein Rechtssatz liegt nicht vor. Das Modell führt beide Lesarten (Parameter inWichtigenFaellenBegrenzt von `beugemittelInBetracht`, Wertung): `ja` begrenzt (ohne wichtigen Fall `ausgeschlossen`), `nein` begrenzt nicht (ohne wichtigen Fall `nichtGeregelt`), `offen` bleibt `offen`, soweit es verschieden ausgeht. Ob ein Fall wichtig ist, ist eine Wertung (Eingabe).
 * **‚Sechs Wochen‘ (§ 93 Abs 4 Satz 1):** Das Höchstmaß der Freiheitsstrafe als Dauer ist 42 Tage (`freiheitsstrafeHoechstTage`); es ist keine Frist, deshalb rechnet nicht `Fristberechnung84`.
 * **Ausnahmen der Beugemittel (§ 93 Abs 2 Satz 2):** ‚Falls sie nicht selbst der Straftat verdächtig oder von der Pflicht zur Aussage gesetzlich befreit ist‘ ist eine Ausnahmeklausel und schließt die Beugemittel aus; die Tatverdachts-Ausnahme bestätigt RS0130777. Die Ersetzung (‚Ist dies nicht möglich‘) ist keine Ausnahme, sondern eine Voraussetzung: Ist sie möglich, sagt Satz 2 nichts (`nichtGeregelt`).
 * **Bezug der Ermahnung (§ 94 Satz 2):** Ob ‚trotz vorausgegangener Ermahnung und Androhung ihrer Wegweisung‘ nur das Widersetzen oder auch das aggressive oder behindernde Verhalten betrifft, sagt der Text nicht. Das Modell führt beide Lesarten als Eingabe (`ermahnungGiltFuerAlleVerhaltensweisen`, Voreinstellung offen).
-* **‚Im Übrigen‘ (§ 94 Satz 3):** Es rechnet erst nach der Wegweisung des Satzes 2; die Verweisung betrifft die Ordnungsstrafen und die Aufforderung zur Bestellung eines anderen Vertreters (`sinngemaessAnwendbar`, `ordnungsmassnahmeEntscheidung`).
+* **‚Im Übrigen‘ (§ 94 Satz 3):** Es rechnet erst nach der Wegweisung des Satzes 2: Was Satz 2 schon regelt, regelt Satz 3 nicht (Parameter betrifftWegweisungNachSatz2 von `sinngemaessAnwendbar`); die Verweisung betrifft die Ordnungsstrafen und die Aufforderung zur Bestellung eines anderen Vertreters (`sinngemaessAnwendbar`, `ordnungsmassnahmeEntscheidung`).
 
 ## Befunde
 
-* **Zwang (`zwang_abs1_beispiele`, `siegel_absperrung_beispiele`, `androhung_abs5_beispiele`):** Die Kriminalpolizei ist zu verhältnismäßigem Zwang ermächtigt, zu physischer Gewalt nur, soweit unerlässlich und unter den vorgesehenen Bedingungen und Förmlichkeiten; sie darf versiegeln und absperren, soweit und solange es erforderlich ist; die Androhung ist bei anwesender Person Pflicht, das Absehen nur bei gefährdetem Erfolg.
+* **Zwang (`zwang_abs1_beispiele`, `unverhaeltnismaessiger_zwang_nie_besteht`, `siegel_absperrung_beispiele`, `androhung_abs5_beispiele`):** Die Kriminalpolizei ist zu verhältnismäßigem Zwang ermächtigt, zu physischer Gewalt nur, soweit unerlässlich und unter den vorgesehenen Bedingungen und Förmlichkeiten; sie darf versiegeln und absperren, soweit und solange es erforderlich ist; die Androhung ist bei anwesender Person Pflicht, das Absehen nur bei gefährdetem Erfolg.
 * **Beugemittel (`beugemittel_abs2_beispiele`, `beugemittel_abs4_beispiele`):** Beugemittel gibt es nur, wenn die Ersetzung nicht möglich ist und die Person weder verdächtig noch aussagebefreit ist; Geldstrafe bis 10 000 Euro, Freiheitsstrafe bis 42 Tage nur in wichtigen Fällen und nicht bei Zeugen in Strafhaft; entscheiden muss das Gericht auf Antrag der Staatsanwaltschaft; die Haft endet mit Pflichterfüllung, Höchstmaß, weggefallenen Voraussetzungen oder fehlender Verhältnismäßigkeit.
 * **Ordnungsstrafen (`wegweisung_beispiele`, `ordnungsstrafen_beispiele`):** Der Leiter darf wegweisen; die §§ 233 Abs 3, 235 bis 236a gelten im Ermittlungsverfahren sinngemäß; über Ordnungsstrafen und Aufforderungen entscheidet das Gericht mit Beschluss.
 
@@ -64,13 +64,14 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-04.md`).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p93/abs5/satz3: Verweis auf das Waffengebrauchsgesetz 1969; dieses Gesetz ist im Projekt nicht formalisiert, sodass es nichts zu rechnen gibt, auf das verwiesen werden könnte.
+Der Verweis in § 93 Abs 5 Satz 3 auf das Waffengebrauchsgesetz 1969 ist gerechnet (für den Waffengebrauch gilt es, `waffengebrauchsgesetzGilt`); den Inhalt des Waffengebrauchsgesetzes rechnet das Modul nicht, weil es im Projekt nicht formalisiert ist.
+
 * @nicht-modelliert p94/t1/satz1: Pflicht des Leiters der Amtshandlung, für Ordnung und Anstand zu sorgen; der Text nennt weder Voraussetzung noch Frist noch Rechtsfolge. Die Befugnisse dazu (Wegweisung) stehen in Satz 2 und sind modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 93, 94 StPO, OGH RS0129837, RS0130777, RS0129836 | `zwang_abs1_beispiele`, `unverhaeltnismaessiger_zwang_nicht_ermaechtigt`, `beugemittel_abs2_beispiele`, `siegel_absperrung_beispiele`, `beugemittel_abs4_beispiele`, `androhung_abs5_beispiele`, `wegweisung_beispiele`, `ordnungsstrafen_beispiele`
+-- Modultabelle: §§ 93, 94 StPO, OGH RS0129837, RS0130777, RS0129836 | `zwang_abs1_beispiele`, `unverhaeltnismaessiger_zwang_nie_besteht`, `beugemittel_abs2_beispiele`, `siegel_absperrung_beispiele`, `beugemittel_abs4_beispiele`, `androhung_abs5_beispiele`, `wegweisung_beispiele`, `ordnungsstrafen_beispiele`
 
 namespace AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 
@@ -126,8 +127,8 @@ theorem zwang_abs1_beispiele :
     durchsuchungBeiFestnahmeanordnung true .offen = .offen ∧ durchsuchungBeiFestnahmeanordnung false .ja = .nichtGeregelt := by
   decide
 
-/-- Brücke zu § 5: Ist das Maß nach `Verfahrensgrundsaetze.verhaeltnismaessigkeit` feststehend nicht verhältnismäßig, gibt Abs 1 Satz 1 keine Ermächtigung (nie `besteht`), welche Grundlage auch vorliegt. -/
-theorem unverhaeltnismaessiger_zwang_nicht_ermaechtigt (g : Zwangsgrundlage) (a b c : Wertung) (h : verhaeltnismaessigkeit a b c = .nein) :
+/-- Brücke zu § 5: Ist das Maß nach `Verfahrensgrundsaetze.verhaeltnismaessigkeit` feststehend nicht verhältnismäßig, ergibt Abs 1 Satz 1 nie `besteht`, welche Grundlage auch vorliegt. Bewiesen ist nur `≠ .besteht`: Das Ergebnis kann `nichtGeregelt` sein (die Ermächtigung folgt nicht), `ausgeschlossen` zeigt der Satz nicht. -/
+theorem unverhaeltnismaessiger_zwang_nie_besteht (g : Zwangsgrundlage) (a b c : Wertung) (h : verhaeltnismaessigkeit a b c = .nein) :
     zwangErmaechtigt g a b c ≠ .besteht := by
   cases g <;> simp [zwangErmaechtigt, h, vonWertungHinreichend]
 
@@ -182,14 +183,22 @@ def geldstrafeHoechstCent : Nat := 1000000
 /-- Die Höchstgrenze der Freiheitsstrafe als Beugemittel (Abs 4 Satz 1): sechs Wochen, gerechnet als 42 Tage (eine Dauer, keine Frist). -/
 def freiheitsstrafeHoechstTage : Nat := 42
 
-/-- § 93 Abs 4 Satz 1: „Als Beugemittel kommt eine Geldstrafe bis zu 10 000 Euro und in wichtigen Fällen eine Freiheitsstrafe bis zu sechs Wochen in Betracht.“ Eine Geldstrafe bis einschließlich 10 000 Euro kommt in Betracht (`besteht`), eine höhere nicht (`ausgeschlossen`).
-    Eine Freiheitsstrafe kommt nur bis zu sechs Wochen und nur in wichtigen Fällen in Betracht (die Wendung ‚in wichtigen Fällen‘ begrenzt sonst nichts, siehe Wortlautfragen im Modulkopf); fehlt ein wichtiger Fall oder ist das Höchstmaß überschritten, ist sie `ausgeschlossen`.
-    Solange sich ein Zeuge in Strafhaft befindet, steht der Anordnung einer Beugehaft das Erfordernis der Effektivität (§ 5 Abs 2) entgegen (RS0129837): auch dann `ausgeschlossen`.
+/-- Wählt je nach Lesart (`ja`: erste, `nein`: zweite Sicht) das Ergebnis; ist die Lesart offen, bleibt es offen, soweit die beiden Sichten verschieden ausgehen. -/
+def nachLesart (a b : Ausgang) : Wertung → Ausgang
+  | .ja => a
+  | .nein => b
+  | .offen => if a = b then a else .offen
+
+/-- § 93 Abs 4 Satz 1: „Als Beugemittel kommt eine Geldstrafe bis zu 10 000 Euro und in wichtigen Fällen eine Freiheitsstrafe bis zu sechs Wochen in Betracht.“ Eine Geldstrafe bis einschließlich 10 000 Euro kommt in Betracht (`besteht`), eine höhere nicht (`ausgeschlossen`, „bis zu“ ist eine Grenze).
+    Eine Freiheitsstrafe kommt bis zu sechs Wochen in Betracht (eine längere ist `ausgeschlossen`); in wichtigen Fällen besteht die Möglichkeit (`besteht`). Fehlt ein wichtiger Fall, hängt es von der Lesart der Wendung ab (siehe Wortlautfragen im Modulkopf): Begrenzt sie (`inWichtigenFaellenBegrenzt` ist `ja`), ist die Freiheitsstrafe `ausgeschlossen`,
+    sonst sagt der Satz nichts (`nichtGeregelt`); ist die Lesart offen, bleibt es offen, soweit sie verschieden ausgehen. Solange sich ein Zeuge in Strafhaft befindet, steht der Anordnung einer Beugehaft das Erfordernis der Effektivität (§ 5 Abs 2) entgegen (RS0129837): auch dann `ausgeschlossen`.
     * @key p93/abs4/satz1 -/
-def beugemittelInBetracht (b : Beugemittel) (wichtigerFall : Wertung) (zeugeInStrafhaft : Bool) : Ausgang :=
+def beugemittelInBetracht (b : Beugemittel) (wichtigerFall : Wertung) (zeugeInStrafhaft : Bool) (inWichtigenFaellenBegrenzt : Wertung) : Ausgang :=
   match b with
   | .geldstrafeCent c => if c ≤ geldstrafeHoechstCent then .besteht else .ausgeschlossen
-  | .freiheitsstrafeTage t => if t > freiheitsstrafeHoechstTage || zeugeInStrafhaft then .ausgeschlossen else vonWertungAusloesend wichtigerFall
+  | .freiheitsstrafeTage t =>
+    if t > freiheitsstrafeHoechstTage || zeugeInStrafhaft then .ausgeschlossen
+    else nachLesart (vonWertungAusloesend wichtigerFall) (vonWertungHinreichend wichtigerFall) inWichtigenFaellenBegrenzt
 
 /-- § 93 Abs 4 Satz 2: Über Anwendung und Ausmaß von Beugemitteln hat „das Gericht auf Antrag der Staatsanwaltschaft“ zu entscheiden (§ 105). Entscheidet das Gericht auf Antrag der Staatsanwaltschaft, besteht die Zuständigkeit (`besteht`);
     für jede andere Stelle und ohne Antrag sagt der Satz nichts (`nichtGeregelt`, kein Umkehrschluss).
@@ -208,13 +217,16 @@ def beugehaftFortsetzbar (verbuessteTage : Nat) (pflichtErfuellt voraussetzungen
   | .nein => .nichtGeregelt
   | .offen => .offen
 
-/-- Beispiele zu Abs 4: Geldstrafe bis 10 000 Euro (1 000 000 Cent) ja, ein Cent mehr nein; Freiheitsstrafe bis 42 Tage nur im wichtigen Fall, 43 Tage nie, nie bei einem Zeugen in Strafhaft (RS0129837); nur das Gericht auf Antrag der Staatsanwaltschaft entscheidet;
+/-- Beispiele zu Abs 4: Geldstrafe bis 10 000 Euro (1 000 000 Cent) ja, ein Cent mehr nein; Freiheitsstrafe bis 42 Tage im wichtigen Fall, ohne wichtigen Fall ausgeschlossen (Lesart ‚begrenzt‘), nicht geregelt (Lesart ‚begrenzt nicht‘) oder offen; 43 Tage nie, nie bei einem Zeugen in Strafhaft (RS0129837); nur das Gericht auf Antrag der Staatsanwaltschaft entscheidet;
     die Fortsetzung der Beugehaft endet beim Höchstmaß, bei Pflichterfüllung, bei weggefallenen Voraussetzungen oder fehlender Verhältnismäßigkeit (RS0129836). -/
 theorem beugemittel_abs4_beispiele :
-    beugemittelInBetracht (.geldstrafeCent 1000000) .nein false = .besteht ∧ beugemittelInBetracht (.geldstrafeCent 1000001) .ja false = .ausgeschlossen ∧
-    beugemittelInBetracht (.freiheitsstrafeTage 42) .ja false = .besteht ∧ beugemittelInBetracht (.freiheitsstrafeTage 43) .ja false = .ausgeschlossen ∧
-    beugemittelInBetracht (.freiheitsstrafeTage 14) .nein false = .ausgeschlossen ∧ beugemittelInBetracht (.freiheitsstrafeTage 14) .offen false = .offen ∧
-    beugemittelInBetracht (.freiheitsstrafeTage 14) .ja true = .ausgeschlossen ∧ beugemittelInBetracht (.geldstrafeCent 100) .nein true = .besteht ∧
+    beugemittelInBetracht (.geldstrafeCent 1000000) .nein false .ja = .besteht ∧ beugemittelInBetracht (.geldstrafeCent 1000001) .ja false .ja = .ausgeschlossen ∧
+    beugemittelInBetracht (.freiheitsstrafeTage 42) .ja false .ja = .besteht ∧ beugemittelInBetracht (.freiheitsstrafeTage 43) .ja false .ja = .ausgeschlossen ∧
+    beugemittelInBetracht (.freiheitsstrafeTage 42) .ja false .nein = .besteht ∧ beugemittelInBetracht (.freiheitsstrafeTage 43) .ja false .nein = .ausgeschlossen ∧
+    beugemittelInBetracht (.freiheitsstrafeTage 14) .nein false .ja = .ausgeschlossen ∧ beugemittelInBetracht (.freiheitsstrafeTage 14) .nein false .nein = .nichtGeregelt ∧
+    beugemittelInBetracht (.freiheitsstrafeTage 14) .nein false .offen = .offen ∧ beugemittelInBetracht (.freiheitsstrafeTage 14) .offen false .ja = .offen ∧
+    beugemittelInBetracht (.freiheitsstrafeTage 14) .offen false .nein = .offen ∧ beugemittelInBetracht (.freiheitsstrafeTage 14) .ja false .offen = .besteht ∧
+    beugemittelInBetracht (.freiheitsstrafeTage 14) .ja true .ja = .ausgeschlossen ∧ beugemittelInBetracht (.geldstrafeCent 100) .nein true .ja = .besteht ∧
     beugemittelEntscheidung .gericht true = .besteht ∧ beugemittelEntscheidung .gericht false = .nichtGeregelt ∧ beugemittelEntscheidung .staatsanwaltschaft true = .nichtGeregelt ∧
     beugehaftFortsetzbar 10 .nein .ja .ja = .nichtGeregelt ∧ beugehaftFortsetzbar 42 .nein .ja .ja = .ausgeschlossen ∧ beugehaftFortsetzbar 41 .nein .ja .ja = .nichtGeregelt ∧
     beugehaftFortsetzbar 10 .ja .ja .ja = .ausgeschlossen ∧ beugehaftFortsetzbar 10 .nein .nein .ja = .ausgeschlossen ∧
@@ -232,11 +244,18 @@ def androhungPflicht (betroffenePersonAnwesend : Bool) : Ausgang :=
 def absehenVonAndrohungZulaessig (betroffenePersonAnwesend : Bool) (erfolgGefaehrdet : Wertung) : Ausgang :=
   if betroffenePersonAnwesend then vonWertungNotwendig erfolgGefaehrdet else .nichtGeregelt
 
-/-- Beispiele zu Abs 5: Die Androhung ist bei anwesender Person Pflicht; das Absehen nur bei gefährdetem Erfolg. -/
+/-- § 93 Abs 5 Satz 3: Für den Waffengebrauch gelten die Bestimmungen des Waffengebrauchsgesetzes 1969: Handelt es sich um Waffengebrauch, gilt das Gesetz (`besteht`); für anderen Zwang sagt der Satz nichts (`nichtGeregelt`).
+    Den Inhalt des Waffengebrauchsgesetzes rechnet das Modul nicht (im Projekt nicht formalisiert).
+    * @key p93/abs5/satz3 -/
+def waffengebrauchsgesetzGilt (istWaffengebrauch : Bool) : Ausgang :=
+  if istWaffengebrauch then .besteht else .nichtGeregelt
+
+/-- Beispiele zu Abs 5: Die Androhung ist bei anwesender Person Pflicht; das Absehen nur bei gefährdetem Erfolg; beim Waffengebrauch gilt das Waffengebrauchsgesetz. -/
 theorem androhung_abs5_beispiele :
     androhungPflicht true = .besteht ∧ androhungPflicht false = .nichtGeregelt ∧
     absehenVonAndrohungZulaessig true .nein = .ausgeschlossen ∧ absehenVonAndrohungZulaessig true .ja = .nichtGeregelt ∧
-    absehenVonAndrohungZulaessig true .offen = .offen ∧ absehenVonAndrohungZulaessig false .nein = .nichtGeregelt := by
+    absehenVonAndrohungZulaessig true .offen = .offen ∧ absehenVonAndrohungZulaessig false .nein = .nichtGeregelt ∧
+    waffengebrauchsgesetzGilt true = .besteht ∧ waffengebrauchsgesetzGilt false = .nichtGeregelt := by
   decide
 
 /-! ## § 94: Ordnungsstrafen -/
@@ -273,11 +292,12 @@ inductive Ordnungsvorschrift where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 94 Satz 3: „Im Übrigen“ (soweit Satz 2 nicht schon die Wegweisung regelt) sind die §§ 233 Abs 3 und 235 bis 236a „im Ermittlungsverfahren sinngemäß anzuwenden“. Im Ermittlungsverfahren besteht die sinngemäße Anwendung für die genannten Vorschriften; für andere Vorschriften
-    und für andere Verfahrensabschnitte sagt der Satz nichts (`nichtGeregelt`; im Hauptverfahren gelten diese Vorschriften unmittelbar, nicht kraft des Verweises).
+/-- § 94 Satz 3: „Im Übrigen“ sind die §§ 233 Abs 3 und 235 bis 236a „im Ermittlungsverfahren sinngemäß anzuwenden“. „Im Übrigen“ heißt: erst nach Satz 2; was Satz 2 schon regelt (die Wegweisung oder Entfernung, `betrifftWegweisungNachSatz2`), ist nicht Sache des Satzes 3 (`nichtGeregelt`).
+    Sonst besteht die sinngemäße Anwendung im Ermittlungsverfahren für die genannten Vorschriften (`besteht`); für andere Vorschriften und für andere Verfahrensabschnitte sagt der Satz nichts (`nichtGeregelt`; im Hauptverfahren gelten diese Vorschriften unmittelbar, nicht kraft des Verweises).
     * @key p94/t1/satz3 -/
-def sinngemaessAnwendbar (v : Ordnungsvorschrift) (ab : Verfahrensabschnitt) : Ausgang :=
-  match v, ab with
+def sinngemaessAnwendbar (v : Ordnungsvorschrift) (ab : Verfahrensabschnitt) (betrifftWegweisungNachSatz2 : Bool) : Ausgang :=
+  if betrifftWegweisungNachSatz2 then .nichtGeregelt
+  else match v, ab with
   | .andere, _ => .nichtGeregelt
   | _, .ermittlungsverfahren => .besteht
   | _, _ => .nichtGeregelt
@@ -290,11 +310,12 @@ def ordnungsmassnahmeEntscheidung (v : Ordnungsvorschrift) (entscheidende : Stel
   | .paragraph235 | .paragraph236Abs1 | .paragraph236Abs2 | .paragraph236a => if entscheidende = .gericht then .besteht else .nichtGeregelt
   | .paragraph233Abs3 | .andere => .nichtGeregelt
 
-/-- Beispiele zu Satz 3 und 4: Die genannten Vorschriften gelten im Ermittlungsverfahren sinngemäß, nicht im Hauptverfahren kraft des Verweises; über die Ordnungsstrafen und die Aufforderungen entscheidet das Gericht, über § 233 Abs 3 nennt Satz 4 nichts. -/
+/-- Beispiele zu Satz 3 und 4: Die genannten Vorschriften gelten im Ermittlungsverfahren sinngemäß, nicht im Hauptverfahren kraft des Verweises und nicht für das, was Satz 2 schon regelt (die Wegweisung); über die Ordnungsstrafen und die Aufforderungen entscheidet das Gericht, über § 233 Abs 3 nennt Satz 4 nichts. -/
 theorem ordnungsstrafen_beispiele :
-    sinngemaessAnwendbar .paragraph235 .ermittlungsverfahren = .besteht ∧ sinngemaessAnwendbar .paragraph233Abs3 .ermittlungsverfahren = .besteht ∧
-    sinngemaessAnwendbar .paragraph236a .ermittlungsverfahren = .besteht ∧ sinngemaessAnwendbar .paragraph235 .hauptverfahren = .nichtGeregelt ∧
-    sinngemaessAnwendbar .andere .ermittlungsverfahren = .nichtGeregelt ∧
+    sinngemaessAnwendbar .paragraph235 .ermittlungsverfahren false = .besteht ∧ sinngemaessAnwendbar .paragraph233Abs3 .ermittlungsverfahren false = .besteht ∧
+    sinngemaessAnwendbar .paragraph236a .ermittlungsverfahren false = .besteht ∧ sinngemaessAnwendbar .paragraph235 .hauptverfahren false = .nichtGeregelt ∧
+    sinngemaessAnwendbar .andere .ermittlungsverfahren false = .nichtGeregelt ∧
+    sinngemaessAnwendbar .paragraph233Abs3 .ermittlungsverfahren true = .nichtGeregelt ∧ sinngemaessAnwendbar .paragraph235 .ermittlungsverfahren true = .nichtGeregelt ∧
     ordnungsmassnahmeEntscheidung .paragraph235 .gericht = .besteht ∧ ordnungsmassnahmeEntscheidung .paragraph236Abs2 .gericht = .besteht ∧
     ordnungsmassnahmeEntscheidung .paragraph235 .staatsanwaltschaft = .nichtGeregelt ∧ ordnungsmassnahmeEntscheidung .paragraph233Abs3 .gericht = .nichtGeregelt ∧
     ordnungsmassnahmeEntscheidung .andere .gericht = .nichtGeregelt := by

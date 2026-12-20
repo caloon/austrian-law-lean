@@ -40,31 +40,28 @@ Gelesen und nicht übernommen: RS0119781 (Verfolgungsverzicht nach § 34 Abs 2 Z
 * **OGH RS0135322** (`ECLI:AT:OGH0002:2024:RS0135322`, Norm StPO § 109 Z 1 lit b): »Da Bitcoins "andere Vermögenswerte" iSd § 109 Z 1 lit b StPO (idF vor BGBl I 2024/157) darstellen, hat deren Sicherstellung und die Aufrechterhaltung der Sicherstellung durch Beschlagnahme durch Ausspruch eines Drittverbots (§ 115 Abs 4 iVm § 109 Z 1 lit b und Z 2 lit a StPO iVm § 379 Abs 3 Z 3 EO) zu erfolgen.« Das Modell rechnet Kryptowerte als Vermögenswerte (`istVermoegenswert`).
 * **OGH RS0133580** (`ECLI:AT:OGH0002:2021:RS0133580`, Norm StPO § 109 Z 1 lit b): »Schutz‑, Prüf‑ und Sorgfaltspflichten der Staatsanwaltschaft für durch Drittverbot beschlagnahmte Forderungen sind aus dem Gesetz nicht abzuleiten. §§ 109 Z 1 und 114 Abs 1 StPO beziehen sich auf die Verwahrung sichergestellter Gegenstände, § 115e StPO regelt die Verwertung (auf die in § 377 StPO beschriebene Weise) rasch verderblicher, mit erheblicher Wertminderung verbundener oder nur mit unverhältnismäßigen Kosten aufzubewahrender Gegenstände und Vermögenswerte (§ 115e StPO). Die Verwahrung und Verwaltung (§ 379 Abs 3 Z 1 EO) von Forderungen des Gegners der gefährdeten Partei ist dagegen unzulässig. Eine ‚Überweisung‘ einer durch Drittverbot beschlagnahmten Forderung auf ein ‚Konto des Oberlandesgerichts‘ durch die Staatsanwaltschaft (oder das Gericht) kommt daher nicht in Frage.« Das Modell schließt die Verwahrung und Verwaltung von durch Drittverbot beschlagnahmten Forderungen aus (`verwahrungUndVerwaltungDurchBehoerde`).
 * **OGH RS0126851** (`ECLI:AT:OGH0002:2011:RS0126851`, Norm StPO § 109 Z 1): »Die Staatsanwaltschaft leitet das Ermittlungsverfahren und ist demgemäß ab der Berichterstattung der Kriminalpolizei nach § 113 Abs 2 StPO in diesem Abschnitt des Strafprozesses ua für die Verwahrung sichergestellter Gegenstände verantwortlich. Durch die Einbringung der Anklage verliert sie diese verfahrensführende Rolle an das Gericht und wird zur bloßen Beteiligten.« Das Modell rechnet die Verantwortung für die Verwahrung nach der Phase (`verantwortlichFuerVerwahrung`).
-* **OGH RS0132239** (`ECLI:AT:OGH0002:2018:RS0132239`, Norm StPO § 109 Z 1 lit a): »Bestimmungen des 1. Abschnitts des 8. Hauptstücks der StPO sollen den Strafverfolgungsbehörden (auch) den Zugriff auf (immaterielle elektronische) Daten ermöglichen, wenn es auch für deren Existenz ihrer materiellen Verkörperung bedarf. Objekt der eigentlichen ‚Sicherstellung‘ (als Gegenstand im Sinn des § 109 Z 1 lit a StPO) ist ein – auszufolgender oder herzustellender – ‚Datenträger‘, der die verfahrensrelevanten Informationen enthält.« Das Modell folgt dem Wortlaut (siehe Spannungen).
+* **OGH RS0132239** (`ECLI:AT:OGH0002:2018:RS0132239`, Norm StPO § 109 Z 1 lit a): »Bestimmungen des 1. Abschnitts des 8. Hauptstücks der StPO sollen den Strafverfolgungsbehörden (auch) den Zugriff auf (immaterielle elektronische) Daten ermöglichen, wenn es auch für deren Existenz ihrer materiellen Verkörperung bedarf. Objekt der eigentlichen ‚Sicherstellung‘ (als Gegenstand im Sinn des § 109 Z 1 lit a StPO) ist ein – auszufolgender oder herzustellender – ‚Datenträger‘, der die verfahrensrelevanten Informationen enthält.« Das Modell folgt dem Wortlaut der geltenden Fassung; der Rechtssatz erging zu einer früheren Fassung (siehe oben, ‚Rechtssatz zu früherer Fassung‘).
 * **OLG Linz RL0000151** (`ECLI:AT:OLG0459:2015:RL0000151`, Norm StPO § 109 Z 2): »Das Gesetz geht zwar davon aus, dass einer Beschlagnahme - ausgenommen bei unbeweglichen Objekten - eine Sicherstellung vorangeht. Dennoch ist aus dem Gesetz nicht ableitbar, dass ein Antrag auf Beschlagnahme durch Drittverbot ohne vorangegangene Sicherstellung ausgeschlossen ist.« Das Modell rechnet den Antrag auf Beschlagnahme durch Drittverbot ohne vorangegangene Sicherstellung als nicht ausgeschlossen (`beschlagnahmeDurchDrittverbotBeantragbar`).
 
 ## Spannungen
 
-### Daten als Objekt der Sicherstellung: der Rechtssatz nennt den Datenträger, der Wortlaut nennt Daten ausdrücklich
-**Art:** Höchstgericht
+Keine. Der Rechtssatz RS0132239 steht nicht in Spannung zum geltenden Text, er erging zu einer früheren Fassung (siehe unten).
 
-**Wortlaut:** § 109 Z 1 lit a „die vorläufige Begründung der Verfügungsmacht über Gegenstände, Vermögenswerte und Daten“ (NOR40267173)
+**Rechtssatz zu früherer Fassung** (kein Rechtssatz zum geltenden Text):
 
-**Rechtsprechung:** OGH RS0132239 (`ECLI:AT:OGH0002:2018:RS0132239`), 2018: »Bestimmungen des 1. Abschnitts des 8. Hauptstücks der StPO sollen den Strafverfolgungsbehörden (auch) den Zugriff auf (immaterielle elektronische) Daten ermöglichen, wenn es auch für deren Existenz ihrer materiellen Verkörperung bedarf. Objekt der eigentlichen ‚Sicherstellung‘ (als Gegenstand im Sinn des § 109 Z 1 lit a StPO) ist ein – auszufolgender oder herzustellender – ‚Datenträger‘, der die verfahrensrelevanten Informationen enthält.« Der Rechtssatz stammt aus dem Jahr 2018; der Wortlaut nennt Daten neben Gegenständen und Vermögenswerten.
-
-**Modell:** Das Modell folgt dem Wortlaut: Die vorläufige Begründung der Verfügungsmacht über Daten ist Sicherstellung (`istSicherstellung .verfuegungsmachtBegruenden .daten true = .besteht`); das Drittverbot und das Veräußerungsverbot erfassen Daten nach lit b nicht. `sicherstellung_beispiele` zeigt die Fälle.
+* **RS0132239 (OGH, 2018) und die Fassung von § 109 Z 1 lit a:** Der Rechtssatz (»Objekt der eigentlichen ‚Sicherstellung‘ (als Gegenstand im Sinn des § 109 Z 1 lit a StPO) ist ein – auszufolgender oder herzustellender – ‚Datenträger‘«) erging zu einer Fassung, die nur „Gegenstände“ nannte: Die Fassung vom 1. Dezember 2018 (RIS-Abfrage vom 20. Dezember 2026, § 109 mit Datum 2018-12-01) lautet in lit a „die vorläufige Begründung der Verfügungsmacht über Gegenstände“, ohne Vermögenswerte und Daten. Die geltende Fassung nennt „Gegenstände, Vermögenswerte und Daten“ ausdrücklich. Der Rechtssatz ist deshalb keine Bedingung des geltenden Textes; das Modell folgt dem Wortlaut (die vorläufige Begründung der Verfügungsmacht über Daten ist Sicherstellung: `istSicherstellung .verfuegungsmachtBegruenden .daten true = .besteht`) und rechnet die Lesart des Rechtssatzes nicht mit. Offen bleibt, mit welchem Änderungsgesetz die Fassung geändert wurde und ob der Rechtssatz zu der heutigen Gliederung noch etwas sagt (Änderungsgeschichte nicht abgefragt, Fassung von 2018 gelesen, nicht die der Entscheidung selbst). `sicherstellung_beispiele` zeigt den Fall.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Einschließlich‘ (§ 109 Z 1a):** Vermögensrechte, Kryptowerte und Urkunden, die ein Recht belegen, sind ausdrücklich Vermögenswerte; bei anderen Objekten kommt es darauf an, ob sie einen Vermögenswert darstellen; das Modell nimmt das als Eingabe (`istVermoegenswert`).
-* **‚Für einen bestimmten vergangenen oder zukünftigen Zeitraum‘ (§ 109 Z 4):** Das Modell bezieht den Zeitraum nur auf die Einsicht in Unterlagen über Art und Umfang der Geschäftsverbindung und die Geschäftsvorgänge, nicht auf die Herausgabe der Unterlagen über Identität und Verfügungsberechtigung (`istAuskunftUeberBankkonten`). Lesart.
+* **‚Für einen bestimmten vergangenen oder zukünftigen Zeitraum‘ (§ 109 Z 4):** Der Zeitraum kann sich nur auf die Einsicht in Unterlagen über Art und Umfang der Geschäftsverbindung und die Geschäftsvorgänge oder auch auf die Herausgabe der Unterlagen über Identität und Verfügungsberechtigung beziehen; der Text legt es nicht fest, ein Rechtssatz liegt nicht vor. Das Modell führt den Bezug als Eingabe (`istAuskunftUeberBankkonten`, Parameter zeitraumGiltAuchFuerIdentitaet, Wertung): `nein` bezieht ihn nur auf die Einsicht, `ja` auch auf die Herausgabe, `offen` bleibt `offen`, soweit es verschieden ausgeht. Lesart.
 * **‚Soweit‘ (§ 109 Z 2a lit b):** Daten an anderen Speicherorten gehören nur dazu, soweit von dem Datenträger aus auf sie zugegriffen werden kann (notwendige Bedingung, `istBeschlagnahmeVonDatentraegernUndDaten`).
 * **‚Und‘ (§ 109 Z 2b, Z 3):** Die Aufbereitung verlangt die technische Aufbereitung und die Einschränkung auf den Umfang der Entscheidung; die Auskunft aus dem Kontenregister die Abfrage und die Übermittlung (beides zugleich).
 * **Gesetze, die im Projekt fehlen (§ 109 Z 3):** Das Kontenregister- und Konteneinschaugesetz ist nicht im Projekt; der Verweis ist Eingabe.
 
 ## Befunde
 
-* **Sicherstellung und Beschlagnahme (`sicherstellung_beispiele`, `beschlagnahme_und_daten_beispiele`, `bruecke_sicherstellung`):** Die Sicherstellung ist vorläufig; Beschlagnahme ist stets eine gerichtliche Entscheidung; Daten werden nur zur Auswertung beschlagnahmt; die Aufbereitung beschränkt sich auf Kategorien und Zeitraum der Entscheidung.
+* **Sicherstellung und Beschlagnahme (`sicherstellung_beispiele`, `beschlagnahme_und_daten_beispiele`, `bruecke_sicherstellung`, `datenkette_nur_aus_dem_richtigen_ursprung`, `aufbereitung_liefert_ergebnis`):** Die Sicherstellung ist vorläufig; Beschlagnahme ist stets eine gerichtliche Entscheidung; Daten werden nur zur Auswertung beschlagnahmt; die Aufbereitung beschränkt sich auf Kategorien und Zeitraum der Entscheidung.
 * **Auskunft (`kontenauskunft_beispiele`):** Die Auskunft aus dem Kontenregister ist Abfrage und Übermittlung; die Bankauskunft umfasst Identität, Art und Umfang der Geschäftsverbindung und Geschäftsvorgänge für einen bestimmten Zeitraum.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben.
@@ -80,7 +77,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-04.md`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 109 StPO, OGH RS0135322, RS0133580, RS0126851, RS0132239, OLG RL0000151 | `sicherstellung_beispiele`, `beschlagnahme_und_daten_beispiele`, `kontenauskunft_beispiele`, `bruecke_sicherstellung`
+-- Modultabelle: § 109 StPO, OGH RS0135322, RS0133580, RS0126851, RS0132239, OLG RL0000151 | `sicherstellung_beispiele`, `beschlagnahme_und_daten_beispiele`, `kontenauskunft_beispiele`, `bruecke_sicherstellung`, `datenkette_nur_aus_dem_richtigen_ursprung`, `aufbereitung_liefert_ergebnis`
 namespace AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -88,14 +85,25 @@ open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.Sicherstellung (Gegenstand Kontrolle Rechtslage kontrolle)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
+/-- Wählt je nach Lesart (`ja`: erste, `nein`: zweite Sicht) das Ergebnis; ist die Lesart offen, bleibt es offen, soweit die beiden Sichten verschieden ausgehen. -/
+def nachLesart (a b : Ausgang) : Wertung → Ausgang
+  | .ja => a
+  | .nein => b
+  | .offen => if a = b then a else .offen
+
 /-! ## Z 1 und Z 1a: Sicherstellung und Vermögenswerte -/
 
-/-- Das Objekt einer Maßnahme nach § 109 Z 1: ein Gegenstand, ein (anderer) Vermögenswert oder Daten. -/
+/-- Das Objekt einer Maßnahme nach § 109 Z 1: ein Gegenstand, ein (anderer) Vermögenswert oder Daten. Der Typ ist feiner als `Sicherstellung.Gegenstand` (Sache oder Datenträger samt Daten), weil lit a Gegenstände, Vermögenswerte und Daten einzeln nennt und lit b Daten ausnimmt; `Sicherstellungsobjekt.alsGegenstand` ordnet beide zu. -/
 inductive Sicherstellungsobjekt where
   | gegenstand
   | vermoegenswert
   | daten
   deriving DecidableEq, Repr
+
+/-- Zuordnung zum Typ der Vorabkontrolle (`Sicherstellung.Gegenstand`): Gegenstände und Vermögenswerte sind die ‚Sache‘ (§ 109 Z 1 lit a), Daten der ‚Datenträger‘ samt Daten (Z 2a). -/
+def Sicherstellungsobjekt.alsGegenstand : Sicherstellungsobjekt → Gegenstand
+  | .gegenstand | .vermoegenswert => .sache
+  | .daten => .datentraeger
 
 /-- Was die Behörde mit dem Objekt tut (§ 109 Z 1): die Verfügungsmacht begründen (lit a), die Herausgabe an Dritte verbieten (Drittverbot, lit b), die Veräußerung oder Verpfändung verbieten (lit b) oder etwas anderes. -/
 inductive Sicherstellungsmassnahme where
@@ -213,25 +221,69 @@ def istBeschlagnahmeVonDatentraegernUndDaten (gerichtlicheEntscheidungAufBegruen
     | .datenAnAnderemSpeicherort => if vomDatentraegerAusZugreifbar then .besteht else .nichtGeregelt
     | .anderes => .nichtGeregelt
 
-/-- § 109 Z 2b: „Aufbereitung von Daten“ ist eine aus Beweisgründen erfolgende technische Aufbereitung, einschließlich der Wiederherstellung von Daten, „und“ deren Einschränkung auf den der gerichtlichen Entscheidung nach Z 2a in Bezug auf die Datenkategorien und den Zeitraum entsprechenden Umfang: Beides zusammen (`besteht`), sonst nichts (`nichtGeregelt`).
+/-- Der Umfang einer gerichtlichen Entscheidung nach Z 2a oder eines Datensatzes: die Datenkategorien (Kennungen) und der Zeitraum (erster und letzter Tag, Tage als Tagesnummern wie `AVG.Fristen.Tag`). Ein Zeitraum mit `vonTag` nach `bisTag` ist kein gültiger Zeitraum. -/
+structure Datenumfang where
+  kategorien : List Nat
+  vonTag : Nat
+  bisTag : Nat
+  deriving DecidableEq, Repr
+
+/-- Hält sich der Datensatz im Umfang der Entscheidung (Datenkategorien und Zeitraum)? Lesart zu „entsprechend“ (Z 2b, Z 2e): Jede Kategorie des Datensatzes steht in der Entscheidung und sein Zeitraum liegt in dem der Entscheidung; dass er alles enthält, was die Entscheidung erlaubt, verlangt der Text nicht („Einschränkung auf“).
+    Ein ungültiger Zeitraum (`vonTag` nach `bisTag`) bei Entscheidung oder Datensatz ergibt `false`. -/
+def imUmfangDerEntscheidung (entscheidung datensatz : Datenumfang) : Bool :=
+  decide (entscheidung.vonTag ≤ entscheidung.bisTag) && decide (datensatz.vonTag ≤ datensatz.bisTag) &&
+  datensatz.kategorien.all (fun k => entscheidung.kategorien.contains k) &&
+  decide (entscheidung.vonTag ≤ datensatz.vonTag) && decide (datensatz.bisTag ≤ entscheidung.bisTag)
+
+/-- § 109 Z 2b: „Aufbereitung von Daten“ ist eine aus Beweisgründen erfolgende technische Aufbereitung, einschließlich der Wiederherstellung von Daten, „und“ deren Einschränkung auf den der gerichtlichen Entscheidung nach Z 2a in Bezug auf die Datenkategorien und den Zeitraum entsprechenden Umfang:
+    Die Aufbereitung ist technisch und aus Beweisgründen erfolgt und das Aufbereitete hält sich im Umfang der Entscheidung (`imUmfangDerEntscheidung`): `besteht`, sonst nichts (`nichtGeregelt`).
     * @key p109/z2b -/
-def istAufbereitungVonDaten (ausBeweisgruendenTechnischAufbereitet aufDenUmfangDerEntscheidungEingeschraenkt : Bool) : Ausgang :=
-  if ausBeweisgruendenTechnischAufbereitet && aufDenUmfangDerEntscheidungEingeschraenkt then .besteht else .nichtGeregelt
+def istAufbereitungVonDaten (ausBeweisgruendenTechnischAufbereitet : Bool) (entscheidung aufbereitet : Datenumfang) : Ausgang :=
+  if ausBeweisgruendenTechnischAufbereitet && imUmfangDerEntscheidung entscheidung aufbereitet then .besteht else .nichtGeregelt
 
-/-- § 109 Z 2c: „Originalsicherung“ ist eine unter Verwendung forensischer Sicherungsmechanismen gewonnene Kopie des Originaldatenbestandes: beides (`besteht`), sonst nichts (`nichtGeregelt`).
+/-- Woraus ein Datenbestand als Kopie entstanden ist (Z 2c, Z 2d): aus dem Originaldatenbestand, aus der Originalsicherung, aus einer Arbeitskopie oder aus etwas anderem. -/
+inductive Datenursprung where
+  | originaldatenbestand
+  | originalsicherung
+  | arbeitskopie
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 109 Z 2c: „Originalsicherung“ ist eine unter Verwendung forensischer Sicherungsmechanismen gewonnene Kopie des „Originaldatenbestandes“: Kopie des Originaldatenbestands (nicht einer Sicherung oder Arbeitskopie) und forensisch gewonnen (`besteht`), sonst nichts (`nichtGeregelt`).
     * @key p109/z2c -/
-def istOriginalsicherung (kopieDesOriginaldatenbestands forensischGewonnen : Bool) : Ausgang :=
-  if kopieDesOriginaldatenbestands && forensischGewonnen then .besteht else .nichtGeregelt
+def istOriginalsicherung (kopieVon : Datenursprung) (forensischGewonnen : Bool) : Ausgang :=
+  if kopieVon = .originaldatenbestand && forensischGewonnen then .besteht else .nichtGeregelt
 
-/-- § 109 Z 2d: „Arbeitskopie“ ist eine Kopie der Originalsicherung, anhand derer die Aufbereitung von Daten (Z 2b) erfolgt: beides (`besteht`), sonst nichts (`nichtGeregelt`).
+/-- § 109 Z 2d: „Arbeitskopie“ ist eine Kopie der Originalsicherung, anhand derer die Aufbereitung von Daten (Z 2b) erfolgt: Kopie der Originalsicherung (nicht des Originaldatenbestands) und Aufbereitung anhand der Kopie (`besteht`), sonst nichts (`nichtGeregelt`).
     * @key p109/z2d -/
-def istArbeitskopie (kopieDerOriginalsicherung aufbereitungErfolgtAnhandDerKopie : Bool) : Ausgang :=
-  if kopieDerOriginalsicherung && aufbereitungErfolgtAnhandDerKopie then .besteht else .nichtGeregelt
+def istArbeitskopie (kopieVon : Datenursprung) (aufbereitungErfolgtAnhandDerKopie : Bool) : Ausgang :=
+  if kopieVon = .originalsicherung && aufbereitungErfolgtAnhandDerKopie then .besteht else .nichtGeregelt
 
-/-- § 109 Z 2e: „Ergebnis der Datenaufbereitung“ ist ein der gerichtlichen Entscheidung (Z 2a) in Bezug auf die Datenkategorien und den Zeitraum entsprechender Datensatz: Er entspricht der Entscheidung in beidem (`besteht`), sonst sagt die Definition nichts (`nichtGeregelt`).
+/-- § 109 Z 2e: „Ergebnis der Datenaufbereitung“ ist ein der gerichtlichen Entscheidung (Z 2a) in Bezug auf die Datenkategorien und den Zeitraum entsprechender Datensatz: Der Datensatz hält sich im Umfang der Entscheidung (`imUmfangDerEntscheidung`): `besteht`, sonst sagt die Definition nichts (`nichtGeregelt`).
     * @key p109/z2e -/
-def istErgebnisDerDatenaufbereitung (entsprichtDenDatenkategorien entsprichtDemZeitraum : Bool) : Ausgang :=
-  if entsprichtDenDatenkategorien && entsprichtDemZeitraum then .besteht else .nichtGeregelt
+def istErgebnisDerDatenaufbereitung (entscheidung datensatz : Datenumfang) : Ausgang :=
+  if imUmfangDerEntscheidung entscheidung datensatz then .besteht else .nichtGeregelt
+
+/-- Die Kette der Begriffe (Z 2c, 2d): Eine Originalsicherung entsteht nur aus dem Originaldatenbestand, eine Arbeitskopie nur aus der Originalsicherung; keine Kopie ist beides. Allsatz über Ursprung und Tatsachen. -/
+theorem datenkette_nur_aus_dem_richtigen_ursprung :
+    (∀ (u : Datenursprung) (b : Bool), istOriginalsicherung u b = .besteht → u = .originaldatenbestand) ∧
+    (∀ (u : Datenursprung) (b : Bool), istArbeitskopie u b = .besteht → u = .originalsicherung) ∧
+    (∀ (u : Datenursprung) (b c : Bool), ¬ (istOriginalsicherung u b = .besteht ∧ istArbeitskopie u c = .besteht)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro u b h
+    cases u <;> cases b <;> simp_all [istOriginalsicherung]
+  · intro u b h
+    cases u <;> cases b <;> simp_all [istArbeitskopie]
+  · intro u b c ⟨h1, h2⟩
+    cases u <;> cases b <;> cases c <;> simp_all [istOriginalsicherung, istArbeitskopie]
+
+/-- Z 2b und Z 2e hängen zusammen: Was nach Z 2b aufbereitet wurde (technisch, im Umfang der Entscheidung), ist ein Ergebnis der Datenaufbereitung im Sinn von Z 2e; dasselbe Maß (`imUmfangDerEntscheidung`). Allsatz über Entscheidung und Datensatz. -/
+theorem aufbereitung_liefert_ergebnis (entscheidung aufbereitet : Datenumfang) (technisch : Bool)
+    (h : istAufbereitungVonDaten technisch entscheidung aufbereitet = .besteht) :
+    istErgebnisDerDatenaufbereitung entscheidung aufbereitet = .besteht := by
+  unfold istAufbereitungVonDaten at h
+  unfold istErgebnisDerDatenaufbereitung
+  cases hu : imUmfangDerEntscheidung entscheidung aufbereitet <;> simp_all
 
 /-! ## Z 3 und Z 4: Auskunft aus dem Kontenregister und über Bankkonten -/
 
@@ -250,11 +302,11 @@ inductive Bankauskunftsgegenstand where
 
 /-- § 109 Z 4: „Auskunft über Bankkonten und Bankgeschäfte“ ist die Herausgabe aller Unterlagen über die Identität des Inhabers einer Geschäftsverbindung und über seine Verfügungsberechtigung, die Einsicht in Urkunden und andere Unterlagen eines Kredit- oder Finanzinstituts über Art und Umfang einer Geschäftsverbindung
     und damit im Zusammenhang stehende Geschäftsvorgänge und sonstige Geschäftsvorfälle „für einen bestimmten vergangenen oder zukünftigen Zeitraum“. Die Unterlagen über Identität und Verfügungsberechtigung gehören dazu (`besteht`); die Einsicht in Unterlagen über Art und Umfang der Geschäftsverbindung und über Geschäftsvorgänge gehört dazu,
-    wenn sie für einen bestimmten Zeitraum erfolgt (`besteht`; Lesart, siehe Spannungen), sonst sagt die Definition nichts (`nichtGeregelt`); anderes ebenso.
+    wenn sie für einen bestimmten Zeitraum erfolgt (`besteht`), sonst sagt die Definition nichts (`nichtGeregelt`); anderes ebenso. Ob der Zeitraum auch die Herausgabe der Unterlagen über Identität und Verfügungsberechtigung betrifft, ist eine Eingabe (Lesart, siehe Wortlautfragen: `zeitraumGiltAuchFuerIdentitaet`).
     * @key p109/z4 -/
-def istAuskunftUeberBankkonten (g : Bankauskunftsgegenstand) (fuerBestimmtenZeitraum : Bool) : Ausgang :=
+def istAuskunftUeberBankkonten (g : Bankauskunftsgegenstand) (fuerBestimmtenZeitraum : Bool) (zeitraumGiltAuchFuerIdentitaet : Wertung) : Ausgang :=
   match g with
-  | .unterlagenUeberIdentitaetUndVerfuegungsberechtigung => .besteht
+  | .unterlagenUeberIdentitaetUndVerfuegungsberechtigung => nachLesart (if fuerBestimmtenZeitraum then .besteht else .nichtGeregelt) .besteht zeitraumGiltAuchFuerIdentitaet
   | .einsichtInUnterlagenUeberArtUndUmfangDerGeschaeftsverbindung | .einsichtInUnterlagenUeberGeschaeftsvorgaenge => if fuerBestimmtenZeitraum then .besteht else .nichtGeregelt
   | .anderes => .nichtGeregelt
 
@@ -278,7 +330,7 @@ theorem sicherstellung_beispiele :
   decide
 
 /-- Beispiele zu Z 2 bis 2e: Eine gerichtliche Entscheidung auf Sicherstellung ist Beschlagnahme, das Verbot nur bei Eintragung im öffentlichen Buch, ohne Gericht nichts; die Beschlagnahme von Datenträgern und Daten nur zur Auswertung, bei anderen Speicherorten nur mit Zugriff;
-    die Aufbereitung, die Originalsicherung, die Arbeitskopie und das Ergebnis nur bei allen Merkmalen. -/
+    die Aufbereitung nur technisch und im Umfang der Entscheidung (Kategorien und Zeitraum), die Originalsicherung nur als forensische Kopie des Originaldatenbestands, die Arbeitskopie nur als Kopie der Originalsicherung, anhand derer aufbereitet wird, das Ergebnis nur im Umfang der Entscheidung (ein leerer Datensatz hält sich darin; ein ungültiger Zeitraum nicht). -/
 theorem beschlagnahme_und_daten_beispiele :
     istBeschlagnahme true .sicherstellungBegruendenOderFortsetzen false = .besteht ∧ istBeschlagnahme true .verbotDerVeraeusserungBelastungOderVerpfaendung true = .besteht ∧
     istBeschlagnahme true .verbotDerVeraeusserungBelastungOderVerpfaendung false = .nichtGeregelt ∧ istBeschlagnahme false .sicherstellungBegruendenOderFortsetzen false = .nichtGeregelt ∧
@@ -288,29 +340,40 @@ theorem beschlagnahme_und_daten_beispiele :
     istBeschlagnahmeVonDatentraegernUndDaten true .datenAnAnderemSpeicherort true true = .besteht ∧ istBeschlagnahmeVonDatentraegernUndDaten true .datenAnAnderemSpeicherort false true = .nichtGeregelt ∧
     istBeschlagnahmeVonDatentraegernUndDaten true .datentraegerMitDaten false false = .nichtGeregelt ∧ istBeschlagnahmeVonDatentraegernUndDaten false .datentraegerMitDaten false true = .nichtGeregelt ∧
     istBeschlagnahmeVonDatentraegernUndDaten true .anderes true true = .nichtGeregelt ∧
-    istAufbereitungVonDaten true true = .besteht ∧ istAufbereitungVonDaten true false = .nichtGeregelt ∧ istAufbereitungVonDaten false true = .nichtGeregelt ∧
-    istOriginalsicherung true true = .besteht ∧ istOriginalsicherung true false = .nichtGeregelt ∧ istOriginalsicherung false true = .nichtGeregelt ∧
-    istArbeitskopie true true = .besteht ∧ istArbeitskopie true false = .nichtGeregelt ∧ istArbeitskopie false true = .nichtGeregelt ∧
-    istErgebnisDerDatenaufbereitung true true = .besteht ∧ istErgebnisDerDatenaufbereitung true false = .nichtGeregelt ∧ istErgebnisDerDatenaufbereitung false true = .nichtGeregelt := by
+    istAufbereitungVonDaten true ⟨[1, 2], 10, 20⟩ ⟨[1], 12, 20⟩ = .besteht ∧ istAufbereitungVonDaten false ⟨[1, 2], 10, 20⟩ ⟨[1], 12, 20⟩ = .nichtGeregelt ∧
+    istAufbereitungVonDaten true ⟨[1, 2], 10, 20⟩ ⟨[1, 3], 12, 20⟩ = .nichtGeregelt ∧ istAufbereitungVonDaten true ⟨[1, 2], 10, 20⟩ ⟨[1], 9, 20⟩ = .nichtGeregelt ∧
+    istAufbereitungVonDaten true ⟨[1, 2], 10, 20⟩ ⟨[1], 12, 21⟩ = .nichtGeregelt ∧
+    istOriginalsicherung .originaldatenbestand true = .besteht ∧ istOriginalsicherung .originaldatenbestand false = .nichtGeregelt ∧ istOriginalsicherung .originalsicherung true = .nichtGeregelt ∧
+    istArbeitskopie .originalsicherung true = .besteht ∧ istArbeitskopie .originalsicherung false = .nichtGeregelt ∧ istArbeitskopie .originaldatenbestand true = .nichtGeregelt ∧
+    istErgebnisDerDatenaufbereitung ⟨[1], 10, 10⟩ ⟨[1], 10, 10⟩ = .besteht ∧ istErgebnisDerDatenaufbereitung ⟨[1], 20, 10⟩ ⟨[1], 15, 15⟩ = .nichtGeregelt ∧
+    istErgebnisDerDatenaufbereitung ⟨[1, 2], 10, 20⟩ ⟨[1, 2], 10, 20⟩ = .besteht ∧ istErgebnisDerDatenaufbereitung ⟨[1, 2], 10, 20⟩ ⟨[], 15, 15⟩ = .besteht ∧
+    istErgebnisDerDatenaufbereitung ⟨[1, 2], 10, 20⟩ ⟨[3], 12, 15⟩ = .nichtGeregelt ∧ istErgebnisDerDatenaufbereitung ⟨[1, 2], 10, 20⟩ ⟨[1], 8, 15⟩ = .nichtGeregelt ∧
+    istErgebnisDerDatenaufbereitung ⟨[1, 2], 10, 20⟩ ⟨[1], 12, 25⟩ = .nichtGeregelt ∧
+    istErgebnisDerDatenaufbereitung ⟨[1, 2], 20, 10⟩ ⟨[1], 15, 15⟩ = .nichtGeregelt ∧ istErgebnisDerDatenaufbereitung ⟨[1, 2], 10, 20⟩ ⟨[1], 16, 15⟩ = .nichtGeregelt := by
   decide
 
-/-- Beispiele zu Z 3 und Z 4: Die Abfrage und Übermittlung aus dem Kontenregister nur zusammen; die Unterlagen über Identität stets, die Einsicht in Unterlagen über Geschäftsvorgänge nur für einen bestimmten Zeitraum. -/
+/-- Beispiele zu Z 3 und Z 4: Die Abfrage und Übermittlung aus dem Kontenregister nur zusammen; die Unterlagen über Identität je nach Lesart zum Zeitraum (nur Einsicht: stets; auch Herausgabe: nur für einen bestimmten Zeitraum; offen: offen), die Einsicht in Unterlagen über Geschäftsvorgänge nur für einen bestimmten Zeitraum. -/
 theorem kontenauskunft_beispiele :
     istAuskunftAusDemKontenregister true true true = .besteht ∧ istAuskunftAusDemKontenregister true false true = .nichtGeregelt ∧
     istAuskunftAusDemKontenregister false true true = .nichtGeregelt ∧ istAuskunftAusDemKontenregister true true false = .nichtGeregelt ∧
-    istAuskunftUeberBankkonten .unterlagenUeberIdentitaetUndVerfuegungsberechtigung false = .besteht ∧
-    istAuskunftUeberBankkonten .einsichtInUnterlagenUeberGeschaeftsvorgaenge true = .besteht ∧
-    istAuskunftUeberBankkonten .einsichtInUnterlagenUeberGeschaeftsvorgaenge false = .nichtGeregelt ∧
-    istAuskunftUeberBankkonten .einsichtInUnterlagenUeberArtUndUmfangDerGeschaeftsverbindung true = .besteht ∧
-    istAuskunftUeberBankkonten .einsichtInUnterlagenUeberArtUndUmfangDerGeschaeftsverbindung false = .nichtGeregelt ∧
-    istAuskunftUeberBankkonten .anderes true = .nichtGeregelt := by
+    istAuskunftUeberBankkonten .unterlagenUeberIdentitaetUndVerfuegungsberechtigung false .nein = .besteht ∧
+    istAuskunftUeberBankkonten .unterlagenUeberIdentitaetUndVerfuegungsberechtigung false .ja = .nichtGeregelt ∧
+    istAuskunftUeberBankkonten .unterlagenUeberIdentitaetUndVerfuegungsberechtigung false .offen = .offen ∧
+    istAuskunftUeberBankkonten .unterlagenUeberIdentitaetUndVerfuegungsberechtigung true .ja = .besteht ∧
+    istAuskunftUeberBankkonten .unterlagenUeberIdentitaetUndVerfuegungsberechtigung true .offen = .besteht ∧
+    istAuskunftUeberBankkonten .einsichtInUnterlagenUeberGeschaeftsvorgaenge true .nein = .besteht ∧
+    istAuskunftUeberBankkonten .einsichtInUnterlagenUeberGeschaeftsvorgaenge false .nein = .nichtGeregelt ∧
+    istAuskunftUeberBankkonten .einsichtInUnterlagenUeberArtUndUmfangDerGeschaeftsverbindung true .nein = .besteht ∧
+    istAuskunftUeberBankkonten .einsichtInUnterlagenUeberArtUndUmfangDerGeschaeftsverbindung false .ja = .nichtGeregelt ∧
+    istAuskunftUeberBankkonten .anderes true .nein = .nichtGeregelt := by
   decide
 
 /-- Brücke zu `StPO.Sicherstellung`: Die Beschlagnahme von Datenträgern und Daten (Z 2a) ist eine gerichtliche Entscheidung; ohne sie liegt sie nicht vor (`nichtGeregelt`). Dazu passt, dass `Sicherstellung.kontrolle` für Datenträger und Daten nach der neuen Rechtslage die gerichtliche Bewilligung verlangt,
     für Gegenstände und Vermögenswerte (Z 1 lit a) nur die Anordnung der Staatsanwaltschaft. -/
 theorem bruecke_sicherstellung :
     istBeschlagnahmeVonDatentraegernUndDaten true .datentraegerMitDaten false true = .besteht ∧ istBeschlagnahmeVonDatentraegernUndDaten false .datentraegerMitDaten false true = .nichtGeregelt ∧
-    kontrolle .neu .datentraeger = .gerichtlicheBewilligung ∧ kontrolle .neu .sache = .nurStaatsanwaltschaft := by
+    kontrolle .neu .datentraeger = .gerichtlicheBewilligung ∧ kontrolle .neu .sache = .nurStaatsanwaltschaft ∧
+    kontrolle .neu Sicherstellungsobjekt.daten.alsGegenstand = .gerichtlicheBewilligung ∧ kontrolle .neu Sicherstellungsobjekt.vermoegenswert.alsGegenstand = .nurStaatsanwaltschaft := by
   decide
 
 end AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen

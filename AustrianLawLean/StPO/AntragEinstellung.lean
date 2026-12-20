@@ -53,8 +53,10 @@ Keine.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Grundsätzlich‘ (§ 108 Abs 1):** Die Ausnahme von der Höchstdauer ist die Verlängerung durch das Gericht nach Abs 5; das Modell nennt keine weitere (`fortdauerOhneVerlaengerung`).
-* **‚Höchstdauer‘ ohne Verschiebung (§ 108 Abs 1):** Ob das Ende der Höchstdauer wie eine Frist nach § 84 Abs 1 Z 5 auf einen freien Tag verschoben wird, sagt der Text nicht; das Modell verschiebt nicht, weil es eine Dauer und keine Frist zur Vornahme einer Handlung ist (`hoechstdauerEnde`).
+* **‚Grundsätzlich‘ (§ 108 Abs 1):** Das Wort lässt Ausnahmen von den zwei Jahren offen; genannt ist die Verlängerung durch das Gericht nach Abs 5, weitere nennt der Text nicht. Ob eine weitere Ausnahme vorliegt, ist eine Eingabe (Parameter weitereAusnahme, Wertung); ohne Entscheidung (`offen`) bleibt das Ergebnis offen (`fortdauerOhneVerlaengerung`). Lesart, Beispiel dort.
+* **Höchstdauer als Frist (§ 108 Abs 1, 5, 6, 7):** Der Text nennt die Höchstdauer selbst eine Frist („Die Frist nach Abs. 1“, Abs 7 Satz 1; „Fristen nach Abs. 1 und Abs. 5 erster Satz“, Satz 3; „verlängerten Frist“, Abs 6), und § 84 Abs 1 Z 5 gilt für die in diesem Gesetz normierten Fristen (Satz 1). Ob Z 5 eine Höchstdauer verschiebt, die keine Frist zur Vornahme einer Handlung ist (das Verfahren endet mit der Beendigung oder der Anklage), sagt der Text nicht. Das Modell rechnet beide Enden, das rechnerische Ende ohne und das nach Z 5 verschobene Ende, und lässt dazwischen das Ergebnis `offen` (`hoechstdauerEnde`, `verlaengertesHoechstdauerEnde`; Baustein `Grundlagen.Fristende.Ende`, Muster wie `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`). Der Kalender ist ein Parameter.
+* **Zählweise der zwei Jahre (§ 108 Abs 1):** Der Text sagt nicht, wie zwei Jahre zu zählen sind; das Modell rechnet sie wie `Grundlagen.Datum.plusJahre` (Tag mit gleicher Zahl, sonst letzter Tag des Monats). Annahme; dasselbe gilt für die Monate der Verlängerung (`Datum.plusMonate`).
+* **Satz 2 und die verlängerte Frist (§ 108 Abs 7):** Satz 2 spricht von ‚der Frist‘, gemeint ist nach Satz 1 die Frist nach Abs 1; nur Satz 3 nennt ausdrücklich ‚Abs. 1 und Abs. 5 erster Satz‘. Das Modell zählt die Zeiten nach Satz 2 (§ 112, § 112a, ausländische Erledigung) deshalb nur für die Frist nach Abs 1 (`nichteingerechneteTageAbs1`), die Zeiten nach Satz 3 für beide (`nichteingerechneteTageAbs5`). Ob Satz 2 auch auf die verlängerte Frist wirkt, sagt der Text nicht ausdrücklich.
 * **‚Innerhalb des ersten Monats‘ (§ 108 Abs 3 Satz 3):** § 84 sagt nicht, wie ein Monat zu zählen ist; das Modell rechnet ihn wie `Grundlagen.Datum.plusMonate` und verschiebt das Ende nach § 84 Abs 1 Z 5 (`imErstenMonat`). Lesart.
 * **Beginn der Vierwochenfrist (§ 108 Abs 3 Satz 2):** Das Gesetz nennt keinen Beginn; das Modell rechnet ab dem Einlangen des Antrags bei der Staatsanwaltschaft (`erledigungsfristEnde`). Lesart.
 * **‚Soweit nicht‘ (§ 108 Abs 5 Satz 1):** Geht das Gericht nach Abs 2 oder Abs 4 Satz 1 und 2 vor, entfällt der Einstellungsausspruch (`auszusprechen`: `ausgeschlossen`).
@@ -63,10 +65,10 @@ Keine.
 
 ## Befunde
 
-* **Höchstdauer (`ermittlungshoechstdauer_beispiele`):** Zwei Jahre ab Beginn, um die nicht eingerechneten Tage später; ohne Verlängerung ist die weitere Dauer ausgeschlossen; verlängert wird um bis zu 24 Monate ab dem Beschluss.
+* **Höchstdauer (`ermittlungshoechstdauer_beispiele`):** Zwei Jahre ab Beginn, um die nicht eingerechneten Tage später, mit und ohne Verschiebung nach § 84 Abs 1 Z 5 gerechnet (dazwischen offen); die Zeiten nach Abs 7 Satz 2 zählen nur für die Frist nach Abs 1; ohne Verlängerung und ohne weitere Ausnahme (‚grundsätzlich‘, Eingabe) ist die weitere Dauer ausgeschlossen; verlängert wird um bis zu 24 Monate ab dem Beschluss.
 * **Antrag (`einstellung_voraussetzungen_beispiele`, `antrag_abs3_beispiele`, `antrag_abs4_bis_6_beispiele`, `bruecke_weitere_ermittlungen`, `bruecke_aeusserungsfrist`, `bruecke_aufschiebende_wirkung`):** Die Staatsanwaltschaft stellt ein oder leitet binnen vier Wochen (im ersten Monat sechs) weiter; das Gericht weist nicht vom Beschuldigten eingebrachte Anträge zurück und entscheidet sonst in der Sache; nach der Anklage sind Anträge unzulässig oder gegenstandslos.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender` (siehe `StPO.Fristberechnung84`).
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben, auch der Antrag des Beschuldigten nach Abs 2 Satz 1. Der Kalender ist ein Parameter (`Grundlagen.Fristende.argKalender`, siehe `StPO.Fristberechnung84`). Die Zählweise der zwei Jahre und der Monate ist `Datum.plusJahre` bzw. `Datum.plusMonate`.
 
 ## Mutationstest
 
@@ -85,30 +87,33 @@ namespace AustrianLawLean.StPO.AntragEinstellung
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Fristkalender)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristkalender Ende)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.Fristberechnung84 (fristende wochenfristEnde)
 open AustrianLawLean.StPO.Beschluesse (aufschiebendeWirkung)
 open AustrianLawLean.StPO.GerichtErmittlungsverfahren (weitereErmittlungenDesGerichts)
-open AustrianLawLean.StPO.EinspruchRechtsverletzung (aeusserungsfristZulaessig)
+open AustrianLawLean.StPO.EinspruchRechtsverletzung (aeusserungsfristZulaessig stellungnahmeZuzustellen)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Abs 7: Beginn und Berechnung der Höchstdauer -/
 
-/-- Die Tage, die nach § 108 Abs 7 Satz 2 und 3 nicht in die Fristen nach Abs 1 und Abs 5 Satz 1 eingerechnet werden. Alle Zahlen sind Tage, die sich nicht überschneiden. -/
+/-- Die Tage, die nach § 108 Abs 7 Satz 2 und 3 nicht in die Fristen eingerechnet werden. Alle Zahlen sind Tage, die sich nicht überschneiden. -/
 structure Dauerabzug where
-  /-- Tage eines gerichtlichen Verfahrens nach § 112 und § 112a (Satz 2). -/
+  /-- Tage eines gerichtlichen Verfahrens nach § 112 und § 112a (Satz 2: nur die Frist nach Abs 1). -/
   gerichtsverfahrenParagraph112 : Nat
-  /-- Tage der Erledigung von Rechtshilfeersuchen oder Ermittlungsanordnungen durch ausländische Justizbehörden (Satz 2). -/
+  /-- Tage der Erledigung von Rechtshilfeersuchen oder Ermittlungsanordnungen durch ausländische Justizbehörden (Satz 2: nur die Frist nach Abs 1). -/
   auslaendischeErledigung : Nat
-  /-- Tage, in denen ein nach § 197 abgebrochenes oder nach den §§ 190 bis 192 beendetes Verfahren unterbrochen oder eingestellt war, oder ein nach § 215, § 352 Abs 1 oder § 485 Abs 1 Z 2 wiedereröffnetes Verfahren ruhte (Satz 3). -/
+  /-- Tage, in denen ein nach § 197 abgebrochenes oder nach den §§ 190 bis 192 beendetes Verfahren unterbrochen oder eingestellt war, oder ein nach § 215, § 352 Abs 1 oder § 485 Abs 1 Z 2 wiedereröffnetes Verfahren ruhte (Satz 3: die Fristen nach Abs 1 und Abs 5 Satz 1). -/
   unterbrechungOderEinstellung : Nat
   deriving DecidableEq, Repr
 
-/-- Die Summe der nicht eingerechneten Tage (Abs 7 Satz 2 und 3).
-    * @key p108/abs7/satz2
+/-- Die Tage, die nicht in die Frist nach Abs 1 eingerechnet werden: die Zeiten nach Satz 2 („die Frist“, das ist nach Satz 1 die Frist nach Abs 1) und nach Satz 3.
+    * @key p108/abs7/satz2 -/
+def nichteingerechneteTageAbs1 (n : Dauerabzug) : Nat := n.gerichtsverfahrenParagraph112 + n.auslaendischeErledigung + n.unterbrechungOderEinstellung
+
+/-- Die Tage, die nicht in die nach Abs 5 Satz 1 verlängerte Frist eingerechnet werden: nur die Zeiten nach Satz 3, der ausdrücklich „die Fristen nach Abs. 1 und Abs. 5 erster Satz“ nennt. Die Zeiten nach Satz 2 zählen hier nicht (siehe die Wortlautfrage im Kopf).
     * @key p108/abs7/satz3 -/
-def nichteingerechneteTage (n : Dauerabzug) : Nat := n.gerichtsverfahrenParagraph112 + n.auslaendischeErledigung + n.unterbrechungOderEinstellung
+def nichteingerechneteTageAbs5 (n : Dauerabzug) : Nat := n.unterbrechungOderEinstellung
 
 /-- § 108 Abs 7 Satz 1: Die Frist nach Abs 1 wird durch die in § 58 Abs 3 Z 2 StGB genannten Verfahrenshandlungen „für jeden Beschuldigten“, gegen den sich diese gerichtet haben, ausgelöst. Hat sich eine solche Verfahrenshandlung gegen den Beschuldigten gerichtet, läuft die Frist für ihn (`besteht`);
     sonst sagt der Satz nichts (`nichtGeregelt`); ein feststehendes `nein` schlägt `offen`. Der Absatz nennt kein „nur“: Für andere Beschuldigte ist der Beginn nicht ausgeschlossen, sondern nicht geregelt.
@@ -118,15 +123,31 @@ def fristBeginntFuerBeschuldigten (verfahrenshandlungNachParagraph58Abs3Z2StGBGe
 
 /-! ## Abs 1 und Abs 5: Höchstdauer und Verlängerung -/
 
-/-- Das Ende der Höchstdauer des Ermittlungsverfahrens nach Abs 1: zwei Jahre ab dem Beginn (`Datum.plusJahre`, Tag mit gleicher Zahl, sonst letzter Tag des Monats), um die nicht eingerechneten Tage (Abs 7) später. Der Beginn ist ein Kalendertag (`Datum.gueltig`).
-    Ob das Ende wie bei einer Frist nach § 84 Abs 1 Z 5 auf einen freien Tag verschoben wird, sagt der Text nicht; das Modell verschiebt nicht (Dauer, keine Frist zur Vornahme einer Handlung). -/
-def hoechstdauerEnde (beginn : { d : Datum // d.gueltig = true }) (n : Dauerabzug) : Nat := (beginn.val.plusJahre 2).toTag + nichteingerechneteTage n
+/-- Das Ende einer nach Jahren oder Monaten gerechneten Höchstdauer, wenn offen ist, ob Z 5 sie verschiebt: Das rechnerische Ende `rechnerisch` (ohne Verschiebung) und das nach § 84 Abs 1 Z 5 auf den nächsten Werktag verschobene Ende (`Fristberechnung84.fristende`, Kalender `k`) ergeben ein `Ende`: Fallen sie zusammen, steht das Ende fest, sonst ist es `offen` zwischen beiden. -/
+def endeMitOderOhneVerschiebung (k : Fristkalender) (rechnerisch : Tag) : Ende :=
+  Ende.aus rechnerisch (fristende k rechnerisch 0)
 
-/-- § 108 Abs 1: Die Dauer des Ermittlungsverfahrens darf „grundsätzlich“ zwei Jahre nicht übersteigen. Ist die Höchstdauer überschritten und nicht nach Abs 5 durch das Gericht verlängert, ist die weitere Dauer `ausgeschlossen`; sonst sagt der Absatz nichts (`nichtGeregelt`).
-    Überschritten ist sie, wenn `heute` nach dem Ende liegt (`hoechstdauerEnde`).
+/-- Das Ende der Höchstdauer des Ermittlungsverfahrens nach Abs 1: zwei Jahre ab dem Beginn (`Datum.plusJahre`, Tag mit gleicher Zahl, sonst letzter Tag des Monats), um die nicht eingerechneten Tage (Abs 7 Satz 2 und 3, `nichteingerechneteTageAbs1`) später.
+    Der Text nennt die Höchstdauer eine „Frist“ (Abs 7 Satz 1 und 3, Abs 6); ob § 84 Abs 1 Z 5 sie verschiebt, sagt er nicht: Das Ergebnis führt beide Enden (`endeMitOderOhneVerschiebung`). Der Beginn ist ein Kalendertag (`Datum.gueltig`). -/
+def hoechstdauerEnde (k : Fristkalender) (beginn : { d : Datum // d.gueltig = true }) (n : Dauerabzug) : Ende :=
+  endeMitOderOhneVerschiebung k ((beginn.val.plusJahre 2).toTag + nichteingerechneteTageAbs1 n)
+
+/-- Ob die Höchstdauer nach Abs 1 am Tag `heute` noch eingehalten ist: `ja` bis zum rechnerischen Ende, `nein` nach dem nach Z 5 verschobenen Ende, dazwischen `offen`. -/
+def hoechstdauerEingehalten (k : Fristkalender) (beginn : { d : Datum // d.gueltig = true }) (n : Dauerabzug) (heute : Tag) : Wertung :=
+  (hoechstdauerEnde k beginn n).rechtzeitig heute
+
+/-- Hilfsabbildung: Eine Wertung als hinreichender Grund eines Verbots: `ja` ergibt `ausgeschlossen`, `nein` entscheidet nichts (`nichtGeregelt`, kein Umkehrschluss), `offen` bleibt `offen`. -/
+def vonWertungVerbot : Wertung → Ausgang
+  | .ja => .ausgeschlossen
+  | .nein => .nichtGeregelt
+  | .offen => .offen
+
+/-- § 108 Abs 1: Die Dauer des Ermittlungsverfahrens darf „grundsätzlich“ zwei Jahre nicht übersteigen. Das Ergebnis `ausgeschlossen` hat drei Voraussetzungen: Die Höchstdauer ist überschritten (`hoechstdauerEingehalten` ist `nein`), das Gericht hat sie nicht nach Abs 5 verlängert, und es liegt keine weitere Ausnahme vor
+    (`weitereAusnahme`, Wertung: „grundsätzlich“ lässt Ausnahmen offen, der Text nennt nur Abs 5). Fehlt eine feststehende Voraussetzung, sagt der Absatz nichts (`nichtGeregelt`); sonst bleibt es `offen`, solange die Überschreitung (beide Enden, Z 5) oder die Ausnahme offen ist.
     * @key p108/abs1 -/
-def fortdauerOhneVerlaengerung (beginn : { d : Datum // d.gueltig = true }) (n : Dauerabzug) (heute : Tag) (verlaengertDurchGericht : Bool) : Ausgang :=
-  if hoechstdauerEnde beginn n < heute && !verlaengertDurchGericht then .ausgeschlossen else .nichtGeregelt
+def fortdauerOhneVerlaengerung (k : Fristkalender) (beginn : { d : Datum // d.gueltig = true }) (n : Dauerabzug) (heute : Tag) (verlaengertDurchGericht : Bool) (weitereAusnahme : Wertung) : Ausgang :=
+  if verlaengertDurchGericht then .nichtGeregelt
+  else vonWertungVerbot (Wertung.und (Wertung.nicht (hoechstdauerEingehalten k beginn n heute)) (Wertung.nicht weitereAusnahme))
 
 /-- Was das Gericht nach Überschreitung der Höchstdauer ausspricht (Abs 5 Satz 1): die Verlängerung, die Feststellung einer der Staatsanwaltschaft anzulastenden Verletzung des Beschleunigungsgebots oder etwas anderes. -/
 inductive Einstellungsausspruch where
@@ -136,20 +157,25 @@ inductive Einstellungsausspruch where
   deriving DecidableEq, Repr
 
 /-- § 108 Abs 5 Satz 1 erster Teil: Wurde die Höchstdauer überschritten, so hat das Gericht, „soweit es nicht nach Abs 2 und Abs 4 erster und zweiter Satz vorgeht“, auszusprechen, dass sich die Höchstdauer verlängert, sowie ob eine der Staatsanwaltschaft anzulastende Verletzung des Beschleunigungsgebots vorliegt (`besteht` für beide Aussprüche).
-    Geht das Gericht nach Abs 2 (Einstellung) oder Abs 4 Satz 1 und 2 (Zurückweisung, Entscheidung in der Sache) vor, besteht die Pflicht nicht (`ausgeschlossen`, „soweit nicht“); ist die Höchstdauer nicht überschritten oder ist der Einstellungsausspruch ein anderer, sagt der Satz nichts (`nichtGeregelt`).
+    Die Überschreitung ist eine Wertung (`hoechstdauerEingehalten`: `nein` heißt überschritten, `offen` bleibt `offen`). Geht das Gericht nach Abs 2 (Einstellung) oder Abs 4 Satz 1 und 2 (Zurückweisung, Entscheidung in der Sache) vor, besteht die Pflicht nicht (`ausgeschlossen`, „soweit nicht“); ist die Höchstdauer nicht überschritten oder ist der Einstellungsausspruch ein anderer, sagt der Satz nichts (`nichtGeregelt`).
     * @key p108/abs5/satz1 -/
-def auszusprechen (a : Einstellungsausspruch) (hoechstdauerUeberschritten gerichtGehtNachAbs2OderAbs4Vor : Bool) : Ausgang :=
+def auszusprechen (a : Einstellungsausspruch) (hoechstdauerEingehalten : Wertung) (gerichtGehtNachAbs2OderAbs4Vor : Bool) : Ausgang :=
   match a with
   | .anderes => .nichtGeregelt
   | .verlaengerungDerHoechstdauer | .verletzungDesBeschleunigungsgebots =>
-    if !hoechstdauerUeberschritten then .nichtGeregelt else if gerichtGehtNachAbs2OderAbs4Vor then .ausgeschlossen else .besteht
+    match Wertung.nicht hoechstdauerEingehalten with
+    | .nein => .nichtGeregelt
+    | .offen => .offen
+    | .ja => if gerichtGehtNachAbs2OderAbs4Vor then .ausgeschlossen else .besteht
 
 /-- § 108 Abs 5 Satz 1 zweiter Teil: Die Höchstdauer verlängert sich „um bis zu zwei Jahre ab dem Zeitpunkt der Beschlussfassung“: bis 24 Monate sind zulässig (`besteht`), mehr ist `ausgeschlossen`.
     * @key p108/abs5/satz1 -/
 def verlaengerungZulaessig (monate : Nat) : Ausgang := if monate ≤ 24 then .besteht else .ausgeschlossen
 
-/-- Das Ende der verlängerten Höchstdauer (Abs 5 Satz 1): `monate` ab dem Tag der Beschlussfassung (`Datum.plusMonate`), um die nicht eingerechneten Tage (Abs 7 Satz 3: „Fristen nach Abs 1 und Abs 5 erster Satz“) später. -/
-def verlaengertesHoechstdauerEnde (beschluss : { d : Datum // d.gueltig = true }) (monate : Nat) (n : Dauerabzug) : Nat := (beschluss.val.plusMonate monate).toTag + nichteingerechneteTage n
+/-- Das Ende der verlängerten Höchstdauer (Abs 5 Satz 1, „verlängerten Frist“ in Abs 6): `monate` ab dem Tag der Beschlussfassung (`Datum.plusMonate`), um die nicht eingerechneten Tage nach Abs 7 Satz 3 später (`nichteingerechneteTageAbs5`, die Zeiten nach Satz 2 zählen hier nicht).
+    Wie bei Abs 1 führt das Ergebnis beide Enden, mit und ohne Verschiebung nach § 84 Abs 1 Z 5 (`endeMitOderOhneVerschiebung`). -/
+def verlaengertesHoechstdauerEnde (k : Fristkalender) (beschluss : { d : Datum // d.gueltig = true }) (monate : Nat) (n : Dauerabzug) : Ende :=
+  endeMitOderOhneVerschiebung k ((beschluss.val.plusMonate monate).toTag + nichteingerechneteTageAbs5 n)
 
 /-- § 108 Abs 5 Satz 2: § 105 Abs 2 gilt „sinngemäß“: Das Gericht kann zur Entscheidung weitere Ermittlungen durch die Kriminalpolizei anordnen oder von Amts wegen vornehmen, soweit erforderlich. Der Verweis wird über `GerichtErmittlungsverfahren.weitereErmittlungenDesGerichts` gerechnet (Brücke).
     * @key p108/abs5/satz2 -/
@@ -157,53 +183,68 @@ theorem bruecke_weitere_ermittlungen :
     weitereErmittlungenDesGerichts .ja = .besteht ∧ weitereErmittlungenDesGerichts .nein = .ausgeschlossen ∧ weitereErmittlungenDesGerichts .offen = .offen := by
   decide
 
-/-- Beispiele zur Höchstdauer: Beginn 10. März 2026, Ende nach zwei Jahren am 10. März 2028; mit 30 nicht eingerechneten Tagen (je 10 für Verfahren nach § 112, ausländische Erledigung und Unterbrechung) 30 Tage später; überschritten ist die Höchstdauer erst nach dem Ende; ohne Verlängerung ist die weitere Dauer ausgeschlossen, mit Verlängerung nicht geregelt; die Verlängerung bis zu 24 Monaten; die Aussprüche nur bei Überschreitung und wenn das Gericht nicht nach Abs 2 oder Abs 4 vorgeht. -/
+/-- Beispiele zur Höchstdauer (Kalender `argKalender .offen`): Beginn 10. März 2026 (Freitag), Ende nach zwei Jahren am Freitag, dem 10. März 2028: beide Enden fallen zusammen. Beginn 11. März 2026: das rechnerische Ende ist Samstag, der 11. März 2028, nach Z 5 gilt Montag, der 13. März 2028; dazwischen ist das Ergebnis offen.
+    Mit 30 nicht eingerechneten Tagen (je 10 für Verfahren nach § 112, ausländische Erledigung und Unterbrechung, alle für Abs 1) ist das Ende 30 Tage später (9. April 2028, ein Sonntag: offen bis Montag, den 10. April). Die Verlängerung nach Abs 5 zählt nur die Unterbrechungstage (Satz 3), nicht die Zeiten nach Satz 2: bei `⟨5, 7, 4⟩` vier Tage; endet sie rechnerisch an einem Samstag (7. April 2029), ist das Ende offen bis Montag, den 9. April.
+    Überschritten ist die Höchstdauer erst nach dem Ende; offen zwischen den beiden Enden; ohne Verlängerung und ohne weitere Ausnahme ist die weitere Dauer ausgeschlossen, mit Verlängerung nicht geregelt, bei offener Ausnahme offen (Lesart zu „grundsätzlich“). Die Verlängerung bis zu 24 Monaten; die Aussprüche nur bei Überschreitung und wenn das Gericht nicht nach Abs 2 oder Abs 4 vorgeht. -/
 theorem ermittlungshoechstdauer_beispiele :
-    hoechstdauerEnde ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ = tagNr 2028 3 10 ∧
-    hoechstdauerEnde ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨10, 10, 10⟩ = tagNr 2028 3 10 + 30 ∧
-    hoechstdauerEnde ⟨⟨2024, 2, 29⟩, by decide⟩ ⟨0, 0, 0⟩ = tagNr 2026 2 28 ∧
-    fortdauerOhneVerlaengerung ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 11) false = .ausgeschlossen ∧
-    fortdauerOhneVerlaengerung ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 10) false = .nichtGeregelt ∧
-    fortdauerOhneVerlaengerung ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 11) true = .nichtGeregelt ∧
-    fortdauerOhneVerlaengerung ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨10, 10, 10⟩ (tagNr 2028 3 11) false = .nichtGeregelt ∧
+    hoechstdauerEnde (argKalender .offen) ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ = .am (tagNr 2028 3 10) ∧
+    hoechstdauerEnde (argKalender .offen) ⟨⟨2026, 3, 11⟩, by decide⟩ ⟨0, 0, 0⟩ = .offen (tagNr 2028 3 11) (tagNr 2028 3 13) ∧
+    hoechstdauerEnde (argKalender .offen) ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨10, 10, 10⟩ = .offen (tagNr 2028 3 10 + 30) (tagNr 2028 3 10 + 31) ∧
+    hoechstdauerEnde (argKalender .offen) ⟨⟨2024, 2, 29⟩, by decide⟩ ⟨0, 0, 0⟩ = .offen (tagNr 2026 2 28) (tagNr 2026 3 2) ∧
+    hoechstdauerEingehalten (argKalender .offen) ⟨⟨2026, 3, 11⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 11) = .ja ∧
+    hoechstdauerEingehalten (argKalender .offen) ⟨⟨2026, 3, 11⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 12) = .offen ∧
+    hoechstdauerEingehalten (argKalender .offen) ⟨⟨2026, 3, 11⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 13) = .offen ∧
+    hoechstdauerEingehalten (argKalender .offen) ⟨⟨2026, 3, 11⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 14) = .nein ∧
+    fortdauerOhneVerlaengerung (argKalender .offen) ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 11) false .nein = .ausgeschlossen ∧
+    fortdauerOhneVerlaengerung (argKalender .offen) ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 10) false .nein = .nichtGeregelt ∧
+    fortdauerOhneVerlaengerung (argKalender .offen) ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 11) true .nein = .nichtGeregelt ∧
+    fortdauerOhneVerlaengerung (argKalender .offen) ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨10, 10, 10⟩ (tagNr 2028 3 11) false .nein = .nichtGeregelt ∧
+    fortdauerOhneVerlaengerung (argKalender .offen) ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 11) false .ja = .nichtGeregelt ∧
+    fortdauerOhneVerlaengerung (argKalender .offen) ⟨⟨2026, 3, 10⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 11) false .offen = .offen ∧
+    fortdauerOhneVerlaengerung (argKalender .offen) ⟨⟨2026, 3, 11⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 12) false .nein = .offen ∧
+    fortdauerOhneVerlaengerung (argKalender .offen) ⟨⟨2026, 3, 11⟩, by decide⟩ ⟨0, 0, 0⟩ (tagNr 2028 3 14) false .nein = .ausgeschlossen ∧
     verlaengerungZulaessig 24 = .besteht ∧ verlaengerungZulaessig 25 = .ausgeschlossen ∧ verlaengerungZulaessig 0 = .besteht ∧
-    verlaengertesHoechstdauerEnde ⟨⟨2028, 4, 5⟩, by decide⟩ 24 ⟨0, 0, 0⟩ = tagNr 2030 4 5 ∧
-    verlaengertesHoechstdauerEnde ⟨⟨2028, 4, 5⟩, by decide⟩ 12 ⟨5, 0, 0⟩ = tagNr 2029 4 5 + 5 ∧
-    auszusprechen .verlaengerungDerHoechstdauer true false = .besteht ∧ auszusprechen .verletzungDesBeschleunigungsgebots true false = .besteht ∧
-    auszusprechen .verlaengerungDerHoechstdauer true true = .ausgeschlossen ∧ auszusprechen .verlaengerungDerHoechstdauer false false = .nichtGeregelt ∧
-    auszusprechen .anderes true false = .nichtGeregelt ∧
+    verlaengertesHoechstdauerEnde (argKalender .offen) ⟨⟨2028, 4, 5⟩, by decide⟩ 24 ⟨0, 0, 0⟩ = .am (tagNr 2030 4 5) ∧
+    verlaengertesHoechstdauerEnde (argKalender .offen) ⟨⟨2028, 4, 5⟩, by decide⟩ 12 ⟨5, 7, 4⟩ = .am (tagNr 2029 4 5 + 4) ∧
+    verlaengertesHoechstdauerEnde (argKalender .offen) ⟨⟨2028, 4, 7⟩, by decide⟩ 12 ⟨0, 0, 0⟩ = .offen (tagNr 2029 4 7) (tagNr 2029 4 9) ∧
+    auszusprechen .verlaengerungDerHoechstdauer .nein false = .besteht ∧ auszusprechen .verletzungDesBeschleunigungsgebots .nein false = .besteht ∧
+    auszusprechen .verlaengerungDerHoechstdauer .nein true = .ausgeschlossen ∧ auszusprechen .verlaengerungDerHoechstdauer .ja false = .nichtGeregelt ∧
+    auszusprechen .verlaengerungDerHoechstdauer .offen false = .offen ∧ auszusprechen .anderes .nein false = .nichtGeregelt ∧
     fristBeginntFuerBeschuldigten .ja = .besteht ∧ fristBeginntFuerBeschuldigten .nein = .nichtGeregelt ∧ fristBeginntFuerBeschuldigten .offen = .offen ∧
-    nichteingerechneteTage ⟨1, 2, 3⟩ = 6 := by
+    nichteingerechneteTageAbs1 ⟨1, 2, 3⟩ = 6 ∧ nichteingerechneteTageAbs5 ⟨1, 2, 3⟩ = 3 := by
   decide +kernel
 
 /-! ## Abs 2: Voraussetzungen der Einstellung -/
 
-/-- § 108 Abs 2 Satz 1 mit Z 1: Das Gericht hat das Ermittlungsverfahren auf Antrag des Beschuldigten einzustellen, wenn auf Grund der Anzeige oder der vorliegenden Ermittlungsergebnisse „feststeht“, dass die Tat nicht mit gerichtlicher Strafe bedroht oder die weitere Verfolgung des Beschuldigten sonst aus rechtlichen Gründen unzulässig ist.
-    Steht es fest (`ja`), besteht die Pflicht (`besteht`); ist es nicht der Fall, sagt die Ziffer nichts (`nichtGeregelt`; ohne „nur“ keine Aussage über andere Fälle, Z 2 und Abs 4 Satz 4 sind gesondert gerechnet); ein feststehendes `ja` schlägt `offen`.
+/-- § 108 Abs 2 Satz 1 mit Z 1: Das Gericht hat das Ermittlungsverfahren „auf Antrag des Beschuldigten“ einzustellen, wenn auf Grund der Anzeige oder der vorliegenden Ermittlungsergebnisse „feststeht“, dass die Tat nicht mit gerichtlicher Strafe bedroht oder die weitere Verfolgung des Beschuldigten sonst aus rechtlichen Gründen unzulässig ist.
+    Der Antrag des Beschuldigten ist eine Eingabe (`antragDesBeschuldigten`): Ohne ihn sagt der Satz nichts über eine Pflicht (`nichtGeregelt`). Mit Antrag: Steht es fest (`ja`), besteht die Pflicht (`besteht`); ist es nicht der Fall, sagt die Ziffer nichts (`nichtGeregelt`; ohne „nur“ keine Aussage über andere Fälle, Z 2 und Abs 4 Satz 4 sind gesondert gerechnet); ein feststehendes `ja` schlägt `offen`.
     * @key p108/abs2/satz1
     * @key p108/abs2/z1 -/
-def einstellungNachZ1 (taetNichtMitGerichtlicherStrafeBedrohtOderVerfolgungRechtlichUnzulaessig : Wertung) : Ausgang :=
-  vonWertungHinreichend taetNichtMitGerichtlicherStrafeBedrohtOderVerfolgungRechtlichUnzulaessig
+def einstellungNachZ1 (antragDesBeschuldigten : Bool) (taetNichtMitGerichtlicherStrafeBedrohtOderVerfolgungRechtlichUnzulaessig : Wertung) : Ausgang :=
+  if antragDesBeschuldigten then vonWertungHinreichend taetNichtMitGerichtlicherStrafeBedrohtOderVerfolgungRechtlichUnzulaessig else .nichtGeregelt
 
 /-- § 108 Abs 2 Z 2: Der bestehende Tatverdacht rechtfertigt „nach Dringlichkeit und Gewicht sowie im Hinblick auf die bisherige Dauer und den Umfang des Ermittlungsverfahrens“ dessen Fortsetzung nicht und von einer weiteren Klärung des Sachverhalts ist eine Intensivierung des Verdachts nicht zu erwarten: beides zugleich (Kleene-`und`).
     Das OLG Graz verlangt, dass die Staatsanwaltschaft gegenüber dem Gericht die erwartete Klärung konkretisiert (RG0000097, siehe `erwartungDarzulegen`). -/
 def z2Voraussetzung (tatverdachtRechtfertigtFortsetzungNicht intensivierungNichtZuErwarten : Wertung) : Wertung :=
   Wertung.und tatverdachtRechtfertigtFortsetzungNicht intensivierungNichtZuErwarten
 
-/-- § 108 Abs 2 Satz 1 mit Z 2: Das Gericht hat das Ermittlungsverfahren einzustellen, wenn die Voraussetzung nach Z 2 vorliegt (`z2Voraussetzung`): `ja` ergibt die Pflicht (`besteht`), sonst sagt die Ziffer nichts (`nichtGeregelt`); ein feststehendes `nein` einer der beiden Voraussetzungen ergibt `nichtGeregelt` vor `offen`.
+/-- § 108 Abs 2 Satz 1 mit Z 2: Das Gericht hat das Ermittlungsverfahren „auf Antrag des Beschuldigten“ einzustellen, wenn die Voraussetzung nach Z 2 vorliegt (`z2Voraussetzung`). Ohne den Antrag (`antragDesBeschuldigten`) sagt der Satz nichts (`nichtGeregelt`); mit Antrag ergibt `ja` die Pflicht (`besteht`), sonst sagt die Ziffer nichts (`nichtGeregelt`); ein feststehendes `nein` einer der beiden Voraussetzungen ergibt `nichtGeregelt` vor `offen`.
     * @key p108/abs2/z2 -/
-def einstellungNachZ2 (z2 : Wertung) : Ausgang := vonWertungHinreichend z2
+def einstellungNachZ2 (antragDesBeschuldigten : Bool) (z2 : Wertung) : Ausgang :=
+  if antragDesBeschuldigten then vonWertungHinreichend z2 else .nichtGeregelt
 
 /-- RG0000097 (OLG Graz) zu Abs 2 Z 2: Die Staatsanwaltschaft hat dem Gericht gegenüber darzulegen, was aus den Ergebnissen des weiteren Ermittlungsverfahrens noch an konkret Relevantem für die Aufklärung erwartet wird, wenn über einen Antrag nach Z 2 zu entscheiden ist und die Erwartung nicht offenkundig ist:
     beides zusammen ergibt die Pflicht (`besteht`), sonst sagt der Rechtssatz nichts (`nichtGeregelt`). Rechtsprechung zu Abs 2 Z 2, ohne eigene Gesetzesstelle. -/
 def erwartungDarzulegen (antragNachZ2 erwartungOffenkundig : Bool) : Ausgang :=
   if antragNachZ2 && !erwartungOffenkundig then .besteht else .nichtGeregelt
 
-/-- Beispiele zu Abs 2: Steht es fest, dass die Tat nicht strafbar ist, ist einzustellen; sonst nichts geregelt; Z 2 nur bei beiden Voraussetzungen; die Darlegungspflicht der Staatsanwaltschaft nur bei Antrag nach Z 2 und nicht offenkundiger Erwartung. -/
+/-- Beispiele zu Abs 2: Steht es fest, dass die Tat nicht strafbar ist, ist auf Antrag einzustellen, ohne Antrag nichts geregelt; sonst nichts geregelt; Z 2 nur bei beiden Voraussetzungen und mit Antrag; die Darlegungspflicht der Staatsanwaltschaft nur bei Antrag nach Z 2 und nicht offenkundiger Erwartung. -/
 theorem einstellung_voraussetzungen_beispiele :
-    einstellungNachZ1 .ja = .besteht ∧ einstellungNachZ1 .nein = .nichtGeregelt ∧ einstellungNachZ1 .offen = .offen ∧
+    einstellungNachZ1 true .ja = .besteht ∧ einstellungNachZ1 true .nein = .nichtGeregelt ∧ einstellungNachZ1 true .offen = .offen ∧
+    einstellungNachZ1 false .ja = .nichtGeregelt ∧ einstellungNachZ1 false .offen = .nichtGeregelt ∧
     z2Voraussetzung .ja .ja = .ja ∧ z2Voraussetzung .ja .nein = .nein ∧ z2Voraussetzung .nein .offen = .nein ∧ z2Voraussetzung .ja .offen = .offen ∧
-    einstellungNachZ2 (z2Voraussetzung .ja .ja) = .besteht ∧ einstellungNachZ2 (z2Voraussetzung .ja .nein) = .nichtGeregelt ∧ einstellungNachZ2 (z2Voraussetzung .ja .offen) = .offen ∧
+    einstellungNachZ2 true (z2Voraussetzung .ja .ja) = .besteht ∧ einstellungNachZ2 true (z2Voraussetzung .ja .nein) = .nichtGeregelt ∧ einstellungNachZ2 true (z2Voraussetzung .ja .offen) = .offen ∧
+    einstellungNachZ2 false (z2Voraussetzung .ja .ja) = .nichtGeregelt ∧ einstellungNachZ2 false (z2Voraussetzung .ja .offen) = .nichtGeregelt ∧
     erwartungDarzulegen true false = .besteht ∧ erwartungDarzulegen true true = .nichtGeregelt ∧ erwartungDarzulegen false false = .nichtGeregelt := by
   decide
 
@@ -216,10 +257,10 @@ def antragEinbringungsstelle (e : Stelle) : Ausgang :=
   | .staatsanwaltschaft => .besteht
   | _ => .nichtGeregelt
 
-/-- § 108 Abs 3 Satz 1 zweiter Teil: Der Antrag kann sich auch auf die Einstellung „wegen einzelner Straftaten“ beziehen: Der Antrag erfasst mindestens eine und höchstens so viele Straftaten, wie das Verfahren betrifft (`besteht`); eine größere Zahl ist `ausgeschlossen`; null Straftaten ergeben keinen Antrag (`nichtGeregelt`).
+/-- § 108 Abs 3 Satz 1 zweiter Teil: Der Antrag „kann sich auch auf die Einstellung wegen einzelner Straftaten beziehen“ (Befugnis): Betrifft das Ermittlungsverfahren mehrere Straftaten, besteht die Befugnis, den Antrag auf einzelne davon zu beschränken (`besteht`); bei einer einzigen Straftat oder keiner gibt es keine „einzelnen“, und der Satz sagt nichts (`nichtGeregelt`).
     * @key p108/abs3/satz1 -/
-def antragsumfang (straftatenImVerfahren straftatenImAntrag : Nat) : Ausgang :=
-  if straftatenImAntrag = 0 then .nichtGeregelt else if straftatenImAntrag ≤ straftatenImVerfahren then .besteht else .ausgeschlossen
+def antragAufEinzelneStraftatenBeschraenkbar (straftatenImVerfahren : Nat) : Ausgang :=
+  if 2 ≤ straftatenImVerfahren then .besteht else .nichtGeregelt
 
 /-- Ob der Antrag innerhalb des ersten Monats ab Beginn des Strafverfahrens eingebracht wurde (Abs 3 Satz 3): Die Monatsfrist rechnet `Datum.plusMonate` (Tag mit gleicher Zahl, sonst letzter Tag des Monats), nach § 84 Abs 1 Z 5 verschoben; der Tag des Einlangens am Fristende ist noch innerhalb. Lesart, siehe Spannungen. -/
 def imErstenMonat (k : Fristkalender) (beginn : { d : Datum // d.gueltig = true }) (eingebracht : Tag) : Bool :=
@@ -236,13 +277,12 @@ def erledigungsfristEnde (k : Fristkalender) (einlangen : Tag) (imErstenMonatEin
 def weiterleitungRechtzeitig (k : Fristkalender) (einlangen weitergeleitetAm : Tag) (imErstenMonatEingebracht : Bool) : Ausgang :=
   if weitergeleitetAm ≤ erledigungsfristEnde k einlangen imErstenMonatEingebracht then .besteht else .ausgeschlossen
 
-/-- § 108 Abs 3 Satz 4 und Abs 4 Satz 2: Bezieht sich der Antrag auf mehrere Straftaten, kann ihn die Staatsanwaltschaft „teils auf die eine, teils auf die andere Art“ (Einstellung oder Weiterleitung) und das Gericht „teils mit Abweisung und teils mit Einstellung“ erledigen. Von `straftaten` Straftaten sind `aufDieEineArt` auf die eine und `aufDieAndereArt` auf die andere Art erledigt:
-    Betrifft das alle, ist die Erledigung vollständig (`besteht`, auch wenn nur eine Art vorkommt); bleibt ein Rest, sagt der Satz nichts (`nichtGeregelt`); mehr Straftaten als der Antrag enthält sind `ausgeschlossen`.
+/-- § 108 Abs 3 Satz 4 und Abs 4 Satz 2: Bezieht sich der Antrag auf mehrere Straftaten, kann ihn die Staatsanwaltschaft „teils auf die eine, teils auf die andere Art“ (Einstellung oder Weiterleitung) und das Gericht „teils mit Abweisung und teils mit Einstellung“ erledigen (Befugnis, „kann“).
+    Die Befugnis besteht, wenn der Antrag mehrere Straftaten betrifft (`besteht`); bei einer oder keiner Straftat gibt es nichts zu teilen, und die Sätze sagen nichts (`nichtGeregelt`; Annahme: Abs 3 Satz 4 nennt die Bedingung nicht, sie folgt aus „teils … teils“ und aus Satz 1 „einzelne Straftaten“).
     * @key p108/abs3/satz4
     * @key p108/abs4/satz2 -/
-def teilerledigung (straftaten aufDieEineArt aufDieAndereArt : Nat) : Ausgang :=
-  if straftaten < aufDieEineArt + aufDieAndereArt then .ausgeschlossen
-  else if aufDieEineArt + aufDieAndereArt = straftaten && 0 < straftaten then .besteht else .nichtGeregelt
+def teilerledigungBefugt (straftatenImAntrag : Nat) : Ausgang :=
+  if 2 ≤ straftatenImAntrag then .besteht else .nichtGeregelt
 
 /-- Was der Stellungnahme der Staatsanwaltschaft nach Abs 3 Satz 5 und 6 fehlt. -/
 inductive Stellungnahmemangel where
@@ -258,23 +298,24 @@ def stellungnahmeMaengel (antragNachZ2VerletzungBehauptet hoechstdauerUeberschri
   (if (antragNachZ2VerletzungBehauptet || hoechstdauerUeberschritten) && !nenntGruendeDerDauer then [.gruendeDerDauerNichtGenannt] else []) ++
   (if hoechstdauerUeberschritten && !nenntGrundDerNichteinhaltung then [.grundDerNichteinhaltungDerHoechstdauerNichtGenannt] else [])
 
-/-- § 108 Abs 3 Satz 7: § 106 Abs 5 letzter Satz gilt „sinngemäß“: Das Gericht stellt die Stellungnahmen der Staatsanwaltschaft dem Beschuldigten zur Äußerung binnen einer festzusetzenden, sieben Tage nicht übersteigenden Frist zu. Die sinngemäße Geltung rechnet `EinspruchRechtsverletzung.aeusserungsfristZulaessig` (Brücke).
+/-- § 108 Abs 3 Satz 7: § 106 Abs 5 letzter Satz gilt „sinngemäß“: Das Gericht stellt die Stellungnahmen der Staatsanwaltschaft dem Beschuldigten zur Äußerung binnen einer festzusetzenden, sieben Tage nicht übersteigenden Frist zu. Die sinngemäße Geltung rechnen `EinspruchRechtsverletzung.stellungnahmeZuzustellen` (die Stellungnahme ist zuzustellen) und `EinspruchRechtsverletzung.aeusserungsfristZulaessig` (die Frist höchstens sieben Tage; Brücke).
     * @key p108/abs3/satz7 -/
 theorem bruecke_aeusserungsfrist :
+    stellungnahmeZuzustellen true = .besteht ∧ stellungnahmeZuzustellen false = .nichtGeregelt ∧
     aeusserungsfristZulaessig 7 = .besteht ∧ aeusserungsfristZulaessig 8 = .ausgeschlossen := by
   decide
 
-/-- Beispiele zu Abs 3: Die Staatsanwaltschaft als Einbringungsstelle; der Umfang bis zur Zahl der Straftaten; die Frist vier Wochen ab Einlangen am Montag, dem 2. November 2026, endet am Montag, dem 30. November 2026, im ersten Monat sechs Wochen (Montag, 14. Dezember 2026);
-    erster Monat ab Beginn am 15. Oktober 2026 bis 16. November 2026 (Montag, da der 15. November ein Sonntag ist); die teilweise Erledigung; die Mängel der Stellungnahme. -/
+/-- Beispiele zu Abs 3: Die Staatsanwaltschaft als Einbringungsstelle; die Beschränkung auf einzelne Straftaten nur bei mehreren; die Frist vier Wochen ab Einlangen am Montag, dem 2. November 2026, endet am Montag, dem 30. November 2026, im ersten Monat sechs Wochen (Montag, 14. Dezember 2026);
+    erster Monat ab Beginn am 15. Oktober 2026 bis 16. November 2026 (Montag, da der 15. November ein Sonntag ist); die teilweise Erledigung nur bei mehreren Straftaten; die Mängel der Stellungnahme. -/
 theorem antrag_abs3_beispiele :
     antragEinbringungsstelle .staatsanwaltschaft = .besteht ∧ antragEinbringungsstelle .gericht = .nichtGeregelt ∧
-    antragsumfang 3 1 = .besteht ∧ antragsumfang 3 3 = .besteht ∧ antragsumfang 3 4 = .ausgeschlossen ∧ antragsumfang 3 0 = .nichtGeregelt ∧
+    antragAufEinzelneStraftatenBeschraenkbar 3 = .besteht ∧ antragAufEinzelneStraftatenBeschraenkbar 2 = .besteht ∧ antragAufEinzelneStraftatenBeschraenkbar 1 = .nichtGeregelt ∧ antragAufEinzelneStraftatenBeschraenkbar 0 = .nichtGeregelt ∧
     imErstenMonat (argKalender .offen) ⟨⟨2026, 10, 12⟩, by decide⟩ (tagNr 2026 11 12) = true ∧ imErstenMonat (argKalender .offen) ⟨⟨2026, 10, 12⟩, by decide⟩ (tagNr 2026 11 13) = false ∧
     imErstenMonat (argKalender .offen) ⟨⟨2026, 10, 15⟩, by decide⟩ (tagNr 2026 11 16) = true ∧ imErstenMonat (argKalender .offen) ⟨⟨2026, 10, 15⟩, by decide⟩ (tagNr 2026 11 17) = false ∧
     erledigungsfristEnde (argKalender .offen) (tagNr 2026 11 2) false = tagNr 2026 11 30 ∧ erledigungsfristEnde (argKalender .offen) (tagNr 2026 11 2) true = tagNr 2026 12 14 ∧
     weiterleitungRechtzeitig (argKalender .offen) (tagNr 2026 11 2) (tagNr 2026 11 30) false = .besteht ∧ weiterleitungRechtzeitig (argKalender .offen) (tagNr 2026 11 2) (tagNr 2026 12 1) false = .ausgeschlossen ∧
     weiterleitungRechtzeitig (argKalender .offen) (tagNr 2026 11 2) (tagNr 2026 12 1) true = .besteht ∧
-    teilerledigung 1 1 0 = .besteht ∧ teilerledigung 0 0 0 = .nichtGeregelt ∧ teilerledigung 3 2 1 = .besteht ∧ teilerledigung 3 3 0 = .besteht ∧ teilerledigung 3 1 1 = .nichtGeregelt ∧ teilerledigung 3 2 2 = .ausgeschlossen ∧
+    teilerledigungBefugt 2 = .besteht ∧ teilerledigungBefugt 3 = .besteht ∧ teilerledigungBefugt 1 = .nichtGeregelt ∧ teilerledigungBefugt 0 = .nichtGeregelt ∧
     stellungnahmeMaengel false false false false = [] ∧ stellungnahmeMaengel true false false false = [.gruendeDerDauerNichtGenannt] ∧
     stellungnahmeMaengel false true true false = [.grundDerNichteinhaltungDerHoechstdauerNichtGenannt] ∧
     stellungnahmeMaengel false true false false = [.gruendeDerDauerNichtGenannt, .grundDerNichteinhaltungDerHoechstdauerNichtGenannt] ∧

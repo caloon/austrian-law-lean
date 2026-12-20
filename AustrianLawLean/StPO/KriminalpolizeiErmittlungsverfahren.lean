@@ -70,12 +70,13 @@ Keine.
 * **‚Erforderlich oder zweckmäßig‘ (§ 100 Abs 2 Z 2):** Beide Alternativen sind eine Wertung (Eingabe); verlangt die Staatsanwaltschaft den Bericht, ist die Pflicht ohne Wertung ausgelöst (`berichtspflicht`).
 * **Aufschub nur in zwei Fällen? (§ 99 Abs 4):** Der Absatz sagt, wann ein Aufschub zulässig ist, nicht, dass er sonst unzulässig ist; das Modell führt andere Fälle als `nichtGeregelt` (`aufschubZulaessig`).
 * **‚Diese‘ (§ 100a Abs 2 Satz 2):** Ob die Unterstützungspflicht alle anderen Staatsanwaltschaften trifft oder nur die ersuchten, sagt der Text nicht; das Modell führt beide Lesarten als Eingabe (`pflichtErfordertErsuchen`, Voreinstellung offen).
+* **Kontrollierte Lieferung (§ 99 Abs 5 Satz 2):** Die Begriffsbestimmung („das ist der Transport von Gegenständen aus dem, in das oder durch das Bundesgebiet, ohne dass die Staatsanwaltschaft verpflichtet wäre, nach § 2 Abs. 1 vorzugehen“) rechnet `istKontrollierteLieferung`; die §§ 71 und 72 EU-JZG gelten dann „sinngemäß“ (`euJzgGiltSinngemaess`). Welchen Inhalt sie haben, sagt das Modul nicht (EU-JZG im Projekt nicht formalisiert). ‚Sinngemäß‘ heißt nur, dass die Bestimmungen mit den Abweichungen anzuwenden sind, die der Zusammenhang verlangt; das Modell nimmt den Verweis als Ergebnis (`besteht`).
 * **‚Unverzüglich‘ (§ 99 Abs 2 Satz 2, Abs 5 Satz 1) und ‚ohne unnötigen Aufschub‘ (§ 100 Abs 3a Satz 2):** Keine Zahl; das Modell rechnet nur die Höchstfrist von drei Wochen.
 
 ## Befunde
 
 * **Zusammenwirken (`zusammenwirken_beispiele`):** Ohne Einvernehmen ordnet die Staatsanwaltschaft an; das Gericht wird auf Antrag, nach §§ 104 und 105 Abs 2 von Amts wegen und auf Einspruch tätig.
-* **Ermittlungen (`ermittlungen_beispiele`):** Anordnungen der Staatsanwaltschaft und des Gerichts nach § 105 Abs 2 sind zu befolgen; bei Gefahr im Verzug darf die Kriminalpolizei ohne Anordnung handeln (und muss beenden, wenn die Genehmigungsantwort verweigert wird), ohne gerichtliche Bewilligung nur, wenn das Gesetz es ausdrücklich vorsieht; der Aufschub ist unter den Voraussetzungen der Z 1 oder 2 zulässig und der Staatsanwaltschaft zu melden.
+* **Ermittlungen (`ermittlungen_beispiele`):** Anordnungen der Staatsanwaltschaft und des Gerichts nach § 105 Abs 2 sind zu befolgen; bei Gefahr im Verzug darf die Kriminalpolizei ohne Anordnung handeln (und muss beenden, wenn die Genehmigung nicht erteilt wird), ohne gerichtliche Bewilligung nur, wenn das Gesetz es ausdrücklich vorsieht; der Aufschub ist unter den Voraussetzungen der Z 1 oder 2 zulässig und der Staatsanwaltschaft zu melden.
 * **Berichte (`bericht_abs2_beispiele`, `bericht_abs3_beispiele`, `erkundigung_und_ermittlung_beispiele`, `schutzzweck_berichtspflicht_beispiele`):** Die vier Berichtsarten haben je eine Voraussetzung; der Zwischenbericht ist drei Monate nach der ersten Ermittlung oder dem letzten Bericht fällig; ohne Anfangsverdacht ist binnen drei Wochen nach der ersten Erkundigung zu berichten.
 * **WKStA (`wksta_beispiele`):** Der Verdacht einer Straftat nach § 20a Abs 1 ist der WKStA zu berichten; die WKStA kann andere Staatsanwaltschaften um Amtshandlungen ersuchen.
 
@@ -87,8 +88,9 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-04.md`).
 
 ## Nicht modelliert
 
+Der Verweis in § 99 Abs 5 Satz 2 auf die §§ 71 und 72 EU-JZG ist gerechnet (die Begriffsbestimmung der kontrollierten Lieferung und ob die Verweisbestimmungen gelten); ihren Inhalt rechnet das Modul nicht, weil das EU-JZG im Projekt nicht formalisiert ist.
+
 * @nicht-modelliert p98/abs1/satz1: Zielvorgabe, das Ermittlungsverfahren „soweit wie möglich im Einvernehmen“ zu führen; sie nennt weder Frist noch Voraussetzung noch Rechtsfolge. Was folgt, wenn kein Einvernehmen erzielt wird, steht in Satz 2 und ist modelliert.
-* @nicht-modelliert p99/abs5/satz2: Verweis auf die §§ 71 und 72 EU-JZG für die kontrollierte Lieferung; das EU-JZG ist im Projekt nicht formalisiert, sodass es nichts zu rechnen gibt, auf das verwiesen werden könnte.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -156,7 +158,7 @@ def anordnungZuBefolgen (a : Anordnungsgeber) : Ausgang :=
   | .staatsanwaltschaft | .gerichtNachParagraph105Abs2 => .besteht
   | .andere => .nichtGeregelt
 
-/-- Die Antwort der Staatsanwaltschaft auf die Anfrage nach Genehmigungsantwort (§ 99 Abs 2 Satz 2). -/
+/-- Die Antwort der Staatsanwaltschaft auf die Anfrage um Genehmigung (§ 99 Abs 2 Satz 2). -/
 inductive Genehmigungsantwort where
   | erteilt
   | nichtErteilt
@@ -169,8 +171,8 @@ inductive Genehmigungsantwort where
 def ohneAnordnungAusuebbar (anordnungDerStaatsanwaltschaftErforderlich : Bool) (gefahrImVerzug : Wertung) : Ausgang :=
   if anordnungDerStaatsanwaltschaftErforderlich then vonWertungHinreichend gefahrImVerzug else .nichtGeregelt
 
-/-- § 99 Abs 2 Satz 2: Die Kriminalpolizei hat unverzüglich um Genehmigungsantwort anzufragen (§ 100 Abs 2 Z 2); wird diese nicht erteilt, hat sie die Ermittlungshandlung „sogleich“ zu beenden und den ursprünglichen Zustand soweit wie möglich wiederherzustellen (`besteht`).
-    Ist die Genehmigungsantwort erteilt oder noch ausstehend, trifft der Satz die Pflicht nicht (`nichtGeregelt`). Die Anfrage selbst ist ein Bericht nach § 100 Abs 2 Z 2 (Anlassbericht, siehe `berichtspflicht`).
+/-- § 99 Abs 2 Satz 2: Die Kriminalpolizei hat unverzüglich um Genehmigung anzufragen (§ 100 Abs 2 Z 2); wird diese nicht erteilt, hat sie die Ermittlungshandlung „sogleich“ zu beenden und den ursprünglichen Zustand soweit wie möglich wiederherzustellen (`besteht`).
+    Ist die Genehmigung erteilt oder noch ausstehend, trifft der Satz die Pflicht nicht (`nichtGeregelt`). Die Anfrage selbst ist ein Bericht nach § 100 Abs 2 Z 2 (Anlassbericht, siehe `berichtspflicht`).
     * @key p99/abs2/satz2 -/
 def ermittlungshandlungBeenden (g : Genehmigungsantwort) : Ausgang :=
   match g with
@@ -205,8 +207,31 @@ def verstaendigungDerStaatsanwaltschaft (aufschub : Ausgang) : Ausgang :=
   | .offen => .offen
   | .ausgeschlossen | .nichtGeregelt => .nichtGeregelt
 
-/-- Beispiele zu § 99: Anordnungen der Staatsanwaltschaft und des Gerichts nach § 105 Abs 2 sind zu befolgen; bei Gefahr im Verzug ohne Anordnung der Staatsanwaltschaft, mit Beendigungspflicht bei verweigerter Genehmigungsantwort; ohne Bewilligung nur, wenn das Gesetz es ausdrücklich vorsieht;
-    der Aufschub in den Fällen Z 1 oder Z 2, mit Verständigung der Staatsanwaltschaft. -/
+/-- Die Richtung des Transports von Gegenständen in Bezug auf das Bundesgebiet (§ 99 Abs 5 Satz 2): aus dem Bundesgebiet, in das Bundesgebiet, durch das Bundesgebiet oder ohne Bezug zum Bundesgebiet. -/
+inductive Transportrichtung where
+  | ausDemBundesgebiet
+  | inDasBundesgebiet
+  | durchDasBundesgebiet
+  | ohneBezugZumBundesgebiet
+  deriving DecidableEq, Repr
+
+/-- § 99 Abs 5 Satz 2 erster Teil: „Kontrollierte Lieferung“ ist der Transport von Gegenständen aus dem, in das oder durch das Bundesgebiet, ohne dass die Staatsanwaltschaft verpflichtet wäre, nach § 2 Abs 1 vorzugehen. Ist es ein Transport von Gegenständen mit Bezug zum Bundesgebiet in einer der drei Richtungen und
+    ist die Staatsanwaltschaft nicht zum Vorgehen nach § 2 Abs 1 verpflichtet, ist es eine kontrollierte Lieferung (`besteht`); sonst sagt die Begriffsbestimmung nichts (`nichtGeregelt`).
+    * @key p99/abs5/satz2 -/
+def istKontrollierteLieferung (transportVonGegenstaenden : Bool) (r : Transportrichtung) (staatsanwaltschaftMussNachParagraph2Abs1Vorgehen : Bool) : Ausgang :=
+  if transportVonGegenstaenden && r != .ohneBezugZumBundesgebiet && !staatsanwaltschaftMussNachParagraph2Abs1Vorgehen then .besteht else .nichtGeregelt
+
+/-- § 99 Abs 5 Satz 2 zweiter Teil: Im Fall einer kontrollierten Lieferung gelten die Bestimmungen der §§ 71 und 72 des Bundesgesetzes über die justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union (EU-JZG) „sinngemäß“ (`besteht`; der Inhalt der Bestimmungen steht im Projekt nicht).
+    Liegt keine kontrollierte Lieferung vor, sagt der Satz nichts (`nichtGeregelt`); ein offenes Ergebnis bleibt offen.
+    * @key p99/abs5/satz2 -/
+def euJzgGiltSinngemaess (kontrollierteLieferung : Ausgang) : Ausgang :=
+  match kontrollierteLieferung with
+  | .besteht => .besteht
+  | .offen => .offen
+  | .ausgeschlossen | .nichtGeregelt => .nichtGeregelt
+
+/-- Beispiele zu § 99: Anordnungen der Staatsanwaltschaft und des Gerichts nach § 105 Abs 2 sind zu befolgen; bei Gefahr im Verzug ohne Anordnung der Staatsanwaltschaft, mit Beendigungspflicht bei nicht erteilter Genehmigung; ohne Bewilligung nur, wenn das Gesetz es ausdrücklich vorsieht;
+    der Aufschub in den Fällen Z 1 oder Z 2, mit Verständigung der Staatsanwaltschaft; die kontrollierte Lieferung nur bei einem Transport mit Bezug zum Bundesgebiet ohne Pflicht der Staatsanwaltschaft nach § 2 Abs 1, mit dem Verweis auf das EU-JZG. -/
 theorem ermittlungen_beispiele :
     anordnungZuBefolgen .staatsanwaltschaft = .besteht ∧ anordnungZuBefolgen .gerichtNachParagraph105Abs2 = .besteht ∧ anordnungZuBefolgen .andere = .nichtGeregelt ∧
     ohneAnordnungAusuebbar true .ja = .besteht ∧ ohneAnordnungAusuebbar true .nein = .nichtGeregelt ∧ ohneAnordnungAusuebbar true .offen = .offen ∧ ohneAnordnungAusuebbar false .ja = .nichtGeregelt ∧
@@ -216,7 +241,12 @@ theorem ermittlungen_beispiele :
     aufschubZulaessig .ja .ja .nein .nein = .besteht ∧ aufschubZulaessig .nein .nein .ja .ja = .besteht ∧ aufschubZulaessig .ja .nein .nein .nein = .nichtGeregelt ∧
     aufschubZulaessig .ja .ja .offen .offen = .besteht ∧ aufschubZulaessig .offen .ja .nein .nein = .offen ∧ aufschubZulaessig .nein .nein .nein .nein = .nichtGeregelt ∧ aufschubZulaessig .nein .nein .ja .nein = .nichtGeregelt ∧ aufschubZulaessig .nein .nein .nein .ja = .nichtGeregelt ∧
     verstaendigungDerStaatsanwaltschaft (aufschubZulaessig .ja .ja .nein .nein) = .besteht ∧ verstaendigungDerStaatsanwaltschaft .nichtGeregelt = .nichtGeregelt ∧
-    verstaendigungDerStaatsanwaltschaft .offen = .offen := by
+    verstaendigungDerStaatsanwaltschaft .offen = .offen ∧
+    istKontrollierteLieferung true .ausDemBundesgebiet false = .besteht ∧ istKontrollierteLieferung true .inDasBundesgebiet false = .besteht ∧ istKontrollierteLieferung true .durchDasBundesgebiet false = .besteht ∧
+    istKontrollierteLieferung true .ohneBezugZumBundesgebiet false = .nichtGeregelt ∧ istKontrollierteLieferung false .inDasBundesgebiet false = .nichtGeregelt ∧
+    istKontrollierteLieferung true .inDasBundesgebiet true = .nichtGeregelt ∧
+    euJzgGiltSinngemaess (istKontrollierteLieferung true .inDasBundesgebiet false) = .besteht ∧ euJzgGiltSinngemaess .nichtGeregelt = .nichtGeregelt ∧
+    euJzgGiltSinngemaess .offen = .offen ∧ euJzgGiltSinngemaess .ausgeschlossen = .nichtGeregelt := by
   decide
 
 /-! ## § 100: Berichte -/
@@ -256,7 +286,7 @@ inductive Berichtsart where
 structure Berichtslage where
   /-- Z 1: Kenntnis vom Anfangsverdacht eines schwer wiegenden Verbrechens oder einer sonstigen Straftat von besonderem öffentlichen Interesse. -/
   anfangsverdachtSchwerwiegendOderBesondersOeffentlich : Wertung := .offen
-  /-- Z 2: Eine Anordnung oder Genehmigungsantwort der Staatsanwaltschaft oder eine Entscheidung des Gerichts ist erforderlich oder zweckmäßig. -/
+  /-- Z 2: Eine Anordnung oder Genehmigung der Staatsanwaltschaft oder eine Entscheidung des Gerichts ist erforderlich oder zweckmäßig. -/
   anordnungOderEntscheidungErforderlichOderZweckmaessig : Wertung := .offen
   /-- Z 2: Die Staatsanwaltschaft verlangt einen Bericht. -/
   staatsanwaltschaftVerlangtBericht : Bool
@@ -265,7 +295,7 @@ structure Berichtslage where
   deriving DecidableEq, Repr
 
 /-- § 100 Abs 2 Z 1, 2 und 4: Die Kriminalpolizei hat der Staatsanwaltschaft zu berichten, wenn und sobald sie vom Anfangsverdacht eines schwer wiegenden Verbrechens oder einer Straftat von besonderem öffentlichen Interesse Kenntnis erlangt (Anfallsbericht),
-    eine Anordnung, Genehmigungsantwort oder Entscheidung erforderlich oder zweckmäßig ist oder die Staatsanwaltschaft einen Bericht verlangt (Anlassbericht), oder Sachverhalt und Tatverdacht soweit geklärt scheinen, dass die Staatsanwaltschaft entscheiden kann (Abschlussbericht).
+    eine Anordnung, Genehmigung oder Entscheidung erforderlich oder zweckmäßig ist oder die Staatsanwaltschaft einen Bericht verlangt (Anlassbericht), oder Sachverhalt und Tatverdacht soweit geklärt scheinen, dass die Staatsanwaltschaft entscheiden kann (Abschlussbericht).
     Die Voraussetzung löst die Pflicht aus (`besteht`); sonst sagt der Absatz nichts (`nichtGeregelt`). Der Zwischenbericht (Z 3) rechnet `zwischenberichtPflicht`, hier ist er `nichtGeregelt`.
     * @key p100/abs2/satz1
     * @key p100/abs2/z1

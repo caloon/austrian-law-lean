@@ -180,7 +180,7 @@ inductive Bewilligungsgegenstand where
 
 /-- § 105 Abs 1 Satz 1: Das Gericht hat über Anträge auf Verhängung und Fortsetzung der Untersuchungshaft sowie auf Bewilligung bestimmter anderer Zwangsmittel zu entscheiden: Für diese Anträge besteht die Entscheidungspflicht des Gerichts (`besteht`), für die entscheidende Stelle `Gericht`;
     jede andere Stelle und jeder andere Gegenstand ist nicht geregelt (`nichtGeregelt`).
-    Das Gericht prüft den Antrag trotz mangelhafter Begründung inhaltlich (RS0129394, zu § 105 Abs 2): Eine nur auf mangelhafte Begründung gestützte Zurückweisung ohne Prüfung verletzt das Gesetz (`StaatsanwaltschaftErmittlungsverfahren.zurueckweisungWegenBegruendungZulaessig`).
+    Das Gericht prüft den Antrag trotz mangelhafter Begründung inhaltlich (RS0129394, zu § 105 Abs 2): Eine nur auf mangelhafte Begründung gestützte Zurückweisung ohne Prüfung verletzt das Gesetz; das ist die Sicht des OGH, der das OLG Graz (RG0000080) widerspricht (beide Sichten: `StaatsanwaltschaftErmittlungsverfahren.zurueckweisungWegenBegruendung`).
     * @key p105/abs1/satz1 -/
 def entscheidungUeberAntrag (g : Bewilligungsgegenstand) (entscheidende : Stelle) : Ausgang :=
   match g with

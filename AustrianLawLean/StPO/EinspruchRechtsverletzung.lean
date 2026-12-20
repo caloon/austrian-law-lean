@@ -66,7 +66,7 @@ Gelesen und nicht übernommen: RS0133225 (die Garantien der MRK fließen über �
 
 **Rechtsprechung:** OGH RS0128498 (`ECLI:AT:OGH0002:2012:RS0128498`), 2012: »Kriminalpolizeiliche Zwangsakte, die ohne gerichtliche oder staatsanwaltliche Anordnung vorgenommen wurden, unterliegen, ausschließlich der Kognitionsbefugnis der Unabhängigen Verwaltungssenate gemäß § 88 SPG. Im Fall kriminalpolizeilichen Handelns aufgrund einer staatsanwaltschaftlichen Anordnung hingegen liegt ein Akt der Gerichtsbarkeit gemäß Art 90a B-VG vor, weshalb in diesem Bereich ein Einspruch gemäß § 106 StPO zulässig und von den Strafgerichten meritorisch zu erledigen ist. Lediglich im Fall einer offenkundigen Überschreitung der staatsanwaltschaftlichen Anordnung durch die Polizei im Sinn eines Exzesses liegt ein der Verwaltung zuzurechnendes Organhandeln vor.« Dagegen OGH RS0125168 (`ECLI:AT:OGH0002:2009:RS0125168`), 2009: »1. Gerichtliche Feststellung und Bereinigung - wie hier behauptet - durch die Kriminalpolizei (§ 18 StPO) ohne staatsanwaltliche Anordnung begangener Verletzungen des Art 5 MRK wird seit 1. Jänner 2008 bis zur Beendigung des Ermittlungsverfahrens über Einspruch wegen Rechtsverletzung nach § 106 Abs 1 Z 2 StPO ermöglicht. 2. Die Staatsanwaltschaft kann einem (bloß) darauf gerichteten Begehren nicht iS des § 107 Abs 1 vierter Satz StPO entsprechen, sodass das Gericht über einen solchen (zulässigen) Einspruch stets in der Sache zu entscheiden hat. 3. Nach Ausschöpfung des durch § 107 Abs 3 erster Satz StPO eröffneten Instanzenzugs kann beim Obersten Gerichtshof geltend gemacht werden, dass die Anerkennung und der allenfalls mögliche Ausgleich einer durch die Kriminalpolizei geschehenen Grundrechtsverletzung unterblieben ist; im Fall des Art 5 MRK mit Grundrechtsbeschwerde (§ 1 Abs 1 GRBG), sonst mit Erneuerungsantrag (auch) ohne vorherige Anrufung des EGMR (13Os 16/09s).« Der Rechtssatz RS0125168 ist der frühere und betrifft nur Art 5 MRK; RS0128498 nennt keine Ausnahme.
 
-**Modell:** Das Modell rechnet beide: kriminalpolizeiliches Handeln ohne Anordnung ist grundsätzlich `ausgeschlossen`, außer bei Verletzung des Art 5 MRK (`einspruchGegenPolizeihandeln` mit dem Parameter verletzungDesArt5MRK); der Exzess ist ausgeschlossen. `einspruchsrecht_beispiele` zeigt die Fälle.
+**Modell:** Das Modell entscheidet die Spannung nicht. Kriminalpolizeiliches Handeln ohne Anordnung ist ohne Verletzung des Art 5 MRK `ausgeschlossen` (RS0128498; RS0125168 nennt nur Art 5 MRK). Bei einer behaupteten Verletzung des Art 5 MRK hängt das Ergebnis an der Lesart, ob RS0125168 neben dem späteren und allgemeineren RS0128498 fortgilt: Sie ist eine Eingabe (`einspruchGegenPolizeihandeln`, Parameter artikel5MrkAusnahmeGilt, Wertung, im Beispiel `offen`): `ja` ergibt den Einspruch (`besteht`, RS0125168), `nein` den Ausschluss (RS0128498), `offen` bleibt `offen`. Der Exzess ist `ausgeschlossen`. `einspruchsrecht_beispiele` zeigt die drei Fälle.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -140,12 +140,13 @@ inductive Polizeihandeln where
   deriving DecidableEq, Repr
 
 /-- Einspruch gegen Handeln der Kriminalpolizei: Kriminalpolizeiliches Handeln auf Grund einer staatsanwaltschaftlichen Anordnung ist ein Akt der Gerichtsbarkeit (Art 90a B-VG): Der Einspruch ist zulässig (`besteht`; RS0128498). Zwangsakte ohne gerichtliche oder staatsanwaltliche Anordnung unterliegen
-    ausschließlich der Kognitionsbefugnis der Unabhängigen Verwaltungssenate nach § 88 SPG (`ausgeschlossen`), ebenso ein offenkundiger Exzess (RS0128498); eine Verletzung des Art 5 MRK durch die Kriminalpolizei ohne staatsanwaltliche Anordnung wird dagegen über Einspruch nach § 106 Abs 1 Z 2 gerichtlich festgestellt und bereinigt (`besteht`; RS0125168, siehe Spannungen).
+    ausschließlich der Kognitionsbefugnis der Unabhängigen Verwaltungssenate nach § 88 SPG (`ausgeschlossen`), ebenso ein offenkundiger Exzess (RS0128498); eine Verletzung des Art 5 MRK durch die Kriminalpolizei ohne staatsanwaltliche Anordnung wird nach dem früheren RS0125168 über Einspruch nach § 106 Abs 1 Z 2 gerichtlich festgestellt und bereinigt.
+    Ob dieser frühere Rechtssatz neben dem späteren RS0128498 fortgilt, ist offen (siehe Spannungen) und eine Eingabe: `artikel5MrkAusnahmeGilt` (`ja`: `besteht`, `nein`: `ausgeschlossen`, `offen`: `offen`). Ohne Verletzung des Art 5 MRK gilt nur RS0128498 (`ausgeschlossen`).
     Die Stelle ist mit `einspruchsrecht` gemeinsam gerechnet. -/
-def einspruchGegenPolizeihandeln (h : Polizeihandeln) (verletzungDesArt5MRK : Bool) : Ausgang :=
+def einspruchGegenPolizeihandeln (h : Polizeihandeln) (verletzungDesArt5MRK : Bool) (artikel5MrkAusnahmeGilt : Wertung) : Ausgang :=
   match h with
   | .aufAnordnungDerStaatsanwaltschaft => .besteht
-  | .ohneAnordnung => if verletzungDesArt5MRK then .besteht else .ausgeschlossen
+  | .ohneAnordnung => if verletzungDesArt5MRK then vonWertungAusloesend artikel5MrkAusnahmeGilt else .ausgeschlossen
   | .exzess => .ausgeschlossen
 
 /-- § 106 Abs 1 Schlussteil Satz 1: Im Fall des Todes der zum Einspruch berechtigten Person kommt dieses Recht den in § 65 Z 1 lit b erwähnten Angehörigen zu (`besteht`; Brücke `Hinterbliebene.betroffener`: Ehegatte, eingetragener Partner, Lebensgefährte, Verwandte in gerader Linie, Geschwister,
@@ -163,13 +164,14 @@ def verletzungDurchErmessen (gesetzSiehtErmessenVor ermessenImSinnDesGesetzesGeb
   | .nein => .nichtGeregelt
   | .offen => .offen
 
-/-- Beispiele zu Abs 1: Einspruch bei behaupteter Verweigerung eines Rechts oder behaupteter rechtswidriger Maßnahme, nur bei hoheitlicher Befugnisausübung; die Kriminalpolizei auf Anordnung der Staatsanwaltschaft ja, ohne Anordnung nur bei Verletzung des Art 5 MRK, der Exzess nie; die Hinterbliebenen nach dem Tod;
+/-- Beispiele zu Abs 1: Einspruch bei behaupteter Verweigerung eines Rechts oder behaupteter rechtswidriger Maßnahme, nur bei hoheitlicher Befugnisausübung; die Kriminalpolizei auf Anordnung der Staatsanwaltschaft ja, ohne Anordnung ohne Verletzung des Art 5 MRK nie, bei Verletzung des Art 5 MRK je nach Lesart (RS0125168 neben RS0128498: ja, nein, offen), der Exzess nie; die Hinterbliebenen nach dem Tod;
     kein Verletzungsfall bei gesetzmäßig gebrauchtem Ermessen. -/
 theorem einspruchsrecht_beispiele :
     einspruchsrecht ⟨true, false, true⟩ = .besteht ∧ einspruchsrecht ⟨false, true, true⟩ = .besteht ∧ einspruchsrecht ⟨false, false, true⟩ = .nichtGeregelt ∧
     einspruchsrecht ⟨true, true, false⟩ = .ausgeschlossen ∧
-    einspruchGegenPolizeihandeln .aufAnordnungDerStaatsanwaltschaft false = .besteht ∧ einspruchGegenPolizeihandeln .ohneAnordnung true = .besteht ∧
-    einspruchGegenPolizeihandeln .ohneAnordnung false = .ausgeschlossen ∧ einspruchGegenPolizeihandeln .exzess true = .ausgeschlossen ∧
+    einspruchGegenPolizeihandeln .aufAnordnungDerStaatsanwaltschaft false .nein = .besteht ∧ einspruchGegenPolizeihandeln .ohneAnordnung true .ja = .besteht ∧
+    einspruchGegenPolizeihandeln .ohneAnordnung true .nein = .ausgeschlossen ∧ einspruchGegenPolizeihandeln .ohneAnordnung true .offen = .offen ∧
+    einspruchGegenPolizeihandeln .ohneAnordnung false .ja = .ausgeschlossen ∧ einspruchGegenPolizeihandeln .exzess true .ja = .ausgeschlossen ∧
     einspruchsrechtNachTod .ehegatte = .besteht ∧ einspruchsrechtNachTod .geschwister = .besteht ∧ einspruchsrechtNachTod .verwandterGeraderLinie = .besteht ∧
     einspruchsrechtNachTod .sonstige = .nichtGeregelt ∧ einspruchsrechtNachTod .andererAngehoerigerZeuge = .nichtGeregelt ∧
     verletzungDurchErmessen .ja .ja = .ausgeschlossen ∧ verletzungDurchErmessen .ja .nein = .nichtGeregelt ∧ verletzungDurchErmessen .nein .ja = .nichtGeregelt ∧
@@ -244,19 +246,29 @@ def verstaendigungsMaengel (demEinspruchEntsprochen : Bool) (sagtDass sagtWie be
     (if belehrtUeberGerichtsentscheidung then [] else [.nichtVerstaendigtUeberRechtAufGerichtsentscheidung])
   else []
 
-/-- § 106 Abs 5 Satz 1: Wenn die Staatsanwaltschaft dem Einspruch nicht binnen vier Wochen entspricht oder der Einspruchswerber eine Entscheidung des Gerichts verlangt, hat sie den Einspruch unverzüglich an das Gericht weiterzuleiten (`besteht`).
-    Die Vierwochenfrist läuft ab dem Einlangen bei der Staatsanwaltschaft (Lesart, siehe Wortlautfragen; `Fristberechnung84.wochenfristEnde`). Hat sie rechtzeitig entsprochen und wird keine Entscheidung verlangt, sagt der Satz nichts (`nichtGeregelt`); ist die Frist noch nicht abgelaufen, ohne dass die Entscheidung verlangt wurde, ebenso.
+/-- § 106 Abs 5 Satz 1: Wenn die Staatsanwaltschaft dem Einspruch „nicht binnen vier Wochen“ entspricht oder der Einspruchswerber eine Entscheidung des Gerichts verlangt, hat sie den Einspruch unverzüglich an das Gericht weiterzuleiten (`besteht`).
+    Die Vierwochenfrist läuft ab dem Einlangen bei der Staatsanwaltschaft (Lesart, siehe Wortlautfragen; `Fristberechnung84.wochenfristEnde`). `entsprochenAm` ist der Tag, an dem sie dem Einspruch entsprochen hat (`none`: bisher nicht): Entspricht sie erst nach dem Fristende, ist die Pflicht mit Ablauf der Frist entstanden;
+    entspricht sie nicht und die Frist ist noch nicht abgelaufen (`heute` nicht nach dem Fristende) und wird keine Entscheidung verlangt, sagt der Satz nichts (`nichtGeregelt`); ebenso, wenn sie rechtzeitig entsprochen hat und keine Entscheidung verlangt wird.
     * @key p106/abs5/satz1 -/
-def weiterleitungAnGericht (k : Fristkalender) (einlangen heute : Tag) (staatsanwaltschaftHatEntsprochen gerichtsentscheidungVerlangt : Bool) : Ausgang :=
-  if gerichtsentscheidungVerlangt || (!staatsanwaltschaftHatEntsprochen && wochenfristEnde k einlangen 4 < heute) then .besteht else .nichtGeregelt
+def weiterleitungAnGericht (k : Fristkalender) (einlangen heute : Tag) (entsprochenAm : Option Tag) (gerichtsentscheidungVerlangt : Bool) : Ausgang :=
+  let ende := wochenfristEnde k einlangen 4
+  let nichtBinnenVierWochenEntsprochen := match entsprochenAm with
+    | none => ende < heute
+    | some t => ende < t
+  if gerichtsentscheidungVerlangt || nichtBinnenVierWochenEntsprochen then .besteht else .nichtGeregelt
 
 /-- § 106 Abs 5 Satz 2: Stellungnahmen der Staatsanwaltschaft und der Kriminalpolizei hat das Gericht dem Einspruchswerber zur Äußerung „binnen einer festzusetzenden, sieben Tage nicht übersteigenden Frist“ zuzustellen. Eine festgesetzte Frist bis zu sieben Tagen ist zulässig (`besteht`),
     eine längere ist `ausgeschlossen`. Das Ende der Äußerungsfrist rechnet `Fristberechnung84.fristende`.
     * @key p106/abs5/satz2 -/
 def aeusserungsfristZulaessig (tage : Nat) : Ausgang := if tage ≤ 7 then .besteht else .ausgeschlossen
 
+/-- § 106 Abs 5 Satz 2 erster Teil: Liegen Stellungnahmen der Staatsanwaltschaft oder der Kriminalpolizei vor, hat sie das Gericht dem Einspruchswerber zur Äußerung zuzustellen (`besteht`); liegt keine vor, sagt der Satz nichts (`nichtGeregelt`). Die Frist dazu regelt `aeusserungsfristZulaessig`.
+    * @key p106/abs5/satz2 -/
+def stellungnahmeZuzustellen (stellungnahmeVonStaatsanwaltschaftOderKriminalpolizeiLiegtVor : Bool) : Ausgang :=
+  if stellungnahmeVonStaatsanwaltschaftOderKriminalpolizeiLiegtVor then .besteht else .nichtGeregelt
+
 /-- Beispiele zu Abs 2 bis 5: Die Verbindung nur bei derselben Maßnahme (RS0133857); das Beschwerdegericht entscheidet über den Einspruch; sechs Wochen ab Kenntnis am Montag, dem 2. November 2026, enden am Montag, dem 14. Dezember 2026; bei der Post zählt die Aufgabe; der Mangel einzeln;
-    die Kriminalpolizei erhält Gelegenheit zur Stellungnahme; die Staatsanwaltschaft entspricht dem berechtigten Einspruch, verständigt und leitet nach vier Wochen oder auf Verlangen weiter; die Äußerungsfrist höchstens sieben Tage (sieben Tage ab Mittwoch, dem 2. Dezember 2026, enden am Mittwoch, dem 9. Dezember). -/
+    die Kriminalpolizei erhält Gelegenheit zur Stellungnahme; die Staatsanwaltschaft entspricht dem berechtigten Einspruch, verständigt und leitet weiter, wenn sie nicht binnen vier Wochen entspricht (Einlangen am 1. Dezember 2026: Fristende Dienstag, der 29. Dezember; ein Entsprechen am 30. Dezember ist zu spät, die Pflicht besteht) oder auf Verlangen; die Stellungnahmen sind zuzustellen, die Äußerungsfrist höchstens sieben Tage (sieben Tage ab Mittwoch, dem 2. Dezember 2026, enden am Mittwoch, dem 9. Dezember). -/
 theorem einspruch_abs2_bis_5_beispiele :
     einspruchMitBeschwerdeZuVerbinden true true = .besteht ∧ einspruchMitBeschwerdeZuVerbinden true false = .nichtGeregelt ∧ einspruchMitBeschwerdeZuVerbinden false true = .nichtGeregelt ∧
     beschwerdegerichtEntscheidetUeberEinspruch true = .besteht ∧ beschwerdegerichtEntscheidetUeberEinspruch false = .nichtGeregelt ∧
@@ -270,9 +282,13 @@ theorem einspruch_abs2_bis_5_beispiele :
     einspruchStattzugeben .ja = .besteht ∧ einspruchStattzugeben .nein = .ausgeschlossen ∧ einspruchStattzugeben .offen = .offen ∧
     verstaendigungsMaengel true true true true = [] ∧ verstaendigungsMaengel true true false true = [.nichtVerstaendigtAufWelcheWeise] ∧ verstaendigungsMaengel true false true false = [.nichtVerstaendigtDassEntsprochen, .nichtVerstaendigtUeberRechtAufGerichtsentscheidung] ∧
     verstaendigungsMaengel false false false false = [] ∧
-    weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 30) false false = .besteht ∧ weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 29) false false = .nichtGeregelt ∧
-    weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 30) true false = .nichtGeregelt ∧ weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 2) true true = .besteht ∧
+    weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 30) none false = .besteht ∧ weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 29) none false = .nichtGeregelt ∧
+    weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 30) (some (tagNr 2026 12 29)) false = .nichtGeregelt ∧
+    weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 30) (some (tagNr 2026 12 30)) false = .besteht ∧
+    weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2027 1 10) (some (tagNr 2027 1 10)) false = .besteht ∧
+    weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 2) (some (tagNr 2026 12 2)) true = .besteht ∧
     aeusserungsfristZulaessig 7 = .besteht ∧ aeusserungsfristZulaessig 8 = .ausgeschlossen ∧
+    stellungnahmeZuzustellen true = .besteht ∧ stellungnahmeZuzustellen false = .nichtGeregelt ∧
     fristende (argKalender .offen) (tagNr 2026 12 2) 7 = tagNr 2026 12 9 := by
   decide +kernel
 

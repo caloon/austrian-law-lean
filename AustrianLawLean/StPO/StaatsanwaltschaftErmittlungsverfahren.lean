@@ -47,8 +47,8 @@ Gelesen und nicht übernommen: § 101 RS0129012 (Einspruch wegen Rechtsverletzun
 RS0133323 (Aufklärungspflicht bei Anfangsverdacht, Erheblichkeit und Datenverarbeitung: Gegenstand der §§ 2, 4 und 74), RS0111316, RS0097512 und RS0097199 (Protokollierung gerichtlicher Untersuchungshandlungen nach der früheren Gliederung der §§ 101, 104 bis 107); § 102 RS0097518 (Vorerhebungsakt und Voruntersuchungsakt, frühere Gliederung), RS0097507 (Verteidiger als an der Sache Beteiligter, frühere Gliederung).
 
 * **OGH RS0126851** (`ECLI:AT:OGH0002:2011:RS0126851`, Norm StPO § 101 Abs 1 Satz 1): »Die Staatsanwaltschaft leitet das Ermittlungsverfahren und ist demgemäß ab der Berichterstattung der Kriminalpolizei nach § 113 Abs 2 StPO in diesem Abschnitt des Strafprozesses ua für die Verwahrung sichergestellter Gegenstände verantwortlich. Durch die Einbringung der Anklage verliert sie diese verfahrensführende Rolle an das Gericht und wird zur bloßen Beteiligten.« Das Modell übernimmt es über die Brücke `Staatsanwaltschaft.befugnis20`: Nach der Anklage ist die Staatsanwaltschaft nicht mehr die verfahrensführende Stelle (`leitungUndEntscheidung`).
-* **OGH RS0129394** (`ECLI:AT:OGH0002:2014:RS0129394`, Norm StPO § 101 Abs 3 Satz 1): »Das Erfordernis der Begründung eines Antrags der Staatsanwaltschaft ist allein am Zweck zu messen, dem Gericht eine Tatsachengrundlage für eine rechts‑ und sachrichtige Entscheidung zu vermitteln, wobei die staatsanwaltschaftliche Begründung nicht jenen Anforderungen entsprechen muss, die an einen gerichtlichen Beschluss oder ein Urteil gestellt werden.« »Eine ‑ nur auf mangelhafte Begründung gestützte, ohne Prüfung der inhaltlichen Berechtigung erfolgte ‑ Zurückweisung eines auf deren Bewilligung gerichteten Antrags verletzt daher das Gesetz.« Das Modell führt die Zurückweisung allein wegen der Begründung als ausgeschlossen (`zurueckweisungWegenBegruendungZulaessig`); siehe Spannungen.
-* **OLG Graz RG0000080** (`ECLI:AT:OLG0639:2012:RG0000080`, Norm StPO § 101 Abs 3 Satz 1): »Legt die Staatsanwaltschaft die gesetzlichen Voraussetzungen für ein Zwangsmittel (hier: Auskunft über Bankkonten und Bankgeschäfte) nicht dar, ist ihr Antrag auf gerichtliche Bewilligung desselben zurückzuweisen.« Siehe Spannungen.
+* **OGH RS0129394** (`ECLI:AT:OGH0002:2014:RS0129394`, Norm StPO § 101 Abs 3 Satz 1): »Das Erfordernis der Begründung eines Antrags der Staatsanwaltschaft ist allein am Zweck zu messen, dem Gericht eine Tatsachengrundlage für eine rechts‑ und sachrichtige Entscheidung zu vermitteln, wobei die staatsanwaltschaftliche Begründung nicht jenen Anforderungen entsprechen muss, die an einen gerichtlichen Beschluss oder ein Urteil gestellt werden.« »Eine ‑ nur auf mangelhafte Begründung gestützte, ohne Prüfung der inhaltlichen Berechtigung erfolgte ‑ Zurückweisung eines auf deren Bewilligung gerichteten Antrags verletzt daher das Gesetz.« Das Modell rechnet die Zurückweisung allein wegen der Begründung als Lesart (`zurueckweisungWegenBegruendung`); siehe Spannungen.
+* **OLG Graz RG0000080** (`ECLI:AT:OLG0639:2012:RG0000080`, Norm StPO § 101 Abs 3 Satz 1): »Legt die Staatsanwaltschaft die gesetzlichen Voraussetzungen für ein Zwangsmittel (hier: Auskunft über Bankkonten und Bankgeschäfte) nicht dar, ist ihr Antrag auf gerichtliche Bewilligung desselben zurückzuweisen.« Das Modell rechnet es als Gegenlesart zu RS0129394 (`zurueckweisungWegenBegruendung`). Siehe Spannungen.
 * **OLG Linz RL0000078** (`ECLI:AT:OLG0459:2008:RL0000078`, Norm StPO § 101 Abs 2 Satz 2): »Zwar sind gerichtliche Beweisaufnahmen bei "glamourösen" Fällen nicht auf "politische Strafsachen" eingeschränkt; im Fall eines gegen einen aktiven Rechtsanwalt wegen verschiedener (nicht außergewöhnlicher) Vermögensdelikte zu führenden Strafverfahrens liegt jedoch kein besonderes öffentliches Interesse iSd § 101 Abs 2 StPO vor.« Ein Anwendungsfall der Wertung ‚besonderes öffentliches Interesse‘ (`gerichtlicheBeweisaufnahmeBeantragen`).
 
 ## Spannungen
@@ -58,15 +58,15 @@ RS0133323 (Aufklärungspflicht bei Anfangsverdacht, Erheblichkeit und Datenverar
 
 **Wortlaut:** § 101 Abs 3 Satz 1 „Die Staatsanwaltschaft hat ihre Anträge nach Abs. 2 zu begründen und sie dem Gericht samt den Akten zu übermitteln.“ (NOR40050560)
 
-**Rechtsprechung:** OGH RS0129394 (`ECLI:AT:OGH0002:2014:RS0129394`), 2014: »Eine ‑ nur auf mangelhafte Begründung gestützte, ohne Prüfung der inhaltlichen Berechtigung erfolgte ‑ Zurückweisung eines auf deren Bewilligung gerichteten Antrags verletzt daher das Gesetz.« Dagegen OLG Graz RG0000080 (`ECLI:AT:OLG0639:2012:RG0000080`), 2012: »Legt die Staatsanwaltschaft die gesetzlichen Voraussetzungen für ein Zwangsmittel (hier: Auskunft über Bankkonten und Bankgeschäfte) nicht dar, ist ihr Antrag auf gerichtliche Bewilligung desselben zurückzuweisen.« Der Rechtssatz des Obersten Gerichtshofs ist der spätere; der Wortlaut sagt nichts über die Folge einer mangelhaften Begründung.
+**Rechtsprechung:** OGH RS0129394 (`ECLI:AT:OGH0002:2014:RS0129394`), 2014: »Eine ‑ nur auf mangelhafte Begründung gestützte, ohne Prüfung der inhaltlichen Berechtigung erfolgte ‑ Zurückweisung eines auf deren Bewilligung gerichteten Antrags verletzt daher das Gesetz.« Dagegen OLG Graz RG0000080 (`ECLI:AT:OLG0639:2012:RG0000080`), 2012: »Legt die Staatsanwaltschaft die gesetzlichen Voraussetzungen für ein Zwangsmittel (hier: Auskunft über Bankkonten und Bankgeschäfte) nicht dar, ist ihr Antrag auf gerichtliche Bewilligung desselben zurückzuweisen.« Der Rechtssatz des Obersten Gerichtshofs ist der spätere; ob er den des Oberlandesgerichts ersetzt, sagt keiner der beiden, und der Wortlaut sagt nichts über die Folge einer mangelhaften Begründung.
 
-**Modell:** Das Modell folgt dem Rechtssatz des Obersten Gerichtshofs: Eine Zurückweisung allein wegen der Begründung ohne inhaltliche Prüfung ist `ausgeschlossen` (`zurueckweisungWegenBegruendungZulaessig false`); der Satz des Oberlandesgerichts wird als überholt nicht gerechnet. `staatsanwaltschaft_abs2_bis_4_beispiele` zeigt den Fall.
+**Modell:** Das Modell entscheidet die Spannung nicht. Dass der Rechtssatz des Obersten Gerichtshofs der spätere und höherrangige ist, genügt dafür nicht: Kein Rechtssatz sagt, dass RG0000080 überholt ist, und der Wortlaut sagt nichts zur Folge. Beide Sichten sind gerechnet (`zurueckweisungWegenBegruendung`, Parameter oghSichtGilt, Wertung): `ja` ergibt die Sicht des RS0129394 (Zurückweisung allein wegen der Begründung ohne inhaltliche Prüfung: `ausgeschlossen`), `nein` die Sicht des RG0000080 (Zurückweisung, wenn die Voraussetzungen nicht dargelegt sind: `besteht`), `offen` bleibt `offen`, soweit die Sichten verschieden ausgehen. `staatsanwaltschaft_abs2_bis_4_beispiele` zeigt die Fälle.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Werktag‘ (§ 102 Abs 3):** Das Gesetz sagt nicht, ob der Samstag ein Werktag ist; das Modell liest Werktag als einen Tag, der kein freier Tag nach § 84 Abs 1 Z 5 ist (kein Samstag, Sonntag, Feiertag oder Karfreitag; `naechsterWerktag`). Der Tag der Bewilligung zählt nicht mit.
 * **‚Widrigenfalls‘ (§ 102 Abs 3):** Ob die Bewilligung nur dann außer Kraft tritt, wenn die Anordnung nicht rechtzeitig ergeht, sagt der Text nicht ausdrücklich; das Modell ordnet den rechtzeitigen Fall als ‚nicht geregelt‘ (Ausgang nichtGeregelt) ein (`bewilligungAusserKraft`), nicht als ausgeschlossen.
-* **‚Soweit zweckmäßig‘ (§ 103 Abs 1 Satz 2):** Der Satz kann auf Beteiligung und Aufträge oder nur auf die Aufträge bezogen werden; das Modell bezieht ihn nur auf die einzelnen Aufträge (`mitwirkungZulaessig`), die Beteiligung an allen Ermittlungen steht ohne Einschränkung.
+* **‚Soweit zweckmäßig‘ (§ 103 Abs 1 Satz 2):** Der Satz kann auf Beteiligung und Aufträge oder nur auf die Aufträge bezogen werden; der Text legt es nicht fest und kein Rechtssatz liegt vor. Das Modell führt den Bezug als Eingabe (`mitwirkungZulaessig`, Parameter zweckmaessigBegrenztAuchBeteiligung, Wertung): `nein` begrenzt nur die einzelnen Aufträge, `ja` auch die Beteiligung, `offen` rechnet beides und bleibt offen, soweit es verschieden ausgeht. Die Aufträge sind in beiden Lesarten an die Zweckmäßigkeit gebunden (‚soweit‘, notwendige Bedingung).
 * **‚Erklärter Wille‘ (§ 101 Abs 1 Satz 2):** Wann und wie die Staatsanwaltschaft ihren Willen erklärt, sagt der Text nicht; das Modell nimmt die Erklärung als Tatsache (Parameter erklaerterWilleDagegen von `verfahrenGegenWillenDerStaatsanwaltschaft`).
 * **‚Mündlich‘ ohne Zwangsmaßnahme (§ 102 Abs 1 Satz 3):** Die Form anderer Anordnungen und Genehmigungen als Zwangsmaßnahmen sagt § 102 Abs 1 nicht; das Modell lässt sie offen (Ausgang nichtGeregelt).
 
@@ -90,7 +90,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-04.md`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 101, 102, 103 StPO, OGH RS0126851, RS0129394, OLG RG0000080, RL0000078 | `ermittlungsleitung_beispiele`, `staatsanwaltschaft_abs2_bis_4_beispiele`, `anordnung_der_staatsanwaltschaft_zu_befolgen`, `staatsanwaltliche_anordnung_beispiele`, `ermittlungen_staatsanwaltschaft_beispiele`, `eigene_ermittlung_ist_ermittlung`, `keine_neun_freien_tage_in_folge`
+-- Modultabelle: §§ 101, 102, 103 StPO, OGH RS0126851, RS0129394, OLG RG0000080, RL0000078 | `ermittlungsleitung_beispiele`, `staatsanwaltschaft_abs2_bis_4_beispiele`, `anordnung_der_staatsanwaltschaft_zu_befolgen`, `staatsanwaltliche_anordnung_beispiele`, `ermittlungen_staatsanwaltschaft_beispiele`, `eigene_ermittlung_ist_ermittlung`, `keine_neun_freien_tage_in_folge_2026_2027`
 
 namespace AustrianLawLean.StPO.StaatsanwaltschaftErmittlungsverfahren
 
@@ -153,12 +153,19 @@ inductive Antragsmangel where
 def antragsMaengel (begruendet aktenUebermittelt : Bool) : List Antragsmangel :=
   (if begruendet then [] else [.nichtBegruendet]) ++ (if aktenUebermittelt then [] else [.aktenNichtUebermittelt])
 
-/-- Die Zurückweisung eines Antrags der Staatsanwaltschaft wegen Mängeln der Begründung (RS0129394, zu Abs 3 Satz 1; siehe Spannungen zu RG0000080): Das Erfordernis der Begründung ist allein am Zweck zu messen, dem Gericht eine Tatsachengrundlage für eine rechts- und sachrichtige Entscheidung zu vermitteln;
-    das Gericht hat ungeachtet der Antragsbegründung das Vorliegen der Voraussetzungen der Zwangsmaßnahme inhaltlich zu prüfen. Eine nur auf mangelhafte Begründung gestützte Zurückweisung ohne inhaltliche Prüfung verletzt das Gesetz (`ausgeschlossen`);
-    wurde inhaltlich geprüft, sagt der Rechtssatz nichts (`nichtGeregelt`).
+/-- Wählt je nach Lesart (`ja`: erste, `nein`: zweite Sicht) das Ergebnis; ist die Lesart offen, bleibt es offen, soweit die beiden Sichten verschieden ausgehen (stimmen sie überein, steht das Ergebnis fest). -/
+def nachLesart (a b : Ausgang) : Wertung → Ausgang
+  | .ja => a
+  | .nein => b
+  | .offen => if a = b then a else .offen
+
+/-- Die Zurückweisung eines Antrags der Staatsanwaltschaft allein wegen Mängeln der Begründung (zu Abs 3 Satz 1), mit zwei Sichten, die sich widersprechen (siehe Spannungen). Der Antrag wird zurückgewiesen, ohne dass inhaltlich geprüft wurde, wenn die Begründung die gesetzlichen Voraussetzungen nicht darlegt (`voraussetzungenNichtDargelegt`):
+    * **Sicht des OGH (RS0129394):** Das Erfordernis der Begründung ist allein am Zweck zu messen, dem Gericht eine Tatsachengrundlage zu vermitteln; eine nur auf mangelhafte Begründung gestützte Zurückweisung ohne inhaltliche Prüfung verletzt das Gesetz (`ausgeschlossen`); wurde inhaltlich geprüft, sagt der Rechtssatz nichts (`nichtGeregelt`).
+    * **Sicht des OLG Graz (RG0000080):** Legt die Staatsanwaltschaft die gesetzlichen Voraussetzungen nicht dar, ist der Antrag zurückzuweisen (`besteht`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
+    Welche gilt, ist die Eingabe `oghSichtGilt` (Wertung, `offen`: beide Sichten rechnen, bleibt offen, soweit sie verschieden ausgehen).
     * Rechtsprechung zu § 101 Abs 3 Satz 1. -/
-def zurueckweisungWegenBegruendungZulaessig (inhaltlichGeprueft : Bool) : Ausgang :=
-  if inhaltlichGeprueft then .nichtGeregelt else .ausgeschlossen
+def zurueckweisungWegenBegruendung (inhaltlichGeprueft voraussetzungenNichtDargelegt : Bool) (oghSichtGilt : Wertung) : Ausgang :=
+  nachLesart (if inhaltlichGeprueft then .nichtGeregelt else .ausgeschlossen) (if voraussetzungenNichtDargelegt then .besteht else .nichtGeregelt) oghSichtGilt
 
 /-- § 101 Abs 3 Satz 2: Bewilligt das Gericht eine Maßnahme, entscheidet die Staatsanwaltschaft über die Durchführung (`besteht`); ohne Bewilligung oder für eine andere Stelle sagt der Satz nichts (`nichtGeregelt`).
     * @key p101/abs3/satz2 -/
@@ -182,7 +189,7 @@ theorem anordnung_der_staatsanwaltschaft_zu_befolgen :
     anordnungZuBefolgen .staatsanwaltschaft = .besteht ∧ weitereErmittlungenAnordnen .ja = .besteht := by
   decide
 
-/-- Beispiele zu Abs 2 bis 4: Anträge nur, soweit die Anordnung einer Bewilligung bedarf; gerichtliche Beweisaufnahmen bei besonderem öffentlichen Interesse, nicht in den Fällen der §§ 149 Abs 3 und 165 Abs 2; Mängel des Antrags einzeln; die Zurückweisung allein wegen der Begründung ohne Inhaltsprüfung ist ausgeschlossen;
+/-- Beispiele zu Abs 2 bis 4: Anträge nur, soweit die Anordnung einer Bewilligung bedarf; gerichtliche Beweisaufnahmen bei besonderem öffentlichen Interesse, nicht in den Fällen der §§ 149 Abs 3 und 165 Abs 2; Mängel des Antrags einzeln; die Zurückweisung allein wegen der Begründung ohne Inhaltsprüfung: nach dem OGH (RS0129394) ausgeschlossen, nach dem OLG Graz (RG0000080) bei nicht dargelegten Voraussetzungen zurückzuweisen, offen, welche Sicht gilt;
     nach der Bewilligung entscheidet die Staatsanwaltschaft über die Durchführung und sieht ab, wenn die Voraussetzungen wegfallen oder sich ändern; weitere Ermittlungen, soweit erforderlich. -/
 theorem staatsanwaltschaft_abs2_bis_4_beispiele :
     bewilligungsantragStellen true = .besteht ∧ bewilligungsantragStellen false = .nichtGeregelt ∧
@@ -190,7 +197,10 @@ theorem staatsanwaltschaft_abs2_bis_4_beispiele :
     gerichtlicheBeweisaufnahmeBeantragen true .ja = .nichtGeregelt ∧ gerichtlicheBeweisaufnahmeBeantragen false .offen = .offen ∧
     antragsMaengel true true = [] ∧ antragsMaengel false true = [.nichtBegruendet] ∧ antragsMaengel true false = [.aktenNichtUebermittelt] ∧
     antragsMaengel false false = [.nichtBegruendet, .aktenNichtUebermittelt] ∧
-    zurueckweisungWegenBegruendungZulaessig false = .ausgeschlossen ∧ zurueckweisungWegenBegruendungZulaessig true = .nichtGeregelt ∧
+    zurueckweisungWegenBegruendung false true .ja = .ausgeschlossen ∧ zurueckweisungWegenBegruendung true true .ja = .nichtGeregelt ∧
+    zurueckweisungWegenBegruendung false true .nein = .besteht ∧ zurueckweisungWegenBegruendung true false .nein = .nichtGeregelt ∧
+    zurueckweisungWegenBegruendung false true .offen = .offen ∧ zurueckweisungWegenBegruendung true true .offen = .offen ∧
+    zurueckweisungWegenBegruendung true false .offen = .nichtGeregelt ∧ zurueckweisungWegenBegruendung false false .offen = .offen ∧
     durchfuehrungEntscheidet .staatsanwaltschaft true = .besteht ∧ durchfuehrungEntscheidet .staatsanwaltschaft false = .nichtGeregelt ∧ durchfuehrungEntscheidet .gericht true = .nichtGeregelt ∧
     durchfuehrungAbzusehen .ja .nein .nein .nein = .besteht ∧ durchfuehrungAbzusehen .nein .nein .ja .nein = .besteht ∧ durchfuehrungAbzusehen .nein .nein .nein .nein = .nichtGeregelt ∧
     durchfuehrungAbzusehen .offen .nein .nein .ja = .besteht ∧ durchfuehrungAbzusehen .offen .nein .nein .nein = .offen ∧
@@ -261,8 +271,8 @@ def naechsterWerktag (k : Fristkalender) : Nat → Tag → Tag
   | 0, t => t + 1
   | n + 1, t => if freierTag k (t + 1) then naechsterWerktag k n (t + 1) else t + 1
 
-/-- Die Rekursionstiefe von `naechsterWerktag` (zehn Tage) reicht aus: In den Jahren 2026 und 2027 gibt es keine neun freien Tage in Folge (Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag nach `Fristberechnung84.freierTag`), die Tiefe wird dort nicht erreicht. Für spätere Jahre ist das nicht geprüft; die Mutanten, die die Tiefe oder den Grundfall ändern, sind in diesem Zeitraum gleichwertig. -/
-theorem keine_neun_freien_tage_in_folge :
+/-- Beispielsatz für die Jahre 2026 und 2027 (730 Tage ab dem 1. Januar 2026), kein Allsatz: Es gibt dort keine neun freien Tage in Folge (Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag nach `Fristberechnung84.freierTag`), die Rekursionstiefe von `naechsterWerktag` (zehn Tage) wird dort nicht erreicht. Für spätere Jahre beweist der Satz nichts; die Mutanten, die die Tiefe oder den Grundfall ändern, sind in diesem Zeitraum gleichwertig. Ein Lauf über 36 525 Tage ab 1. Januar 2000 (Prüfung im Review, nicht im Beweis) fand höchstens vier freie Tage in Folge. -/
+theorem keine_neun_freien_tage_in_folge_2026_2027 :
     ((List.range 730).all fun i => !((List.range 9).all fun j => freierTag (argKalender .offen) (tagNr 2026 1 1 + i + j))) = true := by
   decide +kernel
 
@@ -308,34 +318,37 @@ inductive Ermittlungsmitwirkung where
   | ermittlungDurchSachverstaendigen
   deriving DecidableEq, Repr
 
-/-- § 103 Abs 1 Satz 1: Soweit dieses Gesetz im Einzelnen nichts anderes bestimmt, obliegt es der Kriminalpolizei, die Anordnungen der Staatsanwaltschaft durchzuführen. Für die Kriminalpolizei besteht die Pflicht, wenn das Gesetz nichts anderes bestimmt (`besteht`; bestimmt es anderes, ist sie `ausgeschlossen`);
-    für andere Stellen sagt der Satz nichts (`nichtGeregelt`).
+/-- § 103 Abs 1 Satz 1: Soweit dieses Gesetz im Einzelnen nichts anderes bestimmt, obliegt es der Kriminalpolizei, die Anordnungen der Staatsanwaltschaft durchzuführen. Für die Kriminalpolizei besteht die Pflicht, wenn das Gesetz nichts anderes bestimmt (`besteht`); bestimmt es anderes, entscheidet diese Bestimmung (`nichtGeregelt`, nicht `ausgeschlossen`: wie beim Vorbehalt in § 87 Abs 1, `Beschluesse.mitVorbehalt`);
+    ein feststehendes ‚anderes bestimmt‘ schlägt `offen`; für andere Stellen sagt der Satz nichts (`nichtGeregelt`).
     * @key p103/abs1/satz1 -/
 def durchfuehrungObliegt (s : Stelle) (gesetzBestimmtAnderes : Wertung) : Ausgang :=
-  if s = .kriminalpolizei then vonWertungAusloesend (Wertung.nicht gesetzBestimmtAnderes) else .nichtGeregelt
+  if s = .kriminalpolizei then vonWertungHinreichend (Wertung.nicht gesetzBestimmtAnderes) else .nichtGeregelt
 
 /-- § 103 Abs 1 Satz 2 und Abs 2: Die Staatsanwaltschaft kann sich an allen Ermittlungen der Kriminalpolizei beteiligen und dem Leiter der kriminalpolizeilichen Amtshandlung einzelne Aufträge erteilen, „soweit dies aus rechtlichen oder tatsächlichen Gründen, insbesondere wegen der Bedeutung der Ermittlungen für die Entscheidung über die Fortsetzung des Verfahrens, zweckmäßig ist“;
-    sie kann auch selbst Ermittlungen (§ 91 Abs 2) durchführen oder durch einen Sachverständigen durchführen lassen. Die Beteiligung, die eigene Ermittlung und die Ermittlung durch einen Sachverständigen sind zulässig (`besteht`; Lesart: ‚soweit zweckmäßig‘ begrenzt nur die einzelnen Aufträge, siehe Wortlautfragen);
-    die einzelnen Aufträge nur soweit zweckmäßig (`ja`: `besteht`, `nein`: `ausgeschlossen`).
+    sie kann auch selbst Ermittlungen (§ 91 Abs 2) durchführen oder durch einen Sachverständigen durchführen lassen (Abs 2, ohne Einschränkung: `besteht`). Die einzelnen Aufträge nur soweit zweckmäßig (`ja`: `besteht`, `nein`: `ausgeschlossen`).
+    Auf die Beteiligung bezieht sich ‚soweit zweckmäßig‘ nur nach der einen Lesart (siehe Wortlautfragen): `zweckmaessigBegrenztAuchBeteiligung` (`nein`: Beteiligung ohne Einschränkung, `besteht`; `ja`: wie die Aufträge; `offen`: offen, soweit es verschieden ausgeht).
     * @key p103/abs1/satz2
     * @key p103/abs2 -/
-def mitwirkungZulaessig (m : Ermittlungsmitwirkung) (zweckmaessig : Wertung) : Ausgang :=
+def mitwirkungZulaessig (m : Ermittlungsmitwirkung) (zweckmaessig : Wertung) (zweckmaessigBegrenztAuchBeteiligung : Wertung) : Ausgang :=
   match m with
   | .einzelneAuftraegeAnDenLeiter => vonWertungAusloesend zweckmaessig
-  | .beteiligungAnErmittlungenDerKriminalpolizei | .eigeneErmittlung | .ermittlungDurchSachverstaendigen => .besteht
+  | .beteiligungAnErmittlungenDerKriminalpolizei => nachLesart (vonWertungAusloesend zweckmaessig) .besteht zweckmaessigBegrenztAuchBeteiligung
+  | .eigeneErmittlung | .ermittlungDurchSachverstaendigen => .besteht
 
 /-- Brücke zu § 91 Abs 2: Eine eigene Ermittlung der Staatsanwaltschaft nach Abs 2 ist eine Ermittlung im Sinn des § 91 Abs 2, wenn sie der Aufklärung des Verdachts dient (`ErmittlungsverfahrenErmaechtigung.istErmittlung`). -/
 theorem eigene_ermittlung_ist_ermittlung :
-    istErmittlung .staatsanwaltschaft .gewinnung .ja = .ja ∧ mitwirkungZulaessig .eigeneErmittlung .nein = .besteht := by
+    istErmittlung .staatsanwaltschaft .gewinnung .ja = .ja ∧ mitwirkungZulaessig .eigeneErmittlung .nein .ja = .besteht := by
   decide
 
-/-- Beispiele zu § 103: Die Kriminalpolizei führt die Anordnungen der Staatsanwaltschaft durch, soweit das Gesetz nichts anderes bestimmt; die Staatsanwaltschaft beteiligt sich, ermittelt selbst oder durch einen Sachverständigen, erteilt aber einzelne Aufträge nur soweit zweckmäßig. -/
+/-- Beispiele zu § 103: Die Kriminalpolizei führt die Anordnungen der Staatsanwaltschaft durch, soweit das Gesetz nichts anderes bestimmt (bestimmt es anderes, entscheidet jene Bestimmung); die Staatsanwaltschaft beteiligt sich, ermittelt selbst oder durch einen Sachverständigen, erteilt aber einzelne Aufträge nur soweit zweckmäßig; ob auch die Beteiligung an die Zweckmäßigkeit gebunden ist, ist eine Eingabe (Lesart). -/
 theorem ermittlungen_staatsanwaltschaft_beispiele :
-    durchfuehrungObliegt .kriminalpolizei .nein = .besteht ∧ durchfuehrungObliegt .kriminalpolizei .ja = .ausgeschlossen ∧ durchfuehrungObliegt .kriminalpolizei .offen = .offen ∧
+    durchfuehrungObliegt .kriminalpolizei .nein = .besteht ∧ durchfuehrungObliegt .kriminalpolizei .ja = .nichtGeregelt ∧ durchfuehrungObliegt .kriminalpolizei .offen = .offen ∧
     durchfuehrungObliegt .staatsanwaltschaft .nein = .nichtGeregelt ∧
-    mitwirkungZulaessig .einzelneAuftraegeAnDenLeiter .ja = .besteht ∧ mitwirkungZulaessig .einzelneAuftraegeAnDenLeiter .nein = .ausgeschlossen ∧
-    mitwirkungZulaessig .einzelneAuftraegeAnDenLeiter .offen = .offen ∧ mitwirkungZulaessig .beteiligungAnErmittlungenDerKriminalpolizei .nein = .besteht ∧
-    mitwirkungZulaessig .ermittlungDurchSachverstaendigen .offen = .besteht := by
+    mitwirkungZulaessig .einzelneAuftraegeAnDenLeiter .ja .nein = .besteht ∧ mitwirkungZulaessig .einzelneAuftraegeAnDenLeiter .nein .nein = .ausgeschlossen ∧
+    mitwirkungZulaessig .einzelneAuftraegeAnDenLeiter .offen .nein = .offen ∧ mitwirkungZulaessig .einzelneAuftraegeAnDenLeiter .nein .ja = .ausgeschlossen ∧
+    mitwirkungZulaessig .beteiligungAnErmittlungenDerKriminalpolizei .nein .nein = .besteht ∧ mitwirkungZulaessig .beteiligungAnErmittlungenDerKriminalpolizei .nein .ja = .ausgeschlossen ∧
+    mitwirkungZulaessig .beteiligungAnErmittlungenDerKriminalpolizei .nein .offen = .offen ∧ mitwirkungZulaessig .beteiligungAnErmittlungenDerKriminalpolizei .ja .offen = .besteht ∧
+    mitwirkungZulaessig .ermittlungDurchSachverstaendigen .offen .ja = .besteht := by
   decide
 
 end AustrianLawLean.StPO.StaatsanwaltschaftErmittlungsverfahren
