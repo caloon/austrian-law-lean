@@ -7,7 +7,7 @@ Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, StPO (Gesetzesn
 
 Das Modul rechnet die Öffentlichkeit je Verfahrensabschnitt (§ 12), die Voraussetzungen der Beweisaufnahme im Ermittlungsverfahren und der
 Unmittelbarkeit (§ 13), die Feststellung im Zweifel (§ 14) und die Behandlung von Vorfragen (§ 15). Die Zusammensetzung des Gerichts (§ 11) regeln die
-§§ 31 ff (nicht Teil dieses Pakets).
+§§ 31 ff; die Brücke steht in `StPO.SachlicheZustaendigkeit` (`laienrichter_wirken_wo_besetzt`: Geschworene und Schöffen wirken genau in den Spruchkörpern mit, in deren Besetzung sie vorgesehen sind).
 
 Zitate:
 * **§ 11 StPO:**
@@ -67,7 +67,6 @@ Satz ohne brechenden Mutanten: `ueberzeugung_unabhaengig_von_wirkung` (Unabhäng
 
 ## Nicht modelliert
 
-* @nicht-modelliert p11/abs1: Verweis auf die Fälle der Mitwirkung von Geschworenen und Schöffen ohne eigene Voraussetzung; die Fälle regeln die §§ 31 ff (nicht Teil dieses Pakets, im Arbeitsverzeichnis nicht vorhanden).
 * @nicht-modelliert p11/abs2: Informationspflicht gegenüber Geschworenen und Schöffen: Verhaltenspflicht ohne Zahl, Frist, Ausnahme oder Rechtsfolge im Text.
 * @nicht-modelliert p13/abs1/satz1: Die Hauptverhandlung als Schwerpunkt des Verfahrens ist eine Leitaussage ohne Zahl, Frist, Ausnahme oder Rechtsfolge; die Folge steht in Satz 2 (`urteilsgrundlage_notwendig` für § 12 Abs 2 und `beweisInHauptverhandlung`).
 
