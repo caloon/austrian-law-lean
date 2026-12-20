@@ -1,3 +1,4 @@
+import AustrianLawLean.EStG.Fahrzeugabgrenzung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Reichen sechs zulässige Plätze samt Lenker für den Kleinbustest?
+    **Antwort:** Nein. Die Bauart muss mehr als sechs Personen zulassen. -/
+theorem praxis_Fahrzeugabgrenzung :
+    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus true 6 = none := by decide +kernel
+
+/-- **Frage:** Genügen sieben Plätze ohne die erforderliche Bauform?
+    **Antwort:** Nein, dieser Prüfweg liefert keine positive Einordnung. -/
+theorem praxis_Fahrzeugabgrenzung_grenze :
+    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus false 7 = none := by decide +kernel
 
 end AustrianLawLean.Fragen
