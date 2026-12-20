@@ -410,3 +410,7 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Geprüft (Methodenschicht):** AP 173 und AP 174 (`reviews/2026-12-10-ap173-ap174.md`), AP 176 mit dem Commit zu KSchG § 3 (Reihenfolge) und dem Abschnitt „Offenes Recht“ in `site/verwandte.md` (`reviews/2026-12-10-ap176.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
+
+## Steuerrecht – offene Prüfungen der Modellgrenzen
+
+- [ ] Abschreibung, Kilometergeld und Fahrzeugkosten (`AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean`). **Modellgrenze** (`fahrzeug`) — Die Quote für Leasing und Miete bestimmt keinen Aktivposten nach EStG § 8 Abs. 6 Z 2. Die Mindestdauer für Neufahrzeuge ist eine eigene Prüfung.

@@ -1,3 +1,4 @@
+import AustrianLawLean.EStG.AnlagenUndFahrzeuge
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Reicht eine Fahrtaufzeichnung ohne Zweck?
+    **Antwort:** Im geprüften Nachweisschema fehlt dann eine Angabe. -/
+theorem steuerfrage_nachweis1 :
+    AustrianLawLean.Kilometer.nachweis true true true true false true = false := by decide +kernel
+
+/-- **Frage:** Genügen alle Felder bei unzuverlässiger Aufzeichnung?
+    **Antwort:** Nein, die Verlässlichkeit ist gesondert vorausgesetzt. -/
+theorem steuerfrage_nachweis2 :
+    AustrianLawLean.Kilometer.nachweis true true true true true false = false := by decide +kernel
 
 end AustrianLawLean.Fragen
