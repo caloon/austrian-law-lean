@@ -2550,6 +2550,7 @@ import AustrianLawLean.UrlG.Ersatzleistung
 import AustrianLawLean.UrlG.Urlaubsentgelt
 import AustrianLawLean.UStG.Anlagegold
 import AustrianLawLean.UStG.Anlagen
+import AustrianLawLean.UStG.Anzahlungsabgleich
 import AustrianLawLean.UStG.Aufzeichnung
 import AustrianLawLean.UStG.Ausfuhr
 import AustrianLawLean.UStG.Bemessungsaenderung

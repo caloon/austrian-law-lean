@@ -1,3 +1,4 @@
+import AustrianLawLean.UStG.Anzahlungsabgleich
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Kann eine vor Leistung vereinnahmte Zahlung bei Quartalsmeldung erst mit Quartalsende steuerwirksam werden?
+    **Antwort:** Ja. Bei Leistung im Juli und Vereinnahmung im April ist das Ende des zweiten Quartals maßgeblich. -/
+theorem praxis_Anzahlungsabgleich :
+    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .quartal ⟨2026,7,1⟩ ⟨2026,4,1⟩ = some ⟨2026,6,30⟩ := by decide +kernel
+
+/-- **Frage:** Ist der gleichzeitige Zahlungstag ohne Uhrzeit eindeutig eine Anzahlung?
+    **Antwort:** Nein, die Abfolge ist offen. -/
+theorem praxis_Anzahlungsabgleich_grenze :
+    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = none := by decide +kernel
 
 end AustrianLawLean.Fragen
