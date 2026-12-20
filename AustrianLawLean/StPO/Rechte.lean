@@ -123,9 +123,11 @@ Abfragen: `ris.py judikatur "StPO §65"` und `"StPO §67"`, je `--gericht Justiz
 
 ## Nicht modelliert
 
-* Akteneinsicht im Einzelnen (§§ 51 bis 53, § 68), Verfahrenshilfeverteidiger (§§ 61 bis 63),
-  Pflichtverteidigung (§ 61 Abs 1), Übersetzungshilfe (§ 56, § 66 Abs 3), juristische und
+* Akteneinsicht des Opfers (§ 68), Verfahrenshilfeverteidiger (§§ 61 bis 63),
+  Pflichtverteidigung (§ 61 Abs 1), Übersetzungshilfe für Opfer (§ 66 Abs 3), juristische und
   psychosoziale Prozessbegleitung (§ 66b) und besondere Schutzbedürftigkeit (§ 66a).
+  Die Akteneinsicht des Beschuldigten (§§ 51 bis 53) steht in `StPO.Akteneinsicht`, die
+  Übersetzungshilfe für Beschuldigte (§ 56) in `StPO.Uebersetzungshilfe`.
 * Verteidigerwechsel und mehrere Verteidiger (§ 58 Abs 3), Form der Vollmacht (§ 58 Abs 2), der
   „Verteidiger in Bereitschaft“ und seine Kosten (§ 59 Abs 4, 5), Frist von 24 Stunden im
   Einzelnen (als `begruendungRechtzeitig` nur geprüft).
