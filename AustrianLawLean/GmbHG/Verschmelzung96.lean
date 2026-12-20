@@ -952,21 +952,22 @@ theorem form98_wie_49 (f : Vertragsaenderung49.Beurkundung49) (a b : Bool) :
     form98 f = Vertragsaenderung49.formBeschlussNach49 .wortlaut f a b := by
   cases f <;> rfl
 
-/-- **Abgleich mit `UmgrStG.Gesellschaftsrecht` (§ 98 Satz 1, ohne Enthaltungen, für alle Zahlen mit wenigstens einer Ja-Stimme):** Die Mehrheit verfehlt genau dann, wenn `beschlussGmbH` sie verfehlt. **Abweichung:** Ohne jede Stimme ist der Beschluss hier nicht gefasst, dort zustande gekommen. § 221 Abs 2 AktG (Grundkapital) gilt nicht. -/
+/-- **Abgleich mit `UmgrStG.Gesellschaftsrecht` (§ 98 Satz 1, ohne Enthaltungen, für alle Zahlen mit wenigstens einer Ja-Stimme):** Die Mehrheit verfehlt genau dann, wenn `beschlussGmbH` sie verfehlt. Auch ohne jede Stimme stimmen beide überein: kein Beschluss (in `beschlussGmbH` seit f6bf60c7 berichtigt). § 221 Abs 2 AktG (Grundkapital) gilt nicht. -/
 theorem mehrheit98_und_umgrstg (ja nein : Nat) (h : 0 < ja) :
     (mehrheit98 ja nein 0 = .ausgeschlossen ↔
       UmgrStG.Gesellschaftsrecht.beschlussGmbH ja nein true = .gesetzlicheMehrheitVerfehlt) ∧
-    mehrheit98 0 0 0 = .ausgeschlossen ∧ UmgrStG.Gesellschaftsrecht.beschlussGmbH 0 0 true = .zustande ∧
+    mehrheit98 0 0 0 = .ausgeschlossen ∧ UmgrStG.Gesellschaftsrecht.beschlussGmbH 0 0 true = .gesetzlicheMehrheitVerfehlt ∧
     verweisung96 .p221abs2 = .ausgeschlossen := by
   refine ⟨?_, by decide, by decide, rfl⟩
   have hj : decide (0 < ja) = true := by simp [h]
+  have h0 : ja ≠ 0 := by omega
   by_cases hm : 3 * (ja + nein) ≤ 4 * ja
   · have h2 : ¬ ((ja + nein) * 3 > ja * 4) := by omega
     simp [mehrheit98, Generalversammlung34.angenommen39, Generalversammlung34.angenommenNach39, Gesellschafter.angenommen,
-      notwendigeBedingung, Wertung.ofBool, UmgrStG.Gesellschaftsrecht.beschlussGmbH, hj, hm, h2]
+      notwendigeBedingung, Wertung.ofBool, UmgrStG.Gesellschaftsrecht.beschlussGmbH, hj, hm, h2, h0]
   · have h2 : (ja + nein) * 3 > ja * 4 := by omega
     simp [mehrheit98, Generalversammlung34.angenommen39, Generalversammlung34.angenommenNach39, Gesellschafter.angenommen,
-      notwendigeBedingung, Wertung.ofBool, UmgrStG.Gesellschaftsrecht.beschlussGmbH, hj, hm, h2]
+      notwendigeBedingung, Wertung.ofBool, UmgrStG.Gesellschaftsrecht.beschlussGmbH, hj, hm, h2, h0]
 
 /-- **§ 98:** 3 Ja, 1 Nein: erfüllt; 2 Ja, 1 Nein: ausgeschlossen; mit einer Enthaltung je nach Lesart `offen`; andere Form ausgeschlossen, Notariatsakt `offen`; weiteres Erfordernis nicht erfüllt ausgeschlossen. -/
 theorem beschluss98_beispiele :
