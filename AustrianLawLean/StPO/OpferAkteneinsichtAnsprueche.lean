@@ -43,7 +43,7 @@ Keine.
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Soweit ihre Interessen betroffen sind‘ (§ 68 Abs 1 Satz 1):** Die Berechtigung besteht, soweit die Interessen betroffen sind, und nur dann; ob das der Fall ist, ist eine Wertung (Eingabe).
-* **‚Im Übrigen‘ (§ 68 Abs 1 Satz 2):** Der vorangehende Satz erklärt die §§ 51 bis 53 für sinngemäß anwendbar, darunter § 51 Abs 2 mit eigenen Beschränkungsgründen (siehe `StPO.Akteneinsicht`). ‚Im Übrigen‘ heißt: außerhalb dieser Gründe darf die Einsicht nur bei Gefährdung des Zwecks der Ermittlungen oder einer unbeeinflussten Zeugenaussage verweigert oder beschränkt werden. Das Modell rechnet nur diese notwendige Bedingung für den Rest (`einsichtVerweigernOderBeschraenken`: ohne beide Gefährdungen ausgeschlossen); die Beschränkung nach den sinngemäß geltenden §§ 51, 52, 53 bleibt unberührt.
+* **‚Im Übrigen‘ (§ 68 Abs 1 Satz 2):** Der vorangehende Satz erklärt die §§ 51 bis 53 für sinngemäß anwendbar, darunter § 51 Abs 2 mit eigenen Beschränkungsgründen (siehe `StPO.Akteneinsicht`). ‚Im Übrigen‘ heißt: außerhalb dieser Gründe darf die Einsicht nur bei Gefährdung des Zwecks der Ermittlungen oder einer unbeeinflussten Zeugenaussage verweigert oder beschränkt werden. Das Modell trennt beides (`einsichtVerweigernOderBeschraenken`): Greift ein Beschränkungsgrund der sinngemäß geltenden §§ 51 bis 53, regeln diese Vorschriften den Fall und Satz 2 sagt nichts (`nichtGeregelt`); sonst gilt für den Rest die notwendige Bedingung (ohne beide Gefährdungen ausgeschlossen). Ob ein Beschränkungsgrund der §§ 51 bis 53 vorliegt, ist eine Wertung (Eingabe).
 * **‚Sinngemäß‘ (§ 68 Abs 1 Satz 1, Abs 3):** Für die Kopien gelten die Gebührenfreiheiten des § 52 Abs 2 Z 1, 3 und 4, nicht die der Z 2 (Haft des Beschuldigten); das Modell ruft `Akteneinsicht.gebuehrenfrei` mit ‚nicht in Haft‘ auf. Das Veröffentlichungsverbot ruft `Akteneinsicht.veroeffentlichungUntersagt` auf.
 * **‚Jederzeit‘ (§ 69 Abs 2 Satz 1):** In jedem Stadium des Hauptverfahrens; im Ermittlungsverfahren sagt der Satz nichts.
 * **‚Immer nur als Vorfrage‘ (§ 69 Abs 1 Satz 2):** Notwendige Bedingung für die Beurteilung der Gültigkeit einer Ehe oder eingetragenen Partnerschaft.
@@ -108,11 +108,16 @@ def akteneinsichtAusforschung (opfer : Bool) (interessenBetroffen : Wertung) : A
 def kopienGebuehrenfrei (s : Stellung) (interessenBetroffen : Wertung) (verfahrenshilfeBewilligt : Bool) (k : AustrianLawLean.StPO.Akteneinsicht.Kopieart) : Ausgang :=
   if akteneinsichtBerechtigt s interessenBetroffen = .besteht then AustrianLawLean.StPO.Akteneinsicht.gebuehrenfrei verfahrenshilfeBewilligt false true k else .nichtGeregelt
 
-/-- § 68 Abs 1 Satz 2: Im Übrigen darf die Akteneinsicht nur verweigert oder beschränkt werden, soweit durch sie der Zweck der Ermittlungen oder eine unbeeinflusste Aussage als Zeuge gefährdet wäre. Notwendige Bedingung: ohne eine der
-    beiden Gefährdungen ausgeschlossen; mit Gefährdung entscheidet der Satz allein nichts (`nichtGeregelt`). Die sinngemäß geltenden Beschränkungsgründe der §§ 51 bis 53 bleiben unberührt.
+/-- § 68 Abs 1 Satz 2: Im Übrigen darf die Akteneinsicht nur verweigert oder beschränkt werden, soweit durch sie der Zweck der Ermittlungen oder eine unbeeinflusste Aussage als Zeuge gefährdet wäre. ‚Im Übrigen‘ kommt nach Satz 1, der die §§ 51, 52 und 53 sinngemäß für anwendbar erklärt:
+    Greift ein Beschränkungsgrund dieser Vorschriften (`beschraenkungsgrundNach51Bis53`), regeln sie den Fall und Satz 2 sagt nichts (`nichtGeregelt`). Sonst gilt die notwendige Bedingung: ohne eine der beiden Gefährdungen ausgeschlossen; mit Gefährdung entscheidet der Satz allein
+    nichts (`nichtGeregelt`). Ist offen, ob ein Beschränkungsgrund der §§ 51 bis 53 vorliegt, ist das Ergebnis offen, außer beide Wege führen zu `nichtGeregelt`.
     * @key p68/abs1/satz2 -/
-def einsichtVerweigernOderBeschraenken (zweckDerErmittlungenGefaehrdet unbeeinflussteZeugenaussageGefaehrdet : Wertung) : Ausgang :=
-  vonWertungNotwendig (Wertung.oder zweckDerErmittlungenGefaehrdet unbeeinflussteZeugenaussageGefaehrdet)
+def einsichtVerweigernOderBeschraenken (beschraenkungsgrundNach51Bis53 zweckDerErmittlungenGefaehrdet unbeeinflussteZeugenaussageGefaehrdet : Wertung) : Ausgang :=
+  let rest := vonWertungNotwendig (Wertung.oder zweckDerErmittlungenGefaehrdet unbeeinflussteZeugenaussageGefaehrdet)
+  match beschraenkungsgrundNach51Bis53 with
+  | .ja => .nichtGeregelt
+  | .nein => rest
+  | .offen => if rest = .nichtGeregelt then .nichtGeregelt else .offen
 
 /-- § 68 Abs 3: Das Verbot der Veröffentlichung nach § 54 gilt für Opfer, Privatbeteiligte und Privatankläger sinngemäß. Für diese ruft die Funktion `Akteneinsicht.veroeffentlichungUntersagt` auf; für sonstige Personen sagt § 68 nichts.
     * @key p68/abs3 -/
@@ -128,8 +133,10 @@ theorem akteneinsicht_beispiele :
     kopienGebuehrenfrei .privatbeteiligter .ja true .sonstiges = .besteht ∧ kopienGebuehrenfrei .privatbeteiligter .ja false .befundOderGutachten = .besteht ∧
     kopienGebuehrenfrei .privatbeteiligter .ja false .vernehmungsprotokoll = .besteht ∧ kopienGebuehrenfrei .privatbeteiligter .ja false .aktenstueckFuerTatverdachtOderHaftgruende = .nichtGeregelt ∧
     kopienGebuehrenfrei .sonstige .ja true .sonstiges = .nichtGeregelt ∧
-    einsichtVerweigernOderBeschraenken .nein .nein = .ausgeschlossen ∧ einsichtVerweigernOderBeschraenken .ja .nein = .nichtGeregelt ∧ einsichtVerweigernOderBeschraenken .nein .ja = .nichtGeregelt ∧
-    einsichtVerweigernOderBeschraenken .offen .nein = .offen ∧
+    einsichtVerweigernOderBeschraenken .nein .nein .nein = .ausgeschlossen ∧ einsichtVerweigernOderBeschraenken .nein .ja .nein = .nichtGeregelt ∧ einsichtVerweigernOderBeschraenken .nein .nein .ja = .nichtGeregelt ∧
+    einsichtVerweigernOderBeschraenken .nein .offen .nein = .offen ∧
+    einsichtVerweigernOderBeschraenken .ja .nein .nein = .nichtGeregelt ∧ einsichtVerweigernOderBeschraenken .ja .ja .nein = .nichtGeregelt ∧ einsichtVerweigernOderBeschraenken .ja .offen .offen = .nichtGeregelt ∧
+    einsichtVerweigernOderBeschraenken .offen .nein .nein = .offen ∧ einsichtVerweigernOderBeschraenken .offen .ja .nein = .nichtGeregelt ∧ einsichtVerweigernOderBeschraenken .offen .offen .nein = .offen ∧
     veroeffentlichungUntersagtFuer .opferOhneBeteiligung true false true .ja = .ausgeschlossen ∧ veroeffentlichungUntersagtFuer .sonstige true false true .ja = .nichtGeregelt ∧
     veroeffentlichungUntersagtFuer .privatanklaeger true true true .ja = .nichtGeregelt := by
   decide

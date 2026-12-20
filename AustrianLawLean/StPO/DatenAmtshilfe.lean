@@ -62,8 +62,9 @@ Keine.
 * **‚Längstens‘ (§ 75 Abs 2):** Zehn Jahre sind die Obergrenze; ein früheres Unterbinden schließt der Satz nicht aus (`zugriffUnterbinden`: vor Ablauf `nichtGeregelt`, danach `besteht`).
 * **‚Nach sechzig Jahren‘ (§ 75 Abs 3):** 720 Monate ab den in Abs 2 genannten Zeitpunkten (Anlass wie dort).
 * **‚Ausschließlich‘ und ‚nur solange‘ (§ 75 Abs 4 Satz 1):** Die Beschränkung gilt nur für Daten, die ausschließlich aus Identitätsfeststellung, körperlicher Untersuchung oder molekulargenetischer Analyse gewonnen wurden; Verarbeitung ist nur zulässig, solange die Befürchtung besteht (notwendige Bedingung).
-* **‚Nur dann abgelehnt‘ (§ 76 Abs 2):** Notwendige Bedingung: Ablehnung ist nur zulässig, wenn die Verpflichtung ausdrücklich auch gegenüber Strafgerichten besteht oder überwiegende öffentliche Interessen im Einzelnen angeführt und begründet sind.
-* **‚Soweit‘ (§ 77 Abs 1):** Einsicht wird gewährt, soweit nicht überwiegende Interessen entgegenstehen; dass das rechtliche Interesse begründet ist, ist eine Wertung (Eingabe).
+* **‚Nur dann abgelehnt‘ (§ 76 Abs 2):** Notwendige Bedingung: Ablehnung ist nur zulässig, wenn die Verpflichtung ausdrücklich auch gegenüber Strafgerichten besteht oder überwiegende öffentliche Interessen im Einzelnen angeführt und begründet sind. Das gilt nur für Ersuchen von kriminalpolizeilichen Behörden, Staatsanwaltschaften und Gerichten, die sich auf Straftaten einer bestimmten Person beziehen, und nur für die Ablehnung mit dem Hinweis auf Geheimhaltungspflichten oder auf automationsunterstützt verarbeitete Daten; für jede andere Ablehnung sagt der Absatz nichts (`nichtGeregelt`).
+* **‚Soweit‘ (§ 77 Abs 1):** Einsicht wird gewährt, soweit nicht überwiegende Interessen entgegenstehen; dass das rechtliche Interesse begründet ist, ist eine Wertung (Eingabe). Der Satz gilt ‚auch außer den besonders bezeichneten Fällen‘ und lässt die §§ 51 und 68 unberührt: Fehlt das begründete rechtliche Interesse, sagt § 77 Abs 1 nichts (`einsichtBeiRechtlichemInteresse`: `nichtGeregelt`, nie `ausgeschlossen`); stehen überwiegende Interessen entgegen, besteht die Pflicht dieses Satzes nicht (`ausgeschlossen`).
+* **‚Anzuwenden‘ (§ 76 Abs 3, § 77 Abs 2 Satz 3):** § 76 Abs 3 ordnet für den Verkehr mit ausländischen Behörden die völkerrechtlichen Verträge, das ARHG, das EU-JZG und das PolKG an (`auslandsverkehrVorschriftAnzuwenden`), § 77 Abs 2 Satz 3 nimmt die §§ 43 und 44 DSG für die Übermittlung zu Forschungszwecken aus (`paragraph43Und44DsgAnwendbar`); gerechnet wird nur die Anwendbarkeit, nicht der Inhalt dieser Vorschriften.
 
 ## Befunde
 
@@ -83,8 +84,6 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-03.md`).
 
 * @nicht-modelliert p75/abs4/satz3: ‚Die §§ 73 und 74 SPG bleiben hievon unberührt‘; Verweis auf das SPG ohne eigene Rechenregel.
 * @nicht-modelliert p75/abs4/satz4: Anmerkung ‚(Anm.: Abs. 5 aufgehoben durch BGBl. I Nr. 71/2014)‘; kein Regelungsinhalt.
-* @nicht-modelliert p76/abs3: Auf den Verkehr mit ausländischen Behörden sind völkerrechtliche Verträge, das ARHG, das EU-JZG und das PolKG anzuwenden; Verweis auf andere Rechtsvorschriften ohne eigene Rechenregel.
-* @nicht-modelliert p77/abs2/satz3: ‚Die § 43 und § 44 DSG sind nicht anwendbar‘; Ausnahme vom DSG ohne eigene Rechenregel dieser Bestimmung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -182,18 +181,18 @@ def herkunftsstellenVerstaendigen (m : Massnahme) (datenStammenVonBehoerde : Boo
   | .richtigStellen | .vervollstaendigen => if datenStammenVonBehoerde then .besteht else .nichtGeregelt
   | .loeschen => .nichtGeregelt
 
-/-- Der Anlass, von dem die Fristen des § 75 Abs 2 und 3 laufen. -/
+/-- Der Anlass, von dem die Fristen des § 75 Abs 2 und 3 laufen. Die Tage sind Kalendertage (`Datum.gueltig`): Ein unmöglicher Tag wie der 31. Februar lässt sich nicht eingeben. -/
 inductive Anlass where
   /-- Z 1: Verurteilung; Strafe vollzogen am `vollzug` (oder noch nicht vollzogen, `none`); wurde jedoch keine Strafe ausgesprochen oder bedingt nachgesehen, läuft die Frist ab der Verurteilung. -/
-  | verurteilung (verurteilungTag : Datum) (vollzug : Option Datum) (strafeNichtAusgesprochenOderBedingt : Bool)
+  | verurteilung (verurteilungTag : { d : Datum // d.gueltig = true }) (vollzug : Option { d : Datum // d.gueltig = true }) (strafeNichtAusgesprochenOderBedingt : Bool)
   /-- Z 2: Freispruch, Einstellung oder endgültiger Rücktritt von Verfolgung: die Entscheidung. -/
-  | freispruchEinstellungRuecktritt (entscheidungTag : Datum)
+  | freispruchEinstellungRuecktritt (entscheidungTag : { d : Datum // d.gueltig = true })
   deriving DecidableEq, Repr
 
 /-- Der Zeitpunkt, ab dem die Fristen des § 75 Abs 2 und 3 laufen (`none`, solange die Strafe nicht vollzogen und nicht Z 1 zweiter Teil ist).
     * @key p75/abs2/z1
     * @key p75/abs2/z2 -/
-def fristbeginn (a : Anlass) : Option Datum :=
+def fristbeginn (a : Anlass) : Option { d : Datum // d.gueltig = true } :=
   match a with
   | .verurteilung v vollzug nichtAusgesprochenOderBedingt => if nichtAusgesprochenOderBedingt then some v else vollzug
   | .freispruchEinstellungRuecktritt e => some e
@@ -203,17 +202,17 @@ def fristbeginn (a : Anlass) : Option Datum :=
     * @key p75/abs2/satz1
     * @key p75/abs2/z1
     * @key p75/abs2/z2 -/
-def zugriffUnterbinden (a : Anlass) (heute : Datum) : Ausgang :=
+def zugriffUnterbinden (a : Anlass) (heute : { d : Datum // d.gueltig = true }) : Ausgang :=
   match fristbeginn a with
   | none => .nichtGeregelt
-  | some b => if (b.plusMonate 120).toTag < heute.toTag then .besteht else .nichtGeregelt
+  | some b => if (b.val.plusMonate 120).toTag < heute.val.toTag then .besteht else .nichtGeregelt
 
 /-- § 75 Abs 3: Nach sechzig Jahren ab den in Abs 2 angeführten Zeitpunkten sind alle personenbezogenen Daten im direkten Zugriff zu löschen. Nach Ablauf (am Tag nach dem Ende) `besteht` die Pflicht; davor sagt der Absatz nichts.
     * @key p75/abs3 -/
-def loeschungImDirektenZugriff (a : Anlass) (heute : Datum) : Ausgang :=
+def loeschungImDirektenZugriff (a : Anlass) (heute : { d : Datum // d.gueltig = true }) : Ausgang :=
   match fristbeginn a with
   | none => .nichtGeregelt
-  | some b => if (b.plusMonate 720).toTag < heute.toTag then .besteht else .nichtGeregelt
+  | some b => if (b.val.plusMonate 720).toTag < heute.val.toTag then .besteht else .nichtGeregelt
 
 /-- § 75 Abs 4 Satz 1: Daten, die ausschließlich auf Grund einer Identitätsfeststellung, körperlichen Untersuchung oder molekulargenetischen Analyse gewonnen wurden, dürfen nur solange verarbeitet werden, als zu befürchten ist, dass die Person eine strafbare
     Handlung mit nicht bloß leichten Folgen begehen werde. Notwendige Bedingung: Besteht die Befürchtung nicht, ist die Verarbeitung ausgeschlossen; für andere Daten sagt der Satz nichts.
@@ -237,19 +236,19 @@ theorem berichtigung_beispiele :
   decide
 
 /-- Beispiele zu den Fristen: Eine Verurteilung zu einer Freiheitsstrafe, die am 15. März 2020 vollzogen wurde: Zugriff längstens bis Ablauf des 15. März 2030 (am 15. März 2030 noch nicht, am 16. März 2030 zu unterbinden); wurde die Strafe bedingt nachgesehen,
-    läuft die Frist ab der Verurteilung (10. Jänner 2019: Ablauf 10. Jänner 2029); ist die Strafe noch nicht vollzogen, läuft keine Frist; ein Freispruch am 29. Februar 2024: Ablauf am 28. Februar 2034 (der Tag fehlt), 60 Jahre später (28. Februar 2084). -/
+    läuft die Frist ab der Verurteilung (10. Jänner 2019: Ablauf 10. Jänner 2029); ist die Strafe noch nicht vollzogen, läuft keine Frist; ein Freispruch am 29. Februar 2024: Ablauf am 28. Februar 2034 (der Tag fehlt, 2034 ist kein Schaltjahr), 60 Jahre später der 29. Februar 2084 (2084 ist ein Schaltjahr; am 29. Februar 2084 noch nicht, am 1. März 2084 zu löschen). -/
 theorem loeschfristen_beispiele :
-    zugriffUnterbinden (.verurteilung ⟨2019, 1, 10⟩ (some ⟨2020, 3, 15⟩) false) ⟨2030, 3, 15⟩ = .nichtGeregelt ∧
-    zugriffUnterbinden (.verurteilung ⟨2019, 1, 10⟩ (some ⟨2020, 3, 15⟩) false) ⟨2030, 3, 16⟩ = .besteht ∧
-    zugriffUnterbinden (.verurteilung ⟨2019, 1, 10⟩ none true) ⟨2029, 1, 11⟩ = .besteht ∧
-    zugriffUnterbinden (.verurteilung ⟨2019, 1, 10⟩ none true) ⟨2029, 1, 10⟩ = .nichtGeregelt ∧
-    zugriffUnterbinden (.verurteilung ⟨2019, 1, 10⟩ none false) ⟨2050, 1, 1⟩ = .nichtGeregelt ∧
-    zugriffUnterbinden (.freispruchEinstellungRuecktritt ⟨2024, 2, 29⟩) ⟨2034, 3, 1⟩ = .besteht ∧
-    zugriffUnterbinden (.freispruchEinstellungRuecktritt ⟨2024, 2, 29⟩) ⟨2034, 2, 28⟩ = .nichtGeregelt ∧
-    loeschungImDirektenZugriff (.freispruchEinstellungRuecktritt ⟨2024, 2, 29⟩) ⟨2084, 2, 28⟩ = .nichtGeregelt ∧
-    loeschungImDirektenZugriff (.freispruchEinstellungRuecktritt ⟨2024, 2, 29⟩) ⟨2084, 2, 29⟩ = .nichtGeregelt ∧
-    loeschungImDirektenZugriff (.freispruchEinstellungRuecktritt ⟨2024, 2, 29⟩) ⟨2084, 3, 1⟩ = .besteht ∧
-    loeschungImDirektenZugriff (.verurteilung ⟨2019, 1, 10⟩ none false) ⟨2100, 1, 1⟩ = .nichtGeregelt := by
+    zugriffUnterbinden (.verurteilung ⟨⟨2019, 1, 10⟩, by decide⟩ (some ⟨⟨2020, 3, 15⟩, by decide⟩) false) ⟨⟨2030, 3, 15⟩, by decide⟩ = .nichtGeregelt ∧
+    zugriffUnterbinden (.verurteilung ⟨⟨2019, 1, 10⟩, by decide⟩ (some ⟨⟨2020, 3, 15⟩, by decide⟩) false) ⟨⟨2030, 3, 16⟩, by decide⟩ = .besteht ∧
+    zugriffUnterbinden (.verurteilung ⟨⟨2019, 1, 10⟩, by decide⟩ none true) ⟨⟨2029, 1, 11⟩, by decide⟩ = .besteht ∧
+    zugriffUnterbinden (.verurteilung ⟨⟨2019, 1, 10⟩, by decide⟩ none true) ⟨⟨2029, 1, 10⟩, by decide⟩ = .nichtGeregelt ∧
+    zugriffUnterbinden (.verurteilung ⟨⟨2019, 1, 10⟩, by decide⟩ none false) ⟨⟨2050, 1, 1⟩, by decide⟩ = .nichtGeregelt ∧
+    zugriffUnterbinden (.freispruchEinstellungRuecktritt ⟨⟨2024, 2, 29⟩, by decide⟩) ⟨⟨2034, 3, 1⟩, by decide⟩ = .besteht ∧
+    zugriffUnterbinden (.freispruchEinstellungRuecktritt ⟨⟨2024, 2, 29⟩, by decide⟩) ⟨⟨2034, 2, 28⟩, by decide⟩ = .nichtGeregelt ∧
+    loeschungImDirektenZugriff (.freispruchEinstellungRuecktritt ⟨⟨2024, 2, 29⟩, by decide⟩) ⟨⟨2084, 2, 28⟩, by decide⟩ = .nichtGeregelt ∧
+    loeschungImDirektenZugriff (.freispruchEinstellungRuecktritt ⟨⟨2024, 2, 29⟩, by decide⟩) ⟨⟨2084, 2, 29⟩, by decide⟩ = .nichtGeregelt ∧
+    loeschungImDirektenZugriff (.freispruchEinstellungRuecktritt ⟨⟨2024, 2, 29⟩, by decide⟩) ⟨⟨2084, 3, 1⟩, by decide⟩ = .besteht ∧
+    loeschungImDirektenZugriff (.verurteilung ⟨⟨2019, 1, 10⟩, by decide⟩ none false) ⟨⟨2100, 1, 1⟩, by decide⟩ = .nichtGeregelt := by
   decide +kernel
 
 /-! ## § 76: Amts- und Rechtshilfe, Übermittlung von Daten -/
@@ -282,11 +281,14 @@ def ersuchenErledigen (kannEntsprochenWerden : Wertung) : Reaktion :=
 def akteneinsichtGewaehren (erforderlich : Wertung) : Ausgang := vonWertungHinreichend erforderlich
 
 /-- § 76 Abs 2: Ersuchen, die sich auf Straftaten einer bestimmten Person beziehen, dürfen mit dem Hinweis auf Geheimhaltungsverpflichtungen oder automationsunterstützt verarbeitete Daten nur dann abgelehnt werden, wenn entweder diese Verpflichtungen
-    ausdrücklich auch gegenüber Strafgerichten auferlegt sind oder der Beantwortung überwiegende öffentliche Interessen entgegenstehen, die im Einzelnen anzuführen und zu begründen sind. Notwendige Bedingung: Ohne eine davon ist die Ablehnung ausgeschlossen;
-    mit einer davon entscheidet der Absatz allein nichts.
+    ausdrücklich auch gegenüber Strafgerichten auferlegt sind oder der Beantwortung überwiegende öffentliche Interessen entgegenstehen, die im Einzelnen anzuführen und zu begründen sind. Voraussetzungen des Absatzes: Das Ersuchen stammt von einer kriminalpolizeilichen Behörde, Staatsanwaltschaft oder einem Gericht
+    (`ersuchender`), bezieht sich auf Straftaten einer bestimmten Person und die Ablehnung beruft sich auf Geheimhaltungsverpflichtungen oder automationsunterstützt verarbeitete Daten; fehlt eine davon, sagt der Absatz nichts (`nichtGeregelt`). Dann gilt die notwendige Bedingung: Ohne eine
+    der beiden Möglichkeiten ist die Ablehnung ausgeschlossen; mit einer davon entscheidet der Absatz allein nichts.
     * @key p76/abs2 -/
-def ablehnungZulaessig (ausdruecklichAuchGegenueberStrafgerichten : Bool) (ueberwiegendeOeffentlicheInteressen : Wertung) (imEinzelnenAngefuehrtUndBegruendet : Bool) : Ausgang :=
-  vonWertungNotwendig (Wertung.oder (Wertung.ofBool ausdruecklichAuchGegenueberStrafgerichten) (Wertung.und ueberwiegendeOeffentlicheInteressen (Wertung.ofBool imEinzelnenAngefuehrtUndBegruendet)))
+def ablehnungZulaessig (ersuchender : Verarbeiter) (bezieheSichAufStraftatenEinerBestimmtenPerson hinweisAufGeheimhaltungOderAutomationsunterstuetzteDaten : Bool)
+    (ausdruecklichAuchGegenueberStrafgerichten : Bool) (ueberwiegendeOeffentlicheInteressen : Wertung) (imEinzelnenAngefuehrtUndBegruendet : Bool) : Ausgang :=
+  if ersuchender = .andere || !bezieheSichAufStraftatenEinerBestimmtenPerson || !hinweisAufGeheimhaltungOderAutomationsunterstuetzteDaten then .nichtGeregelt
+  else vonWertungNotwendig (Wertung.oder (Wertung.ofBool ausdruecklichAuchGegenueberStrafgerichten) (Wertung.und ueberwiegendeOeffentlicheInteressen (Wertung.ofBool imEinzelnenAngefuehrtUndBegruendet)))
 
 /-- § 76 Abs 2a: Wird einem Ersuchen einer Staatsanwaltschaft um Amts- oder Rechtshilfe von einem ersuchten Gericht nicht oder nicht vollständig entsprochen, hat das übergeordnete Oberlandesgericht auf Antrag der Staatsanwaltschaft ohne vorhergehende mündliche
     Verhandlung über die Rechtsmäßigkeit der unterlassenen Hilfe zu entscheiden. Hinreichend: Ersuchen der Staatsanwaltschaft, nicht oder nicht vollständig entsprochen und Antrag der Staatsanwaltschaft; dann entscheidet das Oberlandesgericht (nicht die Staatsanwaltschaft
@@ -343,14 +345,40 @@ def uebermittlungAnFallkonferenz (zweckNachZ1 zweckNachZ2 verwendungImStrafverfa
   | .nein => if (zweckNachZ1 || zweckNachZ2) && verwendungImStrafverfahrenZulaessig then .besteht else .nichtGeregelt
   | .offen => if (zweckNachZ1 || zweckNachZ2) && verwendungImStrafverfahrenZulaessig then .offen else .nichtGeregelt
 
+/-- Die Vorschriften, die § 76 Abs 3 für den Verkehr mit ausländischen Behörden nennt. -/
+inductive Auslandsvorschrift where
+  | voelkerrechtlicheVertraege
+  /-- Auslieferungs- und Rechtshilfegesetz. -/
+  | arhg
+  /-- Bundesgesetz über die justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union. -/
+  | euJZG
+  /-- Polizeikooperationsgesetz. -/
+  | polKG
+  /-- Jede andere Vorschrift. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 76 Abs 3: Auf den Verkehr mit ausländischen Behörden sind völkerrechtliche Verträge, das Auslieferungs- und Rechtshilfegesetz, das Bundesgesetz über die justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union sowie das Polizeikooperationsgesetz anzuwenden.
+    Beim Verkehr mit ausländischen Behörden `besteht` die Anwendung der vier genannten Vorschriften; für andere Vorschriften und außerhalb dieses Verkehrs sagt der Absatz nichts (`nichtGeregelt`). Der Inhalt dieser Vorschriften wird nicht gerechnet.
+    * @key p76/abs3 -/
+def auslandsverkehrVorschriftAnzuwenden (verkehrMitAuslaendischenBehoerden : Bool) (v : Auslandsvorschrift) : Ausgang :=
+  match v with
+  | .voelkerrechtlicheVertraege | .arhg | .euJZG | .polKG => if verkehrMitAuslaendischenBehoerden then .besteht else .nichtGeregelt
+  | .andere => .nichtGeregelt
+
 theorem amtshilfe_beispiele :
     unterstuetzungInAnspruchNehmen .kriminalpolizei true = .besteht ∧ unterstuetzungInAnspruchNehmen .gericht false = .nichtGeregelt ∧ unterstuetzungInAnspruchNehmen .andere true = .nichtGeregelt ∧
     ersuchenErledigen .ja = .entsprechenEhestMoeglich ∧ ersuchenErledigen .nein = .hindernisseUnverzueglichBekanntGeben ∧ ersuchenErledigen .offen = .offen ∧
     akteneinsichtGewaehren .ja = .besteht ∧ akteneinsichtGewaehren .nein = .nichtGeregelt ∧ akteneinsichtGewaehren .offen = .offen ∧
-    ablehnungZulaessig false .nein true = .ausgeschlossen ∧ ablehnungZulaessig true .nein false = .nichtGeregelt ∧ ablehnungZulaessig false .ja true = .nichtGeregelt ∧
-    ablehnungZulaessig false .ja false = .ausgeschlossen ∧ ablehnungZulaessig false .offen true = .offen ∧
+    ablehnungZulaessig .staatsanwaltschaft true true false .nein true = .ausgeschlossen ∧ ablehnungZulaessig .staatsanwaltschaft true true true .nein false = .nichtGeregelt ∧
+    ablehnungZulaessig .gericht true true false .ja true = .nichtGeregelt ∧ ablehnungZulaessig .kriminalpolizei true true false .ja false = .ausgeschlossen ∧
+    ablehnungZulaessig .staatsanwaltschaft true true false .offen true = .offen ∧
+    ablehnungZulaessig .andere true true false .nein true = .nichtGeregelt ∧ ablehnungZulaessig .staatsanwaltschaft false true false .nein true = .nichtGeregelt ∧
+    ablehnungZulaessig .staatsanwaltschaft true false false .nein true = .nichtGeregelt ∧
     oberlandesgerichtEntscheidet true true true = .besteht ∧ oberlandesgerichtEntscheidet true true false = .nichtGeregelt ∧ oberlandesgerichtEntscheidet true false true = .nichtGeregelt ∧
-    kartellaktAmtshilfe true = .besteht ∧ kartellaktAmtshilfe false = .nichtGeregelt := by
+    kartellaktAmtshilfe true = .besteht ∧ kartellaktAmtshilfe false = .nichtGeregelt ∧
+    auslandsverkehrVorschriftAnzuwenden true .arhg = .besteht ∧ auslandsverkehrVorschriftAnzuwenden true .voelkerrechtlicheVertraege = .besteht ∧ auslandsverkehrVorschriftAnzuwenden true .euJZG = .besteht ∧
+    auslandsverkehrVorschriftAnzuwenden true .polKG = .besteht ∧ auslandsverkehrVorschriftAnzuwenden true .andere = .nichtGeregelt ∧ auslandsverkehrVorschriftAnzuwenden false .arhg = .nichtGeregelt := by
   decide
 
 theorem uebermittlung_beispiele :
@@ -374,10 +402,16 @@ def begruendetesRechtlichesInteresse (pruefungBeseitigungUrteilFuerStaatsbuerger
   Wertung.oder (Wertung.ofBool pruefungBeseitigungUrteilFuerStaatsbuergerschaft) sonstigesRechtlichesInteresse
 
 /-- § 77 Abs 1: Im Falle begründeten rechtlichen Interesses haben Staatsanwaltschaften und Gerichte auch außer den besonders bezeichneten Fällen Einsicht in die ihnen vorliegenden Ergebnisse zu gewähren, soweit dem nicht überwiegende öffentliche oder private Interessen entgegenstehen.
-    Genau bei begründetem Interesse und ohne überwiegende entgegenstehende Interessen `besteht` die Pflicht.
+    Bei begründetem Interesse und ohne überwiegende entgegenstehende Interessen `besteht` die Pflicht; stehen überwiegende Interessen entgegen, besteht sie nicht (`ausgeschlossen`). Fehlt das begründete Interesse, sagt der Satz nichts (`nichtGeregelt`): Er gilt ‚auch außer den besonders
+    bezeichneten Fällen‘ und lässt die Einsicht nach den §§ 51 und 68 unberührt (kein Umkehrschluss). Ist das Interesse offen, ist das Ergebnis offen.
     * @key p77/abs1 -/
 def einsichtBeiRechtlichemInteresse (begruendetesInteresse ueberwiegendeEntgegenstehendeInteressen : Wertung) : Ausgang :=
-  vonWertungAusloesend (Wertung.und begruendetesInteresse (Wertung.nicht ueberwiegendeEntgegenstehendeInteressen))
+  match begruendetesInteresse, ueberwiegendeEntgegenstehendeInteressen with
+  | .nein, _ => .nichtGeregelt
+  | .ja, .nein => .besteht
+  | .ja, .ja => .ausgeschlossen
+  | .ja, .offen => .offen
+  | .offen, _ => .offen
 
 /-- § 77 Abs 2 Satz 1 und 2: Zum Zweck einer nicht personenbezogenen Auswertung für Forschung, Statistik oder vergleichbare Untersuchungen im öffentlichen Interesse können Staatsanwaltschaften, die Leitungen der Gerichte und das Bundesministerium für Justiz auf Ersuchen der
     Leitung anerkannter wissenschaftlicher Einrichtungen die Übermittlung personenbezogener Daten bewilligen, soweit die Daten pseudonymisiert wurden (Satz 1). Ist die Pseudonymisierung nicht oder nur mit unverhältnismäßigem Aufwand möglich, darf die Übermittlung nur
@@ -390,6 +424,10 @@ def uebermittlungFuerForschung (ersuchenAnerkannterWissenschaftlicherEinrichtung
   else if pseudonymisierungMoeglichOhneUnverhaeltnismaessigenAufwand then .nichtGeregelt
   else vonWertungNotwendig oeffentlichesInteresseUeberwiegtErheblich
 
+/-- § 77 Abs 2 Satz 3: Die §§ 43 und 44 DSG sind nicht anwendbar. Bei der Übermittlung personenbezogener Daten zu Forschungs-, Statistik- und vergleichbaren Zwecken nach Abs 2 sind sie `ausgeschlossen`; für andere Übermittlungen sagt der Satz nichts.
+    * @key p77/abs2/satz3 -/
+def paragraph43Und44DsgAnwendbar (uebermittlungNachParagraph77Abs2 : Bool) : Ausgang := if uebermittlungNachParagraph77Abs2 then .ausgeschlossen else .nichtGeregelt
+
 /-- § 77 Abs 3: § 54 ist sinngemäß anzuwenden: Das Verwertungs- und Veröffentlichungsverbot der Akteneinsicht gilt auch für die nach § 77 erlangten Informationen. Für Einsicht nach § 77 ruft die Funktion `Akteneinsicht.veroeffentlichungUntersagt` auf; sonst sagt der Absatz nichts.
     * @key p77/abs3 -/
 def veroeffentlichungUntersagtNachEinsicht (einsichtNachParagraph77 enthaeltPersonenbezogeneDatenAnderer bereitsOeffentlich breiteOeffentlichkeit : Bool) (geheimhaltungsinteressenUeberwiegen : Wertung) : Ausgang :=
@@ -397,11 +435,12 @@ def veroeffentlichungUntersagtNachEinsicht (einsichtNachParagraph77 enthaeltPers
 
 theorem einsicht_beispiele :
     begruendetesRechtlichesInteresse true .nein = .ja ∧ begruendetesRechtlichesInteresse false .nein = .nein ∧ begruendetesRechtlichesInteresse false .ja = .ja ∧
-    einsichtBeiRechtlichemInteresse .ja .nein = .besteht ∧ einsichtBeiRechtlichemInteresse .ja .ja = .ausgeschlossen ∧ einsichtBeiRechtlichemInteresse .nein .nein = .ausgeschlossen ∧
-    einsichtBeiRechtlichemInteresse .offen .nein = .offen ∧
+    einsichtBeiRechtlichemInteresse .ja .nein = .besteht ∧ einsichtBeiRechtlichemInteresse .ja .ja = .ausgeschlossen ∧ einsichtBeiRechtlichemInteresse .nein .nein = .nichtGeregelt ∧ einsichtBeiRechtlichemInteresse .nein .ja = .nichtGeregelt ∧
+    einsichtBeiRechtlichemInteresse .ja .offen = .offen ∧ einsichtBeiRechtlichemInteresse .offen .nein = .offen ∧ einsichtBeiRechtlichemInteresse .offen .ja = .offen ∧
     uebermittlungFuerForschung true true true .nein = .besteht ∧ uebermittlungFuerForschung true false true .nein = .nichtGeregelt ∧
     uebermittlungFuerForschung true false false .ja = .nichtGeregelt ∧ uebermittlungFuerForschung true false false .nein = .ausgeschlossen ∧
     uebermittlungFuerForschung true false false .offen = .offen ∧ uebermittlungFuerForschung false true true .ja = .nichtGeregelt ∧
+    paragraph43Und44DsgAnwendbar true = .ausgeschlossen ∧ paragraph43Und44DsgAnwendbar false = .nichtGeregelt ∧
     veroeffentlichungUntersagtNachEinsicht true true false true .ja = .ausgeschlossen ∧ veroeffentlichungUntersagtNachEinsicht false true false true .ja = .nichtGeregelt := by
   decide
 

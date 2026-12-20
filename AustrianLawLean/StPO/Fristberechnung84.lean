@@ -42,9 +42,9 @@ Gelesen und nicht übernommen: RS0054660 und RS0131321 (zur Anzeigepflicht des f
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Berichtstermin des § 47a Abs 7 (Bis zum 31. März):** § 84 Abs 1 Z 5 spricht von „Frist“; der Rechtsschutzbeauftragte hat ‚Bis zum 31. März eines jeden Jahres‘ zu berichten, einen Kalendertag, nicht eine Frist nach Tagen, Wochen oder Monaten, und die StPO hat kein Gegenstück zu § 125 Abs 3 ZPO (‚Das Ende einer Frist kann auch durch Angabe eines bestimmten Kalendertages bezeichnet werden‘). Ob ein Termin eine Frist im Sinn der Z 5 ist, sagen weder der Text noch ein abgefragter Rechtssatz; die Brücke `Rechtsschutzbeauftragter.berichtFristgerecht` bleibt deshalb bei der offenen Lesart (geprüft, nicht geändert). Dass beide Enden für den 31. März dieselben sind, zeigt `berichtstermin_regeln_stimmen`.
+* **Berichtstermin des § 47a Abs 7 (Bis zum 31. März):** § 84 Abs 1 Z 5 spricht von „Frist“; der Rechtsschutzbeauftragte hat ‚Bis zum 31. März eines jeden Jahres‘ zu berichten, einen Kalendertag, nicht eine Frist nach Tagen, Wochen oder Monaten, und die StPO hat kein Gegenstück zu § 125 Abs 3 ZPO (‚Das Ende einer Frist kann auch durch Angabe eines bestimmten Kalendertages bezeichnet werden‘). Ob ein Termin eine Frist im Sinn der Z 5 ist, sagen weder der Text noch ein abgefragter Rechtssatz; die Brücke `Rechtsschutzbeauftragter.berichtFristgerecht` bleibt deshalb bei der offenen Lesart (geprüft, nicht geändert). Dass beide Enden für den 31. März dieselben sind, zeigt `berichtstermin_regeln_stimmen_2026_bis_2035` für die Jahre 2026 bis 2035 (zehn Beispiele, kein Allsatz).
 * **Z 5 und Stundenfristen (Z 4):** Z 5 spricht von „einer Frist“, Z 4 von nach Stunden bestimmten Fristen; ob ein Stundenfristende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt der Text nicht. Das Modell rechnet beide Lesarten (`stundenfristRechtzeitig`): `ja` bis zum rechnerischen Ende, `nein` nach dem Ende des nächsten Werktags, dazwischen `offen` (Lesart: der nächste Werktag gilt als ganzer Tag).
-* **Fristen nach Wochen und Monaten:** § 84 nennt nur den Tag, von dem ab die Frist läuft (Z 3). Eine Wochenfrist rechnet das Modell als Vielfaches von sieben Tagen (`wochenfristEnde`, Folgerung aus Z 3); wie ein Monat zu zählen ist, sagt § 84 nicht (kein Gegenstück zu § 125 Abs 2 ZPO), das Modell rechnet Monatsfristen nicht.
+* **Fristen nach Wochen und Monaten:** § 84 nennt nur den Tag, von dem ab die Frist läuft (Z 3). Eine Wochenfrist rechnet das Modell als Vielfaches von sieben Tagen (`wochenfristEnde`, Folgerung aus Z 3); wie ein Monat zu zählen ist, sagt § 84 nicht (kein Gegenstück zu § 125 Abs 2 ZPO). § 84 selbst rechnet das Modell deshalb nicht; die Monatsfrist des § 72 Abs 3 rechnet `Privatanklaeger.monatsfristEnde` als Lesart (`Datum.plusMonate`, Verschiebung nach Z 5).
 * **‚Tage des Postlaufs‘ (Z 2):** Der Text sagt nicht, wessen Postlauf gemeint ist. Das Modell rechnet die Frist für eine Eingabe, die durch die Post läuft (maßgeblich ist die Aufgabe, `massgeblicherTag`); für den Postlauf einer Zustellung an den Empfänger regelt § 83 und der dort genannte Zustellnachweis, nicht Z 2.
 
 ## Befunde
@@ -69,7 +69,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-03.md`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 84 StPO, OGH RS0135526, RS0111614, RS0127859, RS0132571 | `verlaengerung_nur_mit_sonderbestimmung`, `fristende_beispiele`, `heiligabend_kein_freier_tag`, `fristende_ist_tagesfristEnde`, `eingabe_beispiele`, `stundenfrist_beispiele`, `berichtstermin_regeln_stimmen`
+-- Modultabelle: § 84 StPO, OGH RS0135526, RS0111614, RS0127859, RS0132571 | `verlaengerung_nur_mit_sonderbestimmung`, `fristende_beispiele`, `heiligabend_kein_freier_tag`, `fristende_ist_tagesfristEnde`, `eingabe_beispiele`, `stundenfrist_beispiele`, `berichtstermin_regeln_stimmen_2026_bis_2035`
 
 namespace AustrianLawLean.StPO.Fristberechnung84
 
@@ -266,8 +266,8 @@ theorem eingabeform_beispiele :
 /-! ## Brücke zu § 47a Abs 7 -/
 
 /-- Für den Berichtstermin des § 47a Abs 7 (31. März) rechnet die Brücke `Rechtsschutzbeauftragter.berichtFristgerecht` mit der Verschiebung nach § 33 Abs 2 AVG; für den 31. März stimmt sie mit der Regel der StPO überein
-    (die Regeln gehen nur am 24. Dezember auseinander). Geprüft für die Jahre 2026 bis 2035. -/
-theorem berichtstermin_regeln_stimmen :
+    (die Regeln gehen nur am 24. Dezember auseinander). Das ist ein Beispielsatz für die zehn Jahre 2026 bis 2035, kein Satz für alle Jahre; dass die Regeln nur am 24. Dezember auseinandergehen, ist eine Begründung, hier nicht bewiesen. -/
+theorem berichtstermin_regeln_stimmen_2026_bis_2035 :
     ∀ j ∈ [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035],
       Regel.avg33.verschiebe (argKalender .offen) true (tagNr j 3 31) = regel.verschiebe (argKalender .offen) false (tagNr j 3 31) := by
   decide +kernel

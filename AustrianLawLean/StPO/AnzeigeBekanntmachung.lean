@@ -55,8 +55,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 Gelesen und nicht übernommen: Die Rechtssätze zu § 79, § 80 und teilweise § 78 in der **früheren Gliederung** (Auskunfts- und Zeugnispflicht, Zustellung, Ausschluss und Ablehnung von Richtern); RS0131321 (§ 84 StPO in der Fassung BGBl I Nr 108/2000, Schutzzweck der damaligen Anzeigepflicht), RS0054660 (§ 151 Z 2 StPO), RS0127791 (Unterscheidung von Anzeige und Ermitteln, § 191), RS0132497 (§ 91 GOG, Fristsetzung), RS0117254 (zur Anzeige durch Exekutivorgane unter Verweis auf den früheren Untersuchungsrichter), RS0125951 (Disziplinarrecht, Sachlichkeitsgebot), RS0127512 (§ 195 Fortführungsantrag und Ausschluss von Richtern), RS0124547 (Disziplinarstatut, sinngemäße Anwendung früher gezählter Absätze); RS0134798 (§ 83 und § 89d GOG, steht in `StPO.Verteidiger`).
 
 * **OGH RS0131652** (`ECLI:AT:OGH0002:2017:RS0131652`, 17Os12/17v, Norm StPO § 78 Abs 1): »§ 78 Abs 1 StPO schränkt die Anzeigepflicht auf Straftaten, die den „gesetzmäßigen Wirkungsbereich“ einer Behörde oder öffentlichen Dienststelle betreffen, also auf Wahrnehmungen im Rahmen ihrer hoheitlichen Befugnisse, ein.« Das bildet `anzeigepflichtNachAbs1` ab (hoheitliche Befugnisse als Maßstab des Wirkungsbereichs).
-* **OGH RS0129442** (`ECLI:AT:OGH0002:2014:RS0129442`, 12Os31/14x, Norm StPO § 81): »Die Rechtsmittelfrist für die Staatsanwaltschaft wird bereits durch gerichtlich verfügte Zustellung einer Beschlussausfertigung und nicht erst durch Einlangen des Aktes ausgelöst.« Das bildet `loestRechtsmittelfristAus` ab.
-* **OGH RS0132383** (`ECLI:AT:OGH0002:2019:RS0132383`, 13Os152/18d, Norm StPO § 82 Abs 2): »Der (einschränkende) Verweis des § 82 Abs 2 StPO erfasst nicht die in § 9 Abs 3 zweiter Satz ZustG vorgesehene Heilungsmöglichkeit.« Das bildet `zustellvorschriftAnwendbar` ab (teleologische Reduktion).
+* **OGH RS0129442** (`ECLI:AT:OGH0002:2014:RS0129442`, 12Os31/14x, Norm StPO § 81): »Die Rechtsmittelfrist für die Staatsanwaltschaft wird bereits durch gerichtlich verfügte Zustellung einer Beschlussausfertigung und nicht erst durch Einlangen des Aktes ausgelöst.« Das bildet `loestRechtsmittelfristAus` ab: Der Rechtssatz sagt, die Zustellung der Ausfertigung löst die Frist aus; zur bloßen Übermittlung der Akten zur Einsicht (§ 81 Abs 3) sagt er nichts (Lesart, kein Umkehrschluss).
+* **OGH RS0132383** (`ECLI:AT:OGH0002:2019:RS0132383`, 13Os152/18d, Norm StPO § 82 Abs 2): »Der (einschränkende) Verweis des § 82 Abs 2 StPO erfasst nicht die in § 9 Abs 3 zweiter Satz ZustG vorgesehene Heilungsmöglichkeit.« Das bildet `zustellvorschriftAnwendbar` ab: Die Beschränkung des Abs 2 gilt für die Heilung nicht, Abs 2 sagt dazu nichts (`nichtGeregelt`); ob die Heilung anzuwenden ist, folgt aus § 82 Abs 1 (Zustellgesetz sinngemäß), nicht aus Abs 2.
 * **OGH RS0128157** (`ECLI:AT:OGH0002:2012:RS0128157`, 12Os65/12v, Norm StPO § 83 Abs 4): »Die Zustellung des Abwesenheitsurteils, die die Frist zur Einbringung eines Einspruchs und einer Berufung auslöst, hat gemäß § 83 Abs 4 StPO zu eigenen Handen (§ 21 ZustG) zu erfolgen.« Das bildet `empfaengerDerZustellung` ab (Abwesenheitsurteil).
 
 ## Spannungen
@@ -67,7 +67,9 @@ Keine.
 
 * **‚Soweit‘ und ‚insoweit‘ (§ 79):** Die Übermittlung und das Verbot der Berufung auf die Verschwiegenheit gelten, soweit eine gesetzliche Anzeigepflicht besteht; wo sie nicht besteht, sagt § 79 nichts (`nichtGeregelt`).
 * **‚Jedenfalls‘ und ‚erforderlichenfalls‘ (§ 78 Abs 3):** Der Schutz des Opfers geht der Ausnahme des Abs 2 vor: Ist die Anzeige zum Schutz erforderlich, besteht die Pflicht auch dann, wenn ein Fall des Abs 2 vorliegt (`anzeigeZuErstatten`).
-* **‚Nur auf … anzuwenden‘ (§ 82 Abs 2):** Notwendige Bedingung für die Anwendung der dort genannten Vorschriften des Zustellgesetzes; im Fall des § 180 Abs 4 gilt die Beschränkung nicht, der Absatz sagt dann nichts über die Anwendung (`nichtGeregelt`).
+* **‚Nur auf … anzuwenden‘ (§ 82 Abs 2):** Notwendige Bedingung für die Anwendung der dort genannten Vorschriften des Zustellgesetzes; im Fall des § 180 Abs 4 gilt die Beschränkung nicht, der Absatz sagt dann nichts über die Anwendung (`nichtGeregelt`). Die Heilung nach § 9 Abs 3 zweiter Satz ZustG erfasst der Verweis nicht (RS0132383): Für sie ist Abs 2 für jeden Empfänger `nichtGeregelt`, nicht `ausgeschlossen`; die Anwendung ergibt sich, wenn überhaupt, aus Abs 1.
+* **Nicht genannte Arten der Bekanntmachung und der Zustellung (§ 81 Abs 1, § 82 Abs 3 Satz 1):** Der Wortlaut nennt Wege (mündliche Verkündung, Zustellung, Telefax, elektronischer Rechtsverkehr; Übergabe, Zustelldienste), schließt aber andere nicht ausdrücklich aus; das Modul selbst lässt Edikt (§ 83 Abs 5) und Telefax (§ 83 Abs 2) als Zustellung zu. Für andere Wege ist das Ergebnis `nichtGeregelt`, nicht `ausgeschlossen`.
+* **‚Wodurch die Zustellung als bewirkt gilt‘ (§ 83 Abs 5 Satz 2) und ‚sobald‘ (§ 83 Abs 2 Satz 2):** Die Aufnahme in die Ediktsdatei ist hinreichend für die Fiktion; ohne Aufnahme sagt der Satz nichts (`nichtGeregelt`). Bei Telefax gilt die Fiktion ab Einlangen; ohne festgestelltes Einlangen sagt der Satz nichts, die Feststellung ordnet Satz 3 an.
 * **‚Anstatt zu eigenen Handen immer auch mit Zustellnachweis‘ (§ 83 Abs 3 Satz 2):** Befugnis (‚kann‘) bei Verteidigern und Rechtsanwälten; für andere Empfänger sagt der Satz nichts.
 * **‚Folgenden Tag‘ (§ 83 Abs 2 Satz 4):** Die Zustellung wird am Tag nach der Rückkehr an die Abgabestelle wirksam (`zustellungWirksamAm`); der Satz steht im Absatz über Telefax, elektronischen Rechtsverkehr und elektronische Zustelldienste und wird hier für diese Übermittlungen gerechnet.
 
@@ -192,14 +194,14 @@ inductive Bekanntmachung where
   deriving DecidableEq, Repr
 
 /-- § 81 Abs 1: Die Bekanntmachung von Erledigungen des Gerichts und der Staatsanwaltschaft hat durch mündliche Verkündung, durch Zustellung einer Ausfertigung, durch Telefax oder im elektronischen Rechtsverkehr zu erfolgen; Abs 3: Der Staatsanwaltschaft und dem Gericht
-    können die Akten zur Einsicht in die Erledigung übermittelt werden. Andere Arten der Bekanntmachung sind ausgeschlossen.
+    können die Akten zur Einsicht in die Erledigung übermittelt werden. Der Wortlaut nennt diese Arten; zu anderen Arten (`sonstige`) und zur Aktenübermittlung an andere Empfänger sagt er nichts (`nichtGeregelt`, kein Umkehrschluss).
     * @key p81/abs1
     * @key p81/abs3/satz1 -/
 def bekanntmachungZulaessig (b : Bekanntmachung) (empfaengerStaatsanwaltschaftOderGericht : Bool) : Ausgang :=
   match b with
   | .muendlicheVerkuendung | .zustellungEinerAusfertigung | .telefax | .elektronischerRechtsverkehr => .besteht
-  | .aktenuebermittlungZurEinsicht => if empfaengerStaatsanwaltschaftOderGericht then .besteht else .ausgeschlossen
-  | .sonstige => .ausgeschlossen
+  | .aktenuebermittlungZurEinsicht => if empfaengerStaatsanwaltschaftOderGericht then .besteht else .nichtGeregelt
+  | .sonstige => .nichtGeregelt
 
 /-- § 81 Abs 2 Satz 1: Mündliche Verkündungen sind zu protokollieren. Bei mündlicher Verkündung `besteht` die Pflicht; sonst sagt der Satz nichts.
     * @key p81/abs2/satz1 -/
@@ -214,22 +216,22 @@ def inhaltAufVerlangenZuUebermitteln (muendlichVerkuendet verlangt : Bool) : Aus
 def einlangenZuBeurkunden (b : Bekanntmachung) : Ausgang := if b = .aktenuebermittlungZurEinsicht then .besteht else .nichtGeregelt
 
 /-- Rechtsprechung (RS0129442): Die Rechtsmittelfrist für die Staatsanwaltschaft wird bereits durch gerichtlich verfügte Zustellung einer Beschlussausfertigung und nicht erst durch Einlangen des Aktes ausgelöst. Die Zustellung der Ausfertigung löst aus (`besteht`);
-    die bloße Übermittlung des Aktes zur Einsicht löst nicht aus (`ausgeschlossen`); sonst sagt der Rechtssatz nichts.
+    der Rechtssatz betrifft den Fall, dass eine Beschlussausfertigung zugestellt wurde. Ob die bloße Übermittlung des Aktes zur Einsicht (§ 81 Abs 3, mit Beurkundung des Einlangens und der Einsichtnahme nach Satz 2 eine eigene Bekanntmachung) die Frist auslöst, sagt er nicht
+    (`nichtGeregelt`; Lesart, kein Umkehrschluss).
     * Rechtsprechung zu § 81. -/
 def loestRechtsmittelfristAus (b : Bekanntmachung) : Ausgang :=
   match b with
   | .zustellungEinerAusfertigung => .besteht
-  | .aktenuebermittlungZurEinsicht => .ausgeschlossen
   | _ => .nichtGeregelt
 
 theorem bekanntmachung_beispiele :
     bekanntmachungZulaessig .muendlicheVerkuendung false = .besteht ∧ bekanntmachungZulaessig .telefax false = .besteht ∧ bekanntmachungZulaessig .elektronischerRechtsverkehr false = .besteht ∧
     bekanntmachungZulaessig .zustellungEinerAusfertigung false = .besteht ∧ bekanntmachungZulaessig .aktenuebermittlungZurEinsicht true = .besteht ∧
-    bekanntmachungZulaessig .aktenuebermittlungZurEinsicht false = .ausgeschlossen ∧ bekanntmachungZulaessig .sonstige true = .ausgeschlossen ∧
+    bekanntmachungZulaessig .aktenuebermittlungZurEinsicht false = .nichtGeregelt ∧ bekanntmachungZulaessig .sonstige true = .nichtGeregelt ∧ bekanntmachungZulaessig .sonstige false = .nichtGeregelt ∧
     zuProtokollieren .muendlicheVerkuendung = .besteht ∧ zuProtokollieren .telefax = .nichtGeregelt ∧
     inhaltAufVerlangenZuUebermitteln true true = .besteht ∧ inhaltAufVerlangenZuUebermitteln true false = .nichtGeregelt ∧ inhaltAufVerlangenZuUebermitteln false true = .nichtGeregelt ∧
     einlangenZuBeurkunden .aktenuebermittlungZurEinsicht = .besteht ∧ einlangenZuBeurkunden .telefax = .nichtGeregelt ∧
-    loestRechtsmittelfristAus .zustellungEinerAusfertigung = .besteht ∧ loestRechtsmittelfristAus .aktenuebermittlungZurEinsicht = .ausgeschlossen ∧
+    loestRechtsmittelfristAus .zustellungEinerAusfertigung = .besteht ∧ loestRechtsmittelfristAus .aktenuebermittlungZurEinsicht = .nichtGeregelt ∧ loestRechtsmittelfristAus .sonstige = .nichtGeregelt ∧
     loestRechtsmittelfristAus .telefax = .nichtGeregelt := by
   decide
 
@@ -268,10 +270,11 @@ inductive Empfaenger where
   deriving DecidableEq, Repr
 
 /-- § 82 Abs 2 mit RS0132383: Die §§ 8, 9 Abs 2 erster Satz und Abs 3 sowie 10 ZustG und § 98 ZPO sind außer im Fall des § 180 Abs 4 nur auf Subsidiarankläger, Privatankläger, Opfer, Privatbeteiligte, Haftungsbeteiligte und auf Bevollmächtigte dieser Personen anzuwenden. Für sie
-    `besteht` die Anwendung, für andere Empfänger ist sie `ausgeschlossen`; im Fall des § 180 Abs 4 gilt die Beschränkung nicht (`nichtGeregelt`). Die Heilung nach § 9 Abs 3 zweiter Satz ZustG erfasst der Verweis nicht (`ausgeschlossen`).
+    `besteht` die Anwendung, für andere Empfänger ist sie `ausgeschlossen`; im Fall des § 180 Abs 4 gilt die Beschränkung nicht (`nichtGeregelt`). Die Heilung nach § 9 Abs 3 zweiter Satz ZustG erfasst der (einschränkende) Verweis nicht (RS0132383): Abs 2 sagt für sie
+    zu keinem Empfänger etwas (`nichtGeregelt`); die Anwendung der Heilung folgt, wenn überhaupt, aus Abs 1 (Zustellgesetz sinngemäß), nicht aus Abs 2.
     * @key p82/abs2 -/
 def zustellvorschriftAnwendbar (v : Zustellvorschrift) (e : Empfaenger) (imFallDesParagraph180Abs4 : Bool) : Ausgang :=
-  if v = .par9Abs3Satz2Heilung then .ausgeschlossen
+  if v = .par9Abs3Satz2Heilung then .nichtGeregelt
   else if imFallDesParagraph180Abs4 then .nichtGeregelt
   else match e with
     | .beschuldigter | .sonstiger => .ausgeschlossen
@@ -285,13 +288,12 @@ inductive Zustellweg where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 82 Abs 3 Satz 1: Zustellungen haben durch unmittelbare Übergabe oder durch Zustelldienste (§ 2 Zustellgesetz) zu erfolgen. Diese Wege bestehen (`besteht`), andere sind ausgeschlossen; die Zustellung durch die Kriminalpolizei regelt Satz 2 (`nichtGeregelt`).
+/-- § 82 Abs 3 Satz 1: Zustellungen haben durch unmittelbare Übergabe oder durch Zustelldienste (§ 2 Zustellgesetz) zu erfolgen. Diese Wege bestehen (`besteht`); zu anderen Wegen sagt der Satz nichts (`nichtGeregelt`, kein Umkehrschluss), die Zustellung durch die Kriminalpolizei regelt Satz 2 (`nichtGeregelt`).
     * @key p82/abs3/satz1 -/
 def zustellwegZulaessig (w : Zustellweg) : Ausgang :=
   match w with
   | .unmittelbareUebergabe | .zustelldienst => .besteht
-  | .durchKriminalpolizei => .nichtGeregelt
-  | .sonstiger => .ausgeschlossen
+  | .durchKriminalpolizei | .sonstiger => .nichtGeregelt
 
 /-- § 82 Abs 3 Satz 2: Die Kriminalpolizei ist nur dann um eine Zustellung zu ersuchen, wenn dies im Interesse der Strafrechtspflege unbedingt erforderlich ist. Notwendige Bedingung: Ist es nicht unbedingt erforderlich, ist das Ersuchen ausgeschlossen.
     * @key p82/abs3/satz2 -/
@@ -318,12 +320,13 @@ def einerZustellungMitNachweisGleich (u : Uebermittlungsart) : Ausgang :=
   | .telefax | .elektronischerRechtsverkehr | .elektronischerZustelldienst => .besteht
   | .post => .nichtGeregelt
 
-/-- § 83 Abs 2 Satz 2: Durch Telefax übermittelte Dokumente gelten als zugestellt, sobald seine Daten in den elektronischen Verfügungsbereich des Empfängers gelangt sind. Zugestellt ist das Dokument ab dem Zeitpunkt des Einlangens (`einlangen`); ohne Einlangen noch nicht.
+/-- § 83 Abs 2 Satz 2: Durch Telefax übermittelte Dokumente gelten als zugestellt, sobald seine Daten in den elektronischen Verfügungsbereich des Empfängers gelangt sind. Ab dem Zeitpunkt des Einlangens (`einlangen`) gilt es als zugestellt (`besteht`); vor dem Einlangen gilt die Fiktion noch nicht (`ausgeschlossen`: ‚sobald‘ nennt den Beginn). Steht das Einlangen nicht fest (`none`), sagt der Satz nichts
+    (`nichtGeregelt`); die Feststellung von Tatsache und Zeitpunkt im Zweifel ordnet Satz 3 an (`einlangenFeststellen`).
     * @key p83/abs2/satz2 -/
-def telefaxZugestellt (einlangen : Option Zeitpunkt) (jetzt : Zeitpunkt) : Bool :=
+def telefaxZugestellt (einlangen : Option Zeitpunkt) (jetzt : Zeitpunkt) : Ausgang :=
   match einlangen with
-  | some e => decide (e.minuten ≤ jetzt.minuten)
-  | none => false
+  | some e => if e.minuten ≤ jetzt.minuten then .besteht else .ausgeschlossen
+  | none => .nichtGeregelt
 
 /-- § 83 Abs 2 Satz 3: Im Zweifel sind die Tatsache und der Zeitpunkt des Einlangens von Amts wegen festzustellen. Besteht ein Zweifel, `besteht` die Pflicht; sonst sagt der Satz nichts.
     * @key p83/abs2/satz3 -/
@@ -390,26 +393,26 @@ def empfaengerDerZustellung (vertreten : Bool) (g : Zustellgegenstand) : Zustell
 def oeffentlicheBekanntmachung (opfer : Bool) (voraussetzungenNach25ZustG widerstreitenderVerfahrensaufwand : Wertung) : Ausgang :=
   vonWertungHinreichend (Wertung.und (Wertung.ofBool opfer) (Wertung.oder voraussetzungenNach25ZustG widerstreitenderVerfahrensaufwand))
 
-/-- § 83 Abs 5 Satz 2: Die Bekanntmachung ist in die Ediktsdatei aufzunehmen, wodurch die Zustellung als bewirkt gilt. Mit der Aufnahme gilt die Zustellung als bewirkt (`besteht`); ohne Aufnahme nicht (`ausgeschlossen`).
+/-- § 83 Abs 5 Satz 2: Die Bekanntmachung ist in die Ediktsdatei aufzunehmen, wodurch die Zustellung als bewirkt gilt. Mit der Aufnahme gilt die Zustellung als bewirkt (`besteht`); ohne Aufnahme sagt der Satz nichts (`nichtGeregelt`, kein Umkehrschluss: die Zustellung kann auf anderem Weg bewirkt sein).
     * @key p83/abs5/satz2 -/
-def zustellungDurchEdikt (inEdiktsdateiAufgenommen : Bool) : Ausgang := if inEdiktsdateiAufgenommen then .besteht else .ausgeschlossen
+def zustellungDurchEdikt (inEdiktsdateiAufgenommen : Bool) : Ausgang := if inEdiktsdateiAufgenommen then .besteht else .nichtGeregelt
 
-/-- Beispiele zur Zustellung: Zustellung am Montag, dem 14. Dezember 2026; Rückkehr der Abwesenden am Freitag, dem 18. Dezember; wirksam am Samstag, dem 19. Dezember (der folgende Tag); Telefax langt um 10:00 Uhr ein: um 9:59 Uhr noch nicht, um 10:00 Uhr zugestellt. -/
+/-- Beispiele zur Zustellung: Zustellung am Montag, dem 14. Dezember 2026; Rückkehr der Abwesenden am Freitag, dem 18. Dezember; wirksam am Samstag, dem 19. Dezember (der folgende Tag); Telefax langt um 10:00 Uhr ein: um 9:59 Uhr gilt die Fiktion noch nicht, um 10:00 Uhr ist zugestellt; steht das Einlangen nicht fest, sagt der Satz nichts. -/
 theorem wirksamkeit_beispiele :
     zustellungWirksamAm (AustrianLawLean.AVG.Fristen.tagNr 2026 12 14) false none = some (AustrianLawLean.AVG.Fristen.tagNr 2026 12 14) ∧
     zustellungWirksamAm (AustrianLawLean.AVG.Fristen.tagNr 2026 12 14) true (some (AustrianLawLean.AVG.Fristen.tagNr 2026 12 18)) = some (AustrianLawLean.AVG.Fristen.tagNr 2026 12 19) ∧
     zustellungWirksamAm (AustrianLawLean.AVG.Fristen.tagNr 2026 12 14) true none = none ∧
-    telefaxZugestellt (some (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0)) (Zeitpunkt.um ⟨2026, 12, 14⟩ 9 59) = false ∧
-    telefaxZugestellt (some (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0)) (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0) = true ∧
-    telefaxZugestellt none (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0) = false := by
+    telefaxZugestellt (some (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0)) (Zeitpunkt.um ⟨2026, 12, 14⟩ 9 59) = .ausgeschlossen ∧
+    telefaxZugestellt (some (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0)) (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0) = .besteht ∧
+    telefaxZugestellt none (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0) = .nichtGeregelt := by
   decide +kernel
 
 theorem zustellung_beispiele :
     zustellgesetzGilt .nein = .besteht ∧ zustellgesetzGilt .ja = .nichtGeregelt ∧ zustellgesetzGilt .offen = .offen ∧
     zustellvorschriftAnwendbar .par8 .opfer false = .besteht ∧ zustellvorschriftAnwendbar .par10 .bevollmaechtigterDieserPersonen false = .besteht ∧
     zustellvorschriftAnwendbar .par98Zpo .beschuldigter false = .ausgeschlossen ∧ zustellvorschriftAnwendbar .par8 .beschuldigter true = .nichtGeregelt ∧
-    zustellvorschriftAnwendbar .par9Abs3Satz2Heilung .opfer false = .ausgeschlossen ∧ zustellvorschriftAnwendbar .par9Abs3Satz1 .opfer false = .besteht ∧
-    zustellwegZulaessig .unmittelbareUebergabe = .besteht ∧ zustellwegZulaessig .zustelldienst = .besteht ∧ zustellwegZulaessig .sonstiger = .ausgeschlossen ∧
+    zustellvorschriftAnwendbar .par9Abs3Satz2Heilung .opfer false = .nichtGeregelt ∧ zustellvorschriftAnwendbar .par9Abs3Satz2Heilung .beschuldigter false = .nichtGeregelt ∧ zustellvorschriftAnwendbar .par9Abs3Satz2Heilung .sonstiger true = .nichtGeregelt ∧ zustellvorschriftAnwendbar .par9Abs3Satz1 .opfer false = .besteht ∧
+    zustellwegZulaessig .unmittelbareUebergabe = .besteht ∧ zustellwegZulaessig .zustelldienst = .besteht ∧ zustellwegZulaessig .sonstiger = .nichtGeregelt ∧
     zustellwegZulaessig .durchKriminalpolizei = .nichtGeregelt ∧
     kriminalpolizeiErsuchen .ja = .nichtGeregelt ∧ kriminalpolizeiErsuchen .nein = .ausgeschlossen ∧ kriminalpolizeiErsuchen .offen = .offen ∧
     zustellungOhneZustellnachweis .nein = .besteht ∧ zustellungOhneZustellnachweis .ja = .nichtGeregelt ∧
@@ -423,7 +426,7 @@ theorem zustellung_beispiele :
     empfaengerDerZustellung false .verstaendigungNachDiversion = .beschuldigterSelbstZuEigenenHanden ∧
     oeffentlicheBekanntmachung true .ja .nein = .besteht ∧ oeffentlicheBekanntmachung true .nein .ja = .besteht ∧ oeffentlicheBekanntmachung true .nein .nein = .nichtGeregelt ∧
     oeffentlicheBekanntmachung false .ja .ja = .nichtGeregelt ∧ oeffentlicheBekanntmachung true .offen .nein = .offen ∧
-    zustellungDurchEdikt true = .besteht ∧ zustellungDurchEdikt false = .ausgeschlossen := by
+    zustellungDurchEdikt true = .besteht ∧ zustellungDurchEdikt false = .nichtGeregelt := by
   decide
 
 /-! ## § 85: Geltungsbereich des 5. Abschnitts -/

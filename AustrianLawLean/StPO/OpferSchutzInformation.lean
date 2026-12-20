@@ -1,4 +1,5 @@
 import AustrianLawLean.StPO.Rechte
+import AustrianLawLean.StPO.Verteidiger
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.PersFrBVG.Festnahme
 
@@ -6,12 +7,13 @@ import AustrianLawLean.PersFrBVG.Festnahme
 # Besondere Schutzbedürftigkeit, Prozessbegleitung und Information der Opfer (§§ 66a, 66b, 70 StPO)
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 66a (`NOR40250148`), § 66b (`NOR40267163`), § 70 (`NOR40229379`).
-Wer Opfer ist und welche Grundrechte Opfer und Privatbeteiligte haben (§§ 65 bis 67), steht in `StPO.Rechte` (Typ `Betroffener`, `istOpfer`); die Akteneinsicht der Opfer (§ 68) und die privatrechtlichen Ansprüche (§ 69) stehen in `StPO.OpferAkteneinsichtAnsprueche`.
+Wer Opfer ist und welche Grundrechte Opfer und Privatbeteiligte haben (§§ 65 bis 67), steht in `StPO.Rechte` (Typ `Betroffener`, `istOpfer`); die Akteneinsicht der Opfer (§ 68) und die privatrechtlichen Ansprüche (§ 69) stehen in `StPO.OpferAkteneinsichtAnsprueche`; die Beigebung und Bestellung des Rechtsanwalts nach § 67 Abs 7 Satz 3 rechnet dieses Modul über `StPO.Verteidiger` (§§ 61 bis 63).
 
 Das Modul rechnet, **wann ein Opfer besonders schutzbedürftig ist und welche Rechte es dann hat** (§ 66a), **wem auf Verlangen Prozessbegleitung zu gewähren ist** (§ 66b) und **wann und worüber das Opfer zu informieren ist** (§ 70).
 
 Zitate:
 * **§ 66a StPO:**
+  * § 66a Abs 1 Satz 1: „Opfer haben das Recht auf ehestmögliche Beurteilung und Feststellung ihrer besonderen Schutzbedürftigkeit nach Maßgabe ihres Alters, ihres seelischen und gesundheitlichen Zustands sowie der Art und konkreten Umstände der Straftat.“
   * § 66a Abs 1 Satz 2: „Als besonders schutzbedürftig gelten jedenfalls Opfer,“
   * § 66a Abs 1 Z 1: „die in ihrer sexuellen Integrität und Selbstbestimmung verletzt worden sein könnten,“
   * § 66a Abs 1 Z 2: „zu deren Schutz ein Betretungs- und Annäherungsverbot zum Schutz vor Gewalt nach § 38a Abs. 1 SPG erteilt werden könnte,“
@@ -23,6 +25,7 @@ Zitate:
   * § 66b Abs 1 Satz 1: „Auf ihr Verlangen ist“ (lit a) „Opfern im Sinne des § 65 Z 1 lit. a oder b,“ (lit b) „Opfern (§ 65 Z 1) terroristischer Straftaten (§ 278c StGB),“ (lit c) „Opfern (§ 65 Z 1) von beharrlicher Verfolgung (§ 107a StGB), fortdauernder Belästigung im Wege einer Telekommunikation oder eines Computersystems (§ 107c StGB) und Verhetzung (§ 283 StGB),“ (lit d) „Opfern (§ 65 Z 1) von übler Nachrede (§ 111 StGB), Vorwurf einer schon abgetanen gerichtlich strafbaren Handlung (§ 113 StGB), Beleidigung (§ 115 StGB) und Verleumdung (§ 297 StGB), wenn auf Grund bestimmter Anhaltspunkte angenommen werden kann, dass eine solche Tat im Wege einer Telekommunikation oder unter Verwendung eines Computersystems begangen wurde, und“ (lit e) „Minderjährigen, die Zeugen von Gewalt waren,“ (Schlussteil) „psychosoziale und juristische Prozessbegleitung zu gewähren, soweit dies zur Wahrung ihrer prozessualen Rechte unter größtmöglicher Bedachtnahme auf ihre persönliche Betroffenheit erforderlich ist.“
   * § 66b Abs 1 Schlussteil Satz 2: „Opfern, die in ihrer sexuellen Integrität verletzt worden sein könnten und das vierzehnte Lebensjahr noch nicht vollendet haben, ist jedenfalls psychosoziale Prozessbegleitung zu gewähren.“
   * § 66b Abs 2: „Psychosoziale Prozessbegleitung umfasst die Vorbereitung der Betroffenen auf das Verfahren und die mit ihm verbundenen emotionalen Belastungen sowie die Begleitung zu Vernehmungen im Ermittlungs- und Hauptverfahren, juristische Prozessbegleitung die rechtliche Beratung und Vertretung durch einen Rechtsanwalt.“
+* **§ 67 Abs 7 Satz 3 StPO** (Verweis; der Paragraph steht sonst in `StPO.Rechte`): „Für die Beigebung und Bestellung eines solchen Vertreters gelten die Bestimmungen der § 61 Abs. 4, § 62 Abs. 1, 2 und 4 sowie § 63 Abs. 1 sinngemäß.“
 * **§ 70 StPO:**
   * § 70 Abs 1 Satz 1: „Sobald ein Ermittlungsverfahren geführt wird, hat die Kriminalpolizei oder die Staatsanwaltschaft Opfer über ihre wesentlichen Rechte (§§ 66 bis 67) zu informieren.“
   * § 70 Abs 1 Satz 2: „Dies darf nur so lange unterbleiben, als besondere Umstände befürchten lassen, dass ansonsten der Zweck der Ermittlungen gefährdet wäre.“
@@ -37,7 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph: § 66a (0 Treffer), § 66b (1 Treffer), § 70 (2 Treffer). Nicht abgefragt: VwGH und VfGH.
 Gelesen und nicht übernommen: **OGH RS0127792** (§ 70 StPO: Die in Information und Verständigung zum Ausdruck gekommene Beurteilung des Anzeigers als Opfer begründet weder ein Ermittlungsverfahren noch einen Bezugspunkt eines Fortführungsantrags; der Rechtssatz betrifft den Fortführungsantrag des § 195, nicht die Rechenregeln dieses Moduls); die zweite Fundstelle zu § 70 betrifft dieselbe Frage.
 
-* **OLG Linz RL0000234** (`ECLI:AT:OLG0459:2023:RL0000234`, 7Bs150/23t, Norm StPO § 66b): »Jene Opfer von Straftaten, die den in § 66b Abs 1 StPO genannten Personengruppen nicht angehören, und denen somit eine Prozessbegleitung verwehrt bleibt, haben erst als Privatbeteiligte – und damit nach ihrer Erklärung, sich am Verfahren zu beteiligen (§ 65 Z 2 StPO) – einen von gewissen einschränkenden Prämissen abhängigen Anspruch auf Verfahrenshilfe durch unentgeltliche Beigebung eines Rechtsanwalts nach § 67 Abs 7 StPO.« Das bildet `anwaltVerfahrenshilfe` ab (notwendige Bedingung).
+* **OLG Linz RL0000234** (`ECLI:AT:OLG0459:2023:RL0000234`, 7Bs150/23t, Norm StPO § 66b): »Jene Opfer von Straftaten, die den in § 66b Abs 1 StPO genannten Personengruppen nicht angehören, und denen somit eine Prozessbegleitung verwehrt bleibt, haben erst als Privatbeteiligte – und damit nach ihrer Erklärung, sich am Verfahren zu beteiligen (§ 65 Z 2 StPO) – einen von gewissen einschränkenden Prämissen abhängigen Anspruch auf Verfahrenshilfe durch unentgeltliche Beigebung eines Rechtsanwalts nach § 67 Abs 7 StPO.« Das bildet `anwaltVerfahrenshilfe` ab (notwendige Bedingung). Für den Rechtsanwalt, der dem Privatbeteiligten nach § 67 Abs 7 beigegeben wird, gelten die §§ 61 bis 63 sinngemäß (`anwaltBeigebungGilt` und die folgenden Funktionen).
 
 ## Spannungen
 
@@ -46,6 +49,8 @@ Keine. Der Rechtssatz zu § 66b (OLG Linz) ist eine weitere Voraussetzung der Ve
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Jedenfalls‘ (§ 66a Abs 1 Satz 2, § 66b Abs 1 Schlussteil Satz 2):** Die Fälle der Z 1 bis 3 sind hinreichende Gründe für die besondere Schutzbedürftigkeit; andere Fälle schließt der Satz nicht aus (`besondersSchutzbeduerftig`: sonst `nichtGeregelt`; Satz 1 verlangt eine Beurteilung im Einzelfall, hier Eingabe).
+* **‚Nach Maßgabe‘ (§ 66a Abs 1 Satz 1):** Das Recht auf ehestmögliche Beurteilung hat jedes Opfer; die genannten Gesichtspunkte (Alter, seelischer und gesundheitlicher Zustand, Art und konkrete Umstände der Straftat) sind Maßstäbe der Beurteilung (`beurteilungDerSchutzbeduerftigkeit`, `massgeblichFuerBeurteilung`). Ob andere Gesichtspunkte zulässig sind, sagt der Satz nicht (`nichtGeregelt`); das Ergebnis der Beurteilung ist eine Wertung (Eingabe von `besondersSchutzbeduerftig`).
+* **‚Sinngemäß‘ (§ 67 Abs 7 Satz 3):** § 61 Abs 4 (Geltung der Beigebung), § 62 Abs 1 (Benachrichtigung der Rechtsanwaltskammer, Wünsche), § 62 Abs 2 (Bestellung bei Gericht tätiger Personen in dringenden Fällen), § 62 Abs 4 (Erlöschen mit dem Einschreiten eines bevollmächtigten Vertreters) und § 63 Abs 1 (Neulauf der Frist) gelten für den Rechtsanwalt des Privatbeteiligten; ‚Beschuldigter‘ und ‚Verteidiger‘ sind dabei der Privatbeteiligte und sein Rechtsanwalt. Die Voraussetzungen der Beigebung selbst (Satz 1) sind nicht gerechnet; ein Privatbeteiligter ist nach `Rechte.istPrivatbeteiligter` zu bestimmen.
 * **‚Minderjährig (§ 74 Abs 1 Z 3 StGB)‘ (§ 66a Abs 1 Z 3):** Minderjährig ist, wer das 18. Lebensjahr noch nicht vollendet hat (`alterJahre < 18`).
 * **‚Das vierzehnte Lebensjahr noch nicht vollendet‘ (§ 66b Abs 1 Schlussteil Satz 2):** `alterJahre < 14`; wer 14 Jahre alt ist, hat es vollendet.
 * **‚Soweit … erforderlich‘ (§ 66b Abs 1 Schlussteil Satz 1):** Prozessbegleitung wird gewährt, soweit sie zur Wahrung der prozessualen Rechte erforderlich ist; die Erforderlichkeit ist eine Wertung (Eingabe). Dass die Gruppen der lit a bis e abschließend sind, sagt der Wortlaut nicht ausdrücklich; für andere Opfer sagt § 66b nichts (`nichtGeregelt`), siehe den Rechtssatz.
@@ -69,13 +74,12 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-03.md`).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p66a/abs1/satz1: Recht auf ehestmögliche Beurteilung und Feststellung der besonderen Schutzbedürftigkeit ‚nach Maßgabe‘ von Alter, Zustand und Art der Tat; die Maßstäbe sind Wertungen ohne Zahl, Frist oder Voraussetzung, die sich rechnen ließe.
 * @nicht-modelliert p66b/abs3: Ermächtigung der Bundesministerin für Justiz, Einrichtungen vertraglich zu beauftragen und Qualitätsstandards durch Verordnung zu bestimmen; keine Rechenregel des Verfahrens.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 66a, 66b, 70 StPO, OLG Linz RL0000234 | `schutzbeduerftig_beispiele`, `schutzrechte_beispiele`, `kurator_beispiele`, `prozessbegleitung_beispiele`, `information_beispiele`
+-- Modultabelle: §§ 66a, 66b, 70 StPO, OLG Linz RL0000234 | `schutzbeduerftig_beispiele`, `schutzrechte_beispiele`, `kurator_beispiele`, `privatbeteiligtenanwalt_bruecke_beispiele`, `prozessbegleitung_beispiele`, `information_beispiele`
 
 namespace AustrianLawLean.StPO.OpferSchutzInformation
 
@@ -85,6 +89,28 @@ open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 66a: Besondere Schutzbedürftigkeit -/
+
+/-- § 66a Abs 1 Satz 1: Opfer haben das Recht auf ehestmögliche Beurteilung und Feststellung ihrer besonderen Schutzbedürftigkeit. Ein Opfer im Sinn des § 65 Z 1 (`Rechte.hatRecht` mit `Recht.schutzbeduerftigkeit`) hat es (`besteht`); für andere Personen sagt der Satz nichts (`nichtGeregelt`).
+    * @key p66a/abs1/satz1 -/
+def beurteilungDerSchutzbeduerftigkeit (b : AustrianLawLean.StPO.Rechte.Betroffener) : Ausgang :=
+  if AustrianLawLean.StPO.Rechte.hatRecht b .schutzbeduerftigkeit then .besteht else .nichtGeregelt
+
+/-- Die Gesichtspunkte der Beurteilung nach § 66a Abs 1 Satz 1 (‚nach Maßgabe‘). -/
+inductive Beurteilungsmassstab where
+  | alter
+  | seelischerZustand
+  | gesundheitlicherZustand
+  | artDerStraftat
+  | konkreteUmstaendeDerStraftat
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 66a Abs 1 Satz 1: Die Beurteilung richtet sich nach Alter, seelischem und gesundheitlichem Zustand sowie Art und konkreten Umständen der Straftat (`besteht`); ob andere Gesichtspunkte maßgebend sein dürfen, sagt der Satz nicht (`nichtGeregelt`).
+    * @key p66a/abs1/satz1 -/
+def massgeblichFuerBeurteilung (m : Beurteilungsmassstab) : Ausgang :=
+  match m with
+  | .alter | .seelischerZustand | .gesundheitlicherZustand | .artDerStraftat | .konkreteUmstaendeDerStraftat => .besteht
+  | .anderer => .nichtGeregelt
 
 /-- § 66a Abs 1 Satz 2 und Z 1 bis 3: Als besonders schutzbedürftig gelten jedenfalls Opfer, die in ihrer sexuellen Integrität und Selbstbestimmung verletzt worden sein könnten (Z 1), zu deren Schutz ein Betretungs- und
     Annäherungsverbot erteilt werden könnte (Z 2) oder die minderjährig sind, also noch nicht 18 Jahre alt (Z 3). Hinreichende Gründe: trifft einer zu, `besteht` die Schutzbedürftigkeit; sonst sagt der Satz nichts (`nichtGeregelt`,
@@ -120,7 +146,7 @@ def Schutzrecht.setztVerlangenVoraus : Schutzrecht → Bool
   | .aussageVerweigern | .informationVonAmtsWegen | .vertrauensperson => false
 
 /-- § 66a Abs 2 Satz 1 und Z 1 bis 6: Besonders schutzbedürftige Opfer haben das Recht; wo das Gesetz ein Verlangen vorsieht, besteht das Recht, wenn es verlangt wird. Ist das Opfer besonders schutzbedürftig (`besteht`) und, falls
-    nötig, das Verlangen gestellt, `besteht` es; sonst sagt der Absatz nichts (`nichtGeregelt`).
+    nötig, das Verlangen gestellt, `besteht` es; sonst sagt der Absatz nichts (`nichtGeregelt`). Fehlt bei einem Recht mit Verlangen das Verlangen, ist das Ergebnis auch bei offener Schutzbedürftigkeit `nichtGeregelt` (feststehend schlägt offen); ist sie offen und das Verlangen gestellt, ist es offen.
     * @key p66a/abs2/satz1
     * @key p66a/abs2/z1
     * @key p66a/abs2/z1a
@@ -130,10 +156,11 @@ def Schutzrecht.setztVerlangenVoraus : Schutzrecht → Bool
     * @key p66a/abs2/z5
     * @key p66a/abs2/z6 -/
 def schutzrechtAusuebbar (schutzbeduerftig : Ausgang) (r : Schutzrecht) (verlangt : Bool) : Ausgang :=
-  match schutzbeduerftig with
-  | .besteht => if r.setztVerlangenVoraus && !verlangt then .nichtGeregelt else .besteht
-  | .offen => .offen
-  | _ => .nichtGeregelt
+  if r.setztVerlangenVoraus && !verlangt then .nichtGeregelt
+  else match schutzbeduerftig with
+    | .besteht => .besteht
+    | .offen => .offen
+    | _ => .nichtGeregelt
 
 /-- Die Art der schonenden Vernehmung (Z 3). -/
 inductive Vernehmungsart where
@@ -166,6 +193,12 @@ theorem schutzrechte_beispiele :
     schutzrechtAusuebbar .besteht .gleichesGeschlechtVernehmung true = .besteht ∧ schutzrechtAusuebbar .besteht .gleichesGeschlechtVernehmung false = .nichtGeregelt ∧
     schutzrechtAusuebbar .besteht .aussageVerweigern false = .besteht ∧ schutzrechtAusuebbar .besteht .informationVonAmtsWegen false = .besteht ∧
     schutzrechtAusuebbar .nichtGeregelt .aussageVerweigern true = .nichtGeregelt ∧ schutzrechtAusuebbar .offen .aussageVerweigern true = .offen ∧
+    schutzrechtAusuebbar .offen .gleichesGeschlechtVernehmung true = .offen ∧ schutzrechtAusuebbar .offen .gleichesGeschlechtVernehmung false = .nichtGeregelt ∧
+    schutzrechtAusuebbar .offen .oeffentlichkeitAusschliessen false = .nichtGeregelt ∧ schutzrechtAusuebbar .ausgeschlossen .vertrauensperson true = .nichtGeregelt ∧
+    beurteilungDerSchutzbeduerftigkeit { schadenOderBeeintraechtigung := true } = .besteht ∧ beurteilungDerSchutzbeduerftigkeit { gewaltDrohungSexuellAbhaengigkeit := true } = .besteht ∧
+    beurteilungDerSchutzbeduerftigkeit {} = .nichtGeregelt ∧
+    massgeblichFuerBeurteilung .alter = .besteht ∧ massgeblichFuerBeurteilung .seelischerZustand = .besteht ∧ massgeblichFuerBeurteilung .gesundheitlicherZustand = .besteht ∧
+    massgeblichFuerBeurteilung .artDerStraftat = .besteht ∧ massgeblichFuerBeurteilung .konkreteUmstaendeDerStraftat = .besteht ∧ massgeblichFuerBeurteilung .anderer = .nichtGeregelt ∧
     vernehmungsart true true = .nachParagraph165Abs3 ∧ vernehmungsart false true = .schonend ∧ vernehmungsart true false = .schonend := by
   decide
 
@@ -241,6 +274,61 @@ def umfasst (a : Begleitart) : List Leistung :=
     * Rechtsprechung zu § 66b. -/
 def anwaltVerfahrenshilfe (gehoertZurGruppe : Wertung) (privatbeteiligter : Bool) : Ausgang :=
   if privatbeteiligter then .nichtGeregelt else vonWertungNotwendig gehoertZurGruppe
+
+/-! ### Brücke: § 67 Abs 7 Satz 3 (Rechtsanwalt des Privatbeteiligten, sinngemäß §§ 61 bis 63) -/
+
+/-- § 67 Abs 7 Satz 3 mit § 61 Abs 4 (sinngemäß): Die Beigebung eines Rechtsanwalts als Verfahrenshilfevertreter eines Privatbeteiligten gilt, wenn das Gericht nicht im Einzelnen etwas anderes anordnet, für das gesamte weitere Verfahren bis zu dessen rechtskräftigem Abschluss und die
+    in § 61 Abs 4 genannten weiteren Verfahren (`Verteidiger.beigebungGilt`). Für andere Personen als Privatbeteiligte sagt der Satz nichts (`nichtGeregelt`).
+    * Brücke zu § 67 Abs 7 Satz 3 (`StPO.Rechte`), kein Schlüssel dieses Moduls. -/
+def anwaltBeigebungGilt (b : AustrianLawLean.StPO.Rechte.Betroffener) (anderesAngeordnet : Wertung) (f : AustrianLawLean.StPO.Verteidiger.Folgeabschnitt) : Ausgang :=
+  if AustrianLawLean.StPO.Rechte.istPrivatbeteiligter b then AustrianLawLean.StPO.Verteidiger.beigebungGilt anderesAngeordnet f else .nichtGeregelt
+
+/-- § 67 Abs 7 Satz 3 mit § 62 Abs 1 (sinngemäß): Hat das Gericht die Beigebung beschlossen, hat es den Ausschuss der Rechtsanwaltskammer zu benachrichtigen (Satz 1, `Verteidiger.kammerZuBenachrichtigen`), und der Ausschuss hat Wünschen des Privatbeteiligten zur Auswahl
+    im Einvernehmen mit dem namhaft gemachten Rechtsanwalt nach Möglichkeit zu entsprechen (Satz 2, `Verteidiger.wunschZuEntsprechen`). Das Ergebnis der Benachrichtigung steht im ersten, das der Wünsche im zweiten Teil des Paares; für andere Personen als Privatbeteiligte sagt der Satz nichts.
+    * Brücke zu § 67 Abs 7 Satz 3 (`StPO.Rechte`), kein Schlüssel dieses Moduls. -/
+def anwaltKammerUndWunsch (b : AustrianLawLean.StPO.Rechte.Betroffener) (beigebungBeschlossen wunschGeaeussert einvernehmenMitRechtsanwalt : Bool) (moeglich : Wertung) : Ausgang × Ausgang :=
+  if AustrianLawLean.StPO.Rechte.istPrivatbeteiligter b then
+    (AustrianLawLean.StPO.Verteidiger.kammerZuBenachrichtigen beigebungBeschlossen, AustrianLawLean.StPO.Verteidiger.wunschZuEntsprechen wunschGeaeussert einvernehmenMitRechtsanwalt moeglich)
+  else (.nichtGeregelt, .nichtGeregelt)
+
+/-- § 67 Abs 7 Satz 3 mit § 62 Abs 2 (sinngemäß): In dringenden Fällen kann der Vorsteher des Gerichts auch bei Gericht tätige, zum Richteramt befähigte Personen mit ihrer Zustimmung zu Vertretern des Privatbeteiligten bestellen (`Verteidiger.gerichtsangehoerigeBestellbar`);
+    für andere Personen als Privatbeteiligte sagt der Satz nichts.
+    * Brücke zu § 67 Abs 7 Satz 3 (`StPO.Rechte`), kein Schlüssel dieses Moduls. -/
+def anwaltDringendBestellbar (b : AustrianLawLean.StPO.Rechte.Betroffener) (dringend : Wertung) (beiGerichtTaetig zumRichteramtBefaehigt zugestimmt : Bool) : Ausgang :=
+  if AustrianLawLean.StPO.Rechte.istPrivatbeteiligter b then AustrianLawLean.StPO.Verteidiger.gerichtsangehoerigeBestellbar dringend beiGerichtTaetig zumRichteramtBefaehigt zugestimmt else .nichtGeregelt
+
+/-- § 67 Abs 7 Satz 3 mit § 62 Abs 4 (sinngemäß): Beigebung und Bestellung erlöschen jedenfalls mit dem Einschreiten eines bevollmächtigten Vertreters (`Verteidiger.erloeschen`); für andere Personen als Privatbeteiligte sagt der Satz nichts.
+    * Brücke zu § 67 Abs 7 Satz 3 (`StPO.Rechte`), kein Schlüssel dieses Moduls. -/
+def anwaltBestellungErlischt (b : AustrianLawLean.StPO.Rechte.Betroffener) (bevollmaechtigterVertreterEingeschritten : Bool) : Ausgang :=
+  if AustrianLawLean.StPO.Rechte.istPrivatbeteiligter b then AustrianLawLean.StPO.Verteidiger.erloeschen bevollmaechtigterVertreterEingeschritten else .nichtGeregelt
+
+/-- § 67 Abs 7 Satz 3 mit § 63 Abs 1 (sinngemäß): Wird dem Privatbeteiligten innerhalb der offenen Frist ein Rechtsanwalt beigegeben oder hat er vor Ablauf der Frist die Beigebung beantragt, beginnt die Frist ab der Zustellung neu zu laufen (`Verteidiger.neulauf`, mit
+    Kalender nach § 84 Abs 1 Z 3 und 5). Für andere Personen als Privatbeteiligte sagt der Satz nichts (`nichtGeregelt`).
+    * Brücke zu § 67 Abs 7 Satz 3 (`StPO.Rechte`), kein Schlüssel dieses Moduls. -/
+def anwaltFristNeulauf (b : AustrianLawLean.StPO.Rechte.Betroffener) (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (beginn : AustrianLawLean.AVG.Fristen.Tag) (tage : Nat)
+    (vertretenWaehrendGanzerFrist : Bool) (a : AustrianLawLean.StPO.Verteidiger.Anlass) : AustrianLawLean.StPO.Verteidiger.Neulauf :=
+  if AustrianLawLean.StPO.Rechte.istPrivatbeteiligter b then AustrianLawLean.StPO.Verteidiger.neulauf k beginn tage vertretenWaehrendGanzerFrist a else .nichtGeregelt
+
+/-- Beispiele zur Brücke: Ein Privatbeteiligter (Opfer mit wirksamer Erklärung) erhält die Rechtsfolgen der §§ 61 bis 63; ein Opfer ohne Erklärung nicht (`nichtGeregelt`). Beigabe am 18. Dezember 2026 innerhalb der Frist ab dem 7. Dezember (Ende Montag, 21. Dezember), Zustellung
+    von Bescheid und Akt am 23. Dezember: neues Ende 7. Jänner 2027. -/
+theorem privatbeteiligtenanwalt_bruecke_beispiele :
+    anwaltBeigebungGilt { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } .nein .weiteresVerfahrenBisRechtskraft = .besteht ∧
+    anwaltBeigebungGilt { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } .ja .weiteresVerfahrenBisRechtskraft = .nichtGeregelt ∧
+    anwaltBeigebungGilt { schadenOderBeeintraechtigung := true } .nein .weiteresVerfahrenBisRechtskraft = .nichtGeregelt ∧
+    anwaltKammerUndWunsch { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } true true true .ja = (.besteht, .besteht) ∧
+    anwaltKammerUndWunsch { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } true true true .nein = (.besteht, .ausgeschlossen) ∧
+    anwaltKammerUndWunsch { schadenOderBeeintraechtigung := true } true true true .ja = (.nichtGeregelt, .nichtGeregelt) ∧
+    anwaltDringendBestellbar { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } .ja true true true = .besteht ∧
+    anwaltDringendBestellbar { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } .ja true true false = .ausgeschlossen ∧
+    anwaltDringendBestellbar { schadenOderBeeintraechtigung := true } .ja true true true = .nichtGeregelt ∧
+    anwaltBestellungErlischt { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } true = .besteht ∧
+    anwaltBestellungErlischt { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } false = .nichtGeregelt ∧
+    anwaltBestellungErlischt { schadenOderBeeintraechtigung := true } true = .nichtGeregelt ∧
+    anwaltFristNeulauf { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2026 12 7) 14 false
+      (.beigegeben (AustrianLawLean.AVG.Fristen.tagNr 2026 12 18) (some (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23)) (some (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23))) = .neuesEnde (AustrianLawLean.AVG.Fristen.tagNr 2027 1 7) ∧
+    anwaltFristNeulauf { schadenOderBeeintraechtigung := true } (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2026 12 7) 14 false
+      (.beigegeben (AustrianLawLean.AVG.Fristen.tagNr 2026 12 18) (some (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23)) (some (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23))) = .nichtGeregelt := by
+  decide +kernel
 
 theorem prozessbegleitung_beispiele :
     prozessbegleitungZuGewaehren ⟨true, false, false, .nein, false⟩ true .ja = .besteht ∧ prozessbegleitungZuGewaehren ⟨false, false, false, .ja, false⟩ true .ja = .besteht ∧

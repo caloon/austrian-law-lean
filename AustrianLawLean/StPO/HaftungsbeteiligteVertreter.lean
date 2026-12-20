@@ -38,9 +38,9 @@ Gelesen und nicht übernommen: die Rechtssätze zu § 64 und § 73 in der **frü
 
 **Wortlaut:** § 73 Satz 1 „Vertreter stehen Haftungsbeteiligten, Opfern, Privatbeteiligten, Privatanklägern und Subsidiaranklägern beratend und unterstützend zur Seite.“ (NOR40050532)
 
-**Rechtsprechung:** OGH RS0129965 (`ECLI:AT:OGH0002:2015:RS0129965`), 2023: »Ungeachtet der Aufzählung in § 73 StPO steht es auch Zeugen zu, sich im Strafverfahren zur Ausübung prozessualer Rechte ‑ wie hier der Abgabe einer Erklärung nach § 159 Abs 2 StPO, aber auch beispielsweise der Einbringung einer Beschwerde nach § 243 Abs 1 StPO ‑ eines Vertreters (in Form eines Rechtsanwalts oder einer sonstigen geeigneten Person) zu bedienen.«
+**Rechtsprechung:** OGH RS0129965 (`ECLI:AT:OGH0002:2015:RS0129965`), 2015: »Ungeachtet der Aufzählung in § 73 StPO steht es auch Zeugen zu, sich im Strafverfahren zur Ausübung prozessualer Rechte ‑ wie hier der Abgabe einer Erklärung nach § 159 Abs 2 StPO, aber auch beispielsweise der Einbringung einer Beschwerde nach § 243 Abs 1 StPO ‑ eines Vertreters (in Form eines Rechtsanwalts oder einer sonstigen geeigneten Person) zu bedienen.«
 
-**Modell:** Beide Lesarten stehen nebeneinander: `vertreterNachWortlaut` (die fünf Parteien; für den Zeugen nichts) und `vertretungMoeglich` (auch der Zeuge, außer bei der höchstpersönlichen Aussagepflicht). `zeuge_lesarten_unterscheiden_sich` zeigt den Unterschied.
+**Modell:** Beide Lesarten stehen nebeneinander: `vertreterNachWortlaut` (die fünf Parteien; für den Zeugen nichts) und `vertretungMoeglich` (auch der Zeuge, außer bei seiner höchstpersönlichen Aussagepflicht; für andere Parteien sagt der Rechtssatz zur Aussage nichts). `zeuge_lesarten_unterscheiden_sich` zeigt den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -127,13 +127,13 @@ def vertreterNachWortlaut (p : Partei) : Ausgang :=
   | .haftungsbeteiligter | .opfer | .privatbeteiligter | .privatanklaeger | .subsidiaranklaeger => .besteht
   | .beschuldigter | .zeuge => .nichtGeregelt
 
-/-- Rechtsprechung (RS0129965): Auch Zeugen können sich zur Ausübung prozessualer Rechte eines Vertreters bedienen, außer bei der höchstpersönlichen Aussagepflicht (`aussage`: `ausgeschlossen`). Sonst gilt der Wortlaut.
+/-- Rechtsprechung (RS0129965): Auch Zeugen können sich zur Ausübung prozessualer Rechte eines Vertreters bedienen, außer bei ihrer höchstpersönlichen Aussagepflicht (§ 154 Abs 2: beim Zeugen und `aussage` ist die Vertretung `ausgeschlossen`). Der Rechtssatz betrifft nur
+    die Aussagepflicht des Zeugen: Für andere Parteien ist die Vertretung bei der Aussage `nichtGeregelt`; im Übrigen gilt der Wortlaut.
     * Rechtsprechung zu § 73. -/
 def vertretungMoeglich (p : Partei) (aussage : Bool) : Ausgang :=
-  if aussage then .ausgeschlossen
-  else match p with
-    | .zeuge => .besteht
-    | _ => vertreterNachWortlaut p
+  match p with
+  | .zeuge => if aussage then .ausgeschlossen else .besteht
+  | _ => if aussage then .nichtGeregelt else vertreterNachWortlaut p
 
 /-- § 73 Satz 2: Vertreter üben, soweit in diesem Gesetz nichts anderes bestimmt wird (`anderesBestimmt`), die Verfahrensrechte aus, die den Vertretenen zustehen. Ist anderes bestimmt, entscheidet diese Bestimmung (`nichtGeregelt`).
     * @key p73/t1/satz2 -/
@@ -148,7 +148,7 @@ def bevollmaechtigbar (rechtsanwalt opferschutzeinrichtung : Bool) (sonstGeeigne
 theorem vertreter_beispiele :
     vertreterNachWortlaut .haftungsbeteiligter = .besteht ∧ vertreterNachWortlaut .opfer = .besteht ∧ vertreterNachWortlaut .privatbeteiligter = .besteht ∧
     vertreterNachWortlaut .privatanklaeger = .besteht ∧ vertreterNachWortlaut .subsidiaranklaeger = .besteht ∧ vertreterNachWortlaut .beschuldigter = .nichtGeregelt ∧
-    vertretungMoeglich .opfer false = .besteht ∧ vertretungMoeglich .beschuldigter false = .nichtGeregelt ∧ vertretungMoeglich .opfer true = .ausgeschlossen ∧
+    vertretungMoeglich .opfer false = .besteht ∧ vertretungMoeglich .beschuldigter false = .nichtGeregelt ∧ vertretungMoeglich .opfer true = .nichtGeregelt ∧ vertretungMoeglich .haftungsbeteiligter true = .nichtGeregelt ∧ vertretungMoeglich .beschuldigter true = .nichtGeregelt ∧
     vertreterUebtRechteAus .nein = .besteht ∧ vertreterUebtRechteAus .ja = .nichtGeregelt ∧ vertreterUebtRechteAus .offen = .offen ∧
     bevollmaechtigbar true false .nein = .besteht ∧ bevollmaechtigbar false true .nein = .besteht ∧ bevollmaechtigbar false false .ja = .besteht ∧
     bevollmaechtigbar false false .nein = .nichtGeregelt ∧ bevollmaechtigbar false false .offen = .offen := by

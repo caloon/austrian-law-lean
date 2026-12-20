@@ -51,7 +51,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 Gelesen und nicht übernommen: alle Rechtssätze zu § 72, soweit sie die **frühere Gliederung** betreffen (Befangenheit und Ablehnung von Richtern: RS0045975, RS0096914, RS0096733, RS0118445, RS0045935, RS0097037, RS0097219, RS0096967, RS0096823, RS0097086); RS0056935 (Disziplinarrat), RS0125728 (Beweisaufnahme von Amts wegen, § 2, § 232, § 254), RS0131616 (Durchsuchung nicht parteiöffentlich, § 121), RS0143727 (Akteneinsicht im Ausforschungsverfahren, steht in `StPO.OpferAkteneinsichtAnsprueche`); RS0126294, RS0128398 und die OLG-Rechtssätze RL0000194 und RL0000069 zitieren **Absätze des § 71 in der früheren Zählung** (Abs 5 und 6) und können deshalb nicht einer Stelle der geltenden Fassung zugeordnet werden.
 
 * **OGH RS0133323** (`ECLI:AT:OGH0002:2020:RS0133323`, 11Os56/20z, Norm StPO § 71 Abs 1): »Im Rahmen ihrer Aufgaben sind Kriminalpolizei und Staatsanwaltschaft verpflichtet, jeden ihnen zur Kenntnis gelangten Anfangsverdacht einer Straftat, die nicht bloß auf Verlangen einer hiezu berechtigten Person zu verfolgen ist (§ 71 Abs 1 erster Satz StPO), in einem Ermittlungsverfahren von Amts wegen aufzuklären (§ 2 Abs 1 StPO).« Das bildet `ermittlungsverfahrenGefuehrt` ab.
-* **OGH RS0126739** (`ECLI:AT:OGH0002:2011:RS0126739`, 15Os98/10s, Norm StPO § 71 [zitiert § 71 Abs 6 in der früheren Zählung; gemeint ist die Rücktrittsvermutung, heute Abs 7]): »Die Rücktrittsvermutung des § 71 Abs 6 StPO gilt nur bei Nichterscheinen des Privatanklägers (Antragstellers im selbständigen Entschädigungsverfahren) zur Hauptverhandlung oder Nichtstellen eines Schlussantrags in dieser« Das Modell führt es als notwendige Bedingung der Vermutung (`verzichtVermutet`: Der Rechtssatz sagt ‚nur‘; ohne Nichterscheinen oder Nichtstellen der Anträge kein Verzicht). Die Absatzzählung des Rechtssatzes ist die frühere; der Rechtssatz wird bis 2025 weiter zitiert.
+* **OGH RS0126739** (`ECLI:AT:OGH0002:2011:RS0126739`, 15Os98/10s, Norm StPO § 71 [zitiert § 71 Abs 6 in der früheren Zählung; gemeint ist die Rücktrittsvermutung, heute Abs 7]): »Die Rücktrittsvermutung des § 71 Abs 6 StPO gilt nur bei Nichterscheinen des Privatanklägers (Antragstellers im selbständigen Entschädigungsverfahren) zur Hauptverhandlung oder Nichtstellen eines Schlussantrags in dieser« Das Modell führt es als notwendige Bedingung der Vermutung (`verzichtVermutet`: Der Rechtssatz sagt ‚nur‘; die Vermutung gilt nur bei einer Hauptverhandlung, und ohne Nichterscheinen oder Nichtstellen der Anträge kein Verzicht). Die Absatzzählung des Rechtssatzes ist die frühere; der Rechtssatz wird bis 2025 weiter zitiert.
 
 ## Spannungen
 
@@ -61,7 +61,8 @@ Keine.
 
 * **‚Monat‘ (§ 72 Abs 3 Satz 1):** § 84 sagt nicht, wie ein Monat zu zählen ist (siehe `StPO.Fristberechnung84`). Das Modell rechnet ihn wie `Grundlagen.Datum.plusMonate` (der Tag der Verständigung zählt nicht; Ende am Tag mit derselben Zahl des Folgemonats, bei fehlendem Tag am letzten Tag des Monats) und verschiebt das Ende nach § 84 Abs 1 Z 5 (`monatsfristEnde`). Lesart.
 * **‚Sechs Wochen‘ und ‚14 Tage‘ (§ 71 Abs 3 Satz 2, Abs 5 Satz 1):** Die sechs Wochen rechnet das Modell als 42 Tage ab Auskunftserteilung (`Fristberechnung84.wochenfristEnde`), die 14 Tage als Tagesfrist ab der Zustellung (`Fristberechnung84.fristende`); jeweils mit Verschiebung nach § 84 Abs 1 Z 5.
-* **‚Binnen sechs Wochen ab Auskunftserteilung nach Abs 2 zweiter Satz‘ (§ 71 Abs 3 Satz 2):** Ohne Antragstellung nach Abs 1 nennt der Satz keine Frist (`privatanklageFristEnde = none`).
+* **‚Binnen sechs Wochen ab Auskunftserteilung nach Abs 2 zweiter Satz‘ (§ 71 Abs 3 Satz 2):** Ohne Antragstellung nach Abs 1 nennt der Satz keine Frist (`privatanklageFristEnde = none`). Dann ist die Privatanklage nicht verspätet im Sinn des Abs 5 Satz 1 (`Verspaetung.ohneFrist`): ‚Verspätet‘ setzt eine Frist voraus, und ‚im Übrigen‘ erfasst jede nicht verspätete Privatanklage.
+* **‚Sinngemäß‘ (§ 71 Abs 1 Satz 6):** § 104 Abs 1 letzter Satz (das Gericht hat den Antrag mit Beschluss abzuweisen, wenn die gesetzlichen Voraussetzungen nicht vorliegen) und § 210 Abs 3 zweiter Satz (die Durchführung obliegt der Kriminalpolizei, Berichte und Verständigungen sind an das Gericht zu richten) werden für den Antrag nach Satz 3 gerechnet (`ausforschungsantragAbzuweisen`, `berichtetAnGericht`); die Voraussetzungen der Zielnormen sind Eingaben, ein Modul zu den §§ 104 und 210 gibt es noch nicht.
 * **‚Soweit sie nicht offensichtlich ist‘ (§ 71 Abs 1 Satz 4, Abs 3 Satz 3 und 4):** Die Darlegung in der Begründung ist nötig, wenn die Berechtigung nicht offensichtlich ist; ist sie offensichtlich, entfällt die Pflicht (`darlegungErforderlich`).
 * **‚Danach‘ (§ 71 Abs 5 Satz 2):** Nach der Frist von 14 Tagen oder nach der Äußerung; das Modell rechnet nur, dass die Äußerungsfrist abgelaufen ist.
 
@@ -82,7 +83,6 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-03.md`).
 ## Nicht modelliert
 
 * @nicht-modelliert p71/abs1/satz5: Das Gericht entscheidet über die Anordnung der beantragten Ermittlungsmaßnahmen ‚nach den dafür maßgeblichen Bestimmungen‘; reiner Verweis auf die §§ 135 ff. (nicht Gegenstand dieses Pakets).
-* @nicht-modelliert p71/abs1/satz6: Sinngemäße Geltung von § 104 Abs 1 letzter Satz und § 210 Abs 3 zweiter Satz; Verweis ohne eigene Rechenregel.
 * @nicht-modelliert p71/abs4/satz3: ‚§ 57 und § 58 StGB bleiben unberührt‘ (Verjährung nach dem StGB); Verweis auf eine andere Rechtsvorschrift ohne eigene Rechenregel.
 
 Keine Rechtsauskunft. Siehe README.
@@ -125,6 +125,17 @@ def ausforschungsantragMoeglich (d : Ehrdelikt) (viaTelekommunikationOderCompute
   | .andere => .nichtGeregelt
   | _ => vonWertungHinreichend viaTelekommunikationOderComputersystem
 
+/-- § 71 Abs 1 Satz 6 mit § 104 Abs 1 letzter Satz (sinngemäß): Das Gericht hat den Antrag auf Ausforschung mit Beschluss abzuweisen, wenn die gesetzlichen Voraussetzungen für die beantragten Anordnungen nicht vorliegen (`besteht`);
+    liegen sie vor, sagt der Satz nichts (`nichtGeregelt`; über die Anordnung entscheidet das Gericht nach den maßgeblichen Bestimmungen, Satz 5).
+    * @key p71/abs1/satz6 -/
+def ausforschungsantragAbzuweisen (gesetzlicheVoraussetzungenVorliegen : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.nicht gesetzlicheVoraussetzungenVorliegen)
+
+/-- § 71 Abs 1 Satz 6 mit § 210 Abs 3 zweiter Satz (sinngemäß): Die Durchführung der angeordneten Ermittlungsmaßnahme obliegt der Kriminalpolizei; Berichte und Verständigungen hat sie an das Gericht (nicht an die Staatsanwaltschaft) zu richten.
+    Wird eine solche Maßnahme durchgeführt, `besteht` die Pflicht, an das Gericht zu berichten; sonst sagt der Satz nichts.
+    * @key p71/abs1/satz6 -/
+def berichtetAnGericht (massnahmeAngeordnetUndDurchgefuehrt : Bool) : Ausgang := if massnahmeAngeordnetUndDurchgefuehrt then .besteht else .nichtGeregelt
+
 /-- § 71 Abs 1 Satz 4, Abs 3 Satz 3 und 4: Die Berechtigung (und allfällige privatrechtliche Ansprüche) sind, soweit sie nicht offensichtlich sind, in der Begründung darzulegen. Ist sie offensichtlich, entfällt die Pflicht (`ausgeschlossen`).
     * @key p71/abs1/satz4
     * @key p71/abs3/satz3
@@ -162,6 +173,8 @@ theorem ermittlung_beispiele :
     ermittlungsverfahrenGefuehrt false .offen = .offen ∧
     ausforschungsantragMoeglich .uebleNachrede .ja = .besteht ∧ ausforschungsantragMoeglich .beleidigung .ja = .besteht ∧ ausforschungsantragMoeglich .vorwurfAbgetanerHandlung .ja = .besteht ∧
     ausforschungsantragMoeglich .uebleNachrede .nein = .nichtGeregelt ∧ ausforschungsantragMoeglich .andere .ja = .nichtGeregelt ∧
+    ausforschungsantragAbzuweisen .nein = .besteht ∧ ausforschungsantragAbzuweisen .ja = .nichtGeregelt ∧ ausforschungsantragAbzuweisen .offen = .offen ∧
+    berichtetAnGericht true = .besteht ∧ berichtetAnGericht false = .nichtGeregelt ∧
     darlegungErforderlich .nein = .besteht ∧ darlegungErforderlich .ja = .ausgeschlossen ∧ darlegungErforderlich .offen = .offen := by
   decide
 
@@ -185,13 +198,23 @@ def hauptverfahrenDurchfuehrbar (privatanklageMitErfordernissenDerAnklageschrift
 def privatanklageFristEnde (k : Fristkalender) (antragNachAbs1Gestellt : Bool) (auskunftTag : Tag) : Option Tag :=
   if antragNachAbs1Gestellt then some (wochenfristEnde k auskunftTag 6) else none
 
-/-- § 71 Abs 5 Satz 1 erster Teil: Verspätet im Sinn des Abs 3 ist die Privatanklage, wenn sie nach dem Ende der Sechswochenfrist eingebracht wird (`besteht`); am Fristende noch nicht (`ausgeschlossen`). Ohne Antragstellung nach Abs 1 gibt es keine
-    Frist, Abs 3 sagt dann nichts (`nichtGeregelt`).
+/-- Ob die Privatanklage im Sinn des § 71 Abs 3 verspätet ist (Abs 5 Satz 1). -/
+inductive Verspaetung where
+  /-- Eingelangt nach dem Ende der Sechswochenfrist. -/
+  | verspaetet
+  /-- Eingelangt am Fristende oder früher. -/
+  | rechtzeitig
+  /-- Es gibt keine Frist nach Abs 3 Satz 2 (kein Antrag nach Abs 1): Die Privatanklage ist nicht verspätet. -/
+  | ohneFrist
+  deriving DecidableEq, Repr
+
+/-- § 71 Abs 5 Satz 1 erster Teil: Verspätet im Sinn des Abs 3 ist die Privatanklage, wenn sie nach dem Ende der Sechswochenfrist eingebracht wird (`verspaetet`); am Fristende oder früher ist sie `rechtzeitig`. Ohne Antragstellung nach Abs 1 gibt es keine
+    Frist (Abs 3 Satz 2), die Privatanklage ist dann nicht verspätet (`ohneFrist`).
     * @key p71/abs5/satz1 -/
-def privatanklageVerspaetet (k : Fristkalender) (antragNachAbs1Gestellt : Bool) (auskunftTag eingangTag : Tag) : Ausgang :=
+def privatanklageVerspaetet (k : Fristkalender) (antragNachAbs1Gestellt : Bool) (auskunftTag eingangTag : Tag) : Verspaetung :=
   match privatanklageFristEnde k antragNachAbs1Gestellt auskunftTag with
-  | none => .nichtGeregelt
-  | some ende => if ende < eingangTag then .besteht else .ausgeschlossen
+  | none => .ohneFrist
+  | some ende => if ende < eingangTag then .verspaetet else .rechtzeitig
 
 /-- Die Erledigung der eingelangten Privatanklage (§ 71 Abs 5 Satz 1). -/
 inductive Erledigung where
@@ -199,21 +222,15 @@ inductive Erledigung where
   | zurueckweisen
   /-- Zustellung an Angeklagten und Haftungsbeteiligte mit der Information, sich binnen 14 Tagen äußern zu dürfen; die Äußerungsfrist endet an diesem Tag. -/
   | zustellenMitAeusserungsfrist (ende : Tag)
-  /-- Der Satz sagt in dieser Lage nichts. -/
-  | nichtGeregelt
-  /-- Es hängt von der offenen Wertung ab. -/
-  | offen
   deriving DecidableEq, Repr
 
-/-- § 71 Abs 5 Satz 1: Verspätete Privatanklagen hat das Gericht mit Beschluss zurückzuweisen und im Übrigen dem Angeklagten und den Haftungsbeteiligten mit der Information zuzustellen, dass sie sich binnen 14 Tagen äußern dürfen; die Frist läuft ab dem
-    Tag der Zustellung und endet nach § 84 Abs 1 Z 3 und 5.
+/-- § 71 Abs 5 Satz 1: Verspätete Privatanklagen hat das Gericht mit Beschluss zurückzuweisen und im Übrigen (jede nicht verspätete Privatanklage, auch ohne Frist) dem Angeklagten und den Haftungsbeteiligten mit der Information zuzustellen, dass sie sich binnen 14 Tagen
+    äußern dürfen; die Frist läuft ab dem Tag der Zustellung und endet nach § 84 Abs 1 Z 3 und 5.
     * @key p71/abs5/satz1 -/
-def erledigungPrivatanklage (k : Fristkalender) (verspaetet : Ausgang) (zustellungTag : Tag) : Erledigung :=
-  match verspaetet with
-  | .besteht => .zurueckweisen
-  | .ausgeschlossen => .zustellenMitAeusserungsfrist (fristende k zustellungTag 14)
-  | .nichtGeregelt => .nichtGeregelt
-  | .offen => .offen
+def erledigungPrivatanklage (k : Fristkalender) (verspaetung : Verspaetung) (zustellungTag : Tag) : Erledigung :=
+  match verspaetung with
+  | .verspaetet => .zurueckweisen
+  | .rechtzeitig | .ohneFrist => .zustellenMitAeusserungsfrist (fristende k zustellungTag 14)
 
 /-- § 71 Abs 5 Satz 2: Danach (nach Ablauf der Äußerungsfrist) hat das Gericht, soweit es nicht nach § 451 oder § 485 vorgeht, die Hauptverhandlung anzuberaumen. Mit Ablauf und ohne ein Vorgehen nach § 451 oder § 485 `besteht` die Pflicht; geht
     das Gericht nach diesen Vorschriften vor, entfällt sie (`ausgeschlossen`); vor Ablauf sagt der Satz nichts.
@@ -221,10 +238,11 @@ def erledigungPrivatanklage (k : Fristkalender) (verspaetet : Ausgang) (zustellu
 def hauptverhandlungAnzuberaumen (aeusserungsfristAbgelaufen vorgehenNach451Oder485 : Bool) : Ausgang :=
   if vorgehenNach451Oder485 then .ausgeschlossen else if aeusserungsfristAbgelaufen then .besteht else .nichtGeregelt
 
-/-- § 71 Abs 4 Satz 1: In den Fällen des § 117 Abs 2 und 3 StGB ist das Opfer zur Privatanklage berechtigt, wenn es oder seine vorgesetzte Stelle die Ermächtigung zur Strafverfolgung nicht erteilt oder zurückzieht. Hinreichend; sonst sagt der Satz nichts.
+/-- § 71 Abs 4 Satz 1: In den Fällen des § 117 Abs 2 und 3 StGB (`fallDes117Abs2Oder3StGB`) ist das Opfer zur Privatanklage berechtigt, wenn es oder seine vorgesetzte Stelle die Ermächtigung zur Strafverfolgung nicht erteilt oder zurückzieht. Hinreichend: Fall des § 117 Abs 2 oder 3 StGB
+    und Ermächtigung nicht erteilt oder zurückgezogen (`besteht`); außerhalb dieser Fälle und bei erteilter, nicht zurückgezogener Ermächtigung sagt der Satz nichts (`nichtGeregelt`).
     * @key p71/abs4/satz1 -/
-def privatanklageBerechtigtNach117 (ermaechtigungErteilt ermaechtigungZurueckgezogen : Bool) : Ausgang :=
-  if !ermaechtigungErteilt || ermaechtigungZurueckgezogen then .besteht else .nichtGeregelt
+def privatanklageBerechtigtNach117 (fallDes117Abs2Oder3StGB ermaechtigungErteilt ermaechtigungZurueckgezogen : Bool) : Ausgang :=
+  if fallDes117Abs2Oder3StGB && (!ermaechtigungErteilt || ermaechtigungZurueckgezogen) then .besteht else .nichtGeregelt
 
 /-- § 71 Abs 4 Satz 2: Zur Anklage nicht berechtigt ist, wer ausdrücklich darauf verzichtet oder die Begehung der strafbaren Handlung verziehen hat. Dann `ausgeschlossen`; sonst sagt der Satz nichts.
     * @key p71/abs4/satz2 -/
@@ -232,26 +250,28 @@ def anklageBerechtigung (ausdruecklichVerzichtet tatVerziehen : Bool) : Ausgang 
 
 theorem privatanklage_beispiele :
     hauptverfahrenDurchfuehrbar true false = .besteht ∧ hauptverfahrenDurchfuehrbar false true = .besteht ∧ hauptverfahrenDurchfuehrbar false false = .nichtGeregelt ∧
-    erledigungPrivatanklage (argKalender .offen) .besteht (tagNr 2026 12 14) = .zurueckweisen ∧
-    erledigungPrivatanklage (argKalender .offen) .ausgeschlossen (tagNr 2026 12 14) = .zustellenMitAeusserungsfrist (tagNr 2026 12 28) ∧
-    erledigungPrivatanklage (argKalender .offen) .ausgeschlossen (tagNr 2026 12 15) = .zustellenMitAeusserungsfrist (tagNr 2026 12 29) ∧
-    erledigungPrivatanklage (argKalender .offen) .nichtGeregelt (tagNr 2026 12 14) = .nichtGeregelt ∧ erledigungPrivatanklage (argKalender .offen) .offen (tagNr 2026 12 14) = .offen ∧
+    erledigungPrivatanklage (argKalender .offen) .verspaetet (tagNr 2026 12 14) = .zurueckweisen ∧
+    erledigungPrivatanklage (argKalender .offen) .rechtzeitig (tagNr 2026 12 14) = .zustellenMitAeusserungsfrist (tagNr 2026 12 28) ∧
+    erledigungPrivatanklage (argKalender .offen) .rechtzeitig (tagNr 2026 12 15) = .zustellenMitAeusserungsfrist (tagNr 2026 12 29) ∧
+    erledigungPrivatanklage (argKalender .offen) .ohneFrist (tagNr 2026 12 14) = .zustellenMitAeusserungsfrist (tagNr 2026 12 28) ∧
     hauptverhandlungAnzuberaumen true false = .besteht ∧ hauptverhandlungAnzuberaumen false false = .nichtGeregelt ∧ hauptverhandlungAnzuberaumen true true = .ausgeschlossen ∧
-    privatanklageBerechtigtNach117 false false = .besteht ∧ privatanklageBerechtigtNach117 true true = .besteht ∧ privatanklageBerechtigtNach117 true false = .nichtGeregelt ∧
+    privatanklageBerechtigtNach117 true false false = .besteht ∧ privatanklageBerechtigtNach117 true true true = .besteht ∧ privatanklageBerechtigtNach117 true true false = .nichtGeregelt ∧
+    privatanklageBerechtigtNach117 false false false = .nichtGeregelt ∧ privatanklageBerechtigtNach117 false true true = .nichtGeregelt ∧
     anklageBerechtigung true false = .ausgeschlossen ∧ anklageBerechtigung false true = .ausgeschlossen ∧ anklageBerechtigung false false = .nichtGeregelt := by
   decide +kernel
 
 /-- Beispiele zur Sechswochenfrist: Auskunft am Montag, dem 2. November 2026: 42 Tage später ist Montag, der 14. Dezember 2026 (Fristende, Montag); die Privatanklage am Fristende ist rechtzeitig, am Tag danach verspätet; Auskunft am Montag, dem 9. November: Fristende
-    Montag, der 21. Dezember. Fällt das Ende auf einen Samstag (Auskunft am Samstag, dem 3. Oktober 2026: 42 Tage später Samstag, der 14. November), rückt es auf Montag, den 16. November 2026. Ohne Antrag keine Frist. -/
+    Montag, der 21. Dezember. Fällt das Ende auf einen Samstag (Auskunft am Samstag, dem 3. Oktober 2026: 42 Tage später Samstag, der 14. November), rückt es auf Montag, den 16. November 2026. Ohne Antrag keine Frist: Die Privatanklage ist nicht verspätet und wird mit der Äußerungsfrist zugestellt (Zustellung am Montag, dem 1. März 2027: Ende am 15. März). -/
 theorem frist_beispiele :
     privatanklageFristEnde (argKalender .offen) true (tagNr 2026 11 2) = some (tagNr 2026 12 14) ∧
     privatanklageFristEnde (argKalender .offen) true (tagNr 2026 10 3) = some (tagNr 2026 11 16) ∧
     privatanklageFristEnde (argKalender .offen) false (tagNr 2026 11 2) = none ∧
-    privatanklageVerspaetet (argKalender .offen) true (tagNr 2026 11 2) (tagNr 2026 12 14) = .ausgeschlossen ∧
-    privatanklageVerspaetet (argKalender .offen) true (tagNr 2026 11 2) (tagNr 2026 12 15) = .besteht ∧
-    privatanklageVerspaetet (argKalender .offen) true (tagNr 2026 10 3) (tagNr 2026 11 16) = .ausgeschlossen ∧
-    privatanklageVerspaetet (argKalender .offen) true (tagNr 2026 10 3) (tagNr 2026 11 17) = .besteht ∧
-    privatanklageVerspaetet (argKalender .offen) false (tagNr 2026 11 2) (tagNr 2027 3 1) = .nichtGeregelt := by
+    privatanklageVerspaetet (argKalender .offen) true (tagNr 2026 11 2) (tagNr 2026 12 14) = .rechtzeitig ∧
+    privatanklageVerspaetet (argKalender .offen) true (tagNr 2026 11 2) (tagNr 2026 12 15) = .verspaetet ∧
+    privatanklageVerspaetet (argKalender .offen) true (tagNr 2026 10 3) (tagNr 2026 11 16) = .rechtzeitig ∧
+    privatanklageVerspaetet (argKalender .offen) true (tagNr 2026 10 3) (tagNr 2026 11 17) = .verspaetet ∧
+    privatanklageVerspaetet (argKalender .offen) false (tagNr 2026 11 2) (tagNr 2027 3 1) = .ohneFrist ∧
+    erledigungPrivatanklage (argKalender .offen) (privatanklageVerspaetet (argKalender .offen) false (tagNr 2026 11 2) (tagNr 2027 3 1)) (tagNr 2027 3 1) = .zustellenMitAeusserungsfrist (tagNr 2027 3 15) := by
   decide +kernel
 
 /-! ## § 71 Abs 6 und 7: Rechte und Verzicht -/
@@ -267,11 +287,12 @@ def rechteWieStaatsanwaltschaft (imHauptverfahren : Bool) : Ausgang := if imHaup
 def zwangsmassnahmeBeantragbar (imNeuntenHauptstueck : Bool) (zurSicherungErforderlich : Wertung) : Ausgang :=
   if imNeuntenHauptstueck then .ausgeschlossen else vonWertungNotwendig zurSicherungErforderlich
 
-/-- § 71 Abs 7 Satz 1 mit RS0126739: Kommt der Privatankläger nicht zur Hauptverhandlung oder stellt er nicht die erforderlichen Anträge, wird angenommen, dass er auf die Verfolgung verzichtet habe. Nur dann (`besteht`); erscheint er und stellt er die
-    Anträge, gilt die Vermutung nicht (`ausgeschlossen`).
+/-- § 71 Abs 7 Satz 1 mit RS0126739: Kommt der Privatankläger nicht zur Hauptverhandlung oder stellt er nicht die erforderlichen Anträge, wird angenommen, dass er auf die Verfolgung verzichtet habe. Nach dem Rechtssatz gilt die Vermutung nur bei Nichterscheinen
+    zur Hauptverhandlung oder Nichtstellen der Anträge in dieser: Ohne Hauptverhandlung (`hauptverhandlungAnberaumt = false`) gilt sie nicht (`ausgeschlossen`); in der Hauptverhandlung `besteht` sie, wenn er nicht erscheint oder die Anträge nicht stellt, sonst gilt sie nicht (`ausgeschlossen`).
     * @key p71/abs7/satz1 -/
-def verzichtVermutet (zurHauptverhandlungErschienen erforderlicheAntraegeGestellt : Bool) : Ausgang :=
-  if zurHauptverhandlungErschienen && erforderlicheAntraegeGestellt then .ausgeschlossen else .besteht
+def verzichtVermutet (hauptverhandlungAnberaumt zurHauptverhandlungErschienen erforderlicheAntraegeGestellt : Bool) : Ausgang :=
+  if !hauptverhandlungAnberaumt then .ausgeschlossen
+  else if zurHauptverhandlungErschienen && erforderlicheAntraegeGestellt then .ausgeschlossen else .besteht
 
 /-- § 71 Abs 7 Satz 2: In diesen Fällen ist das Verfahren durch Beschluss einzustellen: Wird der Verzicht vermutet, `besteht` die Pflicht zur Einstellung; sonst sagt der Satz nichts.
     * @key p71/abs7/satz2 -/
@@ -281,7 +302,8 @@ theorem rechte_beispiele :
     rechteWieStaatsanwaltschaft true = .besteht ∧ rechteWieStaatsanwaltschaft false = .nichtGeregelt ∧
     zwangsmassnahmeBeantragbar false .ja = .nichtGeregelt ∧ zwangsmassnahmeBeantragbar false .nein = .ausgeschlossen ∧ zwangsmassnahmeBeantragbar true .ja = .ausgeschlossen ∧
     zwangsmassnahmeBeantragbar false .offen = .offen ∧
-    verzichtVermutet false true = .besteht ∧ verzichtVermutet true false = .besteht ∧ verzichtVermutet true true = .ausgeschlossen ∧
+    verzichtVermutet true false true = .besteht ∧ verzichtVermutet true true false = .besteht ∧ verzichtVermutet true true true = .ausgeschlossen ∧
+    verzichtVermutet false false false = .ausgeschlossen ∧ verzichtVermutet false true true = .ausgeschlossen ∧
     einstellungDurchBeschluss .besteht = .besteht ∧ einstellungDurchBeschluss .ausgeschlossen = .nichtGeregelt := by
   decide
 
@@ -310,9 +332,9 @@ def freispruchAmRuecktritt (ruecktrittInHauptverhandlung erklaerungSogleichAbgeg
   if ruecktrittInHauptverhandlung && (!erklaerungSogleichAbgegeben || trotzLadungNichtErschienen || erforderlicheAntraegeUnterlassen) then .besteht else .nichtGeregelt
 
 /-- § 72 Abs 3 Satz 1: Tritt die Staatsanwaltschaft außerhalb der Hauptverhandlung zurück, hat das Gericht den Privatbeteiligten zu verständigen, der seine Erklärung binnen einem Monat abgeben kann. Das Ende der Frist: ein Monat ab dem Tag der Verständigung
-    (`Datum.plusMonate`; Lesart, siehe Spannungen), nach § 84 Abs 1 Z 5 verschoben.
+    (`Datum.plusMonate`; Lesart, siehe Spannungen), nach § 84 Abs 1 Z 5 verschoben. Die Verständigung ist ein Kalendertag (`Datum.gueltig`): Ein unmöglicher Tag wie der 31. Februar lässt sich nicht eingeben.
     * @key p72/abs3/satz1 -/
-def monatsfristEnde (k : Fristkalender) (verstaendigung : Datum) : Tag := fristende k (verstaendigung.plusMonate 1).toTag 0
+def monatsfristEnde (k : Fristkalender) (verstaendigung : { d : Datum // d.gueltig = true }) : Tag := fristende k (verstaendigung.val.plusMonate 1).toTag 0
 
 /-- § 72 Abs 3 Satz 1 und 2: Verständigt wird, wenn die Staatsanwaltschaft außerhalb der Hauptverhandlung zurücktritt oder der Privatbeteiligte, ohne verzichtet zu haben, nicht zur Hauptverhandlung geladen wurde oder seine Ladung nicht ausgewiesen ist.
     Hinreichend; sonst sagt der Satz nichts.
@@ -323,7 +345,7 @@ def verstaendigungErforderlich (ruecktrittAusserhalbHauptverhandlung nichtGelade
 
 /-- § 72 Abs 3 Satz 3: Gibt der Privatbeteiligte die Erklärung nicht binnen der Monatsfrist ab, wird angenommen, dass er die Verfolgung nicht aufrecht halte (`besteht`); gibt er sie am Fristende oder früher ab, gilt das nicht (`ausgeschlossen`).
     * @key p72/abs3/satz3 -/
-def verfolgungNichtAufrechtGehalten (k : Fristkalender) (verstaendigung : Datum) (erklaerungTag : Option Tag) : Ausgang :=
+def verfolgungNichtAufrechtGehalten (k : Fristkalender) (verstaendigung : { d : Datum // d.gueltig = true }) (erklaerungTag : Option Tag) : Ausgang :=
   match erklaerungTag with
   | none => .besteht
   | some t => if monatsfristEnde k verstaendigung < t then .besteht else .ausgeschlossen
@@ -368,12 +390,12 @@ theorem subsidiar_beispiele :
 /-- Beispiele zur Monatsfrist: Verständigung am 10. November 2026: Ende am 10. Dezember 2026 (Donnerstag); Verständigung am 30. Oktober 2026 (Freitag): Ende am 30. November 2026 (Montag); Verständigung am 31. Jänner 2027: Ende am 28. Februar 2027
     (Sonntag), verschoben auf Montag, den 1. März 2027. Erklärung am Fristende rechtzeitig, am Tag danach nicht; ohne Erklärung gilt die Verfolgung als nicht aufrechterhalten. -/
 theorem monatsfrist_beispiele :
-    monatsfristEnde (argKalender .offen) ⟨2026, 11, 10⟩ = tagNr 2026 12 10 ∧
-    monatsfristEnde (argKalender .offen) ⟨2026, 10, 30⟩ = tagNr 2026 11 30 ∧
-    monatsfristEnde (argKalender .offen) ⟨2027, 1, 31⟩ = tagNr 2027 3 1 ∧
-    verfolgungNichtAufrechtGehalten (argKalender .offen) ⟨2026, 11, 10⟩ (some (tagNr 2026 12 10)) = .ausgeschlossen ∧
-    verfolgungNichtAufrechtGehalten (argKalender .offen) ⟨2026, 11, 10⟩ (some (tagNr 2026 12 11)) = .besteht ∧
-    verfolgungNichtAufrechtGehalten (argKalender .offen) ⟨2026, 11, 10⟩ none = .besteht := by
+    monatsfristEnde (argKalender .offen) ⟨⟨2026, 11, 10⟩, by decide⟩ = tagNr 2026 12 10 ∧
+    monatsfristEnde (argKalender .offen) ⟨⟨2026, 10, 30⟩, by decide⟩ = tagNr 2026 11 30 ∧
+    monatsfristEnde (argKalender .offen) ⟨⟨2027, 1, 31⟩, by decide⟩ = tagNr 2027 3 1 ∧
+    verfolgungNichtAufrechtGehalten (argKalender .offen) ⟨⟨2026, 11, 10⟩, by decide⟩ (some (tagNr 2026 12 10)) = .ausgeschlossen ∧
+    verfolgungNichtAufrechtGehalten (argKalender .offen) ⟨⟨2026, 11, 10⟩, by decide⟩ (some (tagNr 2026 12 11)) = .besteht ∧
+    verfolgungNichtAufrechtGehalten (argKalender .offen) ⟨⟨2026, 11, 10⟩, by decide⟩ none = .besteht := by
   decide +kernel
 
 end AustrianLawLean.StPO.Privatanklaeger

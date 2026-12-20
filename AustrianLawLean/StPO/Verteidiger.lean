@@ -399,14 +399,15 @@ def schutzbeduerftigNachZ2 (sinnesbehinderung beeintraechtigteEntscheidungsfaehi
   Wertung.und (Wertung.oder sinnesbehinderung beeintraechtigteEntscheidungsfaehigkeit) nichtInDerLageSichZuVerteidigen
 
 /-- § 61 Abs 2 Satz 2: Die Beigebung ist in diesem Sinn jedenfalls erforderlich: in den Fällen des Abs 1 (Z 1), bei Schutzbedürftigkeit (Z 2), für das Rechtsmittelverfahren auf Grund einer Anmeldung einer Berufung (Z 3) und bei schwieriger
-    Sach- oder Rechtslage (Z 4). Hinreichende Fälle: `besteht`, wenn einer vorliegt; sonst sagt der Satz nichts (`nichtGeregelt`); die Erforderlichkeit kann sich aus anderen Gründen ergeben.
+    Sach- oder Rechtslage (Z 4). Hinreichende Fälle: `besteht`, wenn einer vorliegt; sonst sagt der Satz nichts (`nichtGeregelt`); die Erforderlichkeit kann sich aus anderen Gründen ergeben. Ist offen, ob ein Fall des Abs 1 vorliegt (`notwendigNachAbs1 = .offen`), ist diese
+    Wertung offen (nicht „nein“).
     * @key p61/abs2/satz2
     * @key p61/abs2/z1
     * @key p61/abs2/z3
     * @key p61/abs2/z4 -/
 def erforderlichJedenfalls (notwendigNachAbs1 : Ausgang) (schutzbeduerftig : Wertung) (berufungAngemeldet : Bool) (schwierigeSachOderRechtslage : Wertung) : Ausgang :=
   vonWertungHinreichend
-    (Wertung.oder (if notwendigNachAbs1 = .besteht then .ja else .nein)
+    (Wertung.oder (match notwendigNachAbs1 with | .besteht => .ja | .offen => .offen | .nichtGeregelt | .ausgeschlossen => .nein)
       (Wertung.oder schutzbeduerftig (Wertung.oder (Wertung.ofBool berufungAngemeldet) schwierigeSachOderRechtslage)))
 
 /-- Beispiele zu Abs 2: Alle Voraussetzungen erfüllt: Beigabe; ohne Antrag nur bei Unterbringung nach § 21 StGB nach Ermessen; offen bleibt offen, außer ein feststehendes Fehlen; die Erforderlichkeit jedenfalls bei Haft, Berufung,
@@ -426,7 +427,9 @@ theorem erforderlich_beispiele :
     schutzbeduerftigNachZ2 .nein .nein .ja = .nein ∧ schutzbeduerftigNachZ2 .ja .nein .offen = .offen ∧
     erforderlichJedenfalls .besteht .nein false .nein = .besteht ∧ erforderlichJedenfalls .nichtGeregelt .ja false .nein = .besteht ∧
     erforderlichJedenfalls .nichtGeregelt .nein true .nein = .besteht ∧ erforderlichJedenfalls .nichtGeregelt .nein false .ja = .besteht ∧
-    erforderlichJedenfalls .nichtGeregelt .nein false .nein = .nichtGeregelt ∧ erforderlichJedenfalls .nichtGeregelt .offen false .nein = .offen := by
+    erforderlichJedenfalls .nichtGeregelt .nein false .nein = .nichtGeregelt ∧ erforderlichJedenfalls .nichtGeregelt .offen false .nein = .offen ∧
+    erforderlichJedenfalls .offen .nein false .nein = .offen ∧ erforderlichJedenfalls .offen .ja false .nein = .besteht ∧ erforderlichJedenfalls .offen .nein true .nein = .besteht ∧
+    erforderlichJedenfalls .ausgeschlossen .nein false .nein = .nichtGeregelt := by
   decide
 
 /-! ## § 61 Abs 3 und 4: Aufforderung, Amtsverteidiger, Geltung -/
@@ -614,9 +617,10 @@ def vollmachtGekuendigt (ausdruecklichGekuendigtOderZurueckgelegt nurVerfahrensh
   else .nichtGeregelt
 
 /-- § 63 Abs 2 Satz 1: Wurde durch eine Zustellung an den Verteidiger eine Frist ausgelöst, wird ihr Lauf nicht dadurch unterbrochen oder gehemmt, dass die Vollmacht zurückgelegt oder gekündigt wird: Ist die Frist ausgelöst und die
-    Vollmacht gekündigt oder zurückgelegt, ist die Unterbrechung oder Hemmung `ausgeschlossen`; sonst sagt der Satz nichts (`nichtGeregelt`).
+    Vollmacht gekündigt oder zurückgelegt, ist die Unterbrechung oder Hemmung `ausgeschlossen`; sonst sagt der Satz nichts (`nichtGeregelt`). Ein ausdrückliches Verbot des Beschuldigten (Satz 2) ändert daran nichts (RS0125686: »keinen Einfluss auf den Lauf der Frist«); der Parameter
+    `_ausdruecklichUntersagt` wird deshalb nicht gelesen, `verbot_aendert_nur_die_pflicht` beweist die Unerheblichkeit.
     * @key p63/abs2/satz1 -/
-def lauf_unterbrochen (fristDurchZustellungAnVerteidigerAusgeloest : Bool) (vollmacht : Ausgang) : Ausgang :=
+def lauf_unterbrochen (fristDurchZustellungAnVerteidigerAusgeloest : Bool) (vollmacht : Ausgang) (_ausdruecklichUntersagt : Bool) : Ausgang :=
   if fristDurchZustellungAnVerteidigerAusgeloest && vollmacht = .besteht then .ausgeschlossen else .nichtGeregelt
 
 /-- § 63 Abs 2 Satz 2: Der Verteidiger hat weiterhin die Interessen des Beschuldigten zu wahren und innerhalb der Frist erforderliche Prozesshandlungen nötigenfalls vorzunehmen, es sei denn, der Beschuldigte hat es ihm ausdrücklich untersagt.
@@ -637,7 +641,7 @@ def fristbeginnTrotzAufloesung (zugang anzeige fingierteZustellung : Zeitpunkt) 
 theorem lauf_beispiele :
     vollmachtGekuendigt true false false = .besteht ∧ vollmachtGekuendigt false true false = .ausgeschlossen ∧ vollmachtGekuendigt false false true = .ausgeschlossen ∧
     vollmachtGekuendigt false false false = .nichtGeregelt ∧ vollmachtGekuendigt true true true = .besteht ∧
-    lauf_unterbrochen true .besteht = .ausgeschlossen ∧ lauf_unterbrochen false .besteht = .nichtGeregelt ∧ lauf_unterbrochen true .ausgeschlossen = .nichtGeregelt ∧
+    lauf_unterbrochen true .besteht false = .ausgeschlossen ∧ lauf_unterbrochen false .besteht false = .nichtGeregelt ∧ lauf_unterbrochen true .ausgeschlossen false = .nichtGeregelt ∧
     pflichtNachVollmachtsende true .besteht false = .besteht ∧ pflichtNachVollmachtsende true .besteht true = .ausgeschlossen ∧
     pflichtNachVollmachtsende false .besteht false = .nichtGeregelt ∧ pflichtNachVollmachtsende true .ausgeschlossen false = .nichtGeregelt ∧
     fristbeginnTrotzAufloesung (Zeitpunkt.um ⟨2026, 12, 14⟩ 9 0) (Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0) (Zeitpunkt.um ⟨2026, 12, 15⟩ 0 0) = .besteht ∧
@@ -649,7 +653,7 @@ theorem lauf_beispiele :
 /-- Befund (§ 63 Abs 2, RS0125686): Das Verbot des Beschuldigten hebt nur die Pflicht des Verteidigers auf; ob der Lauf der Frist unterbrochen wird, hängt von ihm nicht ab: Die Antwort auf die Frage nach der Unterbrechung ist für jedes
     Verbot dieselbe, die Pflicht ist es nicht. -/
 theorem verbot_aendert_nur_die_pflicht (ausgeloest : Bool) (v : Ausgang) :
-    lauf_unterbrochen ausgeloest v = lauf_unterbrochen ausgeloest v ∧
+    lauf_unterbrochen ausgeloest v true = lauf_unterbrochen ausgeloest v false ∧
     pflichtNachVollmachtsende true .besteht true ≠ pflichtNachVollmachtsende true .besteht false := by
   refine ⟨rfl, ?_⟩
   decide
