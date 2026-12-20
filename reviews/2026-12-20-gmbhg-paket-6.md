@@ -9,7 +9,7 @@ Es gibt neun neue Module in `AustrianLawLean/GmbHG/`, je ein Änderungsgesetz, d
 | `Uebergang1980` | BGBl. Nr. 320/1980: Art. III §§ 2 bis 10, 12, 13; Art. IV §§ 1, 2 | 18/18 | 33/33 | 32 | 3 |
 | `Uebergang1982` | BGBl. Nr. 371/1982: Art. 5, 6 | 4/4 | 4/4 | 8 | 0 |
 | `Uebergang1990` | BGBl. Nr. 475/1990: Art. 10, 11 | 18/18 | 30/30 | 16 | 3 |
-| `Uebergang1991` | BGBl. I Nr. 10/1991: Art. 23 | 16/16 | 17/17 | 9 | 10 |
+| `Uebergang1991` | BGBl. Nr. 10/1991: Art. 23 | 16/16 | 17/17 | 9 | 10 |
 | `Uebergang1994` | BGBl. Nr. 153/1994: Art. 8 | 7/7 | 8/8 | 9 | 0 |
 | `Uebergang1997` | BGBl. I Nr. 114/1997: Art. 12 | 13/13 | 13/13 | 11 | 11 |
 | `Uebergang1998` | BGBl. I Nr. 125/1998: Art. 10 §§ 5, 6 | 8/8 | 8/8 | 21 | 0 |
@@ -153,3 +153,19 @@ Die älteren Module sind nicht geändert. Jede Abweichung ist als Satz bewiesen 
 * `Grundlagen.Datum.toTag`/`ofTag` für Jahre vor 2000 (siehe oben).
 * `Schlussbestimmungen121.mindestStammkapital127` vor der Euro-Umstellung (Schilling) und für Gesellschaften nach Art. 10 § 5 1998.
 * `Gesellschaftsvertrag4.maengel6`: ein Vertrag in Schilling ist nach Art. 10 § 5 Z 1 1998 zulässig.
+
+## Review und Review-Commit (20. Dezember 2026)
+
+Review: `reviews/2026-12-20-gmbhg-paket-6-review.md` (keine Befunde der Klassen 1 und 2; 5 der Klasse 3, 1 der Klasse 4). Im Review-Commit des Hauptagenten behoben:
+
+* Befund 1: `ziffer12_zuordnung` ohne die sieben `rfl`-Teilsätze, nur noch der Allsatz über die Tabelle.
+* Befund 4: `geschaeftsjahr11_90` gibt für Geschäftsjahre bis 31. 12. 1991 ‚nicht geregelt‘ statt `ausgeschlossen` (Art. 11 Abs 1 begründet keine Pflicht, verbietet aber nicht; die freiwillige Anwendung regelt Art. 10 Abs 11).
+* Befund 6: „BGBl. Nr. 10/1991“ im Bericht.
+
+Als offene Annahmen festgehalten (keine Änderung am Code):
+
+* Befund 2: Art III § 5 (1980) verweist auf § 2 Abs 5 und 6 KapBG in der Fassung von 1980; gelesen und gehasht ist die geltende Fassung.
+* Befund 3: Die Ziffern von § 30j Abs 5 sind in der heutigen Zählung gelesen; die Fassung von 1982 ist ungelesen.
+* Befund 5: Art 55 (2001): Der Vorbehalt „soweit im Folgenden nichts anderes bestimmt ist“ ist nur durch Z 4 gedeckt; Z 2, 3 und 5 sind im Zwischenspeicher nur Bruchstücke.
+
+Die Datumsrechnung vor 2000 (`Grundlagen.Datum.toTag` zählt erst ab 2000) rechnet in keinem Modul still falsch (Review); die allgemeine Frage steht in Issue #718.

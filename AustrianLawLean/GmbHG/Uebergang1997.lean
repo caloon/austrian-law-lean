@@ -195,12 +195,9 @@ theorem anzuwenden12_beispiele :
     anzuwenden12 .p30j (kt 1997 9 30) (kt 2000 1 1) = .ausgeschlossen ∧ anzuwenden12 .p30j (kt 1997 10 1) (kt 1997 10 1) = .besteht := by
   decide
 
-/-- **Zuordnung der Klammern (ausgewiesen: entfaltet die Tabelle `ziffer12`):** § 22 Art. VII Z 4, § 30a Z 7, § 28a Z 6, § 30g Z 10, § 30h Z 11, § 30i Z 12, § 30j Z 13; jede dieser Ziffern nennt Abs 3 bzw. Abs 11. -/
+/-- **Zuordnung der Klammern:** Jede Ziffer der Tabelle `ziffer12` (§ 22 Art. VII Z 4, § 30a Z 7, § 28a Z 6, § 30g Z 10, § 30h Z 11, § 30i Z 12, § 30j Z 13) nennt Abs 3 bzw. Abs 11. -/
 theorem ziffer12_zuordnung :
-    ziffer12 .p22 = ⟨.vii, 4⟩ ∧ ziffer12 .p30a = ⟨.vii, 7⟩ ∧ ziffer12 .p28a = ⟨.vii, 6⟩ ∧ ziffer12 .p30g = ⟨.vii, 10⟩ ∧
-    ziffer12 .p30h = ⟨.vii, 11⟩ ∧ ziffer12 .p30i = ⟨.vii, 12⟩ ∧ ziffer12 .p30j = ⟨.vii, 13⟩ ∧
-    (∀ p, abs3_12 (ziffer12 p) = true ∨ abs11_12 (ziffer12 p) = true) := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_⟩
+    ∀ p, abs3_12 (ziffer12 p) = true ∨ abs11_12 (ziffer12 p) = true := by
   intro p
   cases p <;> decide
 

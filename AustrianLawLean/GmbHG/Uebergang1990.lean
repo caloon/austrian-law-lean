@@ -113,10 +113,10 @@ open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
     * @key art11/abs1 -/
 def stichtag11_90 : Datum := ⟨1991, 12, 31⟩
 
-/-- **Art. 11 Abs 1:** Ist das neue Recht auf das Geschäftsjahr, das am Tag `beginn` beginnt, anzuwenden? Nach dem 31. Dezember 1991: `besteht`. Davor ‚erstmals‘ nicht: `ausgeschlossen` (keine Pflicht; eine freiwillige Anwendung regelt Art. 10 Abs 11).
+/-- **Art. 11 Abs 1:** Ist das neue Recht auf das Geschäftsjahr, das am Tag `beginn` beginnt, anzuwenden? Nach dem 31. Dezember 1991: `besteht`. Für frühere Geschäftsjahre sagt Abs 1 nichts (‚nicht geregelt‘: keine Pflicht, aber auch kein Verbot; die freiwillige Anwendung regelt Art. 10 Abs 11, `frueher11_10_90`).
     * @key art11/abs1 -/
 def geschaeftsjahr11_90 (beginn : KalenderTag) : Ausgang :=
-  if Datum.lt stichtag11_90 beginn.val then .besteht else .ausgeschlossen
+  if Datum.lt stichtag11_90 beginn.val then .besteht else .nichtGeregelt
 
 /-- **Art. 10 Abs 11:** Darf das neue Recht auf das Geschäftsjahr, das am Tag `beginn` beginnt, schon angewendet werden? Für ein früheres Geschäftsjahr (Beginn bis 31. Dezember 1991): `besteht`, wenn es `insgesamt` angewendet wird; ‚jedoch nur insgesamt‘: bei teilweiser Anwendung `ausgeschlossen`; `offen` bleibt `offen`. Für spätere Geschäftsjahre gilt Art. 11 Abs 1, Abs 11 sagt nichts.
     * @key art10@NOR12160175/abs11 -/
@@ -334,12 +334,12 @@ def kennzahlen9_10_90 (beginn : KalenderTag) (enthalten : Wertung) : Ausgang :=
 
 /-! ## Prüfung (Abs 10) -/
 
-/-- **Art. 10 Abs 10 Satz 1:** Sind die Vorschriften über Prüfung und Offenlegung auf das Geschäftsjahr, das am Tag `beginn` beginnt, anzuwenden? Für eine GmbH, die vor dem Inkrafttreten `vorherPruefungspflichtig` war und in beiden Vorjahren (`ueberschritten1`, `ueberschritten2`) mindestens zwei der drei Merkmale des § 221 HGB überschritt: nach dem 31. Dezember 1991 `besteht`, davor ‚erstmals‘ nicht: `ausgeschlossen`. Sonst sagt Abs 10 nichts. Mehr als drei überschrittene Merkmale sind unmöglich (`none`).
+/-- **Art. 10 Abs 10 Satz 1:** Sind die Vorschriften über Prüfung und Offenlegung auf das Geschäftsjahr, das am Tag `beginn` beginnt, anzuwenden? Für eine GmbH, die vor dem Inkrafttreten `vorherPruefungspflichtig` war und in beiden Vorjahren (`ueberschritten1`, `ueberschritten2`) mindestens zwei der drei Merkmale des § 221 HGB überschritt: nach dem 31. Dezember 1991 `besteht`; für frühere Geschäftsjahre sagt ‚erstmals‘ nichts (‚nicht geregelt‘, wie `geschaeftsjahr11_90`). Sonst sagt Abs 10 nichts. Mehr als drei überschrittene Merkmale sind unmöglich (`none`).
     * @key art10@NOR12160175/abs10/satz1 -/
 def pruefung10_90 (vorherPruefungspflichtig : Bool) (ueberschritten1 ueberschritten2 : Nat) (beginn : KalenderTag) : Option Ausgang :=
   if 3 < ueberschritten1 ∨ 3 < ueberschritten2 then none
   else if vorherPruefungspflichtig ∧ 2 ≤ ueberschritten1 ∧ 2 ≤ ueberschritten2 then
-    some (if Datum.lt stichtag11_90 beginn.val then .besteht else .ausgeschlossen)
+    some (if Datum.lt stichtag11_90 beginn.val then .besteht else .nichtGeregelt)
   else some .nichtGeregelt
 
 /-- **Art. 10 Abs 10 Satz 2:** Gilt § 278 HGB für eine kleine Aktiengesellschaft schon bei erstmaliger Anwendung? Unter den Voraussetzungen des Satzes 1 (frühere Prüfungspflicht, zwei Merkmale in beiden Vorjahren überschritten): `besteht`; sonst sagt Satz 2 nichts. Mehr als drei überschrittene Merkmale: `none`.
@@ -394,8 +394,8 @@ def satzung10_90 (inkrafttreten tag : KalenderTag) (widerspricht : Wertung) : Au
 
 /-- **Art. 11 Abs 1 und Art. 10 Abs 11, beidseitig:** Geschäftsjahr ab 1. Jänner 1992: anzuwenden; ab 31. Dezember 1991 oder 1. Jänner 1991: nicht pflichtig. Frühere Anwendung insgesamt: zulässig; teilweise: ausgeschlossen; `offen` bleibt `offen`; für das Geschäftsjahr ab 1. Jänner 1992 sagt Abs 11 nichts. -/
 theorem geschaeftsjahr11_90_beispiele :
-    geschaeftsjahr11_90 (kt 1992 1 1) = .besteht ∧ geschaeftsjahr11_90 (kt 1991 12 31) = .ausgeschlossen ∧
-    geschaeftsjahr11_90 (kt 1991 1 1) = .ausgeschlossen ∧
+    geschaeftsjahr11_90 (kt 1992 1 1) = .besteht ∧ geschaeftsjahr11_90 (kt 1991 12 31) = .nichtGeregelt ∧
+    geschaeftsjahr11_90 (kt 1991 1 1) = .nichtGeregelt ∧
     frueher11_10_90 (kt 1991 1 1) .ja = .besteht ∧ frueher11_10_90 (kt 1991 12 31) .nein = .ausgeschlossen ∧
     frueher11_10_90 (kt 1991 1 1) .offen = .offen ∧ frueher11_10_90 (kt 1992 1 1) .ja = .nichtGeregelt ∧
     frueher11_10_90 (kt 1992 1 1) .nein = .nichtGeregelt := by
@@ -519,10 +519,10 @@ theorem lesarten8_10_90 :
   intro v b w h
   simp [groessen8_10_90, h]
 
-/-- **Abs 10:** Früher prüfungspflichtig, zwei Merkmale in beiden Jahren überschritten: Geschäftsjahr ab 1. Jänner 1992 prüfen; ab 1. Jänner 1991 nicht. Nur in einem Jahr, nur ein Merkmal oder nicht früher prüfungspflichtig: nicht geregelt. Vier Merkmale: unmöglich. § 278 bei kleiner AG unter denselben Voraussetzungen; ohne sie nicht geregelt. -/
+/-- **Abs 10:** Früher prüfungspflichtig, zwei Merkmale in beiden Jahren überschritten: Geschäftsjahr ab 1. Jänner 1992 prüfen; für das ab 31. Dezember 1991 sagt Abs 10 nichts. Nur in einem Jahr, nur ein Merkmal oder nicht früher prüfungspflichtig: nicht geregelt. Vier Merkmale: unmöglich. § 278 bei kleiner AG unter denselben Voraussetzungen; ohne sie nicht geregelt. -/
 theorem pruefung10_90_beispiele :
     pruefung10_90 true 2 2 (kt 1992 1 1) = some .besteht ∧ pruefung10_90 true 3 3 (kt 1992 1 1) = some .besteht ∧
-    pruefung10_90 true 2 2 (kt 1991 12 31) = some .ausgeschlossen ∧
+    pruefung10_90 true 2 2 (kt 1991 12 31) = some .nichtGeregelt ∧
     pruefung10_90 true 1 2 (kt 1992 1 1) = some .nichtGeregelt ∧ pruefung10_90 true 2 1 (kt 1992 1 1) = some .nichtGeregelt ∧
     pruefung10_90 false 3 3 (kt 1992 1 1) = some .nichtGeregelt ∧
     pruefung10_90 true 4 2 (kt 1992 1 1) = none ∧ pruefung10_90 true 2 4 (kt 1992 1 1) = none ∧
