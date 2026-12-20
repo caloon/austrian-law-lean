@@ -410,3 +410,7 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Geprüft (Methodenschicht):** AP 173 und AP 174 (`reviews/2026-12-10-ap173-ap174.md`), AP 176 mit dem Commit zu KSchG § 3 (Reihenfolge) und dem Abschnitt „Offenes Recht“ in `site/verwandte.md` (`reviews/2026-12-10-ap176.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
+
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] Entrichtung, Verspätungszuschlag und Anspruchszinsen (`AustrianLawLean/BAO/Zahlungsfolgen.lean`). Bei Gutschriften ist nur die bereits saldierte Überzahlung anzusetzen. Nur Überweisung und konstante Zinsabschnitte. Bei Satzwechsel oder wechselnden Anzahlungen ist die Zeitreihe getrennt zu prüfen. Die Tageszählung ist eine Lesart. Bei Bundesabgaben von 499,95 bis 499,99 Euro und bei Landes- und Gemeindeabgaben von 5 bis 9 Cent bleibt offen, ob die Rundung nach § 204 Abs 1 die Zehnprozentgrenze nach § 135 überschreiten darf. Im zweiten Fall entfällt nach § 135a die Mindesthöhe von 50 Euro. Erst durch Aufrunden entsteht ein voller Cent.

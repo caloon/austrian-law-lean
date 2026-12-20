@@ -1,3 +1,4 @@
+import AustrianLawLean.BAO.Zahlungsfolgen
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Mindert die bloße Bekanntgabe einer noch unbezahlten Anzahlung die Zinsbasis?
+    **Antwort:** Nein. Maßgeblich ist auch die Entrichtung. -/
+theorem praxis_Zahlungsfolgen :
+    AustrianLawLean.BAO.Zahlungsfolgen.basis 50000 (.nachforderung 10000 0) = 50000 := by decide +kernel
+
+/-- **Frage:** Ist eine Bundesabgabe von 499,94 Euro im Modell zuschlagsfähig?
+    **Antwort:** Nein, der Höchstbetrag bleibt nach Rundung unter 50 Euro. -/
+theorem praxis_Zahlungsfolgen_grenze :
+    AustrianLawLean.BAO.Zahlungsfolgen.zuschlag true (some false) 49994 = .ausgeschlossen := by decide +kernel
 
 end AustrianLawLean.Fragen
