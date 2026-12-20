@@ -184,7 +184,8 @@
       "hash_stand": "2026-12-13",
       "notiz": "Nur Abs 1 Z 2 zitiert, als Parallelnorm zu § 16 Abs 1 Z 3 AbgEO (Analogie, Issue #386).",
       "dateien": [
-        "AustrianLawLean/AbgEO/Sachen.lean"
+        "AustrianLawLean/AbgEO/Sachen.lean",
+        "AustrianLawLean/EO/Einstellung39.lean"
       ]
     },
     {
@@ -787,7 +788,216 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Exekutionspaket19.lean"
+        "AustrianLawLean/EO/Exekutionspaket19.lean",
+        "AustrianLawLean/EO/Vermoegensverzeichnis47.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40233549",
+      "hash": "sha256:35859aebcbbfd1ecf71f8aea5e37aa54adf6099e7ce2c4ecf99b8ccf207dda51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Einwendungen35.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40234033",
+      "hash": "sha256:5cf50f7b10ddc3a844a7568799202411f26692624ce95855d134567099f6e4c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Einwendungen35.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40237068",
+      "hash": "sha256:3e3bbc9d2a232adb338879da26ed478ad025dc0ee7fbb34cdbc1975957a80522",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Einwendungen35.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40233550",
+      "hash": "sha256:a078f092042d4674cfbc6efb73e789632926b063224680c7d1cb0f3788e200d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Einwendungen35.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40233552",
+      "hash": "sha256:c0edd08a0464521a55604ef0df5292becb7982599e2e7344632ecc3813557e78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Einstellung39.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40233553",
+      "hash": "sha256:02351646ce16f784db35e49e7c1e79a6fb168cfcf3f6a802d744ce027a71c429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Einstellung39.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40214113",
+      "hash": "sha256:d8123457898910d6ffeb2f109f59186557ee1f041c22bc1ba268c061e2c943fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Einstellung39.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "45a",
+      "dokumentnummer": "NOR40233558",
+      "hash": "sha256:37ca88228ddd264d8f05927e1f43cf1648085a65c8bff417e639df65191cae7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zahlungsvereinbarung45a.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40041560",
+      "hash": "sha256:e5da6e28962502862bd1ba9842b243375f8a80d0459481e6a8ca2f50a64c8b83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zahlungsvereinbarung45a.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40233554",
+      "hash": "sha256:748a47adc2be527c2fd2ea2568c387ffe09fa047264e0b94a5e302a5f48b3479",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Aufschiebung42.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40237070",
+      "hash": "sha256:0546b443376f09e90c985fbf9ccf174c0620b2231c9a4ac830ced16922c7ebb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Aufschiebung42.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40237071",
+      "hash": "sha256:6fad490db11265e740e7a19a544b31c0218f5893acc455d12c4960dc9a4c0bb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Aufschiebung42.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40233557",
+      "hash": "sha256:ca2492255c8ad7f08ae7bbdcbfca3c75aff6cb47f2b1ff015481380f32f30ae7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Aufschiebung42.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40233559",
+      "hash": "sha256:214b326eedb99167288ffbc10dc70a6bd7d9cfdb45e12eb3b3b60409712b744e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Vermoegensverzeichnis47.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40233560",
+      "hash": "sha256:962d75a322b4be15d1d664c7613fd6c3b52cfba4f50f62e1f7ab6efba55f5e4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Vermoegensverzeichnis47.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40233565",
+      "hash": "sha256:432f3761d3b542ec7747d204818e02416c00850c9540a88f114c009908c3e3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zahlungsunfaehigkeit49a.lean"
       ]
     }
   ],
