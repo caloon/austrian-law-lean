@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10002092",
+  "indizes": [
+    "21/01 Handelsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KapBG",
+      "gesetzesnummer": "10002092",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40109027",
+      "hash": "sha256:67fb1eba3d8f2187936c9ed59cd46cd099a6bb541669f4c3439df0a570e086d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Uebergang1980.lean"
+      ]
+    }
+  ]
+}
