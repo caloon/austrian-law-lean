@@ -83,7 +83,7 @@ Gelesen und nicht übernommen: § 43 RS0097037 (alte Zählung §§ 72 bis 74a; h
 ## Befunde
 
 * **Ausschlussgründe (`ausschluss_beispiele`, `richter_ausgeschlossen_beispiele`):** Angehörige und Rollen, Zeugenstellung, Zweifel (Anschein genügt, aber nur bei zureichenden, naheliegenden Anhaltspunkten), Vorbefassung (Abs 2 auch bei Formalurteil, RS0125375), Instanzidentität (Abs 3), Wiederaufnahme (Abs 4).
-* **Anzeige und Entscheidung (`anzeige_beispiele`, `entscheider_beispiele`):** Richter zeigen dem Vorsteher oder Präsidenten an; Vorsteher und Präsidenten dem Präsidenten des übergeordneten Gerichts; der Präsident des Obersten Gerichtshofs dem Vizepräsidenten; über Mitglieder des Obersten Gerichtshofs entscheidet ein Dreiersenat, über einen Antrag in der Verhandlung das erkennende Gericht.
+* **Anzeige und Entscheidung (`befangenheit_anzeige_beispiele`, `entscheider_beispiele`):** Richter zeigen dem Vorsteher oder Präsidenten an; Vorsteher und Präsidenten dem Präsidenten des übergeordneten Gerichts; der Präsident des Obersten Gerichtshofs dem Vizepräsidenten; über Mitglieder des Obersten Gerichtshofs entscheidet ein Dreiersenat, über einen Antrag in der Verhandlung das erkennende Gericht.
 * **Ehe (`ehe_aufgeloest_bleibt_angehoerig`, `ehe_aufgeloest_beispiele`, `organ_ehe_beispiele`):** Die durch Ehe begründete Eigenschaft als Angehöriger bleibt nach Auflösung der Ehe aufrecht: ein früherer Ehegatte als Beschuldigter schließt den Richter aus (§ 43 Abs 1 Z 1) und verpflichtet Organe zur Enthaltung (§ 47 Abs 1 Z 1); Lebensgefährte und eingetragener Partner nach Ende der Beziehung nicht.
 * **Geschworene, Schöffen, Protokollführer, Organe (`laien_protokollfuehrer_beispiele`, `organ_beispiele`):** Die Gründe des § 43 gelten sinngemäß; für Protokollführer nur Abs 1.
 
@@ -100,7 +100,7 @@ Keine; alle Sätze der §§ 43 bis 47 sind gerechnet (§ 47 Abs 1 Satz 1: Enthal
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 43 bis 47 StPO, OGH RS0096914, RS0097054, RS0125375, RS0124709, RS0126457, RS0127031 | `ausschluss_beispiele`, `richter_ausgeschlossen_beispiele`, `anzeige_beispiele`, `entscheider_beispiele`, `organ_beispiele`
+-- Modultabelle: §§ 43 bis 47 StPO, OGH RS0096914, RS0097054, RS0125375, RS0124709, RS0126457, RS0127031 | `ausschluss_beispiele`, `richter_ausgeschlossen_beispiele`, `befangenheit_anzeige_beispiele`, `entscheider_beispiele`, `organ_beispiele`
 
 namespace AustrianLawLean.StPO.AusschliessungBefangenheit
 
@@ -315,7 +315,7 @@ def ablehnungsantragZulaessig (beteiligter konkretAktuelleKompetenz grundeSubsta
 def antragEinzubringenBei (stufe : Gerichtsstufe) (leitung : Bool) : Adressat := anzeigeAn stufe leitung
 
 /-- Beispiele zu § 44: Wer anzeigt und wem; die Enthaltung ist Pflicht, unaufschiebbare Handlungen nicht gegen Angehörige; ein Ablehnungsantrag braucht Beteiligten, aktuelle Kompetenz und Substanz. -/
-theorem anzeige_beispiele :
+theorem befangenheit_anzeige_beispiele :
     anzeigeAn .bezirksgericht false = ⟨.bezirksgericht, .vorsteher⟩ ∧ anzeigeAn .bezirksgericht true = ⟨.landesgericht, .praesident⟩ ∧
     anzeigeAn .landesgericht false = ⟨.landesgericht, .praesident⟩ ∧ anzeigeAn .landesgericht true = ⟨.oberlandesgericht, .praesident⟩ ∧
     anzeigeAn .oberlandesgericht true = ⟨.obersterGerichtshof, .praesident⟩ ∧ anzeigeAn .obersterGerichtshof true = ⟨.obersterGerichtshof, .vizepraesident⟩ ∧
