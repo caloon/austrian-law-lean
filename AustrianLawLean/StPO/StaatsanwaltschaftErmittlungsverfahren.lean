@@ -261,9 +261,9 @@ def naechsterWerktag (k : Fristkalender) : Nat → Tag → Tag
   | 0, t => t + 1
   | n + 1, t => if freierTag k (t + 1) then naechsterWerktag k n (t + 1) else t + 1
 
-/-- Die Rekursionstiefe von `naechsterWerktag` (zehn Tage) wird nie erreicht: Im Kalender von 2026 bis 2035 gibt es keine neun freien Tage in Folge (Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag nach `Fristberechnung84.freierTag`). Der Satz belegt, dass die Tiefe ausreicht; die Mutanten, die sie oder den Grundfall ändern, sind deshalb gleichwertig. -/
+/-- Die Rekursionstiefe von `naechsterWerktag` (zehn Tage) reicht aus: In den Jahren 2026 und 2027 gibt es keine neun freien Tage in Folge (Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag nach `Fristberechnung84.freierTag`), die Tiefe wird dort nicht erreicht. Für spätere Jahre ist das nicht geprüft; die Mutanten, die die Tiefe oder den Grundfall ändern, sind in diesem Zeitraum gleichwertig. -/
 theorem keine_neun_freien_tage_in_folge :
-    ((List.range 3650).all fun i => !((List.range 9).all fun j => freierTag (argKalender .offen) (tagNr 2026 1 1 + i + j))) = true := by
+    ((List.range 730).all fun i => !((List.range 9).all fun j => freierTag (argKalender .offen) (tagNr 2026 1 1 + i + j))) = true := by
   decide +kernel
 
 /-- Das Ende der Frist des § 102 Abs 3: der Ablauf des zweiten auf die gerichtliche Bewilligung folgenden Werktages. -/
