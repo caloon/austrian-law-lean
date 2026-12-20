@@ -2257,14 +2257,18 @@ import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.StPO.Akteneinsicht
 import AustrianLawLean.StPO.AntragEinstellung
 import AustrianLawLean.StPO.AnzeigeBekanntmachung
+import AustrianLawLean.StPO.AufbereitungAuswertungDaten
 import AustrianLawLean.StPO.AusschliessungBefangenheit
+import AustrianLawLean.StPO.Bankauskunft
 import AustrianLawLean.StPO.Beendigung
+import AustrianLawLean.StPO.Beschlagnahme
 import AustrianLawLean.StPO.Beschluesse
 import AustrianLawLean.StPO.Beweisantraege
 import AustrianLawLean.StPO.DatenAmtshilfe
 import AustrianLawLean.StPO.Diversion
 import AustrianLawLean.StPO.Durchsuchung
 import AustrianLawLean.StPO.EinspruchRechtsverletzung
+import AustrianLawLean.StPO.ErgebnisseEinsichtVerwendung
 import AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen
 import AustrianLawLean.StPO.ErmittlungsverfahrenErmaechtigung
 import AustrianLawLean.StPO.Fristberechnung84
@@ -2273,8 +2277,11 @@ import AustrianLawLean.StPO.Grundbegriffe
 import AustrianLawLean.StPO.Haft
 import AustrianLawLean.StPO.HaftungsbeteiligteVertreter
 import AustrianLawLean.StPO.Hinterbliebene
+import AustrianLawLean.StPO.IdentitaetKoerperlicheUntersuchung
 import AustrianLawLean.StPO.Kriminalpolizei
 import AustrianLawLean.StPO.KriminalpolizeiErmittlungsverfahren
+import AustrianLawLean.StPO.MolekulargenetischeUntersuchung
+import AustrianLawLean.StPO.ObservationVerdeckteErmittlung
 import AustrianLawLean.StPO.OertlicheZustaendigkeit
 import AustrianLawLean.StPO.OpferAkteneinsichtAnsprueche
 import AustrianLawLean.StPO.OpferSchutzInformation
@@ -2285,6 +2292,7 @@ import AustrianLawLean.StPO.Rechtsmittelgerichte
 import AustrianLawLean.StPO.Rechtsmittelschranken
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
 import AustrianLawLean.StPO.SachlicheZustaendigkeit
+import AustrianLawLean.StPO.SachverstaendigeDolmetscherLeichenbeschau
 import AustrianLawLean.StPO.SenatAbstimmung
 import AustrianLawLean.StPO.Sicherstellung
 import AustrianLawLean.StPO.Staatsanwaltschaft
@@ -2295,6 +2303,8 @@ import AustrianLawLean.StPO.Verfahrensgrundsaetze
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.Verhandlungsgrundsaetze
 import AustrianLawLean.StPO.Verteidiger
+import AustrianLawLean.StPO.VerwahrungRechtsschutzDaten
+import AustrianLawLean.StPO.VerwertungVermoegenswerte
 import AustrianLawLean.StPO.VollstreckungGeldFreiheitsstrafen
 import AustrianLawLean.StPO.Wahrung
 import AustrianLawLean.StPO.Wirtschaftsstaatsanwaltschaft
