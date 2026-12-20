@@ -110,6 +110,8 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 
 ## 5. Unternehmen und Steuern
 
+- **Reicht beim Tageskurs die bloße Angabe eines Zahlenwerts?** Nein. Im geprüften Fall fehlt der Kursnachweis. (`praxis_Rechnungsbetraege`)
+- **Sind für 100,03 Euro netto bei 20 Prozent im kaufmännischen Modell 20,01 Euro möglich?** Ja, für diese einzelne Position. (`praxis_Rechnungsbetraege_grenze`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.
