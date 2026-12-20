@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10002997",
+  "indizes": [
+    "21/01 Handelsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "FBG",
+      "gesetzesnummer": "10002997",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40124515",
+      "hash": "sha256:f24f4fe7c7a7d0cefc67bf0b66652d238595ce10b517d6538f7dd8295cc95bb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Schlussbestimmungen121.lean"
+      ]
+    }
+  ]
+}
