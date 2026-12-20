@@ -34,9 +34,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Rechnung.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean",
-        "AustrianLawLean/Pruefungen/Rechnung.lean"
+        "AustrianLawLean/UStG/Warenuebergang.lean"
       ]
     },
     {
@@ -68,8 +69,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean",
-        "AustrianLawLean/Pruefungen/Rechnung.lean"
+        "AustrianLawLean/UStG/Warenuebergang.lean"
       ]
     },
     {

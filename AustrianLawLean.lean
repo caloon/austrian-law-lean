@@ -2576,6 +2576,7 @@ import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.UStG.Vermietung
 import AustrianLawLean.UStG.Vorsteuer
 import AustrianLawLean.UStG.VorsteuerPauschalen
+import AustrianLawLean.UStG.Warenuebergang
 import AustrianLawLean.UStG.Zahlungsdienstleister
 import AustrianLawLean.UVG.Hoehe
 import AustrianLawLean.UVG.Voraussetzungen
