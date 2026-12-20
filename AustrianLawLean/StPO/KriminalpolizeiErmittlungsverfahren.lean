@@ -214,7 +214,7 @@ theorem ermittlungen_beispiele :
     ohneBewilligungZulaessig true .ja false = .ausgeschlossen ∧ ohneBewilligungZulaessig true .ja true = .nichtGeregelt ∧ ohneBewilligungZulaessig true .nein false = .nichtGeregelt ∧
     ohneBewilligungZulaessig true .offen false = .offen ∧ ohneBewilligungZulaessig true .offen true = .nichtGeregelt ∧ ohneBewilligungZulaessig false .ja false = .nichtGeregelt ∧
     aufschubZulaessig .ja .ja .nein .nein = .besteht ∧ aufschubZulaessig .nein .nein .ja .ja = .besteht ∧ aufschubZulaessig .ja .nein .nein .nein = .nichtGeregelt ∧
-    aufschubZulaessig .ja .ja .offen .offen = .besteht ∧ aufschubZulaessig .offen .ja .nein .nein = .offen ∧ aufschubZulaessig .nein .nein .nein .nein = .nichtGeregelt ∧
+    aufschubZulaessig .ja .ja .offen .offen = .besteht ∧ aufschubZulaessig .offen .ja .nein .nein = .offen ∧ aufschubZulaessig .nein .nein .nein .nein = .nichtGeregelt ∧ aufschubZulaessig .nein .nein .ja .nein = .nichtGeregelt ∧ aufschubZulaessig .nein .nein .nein .ja = .nichtGeregelt ∧
     verstaendigungDerStaatsanwaltschaft (aufschubZulaessig .ja .ja .nein .nein) = .besteht ∧ verstaendigungDerStaatsanwaltschaft .nichtGeregelt = .nichtGeregelt ∧
     verstaendigungDerStaatsanwaltschaft .offen = .offen := by
   decide
@@ -352,6 +352,7 @@ theorem bericht_abs2_beispiele :
     berichtspflicht .abschlussbericht ⟨.nein, .nein, false, .ja⟩ = .besteht ∧ berichtspflicht .zwischenbericht ⟨.ja, .ja, true, .ja⟩ = .nichtGeregelt ∧
     zwischenberichtFristEnde (argKalender .offen) ⟨⟨2026, 12, 1⟩, by decide⟩ none = tagNr 2027 3 1 ∧
     zwischenberichtFristEnde (argKalender .offen) ⟨⟨2026, 12, 1⟩, by decide⟩ (some ⟨⟨2027, 2, 1⟩, by decide⟩) = tagNr 2027 5 3 ∧
+    zwischenberichtFristEnde (argKalender .offen) ⟨⟨2026, 12, 1⟩, by decide⟩ (some ⟨⟨2027, 1, 5⟩, by decide⟩) = tagNr 2027 4 5 ∧
     zwischenberichtPflicht (argKalender .offen) true ⟨⟨2026, 12, 1⟩, by decide⟩ none (tagNr 2027 3 2) = .besteht ∧
     zwischenberichtPflicht (argKalender .offen) true ⟨⟨2026, 12, 1⟩, by decide⟩ none (tagNr 2027 3 1) = .nichtGeregelt ∧
     zwischenberichtPflicht (argKalender .offen) false ⟨⟨2026, 12, 1⟩, by decide⟩ none (tagNr 2027 3 2) = .nichtGeregelt ∧

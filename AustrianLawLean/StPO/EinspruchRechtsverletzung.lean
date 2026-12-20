@@ -255,9 +255,6 @@ def weiterleitungAnGericht (k : Fristkalender) (einlangen heute : Tag) (staatsan
     * @key p106/abs5/satz2 -/
 def aeusserungsfristZulaessig (tage : Nat) : Ausgang := if tage ≤ 7 then .besteht else .ausgeschlossen
 
-/-- Das Ende der Frist zur Äußerung des Einspruchswerbers: `tage` ab der Zustellung der Stellungnahme (`Fristberechnung84.fristende`). -/
-def einspruchAeusserungsfristEnde (k : Fristkalender) (zustellung : Tag) (tage : Nat) : Tag := fristende k zustellung tage
-
 /-- Beispiele zu Abs 2 bis 5: Die Verbindung nur bei derselben Maßnahme (RS0133857); das Beschwerdegericht entscheidet über den Einspruch; sechs Wochen ab Kenntnis am Montag, dem 2. November 2026, enden am Montag, dem 14. Dezember 2026; bei der Post zählt die Aufgabe; der Mangel einzeln;
     die Kriminalpolizei erhält Gelegenheit zur Stellungnahme; die Staatsanwaltschaft entspricht dem berechtigten Einspruch, verständigt und leitet nach vier Wochen oder auf Verlangen weiter; die Äußerungsfrist höchstens sieben Tage (sieben Tage ab Mittwoch, dem 2. Dezember 2026, enden am Mittwoch, dem 9. Dezember). -/
 theorem einspruch_abs2_bis_5_beispiele :
@@ -271,12 +268,12 @@ theorem einspruch_abs2_bis_5_beispiele :
     einspruchsMaengel ⟨true, false, false⟩ = [.rechtsverletzungNichtAngefuehrt, .stattgabeWeiseNichtAngefuehrt] ∧
     stellungnahmeDerKriminalpolizei true = .besteht ∧ stellungnahmeDerKriminalpolizei false = .nichtGeregelt ∧
     einspruchStattzugeben .ja = .besteht ∧ einspruchStattzugeben .nein = .ausgeschlossen ∧ einspruchStattzugeben .offen = .offen ∧
-    verstaendigungsMaengel true true true true = [] ∧ verstaendigungsMaengel true false true false = [.nichtVerstaendigtDassEntsprochen, .nichtVerstaendigtUeberRechtAufGerichtsentscheidung] ∧
+    verstaendigungsMaengel true true true true = [] ∧ verstaendigungsMaengel true true false true = [.nichtVerstaendigtAufWelcheWeise] ∧ verstaendigungsMaengel true false true false = [.nichtVerstaendigtDassEntsprochen, .nichtVerstaendigtUeberRechtAufGerichtsentscheidung] ∧
     verstaendigungsMaengel false false false false = [] ∧
     weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 30) false false = .besteht ∧ weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 29) false false = .nichtGeregelt ∧
     weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 30) true false = .nichtGeregelt ∧ weiterleitungAnGericht (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 2) true true = .besteht ∧
     aeusserungsfristZulaessig 7 = .besteht ∧ aeusserungsfristZulaessig 8 = .ausgeschlossen ∧
-    einspruchAeusserungsfristEnde (argKalender .offen) (tagNr 2026 12 2) 7 = tagNr 2026 12 9 := by
+    fristende (argKalender .offen) (tagNr 2026 12 2) 7 = tagNr 2026 12 9 := by
   decide +kernel
 
 /-! ## § 107: Entscheidung über den Einspruch -/

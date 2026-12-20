@@ -292,7 +292,8 @@ theorem beurkundung_beispiele :
     beurkundungPflicht .nein true true true false = .besteht ∧ beurkundungPflicht .offen true true true false = .besteht ∧
     beurkundungPflicht .ja true true false false = .besteht ∧ beurkundungPflicht .nein true true false false = .nichtGeregelt ∧ beurkundungPflicht .offen true true false false = .offen ∧
     beurkundungPflicht .ja false false true false = .besteht ∧ beurkundungPflicht .nein false false true false = .nichtGeregelt ∧
-    beurkundungPflicht .ja false false true true = .nichtGeregelt ∧ beurkundungPflicht .ja false false false false = .nichtGeregelt := by
+    beurkundungPflicht .ja false false true true = .nichtGeregelt ∧ beurkundungPflicht .ja false false false false = .nichtGeregelt ∧
+    beurkundungPflicht .ja true false false false = .nichtGeregelt ∧ beurkundungPflicht .ja false true false false = .nichtGeregelt := by
   decide
 
 /-! ## § 87: Beschwerde gegen gerichtliche Beschlüsse -/
@@ -500,7 +501,8 @@ theorem beschwerde_zurueckweisung_beispiele :
     zurueckweisungUnzulaessig .offen .ausgeschlossen .offen = .besteht ∧ zurueckweisungUnzulaessig .offen .besteht .ausgeschlossen = .besteht ∧
     zurueckweisungUnzulaessig .offen .besteht .besteht = .nichtGeregelt ∧
     zurueckweisungUnzulaessig .ja .besteht .nichtGeregelt = .besteht ∧ zurueckweisungUnzulaessig .nein .besteht .nichtGeregelt = .offen ∧
-    zurueckweisungUnzulaessig .offen .besteht .nichtGeregelt = .offen ∧ zurueckweisungUnzulaessig .offen .nichtGeregelt .besteht = .offen := by
+    zurueckweisungUnzulaessig .offen .besteht .nichtGeregelt = .offen ∧ zurueckweisungUnzulaessig .offen .nichtGeregelt .besteht = .offen ∧
+    zurueckweisungUnzulaessig .offen .besteht .offen = .offen := by
   decide
 
 /-- Die vier Gründe des Abs 2a, aus denen das Rechtsmittelgericht den Beschluss aufheben und an das Erstgericht verweisen kann. -/

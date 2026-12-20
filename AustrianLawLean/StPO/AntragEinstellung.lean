@@ -269,11 +269,12 @@ theorem bruecke_aeusserungsfrist :
 theorem antrag_abs3_beispiele :
     antragEinbringungsstelle .staatsanwaltschaft = .besteht ∧ antragEinbringungsstelle .gericht = .nichtGeregelt ∧
     antragsumfang 3 1 = .besteht ∧ antragsumfang 3 3 = .besteht ∧ antragsumfang 3 4 = .ausgeschlossen ∧ antragsumfang 3 0 = .nichtGeregelt ∧
+    imErstenMonat (argKalender .offen) ⟨⟨2026, 10, 12⟩, by decide⟩ (tagNr 2026 11 12) = true ∧ imErstenMonat (argKalender .offen) ⟨⟨2026, 10, 12⟩, by decide⟩ (tagNr 2026 11 13) = false ∧
     imErstenMonat (argKalender .offen) ⟨⟨2026, 10, 15⟩, by decide⟩ (tagNr 2026 11 16) = true ∧ imErstenMonat (argKalender .offen) ⟨⟨2026, 10, 15⟩, by decide⟩ (tagNr 2026 11 17) = false ∧
     erledigungsfristEnde (argKalender .offen) (tagNr 2026 11 2) false = tagNr 2026 11 30 ∧ erledigungsfristEnde (argKalender .offen) (tagNr 2026 11 2) true = tagNr 2026 12 14 ∧
     weiterleitungRechtzeitig (argKalender .offen) (tagNr 2026 11 2) (tagNr 2026 11 30) false = .besteht ∧ weiterleitungRechtzeitig (argKalender .offen) (tagNr 2026 11 2) (tagNr 2026 12 1) false = .ausgeschlossen ∧
     weiterleitungRechtzeitig (argKalender .offen) (tagNr 2026 11 2) (tagNr 2026 12 1) true = .besteht ∧
-    teilerledigung 3 2 1 = .besteht ∧ teilerledigung 3 3 0 = .besteht ∧ teilerledigung 3 1 1 = .nichtGeregelt ∧ teilerledigung 3 2 2 = .ausgeschlossen ∧
+    teilerledigung 1 1 0 = .besteht ∧ teilerledigung 0 0 0 = .nichtGeregelt ∧ teilerledigung 3 2 1 = .besteht ∧ teilerledigung 3 3 0 = .besteht ∧ teilerledigung 3 1 1 = .nichtGeregelt ∧ teilerledigung 3 2 2 = .ausgeschlossen ∧
     stellungnahmeMaengel false false false false = [] ∧ stellungnahmeMaengel true false false false = [.gruendeDerDauerNichtGenannt] ∧
     stellungnahmeMaengel false true true false = [.grundDerNichteinhaltungDerHoechstdauerNichtGenannt] ∧
     stellungnahmeMaengel false true false false = [.gruendeDerDauerNichtGenannt, .grundDerNichteinhaltungDerHoechstdauerNichtGenannt] ∧

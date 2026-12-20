@@ -90,7 +90,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-04.md`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 101, 102, 103 StPO, OGH RS0126851, RS0129394, OLG RG0000080, RL0000078 | `ermittlungsleitung_beispiele`, `staatsanwaltschaft_abs2_bis_4_beispiele`, `anordnung_der_staatsanwaltschaft_zu_befolgen`, `staatsanwaltliche_anordnung_beispiele`, `ermittlungen_staatsanwaltschaft_beispiele`, `eigene_ermittlung_ist_ermittlung`
+-- Modultabelle: §§ 101, 102, 103 StPO, OGH RS0126851, RS0129394, OLG RG0000080, RL0000078 | `ermittlungsleitung_beispiele`, `staatsanwaltschaft_abs2_bis_4_beispiele`, `anordnung_der_staatsanwaltschaft_zu_befolgen`, `staatsanwaltliche_anordnung_beispiele`, `ermittlungen_staatsanwaltschaft_beispiele`, `eigene_ermittlung_ist_ermittlung`, `keine_neun_freien_tage_in_folge`
 
 namespace AustrianLawLean.StPO.StaatsanwaltschaftErmittlungsverfahren
 
@@ -260,6 +260,11 @@ def ausfertigungsMaengel (a : Ausfertigungsinhalt) : List Ausfertigungsmangel :=
 def naechsterWerktag (k : Fristkalender) : Nat → Tag → Tag
   | 0, t => t + 1
   | n + 1, t => if freierTag k (t + 1) then naechsterWerktag k n (t + 1) else t + 1
+
+/-- Die Rekursionstiefe von `naechsterWerktag` (zehn Tage) wird nie erreicht: Im Kalender von 2026 bis 2035 gibt es keine neun freien Tage in Folge (Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag nach `Fristberechnung84.freierTag`). Der Satz belegt, dass die Tiefe ausreicht; die Mutanten, die sie oder den Grundfall ändern, sind deshalb gleichwertig. -/
+theorem keine_neun_freien_tage_in_folge :
+    ((List.range 3650).all fun i => !((List.range 9).all fun j => freierTag (argKalender .offen) (tagNr 2026 1 1 + i + j))) = true := by
+  decide +kernel
 
 /-- Das Ende der Frist des § 102 Abs 3: der Ablauf des zweiten auf die gerichtliche Bewilligung folgenden Werktages. -/
 def anordnungsfristEnde (k : Fristkalender) (bewilligung : Tag) : Tag := naechsterWerktag k 10 (naechsterWerktag k 10 bewilligung)
