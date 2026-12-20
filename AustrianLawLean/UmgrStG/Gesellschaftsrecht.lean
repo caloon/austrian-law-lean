@@ -146,21 +146,21 @@ inductive Beschluss where
 /-- § 221 Abs 2 AktG: Zustimmendes Kapital und bei der Beschlussfassung vertretenes Kapital (gleiche Einheit), `satzungProzent` die von der Satzung
     geforderte Kapitalmehrheit in Prozent (mindestens 75: das gesetzliche Minimum; ein kleinerer Wert wirkt wie 75). -/
 def beschlussAG (zustimmend vertreten satzungProzent : Nat) : Beschluss :=
-  if zustimmend * 4 < vertreten * 3 then .gesetzlicheMehrheitVerfehlt
+  if zustimmend = 0 ∨ zustimmend * 4 < vertreten * 3 then .gesetzlicheMehrheitVerfehlt
   else if zustimmend * 100 < vertreten * satzungProzent then .satzungsmehrheitVerfehlt
   else .zustande
 
-/-- § 98 GmbHG: Stimmen für und gegen den Beschluss (die abgegebenen Stimmen; Lesart), ob notariell beurkundet wurde. -/
+/-- § 98 GmbHG: Stimmen für und gegen den Beschluss (die abgegebenen Stimmen; Lesart), ob notariell beurkundet wurde. Ohne Ja-Stimme (auch 0:0) kommt kein Beschluss zustande. -/
 def beschlussGmbH (dafuer dagegen : Nat) (beurkundet : Bool) : Beschluss :=
-  if (dafuer + dagegen) * 3 > dafuer * 4 then .gesetzlicheMehrheitVerfehlt
+  if dafuer = 0 ∨ (dafuer + dagegen) * 3 > dafuer * 4 then .gesetzlicheMehrheitVerfehlt
   else if beurkundet then .zustande else .beurkundungFehlt
 
 /-- Befund (§ 221 Abs 2 AktG): Mit mindestens drei Vierteln des vertretenen Grundkapitals kommt der Beschluss ohne strengere Satzung zustande,
-    mit weniger nicht. -/
+    mit weniger nicht; ohne zustimmendes Kapital (auch bei 0 vertretenem) kommt kein Beschluss zustande. -/
 theorem ag_drei_viertel (z v : Nat) :
-    beschlussAG z v 75 = .zustande ↔ z * 4 ≥ v * 3 := by
+    beschlussAG z v 75 = .zustande ↔ 0 < z ∧ z * 4 ≥ v * 3 := by
   unfold beschlussAG
-  by_cases h : z * 4 < v * 3
+  by_cases h : z = 0 ∨ z * 4 < v * 3
   · simp [h] <;> omega
   · by_cases h2 : z * 100 < v * 75
     · simp [h, h2] <;> omega
@@ -194,7 +194,8 @@ theorem ag_gegen_gmbh_mehrheit :
     beschlussAG 700000 1000000 75 = .gesetzlicheMehrheitVerfehlt ∧
     beschlussGmbH 75 25 true = .zustande ∧
     beschlussGmbH 74 26 true = .gesetzlicheMehrheitVerfehlt ∧
-    beschlussGmbH 75 25 false = .beurkundungFehlt := by
+    beschlussGmbH 75 25 false = .beurkundungFehlt ∧
+    beschlussGmbH 0 0 true = .gesetzlicheMehrheitVerfehlt := by
   decide
 
 /-- § 97 Abs 1 Satz 2 GmbHG (Lesart): Zwischen dem Tag der Aufgabe zur Post und der Beschlussfassung liegen mindestens 14 Tage (Differenz der
