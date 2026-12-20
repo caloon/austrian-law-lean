@@ -1500,6 +1500,15 @@ import AustrianLawLean.GmbHG.Pflichten21
 import AustrianLawLean.GmbHG.Schlussbestimmungen121
 import AustrianLawLean.GmbHG.Stammeinlagen61
 import AustrianLawLean.GmbHG.Teilung79
+import AustrianLawLean.GmbHG.Uebergang1980
+import AustrianLawLean.GmbHG.Uebergang1982
+import AustrianLawLean.GmbHG.Uebergang1990
+import AustrianLawLean.GmbHG.Uebergang1991
+import AustrianLawLean.GmbHG.Uebergang1994
+import AustrianLawLean.GmbHG.Uebergang1997
+import AustrianLawLean.GmbHG.Uebergang1998
+import AustrianLawLean.GmbHG.Uebergang2001
+import AustrianLawLean.GmbHG.Umsetzungshinweise2004
 import AustrianLawLean.GmbHG.VereinfachteHerabsetzung59
 import AustrianLawLean.GmbHG.Verfahren102
 import AustrianLawLean.GmbHG.Verschmelzung96
