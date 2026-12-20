@@ -63,19 +63,20 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 5b (0 Treffer), § 5c (2 Tr
 
 **Rechtsprechung:** OGH RS0126599, Entscheidung von 2011 zu Z 2 der damaligen Fassung (heute Z 1): »§ 6 Z 2 EO ist nicht auf den Fall anzuwenden, dass mit dem Antrag auf Naturalexekution (hier: Unterlassungsexekution) eine Forderungsexekution zur Hereinbringung der Kosten des Exekutionsantrags beantragt wird.«
 
-**Modell:** `wahl6` rechnet beide Sichten: Nach dem Wortlaut sind auch dann mehrere Exekutionsmittel beantragt (`besteht`), nach der Rechtsprechung gilt die Wahl nicht (`ausgeschlossen`). `wahl6_kosten_sichten` zeigt den Unterschied.
+**Modell:** `wahl6` rechnet beide Sichten: Nach dem Wortlaut sind auch dann mehrere Exekutionsmittel beantragt (Wahl unter allen zuständigen Gerichten, `besteht`), nach der Rechtsprechung gilt die Wahl nicht: Ein Gericht, das nur für die Kostenexekution zuständig wäre, ist `ausgeschlossen`; für das Gericht der Naturalexekution sagt der Rechtssatz nichts (‚nicht geregelt‘). `wahl6_kosten_sichten` zeigt den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Vollzug bei einem Antrag nach § 5c Abs 3:** Abs 3 sagt nur, wo die Unterlassungsexekution ‚beantragt‘ werden kann, nicht, wer sie vollzieht. `antrag5` rechnet nur den Antrag; der Vollzug bleibt beim Gericht nach § 4 (`gerichte5`).
 * **Wer stellt zu, wenn mehrere Vollzugsgerichte ersucht werden (§ 6a Abs 1 Satz 2):** Jedes Ersuchen erfasst die Zustellung; ob jedes Vollzugsgericht oder nur eines zustellt, sagt der Text nicht. `zustellung6a` nennt nur, dass die Vollzugsgerichte zustellen.
+* **‚nicht bezüglich aller‘ (§ 6a Abs 2):** Obliegt der Vollzug aller Exekutionsmittel dem Bewilligungsgericht, liegen die Voraussetzungen des Abs 1 für keines vor; dem Wortlaut nach also ‚nicht bezüglich aller‘, und Abs 2 gilt (Zustellung durch das Bewilligungsgericht, die Trennung ist gegenstandslos). Ob Abs 2 nur den Fall ‚für einige, aber nicht für alle‘ meint, sagt der Text nicht. Beide Lesarten sind Eingabe (`Lesart6a`); sie weichen nur in diesem Fall ab (`lesarten6a_abweichung`).
 * **Antrag mit einem einzigen Exekutionsmittel gegen einen Verpflichteten (§ 6):** § 6 sagt dazu nichts (‚nicht geregelt‘, `wahl6`); kein Umkehrschluss.
 
 ## Befunde
 
 Das Modul `Zustaendigkeit5b` bildet §§ 5b, 5c, 6 und 6a in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Vollzug bei der Lage (`vollzug5b_lage`, `ersuchen5b_gdw`):** Für alle Gerichte bewilligt bei verbüchertem Vermögen das Buchgericht, vollzieht das Gericht der Lage; um den Vollzug ist nach § 6a Abs 1 genau dann zu ersuchen, wenn das Vermögen nicht im Sprengel des Buchgerichts liegt, beim Superädifikat nie.
+* **Ersuchen bei der Lage (`ersuchen5b_gdw`):** Bei verbüchertem Vermögen bewilligt das Buchgericht, der Vollzug obliegt dem Gericht der Lage (`gerichte5b`, Abs 1 Satz 2); um den Vollzug ist nach § 6a Abs 1 für alle Gerichte genau dann zu ersuchen, wenn das Vermögen nicht im Sprengel des Buchgerichts liegt, beim Superädifikat nie.
 * **Abgleich mit `JN.Zustaendigkeit` (`superaedifikat5b_wie_81JN`, `buecherlich5b_und_81JN`):** Beim Superädifikat bewilligt dasselbe Gericht, bei dem eine dingliche Klage über ein unbewegliches Gut desselben Sprengels anzubringen ist. Abweichung: Bei verbüchertem Vermögen außerhalb des Sprengels des Buchgerichts bewilligt das Buchgericht, die dingliche Klage gehört zum Gericht der Lage.
 * **Wahl und Vollzug (`wahl6_mit_6a`, RS0000197, RWZ0000003):** Wählt der Gläubiger für Liegenschafts- und Fahrnisexekution das Buchgericht, bleibt es Bewilligungsgericht, beide Vollzüge sind zu ersuchen und die Vollzugsgerichte stellen zu; wählt er das Gericht nach § 4, stellt dieses zu und trennt die Verfahren.
 * **Zerlegung (`teile6a_zerlegung`):** Die Trennung nach § 6a Abs 2 verteilt für alle Listen jedes Verfahren auf genau einen Teil.
@@ -98,6 +99,8 @@ Das Modul `Zustaendigkeit5b` bildet §§ 5b, 5c, 6 und 6a in Definitionen und S�
 Handmutanten für `gerichte5b`, `gerichte5` und `teile6a`, die keinen gültigen Werkzeug-Mutanten haben (Kopien unter `~/scratch/eo/tmp-Zustaendigkeit5b/`): 11 Mutanten, 10 getötet, 1 überlebt. Getötet: Vollzug beim Buchgericht statt bei der Lage, Bewilligung bei der Lage statt beim Buchgericht, Vollzug des Superädifikats bei 0 (`gerichte5b_beispiele`); § 349 mit Bewilligung beim Gericht nach § 4, § 351 mit Bezug und § 352 beim Gericht nach § 4, § 346 mit Vollzug bei 0, Unterlassung mit Bewilligung bei 0 (`gerichte5c_beispiele`); vertauschte Teile und ein ungefilterter zweiter Teil in `teile6a` (`ersuchen6a_beispiele`). Gleichwertig überlebt: `then lage` statt `then buchgericht` in `gerichte5b`, weil dieser Zweig nur bei gleichem Buchgericht und gleicher Lage gilt.
 
 Nachlauf nach der Anbindung an `Zustaendigkeit3` mit `-j 1 --def gerichteLage5 --def antragLage5`: 7 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 5 ungültig. Handmutanten für `gerichteLage5` (ohne gültigen Werkzeug-Mutanten): 6, alle getötet (Vollzug bei § 349 auf 0, leere Liste bei § 351 mit Bezug, § 352 und Geldforderung auf unbewegliches Vermögen, Vollzug nach § 4 auf 0, leere Liste nach § 4; `antragLage5_beispiele`, `verweis5c_auf4`, `antragLage5_wie_antrag5`). Der Handmutant zum Vollzug bei § 349 überlebte zuerst und ist mit einem neuen Teilsatz in `antragLage5_beispiele` getötet.
+
+Nachlauf nach dem Review (`-j 1 --def gerichte5b --def wahl6 --def zustellung6a --def trennung6a`): 29 Mutanten, 15 gültig, 15 getötet, 0 überlebt, 14 ungültig. Der früher gleichwertige Handmutant in `gerichte5b` entfällt, weil das `if` gestrichen ist. Handmutanten (Kopien unter `~/scratch/eo/fix1/hand/`), alle getötet: `gerichte5b` mit Vollzug beim Buchgericht (`gerichte5b_beispiele`), `trennung6a` mit ‚nicht geregelt‘ bei der Lesart ‚auch für keines‘ und mit `besteht`, wenn Abs 1 für alle erfüllt ist (`ersuchen6a_beispiele`), `zustellung6a` mit ‚nicht geregelt‘ bei der Lesart ‚auch für keines‘ (`ersuchen6a_beispiele`), `wahl6` mit `besteht` für das Gericht der Naturalexekution nach der Rechtsprechung (`wahl6_kosten_sichten`).
 
 ## Nicht modelliert
 
@@ -143,12 +146,12 @@ inductive Unbeweglich5b where
   | superaedifikat (lage : Nat)
   deriving DecidableEq, Repr
 
-/-- **§ 5b Abs 1 und 2:** Die Gerichte bei einer Exekution auf das unbewegliche Vermögen. Abs 1 Satz 1: Bewilligung und Vollzug beim Gericht, welches das öffentliche Buch führt; Satz 2: befindet sich das Vermögen nicht im Sprengel dieses Gerichts, obliegt der Vollzug dem Bezirksgericht der Lage. Abs 2: beim Superädifikat Bewilligung und Vollzug beim Gericht, in dessen Sprengel es sich ganz oder mit seinen Hauptbestandteilen befindet.
+/-- **§ 5b Abs 1 und 2:** Die Gerichte bei einer Exekution auf das unbewegliche Vermögen. Abs 1 Satz 1: Bewilligung und Vollzug beim Gericht, welches das öffentliche Buch führt; Satz 2: befindet sich das Vermögen nicht im Sprengel dieses Gerichts, obliegt der Vollzug dem Bezirksgericht der Lage. Liegt es im Sprengel des Buchgerichts, ist das Gericht der Lage das Buchgericht selbst; der Vollzug ist daher in beiden Fällen beim Gericht der Lage (`lage`). Abs 2: beim Superädifikat Bewilligung und Vollzug beim Gericht, in dessen Sprengel es sich ganz oder mit seinen Hauptbestandteilen befindet.
     * @key p5b/abs1/satz1
     * @key p5b/abs1/satz2
     * @key p5b/abs2 -/
 def gerichte5b : Unbeweglich5b → Gerichte
-  | .buecherlich buchgericht lage => ⟨buchgericht, if lage = buchgericht then buchgericht else lage⟩
+  | .buecherlich buchgericht lage => ⟨buchgericht, lage⟩
   | .superaedifikat lage => ⟨lage, lage⟩
 
 /-- Die Exekutionen, deren örtliche Zuständigkeit §§ 5b und 5c regeln. -/
@@ -175,7 +178,7 @@ inductive Exekution5 where
   | unterlassung355
   deriving DecidableEq, Repr
 
-/-- **§§ 5b und 5c Abs 1 und 2:** Die Gerichte der Bewilligung und des Vollzugs. gericht4 ist ein Gericht nach § 4 (Eingabe; aus der Gerichtsstandslage rechnet `gerichteLage5`). § 5c Abs 1 Satz 1: § 349 beim Gericht der Lage des zu übergebenden Gegenstands; Satz 2: §§ 350 und 352 nach § 5b; Satz 3: § 351 nach § 5b, wenn sie sich auf unbewegliches Vermögen bezieht, andernfalls nach § 4; Abs 2: §§ 346 und 353 bis 355 nach § 4.
+/-- **§§ 5b und 5c Abs 1 und 2:** Die Gerichte der Bewilligung und des Vollzugs. `gericht4` ist ein Gericht nach § 4 (Eingabe; aus der Gerichtsstandslage rechnet `gerichteLage5`). § 5c Abs 1 Satz 1: § 349 beim Gericht der Lage des zu übergebenden Gegenstands; Satz 2: §§ 350 und 352 nach § 5b; Satz 3: § 351 nach § 5b, wenn sie sich auf unbewegliches Vermögen bezieht, andernfalls nach § 4; Abs 2: §§ 346 und 353 bis 355 nach § 4.
     * @key p5c/abs1/satz1
     * @key p5c/abs1/satz2
     * @key p5c/abs1/satz3
@@ -201,7 +204,7 @@ inductive Erfolg5c where
   | oesterreichweit (persoenlichkeitsrechtOnline : Bool) (mittelpunktDerInteressen : Nat)
   deriving DecidableEq, Repr
 
-/-- **§ 5c Abs 3 (Erfolgsort, je Sicht):** Ist der Erfolg im Sprengel g eingetreten? Bei genannten Orten `besteht`, wenn g darunter ist, sonst sagt Abs 3 nichts (‚nicht geregelt‘). Bei österreichweitem Erfolg nach dem **Wortlaut** in jedem Sprengel (`besteht`; ebenso OGH RS0134225: Wahl ohne Ordination). Nach der **Rechtsprechung** bei einem online abrufbaren Verstoß gegen einen Titel aus einer Persönlichkeitsrechtsverletzung ‚nur jener Ort‘ des Mittelpunkts der Interessen des Betreibenden (OGH RS0142808): dort `besteht`, anderswo `ausgeschlossen`; sonst wie der Wortlaut.
+/-- **§ 5c Abs 3 (Erfolgsort, je Sicht):** Ist der Erfolg im Sprengel `g` eingetreten? Bei genannten Orten `besteht`, wenn `g` darunter ist, sonst sagt Abs 3 nichts (‚nicht geregelt‘). Bei österreichweitem Erfolg nach dem **Wortlaut** in jedem Sprengel (`besteht`; ebenso OGH RS0134225: Wahl ohne Ordination). Nach der **Rechtsprechung** bei einem online abrufbaren Verstoß gegen einen Titel aus einer Persönlichkeitsrechtsverletzung ‚nur jener Ort‘ des Mittelpunkts der Interessen des Betreibenden (OGH RS0142808): dort `besteht`, anderswo `ausgeschlossen`; sonst wie der Wortlaut.
     * @key p5c/abs3 -/
 def erfolgsort5c (s : Sicht5b) (erfolg : Erfolg5c) (g : Nat) : Ausgang :=
   match erfolg with
@@ -211,7 +214,7 @@ def erfolgsort5c (s : Sicht5b) (erfolg : Erfolg5c) (g : Nat) : Ausgang :=
     | .wortlaut => .besteht
     | .rechtsprechung => if online then (if g = mittelpunkt then .besteht else .ausgeschlossen) else .besteht
 
-/-- **§§ 5b, 5c (Antrag, je Sicht):** Kann die Bewilligung beim Gericht g beantragt werden? Beim Bewilligungsgericht nach `gerichte5` `besteht`. Bei einer Exekution zur Erwirkung einer Unterlassung ‚auch‘ beim Gericht, in dessen Sprengel die verstoßende Handlung gesetzt wurde (handlungsorte, `besteht`) oder ihr Erfolg eingetreten ist (`erfolgsort5c`). Sonst ‚nicht geregelt‘ (Abs 3 gilt nicht für die Duldung).
+/-- **§§ 5b, 5c (Antrag, je Sicht):** Kann die Bewilligung beim Gericht `g` beantragt werden? Beim Bewilligungsgericht nach `gerichte5` `besteht`. Bei einer Exekution zur Erwirkung einer Unterlassung ‚auch‘ beim Gericht, in dessen Sprengel die verstoßende Handlung gesetzt wurde (`handlungsorte`, `besteht`) oder ihr Erfolg eingetreten ist (`erfolgsort5c`). Sonst ‚nicht geregelt‘ (Abs 3 gilt nicht für die Duldung).
     * @key p5c/abs3 -/
 def antrag5 (s : Sicht5b) (gericht4 : Nat) (handlungsorte : List Nat) (erfolg : Erfolg5c) (e : Exekution5) (g : Nat) : Ausgang :=
   if (gerichte5 gericht4 e).bewilligung = g then .besteht
@@ -260,22 +263,31 @@ inductive Fall6 where
   | einzeln
   deriving DecidableEq, Repr
 
-/-- **§ 6 (je Sicht):** Hat der Gläubiger die Wahl, die Bewilligung beim Gericht g zu beantragen? zustaendig: je Exekutionsmittel (Z 1) bzw. je Verpflichtetem (Z 2) die Gerichte, die zur Bewilligung zuständig sind (als Prüfung je Gericht; etwa das Bewilligungsgericht aus `gerichte5`, das Gericht nach § 4 aus dem Modul zu §§ 3 bis 5a). In den Fällen der Z 1 und 2 hat er die Wahl unter allen diesen Gerichten (`besteht`); ein anderes Gericht nennt § 6 nicht (‚nicht geregelt‘). Ohne Fall der Z 1 oder 2 sagt § 6 nichts. Nach der **Rechtsprechung** gilt die Wahl nicht, wenn neben einer Naturalexekution nur eine Forderungsexekution zur Hereinbringung der Kosten des Antrags beantragt wird (OGH RS0126599, zu Z 2 der früheren Fassung, heute Z 1): `ausgeschlossen`. Unmögliche Eingaben (Z 1 oder 2 mit weniger als zwei Einträgen, ein einzelner Antrag mit mehr oder weniger als einem): `none`.
+/-- Ob neben einer Naturalexekution nur eine Forderungsexekution zur Hereinbringung der Kosten des Antrags beantragt wird (OGH RS0126599); dann die Prüfung, ob ein Gericht für die Naturalexekution zuständig ist. -/
+inductive Kosten6 where
+  /-- Kein solcher Fall. -/
+  | keine
+  /-- Neben einer Naturalexekution nur eine Forderungsexekution für die Kosten; `naturalexekution` prüft, ob ein Gericht für die Naturalexekution zuständig ist. -/
+  | nebenNaturalexekution (naturalexekution : Nat → Bool)
+
+/-- **§ 6 (je Sicht):** Hat der Gläubiger die Wahl, die Bewilligung beim Gericht `g` zu beantragen? `zustaendig`: je Exekutionsmittel (Z 1) bzw. je Verpflichtetem (Z 2) die Gerichte, die zur Bewilligung zuständig sind (als Prüfung je Gericht; etwa das Bewilligungsgericht aus `gerichte5`, das Gericht nach § 4 aus dem Modul zu §§ 3 bis 5a). In den Fällen der Z 1 und 2 hat er die Wahl unter allen diesen Gerichten (`besteht`); ein anderes Gericht nennt § 6 nicht (‚nicht geregelt‘). Ohne Fall der Z 1 oder 2 sagt § 6 nichts. Nach der **Rechtsprechung** gilt die Wahl nicht, wenn neben einer Naturalexekution nur eine Forderungsexekution zur Hereinbringung der Kosten des Antrags beantragt wird (OGH RS0126599, zu Z 2 der früheren Fassung, heute Z 1): Ein Gericht, das nur für die Kostenexekution zuständig wäre, ist `ausgeschlossen`; für das Gericht der Naturalexekution sagt der Rechtssatz nichts, dessen Zuständigkeit folgt nicht aus § 6 (‚nicht geregelt‘). Unmögliche Eingaben (Z 1 oder 2 mit weniger als zwei Einträgen, ein einzelner Antrag mit mehr oder weniger als einem): `none`.
     * @key p6/t1/satz1
     * @key p6/z1
     * @key p6/z2 -/
-def wahl6 (s : Sicht5b) (f : Fall6) (nurKostenexekutionNebenNaturalexekution : Bool) (zustaendig : List (Nat → Bool)) (g : Nat) : Option Ausgang :=
+def wahl6 (s : Sicht5b) (f : Fall6) (kosten : Kosten6) (zustaendig : List (Nat → Bool)) (g : Nat) : Option Ausgang :=
   match f with
   | .einzeln => if zustaendig.length = 1 then some .nichtGeregelt else none
   | .mehrereExekutionsmittel =>
     if zustaendig.length < 2 then none
-    else if s = .rechtsprechung ∧ nurKostenexekutionNebenNaturalexekution then some .ausgeschlossen
-    else some (if zustaendig.any (fun z => z g) then .besteht else .nichtGeregelt)
+    else match s, kosten with
+      | .rechtsprechung, .nebenNaturalexekution natural =>
+        some (if natural g then .nichtGeregelt else .ausgeschlossen)
+      | _, _ => some (if zustaendig.any (fun z => z g) then .besteht else .nichtGeregelt)
   | .mehrereVerpflichtete =>
     if zustaendig.length < 2 then none
     else some (if zustaendig.any (fun z => z g) then .besteht else .nichtGeregelt)
 
-/-- Das Gericht g ist zur Bewilligung zuständig (Prüfung für `wahl6`).
+/-- Das Gericht `g` ist zur Bewilligung zuständig (Prüfung für `wahl6`).
     * Keine Stelle des Gesetzes; Baustein. -/
 def Gerichte.zustaendig (z : Gerichte) (g : Nat) : Bool := z.bewilligung == g
 
@@ -296,13 +308,21 @@ inductive Lage6a where
   | teilweise
   deriving DecidableEq, Repr
 
-/-- **§ 6a Abs 1 und 2 (Lage):** vollzug: je bewilligtem Exekutionsmittel das Gericht, dem der Vollzug obliegt. Kein Exekutionsmittel: `none`.
+/-- **§ 6a Abs 1 und 2 (Lage):** `vollzug`: je bewilligtem Exekutionsmittel das Gericht, dem der Vollzug obliegt. Kein Exekutionsmittel: `none`.
     * @key p6a/abs2 -/
 def lage6a (bewilligungsgericht : Nat) (vollzug : List Nat) : Option Lage6a :=
   if vollzug.isEmpty then none
   else if vollzug.all (· = bewilligungsgericht) then some .alleBeimBewilligungsgericht
   else if vollzug.all (· ≠ bewilligungsgericht) then some .keinesBeimBewilligungsgericht
   else some .teilweise
+
+/-- Lesarten von ‚nicht bezüglich aller Exekutionsmittel‘ (§ 6a Abs 2) für den Fall, dass der Vollzug aller Exekutionsmittel dem Bewilligungsgericht obliegt (Abs 1 für keines erfüllt). Keine Voreinstellung. -/
+inductive Lesart6a where
+  /-- Nach dem Wortlaut: ‚nicht bezüglich aller‘ umfasst auch ‚für keines‘; Abs 2 gilt. -/
+  | auchFuerKeines
+  /-- Nur der Fall ‚für einige, aber nicht für alle‘ (Abs 2 setzt eine Trennung voraus); für keines sagt § 6a nichts. -/
+  | nurTeilweise
+  deriving DecidableEq, Repr
 
 /-- Wer die Exekutionsbewilligung zustellt (§ 6a). -/
 inductive Zustellung6a where
@@ -314,19 +334,26 @@ inductive Zustellung6a where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 6a Abs 1 Satz 2 und Abs 2:** Wer stellt die Exekutionsbewilligung zu? Liegen die Voraussetzungen des Abs 1 für alle Exekutionsmittel vor, erfasst das Ersuchen die Zustellung (Vollzugsgericht); liegen sie nicht für alle vor, das Bewilligungsgericht (Abs 2); obliegt der Vollzug aller dem Bewilligungsgericht, sagt § 6a nichts. Kein Exekutionsmittel: `none`.
+/-- **§ 6a Abs 1 Satz 2 und Abs 2:** Wer stellt die Exekutionsbewilligung zu? Liegen die Voraussetzungen des Abs 1 für alle Exekutionsmittel vor, erfasst das Ersuchen die Zustellung (Vollzugsgericht); liegen sie nur für einige vor, das Bewilligungsgericht (Abs 2). Obliegt der Vollzug aller dem Bewilligungsgericht (Abs 1 für keines erfüllt), nach der Lesart `Lesart6a.auchFuerKeines` ebenfalls das Bewilligungsgericht (Abs 2), nach `Lesart6a.nurTeilweise` sagt § 6a nichts. Kein Exekutionsmittel: `none`.
     * @key p6a/abs1/satz2
     * @key p6a/abs2 -/
-def zustellung6a (bewilligungsgericht : Nat) (vollzug : List Nat) : Option Zustellung6a :=
+def zustellung6a (l : Lesart6a) (bewilligungsgericht : Nat) (vollzug : List Nat) : Option Zustellung6a :=
   (lage6a bewilligungsgericht vollzug).map fun
     | .keinesBeimBewilligungsgericht => .vollzugsgericht
     | .teilweise => .bewilligungsgericht
-    | .alleBeimBewilligungsgericht => .nichtGeregelt
+    | .alleBeimBewilligungsgericht => match l with
+      | .auchFuerKeines => .bewilligungsgericht
+      | .nurTeilweise => .nichtGeregelt
 
-/-- **§ 6a Abs 2 (Trennung):** Liegen die Voraussetzungen des Abs 1 nicht bezüglich aller Exekutionsmittel vor, hat das Bewilligungsgericht die Verfahren, für die ihm der Vollzug obliegt, von den übrigen zu trennen (`besteht`); sonst ‚nicht geregelt‘. Kein Exekutionsmittel: `none`.
+/-- **§ 6a Abs 2 (Trennung):** Liegen die Voraussetzungen des Abs 1 nicht bezüglich aller Exekutionsmittel vor, hat das Bewilligungsgericht die Verfahren, für die ihm der Vollzug obliegt, von den übrigen zu trennen (`besteht`). Obliegt der Vollzug aller dem Bewilligungsgericht: nach `Lesart6a.auchFuerKeines` `besteht` (die Trennung ist dann gegenstandslos, `teile6a` lässt den zweiten Teil leer), nach `Lesart6a.nurTeilweise` ‚nicht geregelt‘. Liegen die Voraussetzungen für alle vor: ‚nicht geregelt‘. Kein Exekutionsmittel: `none`.
     * @key p6a/abs2 -/
-def trennung6a (bewilligungsgericht : Nat) (vollzug : List Nat) : Option Ausgang :=
-  (lage6a bewilligungsgericht vollzug).map fun l => if l = .teilweise then .besteht else .nichtGeregelt
+def trennung6a (l : Lesart6a) (bewilligungsgericht : Nat) (vollzug : List Nat) : Option Ausgang :=
+  (lage6a bewilligungsgericht vollzug).map fun
+    | .teilweise => .besteht
+    | .keinesBeimBewilligungsgericht => .nichtGeregelt
+    | .alleBeimBewilligungsgericht => match l with
+      | .auchFuerKeines => .besteht
+      | .nurTeilweise => .nichtGeregelt
 
 /-- **§ 6a Abs 2 (Teile):** Die Verfahren, deren Vollzug dem Bewilligungsgericht obliegt, und die, die ein anderes Gericht vollzieht (je das Vollzugsgericht).
     * @key p6a/abs2 -/
@@ -345,13 +372,6 @@ theorem gerichte5b_beispiele :
     gerichte5b (.buecherlich 3 3) = ⟨3, 3⟩ ∧ gerichte5b (.buecherlich 3 5) = ⟨3, 5⟩ ∧
     gerichte5b (.superaedifikat 7) = ⟨7, 7⟩ := by decide
 
-/-- **Satz (§ 5b Abs 1 Satz 1 und 2, für alle Gerichte):** Der Vollzug obliegt stets dem Gericht der Lage; das Buchgericht bewilligt. -/
-theorem vollzug5b_lage (b l : Nat) :
-    (gerichte5b (.buecherlich b l)).vollzug = l ∧ (gerichte5b (.buecherlich b l)).bewilligung = b := by
-  refine ⟨?_, rfl⟩
-  simp only [gerichte5b]
-  by_cases h : l = b <;> simp [h]
-
 /-- **Satz (§ 5b mit § 6a Abs 1, für alle Gerichte):** Bei einer Exekution auf verbüchertes unbewegliches Vermögen ist um den Vollzug genau dann zu ersuchen, wenn das Vermögen nicht im Sprengel des Buchgerichts liegt; beim Superädifikat nie. -/
 theorem ersuchen5b_gdw (b l : Nat) :
     (ersuchen6a (gerichte5b (.buecherlich b l)).bewilligung (gerichte5b (.buecherlich b l)).vollzug = .besteht ↔ l ≠ b) ∧
@@ -367,12 +387,6 @@ theorem gerichte5c_beispiele :
     gerichte5 1 (.p351 none) = ⟨1, 1⟩ ∧ gerichte5 1 .p346 = ⟨1, 1⟩ ∧ gerichte5 1 .p353 = ⟨1, 1⟩ ∧
     gerichte5 1 .p354 = ⟨1, 1⟩ ∧ gerichte5 1 .duldung355 = ⟨1, 1⟩ ∧ gerichte5 1 .unterlassung355 = ⟨1, 1⟩ ∧
     gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5)) = ⟨3, 5⟩ := by decide
-
-/-- **Umfang des Verweises (§ 5c Abs 1 Satz 2 und 3 auf § 5b, für alle Eingaben; ausgewiesen, entfaltet die Definition):** Für §§ 350, 352 und § 351 mit Bezug auf unbewegliches Vermögen gelten die Gerichte des § 5b, für § 351 ohne diesen Bezug das Gericht nach § 4. -/
-theorem verweis5c_umfang (g4 : Nat) (u : Unbeweglich5b) :
-    gerichte5 g4 (.p350 u) = gerichte5b u ∧ gerichte5 g4 (.p352 u) = gerichte5b u ∧
-    gerichte5 g4 (.p351 (some u)) = gerichte5b u ∧ gerichte5 g4 (.p351 none) = ⟨g4, g4⟩ := by
-  simp [gerichte5]
 
 /-- **§ 5c Abs 3:** Unterlassung, Gericht nach § 4 im Sprengel 1, Handlung im Sprengel 2, Erfolg in 4 und 6: Antrag in 1, 2, 4 und 6 möglich, in 8 ‚nicht geregelt‘; bei der Duldung nur in 1; nach § 349 nur bei der Lage. -/
 theorem antrag5c_beispiele :
@@ -448,53 +462,66 @@ theorem antragLage5_beispiele :
 
 /-- **§ 6 Z 1 mit §§ 4 und 5b:** Verpflichteter mit Wohnsitz im Sprengel 1, Fahrnisexekution auf eine Sache im Sprengel 1 (Gerichte nach § 4 aus `Zustaendigkeit3.gerichteNach4`) und Exekution auf eine Liegenschaft im Buch des Gerichts 3, gelegen in 5 (`gerichte5b`): Wahl zwischen 1 und 3, nicht 5; ohne Wohnsitz im Inland richtet sich § 4 nach der Lage der Sache (7). -/
 theorem wahl6_mit_4_und_5b :
-    wahl6 .wortlaut .mehrereExekutionsmittel false
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine
       [fun g => (Zustaendigkeit3.gerichteNach4 { wohnsitze := [1] } (some (.sache 1))).contains g,
        (gerichte5b (.buecherlich 3 5)).zustaendig] 1 = some .besteht ∧
-    wahl6 .wortlaut .mehrereExekutionsmittel false
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine
       [fun g => (Zustaendigkeit3.gerichteNach4 { wohnsitze := [1] } (some (.sache 1))).contains g,
        (gerichte5b (.buecherlich 3 5)).zustaendig] 3 = some .besteht ∧
-    wahl6 .wortlaut .mehrereExekutionsmittel false
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine
       [fun g => (Zustaendigkeit3.gerichteNach4 { wohnsitze := [1] } (some (.sache 1))).contains g,
        (gerichte5b (.buecherlich 3 5)).zustaendig] 5 = some .nichtGeregelt ∧
-    wahl6 .wortlaut .mehrereExekutionsmittel false
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine
       [fun g => (Zustaendigkeit3.gerichteNach4 {} (some (.sache 7))).contains g,
        (gerichte5b (.buecherlich 3 5)).zustaendig] 7 = some .besteht := by decide
 
 /-- **§ 6 Z 1 und 2:** Fahrnisexekution beim Gericht 1 (§ 4) und Exekution auf eine Liegenschaft beim Buchgericht 3: Wahl zwischen 1 und 3, nicht 5; ebenso gegen zwei Verpflichtete mit den Gerichten 1 und 2. Ein einzelner Antrag: § 6 sagt nichts. Nach der Rechtsprechung keine Wahl, wenn neben der Naturalexekution nur die Kosten durch Forderungsexekution hereingebracht werden sollen. Unmögliche Eingaben `none`. -/
 theorem wahl6_beispiele :
-    wahl6 .wortlaut .mehrereExekutionsmittel false [(gerichte5 1 .p346).zustaendig, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).zustaendig] 3
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine [(gerichte5 1 .p346).zustaendig, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).zustaendig] 3
       = some .besteht ∧
-    wahl6 .wortlaut .mehrereExekutionsmittel false [(gerichte5 1 .p346).zustaendig, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).zustaendig] 1
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine [(gerichte5 1 .p346).zustaendig, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).zustaendig] 1
       = some .besteht ∧
-    wahl6 .wortlaut .mehrereExekutionsmittel false [(gerichte5 1 .p346).zustaendig, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).zustaendig] 5
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine [(gerichte5 1 .p346).zustaendig, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).zustaendig] 5
       = some .nichtGeregelt ∧
-    wahl6 .wortlaut .mehrereVerpflichtete false [(· == 1), (· == 2)] 2 = some .besteht ∧
-    wahl6 .rechtsprechung .mehrereVerpflichtete true [(· == 1), (· == 2)] 2 = some .besteht ∧
-    wahl6 .wortlaut .mehrereVerpflichtete false [(· == 1), (· == 2)] 4 = some .nichtGeregelt ∧
-    wahl6 .wortlaut .einzeln false [(· == 1)] 1 = some .nichtGeregelt ∧
-    wahl6 .wortlaut .einzeln false [(· == 1), (· == 2)] 1 = none ∧
-    wahl6 .wortlaut .einzeln false [] 1 = none ∧
-    wahl6 .wortlaut .mehrereExekutionsmittel false [(· == 1)] 1 = none ∧
-    wahl6 .wortlaut .mehrereVerpflichtete false [(· == 1)] 1 = none := by decide
+    wahl6 .wortlaut .mehrereVerpflichtete .keine [(· == 1), (· == 2)] 2 = some .besteht ∧
+    wahl6 .rechtsprechung .mehrereVerpflichtete (.nebenNaturalexekution (· == 1)) [(· == 1), (· == 2)] 2 = some .besteht ∧
+    wahl6 .wortlaut .mehrereVerpflichtete .keine [(· == 1), (· == 2)] 4 = some .nichtGeregelt ∧
+    wahl6 .wortlaut .einzeln .keine [(· == 1)] 1 = some .nichtGeregelt ∧
+    wahl6 .wortlaut .einzeln .keine [(· == 1), (· == 2)] 1 = none ∧
+    wahl6 .wortlaut .einzeln .keine [] 1 = none ∧
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine [(· == 1)] 1 = none ∧
+    wahl6 .wortlaut .mehrereVerpflichtete .keine [(· == 1)] 1 = none := by decide
 
-/-- **Spannung (§ 6 Z 1, OGH RS0126599):** Unterlassungsexekution beim Gericht 1 und Forderungsexekution nur für die Kosten des Antrags beim Gericht 2: nach dem Wortlaut Wahl auch des Gerichts 2, nach der Rechtsprechung keine Wahl nach § 6. -/
+/-- **Spannung (§ 6 Z 1, OGH RS0126599):** Unterlassungsexekution beim Gericht 1 und Forderungsexekution nur für die Kosten des Antrags beim Gericht 2: nach dem Wortlaut Wahl auch des Gerichts 2, nach der Rechtsprechung beim Gericht 2 `ausgeschlossen`; für das Gericht 1 der Naturalexekution sagt der Rechtssatz nichts. Ohne Kostenexekution rechnen beide Sichten gleich. -/
 theorem wahl6_kosten_sichten :
-    wahl6 .wortlaut .mehrereExekutionsmittel true [(· == 1), (· == 2)] 2 = some .besteht ∧
-    wahl6 .rechtsprechung .mehrereExekutionsmittel true [(· == 1), (· == 2)] 2 = some .ausgeschlossen ∧
-    wahl6 .rechtsprechung .mehrereExekutionsmittel false [(· == 1), (· == 2)] 2 = some .besteht := by decide
+    wahl6 .wortlaut .mehrereExekutionsmittel (.nebenNaturalexekution (· == 1)) [(· == 1), (· == 2)] 2 = some .besteht ∧
+    wahl6 .rechtsprechung .mehrereExekutionsmittel (.nebenNaturalexekution (· == 1)) [(· == 1), (· == 2)] 2 = some .ausgeschlossen ∧
+    wahl6 .wortlaut .mehrereExekutionsmittel (.nebenNaturalexekution (· == 1)) [(· == 1), (· == 2)] 1 = some .besteht ∧
+    wahl6 .rechtsprechung .mehrereExekutionsmittel (.nebenNaturalexekution (· == 1)) [(· == 1), (· == 2)] 1 = some .nichtGeregelt ∧
+    wahl6 .rechtsprechung .mehrereExekutionsmittel .keine [(· == 1), (· == 2)] 2 = some .besteht := by decide
 
-/-- **§ 6a Abs 1 bis 3:** Bewilligungsgericht 3. Vollzug aller beim Gericht 3: kein Ersuchen, § 6a sagt nichts zur Zustellung; Vollzug aller bei 5: Ersuchen, das Vollzugsgericht stellt zu und informiert; Vollzug teils bei 3, teils bei 5: das Bewilligungsgericht stellt zu und trennt die Verfahren. Kein Exekutionsmittel `none`. -/
+/-- **§ 6a Abs 1 bis 3:** Bewilligungsgericht 3. Vollzug aller beim Gericht 3: kein Ersuchen; Zustellung und Trennung durch das Bewilligungsgericht nach der Lesart ‚auch für keines‘, nach ‚nur teilweise‘ sagt § 6a nichts; Vollzug aller bei 5: Ersuchen, das Vollzugsgericht stellt zu und informiert; Vollzug teils bei 3, teils bei 5: das Bewilligungsgericht stellt zu und trennt die Verfahren. Kein Exekutionsmittel `none`. -/
 theorem ersuchen6a_beispiele :
     ersuchen6a 3 3 = .nichtGeregelt ∧ ersuchen6a 3 5 = .besteht ∧
     information6a 3 5 = .besteht ∧ information6a 3 3 = .nichtGeregelt ∧
     lage6a 3 [3, 3] = some .alleBeimBewilligungsgericht ∧ lage6a 3 [5, 6] = some .keinesBeimBewilligungsgericht ∧
     lage6a 3 [3, 5] = some .teilweise ∧ lage6a 3 [5, 3] = some .teilweise ∧ lage6a 3 [] = none ∧
-    zustellung6a 3 [3] = some .nichtGeregelt ∧ zustellung6a 3 [5] = some .vollzugsgericht ∧
-    zustellung6a 3 [3, 5] = some .bewilligungsgericht ∧ zustellung6a 3 [] = none ∧
-    trennung6a 3 [3, 5] = some .besteht ∧ trennung6a 3 [5, 5] = some .nichtGeregelt ∧
-    trennung6a 3 [3] = some .nichtGeregelt ∧ trennung6a 3 [] = none ∧
+    zustellung6a .nurTeilweise 3 [3] = some .nichtGeregelt ∧ zustellung6a .auchFuerKeines 3 [3] = some .bewilligungsgericht ∧
+    zustellung6a .nurTeilweise 3 [5] = some .vollzugsgericht ∧
+    zustellung6a .nurTeilweise 3 [3, 5] = some .bewilligungsgericht ∧ zustellung6a .nurTeilweise 3 [] = none ∧
+    trennung6a .nurTeilweise 3 [3, 5] = some .besteht ∧ trennung6a .auchFuerKeines 3 [5, 5] = some .nichtGeregelt ∧
+    trennung6a .nurTeilweise 3 [3] = some .nichtGeregelt ∧ trennung6a .auchFuerKeines 3 [3] = some .besteht ∧
+    trennung6a .auchFuerKeines 3 [] = none ∧
     teile6a 3 [3, 5, 3, 6] = ([3, 3], [5, 6]) := by decide
+
+/-- **Wortlautfrage (§ 6a Abs 2, für alle Eingaben):** Die beiden Lesarten von ‚nicht bezüglich aller‘ rechnen Zustellung und Trennung gleich, außer wenn der Vollzug aller Exekutionsmittel dem Bewilligungsgericht obliegt. -/
+theorem lesarten6a_abweichung (b : Nat) (v : List Nat) (h : lage6a b v ≠ some .alleBeimBewilligungsgericht) :
+    zustellung6a .auchFuerKeines b v = zustellung6a .nurTeilweise b v ∧
+    trennung6a .auchFuerKeines b v = trennung6a .nurTeilweise b v := by
+  simp only [zustellung6a, trennung6a]
+  cases hl : lage6a b v with
+  | none => simp
+  | some l => cases l <;> simp_all
 
 /-- **Satz (§ 6a Abs 2, für alle Listen):** Die Teile der Trennung zerlegen die Verfahren: Jedes Verfahren steht in genau einem Teil, im ersten genau die des Bewilligungsgerichts. -/
 theorem teile6a_zerlegung (b : Nat) (v : List Nat) :
@@ -510,10 +537,10 @@ theorem teile6a_zerlegung (b : Nat) (v : List Nat) :
 
 /-- **§ 6 mit § 6a (OGH RS0000197):** Der Gläubiger wählt für die Exekution auf die Liegenschaft (Buchgericht 3, Lage 5) und die Fahrnisexekution (Gericht 1 nach § 4) das Buchgericht 3: Es bleibt Bewilligungsgericht, obwohl der Vollzug anderen Gerichten obliegt; um den Vollzug beider ist zu ersuchen, das Vollzugsgericht stellt zu. Wählt er das Gericht 1, vollzieht es die Fahrnisexekution selbst, die Liegenschaft vollzieht das Gericht 5: das Bewilligungsgericht stellt zu und trennt. -/
 theorem wahl6_mit_6a :
-    wahl6 .wortlaut .mehrereExekutionsmittel false [(gerichte5 1 .p346).zustaendig, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).zustaendig] 3
+    wahl6 .wortlaut .mehrereExekutionsmittel .keine [(gerichte5 1 .p346).zustaendig, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).zustaendig] 3
       = some .besteht ∧
-    zustellung6a 3 [(gerichte5 1 .p346).vollzug, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).vollzug] = some .vollzugsgericht ∧
-    zustellung6a 1 [(gerichte5 1 .p346).vollzug, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).vollzug] = some .bewilligungsgericht ∧
-    trennung6a 1 [(gerichte5 1 .p346).vollzug, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).vollzug] = some .besteht := by decide
+    zustellung6a .nurTeilweise 3 [(gerichte5 1 .p346).vollzug, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).vollzug] = some .vollzugsgericht ∧
+    zustellung6a .nurTeilweise 1 [(gerichte5 1 .p346).vollzug, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).vollzug] = some .bewilligungsgericht ∧
+    trennung6a .nurTeilweise 1 [(gerichte5 1 .p346).vollzug, (gerichte5 1 (.geldforderungUnbeweglich (.buecherlich 3 5))).vollzug] = some .besteht := by decide
 
 end AustrianLawLean.EO.Zustaendigkeit5b

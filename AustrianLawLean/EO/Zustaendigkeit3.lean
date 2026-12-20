@@ -65,7 +65,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 3 (76 Treffer; nur die erst
 
 Das Modul `Zustaendigkeit3` bildet §§ 3, 4, 5 und 5a EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Abgleich mit `JN.Zustaendigkeit` (§ 49 JN, `exekutionsgericht3_und_49`):** Für Exekutionen auf Grund der Titel der §§ 1 und 2 sind ohne andere Bestimmung der EO die Bezirksgerichte zuständig, ohne Wertgrenze; im Streitverfahren gehört eine Sache über 15 000 Euro vor den Gerichtshof erster Instanz.
+* **Abgleich mit `JN.Zustaendigkeit` (§ 49 JN, `exekutionsgericht3_49_beispiel`):** Für Exekutionen auf Grund der Titel der §§ 1 und 2 sind ohne andere Bestimmung der EO die Bezirksgerichte zuständig, ohne Wertgrenze; im Beispiel gehört eine Forderung von 20 000 Euro im Streitverfahren vor den Gerichtshof erster Instanz. `exekutionsgericht3` hat keinen Parameter für den Wert.
 * **Rangfolge des § 4 (`abs1_vor_abs2_4`, `abs2_4`):** Hat die verpflichtete Partei im Inland einen allgemeinen Gerichtsstand, ist die Belegenheit des Vermögens für alle Eingaben unerheblich; nur ohne ihn entscheidet sie.
 * **Abgleich mit § 66 JN (`geldforderung4_wie_66`, `wahl5_wie_66`):** Eine Geldforderung ist für alle Eingaben genau bei den allgemeinen Gerichtsständen des Drittschuldners nach `JN.Zustaendigkeit.allgemeineGerichtsstaende` belegen. Hat die verpflichtete Partei mehrere allgemeine Gerichtsstände, kann der Gläubiger genau dort wählen, wo nach `JN.Zustaendigkeit.moeglicheGerichte` eine Klage ohne Erfüllungsort und Vereinbarung anzubringen wäre.
 * **Überweisung (`ueberweisung5_beispiele`, `ueberweisung5_abs3`, `verteilung5a_nie_besteht`):** Bewilligt am 9. und 10. 12. 2026: an das Gericht vom 9. 12.; am selben Tag `offen`. Ohne allgemeinen Gerichtsstand im Inland nur bei Eignung. Das Verteilungsverfahren eines erzielten Erlöses wird nach Verlegung für alle Eingaben nie überwiesen.
@@ -91,7 +91,7 @@ Alle Stellen der §§ 3, 4, 5 und 5a sind in Definitionen oder Sätzen zugeordne
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 5, 5a EO, OGH RS0135250 | `exekutionsgericht3_und_49`, `abs1_vor_abs2_4`, `geldforderung4_wie_66`, `wahl5_wie_66`, `ueberweisung5_beispiele`, `verteilung5a_nie_besteht`
+-- Modultabelle: §§ 3, 4, 5, 5a EO, OGH RS0135250 | `exekutionsgericht3_49_beispiel`, `abs1_vor_abs2_4`, `geldforderung4_wie_66`, `wahl5_wie_66`, `ueberweisung5_beispiele`, `verteilung5a_nie_besteht`
 
 namespace AustrianLawLean.EO.Zustaendigkeit3
 
@@ -259,12 +259,11 @@ theorem exekutionsgericht3_beispiele :
     exekutionsgericht3 (Exekutionstitel1.exekutionstitel2 .rechtsprechung .inland (.urteil .ja .nein) .nein) .nein = .nichtGeregelt := by
   decide
 
-/-- **Abweichung von § 49 JN (für alle Werte über 15 000 Euro):** Im Streitverfahren gehört die Sache vor den Gerichtshof erster Instanz; für die Exekution auf Grund eines Titels nach §§ 1 und 2 ist ohne andere Bestimmung der EO das Bezirksgericht zuständig. -/
-theorem exekutionsgericht3_und_49 (w : Nat) (h : JN.Zustaendigkeit.grenzeBezirksgericht < w) :
-    JN.Zustaendigkeit.sachlichZustaendig none false w = .gerichtshofErsterInstanz ∧
+/-- **Abweichung von § 49 JN (Beispiel):** Eine Forderung von 20 000 Euro (2 000 000 Cent) gehört im Streitverfahren vor den Gerichtshof erster Instanz; für die Exekution auf Grund eines Titels nach §§ 1 und 2 über dieselbe Forderung ist ohne andere Bestimmung der EO das Bezirksgericht zuständig. `exekutionsgericht3` hat keinen Parameter für den Wert; dass der Wert für § 3 unerheblich ist, folgt aus der Signatur, nicht aus diesem Satz. -/
+theorem exekutionsgericht3_49_beispiel :
+    JN.Zustaendigkeit.sachlichZustaendig none false 2000000 = .gerichtshofErsterInstanz ∧
     exekutionsgericht3 .besteht .nein = .besteht := by
-  have h' : ¬ (w ≤ JN.Zustaendigkeit.grenzeBezirksgericht) := Nat.not_le.mpr h
-  simp [JN.Zustaendigkeit.sachlichZustaendig, h', exekutionsgericht3]
+  decide
 
 /-- **§ 4 Abs 1 und 2:** Wohnsitz in Sprengel 3 und Aufenthalt in 4: Gerichte 3 und 4, das Vermögen zählt nicht. Ohne allgemeinen Gerichtsstand im Inland: Sache in 7 → 7; Forderung gegen einen Drittschuldner mit Wohnsitz in 5 → 5; Drittschuldner ohne inländischen Gerichtsstand → keines; Vermögensrecht → Ort der stärksten Beziehung; ohne Vermögen keines. -/
 theorem gerichteNach4_beispiele :

@@ -5,6 +5,7 @@ import AustrianLawLean.ZPO.Wechselmandat555
 import AustrianLawLean.ZPO.Unterlassungsauftrag549
 import AustrianLawLean.ZPO.Aufkuendigung560
 import AustrianLawLean.ZPO.Vergleich204
+import AustrianLawLean.AbgEO.Vollstreckbarkeit
 
 /-!
 # Exekutionstitel (§§ 1 und 2 EO)
@@ -112,6 +113,7 @@ Das Modul `Exekutionstitel1` bildet §§ 1 und 2 EO in Definitionen und Sätzen 
 * **Voraussetzungen je Ziffer (`titel1_beispiele`):** Die Ziffern verlangen je nach Art Rechtskraft, Vollstreckbarkeit nach anderen Vorschriften, die Überweisung an die ordentlichen Gerichte oder das Ende eines Rechtsbehelfs. Z 11 (Bescheide der Versicherungsträger) und der Vergleich vor dem Schiedsgericht (Z 16) nennen keine Voraussetzung: im Modell stets `besteht` (`ohneVoraussetzung1`).
 * **Abgleich mit `ZPO.Mahnverfahren245` (`zahlungsbefehl1_wie_249`, `zahlungsbefehl1_feiertag`, `zahlungsbefehl1_samstag`):** Für alle Tage gilt: Ist der Einspruch nach `ZPO.Mahnverfahren245.einspruchRechtzeitig` rechtzeitig, ist der Zahlungsbefehl kein Titel nach Z 3. Zustellung am 10. 11. 2026: Die Frist endet wegen des Feiertags am 9. 12. 2026; am 9. 12. noch kein Titel, ab 10. 12. Titel.
 * **Abgleich mit `ZPO.Unterlassungsauftrag549` (`unterlassungsauftrag1_wie_549`, `unterlassungsauftrag1_und_549`):** Rechtzeitige Einwendungen nach § 549 ZPO verhindern den Titel aus diesem Grund für alle Tage; die vorläufige Vollstreckbarkeit macht ihn nach Z 2 schon mit der Zuerkennung zum Titel, während § 549 Abs 4 Satz 2 ZPO sie erst mit der Zustellung eintreten lässt.
+* **Abgleich mit `AbgEO.Vollstreckbarkeit` (§ 229 BAO, `rueckstandsausweis1_wie_229BAO`):** Der Inhalt des Rückstandsausweises wird über `AbgEO.Vollstreckbarkeit.Rueckstandsausweis.pruefe` gerechnet (`inhalt229BAO1`). Für alle Ausweise mit Vollstreckbarkeitsklausel ist ein vollstreckbarer Ausweis nach der Sicht der Rechtsprechung genau dann ein Titel, wenn er dort tauglich ist; sonst `ausgeschlossen`.
 * **Abgleich mit `ZPO.Vergleich204` (`vergleich1_wie_204`):** Für alle Eingaben: Wo `ZPO.Vergleich204.gerichtlicherVergleichAlsTitel` ausschließt, schließt auch die Sicht der Rechtsprechung aus.
 * **§ 2 (`abs1_ziffern2`, `abs1_wie_inland2`, `abs2_wie_inland2`):** Ein Akt nach Abs 2 steht für alle Akte und Sichten einem inländischen gleich; nach Abs 1 genau dann, wenn die Ziffer genannt ist oder der Akt auch im Inland kein Titel nach § 1 wäre.
 
@@ -128,6 +130,8 @@ Das Modul `Exekutionstitel1` bildet §§ 1 und 2 EO in Definitionen und Sätzen 
 Gleichwertig und deshalb überlebend (9): vertauschte Argumente des Kleene-‚und‘ oder ‚oder‘ in `voraussetzungNach1` (Z 1, Z 2 Unterlassungsauftrag, Z 4, Z 7, Z 10, Z 12, Z 14), in `titel1` (Leistungsbefehl und Ausschluss) und in `durchsetzung1`; beide Verknüpfungen sind kommutativ.
 
 Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (Kopien unter `~/scratch/eo/tmp-Exekutionstitel1/`), alle getötet: `zahlungsauftragWechsel1` mit der Frist des Mahnverfahrens und `aufkuendigung1` mit der des Wechselverfahrens (`wechsel1_aufkuendigung1_feiertag`), `unterlassungsauftrag1` mit der Frist der Aufkündigung (`unterlassungsauftrag1_wie_549`, `unterlassungsauftrag1_und_549`), `zahlungsbefehl1` mit der Frist des § 549 ZPO (`zahlungsbefehl1_feiertag`, `zahlungsbefehl1_samstag`, `zahlungsbefehl1_wie_249`).
+
+Nachlauf nach dem Review (`-j 1 --def inhalt229BAO1`): 3 Mutanten, 3 gültig, 2 getötet, 1 überlebt. Der Überlebende (fehlt nur die Klausel, Inhalt `nein`) ist danach durch `rueckstandsausweis1_sichten` getötet.
 
 ## Nicht modelliert
 
@@ -286,6 +290,14 @@ def titel1 (s : Sicht1) (a : Akt1) (leistungsbefehl : Wertung) : Ausgang :=
     if ausschluss = .ja then .ausgeschlossen
     else if ausschluss = .offen ∧ basis = .besteht then .offen
     else basis
+
+/-- **§ 1 Z 13 mit § 229 BAO (Verweis gerechnet):** Der Inhalt eines Rückstandsausweises nach § 229 BAO, gerechnet über `AbgEO.Vollstreckbarkeit.Rueckstandsausweis.pruefe`: Name und Anschrift und der nach Abgabenschuldigkeiten zergliederte Betrag (`ja`), sonst `nein`. Die Vollstreckbarkeitsklausel gehört zur Vollstreckbarkeit (erste Eingabe von `Akt1.rueckstandsausweis`), nicht zum Inhalt; fehlt nur sie, ist der Inhalt `ja`.
+    * @key p1/z13 -/
+def inhalt229BAO1 (r : AbgEO.Vollstreckbarkeit.Rueckstandsausweis) : Wertung :=
+  match r.pruefe with
+  | .tauglich => .ja
+  | .mangelhaft .klausel => .ja
+  | .mangelhaft _ => .nein
 
 /-- **§ 1 Satz 2 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p1/t1/satz2 -/
@@ -474,7 +486,8 @@ theorem rueckstandsausweis1_sichten :
     titel1 .rechtsprechung (.rueckstandsausweis .ja .offen) .ja = .offen ∧
     titel1 .rechtsprechung (.rueckstandsausweis .ja .ja) .ja = .besteht ∧
     titel1 .rechtsprechung (.rueckstandsausweis .nein .offen) .ja = .nichtGeregelt ∧
-    titel1 .rechtsprechung (.zahlungsauftragAbgaben .ja) .ja = .besteht := by decide
+    titel1 .rechtsprechung (.zahlungsauftragAbgaben .ja) .ja = .besteht ∧
+    inhalt229BAO1 ⟨true, true, false⟩ = .ja ∧ inhalt229BAO1 ⟨true, false, true⟩ = .nein ∧ inhalt229BAO1 ⟨true, true, true⟩ = .ja := by decide
 
 /-- **§ 1 Z 7, Lesarten (für alle Akte):** Außer beim Beschluss im Insolvenzverfahren rechnen beide Lesarten gleich. Rechtskräftiger Beschluss, nach § 61 IO nicht vollstreckbar: nach der einen Lesart kein Titel nach § 1 (`nein`), nach der anderen Titel (`ja`); zusammen `offen`. -/
 theorem lesartenZ7_1_abweichung (a : Akt1) (h : ∀ r v, a ≠ .insolvenzbeschluss r v) :
@@ -621,5 +634,13 @@ theorem zeitpunkt1_spannung :
     beideZeitpunkte1 (zahlungsbefehl1 (argKalender .offen) (kt 2026 11 10) none) (kt 2026 12 10) (kt 2026 12 9) = none ∧
     amZeitpunkt1 .antragstellung (zahlungsbefehl1 (argKalender .offen) (kt 2026 11 10) none) (kt 2026 12 10) (kt 2026 12 9) = none := by
   decide +kernel
+
+/-- **Abgleich mit `AbgEO.Vollstreckbarkeit` (§ 229 BAO, für alle Rückstandsausweise mit Vollstreckbarkeitsklausel):** Ein vollstreckbarer Rückstandsausweis mit Leistungsbefehl ist nach der Sicht der Rechtsprechung genau dann ein Titel nach § 1 Z 13, wenn `AbgEO.Vollstreckbarkeit.Rueckstandsausweis.pruefe` ihn als tauglich ansieht; sonst `ausgeschlossen`. -/
+theorem rueckstandsausweis1_wie_229BAO (r : AbgEO.Vollstreckbarkeit.Rueckstandsausweis) (hk : r.klausel = true) :
+    (titel1 .rechtsprechung (.rueckstandsausweis .ja (inhalt229BAO1 r)) .ja = .besteht ↔ r.pruefe = .tauglich) ∧
+    (r.pruefe ≠ .tauglich → titel1 .rechtsprechung (.rueckstandsausweis .ja (inhalt229BAO1 r)) .ja = .ausgeschlossen) := by
+  rcases r with ⟨a, b, c⟩
+  subst hk
+  cases a <;> cases b <;> decide
 
 end AustrianLawLean.EO.Exekutionstitel1

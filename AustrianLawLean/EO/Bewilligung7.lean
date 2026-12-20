@@ -7,6 +7,7 @@ import AustrianLawLean.ZPO.Revisionserhebung505
 import AustrianLawLean.ZPO.Berufung461
 import AustrianLawLean.UGB.Zahlungsverzug
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.EO.Exekutionstitel1
 
 /-!
 # Bewilligung der Exekution: Bestimmtheit, Fälligkeit, Zug um Zug, Wertsicherung, Zinsen, Rechtsnachfolge, Wahlschulden, Teilvollstreckbarkeit, mehrere Exekutionsmittel und Gemeinden (§§ 7, 8, 8a, 9, 10, 12, 13, 14, 15 EO)
@@ -147,7 +148,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 7 (514 Treffer), § 8 (42 T
 
 **Rechtsprechung:** OGH RS0000267, zuletzt 2026: »Die Bewilligung einer Exekution nach § 350 EO auf Grund eines Zug-um-Zug-Titels ist vor Erbringung der Gegenleistung ausgeschlossen; diese muß nicht bloß behauptet, sondern durch eine dem § 7 Abs 2 EO entsprechende Urkunde nachgewiesen werden.«
 
-**Modell:** `zugUmZug8` rechnet beide Sichten: Bei § 350 ohne Nachweis nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`; `zugUmZugBeide8` gibt `offen` (`zugUmZug8_sichten`). Für § 367 setzt dessen Abs 2 die Zug-um-Zug-Leistung der Vorleistung gleich (RS0000269); das rechnen beide Sichten.
+**Modell:** `nachweisErforderlich8` und `zugUmZug8` rechnen beide Sichten: Das Erfordernis des Nachweises ist bei § 350 nach dem Wortlaut `ausgeschlossen` (‚nicht abhängig‘), nach der Rechtsprechung gegeben; die Bewilligung ohne Nachweis ist nach dem Wortlaut ‚nicht geregelt‘ (nicht gehindert), nach der Rechtsprechung `ausgeschlossen`; `zugUmZugBeide8` gibt `offen` (`zugUmZug8_sichten`). Für § 367 setzt dessen Abs 2 die Zug-um-Zug-Leistung der Vorleistung gleich (RS0000269); das rechnen beide Sichten.
 
 ### Bestimmtheit der Gegenleistung
 **Art:** Ergänzung
@@ -247,7 +248,7 @@ Das Modul `Bewilligung7` bildet §§ 7, 8, 8a, 9, 10, 12, 13, 14 und 15 in Defin
 * **Abgleich mit `ZPO.Raeumungsfrist573` (`zeitpunkt7_wie_573`):** Für alle Fristenden und Tage schließt § 7 Abs 2 Satz 1 genau dort aus, wo § 573 Abs 3 ZPO ausschließt, und ist genau dort `offen`; wo § 573 die Bewilligung gibt, sagt § 7 nichts.
 * **Abgleich mit `UGB.Zahlungsverzug` (`zinsen8a_wie_456UGB`):** Ein Titel über Verzugszinsen von 9,2 Prozentpunkten über dem Basiszinssatz fällt für alle Basiszinssätze unter § 8a und ergibt denselben Zinssatz wie § 456 UGB.
 * **Lesarten eines Zinstitels (`zinsen8a_lesarten`, RS0130051):** ‚8 % über dem Basiszinssatz‘ bei 3 %: 11 % (Prozentpunkte, § 8a) oder 3,24 % (erhöhter Basiszinssatz, § 8a sagt nichts).
-* **Wertsicherung (`anspruch8_schwelle`, `abs3_ohne_beweis8`):** Erst eine Änderung über 10 % der bisher maßgebenden Indexzahl zählt; schleichende Änderungen sammeln sich bis zur Schwelle. Gilt nach Abs 3 der Verbraucherpreisindex, entfällt für alle Wertungen der Urkundenbeweis nach Abs 2.
+* **Wertsicherung (`anspruch8_schwelle`, `abs3_mit_abs2_8`):** Erst eine Änderung über 10 % der bisher maßgebenden Indexzahl zählt; schleichende Änderungen sammeln sich bis zur Schwelle. Ist nichts Näheres bestimmt, gilt nach Abs 3 der Verbraucherpreisindex (`schluessel8`), und für alle vereinbarten Schlüssel und Wertungen entfällt der Urkundenbeweis nach Abs 2.
 * **Übernahme aus `ZPO.Urteilsinhalt404`:** `abfindung12` verwendet `exekutionAufAbfindungsleistung` (RS0001415, § 410 ZPO) unmittelbar.
 * **Hemmende Rechtsmittel (`teilexekution13_beispiele`):** Berufung und ordentliche Revision hemmen, die außerordentliche Revision und der gewöhnliche Rekurs nicht; nur im ersten Fall greift § 13.
 
@@ -256,7 +257,8 @@ Das Modul `Bewilligung7` bildet §§ 7, 8, 8a, 9, 10, 12, 13, 14 und 15 in Defin
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘, ‚nicht … vor‘, ‚muss … bewiesen werden‘, ‚muss … vorausgehen‘ = notwendige Bedingung (unerfüllt `ausgeschlossen`, erfüllt ‚nicht geregelt‘); ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss).
 * Tage als `KalenderTag`. Eine Frist von n Tagen ab einem Anfangspunkt endet n Tage danach (der Anfangstag zählt nicht, wie § 125 ZPO); die Leistungsfrist eines Urteils rechnet § 409 ZPO mit beiden Lesarten. Eine Bewilligung vor Beginn der Frist ist zu früh (kein `none`).
 * ‚solange‘ (§ 12 Abs 2) ist die Grenze des Wahlrechts (danach `ausgeschlossen`); ‚sobald‘ (§ 13) nennt den frühesten Zeitpunkt (vorher `ausgeschlossen`), wie in `ZPO.Raeumungsfrist573.exekutionBewilligbar573`.
-* § 367 Abs 2 gilt in beiden Sichten von `zugUmZug8` als Sondernorm zu § 8 Abs 1 (RS0000269).
+* § 367 Abs 2 gilt in beiden Sichten von `nachweisErforderlich8` als Sondernorm zu § 8 Abs 1 (RS0000269).
+* Die Leistungsfrist eines Urteils nach § 409 ZPO hat einen feststehenden Anfangspunkt (Wirksamkeit oder Rechtskraft, vom Titelgericht bestätigt); § 7 Abs 2 Satz 2 verlangt dafür keinen Urkundenbeweis (`ohneKalender7`, `urkundenbeweis7_beispiele`).
 * Ein Urteil nach § 10 ist eine öffentliche Urkunde und erbringt den Beweis nach § 7 Abs 2 oder § 9 (nicht eigens gerechnet).
 * Bei § 9 ist vorausgesetzt, dass die Nachfolge nach Streitanhängigkeit eintrat (RS0000291); ihr Zeitpunkt ist keine Eingabe. § 8 Abs 2 betrifft nur Aufwertungen (RS0129773).
 * Beträge in Cent, Indexzahlen in Zehnteln, Zinsen in Basispunkten; Ergebnisse abgerundet.
@@ -274,9 +276,13 @@ Endlauf mit `-j 1`: 169 Mutanten, 136 gültig, 125 getötet, 11 überlebt, 33 un
 
 Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`fristAbgelaufen7`, `zeitpunkt7`, `verbindung7`, `erlag8`, `zinsen8a`, `nachweisBasiszinssatz8a`, `klage10`, `wahlrecht12`) und für `bewilligung7` (Kopien unter `~/scratch/eo/tmp-Bewilligung7/`): 20 Mutanten, alle getötet, unter anderem `fristAbgelaufen7` ohne Verneinung (`zeitpunkt7_feiertag`, `zeitpunkt7_wie_573`), `zeitpunkt7` mit `folgeWenn` oder `ausschlussWenn`, vertauschte Ausgänge in `verbindung7`, `zinsen8a`, `nachweisBasiszinssatz8a`, `klage10` und `wahlrecht12`, `erlag8` mit `notwendigeBedingung`, `bewilligung7` ohne `bestimmt7` oder ohne `urkundenbeweis7`.
 
+Nachlauf nach dem Review (`-j 1 --def nachweisErforderlich8 --def zugUmZug8 --def schluessel8 --def abs4Titel7 --def stelle7 --def ohneKalender7`): 13 Mutanten, 12 gültig, 10 getötet, 2 überlebt, 1 ungültig. `zugUmZug8` mit vertauschten Argumenten von `kombiniere` ist gleichwertig (symmetrisch); `schluessel8` mit dem gesetzlichen Schlüssel statt dem Verbraucherpreisindex ist danach durch `wertsicherung8_beispiele` getötet. Handmutanten (Kopien unter `~/scratch/eo/fix1/hand/`), alle getötet: `nachweisErforderlich8` bei § 350 nach der Rechtsprechung und bei § 367 auf `ausgeschlossen` (`zugUmZug8_sichten`), `abs4Titel7` ohne Rückstandsausweis oder ohne Zahlungsauftrag über Abgaben (`stelle7_sichten`), `ohneKalender7` mit der Frist nach § 409 ZPO (`urkundenbeweis7_beispiele`).
+
 ## Nicht modelliert
 
 * @nicht-modelliert p7/abs5/satz2: Anmerkung des RIS zum aufgehobenen Abs 6 (BGBl. I Nr. 86/2021); kein Normtext.
+
+Als Eingabe statt gerechnet: die Exekutionsart nach §§ 350 und 367 (`Exekutionsart8`; diese Paragraphen sind noch nicht modelliert, Paket 19) und ob ein Beweis nach § 10 urkundlich erbracht werden kann (`urteil10`). § 7 Abs 4 rechnet den Titel nach § 1 Z 13 über `Exekutionstitel1.Akt1` (`abs4Titel7`).
 
 Nicht abgebildet sind die Verfahren über die Aufhebung der Bestätigung (Zwischenstreit, Bewertung), die Einstellung wegen Überdeckung (§ 41 Abs 2) über die Beschränkung nach § 14 hinaus, die Kosten verbindbarer Anträge und die übrigen als ‚nicht modelliert‘ eingeordneten Rechtssätze.
 
@@ -356,24 +362,24 @@ inductive Termin7 where
   | faelligAm (tag : KalenderTag)
   /-- Ende der Leistungsfrist durch Angabe eines Kalendertags. -/
   | fristEndetAm (tag : KalenderTag)
-  /-- Leistungsfrist von tage Tagen ab einem kalendermäßig feststehenden Anfangspunkt. -/
+  /-- Leistungsfrist von `tage` Tagen ab einem kalendermäßig feststehenden Anfangspunkt. -/
   | fristAb (anfang : KalenderTag) (tage : Nat)
   /-- Leistungsfrist eines Urteils nach § 409 ZPO (Tage ab Wirksamkeit oder Rechtskraft, `ZPO.Urteilsinhalt404`). -/
   | frist409 (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : KalenderTag) (tage : Nat)
-  /-- Weder Kalendertag noch kalendermäßig feststehender Anfangspunkt: die Frist von tage Tagen läuft ab dem Eintritt einer Tatsache am Tag eintritt. -/
+  /-- Weder Kalendertag noch kalendermäßig feststehender Anfangspunkt: die Frist von `tage` Tagen läuft ab dem Tag `eintritt` der Tatsache. -/
   | nachTatsache (eintritt : KalenderTag) (tage : Nat)
   deriving DecidableEq
 
-/-- Ist die Fälligkeit am Tag tag eingetreten? Vor dem frühesten Fälligkeitstag `nein`, nach dem spätesten `ja`, am Fälligkeitstag selbst `offen` (Wortlautfrage).
+/-- Ist die Fälligkeit am Tag `tag` eingetreten? Vor dem frühesten Fälligkeitstag `nein`, nach dem spätesten `ja`, am Fälligkeitstag selbst `offen` (Wortlautfrage).
     * Keine Stelle des Gesetzes; Baustein zu § 7 Abs 2 Satz 1. -/
 def faelligkeitEingetreten7 (e : Ende) (tag : Tag) : Wertung :=
   if tag < e.frueh then .nein else if e.spaet < tag then .ja else .offen
 
-/-- Ist die Frist am Tag tag abgelaufen? Am letzten Tag der Frist noch nicht.
+/-- Ist die Frist am Tag `tag` abgelaufen? Am letzten Tag der Frist noch nicht.
     * Keine Stelle des Gesetzes; Baustein zu § 7 Abs 2 Satz 1. -/
 def fristAbgelaufen7 (e : Ende) (tag : Tag) : Wertung := Wertung.nicht (e.rechtzeitig tag)
 
-/-- **§ 7 Abs 2 Satz 1 (Zeitpunkt):** Sind Fälligkeit und Ablauf der Leistungsfrist am Tag tag eingetreten? Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht: Fälligkeitstag im offenen Rahmen zwischen keiner Verschiebung und § 903 ABGB, Ende der Leistungsfrist zwischen keiner Verschiebung und § 126 ZPO; die Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen`. Rechtskraft vor der Wirksamkeit (unmöglich): `none`.
+/-- **§ 7 Abs 2 Satz 1 (Zeitpunkt):** Sind Fälligkeit und Ablauf der Leistungsfrist am Tag `tag` eingetreten? Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht: Fälligkeitstag im offenen Rahmen zwischen keiner Verschiebung und § 903 ABGB, Ende der Leistungsfrist zwischen keiner Verschiebung und § 126 ZPO; die Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen`. Rechtskraft vor der Wirksamkeit (unmöglich): `none`.
     * @key p7/abs2/satz1 -/
 def eingetreten7 (k : Fristkalender) (t : Termin7) (tag : KalenderTag) : Option Wertung :=
   match t with
@@ -391,13 +397,13 @@ def eingetreten7 (k : Fristkalender) (t : Termin7) (tag : KalenderTag) : Option 
 def zeitpunkt7 (k : Fristkalender) (t : Termin7) (tag : KalenderTag) : Option Ausgang :=
   (eingetreten7 k t tag).map notwendigeBedingung
 
-/-- Muss der Eintritt von Tatsachen urkundlich bewiesen werden? Bei einem Termin ohne Kalendertag und ohne kalendermäßig feststehenden Anfangspunkt.
+/-- Muss der Eintritt von Tatsachen urkundlich bewiesen werden? Bei einem Termin ohne Kalendertag und ohne kalendermäßig feststehenden Anfangspunkt (`Termin7.nachTatsache`). Die Leistungsfrist eines Urteils nach § 409 ZPO (`Termin7.frist409`) zählt nicht dazu (Annahme): Ihr Anfangspunkt, die Wirksamkeit oder Rechtskraft des Urteils, steht nach § 409 ZPO fest und wird vom Titelgericht mit der Bestätigung der Vollstreckbarkeit bestätigt; eine vom Berechtigten zu beweisende Tatsache ist er nicht.
     * Keine Stelle des Gesetzes; Baustein zu § 7 Abs 2 Satz 2. -/
 def ohneKalender7 : Termin7 → Bool
   | .nachTatsache _ _ => true
   | _ => false
 
-/-- **§ 7 Abs 2 Satz 2:** Ist der Termin weder durch einen Kalendertag noch durch einen kalendermäßig feststehenden Anfangspunkt bestimmt, oder hängt die Vollstreckbarkeit vom Eintritt einer vom Berechtigten zu beweisenden Tatsache ab (etwa einer Vorleistung), so muss der Eintritt durch öffentliche oder öffentlich beglaubigte Urkunden bewiesen werden: notwendige Bedingung (urkunde); sonst ‚nicht geregelt‘.
+/-- **§ 7 Abs 2 Satz 2:** Ist der Termin weder durch einen Kalendertag noch durch einen kalendermäßig feststehenden Anfangspunkt bestimmt, oder hängt die Vollstreckbarkeit vom Eintritt einer vom Berechtigten zu beweisenden Tatsache ab (etwa einer Vorleistung), so muss der Eintritt durch öffentliche oder öffentlich beglaubigte Urkunden bewiesen werden: notwendige Bedingung (`urkunde`); sonst ‚nicht geregelt‘.
     * @key p7/abs2/satz2 -/
 def urkundenbeweis7 (t : Termin7) (vollstreckbarkeitVonTatsache : Bool) (urkunde : Wertung) : Ausgang :=
   if ohneKalender7 t || vollstreckbarkeitVonTatsache then notwendigeBedingung urkunde else .nichtGeregelt
@@ -431,13 +437,20 @@ def zustellung7 (beteiligter : Bool) : Ausgang := if beteiligter then .besteht e
 
 /-- Der Exekutionstitel (§ 7 Abs 4). -/
 inductive Titelart7 where
-  /-- Ein Titel nach § 1 Z 13 (Zahlungsaufträge und Rückstandsausweise über Abgaben und Beiträge). -/
-  | p1z13
+  /-- Ein Titel nach § 1 EO, als Akt nach `Exekutionstitel1.Akt1`. -/
+  | nach1 (a : Exekutionstitel1.Akt1)
   /-- Ein Titel nach § 3 Abs 2 VVG. -/
   | vvg3abs2
-  /-- Jeder andere Titel. -/
+  /-- Ein anderer Titel (nach anderen Gesetzen). -/
   | andere
-  deriving DecidableEq, Repr
+
+/-- **§ 7 Abs 4 (Verweis auf § 1 Z 13):** Ist der Titel einer der in § 1 Z 13 oder in § 3 Abs 2 VVG angeführten? Für § 1 Z 13 gerechnet über die Konstruktoren von `Exekutionstitel1.Akt1`: Zahlungsaufträge über Abgaben und Rückstandsausweise.
+    * @key p7/abs4 -/
+def abs4Titel7 : Titelart7 → Bool
+  | .nach1 (.zahlungsauftragAbgaben _) => true
+  | .nach1 (.rueckstandsausweis _ _) => true
+  | .vvg3abs2 => true
+  | _ => false
 
 /-- Eine Stelle, bei der ein Antrag angebracht wird. -/
 inductive Stelle7 where
@@ -445,17 +458,15 @@ inductive Stelle7 where
   | behoerde (nummer : Nat)
   deriving DecidableEq, Repr
 
-/-- **§ 7 Abs 3 und 4 (je Sicht):** Ist die Stelle bei für die Aufhebung der Bestätigung zuständig? Bei Titeln nach § 1 Z 13 oder § 3 Abs 2 VVG sind Anträge bei der Stelle anzubringen, von der der Titel ausgegangen ist (Abs 4, `besteht`); sonst hebt das Gericht auf, das die Bestätigung erteilt hat (Abs 3, `besteht`). Ein anderes Gericht nennt der **Wortlaut** nicht (‚nicht geregelt‘); nach der **Rechtsprechung** ist das Verfahren ‚nur dem Titelgerichte‘ zustehend (OGH RS0001596): `ausgeschlossen`.
+/-- **§ 7 Abs 3 und 4 (je Sicht):** Ist die Stelle `bei` für die Aufhebung der Bestätigung zuständig? Bei Titeln nach § 1 Z 13 oder § 3 Abs 2 VVG (`abs4Titel7`) sind Anträge bei der Stelle anzubringen, von der der Titel ausgegangen ist (Abs 4, `besteht`); sonst hebt das Gericht auf, das die Bestätigung erteilt hat (Abs 3, `besteht`). Ein anderes Gericht nennt der **Wortlaut** nicht (‚nicht geregelt‘); nach der **Rechtsprechung** ist das Verfahren ‚nur dem Titelgerichte‘ zustehend (OGH RS0001596): `ausgeschlossen`.
     * @key p7/abs3/satz1
     * @key p7/abs4 -/
 def stelle7 (s : Sicht7) (titel : Titelart7) (erteilendesGericht : Nat) (ausgangsstelle bei : Stelle7) : Ausgang :=
-  match titel with
-  | .andere =>
-    if bei = .gericht erteilendesGericht then .besteht
-    else match s with
-      | .wortlaut => .nichtGeregelt
-      | .rechtsprechung => .ausgeschlossen
-  | _ => if bei = ausgangsstelle then .besteht else .nichtGeregelt
+  if abs4Titel7 titel then (if bei = ausgangsstelle then .besteht else .nichtGeregelt)
+  else if bei = .gericht erteilendesGericht then .besteht
+  else match s with
+    | .wortlaut => .nichtGeregelt
+    | .rechtsprechung => .ausgeschlossen
 
 /-- Ein Antrag, der mit dem Antrag auf Aufhebung verbunden wird (§ 7 Abs 5). -/
 inductive Verbundantrag7 where
@@ -491,14 +502,21 @@ inductive Exekutionsart8 where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 8 Abs 1 Satz 1 (je Sicht):** Die Bewilligung wegen eines Zug-um-Zug-Anspruchs hängt nicht vom Nachweis ab, dass die Gegenleistung bewirkt oder sichergestellt ist. Nach dem **Wortlaut** ‚nicht geregelt‘ (keine Bedingung), außer bei § 367, dessen Abs 2 die Zug-um-Zug-Leistung der Vorleistung gleichsetzt (OGH RS0000269; Nachweis notwendig). Nach der **Rechtsprechung** auch bei § 350 vor dem urkundlichen Nachweis der Gegenleistung `ausgeschlossen` (OGH RS0000267), und stets muss die Gegenleistung im Titel bestimmt bezeichnet sein (OGH RS0002046, RS0002042).
+/-- **§ 8 Abs 1 Satz 1 (Erfordernis des Nachweises, je Sicht):** Ist die Bewilligung vom Nachweis abhängig, dass die Gegenleistung bewirkt oder sichergestellt ist? Der Satz verneint das ausdrücklich (‚ist … nicht abhängig‘): das Erfordernis ist `ausgeschlossen`, wie in `nachweisBasiszinssatz8a` (‚bedarf es nicht‘). Ausnahme in beiden Sichten: § 367 Abs 2 setzt die Zug-um-Zug-Leistung der Vorleistung gleich (OGH RS0000269), der Nachweis ist erforderlich (`besteht`). Nach der **Rechtsprechung** ist er auch bei § 350 erforderlich (OGH RS0000267: `besteht`).
+    * @key p8/abs1/satz1 -/
+def nachweisErforderlich8 (s : Sicht7) (art : Exekutionsart8) : Ausgang :=
+  match art, s with
+  | .willenserklaerung367, _ => .besteht
+  | .buecherlich350, .rechtsprechung => .besteht
+  | _, _ => .ausgeschlossen
+
+/-- **§ 8 Abs 1 Satz 1 (Bewilligung, je Sicht):** Ist der Nachweis der Gegenleistung erforderlich (`nachweisErforderlich8`), ist er notwendige Bedingung der Bewilligung (ohne ihn `ausgeschlossen`); ist das Erfordernis `ausgeschlossen`, hindert sein Fehlen die Bewilligung nicht (‚nicht geregelt‘). Nach der **Rechtsprechung** muss die Gegenleistung außerdem im Titel bestimmt bezeichnet sein (OGH RS0002046, RS0002042; notwendige Bedingung).
     * @key p8/abs1/satz1 -/
 def zugUmZug8 (s : Sicht7) (art : Exekutionsart8) (gegenleistungBestimmt nachweis : Wertung) : Ausgang :=
+  let n : Ausgang := if nachweisErforderlich8 s art = .besteht then notwendigeBedingung nachweis else .nichtGeregelt
   match s with
-  | .wortlaut => if art = .willenserklaerung367 then notwendigeBedingung nachweis else .nichtGeregelt
-  | .rechtsprechung =>
-    kombiniere (notwendigeBedingung gegenleistungBestimmt)
-      (if art = .andere then .nichtGeregelt else notwendigeBedingung nachweis)
+  | .wortlaut => n
+  | .rechtsprechung => kombiniere (notwendigeBedingung gegenleistungBestimmt) n
 
 /-- **§ 8 Abs 1 Satz 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p8/abs1/satz1 -/
@@ -533,6 +551,11 @@ def wertsicherung8 (veraenderlicheGroessen : Nat) (schluessel : Schluessel8) (ur
   if veraenderlicheGroessen = 0 then none
   else if 1 < veraenderlicheGroessen then some .nichtGeregelt
   else some (if schluessel = .anderer then folgeWenn urkunde else .besteht)
+
+/-- **§ 8 Abs 3 Satz 1 (Schlüssel):** Ist nach dem Titel ein Anspruch wertgesichert zu zahlen, ohne dass Näheres bestimmt ist (`naeheresBestimmt` falsch), gilt als Aufwertungsschlüssel der Verbraucherpreisindex; sonst der im Titel bestimmte Schlüssel (`vereinbart`).
+    * @key p8/abs3/satz1 -/
+def schluessel8 (naeheresBestimmt : Bool) (vereinbart : Schluessel8) : Schluessel8 :=
+  if naeheresBestimmt then vereinbart else .verbraucherpreisindex
 
 /-- Abstand zweier Indexzahlen.
     * Keine Stelle des Gesetzes; Baustein zu § 8 Abs 3. -/
@@ -577,7 +600,7 @@ def nachweisBasiszinssatz8a (z : Zinsangabe8a) : Ausgang :=
   | .prozentpunkteUeberBasis _ => .ausgeschlossen
   | _ => .nichtGeregelt
 
-/-- Der Zinssatz in Basispunkten beim Basiszinssatz basisBp (abgerundet).
+/-- Der Zinssatz in Basispunkten beim Basiszinssatz `basisBp` (abgerundet).
     * @key p8a/t1/satz1 -/
 def zinssatz8a (z : Zinsangabe8a) (basisBp : Int) : Int :=
   match z with
@@ -585,7 +608,7 @@ def zinssatz8a (z : Zinsangabe8a) (basisBp : Int) : Int :=
   | .prozentpunkteUeberBasis bp => basisBp + bp
   | .erhoehterBasis h => basisBp * (10000 + h) / 10000
 
-/-- Lesarten eines Titels über Zinsen von ‚x % über dem Basiszinssatz‘. -/
+/-- Lesarten eines Titels über Zinsen von ‚x % über dem Basiszinssatz‘ (x wie `auslegung8a`). -/
 inductive Lesart8a where
   /-- x Prozentpunkte über dem Basiszinssatz. -/
   | prozentpunkte
@@ -593,7 +616,7 @@ inductive Lesart8a where
   | erhoehterBasiszinssatz
   deriving DecidableEq, Repr
 
-/-- Die Zinsangabe nach der Lesart (x in Hundertstel Prozent).
+/-- Die Zinsangabe nach der Lesart (`x` in Hundertstel Prozent).
     * @key p8a/t1/satz1 -/
 def auslegung8a (l : Lesart8a) (x : Nat) : Zinsangabe8a :=
   match l with
@@ -652,7 +675,7 @@ def klage10 (s : Sicht7) (b : Beweis10) : Ausgang :=
   | .nein => .ausgeschlossen
   | .offen => .offen
 
-/-- **§ 10 (Bewilligung, je Sicht):** Kann der Beweis nicht urkundlich erbracht werden und erfasst § 10 ihn, muss der Bewilligung oder Fortführung die Erwirkung eines Urteils vorausgehen: notwendige Bedingung (urteilErwirkt). Ist der Beweis urkundlich erbringbar, sagt § 10 nichts.
+/-- **§ 10 (Bewilligung, je Sicht):** Kann der Beweis nicht urkundlich erbracht werden und erfasst § 10 ihn, muss der Bewilligung oder Fortführung die Erwirkung eines Urteils vorausgehen: notwendige Bedingung (`urteilErwirkt`). Ist der Beweis urkundlich erbringbar, sagt § 10 nichts.
     * @key p10/t1 -/
 def urteil10 (s : Sicht7) (b : Beweis10) (urkundlichErbringbar urteilErwirkt : Wertung) : Ausgang :=
   match Wertung.und (erfasst10 s b) (Wertung.nicht urkundlichErbringbar) with
@@ -662,7 +685,7 @@ def urteil10 (s : Sicht7) (b : Beweis10) (urkundlichErbringbar urteilErwirkt : W
 
 /-! ## Wahlschuld (§ 12) -/
 
-/-- **§ 12 Abs 1 (je Sicht):** Steht dem Verpflichteten die Wahl zwischen anzahlLeistungen Leistungen zu, kann der Gläubiger nach fruchtlosem Ablauf der Leistungsfrist (`eingetreten7`, ohne Leistung) die Exekution zur Bewirkung einer dieser Leistungen beantragen (`besteht`). Die gewünschte Leistung ist im Antrag anzugeben (Satz 2, Ordnungsvorschrift: gewuenscht 0 heißt keine angegeben, ‚nicht geregelt‘). Mehrere gewünschte Leistungen: nach dem **Wortlaut** ‚nicht geregelt‘, nach der **Rechtsprechung** ‚nur zur Bewirkung einer‘ (OGH RS0001489): `ausgeschlossen`. Unmöglich (weniger als zwei Leistungen, mehr gewünscht als geschuldet, `none` aus `eingetreten7`): `none`.
+/-- **§ 12 Abs 1 (je Sicht):** Steht dem Verpflichteten die Wahl zwischen `anzahlLeistungen` Leistungen zu, kann der Gläubiger nach fruchtlosem Ablauf der Leistungsfrist (`eingetreten7`, ohne Leistung) die Exekution zur Bewirkung einer dieser Leistungen beantragen (`besteht`). Die gewünschte Leistung ist im Antrag anzugeben (Satz 2, Ordnungsvorschrift: `gewuenscht` 0 heißt keine angegeben, ‚nicht geregelt‘). Mehrere gewünschte Leistungen: nach dem **Wortlaut** ‚nicht geregelt‘, nach der **Rechtsprechung** ‚nur zur Bewirkung einer‘ (OGH RS0001489): `ausgeschlossen`. Unmöglich (weniger als zwei Leistungen, mehr gewünscht als geschuldet, `none` aus `eingetreten7`): `none`.
     * @key p12/abs1/satz1
     * @key p12/abs1/satz2 -/
 def wahlschuld12 (s : Sicht7) (k : Fristkalender) (t : Termin7) (tag : KalenderTag) (geleistet : Wertung)
@@ -726,7 +749,7 @@ inductive Teil13 where
   | kosten
   deriving DecidableEq, Repr
 
-/-- **§ 13 (je Sicht):** Sind in einer Entscheidung mehrere Ansprüche zuerkannt und wurde nur gegen einzelne ein die Exekution hemmendes Rechtsmittel erhoben, kann für die übrigen, unabhängigen Ansprüche die Exekution bewilligt werden (`besteht`), sobald die Entscheidung über sie rechtskräftig ist (vorher `ausgeschlossen`, Annahme wie `ZPO.Raeumungsfrist573.exekutionBewilligbar573`: ‚sobald‘ nennt den frühesten Zeitpunkt). Hemmt das Rechtsmittel nicht, sagt § 13 nichts. Nach der **Rechtsprechung** nie für die Kostenentscheidung (OGH RS0000541: `ausgeschlossen`); nach dem Wortlaut entscheidet die Eingabe unabhaengig. Unmöglich (keiner oder alle angefochten, damit auch weniger als zwei Ansprüche): `none`.
+/-- **§ 13 (je Sicht):** Sind in einer Entscheidung mehrere Ansprüche zuerkannt und wurde nur gegen einzelne ein die Exekution hemmendes Rechtsmittel erhoben, kann für die übrigen, unabhängigen Ansprüche die Exekution bewilligt werden (`besteht`), sobald die Entscheidung über sie rechtskräftig ist (vorher `ausgeschlossen`, Annahme wie `ZPO.Raeumungsfrist573.exekutionBewilligbar573`: ‚sobald‘ nennt den frühesten Zeitpunkt). Hemmt das Rechtsmittel nicht, sagt § 13 nichts. Nach der **Rechtsprechung** nie für die Kostenentscheidung (OGH RS0000541: `ausgeschlossen`); nach dem Wortlaut entscheidet die Eingabe `unabhaengig`. Unmöglich (keiner oder alle angefochten, damit auch weniger als zwei Ansprüche): `none`.
     * @key p13/t1 -/
 def teilexekution13 (s : Sicht7) (rm : Rechtsmittel13) (ansprueche angefochten : Nat) (teil : Teil13)
     (unabhaengig rechtskraeftig : Wertung) : Option Ausgang :=
@@ -855,12 +878,14 @@ theorem zeitpunkt7_wie_573 (e : Ende) (tag : Tag) :
   cases h : e.rechtzeitig tag <;>
     simp [fristAbgelaufen7, ZPO.Raeumungsfrist573.exekutionBewilligbar573, h, notwendigeBedingung, Wertung.nicht]
 
-/-- **§ 7 Abs 2 Satz 2:** Frist ab einer Tatsache oder Vollstreckbarkeit abhängig von einer Vorleistung: ohne Urkunde `ausgeschlossen`; mit Urkunde ‚nicht geregelt‘; bei kalendermäßig bestimmtem Termin ohne Bedingung keine Urkunde nötig. Zusammen: Frist ab der Übergabe am 24. 11. 2026, 14 Tage, Bewilligung am 10. 12. mit Urkunde ‚nicht geregelt‘, ohne `ausgeschlossen`; am letzten Tag der Frist (8. 12.) `ausgeschlossen`. Im Fall des § 308a Abs 5 ergänzt die Entscheidung nach § 292g den Titel; bei einer Vorleistung ohne Urkunde `ausgeschlossen`. -/
+/-- **§ 7 Abs 2 Satz 2:** Frist ab einer Tatsache oder Vollstreckbarkeit abhängig von einer Vorleistung: ohne Urkunde `ausgeschlossen`; mit Urkunde ‚nicht geregelt‘; bei kalendermäßig bestimmtem Termin oder einer Leistungsfrist nach § 409 ZPO ohne Bedingung keine Urkunde nötig. Zusammen: Frist ab der Übergabe am 24. 11. 2026, 14 Tage, Bewilligung am 10. 12. mit Urkunde ‚nicht geregelt‘, ohne `ausgeschlossen`; am letzten Tag der Frist (8. 12.) `ausgeschlossen`. Im Fall des § 308a Abs 5 ergänzt die Entscheidung nach § 292g den Titel; bei einer Vorleistung ohne Urkunde `ausgeschlossen`. -/
 theorem urkundenbeweis7_beispiele :
     urkundenbeweis7 (.nachTatsache (kt 2026 11 24) 14) false .nein = .ausgeschlossen ∧
     urkundenbeweis7 (.nachTatsache (kt 2026 11 24) 14) false .ja = .nichtGeregelt ∧
     urkundenbeweis7 (.fristEndetAm (kt 2026 12 8)) true .nein = .ausgeschlossen ∧
     urkundenbeweis7 (.fristEndetAm (kt 2026 12 8)) false .nein = .nichtGeregelt ∧
+    urkundenbeweis7 (.frist409 true (kt 2026 11 24) (kt 2026 11 24) 14) false .nein = .nichtGeregelt ∧
+    urkundenbeweis7 (.frist409 true (kt 2026 11 24) (kt 2026 11 24) 14) true .nein = .ausgeschlossen ∧
     bewilligung7 false ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩ kalender2026
       (.nachTatsache (kt 2026 11 24) 14) false .ja (kt 2026 12 10) = some .nichtGeregelt ∧
     bewilligung7 false ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩ kalender2026
@@ -884,17 +909,24 @@ theorem aufhebung7_beispiele :
     weiterleitung7 .einstellung39Z9 3 5 = .besteht ∧ weiterleitung7 .einstellung39Z9 5 5 = .nichtGeregelt ∧
     weiterleitung7 .anderer 3 5 = .nichtGeregelt := by decide
 
-/-- **Spannung (§ 7 Abs 3 und 4, OGH RS0001596):** Bestätigung vom Gericht 3 erteilt: dort `besteht`; beim Gericht 5 nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`. Rückstandsausweis (§ 1 Z 13) von der Behörde 7: Antrag bei ihr. -/
+/-- **Spannung (§ 7 Abs 3 und 4, OGH RS0001596):** Bestätigung vom Gericht 3 erteilt: dort `besteht`; beim Gericht 5 nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`. Rückstandsausweis oder Zahlungsauftrag über Abgaben (§ 1 Z 13, `Exekutionstitel1.Akt1`) von der Behörde 7: Antrag bei ihr, nicht beim Gericht; ein Zahlungsbefehl (§ 1 Z 3) wie jeder andere Titel beim Gericht, das die Bestätigung erteilt hat. -/
 theorem stelle7_sichten :
     stelle7 .wortlaut .andere 3 (.behoerde 7) (.gericht 3) = .besteht ∧
     stelle7 .rechtsprechung .andere 3 (.behoerde 7) (.gericht 3) = .besteht ∧
     stelle7 .wortlaut .andere 3 (.behoerde 7) (.gericht 5) = .nichtGeregelt ∧
     stelle7 .rechtsprechung .andere 3 (.behoerde 7) (.gericht 5) = .ausgeschlossen ∧
-    stelle7 .rechtsprechung .p1z13 3 (.behoerde 7) (.behoerde 7) = .besteht ∧
-    stelle7 .rechtsprechung .vvg3abs2 3 (.behoerde 7) (.gericht 3) = .nichtGeregelt := by decide
+    stelle7 .rechtsprechung (.nach1 (.rueckstandsausweis .ja .ja)) 3 (.behoerde 7) (.behoerde 7) = .besteht ∧
+    stelle7 .rechtsprechung (.nach1 (.zahlungsauftragAbgaben .ja)) 3 (.behoerde 7) (.gericht 3) = .nichtGeregelt ∧
+    stelle7 .rechtsprechung .vvg3abs2 3 (.behoerde 7) (.gericht 3) = .nichtGeregelt ∧
+    stelle7 .rechtsprechung (.nach1 (.zahlungsbefehl .ja)) 3 (.behoerde 7) (.gericht 3) = .besteht ∧
+    stelle7 .rechtsprechung (.nach1 (.zahlungsbefehl .ja)) 3 (.behoerde 7) (.gericht 5) = .ausgeschlossen := by decide
 
-/-- **Spannung (§ 8 Abs 1, OGH RS0000267 und RS0002046):** Exekution nach § 350 ohne Nachweis der Gegenleistung: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`, zusammen `offen`; bei § 367 in beiden Sichten `ausgeschlossen`; bei anderen Exekutionen nur die Bestimmtheit der Gegenleistung. -/
+/-- **Spannung (§ 8 Abs 1, OGH RS0000267 und RS0002046):** Das Erfordernis des Nachweises ist nach dem Wortlaut außer bei § 367 `ausgeschlossen`, nach der Rechtsprechung bei § 350 und § 367 gegeben; bei anderen Exekutionen in beiden Sichten `ausgeschlossen`. Exekution nach § 350 ohne Nachweis der Gegenleistung: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung `ausgeschlossen`, zusammen `offen`; bei § 367 in beiden Sichten `ausgeschlossen`; bei anderen Exekutionen nur die Bestimmtheit der Gegenleistung. -/
 theorem zugUmZug8_sichten :
+    nachweisErforderlich8 .wortlaut .buecherlich350 = .ausgeschlossen ∧
+    nachweisErforderlich8 .rechtsprechung .buecherlich350 = .besteht ∧
+    nachweisErforderlich8 .wortlaut .willenserklaerung367 = .besteht ∧
+    nachweisErforderlich8 .rechtsprechung .andere = .ausgeschlossen ∧
     zugUmZug8 .wortlaut .buecherlich350 .ja .nein = .nichtGeregelt ∧
     zugUmZug8 .rechtsprechung .buecherlich350 .ja .nein = .ausgeschlossen ∧
     zugUmZugBeide8 .buecherlich350 .ja .nein = .offen ∧
@@ -906,7 +938,7 @@ theorem zugUmZug8_sichten :
     erlag8 .ja = .besteht ∧ erlag8 .nein = .nichtGeregelt ∧
     exekutionWegenGegenleistung8 true = .ausgeschlossen ∧ exekutionWegenGegenleistung8 false = .nichtGeregelt := by decide
 
-/-- **§ 8 Abs 2:** Eine veränderliche Größe: Verbraucherpreisindex oder gesetzlicher Schlüssel ohne Urkunde `besteht`, anderer Schlüssel nur mit Urkunde; zwei Größen: ‚nicht geregelt‘; keine: `none`. -/
+/-- **§ 8 Abs 2:** Eine veränderliche Größe: Verbraucherpreisindex oder gesetzlicher Schlüssel ohne Urkunde `besteht`, anderer Schlüssel nur mit Urkunde; zwei Größen: ‚nicht geregelt‘; keine: `none`. Ohne nähere Bestimmung gilt nach Abs 3 der Verbraucherpreisindex (`schluessel8`), sonst der vereinbarte Schlüssel. -/
 theorem wertsicherung8_beispiele :
     wertsicherung8 1 .verbraucherpreisindex .nein = some .besteht ∧
     wertsicherung8 1 .gesetzlich .nein = some .besteht ∧
@@ -914,7 +946,8 @@ theorem wertsicherung8_beispiele :
     wertsicherung8 1 .anderer .nein = some .nichtGeregelt ∧
     wertsicherung8 1 .anderer .offen = some .offen ∧
     wertsicherung8 2 .verbraucherpreisindex .ja = some .nichtGeregelt ∧
-    wertsicherung8 0 .verbraucherpreisindex .ja = none := by decide
+    wertsicherung8 0 .verbraucherpreisindex .ja = none ∧
+    schluessel8 false .anderer = .verbraucherpreisindex ∧ schluessel8 true .anderer = .anderer := by decide
 
 /-- **§ 8 Abs 3, Schwelle von 10 %:** Basis 1000 (Indexzahl in Zehnteln), Anspruch 50 000 Cent. Steigt der Index auf genau 1100 (10 %), bleibt der Anspruch; bei 1101 steigt er auf 55 050 Cent. Schleichend über 1050 und 1100 auf 1101: erst dann. Danach zählt die neue Zahl: 1200 (9 % über 1101) bleibt, 1212 zählt. Rückgang auf 899: 44 950 Cent. Basis 0: `none`. -/
 theorem anspruch8_schwelle :
@@ -924,9 +957,10 @@ theorem anspruch8_schwelle :
     anspruch8 50000 1000 [899] = some 44950 ∧ anspruch8 50000 1000 [900] = some 50000 ∧
     anspruch8 50000 0 [1101] = none := by decide
 
-/-- **Satz (§ 8 Abs 3 mit Abs 2 Z 2 Satz 2, für alle Wertungen):** Gilt nach Abs 3 der Verbraucherpreisindex als Schlüssel, entfällt der Beweis: Die Exekution ist ohne Urkunde zu bewilligen. -/
-theorem abs3_ohne_beweis8 (w : Wertung) : wertsicherung8 1 .verbraucherpreisindex w = some .besteht := by
-  simp [wertsicherung8]
+/-- **Satz (§ 8 Abs 3 Satz 1 mit Abs 2 Z 2 Satz 2, für alle Eingaben):** Ist im Titel zur Wertsicherung nichts Näheres bestimmt, gilt nach Abs 3 der Verbraucherpreisindex als Schlüssel (`schluessel8`); für jeden sonst vereinbarten Schlüssel und jede Wertung der Urkunde ist die Exekution dann nach Abs 2 zu bewilligen, der Beweis entfällt. -/
+theorem abs3_mit_abs2_8 (vereinbart : Schluessel8) (urkunde : Wertung) :
+    wertsicherung8 1 (schluessel8 false vereinbart) urkunde = some .besteht := by
+  simp [schluessel8, wertsicherung8]
 
 /-- **§ 8a mit Lesarten (OGH RS0130051):** ‚8 % über dem Basiszinssatz‘ bei einem Basiszinssatz von 3 %: als Prozentpunkte 11 % (§ 8a: `besteht`, kein Nachweis des Basiszinssatzes), als erhöhter Basiszinssatz 3,24 % (§ 8a sagt nichts). Die Rechtsprechung liest Prozentpunkte. -/
 theorem zinsen8a_lesarten :
