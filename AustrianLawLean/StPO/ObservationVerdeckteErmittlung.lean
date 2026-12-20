@@ -83,9 +83,10 @@ Keine.
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Erforderlich erscheint‘, ‚zulässig, wenn‘ (§ 130 Abs 1, § 131 Abs 1, § 132):** Ohne „nur“: Das Modell rechnet die Voraussetzungen als hinreichend. Sind sie nicht erfüllt, sagt der Text nicht, dass die Maßnahme unzulässig ist (nicht geregelt); bei den Absätzen mit „nur“ (§ 130 Abs 3, § 131 Abs 2 Satz 1, § 136 Abs 4, § 131 Abs 4) ist sie ausgeschlossen.
+* **‚Soweit‘, ‚sofern‘ und ‚solange‘ ohne ‚nur‘ (§ 131 Abs 2 Satz 2, Abs 3 Satz 2, § 133 Abs 2 Satz 2, Abs 4, § 136 Abs 2):** Wo der Text keine Ausschließlichkeit ausdrückt, ist die Bedingung hinreichend: Fehlt sie, sagt der Satz nichts (`nichtGeregelt`), er schließt nichts aus. Das gilt auch für Sollvorschriften ohne Rechtsfolge (‚ist zu führen‘, ‚sind durchzuführen‘): Erfüllung `besteht`, Verstoß ist `nichtGeregelt`. `ausgeschlossen` ergibt sich nur bei ‚nur‘, bei Anordnungsvorbehalten (Anordnung durch die Staatsanwaltschaft nach § 133 Abs 1 Satz 2) und bei ausdrücklichen Verboten.
 * **‚Über einen Zeitraum von mehr als 48 Stunden‘ (§ 130 Abs 3 Z 2):** Das Modell rechnet in vollen Stunden und die Grenze beidseitig (48 Stunden sind nicht mehr als 48, 49 sind mehr).
 * **‚Mehr als einjähriger Freiheitsstrafe‘ (§ 130 Abs 3, § 131 Abs 2, § 136 Abs 3 Z 2):** Das Modell nimmt die Obergrenze der Strafdrohung in Monaten als Eingabe (`Ueberwachung.mehrAlsEinJahr`: mehr als zwölf Monate) und für ‚mehr als zehn Jahren‘ (§ 136 Abs 1 Z 3) mehr als 120 Monate.
-* **‚Darf … bis längstens vierzehn Tagen fortgesetzt werden‘ (§ 133 Abs 1 Satz 3):** Das Modell liest es als Ausnahme von der Anordnungspflicht des Satzes 2 für die Observation, die nur wegen der Dauer von mehr als 48 Stunden der Anordnung bedarf (nicht wegen technischer Mittel oder Auslandsbezugs), und rechnet 14 Tage als 336 Stunden ab Beginn; die Grenze ist beidseitig: 336 Stunden zulässig, 337 nicht.
+* **‚Darf … bis längstens vierzehn Tagen fortgesetzt werden‘ (§ 133 Abs 1 Satz 3):** Das Modell liest es als Ausnahme von der Anordnungspflicht des Satzes 2 für die Observation, die nur wegen der Dauer von mehr als 48 Stunden der Anordnung bedarf (nicht wegen technischer Mittel oder Auslandsbezugs), und rechnet vierzehn Tage in Stunden. Ob die vierzehn Tage ab Beginn der Observation (336 Stunden) oder ab dem Ende der 48 Stunden (384 Stunden) zu rechnen sind, sagt der Text nicht: Das Modell führt beide als Eingabe `vierzehnTageAbBeginn` (bis 336 Stunden zulässig nach beiden Lesarten, bis 384 Stunden nur nach der zweiten; die Grenzen sind beidseitig).
 * **‚Längstens jedoch für drei Monate‘ (§ 133 Abs 2 Satz 1):** Das Modell rechnet die Höchstdauer ab dem Beginn der Anordnung (`Datum.plusMonate`: fehlt der Tag im Zielmonat, gilt der letzte Tag des Monats); ob § 84 Abs 1 Z 5 sie verschiebt, sagt der Text nicht: Das Ergebnis führt beide Enden (`hoechstendeDerAnordnung`).
 * **‚§ 99 Abs 2 ist jedoch nicht anzuwenden‘ (§ 133 Abs 2 Satz 2):** Das Modell rechnet die Voraussetzungen der neuerlichen Anordnung; die Nichtanwendung von § 99 Abs 2 hat keine eigene Rechenregel (siehe Nicht modelliert).
 * **‚Nach Abschluss des Scheingeschäfts‘, ‚sofern ihre Identität bekannt oder ohne besonderen Verfahrensaufwand feststellbar ist‘ (§ 133 Abs 4):** Das Modell rechnet die Zustellpflicht, wenn die Maßnahme beendet ist und eine der beiden Voraussetzungen der Identität erfüllt ist; ist keine erfüllt, sagt der Satz nichts (nicht geregelt).
@@ -103,11 +104,15 @@ Keine.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender` (siehe `StPO.Fristberechnung84`). Strafdrohungen sind Obergrenzen in Monaten. Die Dauer der Observation ist die tatsächliche oder voraussichtliche Dauer in vollen Stunden.
 
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 179 Mutanten, 166 gültig, 156 getötet, 10 überlebt, 13 ungültig. Die 10 Überlebenden vertauschen oder gruppieren nur die Operanden von `Wertung.und` oder `Wertung.oder` neu (gleichwertig). Satz ohne brechenden Mutanten: `aufschub_wie_116` (Brücke in `Bankauskunft.aufschubZulaessig`, beide Definitionen ohne gültigen Mutanten).
+
 ## Nicht modelliert
 
 Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`), außer den ausdrücklich als nicht modelliert angeführten. Nicht abgebildet sind innerhalb der Stellen:
 
-* @nicht-modelliert p133/abs5/satz2: Der Verweis auf § 191 Abs 2 (‚sinngemäß‘) liegt außerhalb dieses Pakets; § 191 ist hier nicht modelliert, die Rechenregel des Satzes 1 (Absehen von der Verfolgung) steht in `verfolgungAbzusehen`.
+* Zu § 133 Abs 5 Satz 2 (`einstellungDurchGericht`): Der Beschluss nach § 191 Abs 2 Satz 2 richtet sich nach § 209 Abs 2 erster Satz (Hauptverhandlung: erkennendes Gericht, sonst Vorsitzender, Geschworenengericht: Schwurgerichtshof); das Modell rechnet nur die Pflicht des Gerichts, nicht, wer den Beschluss fasst. Die Voraussetzungen des § 191 Abs 1 (Geringfügigkeit) sind hier nicht gemeint: ‚dieselben Voraussetzungen‘ verweist bei sinngemäßer Anwendung auf die des Satzes 1.
 * Der Inhalt des Berichts oder Amtsvermerks nach § 95 (§ 131 Abs 3 Satz 2), die Herstellung der Urkunden nach § 54a SPG (§ 131 Abs 2 Satz 2) im Einzelnen und die Nichtanwendung von § 99 Abs 2 (§ 133 Abs 2 Satz 2).
 * ‚Unverzüglich‘ (§ 133 Abs 1 Satz 3): ohne Zahl.
 * Die Begriffe ‚terroristische Vereinigung‘ und ‚kriminelle Organisation‘ (§§ 278a bis 278e StGB), ‚schwere Gefahr für die öffentliche Sicherheit‘ (§ 136 Abs 4 Satz 2) und ‚bestimmte Tatsachen‘ sind Eingaben.
@@ -115,7 +120,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`), außer d
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 129, 130, 131, 132, 133, 136 StPO, OGH RS0130354, RS0132643, RS0132556, RS0132243, RS0129771: Begriffe (Observation, verdeckte Ermittlung, Scheingeschäft), Zulässigkeit, Zuständigkeit, Dauer, Zustellung, Absehen von der Verfolgung, optische und akustische Überwachung | `observation_begriffe_beispiele`, `observation_beispiele`, `verdeckte_ermittlung_beispiele`, `scheingeschaeft_beispiele`, `observation_zustaendigkeit_beispiele`, `observation_dauer_beispiele`, `observation_zustellung_beispiele`, `aufschub_wie_116`, `tatprovokation_beispiele`, `ueberwachung_beispiele`
+-- Modultabelle: §§ 129, 130, 131, 132, 133, 136 StPO, OGH RS0130354, RS0132243, RS0132556, RS0132643, RS0129771 | `observation_begriffe_beispiele`, `observation_beispiele`, `verdeckte_ermittlung_beispiele`, `scheingeschaeft_beispiele`, `observation_zustaendigkeit_beispiele`, `observation_dauer_beispiele`, `observation_zustellung_beispiele`, `aufschub_wie_116`, `tatprovokation_beispiele`, `ueberwachung_beispiele`
 
 namespace AustrianLawLean.StPO.ObservationVerdeckteErmittlung
 
@@ -183,7 +188,7 @@ def istScheingeschaeft (versuchOderScheinbareAusfuehrungEinerStraftat : Bool) (h
   (handlung != .andere) &&
   (gegenstand != .andere)
 
-/-- Beispiele zu den Begriffen: Observation braucht Heimlichkeit und Überwachung des Verhaltens; die verdeckte Ermittlung braucht einen Organ- oder Auftragseinsatz und fehlende Offenlegung; das Scheingeschäft braucht eine Handlung und einen Gegenstand der Aufzählung. -/
+/-- Beispiele zu den Begriffen (sie sind Voraussetzung der Zulässigkeit in § 130, § 131 und § 132, siehe die Beispiele dort): Observation braucht Heimlichkeit und Überwachung des Verhaltens; die verdeckte Ermittlung braucht einen Organ- oder Auftragseinsatz und fehlende Offenlegung; das Scheingeschäft braucht eine Handlung und einen Gegenstand der Aufzählung. -/
 theorem observation_begriffe_beispiele :
     istObservation true true = true ∧ istObservation false true = false ∧ istObservation true false = false ∧
     istVerdeckteErmittlung .kriminalpolizeilichesOrgan false = true ∧ istVerdeckteErmittlung .andereImAuftragDerKriminalpolizei false = true ∧
@@ -195,10 +200,10 @@ theorem observation_begriffe_beispiele :
 
 /-! ## Observation (§ 130) -/
 
-/-- § 130 Abs 1: Observation ist zulässig, wenn sie zur Aufklärung einer Straftat oder zur Ausforschung des Aufenthalts des Beschuldigten erforderlich erscheint. Hinreichend, kein „nur“: Ist der Zweck oder die Erforderlichkeit nicht gegeben, sagt der Absatz nichts.
+/-- § 130 Abs 1: Observation (der Begriff des § 129 Z 1, `istObservation`, ist Voraussetzung) ist zulässig, wenn sie zur Aufklärung einer Straftat oder zur Ausforschung des Aufenthalts des Beschuldigten erforderlich erscheint. Hinreichend, kein „nur“: Ist der Begriff, der Zweck oder die Erforderlichkeit nicht gegeben, sagt der Absatz nichts.
     * @key p130/abs1 -/
-def observationAbs1 (dientDerAufklaerungEinerStraftatOderAufenthaltsausforschung : Bool) (erforderlichScheint : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool dientDerAufklaerungEinerStraftatOderAufenthaltsausforschung) erforderlichScheint
+def observationAbs1 (begriffObservationErfuellt dientDerAufklaerungEinerStraftatOderAufenthaltsausforschung : Bool) (erforderlichScheint : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (begriffObservationErfuellt && dientDerAufklaerungEinerStraftatOderAufenthaltsausforschung)) erforderlichScheint
 
 /-- § 130 Abs 2: Der Einsatz technischer Mittel zur Ortung (Übertragung von Signalen) und das Öffnen von Fahrzeugen und Behältnissen zu ihrer Einbringung sind zur Unterstützung der Observation zulässig, sofern die Observation ansonsten aussichtslos oder wesentlich erschwert wäre. Die Wertung `aussichtslosOderWesentlichErschwert` ist die Eingabe (Kleene-„oder“ der beiden Fälle vorab zu bilden); hinreichend.
     * @key p130/abs2 -/
@@ -227,7 +232,8 @@ def observationZulaessig (qualifiziert : Bool) (abs1 abs3 : Wertung) : Ausgang :
 
 /-- Beispiele zur Observation: Die einfache Observation braucht nur Abs 1; die Observation mit technischen Mitteln, über 48 Stunden oder außerhalb des Bundesgebietes kommt zusätzlich unter die Voraussetzung des Abs 3; genau 12 Monate sind nicht „mehr als einjährig“. -/
 theorem observation_beispiele :
-    observationAbs1 true .ja = .ja ∧ observationAbs1 false .ja = .nein ∧ observationAbs1 true .nein = .nein ∧ observationAbs1 true .offen = .offen ∧
+    observationAbs1 (istObservation true true) true .ja = .ja ∧ observationAbs1 true false .ja = .nein ∧ observationAbs1 true true .nein = .nein ∧ observationAbs1 true true .offen = .offen ∧
+    observationAbs1 (istObservation false true) true .ja = .nein ∧ observationAbs1 (istObservation true false) true .ja = .nein ∧
     technischeMittelZulaessig true .ja = .besteht ∧ technischeMittelZulaessig true .nein = .nichtGeregelt ∧ technischeMittelZulaessig false .ja = .nichtGeregelt ∧
     technischeMittelZulaessig true .offen = .offen ∧
     qualifizierteObservation false 48 false = false ∧ qualifizierteObservation false 49 false = true ∧ qualifizierteObservation true 1 false = true ∧
@@ -251,11 +257,12 @@ def systematischeVoraussetzung (vorsaetzlicheStraftatMitStrafdrohungMonate : Boo
     (Wertung.ofBool ((vorsaetzlicheStraftatMitStrafdrohungMonate.1 && mehrAlsEinJahr vorsaetzlicheStraftatMitStrafdrohungMonate.2) || verhinderungGeplanterStraftatEinerVereinigungOderOrganisation))
     wesentlichErschwert
 
-/-- § 131 Abs 1 und Abs 2 Satz 1: Verdeckte Ermittlung ist zulässig, wenn sie zur Aufklärung einer Straftat erforderlich erscheint (hinreichend); ist sie systematisch und über längere Zeit durchgeführt, ist zusätzlich Abs 2 Satz 1 notwendig („nur dann“).
+/-- § 131 Abs 1 und Abs 2 Satz 1: Verdeckte Ermittlung (der Begriff des § 129 Z 2, `istVerdeckteErmittlung`, ist Voraussetzung; sonst sagt § 131 nichts) ist zulässig, wenn sie zur Aufklärung einer Straftat erforderlich erscheint (hinreichend); ist sie systematisch und über längere Zeit durchgeführt, ist zusätzlich Abs 2 Satz 1 notwendig („nur dann“).
     * @key p131/abs1
     * @key p131/abs2/satz1 -/
-def verdeckteErmittlungZulaessig (systematischUeberLaengereZeit : Bool) (erforderlichScheint abs2 : Wertung) : Ausgang :=
-  if systematischUeberLaengereZeit then mitNotwendigerBedingung erforderlichScheint abs2 else vonWertungHinreichend erforderlichScheint
+def verdeckteErmittlungZulaessig (begriffVerdeckteErmittlungErfuellt systematischUeberLaengereZeit : Bool) (erforderlichScheint abs2 : Wertung) : Ausgang :=
+  if !begriffVerdeckteErmittlungErfuellt then .nichtGeregelt
+  else if systematischUeberLaengereZeit then mitNotwendigerBedingung erforderlichScheint abs2 else vonWertungHinreichend erforderlichScheint
 
 /-- § 131 Abs 2 Satz 2: Soweit dies für die Aufklärung oder Verhinderung unerlässlich ist, ist es auch zulässig, nach Maßgabe des § 54a SPG Urkunden herzustellen, die über die Identität eines Organs der Kriminalpolizei täuschen, und sie im Rechtsverkehr zur Erfüllung des Ermittlungszwecks zu gebrauchen. Hinreichend; die Maßgabe des § 54a SPG ist Eingabe.
     * @key p131/abs2/satz2 -/
@@ -266,9 +273,9 @@ def legendenurkundenZulaessig (unerlaesslich : Wertung) (nachMassgabeParagraph54
     * @key p131/abs3/satz1 -/
 def fuehrungUndUeberwachungErfuellt (gefuehrtVonKriminalpolizei regelmaessigUeberwacht : Bool) : Bool := gefuehrtVonKriminalpolizei && regelmaessigUeberwacht
 
-/-- § 131 Abs 3 Satz 2: Sein Einsatz, dessen nähere Umstände und die erlangten Auskünfte und Mitteilungen sind in einem Bericht oder Amtsvermerk (§ 95) festzuhalten, sofern sie für die Untersuchung von Bedeutung sein können: Die Pflicht besteht, wenn sie von Bedeutung sein können (`besteht`); können sie es nicht, besteht sie nicht (`ausgeschlossen`).
+/-- § 131 Abs 3 Satz 2: Sein Einsatz, dessen nähere Umstände und die erlangten Auskünfte und Mitteilungen sind in einem Bericht oder Amtsvermerk (§ 95) festzuhalten, sofern sie für die Untersuchung von Bedeutung sein können: Die Pflicht besteht, wenn sie von Bedeutung sein können (`besteht`); können sie es nicht, sagt der Satz nichts (`nichtGeregelt`, kein „nur“; nicht `ausgeschlossen`).
     * @key p131/abs3/satz2 -/
-def berichtPflicht (fuerDieUntersuchungVonBedeutung : Wertung) : Ausgang := vonWertungAusloesend fuerDieUntersuchungVonBedeutung
+def berichtPflicht (fuerDieUntersuchungVonBedeutung : Wertung) : Ausgang := vonWertungHinreichend fuerDieUntersuchungVonBedeutung
 
 /-- § 131 Abs 4: Wohnungen und andere vom Hausrecht geschützte Räume dürfen verdeckte Ermittler nur im Einverständnis mit dem Inhaber betreten (Satz 1: ohne Einverständnis `ausgeschlossen`); das Einverständnis darf nicht durch Täuschung über eine Zutrittsberechtigung herbeigeführt werden (Satz 2: dann `ausgeschlossen`).
     * @key p131/abs4/satz1
@@ -282,35 +289,36 @@ theorem verdeckte_ermittlung_beispiele :
     systematischeVoraussetzung (true, 13) false .ja = .ja ∧ systematischeVoraussetzung (true, 12) false .ja = .nein ∧
     systematischeVoraussetzung (false, 0) true .ja = .ja ∧ systematischeVoraussetzung (true, 24) false .nein = .nein ∧
     systematischeVoraussetzung (true, 24) false .offen = .offen ∧
-    verdeckteErmittlungZulaessig false .ja .nein = .besteht ∧ verdeckteErmittlungZulaessig false .nein .ja = .nichtGeregelt ∧
-    verdeckteErmittlungZulaessig true .ja .ja = .besteht ∧ verdeckteErmittlungZulaessig true .ja .nein = .ausgeschlossen ∧
-    verdeckteErmittlungZulaessig true .ja .offen = .offen ∧ verdeckteErmittlungZulaessig true .nein .ja = .nichtGeregelt ∧
+    verdeckteErmittlungZulaessig (istVerdeckteErmittlung .kriminalpolizeilichesOrgan false) false .ja .nein = .besteht ∧ verdeckteErmittlungZulaessig true false .nein .ja = .nichtGeregelt ∧
+    verdeckteErmittlungZulaessig true true .ja .ja = .besteht ∧ verdeckteErmittlungZulaessig true true .ja .nein = .ausgeschlossen ∧
+    verdeckteErmittlungZulaessig true true .ja .offen = .offen ∧ verdeckteErmittlungZulaessig true true .nein .ja = .nichtGeregelt ∧
+    verdeckteErmittlungZulaessig (istVerdeckteErmittlung .andere false) false .ja .ja = .nichtGeregelt ∧ verdeckteErmittlungZulaessig (istVerdeckteErmittlung .kriminalpolizeilichesOrgan true) true .ja .ja = .nichtGeregelt ∧
     legendenurkundenZulaessig .ja true = .besteht ∧ legendenurkundenZulaessig .ja false = .nichtGeregelt ∧ legendenurkundenZulaessig .nein true = .nichtGeregelt ∧
     legendenurkundenZulaessig .offen true = .offen ∧
     fuehrungUndUeberwachungErfuellt true true = true ∧ fuehrungUndUeberwachungErfuellt true false = false ∧ fuehrungUndUeberwachungErfuellt false true = false ∧
-    berichtPflicht .ja = .besteht ∧ berichtPflicht .nein = .ausgeschlossen ∧ berichtPflicht .offen = .offen ∧
+    berichtPflicht .ja = .besteht ∧ berichtPflicht .nein = .nichtGeregelt ∧ berichtPflicht .offen = .offen ∧
     betretenZulaessig true false = .nichtGeregelt ∧ betretenZulaessig false false = .ausgeschlossen ∧
     betretenZulaessig true true = .ausgeschlossen ∧ betretenZulaessig false true = .ausgeschlossen := by
   decide
 
 /-! ## Scheingeschäft (§ 132) -/
 
-/-- § 132 Satz 1: Die Durchführung eines Scheingeschäfts ist zulässig, wenn die Aufklärung eines Verbrechens (§ 17 Abs 1 StGB) oder die Sicherstellung von Gegenständen oder Vermögenswerten, die aus einem Verbrechen herrühren oder von der Konfiskation, vom Verfall, vom erweiterten Verfall oder von der Einziehung bedroht sind, andernfalls wesentlich erschwert wäre. Hinreichend: Der Zweck (Verbrechen oder bedrohte Gegenstände) und die Erschwernis müssen zusammen vorliegen.
+/-- § 132 Satz 1: Die Durchführung eines Scheingeschäfts (der Begriff des § 129 Z 3, `istScheingeschaeft`, ist Voraussetzung) ist zulässig, wenn die Aufklärung eines Verbrechens (§ 17 Abs 1 StGB) oder die Sicherstellung von Gegenständen oder Vermögenswerten, die aus einem Verbrechen herrühren oder von der Konfiskation, vom Verfall, vom erweiterten Verfall oder von der Einziehung bedroht sind, andernfalls wesentlich erschwert wäre. Hinreichend: Der Zweck (Verbrechen oder bedrohte Gegenstände) und die Erschwernis müssen zusammen vorliegen.
     * @key p132/t1/satz1 -/
-def scheingeschaeftZulaessig (dientDerAufklaerungEinesVerbrechensOderSicherstellungBedrohterGegenstaende : Bool) (wesentlichErschwert : Wertung) : Ausgang :=
-  vonWertungHinreichend (Wertung.und (Wertung.ofBool dientDerAufklaerungEinesVerbrechensOderSicherstellungBedrohterGegenstaende) wesentlichErschwert)
+def scheingeschaeftZulaessig (begriffScheingeschaeftErfuellt dientDerAufklaerungEinesVerbrechensOderSicherstellungBedrohterGegenstaende : Bool) (wesentlichErschwert : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und (Wertung.ofBool (begriffScheingeschaeftErfuellt && dientDerAufklaerungEinesVerbrechensOderSicherstellungBedrohterGegenstaende)) wesentlichErschwert)
 
 /-- § 132 Satz 2: Unter diesen Voraussetzungen ist es auch zulässig, zur Ausführung eines Scheingeschäfts durch Dritte beizutragen (§ 12 dritter Fall StGB). Der Beitrag Dritter unterliegt denselben Voraussetzungen wie das Scheingeschäft selbst; liegt kein Beitrag zur Ausführung durch Dritte vor, sagt Satz 2 nichts.
     * @key p132/t1/satz2 -/
-def beitragDritterZulaessig (beitragZurAusfuehrungDurchDritte dientDerAufklaerungEinesVerbrechensOderSicherstellungBedrohterGegenstaende : Bool) (wesentlichErschwert : Wertung) : Ausgang :=
-  if beitragZurAusfuehrungDurchDritte then scheingeschaeftZulaessig dientDerAufklaerungEinesVerbrechensOderSicherstellungBedrohterGegenstaende wesentlichErschwert else .nichtGeregelt
+def beitragDritterZulaessig (beitragZurAusfuehrungDurchDritte begriffScheingeschaeftErfuellt dientDerAufklaerungEinesVerbrechensOderSicherstellungBedrohterGegenstaende : Bool) (wesentlichErschwert : Wertung) : Ausgang :=
+  if beitragZurAusfuehrungDurchDritte then scheingeschaeftZulaessig begriffScheingeschaeftErfuellt dientDerAufklaerungEinesVerbrechensOderSicherstellungBedrohterGegenstaende wesentlichErschwert else .nichtGeregelt
 
-/-- Beispiele zum Scheingeschäft: Zulässig bei Verbrechen oder bedrohten Gegenständen und wesentlicher Erschwernis; fehlt eines, sagt der Satz nichts; der Beitrag Dritter nur unter denselben Voraussetzungen. -/
+/-- Beispiele zum Scheingeschäft: Zulässig bei erfülltem Begriff (§ 129 Z 3), Verbrechen oder bedrohten Gegenständen und wesentlicher Erschwernis; fehlt eines, sagt der Satz nichts; der Beitrag Dritter nur unter denselben Voraussetzungen. -/
 theorem scheingeschaeft_beispiele :
-    scheingeschaeftZulaessig true .ja = .besteht ∧ scheingeschaeftZulaessig true .nein = .nichtGeregelt ∧ scheingeschaeftZulaessig false .ja = .nichtGeregelt ∧
-    scheingeschaeftZulaessig true .offen = .offen ∧
-    beitragDritterZulaessig true true .ja = .besteht ∧ beitragDritterZulaessig true false .ja = .nichtGeregelt ∧
-    beitragDritterZulaessig false true .ja = .nichtGeregelt ∧ beitragDritterZulaessig true true .offen = .offen := by
+    scheingeschaeftZulaessig (istScheingeschaeft true .erwerben .entfremdet) true .ja = .besteht ∧ scheingeschaeftZulaessig true true .nein = .nichtGeregelt ∧ scheingeschaeftZulaessig true false .ja = .nichtGeregelt ∧
+    scheingeschaeftZulaessig true true .offen = .offen ∧ scheingeschaeftZulaessig (istScheingeschaeft true .andere .entfremdet) true .ja = .nichtGeregelt ∧
+    beitragDritterZulaessig true true true .ja = .besteht ∧ beitragDritterZulaessig true true false .ja = .nichtGeregelt ∧
+    beitragDritterZulaessig false true true .ja = .nichtGeregelt ∧ beitragDritterZulaessig true true true .offen = .offen ∧ beitragDritterZulaessig true false true .ja = .nichtGeregelt := by
   decide
 
 /-! ## Gemeinsame Bestimmungen (§ 133) -/
@@ -345,16 +353,29 @@ def kriminalpolizeiVonSichAus : Massnahme → Bool
     * @key p133/abs1/satz2 -/
 def anordnungDerStaatsanwaltschaft (m : Massnahme) : Bool := !kriminalpolizeiVonSichAus m
 
-/-- § 133 Abs 1 Satz 1 und 2: Die Kriminalpolizei darf die Maßnahme von sich aus durchführen (`besteht`, Satz 1) oder die Staatsanwaltschaft muss sie anordnen: dann ist die Durchführung ohne Anordnung `ausgeschlossen`, mit Anordnung sagt der Satz nichts weiter (`nichtGeregelt`).
-    * @key p133/abs1/satz1
-    * @key p133/abs1/satz2 -/
-def durchfuehrungDurchKriminalpolizei (m : Massnahme) (angeordnetDurchStaatsanwaltschaft : Bool) : Ausgang :=
-  if kriminalpolizeiVonSichAus m then .besteht else vonWertungNotwendig (Wertung.ofBool angeordnetDurchStaatsanwaltschaft)
-
-/-- § 133 Abs 1 Satz 3: Eine Observation darf über den in § 130 Abs 3 Z 2 vorgesehenen Zeitraum (48 Stunden) bis längstens vierzehn Tagen (336 Stunden) fortgesetzt werden, sofern die Kriminalpolizei der Staatsanwaltschaft unverzüglich nach der Fristüberschreitung berichtet (§ 100 Abs 2 Z 2). Die Fortsetzung betrifft nur die Dauer, nicht die technischen Mittel oder den Auslandsbezug (Z 1 und 3), und ist hinreichend erfüllt (`besteht`), wenn sie in diesem Zeitraum liegt und berichtet wurde; sonst sagt der Satz nichts (`nichtGeregelt`).
+/-- § 133 Abs 1 Satz 3: Eine Observation darf über den in § 130 Abs 3 Z 2 vorgesehenen Zeitraum (48 Stunden) bis „längstens vierzehn Tagen“ fortgesetzt werden, sofern die Kriminalpolizei der Staatsanwaltschaft unverzüglich nach der Fristüberschreitung berichtet (§ 100 Abs 2 Z 2). Die Fortsetzung betrifft nur die Dauer, nicht die technischen Mittel oder den Auslandsbezug (Z 1 und 3). Sie ist hinreichend erfüllt (`besteht`), wenn sie in diesem Zeitraum liegt und berichtet wurde; sonst sagt der Satz nichts (`nichtGeregelt`). **Lesart (Wortlautfrage):** Die vierzehn Tage können ab Beginn der Observation gerechnet werden (336 Stunden, `vierzehnTageAbBeginn` `ja`) oder ab dem Ende der 48 Stunden (384 Stunden, `nein`); bis 336 Stunden gilt `besteht` nach beiden Lesarten, zwischen 337 und 384 Stunden entscheidet die Lesart (`offen` bleibt `offen`), darüber `nichtGeregelt`.
     * @key p133/abs1/satz3 -/
-def fortsetzungOhneAnordnung (technischeMittelOderAusland : Bool) (dauerInStunden : Nat) (berichtNachFristueberschreitungErstattet : Bool) : Ausgang :=
-  if !technischeMittelOderAusland && 48 < dauerInStunden && dauerInStunden ≤ 336 && berichtNachFristueberschreitungErstattet then .besteht else .nichtGeregelt
+def fortsetzungOhneAnordnung (technischeMittelOderAusland : Bool) (dauerInStunden : Nat) (berichtNachFristueberschreitungErstattet : Bool) (vierzehnTageAbBeginn : Wertung) : Ausgang :=
+  if !technischeMittelOderAusland && 48 < dauerInStunden && berichtNachFristueberschreitungErstattet then
+    if dauerInStunden ≤ 336 then .besteht
+    else if dauerInStunden ≤ 384 then vonWertungHinreichend (Wertung.nicht vierzehnTageAbBeginn)
+    else .nichtGeregelt
+  else .nichtGeregelt
+
+/-- § 133 Abs 1 Satz 1 bis 3: Die Durchführung durch die Kriminalpolizei. Von sich aus darf sie die Maßnahmen des Satzes 1 durchführen (`besteht`). Die anderen sind von der Staatsanwaltschaft anzuordnen (Satz 2, Anordnungsvorbehalt: ohne Anordnung `ausgeschlossen`; mit Anordnung sagt der Satz nichts weiter, `nichtGeregelt`). Satz 3 nimmt die Fortsetzung der Observation nach § 130 Abs 3 Z 2 für bis zu vierzehn Tage von der Anordnung aus (`fortsetzungOhneAnordnung`): Gilt sie, besteht die Durchführung ohne Anordnung (`besteht`), ist die Lesart offen, ist es auch das Ergebnis.
+    * @key p133/abs1/satz1
+    * @key p133/abs1/satz2
+    * @key p133/abs1/satz3 -/
+def durchfuehrungDurchKriminalpolizei (m : Massnahme) (angeordnetDurchStaatsanwaltschaft : Bool) (technischeMittelOderAusland : Bool) (dauerInStunden : Nat)
+    (berichtNachFristueberschreitungErstattet : Bool) (vierzehnTageAbBeginn : Wertung) : Ausgang :=
+  if kriminalpolizeiVonSichAus m then .besteht
+  else if angeordnetDurchStaatsanwaltschaft then .nichtGeregelt
+  else if m = .observationAbs3 then
+    match fortsetzungOhneAnordnung technischeMittelOderAusland dauerInStunden berichtNachFristueberschreitungErstattet vierzehnTageAbBeginn with
+    | .besteht => .besteht
+    | .offen => .offen
+    | _ => .ausgeschlossen
+  else .ausgeschlossen
 
 /-- § 133 Abs 2 Satz 1: Die Höchstdauer der Anordnung von Observation nach § 130 Abs 3 und verdeckter Ermittlung nach § 131 Abs 2 ist drei Monate: Das Ende rechnet vom Beginn der Anordnung an (`Datum.plusMonate`, bei fehlendem Tag im Zielmonat der letzte Tag des Monats). Der Text nennt die drei Monate eine Höchstdauer, nicht ausdrücklich eine Frist; ob § 84 Abs 1 Z 5 sie verschiebt, sagt er nicht: Das Ergebnis führt beide Enden (`endeMitOderOhneVerschiebung`).
     * @key p133/abs2/satz1 -/
@@ -376,9 +397,9 @@ def neuerlicheAnordnungZulaessig (voraussetzungenFortbestehen erfolgAnzunehmen :
 def ermittlungBeendenGeboten (voraussetzungenWegfallen zweckErreicht zweckNichtMehrErreichbar einstellungAngeordnet : Wertung) : Ausgang :=
   vonWertungHinreichend (Wertung.oder voraussetzungenWegfallen (Wertung.oder zweckErreicht (Wertung.oder zweckNichtMehrErreichbar einstellungAngeordnet)))
 
-/-- § 133 Abs 3 Satz 1: Observation, verdeckte Ermittlungen und Scheingeschäft sind durch die Kriminalpolizei durchzuführen: Durchführung durch eine andere Stelle ist `ausgeschlossen`, durch die Kriminalpolizei sagt der Satz nichts weiter (`nichtGeregelt`).
+/-- § 133 Abs 3 Satz 1: Observation, verdeckte Ermittlungen und Scheingeschäft sind durch die Kriminalpolizei durchzuführen. Der Satz hat kein „nur“ und nennt keine Rechtsfolge einer Durchführung durch eine andere Stelle (Sollvorschrift): Die Durchführung durch die Kriminalpolizei erfüllt ihn (`besteht`), durch eine andere Stelle sagt er nichts (`nichtGeregelt`, nicht `ausgeschlossen`).
     * @key p133/abs3/satz1 -/
-def durchfuehrendeStelle (s : Stelle) : Ausgang := vonWertungNotwendig (Wertung.ofBool (decide (s = .kriminalpolizei)))
+def durchfuehrendeStelle (s : Stelle) : Ausgang := vonWertungHinreichend (Wertung.ofBool (decide (s = .kriminalpolizei)))
 
 /-- § 133 Abs 3 Satz 2: Die Verwendung technischer Mittel zur optischen oder akustischen Überwachung von Personen im Zuge dieser Ermittlungsmaßnahmen ist nur unter den Voraussetzungen des § 136 zulässig. Brücke zu `ueberwachungZulaessig`: Ist die Überwachung nach § 136 `ausgeschlossen` oder nicht gedeckt (`nichtGeregelt`: § 136 sagt dann nichts), ist sie hier `ausgeschlossen`; deckt § 136 sie (`besteht`), sagt der Satz nichts weiter (`nichtGeregelt`); `offen` bleibt `offen`.
     * @key p133/abs3/satz2 -/
@@ -403,9 +424,9 @@ def zustellpflichtigeMassnahme : Massnahme → Bool
 def zustellungspflicht (m : Massnahme) (beendetOderAbgeschlossen identitaetBekannt identitaetOhneBesondererAufwandFeststellbar aufgeschoben : Bool) : Ausgang :=
   if zustellpflichtigeMassnahme m && beendetOderAbgeschlossen && (identitaetBekannt || identitaetOhneBesondererAufwandFeststellbar) && !aufgeschoben then .besteht else .nichtGeregelt
 
-/-- § 133 Abs 4 Satz 2: Die Zustellung kann aufgeschoben werden, solange durch sie der Zweck der Ermittlungen in diesem oder in einem anderen Verfahren gefährdet wäre: bei Gefährdung `besteht` die Möglichkeit, ohne Gefährdung ist der Aufschub `ausgeschlossen`.
+/-- § 133 Abs 4 Satz 2: Die Zustellung kann aufgeschoben werden, solange durch sie der Zweck der Ermittlungen in diesem oder in einem anderen Verfahren gefährdet wäre: bei Gefährdung `besteht` die Möglichkeit, ohne Gefährdung sagt der Satz nichts (`nichtGeregelt`, kein „nur“).
     * @key p133/abs4/satz2 -/
-def aufschubZulaessig (zweckGefaehrdet : Wertung) : Ausgang := vonWertungAusloesend zweckGefaehrdet
+def aufschubZulaessig (zweckGefaehrdet : Wertung) : Ausgang := vonWertungHinreichend zweckGefaehrdet
 
 /-- Brücke: Der Aufschub der Zustellung nach § 133 Abs 4 Satz 2 rechnet wie der nach § 116 Abs 5 Satz 2 (`Bankauskunft.aufschubZulaessig`, gleiche Voraussetzung). -/
 theorem aufschub_wie_116 :
@@ -422,18 +443,33 @@ def verfolgungAbzusehen (strafverfolgungsorgan : Bool) (widerstreitetFairemVerfa
     | .offen => .offen
     | _ => .nichtGeregelt
 
-/-- Beispiele zur Zuständigkeit: Die Kriminalpolizei führt einfache Observation, einfache verdeckte Ermittlung und das Scheingeschäft zur Sicherstellung von Suchtmitteln und Falschgeld von sich aus durch; die anderen braucht die Anordnung; die Observation darf mit Bericht bis 14 Tage (336 Stunden) fortgesetzt werden, aber nicht, wenn technische Mittel oder Ausland im Spiel sind; Durchführung nur durch Kriminalpolizei; die technische Überwachung nur nach § 136. -/
+/-- § 133 Abs 5 Satz 2 mit § 191 Abs 2 Satz 1: § 191 Abs 2 gilt sinngemäß. Nach Einbringen der Anklage (im Verfahren vor dem Landesgericht als Geschworenen- oder Schöffengericht nach Rechtswirksamkeit der Anklageschrift) hat das Gericht unter denselben Voraussetzungen das Verfahren bis zum Schluss der Hauptverhandlung mit Beschluss einzustellen. Hier gilt „dieselben Voraussetzungen“ als die des Satzes 1 (`verfolgungAbzusehen`): Besteht die Pflicht der Staatsanwaltschaft, abzusehen, besteht nach der Anklage die Pflicht des Gerichts, einzustellen (`besteht`, solange die Hauptverhandlung nicht geschlossen ist); ist jene offen, ist es auch diese; sonst sagt der Satz nichts (`nichtGeregelt`).
+    * @key p133/abs5/satz2 -/
+def einstellungDurchGericht (anklageWirksamEingebracht schlussDerHauptverhandlung : Bool) (nachSatz1 : Ausgang) : Ausgang :=
+  if anklageWirksamEingebracht && !schlussDerHauptverhandlung then
+    match nachSatz1 with
+    | .besteht => .besteht
+    | .offen => .offen
+    | _ => .nichtGeregelt
+  else .nichtGeregelt
+
+/-- Beispiele zur Zuständigkeit: Die Kriminalpolizei führt einfache Observation, einfache verdeckte Ermittlung und das Scheingeschäft zur Sicherstellung von Suchtmitteln und Falschgeld von sich aus durch; die anderen braucht die Anordnung; die Observation darf mit Bericht bis 14 Tage fortgesetzt werden (336 Stunden nach beiden Lesarten, bis 384 nach der zweiten), aber nicht, wenn technische Mittel oder Ausland im Spiel sind (die Gesamtfunktion `durchfuehrungDurchKriminalpolizei` verbindet Anordnungsvorbehalt und Fortsetzung); die Sollvorschrift der Durchführung durch Kriminalpolizei; die technische Überwachung nur nach § 136. -/
 theorem observation_zustaendigkeit_beispiele :
     kriminalpolizeiVonSichAus .observationAbs1 = true ∧ kriminalpolizeiVonSichAus .observationAbs3 = false ∧ kriminalpolizeiVonSichAus .verdeckteErmittlungAbs1 = true ∧
     kriminalpolizeiVonSichAus .verdeckteErmittlungAbs2 = false ∧ kriminalpolizeiVonSichAus .scheingeschaeftSuchtmittelOderFalschgeld = true ∧
     kriminalpolizeiVonSichAus .scheingeschaeftAnderes = false ∧ anordnungDerStaatsanwaltschaft .scheingeschaeftAnderes = true ∧
     anordnungDerStaatsanwaltschaft .observationAbs1 = false ∧
-    durchfuehrungDurchKriminalpolizei .observationAbs1 false = .besteht ∧ durchfuehrungDurchKriminalpolizei .observationAbs3 false = .ausgeschlossen ∧
-    durchfuehrungDurchKriminalpolizei .observationAbs3 true = .nichtGeregelt ∧
-    fortsetzungOhneAnordnung false 336 true = .besteht ∧ fortsetzungOhneAnordnung false 49 true = .besteht ∧ fortsetzungOhneAnordnung false 337 true = .nichtGeregelt ∧
-    fortsetzungOhneAnordnung false 48 true = .nichtGeregelt ∧ fortsetzungOhneAnordnung false 100 false = .nichtGeregelt ∧
-    fortsetzungOhneAnordnung true 100 true = .nichtGeregelt ∧
-    durchfuehrendeStelle .kriminalpolizei = .nichtGeregelt ∧ durchfuehrendeStelle .staatsanwaltschaft = .ausgeschlossen ∧
+    durchfuehrungDurchKriminalpolizei .observationAbs1 false false 10 false .nein = .besteht ∧ durchfuehrungDurchKriminalpolizei .observationAbs3 false true 10 false .nein = .ausgeschlossen ∧
+    durchfuehrungDurchKriminalpolizei .observationAbs3 true false 10 false .nein = .nichtGeregelt ∧ durchfuehrungDurchKriminalpolizei .verdeckteErmittlungAbs2 false false 100 true .ja = .ausgeschlossen ∧
+    durchfuehrungDurchKriminalpolizei .observationAbs3 false false 100 true .nein = .besteht ∧ durchfuehrungDurchKriminalpolizei .observationAbs3 false false 100 false .nein = .ausgeschlossen ∧
+    durchfuehrungDurchKriminalpolizei .observationAbs3 false true 100 true .nein = .ausgeschlossen ∧ durchfuehrungDurchKriminalpolizei .observationAbs3 false false 380 true .ja = .ausgeschlossen ∧
+    durchfuehrungDurchKriminalpolizei .observationAbs3 false false 380 true .nein = .besteht ∧ durchfuehrungDurchKriminalpolizei .observationAbs3 false false 380 true .offen = .offen ∧
+    fortsetzungOhneAnordnung false 336 true .ja = .besteht ∧ fortsetzungOhneAnordnung false 336 true .nein = .besteht ∧ fortsetzungOhneAnordnung false 49 true .ja = .besteht ∧
+    fortsetzungOhneAnordnung false 337 true .ja = .nichtGeregelt ∧ fortsetzungOhneAnordnung false 337 true .nein = .besteht ∧ fortsetzungOhneAnordnung false 337 true .offen = .offen ∧
+    fortsetzungOhneAnordnung false 384 true .nein = .besteht ∧ fortsetzungOhneAnordnung false 385 true .nein = .nichtGeregelt ∧
+    fortsetzungOhneAnordnung false 48 true .nein = .nichtGeregelt ∧ fortsetzungOhneAnordnung false 100 false .nein = .nichtGeregelt ∧
+    fortsetzungOhneAnordnung true 100 true .nein = .nichtGeregelt ∧
+    durchfuehrendeStelle .kriminalpolizei = .besteht ∧ durchfuehrendeStelle .staatsanwaltschaft = .nichtGeregelt ∧
     technischeUeberwachungImZugeDerMassnahme .besteht = .nichtGeregelt ∧ technischeUeberwachungImZugeDerMassnahme .nichtGeregelt = .ausgeschlossen ∧
     technischeUeberwachungImZugeDerMassnahme .ausgeschlossen = .ausgeschlossen ∧ technischeUeberwachungImZugeDerMassnahme .offen = .offen := by
   decide
@@ -462,13 +498,16 @@ theorem observation_zustellung_beispiele :
     zustellungspflicht .observationAbs3 true true false true = .nichtGeregelt ∧ zustellungspflicht .observationAbs1 true true false false = .nichtGeregelt ∧
     zustellungspflicht .scheingeschaeftAnderes true true false false = .besteht ∧ zustellungspflicht .scheingeschaeftSuchtmittelOderFalschgeld true true false false = .besteht ∧
     zustellungspflicht .verdeckteErmittlungAbs1 true true false false = .nichtGeregelt ∧ zustellungspflicht .verdeckteErmittlungAbs2 true true false false = .besteht ∧
-    aufschubZulaessig .ja = .besteht ∧ aufschubZulaessig .nein = .ausgeschlossen ∧ aufschubZulaessig .offen = .offen := by
+    aufschubZulaessig .ja = .besteht ∧ aufschubZulaessig .nein = .nichtGeregelt ∧ aufschubZulaessig .offen = .offen := by
   decide
 
-/-- Beispiele zur Tatprovokation: Von der Verfolgung ist abzusehen, wenn ein Strafverfolgungsorgan den Beschuldigten selbst in einer dem fairen Verfahren widerstreitenden Weise verleitet hat; wurde ein anderer verleitet (RS0132243), oder verleitet kein Strafverfolgungsorgan, besteht die Pflicht nicht beziehungsweise `nichtGeregelt`; ob die Weise widerstreitet, kann offen sein. -/
+/-- Beispiele zur Tatprovokation (mit der Einstellung durch das Gericht nach der Anklage, § 133 Abs 5 Satz 2 mit § 191 Abs 2): Von der Verfolgung ist abzusehen, wenn ein Strafverfolgungsorgan den Beschuldigten selbst in einer dem fairen Verfahren widerstreitenden Weise verleitet hat; wurde ein anderer verleitet (RS0132243), oder verleitet kein Strafverfolgungsorgan, besteht die Pflicht nicht beziehungsweise `nichtGeregelt`; ob die Weise widerstreitet, kann offen sein. -/
 theorem tatprovokation_beispiele :
     verfolgungAbzusehen true .ja true = .besteht ∧ verfolgungAbzusehen true .ja false = .ausgeschlossen ∧ verfolgungAbzusehen true .nein true = .nichtGeregelt ∧
-    verfolgungAbzusehen true .offen true = .offen ∧ verfolgungAbzusehen false .ja true = .nichtGeregelt := by
+    verfolgungAbzusehen true .offen true = .offen ∧ verfolgungAbzusehen false .ja true = .nichtGeregelt ∧
+    einstellungDurchGericht true false (verfolgungAbzusehen true .ja true) = .besteht ∧ einstellungDurchGericht false false (verfolgungAbzusehen true .ja true) = .nichtGeregelt ∧
+    einstellungDurchGericht true true (verfolgungAbzusehen true .ja true) = .nichtGeregelt ∧ einstellungDurchGericht true false (verfolgungAbzusehen true .ja false) = .nichtGeregelt ∧
+    einstellungDurchGericht true false (verfolgungAbzusehen true .offen true) = .offen := by
   decide
 
 /-! ## Optische und akustische Überwachung von Personen (§ 136) -/

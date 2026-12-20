@@ -44,6 +44,8 @@ Gelesen und nicht übernommen: RS0096652, RS0097254 und RS0097259 (Befundaufnahm
 * **‚Zulässig‘ (§ 124 Abs 1):** Ohne „nur“: Das Modell rechnet die genannten Zwecke als hinreichend. Sagt der Text nichts zu anderen Zwecken, bleibt es nicht geregelt.
 * **‚Im Übrigen‘ (§ 124 Abs 3 Satz 3):** Das Modell liest es nach dem vorangehenden Satz: Auch nach der anonymisierten Übergabe ist dafür zu sorgen, dass die Zuordnung nur insoweit möglich ist, als es für den Untersuchungszweck erforderlich ist.
 * **‚So lange … danach‘ (§ 124 Abs 4 Satz 1):** Das Modell rechnet die Vernichtungspflicht erst, wenn die Zuordnung oder Feststellung ausgeschlossen ist; solange sie nicht ausgeschlossen ist, sagt der Satz nichts über die Vernichtung (nicht geregelt).
+* **‚Soweit‘ ohne ‚nur‘ (§ 124 Abs 5):** Wie in allen Modulen dieses Pakets nennt ‚soweit‘ hier eine Voraussetzung der Pflicht, keinen Ausschluss: Ist die Verarbeitung nach dem SPG nicht zulässig, sagt § 124 nichts (nicht geregelt), nicht ‚ausgeschlossen‘ (`uebermittlungAnSicherheitsbehoerde`).
+* **‚Ist … zu beauftragen‘, ‚ist … zu übergeben‘ (§ 124 Abs 3 Satz 1 und 2):** Ordnungsvorschriften ohne genannte Rechtsfolge und ohne ‚nur‘: Ein anderes Fachgebiet oder eine nicht anonymisierte Übergabe ist nicht ‚ausgeschlossen‘, sondern nicht geregelt.
 * **‚Bleiben unberührt‘ (§ 124 Abs 4 Satz 2):** Das Modell nimmt die Erlaubnis nach den §§ 65 bis 67 und 75 SPG als Eingabe; ist sie gegeben, regelt § 124 die Aufbewahrung nicht (nicht geregelt).
 
 ## Befunde
@@ -56,6 +58,10 @@ Gelesen und nicht übernommen: RS0096652, RS0097254 und RS0097259 (Befundaufnahm
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Dass die Untersuchung der Aufklärung einer Straftat dient, wertet der Aufrufer.
 
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 19 Mutanten, 18 gültig, 18 getötet, 0 überlebt, 1 ungültig. Keine Überlebenden. Kein Satz ohne brechenden Mutanten.
+
 ## Nicht modelliert
 
 Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht abgebildet sind innerhalb der Stellen:
@@ -67,7 +73,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 124 StPO: Molekulargenetische Untersuchung, Zulässigkeit, Anordnung und Tatortspur (OGH RS0132776, RS0132777), Sachverständiger und Anonymisierung, Verwendung und Vernichtung, Übermittlung an die Sicherheitsbehörden | `dna_untersuchung_beispiele`, `tatortspur_beispiele`, `dna_anordnung_beispiele`, `dna_durchfuehrung_beispiele`, `dna_verwendung_beispiele`, `dna_uebermittlung_beispiele`
+-- Modultabelle: § 124 StPO, OGH RS0132776, RS0132777 | `dna_untersuchung_beispiele`, `tatortspur_beispiele`, `dna_anordnung_beispiele`, `dna_durchfuehrung_beispiele`, `dna_verwendung_beispiele`, `dna_uebermittlung_beispiele`
 
 namespace AustrianLawLean.StPO.MolekulargenetischeUntersuchung
 
@@ -164,13 +170,16 @@ inductive Fachgebiet where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 124 Abs 3 Satz 1: Mit der molekulargenetischen Untersuchung ist ein Sachverständiger aus dem Fachgebiet der Gerichtlichen Medizin oder der Forensischen Molekularbiologie zu beauftragen: Ein Sachverständiger aus einem anderen Fachgebiet ist `ausgeschlossen`; sonst sagt der Satz nichts weiter (`nichtGeregelt`).
+/-- § 124 Abs 3 Satz 1: Mit der molekulargenetischen Untersuchung ist ein Sachverständiger aus dem Fachgebiet der Gerichtlichen Medizin oder der Forensischen Molekularbiologie zu beauftragen. Der Satz ist eine Ordnungsvorschrift („ist … zu beauftragen“) ohne genannte Rechtsfolge und ohne „nur“:
+    Ein Sachverständiger aus einem dieser Fachgebiete entspricht dem Gebot (`besteht`); bei einem anderen Fachgebiet nennt der Text keine Rechtsfolge (`nichtGeregelt`), kein Ausschluss.
     * @key p124/abs3/satz1 -/
-def sachverstaendigerBeauftragbar (f : Fachgebiet) : Ausgang := vonWertungNotwendig (Wertung.ofBool (decide (f ≠ .anderes)))
+def sachverstaendigerBeauftragbar (f : Fachgebiet) : Ausgang := match f with
+  | .anderes => .nichtGeregelt
+  | .gerichtlicheMedizin | .forensischeMolekularbiologie => .besteht
 
-/-- § 124 Abs 3 Satz 2: Dem Sachverständigen ist das Untersuchungsmaterial in anonymisierter Form zu übergeben: Nicht anonymisiert ist `ausgeschlossen`, anonymisiert sagt nichts weiter (`nichtGeregelt`).
+/-- § 124 Abs 3 Satz 2: Dem Sachverständigen ist das Untersuchungsmaterial in anonymisierter Form zu übergeben. Ordnungsvorschrift ohne genannte Rechtsfolge: Die anonymisierte Übergabe entspricht dem Gebot (`besteht`); eine nicht anonymisierte Übergabe hat nach dem Text keine genannte Rechtsfolge (`nichtGeregelt`), kein Ausschluss.
     * @key p124/abs3/satz2 -/
-def uebergabeDesMaterials (anonymisiert : Bool) : Ausgang := vonWertungNotwendig (Wertung.ofBool anonymisiert)
+def uebergabeDesMaterials (anonymisiert : Bool) : Ausgang := if anonymisiert then .besteht else .nichtGeregelt
 
 /-- § 124 Abs 3 Satz 3: Im Übrigen ist dafür Sorge zu tragen, dass Daten aus molekulargenetischen Untersuchungen nur insoweit einer bestimmten Person zugeordnet werden können, als dies für den Untersuchungszweck (Abs 1 und 4) erforderlich ist: Ist die Zuordnung nicht erforderlich, ist sie `ausgeschlossen`; ist sie es, sagt der Satz nichts weiter (`nichtGeregelt`); offen bleibt offen.
     * @key p124/abs3/satz3 -/
@@ -178,9 +187,9 @@ def zuordnungDerDatenZulaessig (fuerUntersuchungszweckErforderlich : Wertung) : 
 
 /-- Beispiele zur Durchführung. -/
 theorem dna_durchfuehrung_beispiele :
-    sachverstaendigerBeauftragbar .gerichtlicheMedizin = .nichtGeregelt ∧ sachverstaendigerBeauftragbar .forensischeMolekularbiologie = .nichtGeregelt ∧
-    sachverstaendigerBeauftragbar .anderes = .ausgeschlossen ∧
-    uebergabeDesMaterials true = .nichtGeregelt ∧ uebergabeDesMaterials false = .ausgeschlossen ∧
+    sachverstaendigerBeauftragbar .gerichtlicheMedizin = .besteht ∧ sachverstaendigerBeauftragbar .forensischeMolekularbiologie = .besteht ∧
+    sachverstaendigerBeauftragbar .anderes = .nichtGeregelt ∧
+    uebergabeDesMaterials true = .besteht ∧ uebergabeDesMaterials false = .nichtGeregelt ∧
     zuordnungDerDatenZulaessig .ja = .nichtGeregelt ∧ zuordnungDerDatenZulaessig .nein = .ausgeschlossen ∧ zuordnungDerDatenZulaessig .offen = .offen := by
   decide
 
@@ -201,14 +210,14 @@ theorem dna_verwendung_beispiele :
     vernichtungspflicht .nein true = .nichtGeregelt := by
   decide
 
-/-- § 124 Abs 5: Daten, die auf Grund dieser Bestimmung ermittelt wurden, sind den Sicherheitsbehörden auf deren Verlangen zu übermitteln, soweit Ermittlung und Verarbeitung dieser Daten nach sicherheitspolizeilichen Vorschriften (§§ 65 bis 67, 75 SPG) zulässig wäre: Pflicht (`besteht`), wenn verlangt und zulässig; ist es nach dem SPG nicht zulässig, ist sie `ausgeschlossen`; offen bleibt offen; ohne Verlangen nichts geregelt.
+/-- § 124 Abs 5: Daten, die auf Grund dieser Bestimmung ermittelt wurden, sind den Sicherheitsbehörden auf deren Verlangen zu übermitteln, soweit Ermittlung und Verarbeitung dieser Daten nach sicherheitspolizeilichen Vorschriften (§§ 65 bis 67, 75 SPG) zulässig wäre: Pflicht (`besteht`), wenn verlangt und zulässig; ist es nach dem SPG nicht zulässig, sagt der Absatz nichts (`nichtGeregelt`: ‚soweit‘ ohne ‚nur‘ nennt eine Voraussetzung, keinen Ausschluss; das Verbot der Weitergabe ergibt sich dann aus dem SPG, nicht aus § 124); offen bleibt offen; ohne Verlangen nichts geregelt.
     * @key p124/abs5 -/
 def uebermittlungAnSicherheitsbehoerde (verlangt : Bool) (nachSpgZulaessig : Wertung) : Ausgang :=
-  if verlangt then vonWertungAusloesend nachSpgZulaessig else .nichtGeregelt
+  if verlangt then vonWertungHinreichend nachSpgZulaessig else .nichtGeregelt
 
 /-- Beispiele zur Übermittlung. -/
 theorem dna_uebermittlung_beispiele :
-    uebermittlungAnSicherheitsbehoerde true .ja = .besteht ∧ uebermittlungAnSicherheitsbehoerde true .nein = .ausgeschlossen ∧ uebermittlungAnSicherheitsbehoerde true .offen = .offen ∧
+    uebermittlungAnSicherheitsbehoerde true .ja = .besteht ∧ uebermittlungAnSicherheitsbehoerde true .nein = .nichtGeregelt ∧ uebermittlungAnSicherheitsbehoerde true .offen = .offen ∧
     uebermittlungAnSicherheitsbehoerde false .ja = .nichtGeregelt := by
   decide
 

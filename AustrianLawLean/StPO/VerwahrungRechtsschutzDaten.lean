@@ -1,5 +1,7 @@
 import AustrianLawLean.StPO.AufbereitungAuswertungDaten
 import AustrianLawLean.StPO.EinspruchRechtsverletzung
+import AustrianLawLean.StPO.AntragEinstellung
+import AustrianLawLean.StPO.Beweisantraege
 
 /-!
 # Verwahrung der Originalsicherung und der Daten, Rechtsschutzbeauftragter bei der Beschlagnahme von Datenträgern und Daten (§§ 115k, 115l StPO)
@@ -50,8 +52,9 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 115k (0 T
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚§ 144 Abs 1 und 3 gilt sinngemäß‘ (§ 115l Abs 1 Satz 4):** Das Modell rechnet nur den ersten Halbsatz (nur bei besonders schwerwiegenden Gründen, die den Eingriff verhältnismäßig erscheinen lassen); § 144 ist in diesem Paket nicht modelliert.
-* **‚Im Übrigen ist eine Einsichtnahme unzulässig‘ (§ 115k Satz 1):** Das Modell liest es nach dem vorangehenden Satzteil: Zugriff und Einsichtnahme sind ausgeschlossen, außer im Fall des § 115f Abs 5 (`zugriffAufOriginalsicherung`); ob im Fall des § 115f Abs 5 die Einsichtnahme zugleich erlaubt ist, sagt der Text nicht (nicht geregelt).
+* **‚§ 144 Abs 1 und 3 gilt sinngemäß‘ (§ 115l Abs 1 Satz 4):** Das Modell rechnet nur den ersten Halbsatz (nur bei besonders schwerwiegenden Gründen, die den Eingriff verhältnismäßig erscheinen lassen); § 144 gehört zu einem späteren Paket und ist noch nicht modelliert (die Brücke ist Folgearbeit).
+* **‚Im Übrigen ist eine Einsichtnahme unzulässig‘ (§ 115k Satz 1):** Außerhalb des Falls des § 115f Abs 5 sind Zugriff und Einsichtnahme ausgeschlossen (`zugriffAufOriginalsicherung`, `einsichtnahmeInOriginalsicherung`). Ob ‚im Übrigen‘ auch im Fall des § 115f Abs 5 gilt (Einsichtnahme zusätzlich zum Zugriff unzulässig) oder nur den Rest meint, sagt der Text nicht: Das Modell führt beide Lesarten als Eingabe imUebrigenAuchImFallAbs5.
+* **‚Soweit‘, ‚sofern‘ ohne ‚nur‘ (§ 115k Satz 2, § 115l Abs 2):** Hinreichende Bedingung, bei Fehlen ‚nicht geregelt‘, nie `ausgeschlossen`; Verbote stehen nur, wo der Text sie ausdrückt (§ 115k Satz 1 ‚nicht zugegriffen werden‘, ‚unzulässig‘; § 115l Abs 1 Satz 4 ‚nur‘).
 * **‚Rechtsmittelfrist des Beschuldigten‘ (§ 115l Abs 4):** Das Modell rechnet die Frist der Beschwerde (14 Tage, § 88 Abs 1) und des Einspruchs (6 Wochen ab Kenntnis, § 106 Abs 3) je nach dem gegen die Maßnahme eingelegten Rechtsmittel; ob die Frist ab der Zustellung an den Beschuldigten oder an den Rechtsschutzbeauftragten läuft, sagt der Text nicht: Er sagt „Rechtsmittelfrist des Beschuldigten“ (`rechtsmittelRechtErloschen`, der Tag der Bekanntmachung an den Beschuldigten ist Eingabe).
 
 ## Befunde
@@ -59,9 +62,13 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 115k (0 T
 * **Verwahrung (`datenverwahrung_verwahrung_beispiele`):** Bis zur Berichterstattung über die abschließende Auswertung sorgt die Kriminalpolizei für die Verwahrung, danach die Staatsanwaltschaft; wird die Aufbereitung nicht von der Kriminalpolizei durchgeführt, sagt § 115k Satz 2 nichts. Die Aufbewahrungspflicht endet mit der rechtskräftigen Beendigung, die Löschung nach § 115h Abs 2 beginnt dort (Brücke `aufbewahrung_endet_mit_loeschung`).
 * **Ermächtigung (`datenverwahrung_ermaechtigung_beispiele`):** Bei den Personen des Abs 1 Satz 3 ist der Rechtsschutzbeauftragte zugleich mit dem Antrag zu informieren und um Ermächtigung zu ersuchen; nach dem Rechtssatz entfällt das bei Journalisten, wenn die Information nicht im Schutzbereich liegt oder sie selbst dringend verdächtig sind.
 * **Überschreitung (`ueberschreitung_ist_aufbereitungsmangel`):** Dass die Anordnung und die Bewilligung nicht überschritten werden, rechnet über denselben Umfangsvergleich wie `AufbereitungAuswertungDaten.aufbereitungsmaengel` (Brücke zu § 115h Abs 1 Satz 1).
-* **Rechtsmittel (`datenverwahrung_rechtsmittel_beispiele`):** Das Beschwerderecht des Rechtsschutzbeauftragten erlischt mit dem Ende der Beschwerdefrist des Beschuldigten (14 Tage, Fristende nach § 84 Abs 1 Z 5), das Einspruchsrecht mit dem Ende der Einspruchsfrist (6 Wochen).
+* **Rechtsmittel (`datenverwahrung_rechtsmittel_beispiele`):** Das Beschwerderecht des Rechtsschutzbeauftragten erlischt mit dem Ende der Beschwerdefrist des Beschuldigten (14 Tage), das Einspruchsrecht mit dem Ende der Einspruchsfrist (6 Wochen); beide Enden führen das rechnerische und das nach § 84 Abs 1 Z 5 verschobene Ende (`beschwerderechtEnde`, `einspruchsrechtEnde`).
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender` (siehe `StPO.Fristberechnung84`). Die Rechtsmittelfristen sind die der Module `StPO.Beschluesse` und `StPO.EinspruchRechtsverletzung`; § 115l Abs 4 verweist auf sie nur als „Rechtsmittelfrist des Beschuldigten“.
+
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 55 Mutanten, 48 gültig, 46 getötet, 2 überlebt, 7 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig). Kein Satz ohne brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -75,13 +82,14 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 115k, 115l StPO: Verwahrung von Originalsicherung, Arbeitskopie und Ergebnis der Datenaufbereitung, Rechtsschutzbeauftragter bei der Beschlagnahme von Datenträgern und Daten (Information, Ermächtigung, Einsicht, Überwachung, Rechtsmittel, Vernichtung) | `datenverwahrung_verwahrung_beispiele`, `aufbewahrung_endet_mit_loeschung`, `datenverwahrung_ermaechtigung_beispiele`, `ueberschreitung_ist_aufbereitungsmangel`, `datenverwahrung_rechtsmittel_beispiele`, `rsb_nach_beendigung_beispiele`
+-- Modultabelle: §§ 115k, 115l StPO, OGH RS0142758, RS0142759 | `datenverwahrung_verwahrung_beispiele`, `aufbewahrung_endet_mit_loeschung`, `datenverwahrung_ermaechtigung_beispiele`, `ueberschreitung_ist_aufbereitungsmangel`, `datenverwahrung_rechtsmittel_beispiele`, `rsb_nach_beendigung_beispiele`
 
 namespace AustrianLawLean.StPO.VerwahrungRechtsschutzDaten
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender Ende)
+open AustrianLawLean.StPO.AntragEinstellung (endeMitOderOhneVerschiebung vonWertungVerbot)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen (Datenumfang imUmfangDerEntscheidung)
 open AustrianLawLean.StPO.AufbereitungAuswertungDaten (Verfahrensende loeschung)
@@ -89,19 +97,29 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 115k: Verwahrung -/
 
-/-- § 115k Satz 1, erster Teil: Die Originalsicherung und die Arbeitskopie sind auf geeignete Art und Weise gegen unbefugte Einsichtnahme oder Veränderung zu sichern. Fehlt eine der beiden Sicherungen, ist das ein Mangel (Pflicht ohne genannte Rechtsfolge).
+/-- Woran die Sicherung nach § 115k Satz 1 scheitert. -/
+inductive Sicherungsmangel where
+  | einsichtnahmeNichtGesichert
+  | veraenderungNichtGesichert
+  deriving DecidableEq, Repr
+
+/-- § 115k Satz 1, erster Teil: Die Originalsicherung und die Arbeitskopie sind auf geeignete Art und Weise gegen unbefugte Einsichtnahme oder Veränderung zu sichern. Fehlt eine der beiden Sicherungen, ist das ein Mangel (Ordnungsvorschrift ohne genannte Rechtsfolge).
     * @key p115k/t1/satz1 -/
-def sicherungsmaengel (gegenUnbefugteEinsichtnahmeGesichert gegenVeraenderungGesichert : Bool) : List String :=
-  (if gegenUnbefugteEinsichtnahmeGesichert then [] else ["Einsichtnahme"]) ++ (if gegenVeraenderungGesichert then [] else ["Veränderung"])
+def sicherungsmaengel (gegenUnbefugteEinsichtnahmeGesichert gegenVeraenderungGesichert : Bool) : List Sicherungsmangel :=
+  (if gegenUnbefugteEinsichtnahmeGesichert then [] else [.einsichtnahmeNichtGesichert]) ++ (if gegenVeraenderungGesichert then [] else [.veraenderungNichtGesichert])
 
 /-- § 115k Satz 1, zweiter Teil: Originalsicherung und Arbeitskopie sind bis zur rechtskräftigen Beendigung des Strafverfahrens aufzubewahren (`besteht`); danach regelt § 115k nichts (`nichtGeregelt`; die Löschung folgt aus § 115h Abs 2).
     * @key p115k/t1/satz1 -/
 def aufbewahrungspflicht (strafverfahrenRechtskraeftigBeendet : Bool) : Ausgang := if strafverfahrenRechtskraeftigBeendet then .nichtGeregelt else .besteht
 
-/-- § 115k Satz 1, dritter und vierter Teil: Auf die Originalsicherung und die Arbeitskopie darf außer im Fall des § 115f Abs 5 nicht zugegriffen werden; im Übrigen ist eine Einsichtnahme unzulässig. Lesart: „im Übrigen“ bezieht sich auf das, was nach dem Zugriffsverbot bleibt: Die Einsichtnahme ist außerhalb des Falls des § 115f Abs 5 ausgeschlossen. Im Fall des
-    § 115f Abs 5 sagt der Satz nichts (`nichtGeregelt`).
+/-- § 115k Satz 1, dritter Teil: Auf die Originalsicherung und die Arbeitskopie darf außer im Fall des § 115f Abs 5 nicht zugegriffen werden: Außerhalb dieses Falls ist der Zugriff `ausgeschlossen`; im Fall des § 115f Abs 5 sagt der Satz nichts (`nichtGeregelt`).
     * @key p115k/t1/satz1 -/
 def zugriffAufOriginalsicherung (fallDesParagraph115fAbs5 : Bool) : Ausgang := if fallDesParagraph115fAbs5 then .nichtGeregelt else .ausgeschlossen
+
+/-- § 115k Satz 1, vierter Teil: „Im Übrigen ist eine Einsichtnahme unzulässig.“ Außerhalb des Falls des § 115f Abs 5 ist die Einsichtnahme `ausgeschlossen` (sie folgt dem Zugriffsverbot). **Lesart (Wortlautfrage):** Ob ‚im Übrigen‘ auch im Fall des § 115f Abs 5 gilt (die Einsichtnahme ist dann zusätzlich zum Zugriff unzulässig, `imUebrigenAuchImFallAbs5` `ja`: `ausgeschlossen`) oder nur das Zugriffsverbot ergänzt (`nein`: im Fall Abs 5 sagt der Satz nichts, `nichtGeregelt`), sagt der Text nicht; `offen` bleibt `offen`.
+    * @key p115k/t1/satz1 -/
+def einsichtnahmeInOriginalsicherung (fallDesParagraph115fAbs5 : Bool) (imUebrigenAuchImFallAbs5 : Wertung) : Ausgang :=
+  if fallDesParagraph115fAbs5 then vonWertungVerbot imUebrigenAuchImFallAbs5 else .ausgeschlossen
 
 /-- § 115k Satz 2: Für die Verwahrung von Datenträgern, sofern sie nicht zurückgestellt werden können, und des Ergebnisses der Datenaufbereitung sorgt, wenn die Kriminalpolizei die Daten aufbereitet, bis zur Berichterstattung über die abschließende Auswertung (§ 115i) die Kriminalpolizei, danach die Staatsanwaltschaft. Wird nicht von der Kriminalpolizei aufbereitet oder handelt es sich um einen
     zurückstellbaren Datenträger, sagt der Satz nichts (`none`).
@@ -113,10 +131,12 @@ def verwahrungDurch (aufbereitungDurchKriminalpolizei datentraegerNichtZurueckst
 
 /-- Beispiele zu § 115k: Sicherung; Aufbewahrung endet mit der Rechtskraft; Zugriff nur im Fall des § 115f Abs 5; Verwahrung wechselt mit dem Bericht. -/
 theorem datenverwahrung_verwahrung_beispiele :
-    sicherungsmaengel true true = [] ∧ sicherungsmaengel false true = ["Einsichtnahme"] ∧ sicherungsmaengel true false = ["Veränderung"] ∧
-    sicherungsmaengel false false = ["Einsichtnahme", "Veränderung"] ∧
+    sicherungsmaengel true true = [] ∧ sicherungsmaengel false true = [.einsichtnahmeNichtGesichert] ∧ sicherungsmaengel true false = [.veraenderungNichtGesichert] ∧
+    sicherungsmaengel false false = [.einsichtnahmeNichtGesichert, .veraenderungNichtGesichert] ∧
     aufbewahrungspflicht false = .besteht ∧ aufbewahrungspflicht true = .nichtGeregelt ∧
     zugriffAufOriginalsicherung false = .ausgeschlossen ∧ zugriffAufOriginalsicherung true = .nichtGeregelt ∧
+    einsichtnahmeInOriginalsicherung false .nein = .ausgeschlossen ∧ einsichtnahmeInOriginalsicherung false .ja = .ausgeschlossen ∧
+    einsichtnahmeInOriginalsicherung true .ja = .ausgeschlossen ∧ einsichtnahmeInOriginalsicherung true .nein = .nichtGeregelt ∧ einsichtnahmeInOriginalsicherung true .offen = .offen ∧
     verwahrungDurch true true false = some .kriminalpolizei ∧ verwahrungDurch true true true = some .staatsanwaltschaft ∧
     verwahrungDurch false true false = none ∧ verwahrungDurch true false false = none := by
   decide
@@ -208,24 +228,33 @@ inductive Anregender where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 115l Abs 3 Satz 3: Auf Anregung der Staatsanwaltschaft kann der Rechtsschutzbeauftragte die Prüfungen vornehmen; ein Recht auf Anregung kommt auch dem Beschuldigten, dem Opfer und von der Ermittlungsmaßnahme Betroffenen zu (§ 55): `besteht` für die vier genannten; für andere sagt der Satz nichts (`nichtGeregelt`).
+/-- § 115l Abs 3 Satz 3: Auf Anregung der Staatsanwaltschaft kann der Rechtsschutzbeauftragte die Prüfungen vornehmen; ein Recht auf Anregung kommt auch dem Beschuldigten, dem Opfer und von der Ermittlungsmaßnahme Betroffenen zu (§ 55): `besteht` für die vier genannten (für den Beschuldigten als Antragsrecht nach § 55 Abs 1 Satz 1, `Beweisantraege.antragsrecht`); für andere sagt der Satz nichts (`nichtGeregelt`).
     * @key p115l/abs3/satz3 -/
 def anregungsrecht : Anregender → Ausgang
+  | .beschuldigter => AustrianLawLean.StPO.Beweisantraege.antragsrecht true
   | .andere => .nichtGeregelt
   | _ => .besteht
 
-/-- § 115l Abs 3 Satz 4: Der Rechtsschutzbeauftragte hat mitzuteilen, ob er einer Anregung nachkommt; die Mitteilung hat eine Begründung zu enthalten: Fehlt die Mitteilung oder die Begründung, ist das ein Mangel (Pflicht ohne genannte Rechtsfolge).
+/-- Woran die Mitteilung nach Abs 3 Satz 4 scheitert. -/
+inductive Mitteilungsmangel where
+  | mitteilungFehlt
+  | begruendungFehlt
+  deriving DecidableEq, Repr
+
+/-- § 115l Abs 3 Satz 4: Der Rechtsschutzbeauftragte hat mitzuteilen, ob er einer Anregung nachkommt; die Mitteilung hat eine Begründung zu enthalten: Fehlt die Mitteilung oder die Begründung, ist das ein Mangel (Ordnungsvorschrift ohne genannte Rechtsfolge).
     * @key p115l/abs3/satz4 -/
-def mitteilungsmaengel (mitgeteilt begruendet : Bool) : List String :=
-  if mitgeteilt then (if begruendet then [] else ["Begründung"]) else ["Mitteilung"]
+def mitteilungsmaengel (mitgeteilt begruendet : Bool) : List Mitteilungsmangel :=
+  if mitgeteilt then (if begruendet then [] else [.begruendungFehlt]) else [.mitteilungFehlt]
 
-/-- Das Ende des Beschwerderechts des Rechtsschutzbeauftragten: das Ende der Beschwerdefrist des Beschuldigten (14 Tage, § 88 Abs 1, nach § 84 Abs 1 Z 5), gerechnet ab dem Tag der Bekanntmachung der Bewilligung an den Beschuldigten (`Beschluesse.beschwerdefristEnde`). -/
-def beschwerderechtEnde (k : Fristkalender) (bekanntmachungAnBeschuldigten : Tag) : Tag :=
-  AustrianLawLean.StPO.Beschluesse.beschwerdefristEnde k bekanntmachungAnBeschuldigten
+/-- Das Ende des Beschwerderechts des Rechtsschutzbeauftragten: das Ende der Beschwerdefrist des Beschuldigten (14 Tage, § 88 Abs 1 Satz 2), gerechnet ab dem Tag der Bekanntmachung der Bewilligung an den Beschuldigten (der Tag zählt nicht, § 84 Abs 1 Z 3). Ob § 84 Abs 1 Z 5 das Ende auf den nächsten Werktag rückt, sagt § 115l Abs 4 nicht (er verweist nur auf die ‚Rechtsmittelfrist des Beschuldigten‘): Das Ergebnis führt beide Enden (`endeMitOderOhneVerschiebung`; das verschobene Ende ist `Beschluesse.beschwerdefristEnde`).
+    * @key p115l/abs4 -/
+def beschwerderechtEnde (k : Fristkalender) (bekanntmachungAnBeschuldigten : Tag) : Ende :=
+  endeMitOderOhneVerschiebung k (bekanntmachungAnBeschuldigten + 14)
 
-/-- Das Ende des Einspruchsrechts des Rechtsschutzbeauftragten: das Ende der Einspruchsfrist des Beschuldigten (sechs Wochen ab Kenntnis, § 106 Abs 3, nach § 84 Abs 1 Z 5; `EinspruchRechtsverletzung.einspruchsfristEnde`). -/
-def einspruchsrechtEnde (k : Fristkalender) (kenntnisDesBeschuldigten : Tag) : Tag :=
-  AustrianLawLean.StPO.EinspruchRechtsverletzung.einspruchsfristEnde k kenntnisDesBeschuldigten
+/-- Das Ende des Einspruchsrechts des Rechtsschutzbeauftragten: das Ende der Einspruchsfrist des Beschuldigten (sechs Wochen ab Kenntnis, § 106 Abs 3, 42 Tage; der Tag der Kenntnis zählt nicht). Wie beim Beschwerderecht führt das Ergebnis beide Enden (`endeMitOderOhneVerschiebung`; das verschobene Ende ist `EinspruchRechtsverletzung.einspruchsfristEnde`).
+    * @key p115l/abs4 -/
+def einspruchsrechtEnde (k : Fristkalender) (kenntnisDesBeschuldigten : Tag) : Ende :=
+  endeMitOderOhneVerschiebung k (kenntnisDesBeschuldigten + 42)
 
 /-- Welches Rechtsmittel (Abs 4). -/
 inductive Rechtsmittel where
@@ -234,14 +263,14 @@ inductive Rechtsmittel where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 115l Abs 4: Dem Rechtsschutzbeauftragten steht Beschwerde gegen die Bewilligung und Einspruch gegen Anordnung und Durchführung zu (`besteht`); dieses Recht erlischt mit dem Ablauf der Rechtsmittelfrist des Beschuldigten (danach `ausgeschlossen`). Gegen anderes sagt der Absatz nichts (`nichtGeregelt`). `tagDerRechtsmitteleinlegung` ist der Tag, an dem der
+/-- § 115l Abs 4: Dem Rechtsschutzbeauftragten steht Beschwerde gegen die Bewilligung und Einspruch gegen Anordnung und Durchführung zu (`besteht`); dieses Recht erlischt mit dem Ablauf der Rechtsmittelfrist des Beschuldigten (danach `ausgeschlossen`; zwischen dem rechnerischen und dem nach § 84 Abs 1 Z 5 verschobenen Ende `offen`). Gegen anderes sagt der Absatz nichts (`nichtGeregelt`). `tagDerRechtsmitteleinlegung` ist der Tag, an dem der
     Rechtsschutzbeauftragte das Rechtsmittel einlegen will; `beginn` ist der Tag der Bekanntmachung (Beschwerde) bzw. der Kenntnis des Beschuldigten (Einspruch).
     * @key p115l/abs4 -/
 def rechtsmittelRechtErloschen (k : Fristkalender) (r : Rechtsmittel) (beginn tagDerEinlegung : Tag) : Ausgang :=
   match r with
   | .anderes => .nichtGeregelt
-  | .beschwerdeGegenBewilligung => if tagDerEinlegung ≤ beschwerderechtEnde k beginn then .besteht else .ausgeschlossen
-  | .einspruchGegenAnordnungOderDurchfuehrung => if tagDerEinlegung ≤ einspruchsrechtEnde k beginn then .besteht else .ausgeschlossen
+  | .beschwerdeGegenBewilligung => vonWertungAusloesend ((beschwerderechtEnde k beginn).rechtzeitig tagDerEinlegung)
+  | .einspruchGegenAnordnungOderDurchfuehrung => vonWertungAusloesend ((einspruchsrechtEnde k beginn).rechtzeitig tagDerEinlegung)
 
 /-- § 115l Abs 5 Satz 1: Der Rechtsschutzbeauftragte ist berechtigt, die Vernichtung von Daten (§ 115i Abs 5) zu beantragen.
     * @key p115l/abs5/satz1 -/
@@ -275,16 +304,21 @@ theorem datenverwahrung_ermaechtigung_beispiele :
     geheimhaltungGegenRechtsschutzbeauftragtenGeltend true = .ausgeschlossen ∧ geheimhaltungGegenRechtsschutzbeauftragtenGeltend false = .nichtGeregelt := by
   decide
 
-/-- Beispiele zu Abs 3 bis 6: Überwachung, Anregungsrecht, Mitteilung, Rechtsmittel (Beschwerdefrist 14 Tage, Einspruchsfrist 6 Wochen; Fristenden nach § 84 Abs 1 Z 5), Vernichtung, Einsicht nach Beendigung. Bekanntmachung am Donnerstag, dem 3. Dezember 2026: Die Beschwerdefrist endet am Donnerstag, dem 17. Dezember 2026; am 18. Dezember ist das Recht erloschen. Kenntnis am Montag, dem 2. November 2026: sechs Wochen enden am
+/-- Beispiele zu Abs 3 bis 6: Überwachung, Anregungsrecht, Mitteilung, Rechtsmittel (Beschwerdefrist 14 Tage, Einspruchsfrist 6 Wochen; Fristenden nach § 84 Abs 1 Z 5), Vernichtung, Einsicht nach Beendigung. Bekanntmachung am Donnerstag, dem 3. Dezember 2026: Die Beschwerdefrist endet am Donnerstag, dem 17. Dezember 2026 (beide Enden fallen zusammen); am 18. Dezember ist das Recht erloschen. Bekanntmachung am Samstag, dem 5. Dezember 2026: rechnerisches Ende Samstag, der 19. Dezember, verschoben Montag, der 21. Dezember: dazwischen `offen`. Kenntnis am Montag, dem 2. November 2026: sechs Wochen enden am
     Montag, dem 14. Dezember 2026. -/
 theorem datenverwahrung_rechtsmittel_beispiele :
     gelegenheitZurUeberwachung .aufbereitung = .besteht ∧ gelegenheitZurUeberwachung .auswertung = .besteht ∧ gelegenheitZurUeberwachung .raumDerAufbewahrung = .besteht ∧
     gelegenheitZurUeberwachung .raumDerAufbereitung = .besteht ∧ gelegenheitZurUeberwachung .sonstiges = .nichtGeregelt ∧
     anregungsrecht .staatsanwaltschaft = .besteht ∧ anregungsrecht .beschuldigter = .besteht ∧ anregungsrecht .opfer = .besteht ∧ anregungsrecht .vonDerMassnahmeBetroffener = .besteht ∧
     anregungsrecht .andere = .nichtGeregelt ∧
-    mitteilungsmaengel true true = [] ∧ mitteilungsmaengel true false = ["Begründung"] ∧ mitteilungsmaengel false false = ["Mitteilung"] ∧
+    mitteilungsmaengel true true = [] ∧ mitteilungsmaengel true false = [.begruendungFehlt] ∧ mitteilungsmaengel false false = [.mitteilungFehlt] ∧
     rechtsmittelRechtErloschen (argKalender .offen) .beschwerdeGegenBewilligung (tagNr 2026 12 3) (tagNr 2026 12 17) = .besteht ∧
     rechtsmittelRechtErloschen (argKalender .offen) .beschwerdeGegenBewilligung (tagNr 2026 12 3) (tagNr 2026 12 18) = .ausgeschlossen ∧
+    beschwerderechtEnde (argKalender .offen) (tagNr 2026 12 5) = .offen (tagNr 2026 12 19) (tagNr 2026 12 21) ∧
+    rechtsmittelRechtErloschen (argKalender .offen) .beschwerdeGegenBewilligung (tagNr 2026 12 5) (tagNr 2026 12 19) = .besteht ∧
+    rechtsmittelRechtErloschen (argKalender .offen) .beschwerdeGegenBewilligung (tagNr 2026 12 5) (tagNr 2026 12 20) = .offen ∧
+    rechtsmittelRechtErloschen (argKalender .offen) .beschwerdeGegenBewilligung (tagNr 2026 12 5) (tagNr 2026 12 21) = .offen ∧
+    rechtsmittelRechtErloschen (argKalender .offen) .beschwerdeGegenBewilligung (tagNr 2026 12 5) (tagNr 2026 12 22) = .ausgeschlossen ∧
     rechtsmittelRechtErloschen (argKalender .offen) .einspruchGegenAnordnungOderDurchfuehrung (tagNr 2026 11 2) (tagNr 2026 12 14) = .besteht ∧
     rechtsmittelRechtErloschen (argKalender .offen) .einspruchGegenAnordnungOderDurchfuehrung (tagNr 2026 11 2) (tagNr 2026 12 15) = .ausgeschlossen ∧
     rechtsmittelRechtErloschen (argKalender .offen) .anderes (tagNr 2026 11 2) (tagNr 2026 12 15) = .nichtGeregelt := by

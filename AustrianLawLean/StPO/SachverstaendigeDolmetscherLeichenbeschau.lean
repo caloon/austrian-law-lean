@@ -1,4 +1,5 @@
 import AustrianLawLean.StPO.Fristberechnung84
+import AustrianLawLean.StPO.AntragEinstellung
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.AusschliessungBefangenheit
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
@@ -102,6 +103,9 @@ Gelesen und nicht übernommen: RS0117263, RS0102833, RS0097360 (Nichtigkeitsbesc
 
 * **‚Sinngemäß‘ in § 126 Abs 4 Satz 1:** Die Befangenheitsgründe des § 47 Abs 1 gelten sinngemäß; das Modell nimmt die Wertungen der Z 1 bis 3 als Eingabe (Z 1 und Z 3 nach `AusschliessungBefangenheit.organAusschlussZ1` und `organAusschlussZ3`; Z 2 betrifft Organe der Kriminalpolizei und der Staatsanwaltschaft und ist beim Sachverständigen eine Eingabe).
 * **‚Binnen 14 Tagen ab Zustellung, Kenntnis eines Befangenheitsgrundes oder Vorliegen begründeter Zweifel‘ (§ 126 Abs 5 Satz 1):** Das Modell rechnet die 14 Tage ab dem jeweils maßgeblichen Ereignis, das der Aufrufer angibt; welches Ereignis bei mehreren zeitlich auseinanderliegenden gilt, sagt der Text nicht (antragRechtzeitig).
+* **Fristen mit zwei Enden (§ 126 Abs 3b Satz 2, Abs 5 Satz 1):** Der Text nennt die 14 Tage eine Frist (‚binnen 14 Tagen‘), sagt aber nicht, ob § 84 Abs 1 Z 5 das Ende auf den nächsten Werktag rückt: Das Modell führt beide Enden (`mitteilungFristEnde`, `antragRechtzeitig`; zwischen beiden Enden ist die Rechtzeitigkeit `offen`).
+* **‚Ist … zu bestellen‘, ‚sofern nicht‘, ‚soweit‘ ohne ‚nur‘ (§ 126 Abs 2a, § 127 Abs 1 Satz 1, Abs 3 Satz 2):** Sollvorschriften und Voraussetzungen ohne ‚nur‘ sind hinreichende Bedingungen; wer anders handelt, wird nicht ausgeschlossen, sondern der Satz sagt dazu nichts (‚nicht geregelt‘). So ist die Bestellung eines Dolmetschers aus einer anderen als der vorgesehenen Quelle ohne die Voraussetzungen des Abs 2b nicht `ausgeschlossen`, sondern nicht geregelt (`dolmetscherBestellbar`); ausgeschlossen ist nur, was der Text mit ‚nur‘, Anordnungsvorbehalten oder ‚darf nicht‘ ausdrückt (Abs 2 Satz 2 der Obduktion: Anordnung durch die Staatsanwaltschaft).
+* **Begriffe (§ 125):** Die Begriffe sind Voraussetzung der Rechenregeln: `sachverstaendigerZuBestellen`, `dolmetscherZuBestellen`, `leichenbeschauPflicht` und `obduktionZulaessig` nehmen das Ergebnis von `istSachverstaendiger`, `istDolmetscher`, `istLeichenbeschau` und `istObduktion` als Eingabe; ist der Begriff nicht erfüllt, sagt der Absatz nichts (‚nicht geregelt‘).
 * **‚Überdies … wenn die Verzögerung verschuldet ist‘ (§ 127 Abs 5 Satz 2):** Das Modell rechnet die Geldstrafe als Befugnis des Gerichts bei verschuldeter Verzögerung, ohne dass Mahnung und wesentliche Überschreitung (Satz 1) hinzukommen müssten; der Text nennt sie bei Satz 2 nicht ausdrücklich.
 * **‚Grundsätzlich am Ort der Auffindung‘ (§ 128 Abs 1):** Das Modell rechnet die Besichtigung am Ort der Auffindung als Regel; liegt ein Ausnahmegrund vor (Eingabe), sagt der Satz nichts (nicht geregelt).
 * **‚Eine Frist trotz Mahnung wesentlich überschreitet‘ (§ 127 Abs 5 Satz 1):** ‚Wesentlich‘ ist eine Eingabe (ohne Zahl).
@@ -112,7 +116,7 @@ Gelesen und nicht übernommen: RS0117263, RS0102833, RS0097360 (Nichtigkeitsbesc
 
 * **Begriffe (`sachverstaendige_begriffe_beispiele`):** Leichenbeschau und Obduktion schließen einander aus (die Obduktion öffnet die Leiche, die Leichenbeschau besichtigt nur die äußere Beschaffenheit).
 * **Bestellung (`sachverstaendige_bestellung_beispiele`):** Sachverständige bei erforderlichem Fachwissen, über das die Behörden nicht verfügen; Dolmetscher bei Übersetzungshilfe, Vernehmung einer nicht sprachkundigen Person oder erforderlicher Übersetzung; die Dolmetscher kommen von BMJ oder BMI, andere nur unter den Voraussetzungen des Abs 2b; die Bestellung trifft die Staatsanwaltschaft, im gerichtlichen Verfahren das Gericht.
-* **Fristen (`sachverstaendige_fristen_beispiele`):** Der Sachverständige hat binnen 14 Tagen ab Zustellung mitzuteilen, wenn er die Frist nicht einhalten kann; der Beschuldigte hat 14 Tage für den Enthebungsantrag; Fristende nach § 84 Abs 1 Z 5.
+* **Fristen (`sachverstaendige_fristen_beispiele`):** Der Sachverständige hat binnen 14 Tagen ab Zustellung mitzuteilen, wenn er die Frist nicht einhalten kann; der Beschuldigte hat 14 Tage für den Enthebungsantrag; beide Fristen führen das rechnerische und das nach § 84 Abs 1 Z 5 verschobene Ende.
 * **Enthebung (`sachverstaendige_enthebung_beispiele`):** Befangenheit oder Zweifel an der Sachkunde; Nichtigkeit bei den Z 1 und 2.
 * **Rechte und Pflichten (`sachverstaendige_pflichten_beispiele`):** Anwesenheit und Akteneinsicht, Geheimhaltung wie beim Rechtsschutzbeauftragten (Brücke `geheimhaltung_wie_47a`), Ladungen.
 * **Weiterer Sachverständiger (`weiterer_sv_beispiele`):** Bei Mangel oder erheblicher Abweichung, wenn Befragung die Bedenken nicht beseitigt (RS0120023); bei psychischen Zuständen ein Sachverständiger mit Lehrbefugnis.
@@ -120,6 +124,10 @@ Gelesen und nicht übernommen: RS0117263, RS0102833, RS0097360 (Nichtigkeitsbesc
 * **Leichenbeschau und Obduktion (`leichenbeschau_beispiele`, `obduktion_beispiele`, `exhumierung_beispiele`):** Leichenbeschau, wenn der natürliche Tod nicht feststeht; Obduktion, wenn nicht ausgeschlossen ist, dass der Tod durch eine Straftat verursacht wurde; Anordnung durch die Staatsanwaltschaft; Beauftragung einer Universitätseinheit oder eines Sachverständigen ohne Angehörigkeit zum wissenschaftlichen Personal; Übertragung der Verantwortung.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender` (siehe `StPO.Fristberechnung84`). Beträge sind in Cent.
+
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 151 Mutanten, 141 gültig, 127 getötet, 14 überlebt, 10 ungültig. Die 14 Überlebenden vertauschen oder gruppieren nur die Operanden von `Wertung.und` oder `Wertung.oder` neu (gleichwertig). Kein Satz ohne brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -134,13 +142,14 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`), außer d
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 125, 126, 127, 128 StPO: Sachverständige, Dolmetscher, Leichenbeschau und Obduktion, Bestellung, Enthebung (OGH RS0126626), Fristen, weiterer Sachverständiger (RS0127941, RS0127942, RS0120023), Fristüberschreitung, Exhumierung, Gebühr der Universitätseinheit (OLG Linz RL0000221) | `sachverstaendige_begriffe_beispiele`, `sachverstaendige_bestellung_beispiele`, `sachverstaendige_fristen_beispiele`, `sachverstaendige_enthebung_beispiele`, `sachverstaendige_pflichten_beispiele`, `geheimhaltung_wie_47a`, `weiterer_sv_beispiele`, `ueberschreitung_beispiele`, `leichenbeschau_beispiele`, `obduktion_beispiele`, `exhumierung_beispiele`, `ueberweisung_rechtssatz_nicht_weniger`
+-- Modultabelle: §§ 125, 126, 127, 128 StPO, OGH RS0120023, RS0124799, RS0126626, RS0127941, RS0127942, OLG Linz RL0000221 | `sachverstaendige_begriffe_beispiele`, `sachverstaendige_bestellung_beispiele`, `sachverstaendige_fristen_beispiele`, `sachverstaendige_enthebung_beispiele`, `sachverstaendige_pflichten_beispiele`, `geheimhaltung_wie_47a`, `weiterer_sv_beispiele`, `ueberschreitung_beispiele`, `leichenbeschau_beispiele`, `obduktion_beispiele`, `exhumierung_beispiele`, `ueberweisung_rechtssatz_nicht_weniger`
 
 namespace AustrianLawLean.StPO.SachverstaendigeDolmetscherLeichenbeschau
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender Ende)
+open AustrianLawLean.StPO.AntragEinstellung (endeMitOderOhneVerschiebung)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.Fristberechnung84 (tagesfristRechtzeitig)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -178,15 +187,15 @@ theorem sachverstaendige_begriffe_beispiele :
 
 /-! ## § 126: Bestellung -/
 
-/-- § 126 Abs 1 Satz 1: Sachverständige sind zu bestellen, wenn für Ermittlungen oder Beweisaufnahmen besonderes Fachwissen erforderlich ist, über das die Strafverfolgungsbehörden durch ihre Organe, besondere Einrichtungen oder dauernd angestellte Personen nicht verfügen: Beides zusammen (Kleene-„und“); hinreichende Bedingung (`besteht`, sonst `nichtGeregelt`).
+/-- § 126 Abs 1 Satz 1: Sachverständige (der Begriff des § 125 Z 1, `istSachverstaendiger`, ist Voraussetzung) sind zu bestellen, wenn für Ermittlungen oder Beweisaufnahmen besonderes Fachwissen erforderlich ist, über das die Strafverfolgungsbehörden durch ihre Organe, besondere Einrichtungen oder dauernd angestellte Personen nicht verfügen: Beides zusammen (Kleene-„und“); hinreichende Bedingung (`besteht`, sonst `nichtGeregelt`).
     * @key p126/abs1/satz1 -/
-def sachverstaendigerZuBestellen (besonderesFachwissenErforderlich behoerdenVerfuegenDarueber : Wertung) : Ausgang :=
-  vonWertungHinreichend (Wertung.und besonderesFachwissenErforderlich (Wertung.nicht behoerdenVerfuegenDarueber))
+def sachverstaendigerZuBestellen (begriffSachverstaendigerErfuellt : Bool) (besonderesFachwissenErforderlich behoerdenVerfuegenDarueber : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und (Wertung.ofBool begriffSachverstaendigerErfuellt) (Wertung.und besonderesFachwissenErforderlich (Wertung.nicht behoerdenVerfuegenDarueber)))
 
-/-- § 126 Abs 1 Satz 2: Dolmetscher sind im Rahmen der Übersetzungshilfe und dann zu bestellen, wenn eine Person vernommen wird, die der Verfahrenssprache nicht kundig ist (§ 56), oder für die Ermittlungen wesentliche Schriftstücke zu übersetzen sind: einer der drei Fälle genügt (Kleene-„oder“); hinreichende Bedingung.
+/-- § 126 Abs 1 Satz 2: Dolmetscher (der Begriff des § 125 Z 2, `istDolmetscher`, ist Voraussetzung) sind im Rahmen der Übersetzungshilfe und dann zu bestellen, wenn eine Person vernommen wird, die der Verfahrenssprache nicht kundig ist (§ 56), oder für die Ermittlungen wesentliche Schriftstücke zu übersetzen sind: einer der drei Fälle genügt (Kleene-„oder“); hinreichende Bedingung.
     * @key p126/abs1/satz2 -/
-def dolmetscherZuBestellen (imRahmenDerUebersetzungshilfe sprachunkundigePersonWirdVernommen wesentlichesSchriftstueckZuUebersetzen : Wertung) : Ausgang :=
-  vonWertungHinreichend (Wertung.oder imRahmenDerUebersetzungshilfe (Wertung.oder sprachunkundigePersonWirdVernommen wesentlichesSchriftstueckZuUebersetzen))
+def dolmetscherZuBestellen (begriffDolmetscherErfuellt : Bool) (imRahmenDerUebersetzungshilfe sprachunkundigePersonWirdVernommen wesentlichesSchriftstueckZuUebersetzen : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und (Wertung.ofBool begriffDolmetscherErfuellt) (Wertung.oder imRahmenDerUebersetzungshilfe (Wertung.oder sprachunkundigePersonWirdVernommen wesentlichesSchriftstueckZuUebersetzen)))
 
 /-- § 126 Abs 2 Satz 1: Als Sachverständige sind „vor allem“ Personen zu bestellen, die in die Gerichtssachverständigen- und Gerichtsdolmetscherliste eingetragen sind: Der Vorrang gilt für eingetragene Personen (`besteht`); für nicht eingetragene sagt der Satz nichts (`nichtGeregelt`).
     * @key p126/abs2/satz1 -/
@@ -209,12 +218,12 @@ def andereDolmetscherBestellbar (nichtZurVerfuegung nichtRechtzeitig befangenhei
   vonWertungHinreichend (Wertung.oder nichtZurVerfuegung (Wertung.oder nichtRechtzeitig befangenheitsgrundBeiAllen))
 
 /-- § 126 Abs 2a Satz 1 und 2: Als Dolmetscher ist von der Staatsanwaltschaft oder vom Gericht eine vom Bundesministerium für Justiz (oder der Justizbetreuungsagentur) zur Verfügung gestellte geeignete Person zu bestellen; die Kriminalpolizei hat eine vom Bundesministerium für Inneres (oder einem Dienstleister) zur Verfügung gestellte geeignete Person zu bestellen. Ist die Person nicht aus der vorgesehenen Quelle,
-    ist die Bestellung nur unter den Voraussetzungen des Abs 2b möglich (`andereDolmetscherBestellbar`): sonst `ausgeschlossen`; offen bleibt offen. Für andere Stellen sagt der Absatz nichts (`nichtGeregelt`).
+    kann nach Abs 2b auch eine andere geeignete Person bestellt werden (`andereDolmetscherBestellbar`). Der Absatz hat kein „nur“ und nennt keine Rechtsfolge einer anderen Bestellung (Sollvorschrift): Die Bestellung aus der vorgesehenen Quelle oder nach Abs 2b erfüllt ihn (`besteht`); sonst sagt der Absatz nichts (`nichtGeregelt`, nicht `ausgeschlossen`); offen bleibt offen. Für andere Stellen sagt der Absatz nichts (`nichtGeregelt`).
     * @key p126/abs2a/satz1
     * @key p126/abs2a/satz2 -/
 def dolmetscherBestellbar (s : Stelle) (q : Quelle) (abs2b : Ausgang) : Ausgang :=
   let weg (vorgesehen : Quelle) : Ausgang :=
-    if q = vorgesehen then .besteht else if abs2b = .besteht then .besteht else if abs2b = .offen then .offen else .ausgeschlossen
+    if q = vorgesehen then .besteht else if abs2b = .besteht then .besteht else if abs2b = .offen then .offen else .nichtGeregelt
   match s with
   | .staatsanwaltschaft | .gericht => weg .justiz
   | .kriminalpolizei => weg .inneres
@@ -245,35 +254,46 @@ def bestellendeStelle (gerichtlicheErmittlungOderBeweisaufnahme hauptverfahren :
     * @key p126/abs3/satz2 -/
 def zustellungAnLeiterDerEinheit (angehoerigerDesWissenschaftlichenPersonals : Bool) : Ausgang := if angehoerigerDesWissenschaftlichenPersonals then .besteht else .nichtGeregelt
 
-/-- § 126 Abs 3 Satz 3: Dem Beschuldigten ist eine Ausfertigung der Bestellung samt einer Information über seine Rechte nach Abs 5 zuzustellen. Fehlt die Ausfertigung oder die Information, ist das ein Mangel (Pflicht ohne genannte Rechtsfolge).
+/-- Woran die Zustellung an den Beschuldigten nach Abs 3 Satz 3 scheitert. -/
+inductive ZustellungsMangel where
+  | ausfertigungFehlt
+  | informationFehlt
+  deriving DecidableEq, Repr
+
+/-- § 126 Abs 3 Satz 3: Dem Beschuldigten ist eine Ausfertigung der Bestellung samt einer Information über seine Rechte nach Abs 5 zuzustellen. Fehlt die Ausfertigung oder die Information, ist das ein Mangel (Ordnungsvorschrift ohne genannte Rechtsfolge).
     * @key p126/abs3/satz3 -/
-def zustellungAnBeschuldigtenMaengel (ausfertigungZugestellt informationUeberRechteNachAbs5 : Bool) : List String :=
-  (if ausfertigungZugestellt then [] else ["Ausfertigung"]) ++ (if informationUeberRechteNachAbs5 then [] else ["Information"])
+def zustellungAnBeschuldigtenMaengel (ausfertigungZugestellt informationUeberRechteNachAbs5 : Bool) : List ZustellungsMangel :=
+  (if ausfertigungZugestellt then [] else [.ausfertigungFehlt]) ++ (if informationUeberRechteNachAbs5 then [] else [.informationFehlt])
 
 /-- Beispiele zur Bestellung: Voraussetzungen; Vorrang der Liste; Dolmetscherquellen; Zustellung. -/
 theorem sachverstaendige_bestellung_beispiele :
-    sachverstaendigerZuBestellen .ja .nein = .besteht ∧ sachverstaendigerZuBestellen .ja .ja = .nichtGeregelt ∧ sachverstaendigerZuBestellen .nein .nein = .nichtGeregelt ∧
-    sachverstaendigerZuBestellen .ja .offen = .offen ∧
-    dolmetscherZuBestellen .ja .nein .nein = .besteht ∧ dolmetscherZuBestellen .nein .ja .nein = .besteht ∧ dolmetscherZuBestellen .nein .nein .ja = .besteht ∧
-    dolmetscherZuBestellen .nein .nein .nein = .nichtGeregelt ∧
+    sachverstaendigerZuBestellen (istSachverstaendiger true true) .ja .nein = .besteht ∧ sachverstaendigerZuBestellen true .ja .ja = .nichtGeregelt ∧ sachverstaendigerZuBestellen true .nein .nein = .nichtGeregelt ∧
+    sachverstaendigerZuBestellen true .ja .offen = .offen ∧ sachverstaendigerZuBestellen (istSachverstaendiger false true) .ja .nein = .nichtGeregelt ∧
+    dolmetscherZuBestellen (istDolmetscher true true) .ja .nein .nein = .besteht ∧ dolmetscherZuBestellen true .nein .ja .nein = .besteht ∧ dolmetscherZuBestellen true .nein .nein .ja = .besteht ∧
+    dolmetscherZuBestellen true .nein .nein .nein = .nichtGeregelt ∧ dolmetscherZuBestellen (istDolmetscher true false) .ja .nein .nein = .nichtGeregelt ∧
     vorrangDerListe true = .besteht ∧ vorrangDerListe false = .nichtGeregelt ∧ informationVorBestellung false = .besteht ∧ informationVorBestellung true = .nichtGeregelt ∧
     andereDolmetscherBestellbar .ja .nein .nein = .besteht ∧ andereDolmetscherBestellbar .nein .ja .nein = .besteht ∧ andereDolmetscherBestellbar .nein .nein .ja = .besteht ∧
     andereDolmetscherBestellbar .nein .nein .nein = .nichtGeregelt ∧
     dolmetscherBestellbar .staatsanwaltschaft .justiz .nichtGeregelt = .besteht ∧ dolmetscherBestellbar .gericht .justiz .nichtGeregelt = .besteht ∧
-    dolmetscherBestellbar .staatsanwaltschaft .sonstige .nichtGeregelt = .ausgeschlossen ∧ dolmetscherBestellbar .staatsanwaltschaft .sonstige .besteht = .besteht ∧
-    dolmetscherBestellbar .kriminalpolizei .inneres .nichtGeregelt = .besteht ∧ dolmetscherBestellbar .kriminalpolizei .justiz .nichtGeregelt = .ausgeschlossen ∧
+    dolmetscherBestellbar .staatsanwaltschaft .sonstige .nichtGeregelt = .nichtGeregelt ∧ dolmetscherBestellbar .staatsanwaltschaft .sonstige .besteht = .besteht ∧
+    dolmetscherBestellbar .kriminalpolizei .inneres .nichtGeregelt = .besteht ∧ dolmetscherBestellbar .kriminalpolizei .justiz .nichtGeregelt = .nichtGeregelt ∧
     dolmetscherBestellbar .kriminalpolizei .sonstige .offen = .offen ∧ dolmetscherBestellbar .rechtsschutzbeauftragter .sonstige .besteht = .nichtGeregelt ∧
     paragraph127Abs1Satz1GiltFuerDolmetscher true = .ausgeschlossen ∧ paragraph127Abs1Satz1GiltFuerDolmetscher false = .nichtGeregelt ∧
     vorrangBeiAbs2b true = .besteht ∧ abgeltungNachParagraph53bAvg .kriminalpolizei = .besteht ∧ abgeltungNachParagraph53bAvg .staatsanwaltschaft = .nichtGeregelt ∧
     wahlEntspricht .ja .ja .ja = .ja ∧ wahlEntspricht .ja .nein .ja = .nein ∧ wahlEntspricht .ja .offen .ja = .offen ∧
     bestellendeStelle false false = .staatsanwaltschaft ∧ bestellendeStelle true false = .gericht ∧ bestellendeStelle false true = .gericht ∧
     zustellungAnLeiterDerEinheit true = .besteht ∧ zustellungAnLeiterDerEinheit false = .nichtGeregelt ∧
-    zustellungAnBeschuldigtenMaengel true true = [] ∧ zustellungAnBeschuldigtenMaengel false true = ["Ausfertigung"] ∧ zustellungAnBeschuldigtenMaengel true false = ["Information"] := by
+    zustellungAnBeschuldigtenMaengel true true = [] ∧ zustellungAnBeschuldigtenMaengel false true = [.ausfertigungFehlt] ∧ zustellungAnBeschuldigtenMaengel true false = [.informationFehlt] ∧
+    zustellungAnBeschuldigtenMaengel false false = [.ausfertigungFehlt, .informationFehlt] := by
   decide
 
-/-- Eine Sachverständigen-Mitteilung ist rechtzeitig: § 126 Abs 3b Satz 2: Ist die Einhaltung der Frist nicht möglich, hat der Sachverständige oder Dolmetscher dies der Staatsanwaltschaft oder dem Gericht binnen 14 Tagen ab Zustellung des Auftrags mitzuteilen und anzugeben, ob ihm eine Auftragserfüllung innerhalb einer längeren Frist möglich ist; das Fristende rechnet nach § 84 Abs 1 Z 5 (`Fristberechnung84.tagesfristRechtzeitig`).
+/-- Das Ende der Frist für die Mitteilung nach § 126 Abs 3b Satz 2: Ist dem Sachverständigen oder Dolmetscher die Einhaltung der Frist nicht möglich, hat er dies der Staatsanwaltschaft oder dem Gericht binnen 14 Tagen ab Zustellung des Auftrags mitzuteilen (der Tag der Zustellung zählt nicht, § 84 Abs 1 Z 3). Ob § 84 Abs 1 Z 5 das Ende auf den nächsten Werktag rückt, sagt der Text nicht: Das Ergebnis führt beide Enden (`endeMitOderOhneVerschiebung`).
     * @key p126/abs3b/satz2 -/
-def mitteilungRechtzeitig (k : Fristkalender) (zustellungDesAuftrags tagDerMitteilung : Tag) : Bool := tagesfristRechtzeitig k zustellungDesAuftrags 14 tagDerMitteilung
+def mitteilungFristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) : Ende := endeMitOderOhneVerschiebung k (zustellungDesAuftrags + 14)
+
+/-- Ob die Mitteilung rechtzeitig ist: `ja` bis zum rechnerischen Ende, `nein` nach dem nach Z 5 verschobenen Ende, dazwischen `offen`.
+    * @key p126/abs3b/satz2 -/
+def mitteilungRechtzeitig (k : Fristkalender) (zustellungDesAuftrags tagDerMitteilung : Tag) : Wertung := (mitteilungFristEnde k zustellungDesAuftrags).rechtzeitig tagDerMitteilung
 
 /-- § 126 Abs 3b Satz 1 und 3: Dem Sachverständigen oder Dolmetscher ist eine angemessene Frist zu setzen (Pflicht); die Staatsanwaltschaft oder das Gericht kann die Frist sodann angemessen verlängern (Befugnis, nach der Mitteilung nach Satz 2): `besteht` bei erfolgter Mitteilung; sonst `nichtGeregelt`.
     * @key p126/abs3b/satz1
@@ -315,10 +335,10 @@ def nichtigkeitBeiUnterlassenerEnthebung (b : Befangenheit) : Ausgang := vonWert
 def befangenheitDesDolmetschersGeltendzumachen (imHauptverfahren nurMitVortaetigkeitImErmittlungsverfahrenBegruendet : Bool) : Ausgang :=
   if imHauptverfahren && nurMitVortaetigkeitImErmittlungsverfahrenBegruendet then .ausgeschlossen else .nichtGeregelt
 
-/-- § 126 Abs 5 Satz 1, erster Teil: Im Ermittlungsverfahren hat der Beschuldigte das Recht, binnen 14 Tagen ab Zustellung (Abs 3), Kenntnis eines Befangenheitsgrundes oder Vorliegen begründeter Zweifel an der Sachkunde einen Antrag auf Enthebung zu stellen: Das Recht besteht im Ermittlungsverfahren (`besteht`) und nur bis zum Ende der 14 Tage ab dem maßgeblichen Ereignis (danach `ausgeschlossen`); im Hauptverfahren sagt der Satz nichts (`nichtGeregelt`).
+/-- § 126 Abs 5 Satz 1, erster Teil: Im Ermittlungsverfahren hat der Beschuldigte das Recht, binnen 14 Tagen ab Zustellung (Abs 3), Kenntnis eines Befangenheitsgrundes oder Vorliegen begründeter Zweifel an der Sachkunde einen Antrag auf Enthebung zu stellen: Das Recht besteht im Ermittlungsverfahren (`besteht`) bis zum rechnerischen Ende der 14 Tage ab dem maßgeblichen Ereignis, danach nach dem nach § 84 Abs 1 Z 5 verschobenen Ende `ausgeschlossen`, dazwischen `offen` (beide Enden wie bei `mitteilungFristEnde`); im Hauptverfahren sagt der Satz nichts (`nichtGeregelt`).
     * @key p126/abs5/satz1 -/
 def antragRechtzeitig (k : Fristkalender) (imErmittlungsverfahren : Bool) (ereignis tagDesAntrags : Tag) : Ausgang :=
-  if imErmittlungsverfahren then (if tagesfristRechtzeitig k ereignis 14 tagDesAntrags then .besteht else .ausgeschlossen) else .nichtGeregelt
+  if imErmittlungsverfahren then vonWertungAusloesend ((endeMitOderOhneVerschiebung k (ereignis + 14)).rechtzeitig tagDesAntrags) else .nichtGeregelt
 
 /-- § 126 Abs 5 Satz 1, zweiter Teil: Der Beschuldigte kann auch die Bestellung im Rahmen gerichtlicher Beweisaufnahme verlangen und eine andere, nach den Kriterien der Sachkunde besser qualifizierte Person zur Bestellung vorschlagen (`besteht` im Ermittlungsverfahren).
     * @key p126/abs5/satz1 -/
@@ -332,12 +352,16 @@ def vorlageAnDasGericht (keineFolgeGeben gerichtlicheBeweisaufnahmeVerlangt : Bo
     * @key p126/abs5/satz3 -/
 def entscheidungDurchBeschluss (vomGerichtBestellt : Bool) : Ausgang := if vomGerichtBestellt then .besteht else .nichtGeregelt
 
-/-- Beispiele zu den Fristen: Mitteilung binnen 14 Tagen ab Zustellung am Montag, 7. Dezember 2026: Fristende Montag, 21. Dezember 2026 (kein Feiertag); der 22. Dezember ist zu spät. Zustellung am Samstag, 12. Dezember 2026: 14 Tage enden am Samstag, 26. Dezember (Feiertag), nach Z 5 am Montag, 28. Dezember 2026. -/
+/-- Beispiele zu den Fristen: Mitteilung binnen 14 Tagen ab Zustellung am Montag, 7. Dezember 2026: Fristende Montag, 21. Dezember 2026 (kein Feiertag, beide Enden fallen zusammen); der 22. Dezember ist zu spät. Zustellung am Samstag, 12. Dezember 2026: 14 Tage enden rechnerisch am Samstag, 26. Dezember (Feiertag), nach Z 5 am Montag, 28. Dezember 2026: bis 26. Dezember `ja`, am 27. und 28. Dezember `offen`, am 29. Dezember `nein`. -/
 theorem sachverstaendige_fristen_beispiele :
-    mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 21) = true ∧ mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 22) = false ∧
-    mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 8) (tagNr 2026 12 22) = true ∧ mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 8) (tagNr 2026 12 23) = false ∧
+    mitteilungFristEnde (argKalender .offen) (tagNr 2026 12 7) = .am (tagNr 2026 12 21) ∧ mitteilungFristEnde (argKalender .offen) (tagNr 2026 12 12) = .offen (tagNr 2026 12 26) (tagNr 2026 12 28) ∧
+    mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 21) = .ja ∧ mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 7) (tagNr 2026 12 22) = .nein ∧
+    mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 8) (tagNr 2026 12 22) = .ja ∧ mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 8) (tagNr 2026 12 23) = .nein ∧
     antragRechtzeitig (argKalender .offen) true (tagNr 2026 12 8) (tagNr 2026 12 22) = .besteht ∧ antragRechtzeitig (argKalender .offen) true (tagNr 2026 12 8) (tagNr 2026 12 23) = .ausgeschlossen ∧
-    mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 12) (tagNr 2026 12 28) = true ∧ mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 12) (tagNr 2026 12 29) = false ∧
+    mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 12) (tagNr 2026 12 26) = .ja ∧ mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 12) (tagNr 2026 12 27) = .offen ∧
+    mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 12) (tagNr 2026 12 28) = .offen ∧ mitteilungRechtzeitig (argKalender .offen) (tagNr 2026 12 12) (tagNr 2026 12 29) = .nein ∧
+    antragRechtzeitig (argKalender .offen) true (tagNr 2026 12 12) (tagNr 2026 12 26) = .besteht ∧ antragRechtzeitig (argKalender .offen) true (tagNr 2026 12 12) (tagNr 2026 12 28) = .offen ∧
+    antragRechtzeitig (argKalender .offen) true (tagNr 2026 12 12) (tagNr 2026 12 29) = .ausgeschlossen ∧
     antragRechtzeitig (argKalender .offen) true (tagNr 2026 12 7) (tagNr 2026 12 21) = .besteht ∧ antragRechtzeitig (argKalender .offen) true (tagNr 2026 12 7) (tagNr 2026 12 22) = .ausgeschlossen ∧
     antragRechtzeitig (argKalender .offen) false (tagNr 2026 12 7) (tagNr 2026 12 22) = .nichtGeregelt ∧
     fristVerlaengerbar true = .besteht ∧ fristVerlaengerbar false = .nichtGeregelt ∧
@@ -368,9 +392,9 @@ theorem sachverstaendige_enthebung_beispiele :
 
 /-! ## § 127: Rechte und Pflichten -/
 
-/-- § 127 Abs 1 Satz 1, zweiter Halbsatz: Sofern nicht besondere Gründe entgegenstehen, ist Sachverständigen und Dolmetschern die Anwesenheit bei Vernehmungen zu gestatten und im erforderlichen Umfang Akteneinsicht zu gewähren (`besteht`); stehen besondere Gründe entgegen, ist es `ausgeschlossen`; offen bleibt offen. Der Gebührenanspruch nach dem GebAG (erster Halbsatz) besteht für beide (nicht modelliert: Höhe).
+/-- § 127 Abs 1 Satz 1, zweiter Halbsatz: Sofern nicht besondere Gründe entgegenstehen, ist Sachverständigen und Dolmetschern die Anwesenheit bei Vernehmungen zu gestatten und im erforderlichen Umfang Akteneinsicht zu gewähren (`besteht`); stehen besondere Gründe entgegen, sagt der Satz nichts (`nichtGeregelt`, ‚sofern nicht‘ ohne ‚nur‘); offen bleibt offen. Der Gebührenanspruch nach dem GebAG (erster Halbsatz) besteht für beide (nicht modelliert: Höhe).
     * @key p127/abs1/satz1 -/
-def anwesenheitUndAkteneinsicht (besondereGruendeEntgegen : Wertung) : Ausgang := vonWertungAusloesend (Wertung.nicht besondereGruendeEntgegen)
+def anwesenheitUndAkteneinsicht (besondereGruendeEntgegen : Wertung) : Ausgang := vonWertungHinreichend (Wertung.nicht besondereGruendeEntgegen)
 
 /-- § 127 Abs 1 Satz 2: Sachverständige und Dolmetscher sind verpflichtet, die ihnen ausschließlich aufgrund ihrer Tätigkeit im Verfahren bekanntgewordenen Tatsachen geheim zu halten, soweit und solange dies aus den in § 6 Abs 1 IFG genannten Gründen erforderlich und verhältnismäßig ist: Die Regel ist dieselbe wie in § 47a Abs 4 Satz 2 (`Rechtsschutzbeauftragter.geheimhaltungspflicht`).
     * @key p127/abs1/satz2 -/
@@ -391,7 +415,7 @@ def ladungBefolgen (s : Stelle) : Ausgang :=
 
 /-- Beispiele zu Rechten und Pflichten. -/
 theorem sachverstaendige_pflichten_beispiele :
-    anwesenheitUndAkteneinsicht .nein = .besteht ∧ anwesenheitUndAkteneinsicht .ja = .ausgeschlossen ∧ anwesenheitUndAkteneinsicht .offen = .offen ∧
+    anwesenheitUndAkteneinsicht .nein = .besteht ∧ anwesenheitUndAkteneinsicht .ja = .nichtGeregelt ∧ anwesenheitUndAkteneinsicht .offen = .offen ∧
     geheimhaltung true .ja .ja = .besteht ∧ geheimhaltung true .nein .ja = .ausgeschlossen ∧ geheimhaltung false .ja .ja = .nichtGeregelt ∧
     ladungBefolgen .staatsanwaltschaft = .besteht ∧ ladungBefolgen .gericht = .besteht ∧ ladungBefolgen .kriminalpolizei = .nichtGeregelt := by
   decide
@@ -451,9 +475,10 @@ theorem ueberschreitung_beispiele :
 
 /-! ## § 128: Leichenbeschau, Obduktion, Exhumierung -/
 
-/-- § 128 Abs 1: Sofern nicht ein natürlicher Tod feststeht, hat die Kriminalpolizei einen Arzt beizuziehen und grundsätzlich am Ort der Auffindung die äußere Beschaffenheit der Leiche zu besichtigen, der Staatsanwaltschaft über das Ergebnis zu berichten und dafür zu sorgen, dass die Leiche für den Fall der Obduktion zur Verfügung steht: Pflicht (`besteht`), wenn nicht feststeht, dass der Tod ein natürlicher war (`nein`, `offen` bleibt offen); steht ein natürlicher Tod fest, sagt der Absatz nichts (`nichtGeregelt`).
+/-- § 128 Abs 1: Sofern nicht ein natürlicher Tod feststeht, hat die Kriminalpolizei einen Arzt beizuziehen und grundsätzlich am Ort der Auffindung die äußere Beschaffenheit der Leiche zu besichtigen (die Besichtigung ohne Öffnung ist die Leichenbeschau, `istLeichenbeschau`), der Staatsanwaltschaft über das Ergebnis zu berichten und dafür zu sorgen, dass die Leiche für den Fall der Obduktion zur Verfügung steht: Pflicht (`besteht`), wenn nicht feststeht, dass der Tod ein natürlicher war (`nein`, `offen` bleibt offen); steht ein natürlicher Tod fest, sagt der Absatz nichts (`nichtGeregelt`).
     * @key p128/abs1 -/
-def leichenbeschauPflicht (natuerlicherTodFeststeht : Wertung) : Ausgang := vonWertungHinreichend (Wertung.nicht natuerlicherTodFeststeht)
+def leichenbeschauPflicht (begriffLeichenbeschauErfuellt : Bool) (natuerlicherTodFeststeht : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und (Wertung.ofBool begriffLeichenbeschauErfuellt) (Wertung.nicht natuerlicherTodFeststeht))
 
 /-- § 128 Abs 1, „grundsätzlich am Ort der Auffindung“: Die Besichtigung am Ort der Auffindung ist die Regel; liegt ein Ausnahmegrund vor (Eingabe), sagt der Absatz nichts (`nichtGeregelt`).
     * @key p128/abs1 -/
@@ -462,7 +487,8 @@ def besichtigungAmOrtDerAuffindung (leichenbeschauPflichtig : Ausgang) (ausnahme
 
 /-- Beispiele zur Leichenbeschau. -/
 theorem leichenbeschau_beispiele :
-    leichenbeschauPflicht .nein = .besteht ∧ leichenbeschauPflicht .ja = .nichtGeregelt ∧ leichenbeschauPflicht .offen = .offen ∧
+    leichenbeschauPflicht (istLeichenbeschau true false) .nein = .besteht ∧ leichenbeschauPflicht true .ja = .nichtGeregelt ∧ leichenbeschauPflicht true .offen = .offen ∧
+    leichenbeschauPflicht (istLeichenbeschau true true) .nein = .nichtGeregelt ∧
     besichtigungAmOrtDerAuffindung .besteht .nein = .besteht ∧ besichtigungAmOrtDerAuffindung .besteht .ja = .nichtGeregelt ∧ besichtigungAmOrtDerAuffindung .besteht .offen = .offen ∧
     besichtigungAmOrtDerAuffindung .nichtGeregelt .nein = .nichtGeregelt := by
   decide
@@ -475,9 +501,10 @@ inductive Beauftragter where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 128 Abs 2 Satz 1: Eine Obduktion ist zulässig, wenn nicht ausgeschlossen werden kann, dass der Tod einer Person durch eine Straftat verursacht worden ist: Ist ausgeschlossen, dass der Tod durch eine Straftat verursacht wurde, sagt der Satz nichts (`nichtGeregelt`); sonst (`nein`) ist die Obduktion zulässig (`besteht`); offen bleibt offen.
+/-- § 128 Abs 2 Satz 1: Eine Obduktion (der Begriff des § 125 Z 4, `istObduktion`, ist Voraussetzung) ist zulässig, wenn nicht ausgeschlossen werden kann, dass der Tod einer Person durch eine Straftat verursacht worden ist: Ist ausgeschlossen, dass der Tod durch eine Straftat verursacht wurde, sagt der Satz nichts (`nichtGeregelt`); sonst (`nein`) ist die Obduktion zulässig (`besteht`); offen bleibt offen.
     * @key p128/abs2/satz1 -/
-def obduktionZulaessig (todDurchStraftatAusgeschlossen : Wertung) : Ausgang := vonWertungHinreichend (Wertung.nicht todDurchStraftatAusgeschlossen)
+def obduktionZulaessig (begriffObduktionErfuellt : Bool) (todDurchStraftatAusgeschlossen : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und (Wertung.ofBool begriffObduktionErfuellt) (Wertung.nicht todDurchStraftatAusgeschlossen))
 
 /-- § 128 Abs 2 Satz 2: Die Obduktion ist von der Staatsanwaltschaft anzuordnen, die mit der Durchführung eine Universitätseinheit für Gerichtliche Medizin oder einen Sachverständigen aus dem Fachgebiet der Gerichtsmedizin, der kein Angehöriger des wissenschaftlichen Personals einer solchen Einrichtung ist, zu beauftragen hat: Die Anordnung durch eine andere Stelle und die Beauftragung eines anderen sind `ausgeschlossen`; sonst `nichtGeregelt`.
     * @key p128/abs2/satz2 -/
@@ -514,7 +541,8 @@ theorem ueberweisung_rechtssatz_nicht_weniger (m r : Nat) : ∃ a b, ueberweisun
 
 /-- Beispiele zur Obduktion. -/
 theorem obduktion_beispiele :
-    obduktionZulaessig .nein = .besteht ∧ obduktionZulaessig .ja = .nichtGeregelt ∧ obduktionZulaessig .offen = .offen ∧
+    obduktionZulaessig (istObduktion true true true) .nein = .besteht ∧ obduktionZulaessig true .ja = .nichtGeregelt ∧ obduktionZulaessig true .offen = .offen ∧
+    obduktionZulaessig (istObduktion false true true) .nein = .nichtGeregelt ∧
     obduktionAnordnenUndBeauftragen .staatsanwaltschaft .universitaetseinheitGerichtlicheMedizin = .nichtGeregelt ∧
     obduktionAnordnenUndBeauftragen .staatsanwaltschaft .sachverstaendigerGerichtsmedizinOhneAngehoerigkeitZurEinheit = .nichtGeregelt ∧
     obduktionAnordnenUndBeauftragen .staatsanwaltschaft .sachverstaendigerGerichtsmedizinAngehoerigerDerEinheit = .ausgeschlossen ∧

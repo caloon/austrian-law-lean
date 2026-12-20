@@ -3,6 +3,7 @@ import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.AntragEinstellung
 import AustrianLawLean.StPO.Beschluesse
 import AustrianLawLean.StPO.Sicherstellung
+import AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen
 
 /-!
 # Widerspruch gegen die Sicherstellung, Ende und Verwahrung der Sicherstellung, Beschlagnahme und Verwertung von Vermögenswerten (§§ 112, 112a, 113, 114, 115, 115a StPO)
@@ -81,7 +82,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 112: 20 Treffer, § 112a: 0 Treffer, § 113: 28 Treffer, § 114: 39 Treffer, § 115: 15 Treffer, § 115a: 2 Treffer). Nicht abgefragt: VwGH und VfGH. Mehr als zehn Treffer: Es fehlen bei § 112 zehn, bei § 113 achtzehn, bei § 114 neunundzwanzig und bei § 115 fünf Rechtssätze, die nicht abgefragt sind. Zu § 112a kein Rechtssatz im RIS unter dieser Zitierweise (nicht geprüft, ob es Rechtsprechung mit anderer Zitierweise gibt).
-Gelesen und nicht übernommen: RW0001013 (nur Schlagworte ‚Beschlagnahme; Anwaltsprivileg‘, ohne Aussage), RS0131118 (§ 112: Rechtskraftwirkung eines früheren Beschlusses und Frist des Art 35 MRK, keine Rechenregel), RS0113952, RS0061119, RS0104956, RS0104957, RS0104958, RS0118078 und RS0119766 (§ 113: früheres Recht, Ratskammer und Untersuchungsrichter, Vorverfahren), RS0089977 und RS0118014 (§ 114 in früherer Fassung: Beschwerde an das Oberlandesgericht; das Beschwerderecht regelt heute § 87 ff), RS0117216 (Begründung der Beschwerde, siehe `StPO.Beschluesse`), RS0122580 (§ 114: Eigentumsbeschränkung nach Art 1 Abs 2 1. ZPMRK, Würdigung, keine Rechenregel), RS0125172 (§ 115: Beweisverbote im Hauptverfahren, anderer Gegenstand), RS0133580 (§ 115: Schutz-, Prüf- und Sorgfaltspflichten der Staatsanwaltschaft bei Drittverbot, Einzelfall), RL0000170 (OLG Linz: Einziehung eines Mobiltelefons, § 207a StGB), RL0000144 (OLG Linz: Beschluss in der Hauptverhandlung ist gesondert anfechtbar; Rechtsmittelrecht), RS0088377 (§ 115a: Bedenklichkeitsverfahren, Eigengeld nach StVG).
+Gelesen und nicht übernommen: RW0001013 (nur Schlagworte ‚Beschlagnahme; Anwaltsprivileg‘, ohne Aussage), RS0131118 (§ 112: Rechtskraftwirkung eines früheren Beschlusses und Frist des Art 35 MRK, keine Rechenregel), RS0113952, RS0061119, RS0104956, RS0104957, RS0104958, RS0118078 und RS0119766 (§ 113: früheres Recht, Ratskammer und Untersuchungsrichter, Vorverfahren), RS0089977 und RS0118014 (§ 114 in früherer Fassung: Beschwerde an das Oberlandesgericht; das Beschwerderecht regelt heute § 87 ff), RS0117216 (Begründung der Beschwerde, siehe `StPO.Beschluesse`), RS0122580 (§ 114: Eigentumsbeschränkung nach Art 1 Abs 2 1. ZPMRK, Würdigung, keine Rechenregel), RS0125172 (§ 115: Beweisverbote im Hauptverfahren, anderer Gegenstand), RS0133580 (§ 115: Schutz-, Prüf- und Sorgfaltspflichten der Staatsanwaltschaft bei Drittverbot, Einzelfall), RL0000170 (OLG Linz: Einziehung eines Mobiltelefons, § 207a StGB), RL0000144 (OLG Linz: Beschluss in der Hauptverhandlung ist gesondert anfechtbar; Rechtsmittelrecht), RS0088377 (§ 115a: Bedenklichkeitsverfahren, Eigengeld nach StVG), RS0131836 (§ 112: Das Gericht ordnet das Zum-Akt-nehmen auch an, wenn es die Berufung auf ein Verschwiegenheitsrecht verneint; Inhalt der gerichtlichen Entscheidung, keine eigene Voraussetzung oder Frist; die Zuständigkeit des Gerichts steht in `sichtungsstelle`), RS0131837 (§ 112: Prüfumfang im Sichtungsverfahren, nur Umgehung des Verschwiegenheitsrechts; der übrige Rechtsschutz nach § 106 Abs 1 Z 2 und § 115 Abs 2 steht in `StPO.EinspruchRechtsverletzung` und in diesem Modul, keine eigene Rechenregel hier), RS0131032 (§ 114: Auslegung des Hinterlegungsgrundes nach § 1425 ABGB, Zivilrecht; ob eine berechtigte Person ‚ersichtlich‘ ist, bleibt die Wertung `berechtigteErsichtlich`), RS0134321 (§ 114: sagt nur, dass sich eine Übertragung von Vermögenswerten an Opfer oder Privatbeteiligte vor der Erledigung der Anklage nicht aus § 114 Abs 2 ableiten lässt; das ist ‚nicht geregelt‘ ohne eigene Rechenregel) und RS0134051 (§ 115 Abs 5: Die Höhe des Geldbetrags ist richterliches Ermessen, anfechtbar nur bei Ermessensüberschreitung; keine Rechenregel).
 
 * § 112, OLG Graz **RG0000174** (`ECLI:AT:OLG0639:2019:RG0000174`, 1Bs32/19v; 2019-08-13): »Einem Beschuldigten, dem nicht selbst ein gesetzlich anerkanntes Recht auf Verschwiegenheit zukommt, steht ein Widerspruch iS des § 112 StPO gegen die Sicherstellung in seiner Verfügungsmacht befindlicher schriftlicher Unterlagen und Datenträger nicht zu, mögen diese auch an sich dem Berufsgeheimnisschutz unterfallende Informationen beinhalten.«
 * § 112, OGH **RS0131548** (`ECLI:AT:OGH0002:2017:RS0131548`, 17Os3/17w; 2017-06-12): »Bezeichnet der Betroffene einen bestimmten Dateiordner eines elektronischen Datenträgers unter (generalisierender, an der Formulierung der entsprechenden Sicherstellungsanordnung orientierter) Beschreibung des Inhalts der darin enthaltenen Dateien (die hier jeweils aus einem elektronischen Akt über einen Klienten bestanden), die einen Konnex zu beruflicher Verschwiegenheit unzweifelhaft erkennen lässt, wird der in § 112 Abs 2 erster Satz StPO normierten Obliegenheit zur Konkretisierung entsprochen. Damit ist für das Gericht ohne weiteres erkennbar, hinsichtlich welcher Teile des Datenträgers es die Entscheidung nach § 112 Abs 2 dritter Satz StPO zu treffen hat. Diese Entscheidung kann, wenn sich die Frage nach einer Umgehung der Verschwiegenheit bei einer Vielzahl von in einem Dateiordner enthaltenen Dateien in völlig gleichgelagerter Weise stellt, (verfahrensökonomisch) zusammenfassend unter Bezeichnung dieses Dateiordners getroffen werden.«
@@ -116,6 +117,15 @@ Gelesen und nicht übernommen: RW0001013 (nur Schlagworte ‚Beschlagnahme; Anwa
 
 **Modell:** Beide Lesarten stehen nebeneinander: `widerspruchLegitimiert` hat die Eingabe anwesendeLegitimiert (ja Wortlaut, nein Rechtssatz, offen); `beschlagnahme_hinterlegung_beispiele` zeigt, dass beide nur für die nur anwesende Person verschieden ausgehen (`anwesende_lesart_nur_fuer_anwesende`).
 
+### Wortlaut: „auch wenn sie selbst der Tat beschuldigt ist“; Rechtssatz: Beschuldigter ohne eigenes Verschwiegenheitsrecht hat keinen Widerspruch
+**Art:** Einschränkung
+
+**Wortlaut:** § 112 Abs 1 Satz 1 „Widerspricht die von der Sicherstellung betroffene oder anwesende Person, auch wenn sie selbst der Tat beschuldigt ist, der Sicherstellung von schriftlichen Aufzeichnungen oder Daten (§ 111 Abs. 2) unter Berufung auf ein gesetzlich anerkanntes Recht auf Verschwiegenheit“ (NOR40267177)
+
+**Rechtsprechung:** OLG Graz RG0000174 (`ECLI:AT:OLG0639:2019:RG0000174`), 2019: »Einem Beschuldigten, dem nicht selbst ein gesetzlich anerkanntes Recht auf Verschwiegenheit zukommt, steht ein Widerspruch iS des § 112 StPO gegen die Sicherstellung in seiner Verfügungsmacht befindlicher schriftlicher Unterlagen und Datenträger nicht zu, mögen diese auch an sich dem Berufsgeheimnisschutz unterfallende Informationen beinhalten.« Das ist eine Entscheidung eines Oberlandesgerichts (zweite Instanz); der OGH hat sich dazu in den gelesenen Rechtssätzen nicht geäußert.
+
+**Modell:** Beide Lesarten stehen nebeneinander: `widerspruchLegitimiert` hat die Eingaben beschuldigterOhneEigenesRecht (Tatsache) und rgSichtGilt (ja Rechtssatz, nein Wortlaut, offen); sie wirken nur für einen solchen Beschuldigten (`beschuldigtenlesart_nur_fuer_beschuldigte_ohne_eigenes_recht`, `beschlagnahme_hinterlegung_beispiele`). Für jede andere Person gilt die Betroffenheit allein.
+
 ### Wortlaut: „sind die Unterlagen zum Akt zu nehmen und auszuwerten“; Rechtssatz: nur die verfahrensrelevanten
 **Art:** Einschränkung
 
@@ -145,7 +155,8 @@ Gelesen und nicht übernommen: RW0001013 (nur Schlagworte ‚Beschlagnahme; Anwa
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Soweit‘ in § 114 Abs 1a Satz 2:** „Soweit dies aus rechtlichen oder tatsächlichen Gründen erforderlich ist, kann die Staatsanwaltschaft anordnen“: Ob ‚soweit‘ den Fall ohne Erforderlichkeit ausschließt oder nur die Befugnis umreißt, sagt der Text nicht; das Modell rechnet Erforderlichkeit als hinreichende Voraussetzung der Befugnis (`verwahrungDurchKriminalpolizeiNachBerichtAnordenbar`), ohne Erforderlichkeit ‚nicht geregelt‘.
+* **‚Soweit‘ und ‚sofern‘ ohne ‚nur‘ (§ 113 Abs 2 Satz 1, § 114 Abs 1a Satz 2):** „Soweit dies … erforderlich ist, kann die Staatsanwaltschaft anordnen“; die Berichtspflicht besteht, „soweit“ die Sicherstellung nicht zuvor aufgehoben wird. Ob ‚soweit‘ den Fall ohne die Voraussetzung ausschließt oder nur die Befugnis oder Pflicht umreißt, sagt der Text nicht; das Modell rechnet in allen Modulen dieses Pakets ‚soweit‘ und ‚sofern‘ ohne ‚nur‘ als hinreichende Voraussetzung und bei ihrem Fehlen ‚nicht geregelt‘, nie ‚ausgeschlossen‘ (`verwahrungDurchKriminalpolizeiNachBerichtAnordenbar`, `berichtspflicht`).
+* **‚Lit. a und d‘ in § 113 Abs 4 Satz 1:** Ob beide Gruppen zugleich vorliegen müssen („und“) oder jede für sich genügt, sagt der Text nicht; die Lesart ist die Eingabe litAUndDKumulativ (ja beide, nein eine genügt, offen) von `beschlagnahmeFindetNichtStatt`.
 * **‚Oder‘ in § 113 Abs 2 Satz 2:** Die drei Arten von Gegenständen (geringwertig, in niemandes Verfügungsmacht, Besitz allgemein verboten) sind durch ‚oder‘ verbunden, die Bedingung ‚keine wesentlichen Interessen beeinträchtigt‘ durch ‚und‘; das Modell liest ‚und die Gegenstände … sind‘ als eines von dreien.
 * **Das ‚Verbinden‘ des Berichts (§ 113 Abs 2 Satz 2):** ‚Kann‘ ist hier eine Befugnis; der Text sagt nicht, ob der nächstfolgende Bericht dann die 14-Tage-Frist des Satzes 1 wahren muss; das Modell rechnet nur die Voraussetzungen der Verbindung (`berichtVerbindbar`).
 * **Frist des § 112 Abs 2 Satz 1:** Sie wird vom Gericht oder der Staatsanwaltschaft gesetzt und ist nur im Mindestmaß bestimmt; ob § 84 Abs 1 Z 5 für sie gilt, sagt der Text nicht: Das Modell führt beide Enden (`bezeichnungsfristEnde`).
@@ -155,16 +166,20 @@ Gelesen und nicht übernommen: RW0001013 (nur Schlagworte ‚Beschlagnahme; Anwa
 
 ## Befunde
 
-* **Widerspruch (`beschlagnahme_hinterlegung_beispiele`, `anwesende_lesart_nur_fuer_anwesende`, `zum_akt_beispiele`):** Betroffene Personen (Verfügungsmacht) sind nach beiden Lesarten legitimiert, die nur anwesende nach dem Wortlaut; berufen sie sich auf ein Verschwiegenheitsrecht, sind die Unterlagen zu hinterlegen, und bis zur Entscheidung darf niemand bei Staatsanwaltschaft oder Kriminalpolizei einsehen. Nach Unterlassen der Bezeichnung kommen die Unterlagen nach dem Wortlaut alle zum Akt, nach RS0133858 nur die relevanten.
+* **Widerspruch (`beschlagnahme_hinterlegung_beispiele`, `anwesende_lesart_nur_fuer_anwesende`, `zum_akt_beispiele`, `sichtung_und_bezeichnung_beispiele`):** Betroffene Personen (Verfügungsmacht) sind nach beiden Lesarten legitimiert (ein Beschuldigter ohne eigenes Verschwiegenheitsrecht nach RG0000174 nicht), die nur anwesende nach dem Wortlaut; vor dem Sichtungsverfahren ist das Aufforderungsverfahren durchzuführen (RS0131835); berufen sie sich auf ein Verschwiegenheitsrecht, sind die Unterlagen zu hinterlegen, und bis zur Entscheidung darf niemand bei Staatsanwaltschaft oder Kriminalpolizei einsehen. Nach Unterlassen der Bezeichnung kommen die Unterlagen nach dem Wortlaut alle zum Akt, nach RS0133858 nur die relevanten.
 * **Frist zur Bezeichnung (`bezeichnungsfrist_beispiele`):** Mindestens 14 Tage und angemessen; das Ende steht fest, wenn es auf einen Werktag fällt, sonst offen zwischen Samstag und dem nächsten Werktag.
 * **Beschwerde (`aufschiebende_wirkung_ist_ausdrueckliche_anordnung`):** § 112 Abs 3 Satz 2 und § 112a Abs 4 sind die ausdrückliche Anordnung der aufschiebenden Wirkung, die § 87 Abs 3 verlangt.
 * **Ende der Sicherstellung (`sicherstellung_endet_beispiele`):** Drei Ereignisse beenden sie ausdrücklich; die Aufzählung hat kein ‚nur‘, andere Ereignisse sind ‚nicht geregelt‘.
-* **Bericht (`bericht_frist_mit_verschiebung`):** Die 14 Tage des § 113 Abs 2 sind eine im Gesetz normierte Frist und rücken nach § 84 Abs 1 Z 5; der Baustein `Sicherstellung.berichtRechtzeitig` verschiebt nicht: Ein Bericht am 28. Dezember 2026 für eine Sicherstellung am 12. Dezember 2026 gilt dort als verspätet, hier als rechtzeitig.
-* **Beschlagnahme (`beschlagnahme_nicht_statt_beispiele`, `beschlagnahme_zulaessig_beispiele`, `beschlagnahme_aufhebung_beispiele`):** Zulässig bei Beweis, Privatrecht oder Sicherung vermögensrechtlicher Anordnungen; keine Beschlagnahme bei Gegenständen in niemandes Verfügungsmacht, Geringwertigem, verbotenem Besitz oder wenn andere Maßnahmen den Zweck erfüllen; zu bestimmen ist ein Geldbetrag nur bei Verfall; aufzuheben bei Wegfall der Voraussetzungen oder Erlag, wobei ein Erlag mit der beschlagnahmten Forderung selbst nicht gilt.
-* **Ausfolgung (`ausfolgung_beispiele`, `zweifel_aendern_nichts`):** An den Inhaber, es sei denn, er ist offensichtlich nicht berechtigt; dann an den Berechtigten oder gerichtliche Hinterlegung nach § 1425 ABGB; bloße Zweifel ändern nichts (RS0130932).
+* **Bericht (`bericht_frist_mit_verschiebung`):** Die 14 Tage des § 113 Abs 2 sind „längstens“ eine Frist; ob § 84 Abs 1 Z 5 sie auf den nächsten Werktag rückt, sagt der Text nicht: Das Modell führt beide Enden. Der Baustein `Sicherstellung.berichtRechtzeitig` rechnet nur das rechnerische Ende: Ein Bericht am 28. Dezember 2026 für eine Sicherstellung am 12. Dezember 2026 gilt dort als verspätet, hier ist er `offen` (rechtzeitig nur nach Z 5).
+* **Beschlagnahme (`beschlagnahme_nicht_statt_beispiele`, `beschlagnahme_zulaessig_beispiele`, `beschlagnahme_aufhebung_beispiele`):** Zulässig bei Beweis, Privatrecht oder Sicherung vermögensrechtlicher Anordnungen; keine Beschlagnahme bei Gegenständen in niemandes Verfügungsmacht, Geringwertigem (je nach Lesart zu „lit a und d“ beides oder eines), verbotenem Besitz oder wenn andere Maßnahmen den Zweck erfüllen; zu bestimmen ist ein Geldbetrag nur bei Verfall; aufzuheben bei Wegfall der Voraussetzungen oder Erlag, wobei ein Erlag nur mit geleisteter und ausgewiesener Sicherheit und nie mit der beschlagnahmten Forderung selbst gilt (RS0133579).
+* **Ausfolgung (`ausfolgung_beispiele`, `zweifel_aendern_nichts`):** An den Inhaber, es sei denn, er ist offensichtlich nicht berechtigt; dann an den Berechtigten oder gerichtliche Hinterlegung nach § 1425 ABGB; bloße Zweifel ändern nichts (RS0130932); angeordnet wird sie im Ermittlungsverfahren von der Staatsanwaltschaft, im Hauptverfahren vom Gericht (RS0126852, `ausfolgungAnordnenDurch`); für die Verwahrung nach der Anklage ist das Gericht zuständig (RS0126851, Brücke `verwahrung_wie_rs0126851`).
 * **Verwertung (`beschlagnahme_verwertung_beispiele`, `verbot_schlaegt_voraussetzung`):** Nach Verfall-Abbruch (nur gerichtliches Verfahren, Lesart) oder nach zwei Jahren und einem Jahr Edikt; das Verbot (Recht eines Unverdächtigen glaubhaft, gerichtliche Pfändung) schlägt jede Voraussetzung.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender` (siehe `StPO.Fristberechnung84`). Ob eine Person die Unterlagen in ihrer Verfügungsmacht hat, ob die Berufung auf ein Verschwiegenheitsrecht vorliegt und ob ein Gegenstand in niemandes Verfügungsmacht steht, sind Tatsachen der Eingabe. Die Rechtsfolge `besteht` heißt: Die Pflicht, Befugnis oder Rechtsfolge, die der Satz anordnet, besteht; `ausgeschlossen`: der Satz schließt sie aus; `nichtGeregelt`: der Satz sagt nichts dazu.
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. ‚Soweit‘ und ‚sofern‘ ohne ‚nur‘ rechnen als hinreichende Voraussetzung, bei Fehlen ‚nicht geregelt‘. Der Kalender ist `Grundlagen.Fristende.argKalender` (siehe `StPO.Fristberechnung84`). Ob eine Person die Unterlagen in ihrer Verfügungsmacht hat, ob die Berufung auf ein Verschwiegenheitsrecht vorliegt und ob ein Gegenstand in niemandes Verfügungsmacht steht, sind Tatsachen der Eingabe. Die Rechtsfolge `besteht` heißt: Die Pflicht, Befugnis oder Rechtsfolge, die der Satz anordnet, besteht; `ausgeschlossen`: der Satz schließt sie aus; `nichtGeregelt`: der Satz sagt nichts dazu.
+
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 209 Mutanten, 160 gültig, 147 getötet, 13 überlebt, 49 ungültig. Die 13 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ und assoziativ, gleichwertig); einer davon ersetzt in `beschlagnahmeFindetNichtStatt` im Zweig, in dem beide Verknüpfungen dasselbe ergeben, `und` durch `oder` (gleichwertig). Sätze ohne brechenden Mutanten: `sicherstellung_endet_beispiele` (die Abbildung `sicherstellungEndet` lässt keinen gültigen Mutanten zu), `anwesende_lesart_nur_fuer_anwesende` und `verbot_schlaegt_voraussetzung` (Allsätze; der Mutator ändert die Konstruktoren von `Ausgang` nicht). Handmutanten: Liefert `verwertungErgebnis` im Verbotszweig `nichtGeregelt` statt `ausgeschlossen`, brechen `verbot_schlaegt_voraussetzung`, `verbot_schlaegt_voraussetzung_beispiele` und `beschlagnahme_verwertung_beispiele`; liefert `widerspruchLegitimiert` für andere Personen die Eingabe zur Lesart statt `.nein`, brechen `anwesende_lesart_nur_fuer_anwesende` und die Beispiele.
 
 ## Nicht modelliert
 
@@ -178,7 +193,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 112, 112a, 113, 114, 115, 115a StPO, OGH RS0131834, RS0131838, RS0131835, RS0133858, RS0126852, RS0126344, RS0130932, RS0131296, RS0133578, RS0133579, RS0133756, OLG RL0000151 | `beschlagnahme_hinterlegung_beispiele`, `beschlagnahme_widerspruch_beispiele`, `zum_akt_beispiele`, `sicherstellung_endet_beispiele`, `beschlagnahme_nicht_statt_beispiele`, `ausfolgung_beispiele`, `beschlagnahme_zulaessig_beispiele`, `beschlagnahme_aufhebung_beispiele`, `beschlagnahme_verwertung_beispiele`
+-- Modultabelle: §§ 112, 112a, 113, 114, 115, 115a StPO, OGH RS0131548, RS0131834, RS0131835, RS0131836, RS0131837, RS0131838, RS0133858, RS0126344, RS0126851, RS0126852, RS0130932, RS0130934, RS0131032, RS0131296, RS0134321, RS0133578, RS0133579, RS0134051, RS0133756, OLG Graz RG0000174, OLG Linz RL0000151 | `beschlagnahme_hinterlegung_beispiele`, `beschlagnahme_widerspruch_beispiele`, `zum_akt_beispiele`, `sichtung_und_bezeichnung_beispiele`, `sicherstellung_endet_beispiele`, `beschlagnahme_nicht_statt_beispiele`, `bericht_frist_mit_verschiebung`, `verwahrung_wie_rs0126851`, `ausfolgung_beispiele`, `beschlagnahme_zulaessig_beispiele`, `beschlagnahme_aufhebung_beispiele`, `beschlagnahme_verwertung_beispiele`, `verbot_schlaegt_voraussetzung_beispiele`, `anwesende_lesart_nur_fuer_anwesende`, `beschuldigtenlesart_nur_fuer_beschuldigte_ohne_eigenes_recht`, `bezeichnungsfrist_beispiele`, `aufschiebende_wirkung_ist_ausdrueckliche_anordnung`, `zweifel_aendern_nichts`, `verbot_schlaegt_voraussetzung`
 
 namespace AustrianLawLean.StPO.Beschlagnahme
 
@@ -206,19 +221,23 @@ inductive Widersprechender where
 /-- Ist die Person zum Widerspruch nach § 112 legitimiert? Der Text nennt „die von der Sicherstellung betroffene oder anwesende Person“ (Abs 1 Satz 1); nach RS0131838 sind „andere als die von der Sicherstellung betroffene Personen“ nicht
     legitimiert. Die betroffene Person ist es nach beiden; für die nur anwesende Person stehen Wortlaut (`ja`) und Rechtssatz (`nein`) nebeneinander: Die Lesart ist die Eingabe `anwesendeLegitimiert` (`offen` bleibt `offen`). Wer weder betroffen noch
     anwesend ist, ist nach RS0131838 nicht legitimiert (`ausgeschlossen`); der Wortlaut sagt zu ihm nichts.
+    **Beschuldigter ohne eigenes Verschwiegenheitsrecht (Spannung):** Der Wortlaut nennt die Person „auch wenn sie selbst der Tat beschuldigt ist“; nach RG0000174 (OLG Graz) steht einem Beschuldigten, dem nicht selbst ein gesetzlich anerkanntes Recht auf Verschwiegenheit
+    zukommt, der Widerspruch nicht zu. Ist die Person ein solcher Beschuldigter (`beschuldigterOhneEigenesRecht`), entscheidet die Eingabe `rgSichtGilt` (`ja`: RG0000174, `nein`: Wortlaut, `offen`); für alle anderen Personen ist sie ohne Einfluss. Beide Voraussetzungen (Betroffenheit und Beschuldigtensicht) müssen zusammen vorliegen (Kleene-„und“).
     * @key p112/abs1/satz1 -/
-def widerspruchLegitimiert (w : Widersprechender) (anwesendeLegitimiert : Wertung) : Ausgang :=
-  match w with
-  | .betroffene => .besteht
-  | .nurAnwesende => vonWertungAusloesend anwesendeLegitimiert
-  | .andere => .ausgeschlossen
+def widerspruchLegitimiert (w : Widersprechender) (anwesendeLegitimiert : Wertung) (beschuldigterOhneEigenesRecht : Bool) (rgSichtGilt : Wertung) : Ausgang :=
+  let betroffenheit : Wertung := match w with
+    | .betroffene => .ja
+    | .nurAnwesende => anwesendeLegitimiert
+    | .andere => .nein
+  let beschuldigtensicht : Wertung := if beschuldigterOhneEigenesRecht then Wertung.nicht rgSichtGilt else .ja
+  vonWertungAusloesend (Wertung.und betroffenheit beschuldigtensicht)
 
 /-- § 112 Abs 1 Satz 1: Widerspricht eine legitimierte Person „unter Berufung auf ein gesetzlich anerkanntes Recht auf Verschwiegenheit“, so sind die Unterlagen zu sichern und bei Gericht zu hinterlegen (Pflicht: `besteht`). Berufung ist das
     Merkmal, das Staatsanwaltschaft und Kriminalpolizei prüfen: Sie prüfen nur, ob ein solches Recht behauptet wird, nicht ob es zusteht (RS0131834, ausschließlich das Gericht entscheidet darüber). Ohne Berufung sagt Satz 1 nichts (`nichtGeregelt`). Ob die Person auch
-    selbst der Tat beschuldigt ist, ändert nichts („auch wenn“): `hinterlegungspflicht w l b` hängt nicht von einer Beschuldigteneigenschaft ab.
+    selbst der Tat beschuldigt ist, ändert nach dem Wortlaut nichts („auch wenn“); nach RG0000174 ist ein Beschuldigter ohne eigenes Verschwiegenheitsrecht nicht legitimiert (siehe `widerspruchLegitimiert`, Spannung).
     * @key p112/abs1/satz1 -/
-def hinterlegungspflicht (w : Widersprechender) (anwesendeLegitimiert : Wertung) (beruftSichAufVerschwiegenheitsrecht : Bool) : Ausgang :=
-  if beruftSichAufVerschwiegenheitsrecht then widerspruchLegitimiert w anwesendeLegitimiert else .nichtGeregelt
+def hinterlegungspflicht (w : Widersprechender) (anwesendeLegitimiert : Wertung) (beschuldigterOhneEigenesRecht : Bool) (rgSichtGilt : Wertung) (beruftSichAufVerschwiegenheitsrecht : Bool) : Ausgang :=
+  if beruftSichAufVerschwiegenheitsrecht then widerspruchLegitimiert w anwesendeLegitimiert beschuldigterOhneEigenesRecht rgSichtGilt else .nichtGeregelt
 
 /-- Wo die Unterlagen hinterlegt werden. -/
 inductive Hinterlegungsstelle where
@@ -243,20 +262,28 @@ def einsichtDurchStaatsanwaltschaftOderKriminalpolizei (ueberEinsichtEntschieden
 /-- Die Beispiele zu Abs 1 Satz 1 bis 3: Betroffene widersprechen immer legitimiert, die Anwesende je nach Lesart; wer sich nicht auf ein Verschwiegenheitsrecht beruft, löst keine Hinterlegung aus; auf Antrag bei der Staatsanwaltschaft; bis zur
     Entscheidung keine Einsicht, danach ist nichts geregelt. -/
 theorem beschlagnahme_hinterlegung_beispiele :
-    widerspruchLegitimiert .betroffene .nein = .besteht ∧ widerspruchLegitimiert .nurAnwesende .ja = .besteht ∧
-    widerspruchLegitimiert .nurAnwesende .nein = .ausgeschlossen ∧ widerspruchLegitimiert .nurAnwesende .offen = .offen ∧
-    widerspruchLegitimiert .andere .ja = .ausgeschlossen ∧
-    hinterlegungspflicht .betroffene .offen true = .besteht ∧ hinterlegungspflicht .betroffene .offen false = .nichtGeregelt ∧
-    hinterlegungspflicht .nurAnwesende .nein true = .ausgeschlossen ∧
+    widerspruchLegitimiert .betroffene .nein false .nein = .besteht ∧ widerspruchLegitimiert .nurAnwesende .ja false .nein = .besteht ∧
+    widerspruchLegitimiert .nurAnwesende .nein false .nein = .ausgeschlossen ∧ widerspruchLegitimiert .nurAnwesende .offen false .nein = .offen ∧
+    widerspruchLegitimiert .andere .ja false .nein = .ausgeschlossen ∧
+    widerspruchLegitimiert .betroffene .nein true .nein = .besteht ∧ widerspruchLegitimiert .betroffene .nein true .ja = .ausgeschlossen ∧
+    widerspruchLegitimiert .betroffene .nein true .offen = .offen ∧ widerspruchLegitimiert .nurAnwesende .nein true .nein = .ausgeschlossen ∧
+    widerspruchLegitimiert .nurAnwesende .ja true .ja = .ausgeschlossen ∧ widerspruchLegitimiert .andere .ja true .nein = .ausgeschlossen ∧
+    hinterlegungspflicht .betroffene .offen false .nein true = .besteht ∧ hinterlegungspflicht .betroffene .offen false .nein false = .nichtGeregelt ∧
+    hinterlegungspflicht .nurAnwesende .nein false .nein true = .ausgeschlossen ∧ hinterlegungspflicht .betroffene .nein true .ja true = .ausgeschlossen ∧
     hinterlegungsstelle false = .gericht ∧ hinterlegungsstelle true = .staatsanwaltschaftGetrennt ∧
     einsichtDurchStaatsanwaltschaftOderKriminalpolizei false = .ausgeschlossen ∧
     einsichtDurchStaatsanwaltschaftOderKriminalpolizei true = .nichtGeregelt := by
   decide
 
 /-- Befund: Die Lesart zur anwesenden Person ändert das Ergebnis nur für die nur anwesende Person; für die betroffene und für die andere Person ist sie ohne Einfluss. -/
-theorem anwesende_lesart_nur_fuer_anwesende (w : Widersprechender) (l1 l2 : Wertung) (h : w ≠ .nurAnwesende) :
-    widerspruchLegitimiert w l1 = widerspruchLegitimiert w l2 := by
+theorem anwesende_lesart_nur_fuer_anwesende (w : Widersprechender) (l1 l2 : Wertung) (b : Bool) (r : Wertung) (h : w ≠ .nurAnwesende) :
+    widerspruchLegitimiert w l1 b r = widerspruchLegitimiert w l2 b r := by
   cases w <;> simp_all [widerspruchLegitimiert]
+
+/-- Befund (RG0000174): Die Lesart zum Beschuldigten ohne eigenes Verschwiegenheitsrecht ändert das Ergebnis nur für einen solchen Beschuldigten; für jede andere Person ist sie ohne Einfluss. -/
+theorem beschuldigtenlesart_nur_fuer_beschuldigte_ohne_eigenes_recht (w : Widersprechender) (l : Wertung) (r1 r2 : Wertung) :
+    widerspruchLegitimiert w l false r1 = widerspruchLegitimiert w l false r2 := by
+  cases w <;> cases l <;> rfl
 
 /-- § 112 Abs 2 Satz 1 und § 112a Abs 2 Satz 1: Die gesetzte Frist zur konkreten Bezeichnung muss angemessen sein und darf 14 Tage nicht unterschreiten. Unter 14 Tagen `ausgeschlossen`; ab 14 Tagen entscheidet die Wertung,
     ob sie angemessen ist (`ja`: die Vorgabe ist erfüllt, `besteht`; `nein`: `ausgeschlossen`; `offen`).
@@ -368,6 +395,25 @@ theorem zum_akt_beispiele :
     einsichtDesWiderspruchsberechtigten true = .besteht ∧ einsichtDesWiderspruchsberechtigten false = .nichtGeregelt := by
   decide
 
+/-- Rechtsprechung zu § 112 Abs 2 (RS0131835, OGH): Im Fall eines Widerspruchs ist „zunächst das Aufforderungsverfahren und erst im Anschluss daran das Sichtungsverfahren durchzuführen“. Die Sichtung vor dem Aufforderungsverfahren ist danach `ausgeschlossen`; ist das Aufforderungsverfahren durchgeführt,
+    sagt der Rechtssatz zur Sichtung nichts weiter (`nichtGeregelt`). Für § 112a nennt der Rechtssatz die Reihenfolge nicht (Analogie, nicht gerechnet). Rechtsprechung ohne eigene Gesetzesstelle. -/
+def sichtungsverfahrenNachAufforderung (aufforderungsverfahrenDurchgefuehrt : Bool) : Ausgang :=
+  if aufforderungsverfahrenDurchgefuehrt then .nichtGeregelt else .ausgeschlossen
+
+/-- Rechtsprechung zu § 112 Abs 2 Satz 1 (RS0131548, OGH): Bezeichnet der Betroffene einen bestimmten Dateiordner eines elektronischen Datenträgers unter (generalisierender, an der Formulierung der Sicherstellungsanordnung orientierter) Beschreibung des Inhalts, die einen Konnex zu beruflicher Verschwiegenheit „unzweifelhaft“ erkennen lässt,
+    wird der Obliegenheit zur Konkretisierung entsprochen (`besteht`); in anderen Fällen sagt der Rechtssatz nichts (`nichtGeregelt`; hinreichende Bedingung, kein Umkehrschluss). Das Ergebnis `besteht` heißt, dass der Betroffene „bezeichnet“ hat (Eingabe `bezeichnet` von `zumAktGenommen`). Rechtsprechung ohne eigene Gesetzesstelle. -/
+def bezeichnungDurchDateiordner (bestimmterDateiordnerBezeichnet generalisierendeBeschreibungAnDerAnordnungOrientiert : Bool) (konnexZuBerufsverschwiegenheitUnzweifelhaft : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und (Wertung.ofBool (bestimmterDateiordnerBezeichnet && generalisierendeBeschreibungAnDerAnordnungOrientiert)) konnexZuBerufsverschwiegenheitUnzweifelhaft)
+
+/-- Beispiele zu den beiden Rechtssätzen: Ohne Aufforderungsverfahren ist die Sichtung ausgeschlossen; die Bezeichnung eines Dateiordners genügt nur mit generalisierender Beschreibung und unzweifelhaftem Konnex, und dann ist „bezeichnet“ erfüllt (Brücke zu `zumAktGenommen`: bezeichnet heißt kein Zum-Akt-nehmen). -/
+theorem sichtung_und_bezeichnung_beispiele :
+    sichtungsverfahrenNachAufforderung false = .ausgeschlossen ∧ sichtungsverfahrenNachAufforderung true = .nichtGeregelt ∧
+    bezeichnungDurchDateiordner true true .ja = .besteht ∧ bezeichnungDurchDateiordner true true .nein = .nichtGeregelt ∧ bezeichnungDurchDateiordner true true .offen = .offen ∧
+    bezeichnungDurchDateiordner false true .ja = .nichtGeregelt ∧ bezeichnungDurchDateiordner true false .ja = .nichtGeregelt ∧
+    zumAktGenommen true (bezeichnungDurchDateiordner true true .ja == .besteht) .nein .ja = .nichtGeregelt ∧
+    zumAktGenommen true (bezeichnungDurchDateiordner true true .nein == .besteht) .nein .ja = .besteht := by
+  decide
+
 /-! ## § 112a: Widerspruch einer Behörde oder öffentlichen Dienststelle -/
 
 /-- § 112a Abs 1 Z 1: Die Unterlagen enthalten Informationen, die aufgrund gesetzlicher Vorschriften oder der Geheimschutzordnung des Bundes klassifizierte nachrichtendienstliche Informationen sind (`klassifiziertNachrichtendienstlich`), deren Geheimhaltung
@@ -466,22 +512,29 @@ theorem sicherstellung_endet_beispiele :
   decide
 
 /-- § 113 Abs 2 Satz 1: Die Kriminalpolizei hat der Staatsanwaltschaft über jede Sicherstellung unverzüglich, längstens binnen 14 Tagen zu berichten (§ 100 Abs 2 Z 2), „soweit“ sie eine Sicherstellung nach § 110 Abs 3 nicht zuvor wegen Fehlens oder
-    Wegfalls der Voraussetzungen aufhebt: Dann besteht die Pflicht nicht (`ausgeschlossen`), sonst besteht sie (`besteht`).
+    Wegfalls der Voraussetzungen aufhebt: Wurde sie zuvor aufgehoben, sagt der Satz nichts (`nichtGeregelt`; ‚soweit nicht‘ ohne ‚nur‘ nennt eine Ausnahme, die die Pflicht nicht ausdrücklich ausschließt, wie in allen Modulen dieses Pakets), sonst besteht die Pflicht (`besteht`).
     * @key p113/abs2/satz1 -/
 def berichtspflicht (sicherstellungNachParagraph110Abs3 zuvorWegenWegfallsAufgehoben : Bool) : Ausgang :=
-  if sicherstellungNachParagraph110Abs3 && zuvorWegenWegfallsAufgehoben then .ausgeschlossen else .besteht
+  if sicherstellungNachParagraph110Abs3 && zuvorWegenWegfallsAufgehoben then .nichtGeregelt else .besteht
 
-/-- Das Ende der Berichtsfrist: 14 Tage ab der Sicherstellung (Tag der Sicherstellung zählt nicht, § 84 Abs 1 Z 3), bei Fristende an einem Samstag, Sonntag, Feiertag oder Karfreitag der nächste Werktag (Z 5; die 14 Tage sind eine im Gesetz
-    normierte Frist). `Sicherstellung.berichtRechtzeitig` rechnet diese Verschiebung nicht (Brücke `bericht_frist_mit_verschiebung`).
+/-- Das Ende der Berichtsfrist: 14 Tage ab der Sicherstellung (Tag der Sicherstellung zählt nicht, § 84 Abs 1 Z 3). Der Text nennt die 14 Tage „längstens“ eine Frist; ob § 84 Abs 1 Z 5 sie bei einem Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag auf den nächsten Werktag verschiebt, sagt er nicht (wie bei § 112 Abs 2 Satz 1):
+    Das Ergebnis führt beide Enden (`endeMitOderOhneVerschiebung`); fallen sie zusammen, steht das Ende fest. `Sicherstellung.berichtRechtzeitig` rechnet nur das rechnerische Ende (Brücke `bericht_frist_mit_verschiebung`).
     * @key p113/abs2/satz1 -/
-def berichtsfristEnde (k : Fristkalender) (sicherstellung : Tag) : Tag := fristende k sicherstellung 14
+def berichtsfristEnde (k : Fristkalender) (sicherstellung : Tag) : Ende := endeMitOderOhneVerschiebung k (sicherstellung + 14)
 
-/-- Brücke zu `Sicherstellung.berichtRechtzeitig` (§ 115g Abs 3, ebenfalls 14 Tage ab Sicherstellung, ohne Verschiebung nach Z 5): Wird eine Sicherstellung am Samstag, dem 12. Dezember 2026, durchgeführt, endet die Frist rechnerisch am Samstag, dem 26. Dezember
-    2026 (Feiertag), nach Z 5 am Montag, dem 28. Dezember 2026; der Baustein des Moduls `Sicherstellung` hält einen Bericht am 28. Dezember für verspätet, der Baustein hier nicht. -/
+/-- Brücke zu `Sicherstellung.berichtRechtzeitig` (§ 115g Abs 3, ebenfalls 14 Tage ab Sicherstellung, ohne Verschiebung nach Z 5): Der Baustein des Moduls `Sicherstellung` ist die untere Lesart (rechnerisches Ende; nach seiner Dokumentation „strenger als das Gesetz“), `berichtsfristEnde` führt beide Enden.
+    Wird eine Sicherstellung am Samstag, dem 12. Dezember 2026, durchgeführt, endet die Frist rechnerisch am Samstag, dem 26. Dezember 2026 (Feiertag), nach Z 5 am Montag, dem 28. Dezember 2026: Ein Bericht am 26. Dezember ist nach beiden rechtzeitig (`ja`), am 28. Dezember hält ihn der Baustein für verspätet, hier ist er `offen`
+    (rechtzeitig nach Z 5), am 29. Dezember nach beiden verspätet (`nein`). Fällt das Ende auf einen Werktag (Sicherstellung am 3. Dezember 2026, Ende 17. Dezember), stimmen beide überein. Die Abweichung des älteren Bausteins bleibt als dessen Lesart bestehen; er gehört nicht zu diesem Paket und ist unverändert. -/
 theorem bericht_frist_mit_verschiebung :
-    berichtsfristEnde (argKalender .offen) (tagNr 2026 12 12) = tagNr 2026 12 28 ∧
+    berichtsfristEnde (argKalender .offen) (tagNr 2026 12 12) = .offen (tagNr 2026 12 26) (tagNr 2026 12 28) ∧
+    (berichtsfristEnde (argKalender .offen) (tagNr 2026 12 12)).rechtzeitig (tagNr 2026 12 26) = .ja ∧
+    (berichtsfristEnde (argKalender .offen) (tagNr 2026 12 12)).rechtzeitig (tagNr 2026 12 28) = .offen ∧
+    (berichtsfristEnde (argKalender .offen) (tagNr 2026 12 12)).rechtzeitig (tagNr 2026 12 29) = .nein ∧
+    AustrianLawLean.StPO.Sicherstellung.berichtRechtzeitig ⟨2026, 12, 12⟩ ⟨2026, 12, 26⟩ = true ∧
     AustrianLawLean.StPO.Sicherstellung.berichtRechtzeitig ⟨2026, 12, 12⟩ ⟨2026, 12, 28⟩ = false ∧
-    berichtsfristEnde (argKalender .offen) (tagNr 2026 12 3) = tagNr 2026 12 17 := by
+    berichtsfristEnde (argKalender .offen) (tagNr 2026 12 3) = .am (tagNr 2026 12 17) ∧
+    AustrianLawLean.StPO.Sicherstellung.berichtRechtzeitig ⟨2026, 12, 3⟩ ⟨2026, 12, 17⟩ = true ∧
+    AustrianLawLean.StPO.Sicherstellung.berichtRechtzeitig ⟨2026, 12, 3⟩ ⟨2026, 12, 18⟩ = false := by
   decide +kernel
 
 /-- § 113 Abs 2 Satz 2: Der Bericht „kann“ mit dem nächstfolgenden verbunden werden, wenn dadurch keine wesentlichen Interessen des Verfahrens oder von Personen beeinträchtigt werden (`keineWesentlichenInteressenBeeintraechtigt`) und die sichergestellten Gegenstände und Vermögenswerte
@@ -516,9 +569,15 @@ def staatsanwaltschaftNachSicherstellung (fallParagraph109Z1litb : Bool) (voraus
 /-- § 113 Abs 4 Satz 1: Bei der Sicherstellung von Gegenständen oder Vermögenswerten (§ 109 Z 1 lit a) findet eine Beschlagnahme „auch auf Antrag“ nicht statt, wenn sich die Sicherstellung auf Gegenstände im Sinn des § 110 Abs 3 Z 1 lit a (in niemandes
     Verfügungsmacht) und lit d (geringwertig oder leicht ersetzbar) oder Z 2 (Besitz allgemein verboten) bezieht oder der Sicherungszweck durch andere behördliche Maßnahmen erfüllt werden kann: hinreichende Gründe des Ausschlusses (`ausgeschlossen`). Fehlt jeder, sagt der Satz
     nichts (`nichtGeregelt`): Nach RS0126344 lässt sich dem Gesetz über die Ausnahme hinaus keine Einschränkung des Antragsrechts der Staatsanwaltschaft entnehmen.
+    **Wortlautfrage „lit. a und d“:** Der Text nennt die Gegenstände nach lit a „und“ d; ob beide zugleich vorliegen müssen (kumulativ) oder jede Gruppe für sich genügt, sagt er nicht: Die Lesart ist die Eingabe `litAUndDKumulativ` (`ja`: beide, `nein`: eine genügt, `offen`; unterscheiden sich beide Lesarten im Ergebnis, ist es `offen`).
     * @key p113/abs4/satz1 -/
-def beschlagnahmeFindetNichtStatt (litA litD z2 sicherungszweckAnderweitig : Wertung) : Ausgang :=
-  vonWertungVerbot (Wertung.oder (Wertung.oder litA litD) (Wertung.oder z2 sicherungszweckAnderweitig))
+def beschlagnahmeFindetNichtStatt (litA litD z2 sicherungszweckAnderweitig litAUndDKumulativ : Wertung) : Ausgang :=
+  let nachLitAUndD : Wertung :=
+    match litAUndDKumulativ with
+    | .nein => Wertung.oder litA litD
+    | .ja => Wertung.und litA litD
+    | .offen => if Wertung.oder litA litD = Wertung.und litA litD then Wertung.und litA litD else .offen
+  vonWertungVerbot (Wertung.oder nachLitAUndD (Wertung.oder z2 sicherungszweckAnderweitig))
 
 /-- § 113 Abs 4 Satz 2: In diesen Fällen hat die Staatsanwaltschaft die erforderlichen Verfügungen über die sichergestellten Gegenstände oder Vermögenswerte und ihre weitere Verwahrung zu treffen und gegebenenfalls die Sicherstellung aufzuheben (`besteht`,
     wenn die Beschlagnahme nach Satz 1 `ausgeschlossen` ist; sonst sagt der Satz nichts).
@@ -527,32 +586,48 @@ def verfuegungenDerStaatsanwaltschaft (nachSatz1 : Ausgang) : Ausgang := if nach
 
 /-- Beispiele zu § 113 Abs 2 bis 4: Berichtspflicht außer bei zuvor aufgehobener Sicherstellung nach § 110 Abs 3; Verbindung der Berichte nur bei Erfüllung der Voraussetzungen; Antrag oder Aufhebung nach Voraussetzungen; Ausschluss der Beschlagnahme. -/
 theorem beschlagnahme_nicht_statt_beispiele :
-    berichtspflicht true true = .ausgeschlossen ∧ berichtspflicht true false = .besteht ∧ berichtspflicht false true = .besteht ∧
+    berichtspflicht true true = .nichtGeregelt ∧ berichtspflicht true false = .besteht ∧ berichtspflicht false true = .besteht ∧
     berichtVerbindbar .ja .ja .nein .nein = .besteht ∧ berichtVerbindbar .ja .nein .nein .nein = .nichtGeregelt ∧ berichtVerbindbar .nein .ja .nein .nein = .nichtGeregelt ∧
     berichtVerbindbar .ja .offen .nein .ja = .besteht ∧ berichtVerbindbar .ja .offen .nein .nein = .offen ∧
     vorgehenNachProduktpirateriegesetz true = .besteht ∧ vorgehenNachProduktpirateriegesetz false = .nichtGeregelt ∧
     staatsanwaltschaftNachSicherstellung true .ja = .beschlagnahmeBeantragen ∧ staatsanwaltschaftNachSicherstellung true .nein = .aufhebungAnordnen ∧
     staatsanwaltschaftNachSicherstellung true .offen = .offen ∧ staatsanwaltschaftNachSicherstellung false .ja = .nichtGeregelt ∧
-    beschlagnahmeFindetNichtStatt .ja .nein .nein .nein = .ausgeschlossen ∧ beschlagnahmeFindetNichtStatt .nein .nein .nein .ja = .ausgeschlossen ∧
-    beschlagnahmeFindetNichtStatt .nein .nein .nein .nein = .nichtGeregelt ∧ beschlagnahmeFindetNichtStatt .nein .offen .nein .nein = .offen ∧
-    beschlagnahmeFindetNichtStatt .ja .offen .nein .nein = .ausgeschlossen ∧
+    beschlagnahmeFindetNichtStatt .ja .nein .nein .nein .nein = .ausgeschlossen ∧ beschlagnahmeFindetNichtStatt .nein .nein .nein .ja .nein = .ausgeschlossen ∧
+    beschlagnahmeFindetNichtStatt .nein .nein .nein .nein .nein = .nichtGeregelt ∧ beschlagnahmeFindetNichtStatt .nein .offen .nein .nein .nein = .offen ∧
+    beschlagnahmeFindetNichtStatt .ja .offen .nein .nein .nein = .ausgeschlossen ∧
+    beschlagnahmeFindetNichtStatt .ja .nein .nein .nein .ja = .nichtGeregelt ∧ beschlagnahmeFindetNichtStatt .ja .ja .nein .nein .ja = .ausgeschlossen ∧
+    beschlagnahmeFindetNichtStatt .ja .nein .nein .nein .offen = .offen ∧ beschlagnahmeFindetNichtStatt .ja .ja .nein .nein .offen = .ausgeschlossen ∧
+    beschlagnahmeFindetNichtStatt .nein .nein .nein .nein .offen = .nichtGeregelt ∧ beschlagnahmeFindetNichtStatt .ja .nein .ja .nein .ja = .ausgeschlossen ∧
     verfuegungenDerStaatsanwaltschaft .ausgeschlossen = .besteht ∧ verfuegungenDerStaatsanwaltschaft .nichtGeregelt = .nichtGeregelt := by
   decide
 
 /-! ## § 114: Verwahrung und Ausfolgung -/
 
 /-- § 114 Abs 1: Für die Verwahrung sichergestellter Gegenstände und Vermögenswerte hat bis zur Berichterstattung über die Sicherstellung (§ 113 Abs 2) die Kriminalpolizei, danach die Staatsanwaltschaft zu sorgen. RS0126851: Ab der Berichterstattung ist die Staatsanwaltschaft
-    für die Verwahrung verantwortlich; durch die Einbringung der Anklage verliert sie die verfahrensführende Rolle an das Gericht.
+    für die Verwahrung verantwortlich; durch die Einbringung der Anklage verliert sie die verfahrensführende Rolle an das Gericht: Nach der Anklage ist das Gericht zuständig (Rechtssatz; der Wortlaut sagt „danach die Staatsanwaltschaft“). Die Phasen rechnen wie
+    `ErmittlungsmassnahmenDefinitionen.verantwortlichFuerVerwahrung` (Brücke `verwahrung_wie_rs0126851`).
     * @key p114/abs1 -/
-def fuerVerwahrungZustaendig (berichtetUeberDieSicherstellung : Bool) : Stelle :=
-  if berichtetUeberDieSicherstellung then .staatsanwaltschaft else .kriminalpolizei
+def fuerVerwahrungZustaendig (berichtetUeberDieSicherstellung anklageEingebracht : Bool) : Stelle :=
+  if !berichtetUeberDieSicherstellung then .kriminalpolizei else if anklageEingebracht then .gericht else .staatsanwaltschaft
+
+/-- Brücke zu `ErmittlungsmassnahmenDefinitionen.verantwortlichFuerVerwahrung` (RS0126851): Die nach § 114 Abs 1 zuständige Stelle ist in jeder Phase die, die dort verantwortlich ist; die jeweils andere Stelle ist es nicht (Staatsanwaltschaft nach der Anklage `ausgeschlossen`). -/
+theorem verwahrung_wie_rs0126851 :
+    AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen.verantwortlichFuerVerwahrung (fuerVerwahrungZustaendig true false) .nachBerichterstattungVorAnklage = .besteht ∧
+    AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen.verantwortlichFuerVerwahrung (fuerVerwahrungZustaendig true true) .nachAnklage = .besteht ∧
+    AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen.verantwortlichFuerVerwahrung .staatsanwaltschaft .nachAnklage = .ausgeschlossen ∧
+    fuerVerwahrungZustaendig false false = .kriminalpolizei ∧ fuerVerwahrungZustaendig false true = .kriminalpolizei ∧
+    AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen.verantwortlichFuerVerwahrung (fuerVerwahrungZustaendig false false) .vorBerichterstattungDerKriminalpolizei = .nichtGeregelt := by
+  decide
+
+/-- Rechtsprechung zu § 114 Abs 2 (RS0126852, OGH): „Für die Anordnung der Ausfolgung (bloß) sichergestellter Gegenstände ist im Ermittlungsverfahren die Staatsanwaltschaft, im Hauptverfahren jedoch das Gericht zuständig.“ Die Zuständigkeit folgt dem Verfahrensabschnitt (Eingabe: Hauptverfahren). Rechtsprechung ohne eigene Gesetzesstelle. -/
+def ausfolgungAnordnenDurch (imHauptverfahren : Bool) : Stelle := if imHauptverfahren then .gericht else .staatsanwaltschaft
 
 /-- § 114 Abs 1a Satz 1: Sichergestellte Kryptowerte sind auf behördeneigene Infrastruktur der Kriminalpolizei zu transferieren und dort zu verwahren (`besteht`); für andere Gegenstände sagt der Satz nichts (`nichtGeregelt`).
     * @key p114/abs1a/satz1 -/
 def kryptowerteTransfer (istKryptowert : Bool) : Ausgang := if istKryptowert then .besteht else .nichtGeregelt
 
 /-- § 114 Abs 1a Satz 2: Soweit dies aus rechtlichen oder tatsächlichen Gründen erforderlich ist, kann die Staatsanwaltschaft anordnen, dass die Verwahrung von Kryptowerten auch nach der Berichterstattung durch die Kriminalpolizei erfolgt. Befugnis der
-    Staatsanwaltschaft; das „soweit“ nennt keinen Ausschluss ohne Erforderlichkeit mit „nur“: Fehlt die Erforderlichkeit, sagt der Satz nichts (`nichtGeregelt`; eine Wortlautfrage).
+    Staatsanwaltschaft; ‚soweit‘ ohne ‚nur‘ nennt eine Voraussetzung, keinen Ausschluss (wie in allen Modulen dieses Pakets): Fehlt die Erforderlichkeit, sagt der Satz nichts (`nichtGeregelt`).
     * @key p114/abs1a/satz2 -/
 def verwahrungDurchKriminalpolizeiNachBerichtAnordenbar (erforderlich : Wertung) : Ausgang := vonWertungHinreichend erforderlich
 
@@ -579,6 +654,7 @@ inductive Ausfolgung where
 /-- § 114 Abs 2 Satz 1 und 2: Fällt der Grund für die weitere Verwahrung weg, sind die Gegenstände sogleich jener Person auszufolgen, in deren Verfügungsmacht sie sichergestellt wurden (RS0131296: der Inhaber zu diesem Zeitpunkt, aus welchem Grund immer; keine Unterscheidung
     zwischen Eigentum, Besitz und bloßer Innehabung), „es sei denn“, diese Person ist offensichtlich nicht berechtigt (nach RS0130932 offenkundig: bloße Zweifel genügen nicht). In diesem Fall sind sie der berechtigten Person auszufolgen oder, wenn eine solche nicht ersichtlich
     ist und nicht ohne unverhältnismäßigen Aufwand festgestellt werden kann, nach § 1425 ABGB gerichtlich zu hinterlegen (`berechtigteErsichtlich`: ersichtlich oder ohne unverhältnismäßigen Aufwand feststellbar).
+    `grundWeggefallen` erfasst nach RS0130934 auch die Aufhebung einer gerichtlichen Beschlagnahme (primär § 115 Abs 6, § 114 Abs 2 sinngemäß): Dann gilt dieselbe Rechenregel. Für wen der Inhaber „berechtigt“ ist, schreibt RS0131296 nicht vor (kein Unterschied zwischen Eigentum, Besitz und Innehabung).
     * @key p114/abs2/satz1
     * @key p114/abs2/satz2 -/
 def ausfolgungsziel (grundWeggefallen : Bool) (inhaberOffensichtlichNichtBerechtigt berechtigteErsichtlich : Wertung) : Ausfolgung :=
@@ -598,7 +674,8 @@ def verstaendigungBetroffener (grundWeggefallen : Bool) : Ausgang := if grundWeg
 /-- Beispiele zu § 114: Verwahrung durch die Kriminalpolizei bis zur Berichterstattung, danach durch die Staatsanwaltschaft; Kryptowerte bei der Kriminalpolizei, nach dem Bericht bei der Staatsanwaltschaft, außer sie ordnet weitere Verwahrung bei der
     Kriminalpolizei an; Ausfolgung an den Inhaber, an den Berechtigten, Hinterlegung nach § 1425 ABGB, offen; ohne Wegfall nichts geregelt; die Verständigung. -/
 theorem ausfolgung_beispiele :
-    fuerVerwahrungZustaendig false = .kriminalpolizei ∧ fuerVerwahrungZustaendig true = .staatsanwaltschaft ∧
+    fuerVerwahrungZustaendig false false = .kriminalpolizei ∧ fuerVerwahrungZustaendig true false = .staatsanwaltschaft ∧ fuerVerwahrungZustaendig true true = .gericht ∧
+    ausfolgungAnordnenDurch false = .staatsanwaltschaft ∧ ausfolgungAnordnenDurch true = .gericht ∧
     kryptowerteTransfer true = .besteht ∧ kryptowerteTransfer false = .nichtGeregelt ∧
     verwahrungDurchKriminalpolizeiNachBerichtAnordenbar .ja = .besteht ∧ verwahrungDurchKriminalpolizeiNachBerichtAnordenbar .nein = .nichtGeregelt ∧
     verwahrstelleKryptowerte false false = .kriminalpolizei ∧ verwahrstelleKryptowerte true false = .staatsanwaltschaft ∧ verwahrstelleKryptowerte true true = .kriminalpolizei ∧
@@ -685,17 +762,12 @@ def geldbetragZuBestimmen : Sicherungsziel → Ausgang
   | .verfall | .erweiterterVerfall => .besteht
   | _ => .nichtGeregelt
 
-/-- Ob ein Erlag den nach Abs 5 bestimmten Betrag erfüllt: RS0133579 verlangt, dass der Erleger die Sicherheit (allenfalls fremdfinanziert oder durch eine Bankgarantie) geleistet hat und sich darüber ausweist (§ 115 Abs 4 iVm § 399 Abs 1 Z 3 EO); ein Erlag durch Überweisung
-    just der durch Drittverbot beschlagnahmten Forderung scheidet aus. Ein Rechtssatz, nicht Gesetzestext.
-    * @key p115/abs6 -/
-def erlagGilt (sicherheitGeleistet sichDarueberAusgewiesen ueberweisungDerBeschlagnahmtenForderung : Bool) : Bool :=
-  sicherheitGeleistet && sichDarueberAusgewiesen && !ueberweisungDerBeschlagnahmtenForderung
-
 /-- § 115 Abs 6: Wenn und sobald die Voraussetzungen der Beschlagnahme nicht oder nicht mehr bestehen oder ein nach Abs 5 bestimmter Geldbetrag erlegt wird, ist die Beschlagnahme aufzuheben (`besteht`): bei Erlag immer, sonst, wenn die Voraussetzungen nicht (mehr) bestehen; bestehen sie,
-    sagt der Absatz nichts (`nichtGeregelt`).
+    sagt der Absatz nichts (`nichtGeregelt`). Ein Erlag zählt nur, wenn er den Anforderungen von RS0133579 (Rechtssatz, nicht Gesetzestext) entspricht: Der Erleger hat die Sicherheit (allenfalls fremdfinanziert oder durch eine Bankgarantie) geleistet und weist sich darüber aus (§ 115 Abs 4 iVm § 399 Abs 1 Z 3 EO);
+    ein Erlag durch Überweisung just der durch Drittverbot beschlagnahmten Forderung scheidet aus. Genügt der Erlag nicht, entscheiden allein die Voraussetzungen der Beschlagnahme.
     * @key p115/abs6 -/
-def aufhebungspflicht (voraussetzungenBestehen : Wertung) (geldbetragErlegt : Bool) : Ausgang :=
-  if geldbetragErlegt then .besteht else vonWertungHinreichend (Wertung.nicht voraussetzungenBestehen)
+def aufhebungspflicht (voraussetzungenBestehen : Wertung) (geldbetragErlegt sicherheitGeleistet sichDarueberAusgewiesen ueberweisungDerBeschlagnahmtenForderung : Bool) : Ausgang :=
+  if geldbetragErlegt && sicherheitGeleistet && sichDarueberAusgewiesen && !ueberweisungDerBeschlagnahmtenForderung then .besteht else vonWertungHinreichend (Wertung.nicht voraussetzungenBestehen)
 
 /-- § 115 Abs 6: Die Staatsanwaltschaft hebt die Beschlagnahme auf, nach dem Einbringen der Anklage das Gericht. Nach RS0133578 ist im Ermittlungsverfahren dafür die Staatsanwaltschaft zuständig.
     * @key p115/abs6 -/
@@ -715,11 +787,12 @@ theorem beschlagnahme_zulaessig_beispiele :
     geldbetragZuBestimmen .einziehung = .nichtGeregelt := by
   decide
 
-/-- Beispiele zu Abs 6: Aufhebung bei Wegfall der Voraussetzungen, bei Erlag auch bei bestehenden Voraussetzungen, sonst nichts geregelt; der Erlag gilt nur mit geleisteter und ausgewiesener Sicherheit und nicht durch Überweisung der beschlagnahmten Forderung; Zuständigkeit. -/
+/-- Beispiele zu Abs 6: Aufhebung bei Wegfall der Voraussetzungen, bei Erlag auch bei bestehenden Voraussetzungen, sonst nichts geregelt; der Erlag zählt nur mit geleisteter und ausgewiesener Sicherheit und nicht durch Überweisung der beschlagnahmten Forderung (RS0133579); Zuständigkeit. -/
 theorem beschlagnahme_aufhebung_beispiele :
-    aufhebungspflicht .nein false = .besteht ∧ aufhebungspflicht .ja false = .nichtGeregelt ∧ aufhebungspflicht .ja true = .besteht ∧
-    aufhebungspflicht .offen false = .offen ∧ aufhebungspflicht .offen true = .besteht ∧
-    erlagGilt true true false = true ∧ erlagGilt true false false = false ∧ erlagGilt false true false = false ∧ erlagGilt true true true = false ∧
+    aufhebungspflicht .nein false false false false = .besteht ∧ aufhebungspflicht .ja false false false false = .nichtGeregelt ∧ aufhebungspflicht .ja true true true false = .besteht ∧
+    aufhebungspflicht .offen false false false false = .offen ∧ aufhebungspflicht .offen true true true false = .besteht ∧
+    aufhebungspflicht .ja true false true false = .nichtGeregelt ∧ aufhebungspflicht .ja true true false false = .nichtGeregelt ∧ aufhebungspflicht .ja true true true true = .nichtGeregelt ∧
+    aufhebungspflicht .nein true true true true = .besteht ∧
     aufhebungDurch false = .staatsanwaltschaft ∧ aufhebungDurch true = .gericht := by
   decide
 
@@ -788,5 +861,15 @@ theorem beschlagnahme_verwertung_beispiele :
 /-- Befund: Ein feststehendes Verbot nach Abs 2 schlägt jede Voraussetzung nach Abs 1, auch eine erfüllte oder offene. -/
 theorem verbot_schlaegt_voraussetzung (v : Ausgang) : verwertungErgebnis v .ausgeschlossen = .ausgeschlossen := by
   simp [verwertungErgebnis]
+
+/-- Beispiele zum Vorrang des Verbots: Für jede der vier Voraussetzungen ist ein feststehendes Verbot `ausgeschlossen`; ein offenes Verbot macht nur eine erfüllte Voraussetzung `offen`; ohne Verbot gilt die Voraussetzung. Diese Einzelfälle binden die Definition an jedem Zweig (ein Weglassen des Verbotszweigs oder ein anderes Ergebnis im Verbotszweig bricht sie). -/
+theorem verbot_schlaegt_voraussetzung_beispiele :
+    verwertungErgebnis .besteht .ausgeschlossen = .ausgeschlossen ∧ verwertungErgebnis .offen .ausgeschlossen = .ausgeschlossen ∧
+    verwertungErgebnis .nichtGeregelt .ausgeschlossen = .ausgeschlossen ∧ verwertungErgebnis .ausgeschlossen .ausgeschlossen = .ausgeschlossen ∧
+    verwertungErgebnis .besteht .offen = .offen ∧ verwertungErgebnis .nichtGeregelt .offen = .nichtGeregelt ∧ verwertungErgebnis .offen .offen = .offen ∧
+    verwertungErgebnis .ausgeschlossen .offen = .ausgeschlossen ∧
+    verwertungErgebnis .besteht .nichtGeregelt = .besteht ∧ verwertungErgebnis .offen .nichtGeregelt = .offen ∧ verwertungErgebnis .nichtGeregelt .nichtGeregelt = .nichtGeregelt ∧
+    verwertungErgebnis .ausgeschlossen .besteht = .ausgeschlossen ∧ verwertungErgebnis .besteht .besteht = .besteht := by
+  decide
 
 end AustrianLawLean.StPO.Beschlagnahme

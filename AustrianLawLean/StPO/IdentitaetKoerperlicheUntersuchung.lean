@@ -67,18 +67,24 @@ Gelesen und nicht übernommen: RS0097283, RS0097292, RS0121297, RS0117263, RS010
 * **‚Mehr als fünf Jahren Freiheitsstrafe bedroht‘ (§ 123 Abs 2, Abs 4 Z 2):** Das Modell nimmt die Strafdrohung (und das Verbrechen nach dem 10. Abschnitt des StGB) als Eingabe; die Höhe der Drohung rechnet es nicht.
 * **‚Auch‘ in § 123 Abs 3 Satz 2:** Das Modell liest die Anordnung bei Gefahr im Verzug als zweiten Weg neben Anordnung mit Bewilligung (eingriffswegTraegt).
 * **‚Bei der Durchsuchung sinngemäß‘ (§ 123 Abs 5 Satz 2):** Das Modell rechnet die Aufforderung (§ 121 Abs 1) und die Bestätigung binnen 24 Stunden (§ 122 Abs 3) wie bei der Durchsuchung (`Durchsuchung.aufforderungGenuegt`, `Durchsuchung.pruefeBestaetigung`) und die Herstellung des Rechtszustands (§ 122 Abs 1 letzter Satz) bei verweigerter Bewilligung; ob die Ausnahme des § 119 Abs 2 Z 1 für die Aufforderung übertragbar ist, sagt § 123 nicht, das Modell rechnet sie nicht.
-* **‚Soweit dies erforderlich ist‘ (§ 118 Abs 2 Satz 2):** Das Modell rechnet die Ermittlung der Größe, das Fotografieren, die Stimmaufnahme und die Abnahme der Papillarlinienabdrücke als erlaubt, soweit die Erforderlichkeit ja ist; steht fest, dass sie nicht erforderlich ist, ist sie ausgeschlossen (die Einschränkung ‚soweit‘ gilt als Grenze der Ermächtigung).
+* **‚Soweit dies erforderlich ist‘ (§ 118 Abs 2 Satz 2):** Das Modell rechnet die Ermittlung der Größe, das Fotografieren, die Stimmaufnahme und die Abnahme der Papillarlinienabdrücke als erlaubt, soweit die Erforderlichkeit ja ist; ist sie nicht erforderlich, sagt der Satz nichts (nicht geregelt). ‚Soweit‘ ohne ‚nur‘ nennt eine Voraussetzung der Ermächtigung, keinen Ausschluss; dieselbe Regel gilt in allen Modulen dieses Pakets.
+* **‚Ist von einem Arzt vorzunehmen‘ (§ 123 Abs 5 Satz 1):** Ordnungsvorschrift ohne genannte Rechtsfolge und ohne ‚nur‘: Die Vornahme durch einen Arzt (beim Mundhöhlenabstrich auch durch eine besonders geschulte Person) entspricht dem Gebot (`besteht`); sonst nennt der Text keine Rechtsfolge (nicht geregelt), kein Ausschluss.
+* **Geringfügigkeit des Mundhöhlenabstrichs (§ 123 Abs 4 Satz 3):** Satz 3 nennt nur die Blutabnahme und vergleichbar geringfügige Eingriffe; dass der Mundhöhlenabstrich dazu zählt, steht nicht im Text (Satz 4 regelt die Abnahme ohne Anordnung, nicht ohne Einwilligung). Das Modell führt es als Eingabe mundhoehlenabstrichGeringfuegig (`offen` bleibt `offen`; `geringfuegig_beispiele`).
 
 ## Befunde
 
-* **Identitätsfeststellung (`identitaet_beispiele`):** Zulässig bei einem von drei Anlässen (beteiligt, kann Auskunft geben, hat Spuren hinterlassen). Die Ermächtigung der Kriminalpolizei umfasst die sechs Angaben des Satz 1 ohne weitere Voraussetzung, die vier Maßnahmen des Satz 2 nur soweit erforderlich. Die Durchsuchung der Person von sich aus ist bei fehlender Mitwirkung oder nicht sogleich feststellbarer Identität erlaubt.
+* **Identitätsfeststellung (`identitaet_beispiele`):** Zulässig bei einem von drei Anlässen (beteiligt, kann Auskunft geben, hat Spuren hinterlassen). Die Ermächtigung der Kriminalpolizei umfasst die sechs Angaben des Satz 1 ohne weitere Voraussetzung, die vier Maßnahmen des Satz 2 soweit erforderlich. Die Durchsuchung der Person von sich aus ist bei fehlender Mitwirkung oder nicht sogleich feststellbarer Identität erlaubt.
 * **Zulässigkeit der körperlichen Untersuchung (`identitaetsfeststellung_zulaessigkeit_beispiele`):** Einer von drei Gründen genügt; für die Untersuchung eines Personenkreises müssen alle Voraussetzungen des Abs 2 zusammenkommen.
 * **Anordnung (`identitaetsfeststellung_anordnung_beispiele`):** Anordnung mit Bewilligung; bei Gefahr im Verzug Anordnung allein, dann Bewilligung unverzüglich einzuholen; wird sie nicht erteilt, ist die Anordnung zu widerrufen und das Ergebnis zu vernichten; der Mundhöhlenabstrich darf von der Kriminalpolizei von sich aus abgenommen werden.
 * **Eingriffe (`eingriffe_beispiele`, `geringfuegig_beispiele`):** Operative Eingriffe und solche mit Gesundheitsschädigung von mehr als drei Tagen sind verboten (das Verbot schlägt die Zustimmung); andere Eingriffe mit Zustimmung nach Aufklärung; ohne Einwilligung nur Blutabnahme und vergleichbar geringfügige Eingriffe bei Z 1 oder Z 2.
 * **Durchführung (`identitaetsfeststellung_durchfuehrung_beispiele`):** Von einem Arzt, der Mundhöhlenabstrich auch von einer besonders geschulten Person; Aufforderung, Bestätigung und Rechtszustand wie bei der Durchsuchung (Brücke zu `StPO.Durchsuchung`).
 * **Beweisverwendung (`identitaetsfeststellung_verwendung_beispiele`):** Ergebnisse dürfen nur verwendet werden, wenn alle drei Voraussetzungen des Abs 6 vorliegen; solche aus anderen als strafprozessualen Gründen nur, wenn es zum Nachweis einer Straftat erforderlich ist, deretwegen die Untersuchung hätte angeordnet werden können.
 
-**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Der Mundhöhlenabstrich wird als geringfügiger Eingriff gerechnet (`geringfuegig`); Satz 3 nennt ihn nicht. Die Ermächtigung nach § 118 Abs 2 setzt die Zulässigkeit nach Abs 1 voraus, ohne dass der Text es ausdrücklich sagt; das Modell rechnet beide getrennt (der Aufrufer prüft Abs 1 zuerst).
+**Annahmen:** Alle Wertungen und Tatsachen sind Eingaben, auch ob ein Mundhöhlenabstrich ein geringfügiger Eingriff ist (`geringfuegig`; Satz 3 nennt ihn nicht). Die Ermächtigung nach § 118 Abs 2 setzt die Zulässigkeit nach Abs 1 voraus, ohne dass der Text es ausdrücklich sagt; das Modell rechnet beide getrennt (der Aufrufer prüft Abs 1 zuerst).
+
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 52 Mutanten, 47 gültig, 39 getötet, 8 überlebt, 5 ungültig. Die 8 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig). Kein Satz ohne brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -92,7 +98,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 118, 123 StPO: Identitätsfeststellung und körperliche Untersuchung, Zulässigkeit, Anordnung, Eingriffe, Durchführung, Verwendung der Ergebnisse als Beweismittel | `identitaet_beispiele`, `identitaetsfeststellung_zulaessigkeit_beispiele`, `identitaetsfeststellung_anordnung_beispiele`, `eingriffe_beispiele`, `geringfuegig_beispiele`, `identitaetsfeststellung_durchfuehrung_beispiele`, `identitaetsfeststellung_verwendung_beispiele`
+-- Modultabelle: §§ 118, 123 StPO, OLG Wien RW0000883 | `identitaet_beispiele`, `identitaetsfeststellung_zulaessigkeit_beispiele`, `identitaetsfeststellung_anordnung_beispiele`, `eingriffe_beispiele`, `geringfuegig_beispiele`, `identitaetsfeststellung_durchfuehrung_beispiele`, `identitaetsfeststellung_verwendung_beispiele`
 
 namespace AustrianLawLean.StPO.IdentitaetKoerperlicheUntersuchung
 
@@ -125,13 +131,13 @@ inductive Identitaetsmerkmal where
   deriving DecidableEq, Repr
 
 /-- § 118 Abs 2 Satz 1: Die Kriminalpolizei ist ermächtigt, zur Identitätsfeststellung die Namen einer Person, ihr Geschlecht, ihr Geburtsdatum, ihren Geburtsort, ihren Beruf und ihre Wohnanschrift zu ermitteln (`besteht`); weiteres sagt der Satz nicht (`nichtGeregelt`). Satz 2: Auch ermächtigt, die Größe festzustellen, zu fotografieren, die Stimme aufzunehmen und Papillarlinienabdrücke abzunehmen, soweit dies zur Identitätsfeststellung
-    erforderlich ist: `besteht` bei erforderlich, `ausgeschlossen` bei nicht erforderlich (Grenze der Ermächtigung), offen bleibt offen.
+    erforderlich ist: `besteht` bei erforderlich; ist es nicht erforderlich, sagt Satz 2 nichts (`nichtGeregelt`: ‚soweit‘ ohne ‚nur‘ nennt eine Voraussetzung der Ermächtigung, keinen Ausschluss); offen bleibt offen.
     * @key p118/abs2/satz1
     * @key p118/abs2/satz2 -/
 def ermittlungErmaechtigt (m : Identitaetsmerkmal) (zurIdentitaetsfeststellungErforderlich : Wertung) : Ausgang :=
   match m with
   | .name | .geschlecht | .geburtsdatum | .geburtsort | .beruf | .wohnanschrift => .besteht
-  | .groesse | .lichtbild | .stimmaufnahme | .papillarlinienabdruecke => vonWertungAusloesend zurIdentitaetsfeststellungErforderlich
+  | .groesse | .lichtbild | .stimmaufnahme | .papillarlinienabdruecke => vonWertungHinreichend zurIdentitaetsfeststellungErforderlich
   | .sonstiges => .nichtGeregelt
 
 /-- § 118 Abs 3: Jedermann ist verpflichtet, auf eine den Umständen nach angemessene Weise an der Feststellung seiner Identität mitzuwirken (`besteht`, für jede Person); die Kriminalpolizei hat ihm auf Aufforderung mitzuteilen, aus welchem Anlass die Feststellung erfolgt (`besteht` bei Aufforderung, sonst `nichtGeregelt`).
@@ -152,8 +158,8 @@ theorem identitaet_beispiele :
     identitaetsfeststellungZulaessig .nein .nein .nein = .nichtGeregelt ∧ identitaetsfeststellungZulaessig .nein .offen .nein = .offen ∧
     ermittlungErmaechtigt .name .nein = .besteht ∧ ermittlungErmaechtigt .geschlecht .nein = .besteht ∧ ermittlungErmaechtigt .geburtsdatum .nein = .besteht ∧
     ermittlungErmaechtigt .geburtsort .nein = .besteht ∧ ermittlungErmaechtigt .beruf .nein = .besteht ∧ ermittlungErmaechtigt .wohnanschrift .nein = .besteht ∧
-    ermittlungErmaechtigt .groesse .ja = .besteht ∧ ermittlungErmaechtigt .groesse .nein = .ausgeschlossen ∧ ermittlungErmaechtigt .lichtbild .ja = .besteht ∧
-    ermittlungErmaechtigt .stimmaufnahme .ja = .besteht ∧ ermittlungErmaechtigt .papillarlinienabdruecke .nein = .ausgeschlossen ∧ ermittlungErmaechtigt .papillarlinienabdruecke .offen = .offen ∧
+    ermittlungErmaechtigt .groesse .ja = .besteht ∧ ermittlungErmaechtigt .groesse .nein = .nichtGeregelt ∧ ermittlungErmaechtigt .lichtbild .ja = .besteht ∧
+    ermittlungErmaechtigt .stimmaufnahme .ja = .besteht ∧ ermittlungErmaechtigt .papillarlinienabdruecke .nein = .nichtGeregelt ∧ ermittlungErmaechtigt .papillarlinienabdruecke .offen = .offen ∧
     ermittlungErmaechtigt .sonstiges .ja = .nichtGeregelt ∧
     mitteilungDesAnlasses true = .besteht ∧ mitteilungDesAnlasses false = .nichtGeregelt ∧ mitwirkungspflichtIdentitaet = .besteht ∧
     durchsuchungDerPersonVonSichAus .ja .nein = .besteht ∧ durchsuchungDerPersonVonSichAus .nein .ja = .besteht ∧ durchsuchungDerPersonVonSichAus .nein .nein = .nichtGeregelt ∧
@@ -243,12 +249,12 @@ def eingriffVerboten (operativ : Bool) (gesundheitsschaedigungUeberDreiTageMoegl
     * @key p123/abs4/satz2 -/
 def eingriffMitZustimmung (ausdruecklichZugestimmtNachAufklaerung : Bool) : Ausgang := if ausdruecklichZugestimmtNachAufklaerung then .besteht else .nichtGeregelt
 
-/-- Ob der Eingriff „geringfügig“ ist, wie ihn Abs 4 Satz 3 verlangt: Die Blutabnahme ist es (genannt); der Mundhöhlenabstrich wird als geringfügig gerechnet (Annahme, der Text nennt ihn in Satz 3 nicht; er darf nach Satz 4 ohnehin von der Kriminalpolizei abgenommen werden); **Lesart (Spannung):** MRT und Röntgen zur Altersdiagnostik gelten nach RW0000883 als geringfügig (`rechtssatzAnwenden` `ja`), nach dem Wortlaut allein (`nein`) trägt der Text die Geringfügigkeit nicht; ein sonstiger Eingriff ist Eingabe.
+/-- Ob der Eingriff „geringfügig“ ist, wie ihn Abs 4 Satz 3 verlangt: Die Blutabnahme ist es (genannt); der Mundhöhlenabstrich ist Eingabe (`mundhoehlenabstrichGeringfuegig`: der Text nennt ihn in Satz 3 nicht; Satz 4 regelt die Abnahme ohne Anordnung, nicht ohne Einwilligung, und trägt die Geringfügigkeit nicht); **Lesart (Spannung):** MRT und Röntgen zur Altersdiagnostik gelten nach RW0000883 als geringfügig (`rechtssatzAnwenden` `ja`), nach dem Wortlaut allein (`nein`) trägt der Text die Geringfügigkeit nicht; ein sonstiger Eingriff ist Eingabe.
     * @key p123/abs4/satz3 -/
-def geringfuegig (e : Eingriffsart) (rechtssatzAnwenden sonstigerEingriffGeringfuegig : Wertung) : Wertung :=
+def geringfuegig (e : Eingriffsart) (rechtssatzAnwenden mundhoehlenabstrichGeringfuegig sonstigerEingriffGeringfuegig : Wertung) : Wertung :=
   match e with
   | .blutabnahme => .ja
-  | .mundhoehlenabstrich => .ja
+  | .mundhoehlenabstrich => mundhoehlenabstrichGeringfuegig
   | .mrtOderRoentgenZurAltersdiagnostik => rechtssatzAnwenden
   | .sonstigerEingriff => sonstigerEingriffGeringfuegig
 
@@ -281,18 +287,21 @@ theorem eingriffe_beispiele :
     eingriffErgebnis .nichtGeregelt .nichtGeregelt .nichtGeregelt = .nichtGeregelt := by
   decide
 
-/-- Beispiele zur Geringfügigkeit: Die Blutabnahme ist geringfügig; MRT und Röntgen zur Altersdiagnostik nach dem Rechtssatz (`ja`), nach dem Wortlaut nicht (`nein`), mit offener Lesart offen. -/
+/-- Beispiele zur Geringfügigkeit: Die Blutabnahme ist geringfügig; MRT und Röntgen zur Altersdiagnostik nach dem Rechtssatz (`ja`), nach dem Wortlaut nicht (`nein`), mit offener Lesart offen; der Mundhöhlenabstrich nur, wenn die Eingabe es sagt (ohne Einwilligung dann zulässig, sonst nicht geregelt). -/
 theorem geringfuegig_beispiele :
-    geringfuegig .blutabnahme .nein .nein = .ja ∧ geringfuegig .mundhoehlenabstrich .nein .nein = .ja ∧ geringfuegig .mrtOderRoentgenZurAltersdiagnostik .ja .nein = .ja ∧ geringfuegig .mrtOderRoentgenZurAltersdiagnostik .nein .ja = .nein ∧
-    geringfuegig .mrtOderRoentgenZurAltersdiagnostik .offen .nein = .offen ∧ geringfuegig .sonstigerEingriff .ja .nein = .nein ∧ geringfuegig .sonstigerEingriff .nein .ja = .ja ∧
-    eingriffOhneEinwilligung (geringfuegig .mrtOderRoentgenZurAltersdiagnostik .ja .nein) .nein .nein .ja = .besteht ∧
-    eingriffOhneEinwilligung (geringfuegig .mrtOderRoentgenZurAltersdiagnostik .nein .nein) .nein .nein .ja = .nichtGeregelt := by
+    geringfuegig .blutabnahme .nein .nein .nein = .ja ∧ geringfuegig .mrtOderRoentgenZurAltersdiagnostik .ja .nein .nein = .ja ∧ geringfuegig .mrtOderRoentgenZurAltersdiagnostik .nein .ja .ja = .nein ∧
+    geringfuegig .mrtOderRoentgenZurAltersdiagnostik .offen .nein .nein = .offen ∧ geringfuegig .sonstigerEingriff .ja .ja .nein = .nein ∧ geringfuegig .sonstigerEingriff .nein .nein .ja = .ja ∧
+    geringfuegig .mundhoehlenabstrich .nein .ja .nein = .ja ∧ geringfuegig .mundhoehlenabstrich .ja .nein .ja = .nein ∧ geringfuegig .mundhoehlenabstrich .nein .offen .nein = .offen ∧
+    eingriffOhneEinwilligung (geringfuegig .mrtOderRoentgenZurAltersdiagnostik .ja .nein .nein) .nein .nein .ja = .besteht ∧
+    eingriffOhneEinwilligung (geringfuegig .mrtOderRoentgenZurAltersdiagnostik .nein .nein .nein) .nein .nein .ja = .nichtGeregelt ∧
+    eingriffOhneEinwilligung (geringfuegig .mundhoehlenabstrich .nein .ja .nein) .nein .nein .ja = .besteht ∧
+    eingriffOhneEinwilligung (geringfuegig .mundhoehlenabstrich .nein .nein .nein) .nein .nein .ja = .nichtGeregelt := by
   decide
 
-/-- § 123 Abs 5 Satz 1: Jede körperliche Untersuchung ist von einem Arzt vorzunehmen; ein Mundhöhlenabstrich kann auch von einer anderen, besonders geschulten Person abgenommen werden: Notwendige Bedingung: Weder Arzt noch (beim Mundhöhlenabstrich) eine besonders geschulte Person: `ausgeschlossen`; sonst `nichtGeregelt`.
+/-- § 123 Abs 5 Satz 1: Jede körperliche Untersuchung ist von einem Arzt vorzunehmen; ein Mundhöhlenabstrich kann auch von einer anderen, besonders geschulten Person abgenommen werden. Ordnungsvorschrift ohne genannte Rechtsfolge und ohne „nur“: Die Vornahme durch einen Arzt (beim Mundhöhlenabstrich auch durch eine besonders geschulte Person) entspricht dem Gebot (`besteht`); sonst nennt der Text keine Rechtsfolge (`nichtGeregelt`), kein Ausschluss.
     * @key p123/abs5/satz1 -/
 def durchfuehrungDurch (e : Eingriffsart) (arzt besondersGeschultePerson : Bool) : Ausgang :=
-  vonWertungNotwendig (Wertung.ofBool (arzt || (decide (e = .mundhoehlenabstrich) && besondersGeschultePerson)))
+  vonWertungHinreichend (Wertung.ofBool (arzt || (decide (e = .mundhoehlenabstrich) && besondersGeschultePerson)))
 
 /-- § 123 Abs 5 Satz 2 (§ 121 Abs 1 sinngemäß): Vor jeder körperlichen Untersuchung ist der Betroffene unter Angabe der Gründe aufzufordern, sie zuzulassen; von der Aufforderung darf nur bei Gefahr im Verzug abgesehen werden (`Durchsuchung.aufforderungGenuegt`; die Ausnahme des § 119 Abs 2 Z 1 ist nicht übertragen).
     * @key p123/abs5/satz2 -/
@@ -310,8 +319,8 @@ def rechtszustandHerzustellen (bewilligungErteilt : Wertung) : Ausgang := vonWer
 
 /-- Beispiele zur Durchführung: Arzt; Mundhöhlenabstrich auch durch geschulte Person; Aufforderung; Bestätigung binnen 24 Stunden (Untersuchung am Montag, 14. Dezember 2026 um 10:00 Uhr: Bestätigung am 15. Dezember um 10:00 Uhr rechtzeitig, um 10:01 Uhr versäumt); Herstellung des Rechtszustands. -/
 theorem identitaetsfeststellung_durchfuehrung_beispiele :
-    durchfuehrungDurch .blutabnahme true false = .nichtGeregelt ∧ durchfuehrungDurch .blutabnahme false true = .ausgeschlossen ∧
-    durchfuehrungDurch .mundhoehlenabstrich false true = .nichtGeregelt ∧ durchfuehrungDurch .mundhoehlenabstrich false false = .ausgeschlossen ∧
+    durchfuehrungDurch .blutabnahme true false = .besteht ∧ durchfuehrungDurch .blutabnahme false true = .nichtGeregelt ∧
+    durchfuehrungDurch .mundhoehlenabstrich false true = .besteht ∧ durchfuehrungDurch .mundhoehlenabstrich false false = .nichtGeregelt ∧
     aufforderungVorUntersuchung true .nein = .ja ∧ aufforderungVorUntersuchung false .ja = .ja ∧ aufforderungVorUntersuchung false .nein = .nein ∧ aufforderungVorUntersuchung false .offen = .offen ∧
     (let b := Zeitpunkt.um ⟨2026, 12, 14⟩ 10 0
      bestaetigungUntersuchung b (some (Zeitpunkt.um ⟨2026, 12, 15⟩ 10 0)) b = .rechtzeitig ∧

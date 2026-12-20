@@ -49,21 +49,26 @@ Keine.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Nach Ablauf eines Jahres‘ (§ 115b Abs 1 Z 3) und ‚mindestens ein Jahr‘ (§ 115a Abs 1 Z 2):** Der Text sagt nicht, ob das Jahr am Jahrestag der Bekanntmachung vollendet ist oder erst am Tag danach; das Modell rechnet es als vollendet, wenn der Jahrestag erreicht ist (`ediktJahrVollendet`, wie bei § 115a, `edikt_jahr_wie_115a_z2`).
+* **‚Nach Ablauf eines Jahres‘ (§ 115b Abs 1 Z 3) und ‚mindestens ein Jahr‘ (§ 115a Abs 1 Z 2):** Der Text sagt nicht, ob das Jahr am Jahrestag der Bekanntmachung vollendet ist oder erst am Tag danach; das Modell rechnet es als vollendet, wenn der Jahrestag erreicht ist (`ediktJahrVollendet`; § 115a Abs 1 Z 2 rechnet dasselbe in `Beschlagnahme.verwertungsgrundZ2`, ohne dass hier ein eigener Satz es verbindet).
 * **‚Zumindest dreißig Jahre lang‘ (§ 115c Abs 1 Satz 3):** Das Modell rechnet die Pflicht bis zum Tag vor dem dreißigsten Jahrestag der Aufnahme (`abfragbarkeitspflicht`); ob der Jahrestag selbst noch dazugehört, sagt der Text nicht.
-* **‚Rechtzeitig eingebrachte Beschwerde‘ (§ 115c Abs 2):** Das Modell rechnet die Beschwerdefrist von vierzehn Tagen nach § 88 Abs 1 Satz 2 ab der Aufnahme in die Ediktsdatei, weil § 115c Abs 1 Satz 2 die Zustellung mit der Aufnahme als bewirkt ansieht; der Text nennt den Beginn der Frist nicht ausdrücklich.
+* **‚Rechtzeitig eingebrachte Beschwerde‘ (§ 115c Abs 2):** Das Modell rechnet die Beschwerdefrist von vierzehn Tagen nach § 88 Abs 1 Satz 2 ab der Aufnahme in die Ediktsdatei, weil § 115c Abs 1 Satz 2 die Zustellung mit der Aufnahme als bewirkt ansieht; der Text nennt den Beginn der Frist nicht ausdrücklich. Ob § 84 Abs 1 Z 5 das Ende der Frist auf den nächsten Werktag rückt, entscheidet der Text von § 115c nicht (die Frist ist die des § 88 Abs 1 Satz 2, `Beschluesse.beschwerdefristEnde`, die mit Verschiebung rechnet): Das Modell führt hier beide Enden (`beschwerdefristEndeParagraph115c`, `endeMitOderOhneVerschiebung`); bei einem Eingang zwischen beiden Enden ist die Rechtzeitigkeit `offen`.
 * **‚Im Übrigen‘ (§ 115d Abs 2 Satz 2):** Das Modell liest es nach dem vorangehenden Satz: Wenn über den Verfall nicht entschieden werden kann, gilt § 444 Abs 2 sinngemäß (`vorgehenNachRechtskraft`); ist offen, ob entschieden werden kann, ist auch das Vorgehen offen.
 * **‚Rechtzeitig erlegt‘ (§ 115e Abs 2 Satz 3):** Der Text sagt nicht, bis wann der Betrag zu erlegen ist; das Modell nimmt es als Tatsache der Eingabe (vor der Verwertung).
+* **‚Soweit‘ und ‚sofern‘ ohne ‚nur‘ (§ 115b Abs 2 Satz 3, § 115e):** Wo der Text keine Ausschließlichkeit ausdrückt, ist die Bedingung hinreichend: Fehlt sie, sagt der Satz nichts (`nichtGeregelt`), er schließt nichts aus (`ausgeschlossen` nur bei ausdrücklichem Verbot wie ‚hat zu unterbleiben‘ oder ‚unterbleibt‘ oder ‚nur in Geld‘).
 * **‚Sinngemäß‘ (§ 115d Abs 1 Satz 1, Abs 2 Satz 2, § 115e Abs 2 Satz 1):** Was von § 408, § 444 Abs 2 und § 83 Abs 5 übertragbar ist, regeln diese Bestimmungen; das Modell rechnet nur, dass sie sinngemäß gelten.
 
 ## Befunde
 
-* **Edikt (`vermoegensverwertung_edikt_beispiele`, `edikt_jahr_wie_115a_z2`):** Das Edikt hat drei Angaben; fehlt eine, ist das ein Mangel, eine Rechtsfolge nennt § 115b nicht. Das Jahr bis zur Verwertung rechnet wie in § 115a Abs 1 Z 2: Ist dort der Grund erfüllt, ist auch das Jahr des Edikts vollendet.
-* **Beschluss (`beschluss_bekanntmachung_beispiele`):** Die Aufnahme in die Ediktsdatei bewirkt die Zustellung und löst die vierzehntägige Beschwerdefrist aus; eine rechtzeitige Beschwerde hat aufschiebende Wirkung (eine ausdrückliche Anordnung im Sinn von § 87 Abs 3).
+* **Edikt (`vermoegensverwertung_edikt_beispiele`):** Das Edikt hat drei Angaben; fehlt eine, ist das ein Mangel, eine Rechtsfolge nennt § 115b nicht. Das Jahr bis zur Verwertung rechnet wie in § 115a Abs 1 Z 2 (Jahrestag).
+* **Beschluss (`beschluss_bekanntmachung_beispiele`):** Die Aufnahme in die Ediktsdatei bewirkt die Zustellung und löst die vierzehntägige Beschwerdefrist aus (Ende mit und ohne Verschiebung nach § 84 Abs 1 Z 5); eine rechtzeitige Beschwerde hat aufschiebende Wirkung (eine ausdrückliche Anordnung im Sinn von § 87 Abs 3).
 * **Vollstreckung (`vermoegensverwertung_vollstreckung_beispiele`):** Rechtskräftig nach § 408 sinngemäß; Ersatz nur in Geld; der Bund wie ein redlicher Besitzer.
 * **Veräußerung (`vermoegensverwertung_veraeusserung_beispiele`, `verbot_beweiszwecke_schlaegt_grund`):** Befugnis des Gerichts auf Antrag der Staatsanwaltschaft bei einem der drei Gründe; solange die Gegenstände für Beweiszwecke benötigt werden, unterbleibt sie (feststehendes Verbot schlägt Befugnis); sie unterbleibt auch bei rechtzeitigem Erlag der Aufbewahrungskosten.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender` (siehe `StPO.Fristberechnung84`). Jahre sind Mindestdauern (Zeitablauf) und rücken nicht nach § 84 Abs 1 Z 5; dreißig Jahre ebenso. Der Ersatz für verwertete Vermögenswerte (§ 115d Abs 3) ist hier nur nach Form und Rechtsstellung des Bundes gerechnet, nicht nach Höhe.
+
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 58 Mutanten, 55 gültig, 54 getötet, 1 überlebt, 3 ungültig. Der Überlebende vertauscht die Operanden von `Wertung.oder` (gleichwertig). Satz ohne brechenden Mutanten: `verbot_beweiszwecke_schlaegt_grund` (Allsatz; die Konstruktoren von `Ausgang` ändert der Mutator nicht). Handmutant: Ersetzt `veraeusserungsergebnis` ein feststehendes Verbot durch `nichtGeregelt`, bricht der Satz (und das Beispiel `vermoegensverwertung_veraeusserung_beispiele`).
 
 ## Nicht modelliert
 
@@ -76,17 +81,16 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 115b, 115c, 115d, 115e StPO: Edikt zur Verwertung, Bekanntmachung des Beschlusses, Vollstreckung, Veräußerung verderblicher Gegenstände | `vermoegensverwertung_edikt_beispiele`, `edikt_jahr_wie_115a_z2`, `beschluss_bekanntmachung_beispiele`, `vermoegensverwertung_vollstreckung_beispiele`, `vermoegensverwertung_veraeusserung_beispiele`, `verbot_beweiszwecke_schlaegt_grund`
+-- Modultabelle: §§ 115b, 115c, 115d, 115e StPO | `vermoegensverwertung_edikt_beispiele`, `beschluss_bekanntmachung_beispiele`, `vermoegensverwertung_vollstreckung_beispiele`, `vermoegensverwertung_veraeusserung_beispiele`, `verbot_beweiszwecke_schlaegt_grund`, `abs3_wie_115a_abs3`
 
 namespace AustrianLawLean.StPO.VerwertungVermoegenswerte
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Fristkalender)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristkalender Ende)
 open AustrianLawLean.StPO.Verfahrensstellen
-open AustrianLawLean.StPO.Beschluesse (beschwerdefristEnde)
-open AustrianLawLean.StPO.AntragEinstellung (vonWertungVerbot)
+open AustrianLawLean.StPO.AntragEinstellung (endeMitOderOhneVerschiebung vonWertungVerbot)
 open AustrianLawLean.StPO.Beschlagnahme (verwertungErgebnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
@@ -123,16 +127,9 @@ def ediktmaengel (e : Edikt) : List Ediktmangel :=
 def Edikt.vollstaendig : Edikt := ⟨true, true, true⟩
 
 /-- Frühestens nach einem Jahr kann verwertet werden, wenn das Edikt am Tag `bekannt` bekannt gemacht wurde: Das Jahr ist vollendet, wenn der Tag ein Jahr danach erreicht ist (Mindestdauer, Lesart: Jahrestag; kein Verschieben nach § 84 Abs 1 Z 5).
-    Dieselbe Rechnung wie in § 115a Abs 1 Z 2 (Brücke `edikt_jahr_wie_115a_z2`).
+    Dieselbe Rechnung wie in § 115a Abs 1 Z 2 (`Beschlagnahme.verwertungsgrundZ2`).
     * @key p115b/abs1/z3 -/
 def ediktJahrVollendet (bekannt heute : { d : Datum // d.gueltig = true }) : Bool := (bekannt.val.plusJahre 1).le heute.val
-
-/-- Brücke zu § 115a Abs 1 Z 2: Ist der Grund der Z 2 erfüllt, ist auch das Jahr des Edikts vollendet. -/
-theorem edikt_jahr_wie_115a_z2 (s e h : { d : Datum // d.gueltig = true }) :
-    AustrianLawLean.StPO.Beschlagnahme.verwertungsgrundZ2 s e h = true → ediktJahrVollendet e h = true := by
-  intro hz
-  simp only [AustrianLawLean.StPO.Beschlagnahme.verwertungsgrundZ2, ediktJahrVollendet, Bool.and_eq_true] at *
-  exact hz.2
 
 /-- § 115b Abs 2 Satz 1: Das Edikt ist durch Aufnahme in die Ediktsdatei (§ 89j GOG) öffentlich bekannt zu machen: Die Aufnahme bewirkt die öffentliche Bekanntmachung (`besteht`); ohne Aufnahme sagt der Satz nichts (`nichtGeregelt`).
     * @key p115b/abs2/satz1 -/
@@ -183,20 +180,27 @@ def beschlussBekanntgemachtUndZugestellt (inEdiktsdateiAufgenommen : Bool) : Aus
 def abfragbarkeitspflicht (aufnahme heute : { d : Datum // d.gueltig = true }) : Ausgang :=
   if heute.val.lt (aufnahme.val.plusJahre 30) then .besteht else .nichtGeregelt
 
-/-- Ob eine Beschwerde gegen den Beschluss auf Verwertung rechtzeitig eingebracht ist: Die Zustellung gilt mit der Aufnahme in die Ediktsdatei als bewirkt (Abs 1 Satz 2), die Beschwerdefrist beträgt vierzehn Tage ab Bekanntmachung (`Beschluesse.beschwerdefristEnde`, § 88 Abs 1 Satz 2; Samstag, Sonntag, Feiertag und Karfreitag verschieben das Ende).
+/-- Das Ende der Beschwerdefrist gegen den Beschluss auf Verwertung: Die Zustellung gilt mit der Aufnahme in die Ediktsdatei als bewirkt (Abs 1 Satz 2), die Frist beträgt vierzehn Tage ab Bekanntmachung (§ 88 Abs 1 Satz 2; der Tag der Aufnahme zählt nicht, § 84 Abs 1 Z 3). Ob § 84 Abs 1 Z 5 das Ende auf den nächsten Werktag rückt, sagt § 115c nicht: Das Ergebnis führt beide Enden (`endeMitOderOhneVerschiebung`).
     * @key p115c/abs2 -/
-def beschwerdeRechtzeitig (k : Fristkalender) (aufnahme eingang : Tag) : Bool := decide (eingang ≤ beschwerdefristEnde k aufnahme)
+def beschwerdefristEndeParagraph115c (k : Fristkalender) (aufnahme : Tag) : Ende := endeMitOderOhneVerschiebung k (aufnahme + 14)
 
-/-- § 115c Abs 2: Eine rechtzeitig eingebrachte Beschwerde hat aufschiebende Wirkung (`besteht`); eine verspätete sagt der Absatz nichts (`nichtGeregelt`; sie ist nach § 89 zurückzuweisen).
+/-- Ob eine Beschwerde gegen den Beschluss auf Verwertung rechtzeitig eingebracht ist: `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen Ende, dazwischen `offen`.
     * @key p115c/abs2 -/
-def aufschiebendeWirkung (k : Fristkalender) (aufnahme eingang : Tag) : Ausgang := if beschwerdeRechtzeitig k aufnahme eingang then .besteht else .nichtGeregelt
+def beschwerdeRechtzeitig (k : Fristkalender) (aufnahme eingang : Tag) : Wertung := (beschwerdefristEndeParagraph115c k aufnahme).rechtzeitig eingang
 
-/-- Beispiele zu § 115c: Bekanntmachung bewirkt die Zustellung; Abfragbarkeit dreißig Jahre (Aufnahme 10. Dezember 2026: am 9. Dezember 2056 noch, am 10. Dezember 2056 nicht mehr); Beschwerde: Aufnahme am Donnerstag, dem 3. Dezember 2026, Frist bis Donnerstag, den 17. Dezember 2026, einen Tag später zu spät; Aufnahme am Samstag, dem 5. Dezember, Frist bis Montag, den 21. Dezember 2026. -/
+/-- § 115c Abs 2: Eine rechtzeitig eingebrachte Beschwerde hat aufschiebende Wirkung (`besteht`); eine verspätete sagt der Absatz nichts (`nichtGeregelt`; sie ist nach § 89 zurückzuweisen); bei offener Rechtzeitigkeit ist auch die Wirkung `offen`.
+    * @key p115c/abs2 -/
+def aufschiebendeWirkung (k : Fristkalender) (aufnahme eingang : Tag) : Ausgang := vonWertungHinreichend (beschwerdeRechtzeitig k aufnahme eingang)
+
+/-- Beispiele zu § 115c: Bekanntmachung bewirkt die Zustellung; Abfragbarkeit dreißig Jahre (Aufnahme 10. Dezember 2026: am 9. Dezember 2056 noch, am 10. Dezember 2056 nicht mehr); Beschwerde: Aufnahme am Donnerstag, dem 3. Dezember 2026, Frist bis Donnerstag, den 17. Dezember 2026, einen Tag später zu spät; Aufnahme am Samstag, dem 5. Dezember: rechnerisch Samstag, der 19. Dezember, verschoben Montag, der 21. Dezember 2026: bis zum 19. Dezember `besteht`, am 20. und 21. Dezember `offen`, am 22. Dezember `nichtGeregelt`. -/
 theorem beschluss_bekanntmachung_beispiele :
     beschlussBekanntgemachtUndZugestellt true = .besteht ∧ beschlussBekanntgemachtUndZugestellt false = .nichtGeregelt ∧
     abfragbarkeitspflicht ⟨⟨2026, 12, 10⟩, by decide⟩ ⟨⟨2056, 12, 9⟩, by decide⟩ = .besteht ∧ abfragbarkeitspflicht ⟨⟨2026, 12, 10⟩, by decide⟩ ⟨⟨2056, 12, 10⟩, by decide⟩ = .nichtGeregelt ∧
     aufschiebendeWirkung (argKalender .offen) (tagNr 2026 12 3) (tagNr 2026 12 17) = .besteht ∧ aufschiebendeWirkung (argKalender .offen) (tagNr 2026 12 3) (tagNr 2026 12 18) = .nichtGeregelt ∧
-    aufschiebendeWirkung (argKalender .offen) (tagNr 2026 12 5) (tagNr 2026 12 21) = .besteht ∧ aufschiebendeWirkung (argKalender .offen) (tagNr 2026 12 5) (tagNr 2026 12 22) = .nichtGeregelt := by
+    beschwerdefristEndeParagraph115c (argKalender .offen) (tagNr 2026 12 3) = .am (tagNr 2026 12 17) ∧
+    beschwerdefristEndeParagraph115c (argKalender .offen) (tagNr 2026 12 5) = .offen (tagNr 2026 12 19) (tagNr 2026 12 21) ∧
+    aufschiebendeWirkung (argKalender .offen) (tagNr 2026 12 5) (tagNr 2026 12 19) = .besteht ∧ aufschiebendeWirkung (argKalender .offen) (tagNr 2026 12 5) (tagNr 2026 12 20) = .offen ∧
+    aufschiebendeWirkung (argKalender .offen) (tagNr 2026 12 5) (tagNr 2026 12 21) = .offen ∧ aufschiebendeWirkung (argKalender .offen) (tagNr 2026 12 5) (tagNr 2026 12 22) = .nichtGeregelt := by
   decide +kernel
 
 /-! ## § 115d: Vollstreckung des Beschlusses -/
@@ -292,7 +296,7 @@ theorem abs3_wie_115a_abs3 (a : Bool) :
     gerichtEntscheidetUeberVeraeusserung a = AustrianLawLean.StPO.Beschlagnahme.gerichtEntscheidetUeberVerwertung a := by
   cases a <;> rfl
 
-/-- Beispiele zu § 115e: Jeder der drei Gründe genügt (feststehend schlägt offen); Befugnis nur mit Antrag und Gegenstand nach Z 3; das Verbot wegen Beweiszwecken; Verständigung; Erlag. -/
+/-- Beispiele zu § 115e: Jeder der drei Gründe genügt (feststehend schlägt offen); Befugnis nur mit Antrag und Gegenstand nach Z 3; das Verbot wegen Beweiszwecken schlägt jede Befugnis (Ergebnis `ausgeschlossen`), ein offenes Verbot macht auch eine feststehende Befugnis `offen`, ohne Verbot gilt die Befugnis; Verständigung; Erlag. -/
 theorem vermoegensverwertung_veraeusserung_beispiele :
     veraeusserungsgrund .ja .nein .nein = .ja ∧ veraeusserungsgrund .nein .nein .ja = .ja ∧ veraeusserungsgrund .nein .nein .nein = .nein ∧
     veraeusserungsgrund .nein .offen .nein = .offen ∧ veraeusserungsgrund .ja .offen .nein = .ja ∧
@@ -303,7 +307,12 @@ theorem vermoegensverwertung_veraeusserung_beispiele :
     verstaendigungVorVerwertung true = .besteht ∧ verstaendigungVorVerwertung false = .nichtGeregelt ∧
     erloesTrittAnDieStelle true = .besteht ∧ erloesTrittAnDieStelle false = .nichtGeregelt ∧
     verwertungUnterbleibtWegenErlag true true = .ausgeschlossen ∧ verwertungUnterbleibtWegenErlag true false = .nichtGeregelt ∧ verwertungUnterbleibtWegenErlag false true = .nichtGeregelt ∧
-    gerichtEntscheidetUeberVeraeusserung true = .besteht ∧ gerichtEntscheidetUeberVeraeusserung false = .nichtGeregelt := by
+    gerichtEntscheidetUeberVeraeusserung true = .besteht ∧ gerichtEntscheidetUeberVeraeusserung false = .nichtGeregelt ∧
+    veraeusserungsergebnis (veraeusserungsbefugnis true true .ja) (veraeusserungUnterbleibtFuerBeweiszwecke .ja) = .ausgeschlossen ∧
+    veraeusserungsergebnis (veraeusserungsbefugnis true true .ja) (veraeusserungUnterbleibtFuerBeweiszwecke .nein) = .besteht ∧
+    veraeusserungsergebnis (veraeusserungsbefugnis true true .ja) (veraeusserungUnterbleibtFuerBeweiszwecke .offen) = .offen ∧
+    veraeusserungsergebnis (veraeusserungsbefugnis true true .nein) (veraeusserungUnterbleibtFuerBeweiszwecke .nein) = .nichtGeregelt ∧
+    veraeusserungsergebnis (veraeusserungsbefugnis true true .nein) (veraeusserungUnterbleibtFuerBeweiszwecke .ja) = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.StPO.VerwertungVermoegenswerte

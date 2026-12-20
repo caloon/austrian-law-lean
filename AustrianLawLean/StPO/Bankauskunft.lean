@@ -43,7 +43,7 @@ Gelesen und nicht übernommen: RKL0000036 (Landesgericht Klagenfurt, 2008, älte
 * § 116, OLG Graz **RG0000077** (`ECLI:AT:OLG0639:2011:RG0000077`, 10Bs104/11m; 2011-05-12): »Die Erforderlichkeit der Auskunftserteilung über Bankkonten und Bankgeschäfte nach § 116 Abs 4 Z 4 StPO setzt einen durch entsprechende Tatsachen begründeten Tatverdacht voraus. Für die Durchsuchung von Orten und Gegenständen nach § 119 Abs 1 StPO bedarf es bestimmter Tatsachen, aus denen der Verdacht einer Straftat mit gutem Grund, also in vertretbarer Weise abgeleitet werden kann. Vage Mutmaßungen sind dafür nicht hinreichend.«
 * § 116, OLG Graz **RG0000080** (`ECLI:AT:OLG0639:2012:RG0000080`, 8Bs158/12i; 2012-05-24): »Legt die Staatsanwaltschaft die gesetzlichen Voraussetzungen für ein Zwangsmittel (hier: Auskunft über Bankkonten und Bankgeschäfte) nicht dar, ist ihr Antrag auf gerichtliche Bewilligung desselben zurückzuweisen.«
 * § 116, OLG Innsbruck **RI0100061** (`ECLI:AT:OLG0819:2018:RI0100061`, 6BS198/18w; 2018-09-14): »Die Anordnung einer Auskunft über Bankkonten und Bankgeschäfte darf nicht allein der Sicherung privatrechtlicher Ansprüche dienen.«
-* § 116, OLG Linz **RL0000112** (`ECLI:AT:OLG0459:2011:RL0000112`, 8Bs34/11y; 2011-02-16): »Der Beschluss, der die Anordnung der Auskunftserteilung nach § 116 Abs 3 StPO bewilligt, hat (trotz § 116 Abs 4 Z 2 StPO) dann das betroffene Kredit- oder Finanzinstitut nicht zu enthalten, wenn er Begehren um Auskünfte über äußere Kontodaten, die sich an alle oder mehrere österreichische Kreditinstitute richten, indem sie an die Fachverbände der Bankensektoren im Sinne jenes (auch für inländische Verfahren geltenden) Konsultationsmechanismus adressiert sind, der zwischen dem Bundesministerium für Justiz und der Wirtschaftskammer Österreich im Rahmen der innerstaatlichen Umsetzung des EU-Rechtshilfeübereinkommens vom 29. Mai 2000 und des Protokolls vom 16. Oktober 2001 zu diesem Übereinkommen vereinbart wurde, zum Gegenstand hat.«
+* § 116, OLG Linz **RL0000112** (`ECLI:AT:OLG0459:2011:RL0000112`, 8Bs34/11y; 2011-02-16; **Rechtssatz zur Fassung von 2011**, siehe Spannung): »Der Beschluss, der die Anordnung der Auskunftserteilung nach § 116 Abs 3 StPO bewilligt, hat (trotz § 116 Abs 4 Z 2 StPO) dann das betroffene Kredit- oder Finanzinstitut nicht zu enthalten, wenn er Begehren um Auskünfte über äußere Kontodaten, die sich an alle oder mehrere österreichische Kreditinstitute richten, indem sie an die Fachverbände der Bankensektoren im Sinne jenes (auch für inländische Verfahren geltenden) Konsultationsmechanismus adressiert sind, der zwischen dem Bundesministerium für Justiz und der Wirtschaftskammer Österreich im Rahmen der innerstaatlichen Umsetzung des EU-Rechtshilfeübereinkommens vom 29. Mai 2000 und des Protokolls vom 16. Oktober 2001 zu diesem Übereinkommen vereinbart wurde, zum Gegenstand hat.«
 * § 116, OLG Wien **RW0000753** (`ECLI:AT:OLG0009:2013:RW0000753`, 22Bs5/13s; 2013-04-11): »Eine verfassungskonforme Auslegung des § 116 Abs 6 StPO schließt die in der angeführten Bestimmung geregelte Mitwirkungspflicht durch ein (nach dem VbVG) als Beschuldigte geführtes Kredit- oder Finanzinstitut aus. Die mögliche Anwendung von Zwang widerspricht dem Verbot eines Zwangs zur Selbstbelastung (nemo-tenetur-Prinzip).«
 
 ## Spannungen
@@ -53,7 +53,7 @@ Gelesen und nicht übernommen: RKL0000036 (Landesgericht Klagenfurt, 2008, älte
 
 **Wortlaut:** § 116 Abs 4 Z 2 „das Kredit- oder Finanzinstitut,“ (NOR40267184)
 
-**Rechtsprechung:** OLG Linz RL0000112 (`ECLI:AT:OLG0459:2011:RL0000112`), 2011: »Der Beschluss, der die Anordnung der Auskunftserteilung nach § 116 Abs 3 StPO bewilligt, hat (trotz § 116 Abs 4 Z 2 StPO) dann das betroffene Kredit- oder Finanzinstitut nicht zu enthalten, wenn er Begehren um Auskünfte über äußere Kontodaten, die sich an alle oder mehrere österreichische Kreditinstitute richten, indem sie an die Fachverbände der Bankensektoren im Sinne jenes (auch für inländische Verfahren geltenden) Konsultationsmechanismus adressiert sind, der zwischen dem Bundesministerium für Justiz und der Wirtschaftskammer Österreich im Rahmen der innerstaatlichen Umsetzung des EU-Rechtshilfeübereinkommens vom 29. Mai 2000 und des Protokolls vom 16. Oktober 2001 zu diesem Übereinkommen vereinbart wurde, zum Gegenstand hat.« Der Rechtssatz nennt § 116 Abs 3 (Kontenregister) und äußere Kontodaten.
+**Rechtsprechung:** OLG Linz RL0000112 (`ECLI:AT:OLG0459:2011:RL0000112`), 2011, zur damaligen Fassung des § 116: »Der Beschluss, der die Anordnung der Auskunftserteilung nach § 116 Abs 3 StPO bewilligt, hat (trotz § 116 Abs 4 Z 2 StPO) dann das betroffene Kredit- oder Finanzinstitut nicht zu enthalten, wenn er Begehren um Auskünfte über äußere Kontodaten, die sich an alle oder mehrere österreichische Kreditinstitute richten, indem sie an die Fachverbände der Bankensektoren im Sinne jenes (auch für inländische Verfahren geltenden) Konsultationsmechanismus adressiert sind, der zwischen dem Bundesministerium für Justiz und der Wirtschaftskammer Österreich im Rahmen der innerstaatlichen Umsetzung des EU-Rechtshilfeübereinkommens vom 29. Mai 2000 und des Protokolls vom 16. Oktober 2001 zu diesem Übereinkommen vereinbart wurde, zum Gegenstand hat.« Der Rechtssatz zählt nach der Fassung vom 16. Februar 2011 (abgefragt am 20. Dezember 2026, RIS, Fassung zum Datum des Rechtssatzes): Damals war § 116 Abs 3 die Anordnung der Auskunft über Bankkonten und Bankgeschäfte durch die Staatsanwaltschaft auf Grund gerichtlicher Bewilligung, § 116 Abs 4 Z 2 die Angabe des Instituts in Anordnung und Bewilligung (Wortlaut der Z 2 unverändert); ein Kontenregister gab es nicht. Heute steht die damalige Abs 3 in Abs 4 Satz 1, die damalige Abs 4 in Abs 4 Satz 2, und Abs 3 betrifft das Kontenregister. Der Rechtssatz bezieht sich daher auf `anordnungBankauskunft` und `anordnungInhaltGenuegt`; ob er auf die Auskunft aus dem Kontenregister (heute Abs 3) übertragbar ist, sagt er nicht und das Modell rechnet es nicht.
 
 **Modell:** Beide Lesarten stehen nebeneinander: `anordnungInhaltGenuegt` hat die Eingabe angabeEntfaelltNachRechtssatz (ja, wenn die Voraussetzungen des Rechtssatzes vorliegen und man ihm folgt; nein Wortlaut; offen). Die Aufzählung der fehlenden Angaben nach dem Wortlaut allein liefert fehlendeAngaben.
 
@@ -70,6 +70,8 @@ Gelesen und nicht übernommen: RKL0000036 (Landesgericht Klagenfurt, 2008, älte
 
 * **‚Darüber hinaus nur zulässig‘ (§ 116 Abs 2 Satz 1):** Das Modell liest es so, dass bei der Auskunft über Bankkonten und Bankgeschäfte zu den Voraussetzungen des Abs 1 eine der Z 1 bis 3 hinzukommen muss; fehlt eine der Z 1 bis 3, ist die Auskunft ausgeschlossen (‚nur‘), fehlt Abs 1, sagt der Text nicht ausdrücklich etwas (nicht geregelt). Für die Auskunft aus dem Kontenregister gilt allein Abs 1.
 * **Satzbau von Abs 1:** Das Modell liest zwei Alternativen: erstens die Aufklärung einer vorsätzlich begangenen Straftat oder eines Vergehens, das in die Zuständigkeit des Landesgerichts fällt; zweitens die Aufklärung der Voraussetzungen einer Anordnung nach Abs 2 Z 2 in einem Verfahren wegen einer vorsätzlich begangenen Straftat, für die im Hauptverfahren das Landesgericht zuständig wäre. In beiden muss die Auskunft erforderlich erscheinen.
+* **‚Soweit‘, ‚solange‘ und ‚kann‘ ohne ‚nur‘ (§ 116 Abs 5 Satz 2, Abs 7 Satz 3):** Wo der Text keine Ausschließlichkeit ausdrückt, ist die Bedingung hinreichend: Fehlt sie, sagt der Satz nichts (‚nicht geregelt‘), er schließt nichts aus. So ist der Aufschub der Zustellung, wenn der Zweck eines Verfahrens nicht gefährdet wäre, nicht ausgeschlossen, sondern nicht geregelt (`aufschubZulaessig`). Ausgeschlossen ist nur, was der Text mit ‚nur‘ oder als Vorbehalt der Anordnung durch eine bestimmte Stelle ausdrückt (Abs 2 Satz 1 ‚nur‘, Abs 3, Abs 4 Satz 1, Abs 7 Satz 2).
+* **Rechtssätze zu früheren Fassungen:** Der Rechtssatz RL0000112 stammt aus 2011 und bezieht sich auf die damalige Absatzzählung (siehe die Spannung); RG0000077 (Abs 4 Z 4), RG0000080 und RW0000753 (Abs 6) zählen wie heute.
 * **‚Sobald diese der Staatsanwaltschaft bekannt geworden sind‘ (Abs 5 Satz 1):** Das Modell rechnet die Zustellpflicht ab Bekanntwerden; die Frist ist nicht genannt (ohne Zahl).
 * **‚Sinngemäß‘ in Abs 7 Satz 3:** § 110 Abs 4 und § 111 Abs 3 sind „anzuwenden“: Das Modell rechnet den Ausschluss aus Beweisgründen (`Beschlagnahme.beschlagnahmeAusBeweisgruendenUnzulaessig`) und den Kostenersatz (`VerwertungVermoegenswerte.kostenersatz`).
 
@@ -83,6 +85,10 @@ Gelesen und nicht übernommen: RKL0000036 (Landesgericht Klagenfurt, 2008, älte
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben, ebenso die Zuständigkeitsfragen (§ 31 Abs 2 bis 4: Landesgericht). Was ‚bestimmte Tatsachen‘ sind, wertet der Aufrufer (Eingaben `ja`/`nein`/`offen`).
 
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 60 Mutanten, 60 gültig, 56 getötet, 4 überlebt, 0 ungültig. Die 4 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig). Kein Satz ohne brechenden Mutanten.
+
 ## Nicht modelliert
 
 Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht abgebildet sind innerhalb der Stellen:
@@ -95,7 +101,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 116 StPO: Auskunft aus dem Kontenregister und über Bankkonten und Bankgeschäfte, Zulässigkeit, Anordnung und Bewilligung, Zustellung, Mitwirkung der Kredit- und Finanzinstitute | `bankauskunft_zulaessigkeit_beispiele`, `bankauskunft_anordnung_beispiele`, `bankauskunft_zustellung_beispiele`, `bankauskunft_mitwirkung_beispiele`, `dateiformat_wie_115h`, `rechtsmittel_vernichtung_beispiele`, `vernichtung_116_braucht_abs7`, `durchsuchung_sicherstellung_beispiele`
+-- Modultabelle: § 116 StPO, OLG Graz RG0000077, RG0000080, OLG Innsbruck RI0100061, OLG Linz RL0000112, OLG Wien RW0000753 | `bankauskunft_zulaessigkeit_beispiele`, `bankauskunft_anordnung_beispiele`, `bankauskunft_zustellung_beispiele`, `bankauskunft_mitwirkung_beispiele`, `dateiformat_wie_115h`, `rechtsmittel_vernichtung_beispiele`, `vernichtung_116_braucht_abs7`, `durchsuchung_sicherstellung_beispiele`
 
 namespace AustrianLawLean.StPO.Bankauskunft
 
@@ -131,16 +137,17 @@ inductive Auskunftsart where
   | bankkontenUndBankgeschaefte
   deriving DecidableEq, Repr
 
-/-- Zulässigkeit der Auskunft nach Abs 1 und 2: Kontenregister allein nach Abs 1 (Hinreichende Bedingung: erfüllt `besteht`, nicht erfüllt `nichtGeregelt`); Bankkonten und Bankgeschäfte zusätzlich nach Abs 2 („nur“: fehlt die zusätzliche Voraussetzung, `ausgeschlossen`). Dient die Anordnung allein der Sicherung privatrechtlicher Ansprüche, ist sie nach RI0100061 unzulässig (`ausgeschlossen`; nicht im Gesetzestext).
+/-- Zulässigkeit der Auskunft nach Abs 1 und 2: Kontenregister allein nach Abs 1 (hinreichende Bedingung: erfüllt `besteht`, nicht erfüllt `nichtGeregelt`); Bankkonten und Bankgeschäfte zusätzlich nach Abs 2 („nur“: fehlt die zusätzliche Voraussetzung, `ausgeschlossen`). Dient die Anordnung allein der Sicherung privatrechtlicher Ansprüche, ist sie nach RI0100061 unzulässig (`ausgeschlossen`; nicht im Gesetzestext); ist das offen, bleibt auch eine sonst erfüllte Zulässigkeit `offen` (`Beschlagnahme.verwertungErgebnis`).
     * @key p116/abs1
     * @key p116/abs2/satz1 -/
 def bankauskunftZulaessig (art : Auskunftsart) (grund zusaetzlich ausschliesslichPrivatrechtlicheSicherung : Wertung) : Ausgang :=
-  if ausschliesslichPrivatrechtlicheSicherung = .ja then .ausgeschlossen
-  else match art with
-  | .kontenregister => vonWertungHinreichend grund
-  | .bankkontenUndBankgeschaefte => if zusaetzlich = .nein then .ausgeschlossen else vonWertungHinreichend (Wertung.und grund zusaetzlich)
+  let nachGesetz : Ausgang :=
+    match art with
+    | .kontenregister => vonWertungHinreichend grund
+    | .bankkontenUndBankgeschaefte => if zusaetzlich = .nein then .ausgeschlossen else vonWertungHinreichend (Wertung.und grund zusaetzlich)
+  AustrianLawLean.StPO.Beschlagnahme.verwertungErgebnis nachGesetz (vonWertungVerbot ausschliesslichPrivatrechtlicheSicherung)
 
-/-- Beispiele zur Zulässigkeit: Kontenregister braucht nur Abs 1; Bankkonten brauchen zusätzlich eine der drei Z; privatrechtliche Sicherung allein schließt aus; die Erforderlichkeit setzt Tatverdacht aus Tatsachen voraus. -/
+/-- Beispiele zur Zulässigkeit: Kontenregister braucht nur Abs 1; Bankkonten brauchen zusätzlich eine der drei Z (fehlt sie, `ausgeschlossen`, auch wenn Abs 1 offen ist); privatrechtliche Sicherung allein schließt aus, ist sie offen, wird auch die erfüllte Zulässigkeit `offen`; die Erforderlichkeit setzt Tatverdacht aus Tatsachen voraus. -/
 theorem bankauskunft_zulaessigkeit_beispiele :
     grundVorhanden true false .ja = .ja ∧ grundVorhanden false true .ja = .ja ∧ grundVorhanden false false .ja = .nein ∧ grundVorhanden true false .nein = .nein ∧
     grundVorhanden true false .offen = .offen ∧
@@ -149,7 +156,10 @@ theorem bankauskunft_zulaessigkeit_beispiele :
     bankauskunftZulaessig .kontenregister .ja .nein .nein = .besteht ∧ bankauskunftZulaessig .kontenregister .nein .ja .nein = .nichtGeregelt ∧
     bankauskunftZulaessig .bankkontenUndBankgeschaefte .ja .ja .nein = .besteht ∧ bankauskunftZulaessig .bankkontenUndBankgeschaefte .ja .nein .nein = .ausgeschlossen ∧
     bankauskunftZulaessig .bankkontenUndBankgeschaefte .nein .ja .nein = .nichtGeregelt ∧ bankauskunftZulaessig .bankkontenUndBankgeschaefte .ja .offen .nein = .offen ∧
-    bankauskunftZulaessig .kontenregister .ja .nein .ja = .ausgeschlossen ∧ bankauskunftZulaessig .bankkontenUndBankgeschaefte .ja .ja .ja = .ausgeschlossen := by
+    bankauskunftZulaessig .kontenregister .ja .nein .ja = .ausgeschlossen ∧ bankauskunftZulaessig .bankkontenUndBankgeschaefte .ja .ja .ja = .ausgeschlossen ∧
+    bankauskunftZulaessig .kontenregister .ja .ja .offen = .offen ∧ bankauskunftZulaessig .bankkontenUndBankgeschaefte .ja .ja .offen = .offen ∧
+    bankauskunftZulaessig .kontenregister .nein .ja .offen = .nichtGeregelt ∧ bankauskunftZulaessig .bankkontenUndBankgeschaefte .ja .nein .offen = .ausgeschlossen ∧
+    bankauskunftZulaessig .bankkontenUndBankgeschaefte .offen .ja .nein = .offen ∧ bankauskunftZulaessig .bankkontenUndBankgeschaefte .offen .nein .nein = .ausgeschlossen := by
   decide
 
 /-! ## Anordnung und Bewilligung (Abs 3 und 4) -/
@@ -212,14 +222,14 @@ theorem bankauskunft_anordnung_beispiele :
     * @key p116/abs5/satz1 -/
 def zustellungspflicht (personBekanntGeworden aufgeschoben : Bool) : Ausgang := if personBekanntGeworden && !aufgeschoben then .besteht else .nichtGeregelt
 
-/-- § 116 Abs 5 Satz 2: Der Aufschub ist zulässig, solange die Zustellung den Zweck dieses oder eines anderen Verfahrens gefährden würde (`besteht`); besteht keine Gefährdung, ist er `ausgeschlossen`; offen bleibt offen.
+/-- § 116 Abs 5 Satz 2: Der Aufschub ist zulässig, solange die Zustellung den Zweck dieses oder eines anderen Verfahrens gefährden würde (`besteht`); besteht keine Gefährdung, sagt der Satz nichts (`nichtGeregelt`, kein „nur“; ein Aufschub ohne Gefährdung ist nicht ausdrücklich ausgeschlossen); offen bleibt offen.
     * @key p116/abs5/satz2 -/
-def aufschubZulaessig (zweckGefaehrdet : Wertung) : Ausgang := vonWertungAusloesend zweckGefaehrdet
+def aufschubZulaessig (zweckGefaehrdet : Wertung) : Ausgang := vonWertungHinreichend zweckGefaehrdet
 
 /-- Beispiele zur Zustellung. -/
 theorem bankauskunft_zustellung_beispiele :
     zustellungspflicht true false = .besteht ∧ zustellungspflicht true true = .nichtGeregelt ∧ zustellungspflicht false false = .nichtGeregelt ∧
-    aufschubZulaessig .ja = .besteht ∧ aufschubZulaessig .nein = .ausgeschlossen ∧ aufschubZulaessig .offen = .offen := by
+    aufschubZulaessig .ja = .besteht ∧ aufschubZulaessig .nein = .nichtGeregelt ∧ aufschubZulaessig .offen = .offen := by
   decide
 
 /-! ## Mitwirkung der Kredit- und Finanzinstitute (Abs 6) -/
@@ -229,11 +239,19 @@ theorem bankauskunft_zustellung_beispiele :
 def mitwirkungspflicht (institutAlsBeschuldigteGefuehrt : Bool) (rechtssatzAnwenden : Wertung) : Ausgang :=
   if institutAlsBeschuldigteGefuehrt then vonWertungAusloesend (Wertung.nicht rechtssatzAnwenden) else .besteht
 
-/-- § 116 Abs 6 Satz 2: Die Lieferung hat auf einem elektronischen Datenträger in einem allgemein gebräuchlichen Dateiformat in strukturierter Form so zu erfolgen, dass die Daten elektronisch weiterverarbeitet werden können. Jede fehlende Eigenschaft ist ein Mangel (Pflicht ohne genannte Rechtsfolge).
+/-- Woran die Lieferung nach Abs 6 Satz 2 scheitert. -/
+inductive Lieferungsmangel where
+  | datentraeger
+  | dateiformat
+  | struktur
+  | weiterverarbeitung
+  deriving DecidableEq, Repr
+
+/-- § 116 Abs 6 Satz 2: Die Lieferung hat auf einem elektronischen Datenträger in einem allgemein gebräuchlichen Dateiformat in strukturierter Form so zu erfolgen, dass die Daten elektronisch weiterverarbeitet werden können. Jede fehlende Eigenschaft ist ein Mangel (Ordnungsvorschrift, der Text nennt keine Rechtsfolge: das Modell zählt nur auf).
     * @key p116/abs6/satz2 -/
-def lieferungsmaengel (aufElektronischemDatentraeger allgemeinGebraeuchlichesDateiformat strukturiert weiterverarbeitbar : Bool) : List String :=
-  (if aufElektronischemDatentraeger then [] else ["Datenträger"]) ++ (if allgemeinGebraeuchlichesDateiformat then [] else ["Dateiformat"]) ++
-  (if strukturiert then [] else ["Struktur"]) ++ (if weiterverarbeitbar then [] else ["Weiterverarbeitung"])
+def lieferungsmaengel (aufElektronischemDatentraeger allgemeinGebraeuchlichesDateiformat strukturiert weiterverarbeitbar : Bool) : List Lieferungsmangel :=
+  (if aufElektronischemDatentraeger then [] else [.datentraeger]) ++ (if allgemeinGebraeuchlichesDateiformat then [] else [.dateiformat]) ++
+  (if strukturiert then [] else [.struktur]) ++ (if weiterverarbeitbar then [] else [.weiterverarbeitung])
 
 /-- Brücke zu § 115h Abs 1 Satz 2: Die Anforderungen an das Ergebnis der Datenaufbereitung (allgemein gebräuchliches Dateiformat, strukturiert, weiterverarbeitbar) sind dieselben drei wie hier; § 116 Abs 6 Satz 2 verlangt zusätzlich einen elektronischen Datenträger. -/
 theorem dateiformat_wie_115h (a : AustrianLawLean.StPO.AufbereitungAuswertungDaten.Aufbereitung) :
@@ -241,10 +259,16 @@ theorem dateiformat_wie_115h (a : AustrianLawLean.StPO.AufbereitungAuswertungDat
       (a.ergebnisInAllgemeinGebraeuchlichemDateiformat = true ∧ a.ergebnisStrukturiert = true ∧ a.ergebnisElektronischWeiterverarbeitbar = true) := by
   cases h1 : a.ergebnisInAllgemeinGebraeuchlichemDateiformat <;> cases h2 : a.ergebnisStrukturiert <;> cases h3 : a.ergebnisElektronischWeiterverarbeitbar <;> simp [lieferungsmaengel]
 
-/-- § 116 Abs 6 Satz 3: Die Verpflichtung nach dem ersten Satz und ihren Umfang sowie die Verpflichtung, mit der Anordnung und Bewilligung verbundene Tatsachen und Vorgänge gegenüber Dritten geheim zu halten, hat die Staatsanwaltschaft dem Institut mit gesonderter Anordnung aufzutragen; diese hat die gerichtliche Bewilligung anzuführen. Fehlt die gesonderte Anordnung oder die Angabe der Bewilligung, ist das ein Mangel.
+/-- Woran die gesonderte Anordnung nach Abs 6 Satz 3 scheitert. -/
+inductive GesonderteAnordnungMangel where
+  | gesonderteAnordnungFehlt
+  | bewilligungNichtAngefuehrt
+  deriving DecidableEq, Repr
+
+/-- § 116 Abs 6 Satz 3: Die Verpflichtung nach dem ersten Satz und ihren Umfang sowie die Verpflichtung, mit der Anordnung und Bewilligung verbundene Tatsachen und Vorgänge gegenüber Dritten geheim zu halten, hat die Staatsanwaltschaft dem Institut mit gesonderter Anordnung aufzutragen; diese hat die gerichtliche Bewilligung anzuführen. Fehlt die gesonderte Anordnung oder die Angabe der Bewilligung, ist das ein Mangel (Ordnungsvorschrift ohne genannte Rechtsfolge).
     * @key p116/abs6/satz3 -/
-def gesonderteAnordnungMaengel (gesondertAufgetragen fuehrtBewilligungAn : Bool) : List String :=
-  if gesondertAufgetragen then (if fuehrtBewilligungAn then [] else ["Bewilligung"]) else ["gesonderte Anordnung"]
+def gesonderteAnordnungMaengel (gesondertAufgetragen fuehrtBewilligungAn : Bool) : List GesonderteAnordnungMangel :=
+  if gesondertAufgetragen then (if fuehrtBewilligungAn then [] else [.bewilligungNichtAngefuehrt]) else [.gesonderteAnordnungFehlt]
 
 /-- § 116 Abs 6 Satz 4: Die rechtliche Zulässigkeit der Auskunftserteilung und Mitwirkung gründet auf der gerichtlichen Bewilligung: Liegt sie vor, ist die Auskunftserteilung rechtlich zulässig (`besteht`); sonst sagt der Satz nichts (`nichtGeregelt`).
     * @key p116/abs6/satz4 -/
@@ -254,9 +278,10 @@ def rechtlicheZulaessigkeit (gerichtlicheBewilligungVorhanden : Bool) : Ausgang 
 theorem bankauskunft_mitwirkung_beispiele :
     mitwirkungspflicht false .nein = .besteht ∧ mitwirkungspflicht false .ja = .besteht ∧ mitwirkungspflicht true .nein = .besteht ∧ mitwirkungspflicht true .ja = .ausgeschlossen ∧
     mitwirkungspflicht true .offen = .offen ∧
-    lieferungsmaengel true true true true = [] ∧ lieferungsmaengel false true true true = ["Datenträger"] ∧ lieferungsmaengel true false true true = ["Dateiformat"] ∧
-    lieferungsmaengel true true false true = ["Struktur"] ∧ lieferungsmaengel true true true false = ["Weiterverarbeitung"] ∧
-    gesonderteAnordnungMaengel true true = [] ∧ gesonderteAnordnungMaengel true false = ["Bewilligung"] ∧ gesonderteAnordnungMaengel false true = ["gesonderte Anordnung"] ∧
+    lieferungsmaengel true true true true = [] ∧ lieferungsmaengel false true true true = [.datentraeger] ∧ lieferungsmaengel true false true true = [.dateiformat] ∧
+    lieferungsmaengel true true false true = [.struktur] ∧ lieferungsmaengel true true true false = [.weiterverarbeitung] ∧
+    lieferungsmaengel false false false false = [.datentraeger, .dateiformat, .struktur, .weiterverarbeitung] ∧
+    gesonderteAnordnungMaengel true true = [] ∧ gesonderteAnordnungMaengel true false = [.bewilligungNichtAngefuehrt] ∧ gesonderteAnordnungMaengel false true = [.gesonderteAnordnungFehlt] ∧
     rechtlicheZulaessigkeit true = .besteht ∧ rechtlicheZulaessigkeit false = .nichtGeregelt := by
   decide
 

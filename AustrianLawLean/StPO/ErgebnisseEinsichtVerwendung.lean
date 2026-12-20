@@ -44,13 +44,14 @@ Gelesen und nicht übernommen: RS0027491, RS0116050, RS0097346, RS0072916, RS009
 
 **Rechtsprechung:** OGH RS0129378 (`ECLI:AT:OGH0002:2014:RS0129378`), 2014: »Das in § 140 Abs 1 StPO für die in § 134 Z 5 StPO genannten Ergebnisse bestimmter Ermittlungsmaßnahmen normierte ‑ auch im Rahmen der Begründung des der Festnahme oder Untersuchungshaft eines Beschuldigten zu Grunde liegenden Tatverdachts zu beachtende ‑ Beweisverwertungsverbot hindert nicht, diese zum Anlass weiterer Erhebungen zu nehmen und die Ergebnisse dieser Erhebungen als Beweismittel zu verwerten.«
 
-**Modell:** Das Gesetz sagt zur Verwendung als Anlass weiterer Erhebungen nichts. `verwendungDerErgebnisse` rechnet nach dem Rechtssatz: Das Verbot gilt für die Verwendung als Beweismittel und für die Begründung des Tatverdachts bei Festnahme und Untersuchungshaft; die Verwendung als Anlass weiterer Erhebungen und die Verwertung der Ergebnisse dieser Erhebungen sind nicht verboten (besteht, nach dem Rechtssatz, nicht nach dem Text). Für die Festnahme und die Untersuchungshaft rechnet das Modell das Verbot nur nach dem Rechtssatz (`ergebnisse_verwendung_beispiele`).
+**Modell:** Das Gesetz sagt zur Verwendung als Anlass weiterer Erhebungen und zur Begründung des Tatverdachts bei Festnahme und Untersuchungshaft nichts. `verwendungDerErgebnisse` rechnet beide Lesarten: Die Ausdehnung des Verbots auf die Begründung des Tatverdachts bei Festnahme und Untersuchungshaft ist die Eingabe rechtssatzAnwenden (`ja` Rechtssatz, `nein` Wortlaut, `offen`); dass das Verbot nicht hindert, die Ergebnisse zum Anlass weiterer Erhebungen zu nehmen und deren Ergebnisse zu verwerten, sagt der Rechtssatz nur negativ: Das Modell rechnet es als ‚nicht geregelt‘ (kein Verbot aus Abs 1, aber auch kein eigenes Recht) (`ergebnisse_verwendung_beispiele`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Bei sonstiger Nichtigkeit‘ (§ 140 Abs 1 Satz 1):** Das Modell rechnet nur, ob ein Nichtigkeitsgrund vorliegt (Verwendung trotz Verbots, `nichtigkeitDerVerwendung`); wie die Nichtigkeit geltend gemacht wird, steht nicht im Modul.
-* **‚Z 1 und Z 2 nebeneinander‘ (§ 140 Abs 1):** Das Modell liest Z 1 als Voraussetzung der Überwachung nach § 136 Abs 1 Z 1 (Entführung) und Z 2 als Voraussetzung der Überwachung und Auskünfte nach § 135 und § 136 Abs 1 Z 2 oder 3 oder Abs 3; Z 3 und Z 4 schränken den Zweck der Verwendung ein. § 136 Abs 1 Z 1 steht in Z 2 nicht, deshalb braucht diese Überwachung dort keine Bewilligung (Lesart).
-* **‚Dies gilt nicht, soweit während der Hauptverhandlung von den Ergebnissen Gebrauch gemacht wird‘ (§ 139 Abs 1 Satz 3):** Das Modell bezieht ‚Dies‘ auf das Ausnehmen nach Satz 2: Wird in der Hauptverhandlung von den Ergebnissen Gebrauch gemacht, besteht die Pflicht, Teile von der Kenntnisnahme auszunehmen, insoweit nicht (ausgeschlossen).
+* **‚Z 1 und Z 2 nebeneinander‘ (§ 140 Abs 1):** Z 1 betrifft die Überwachung nach § 136 Abs 1 Z 1 (Entführung), Z 2 die Überwachung und Auskünfte nach § 135 und § 136 Abs 1 Z 2 oder 3 oder Abs 3; Z 3 und Z 4 schränken den Zweck der Verwendung ein. § 136 Abs 1 Z 1 steht in Z 2 nicht. Ob deshalb die Überwachung nach Z 1 keine Anordnung und Bewilligung braucht (so die erste Lesart) oder die ‚und‘-Verbindung von Z 2 und Z 3 auch Z 1 erfasst, sagt der Text nicht: Das Modell führt beide Lesarten als Eingabe entfuehrungNurNachZ1 (`beweismittelVerwendbar`).
+* **‚Dies gilt nicht, soweit während der Hauptverhandlung von den Ergebnissen Gebrauch gemacht wird‘ (§ 139 Abs 1 Satz 3):** Das Modell bezieht ‚Dies‘ auf das Ausnehmen nach Satz 2: Wird in der Hauptverhandlung von einem Teil der Ergebnisse Gebrauch gemacht, besteht die Pflicht, ihn von der Kenntnisnahme auszunehmen, nicht (`ausgeschlossen`, ausdrücklich ‚gilt nicht‘). ‚Soweit‘ und ‚Teile‘ wirken je Teil: `teileAuszunehmen` führt die Folge für jeden Teil gesondert.
+* **‚Soweit‘, ‚insoweit … als‘ ohne ‚nur‘ (§ 139 Abs 1 Satz 2, Abs 2 Satz 1, Abs 4 Satz 2, § 140 Abs 2 Satz 1):** einheitlich hinreichende Bedingung, bei Fehlen ‚nicht geregelt‘; `ausgeschlossen` nur bei ‚nur‘ (§ 140 Abs 1) und ausdrücklichem ‚gilt nicht‘ (§ 139 Abs 1 Satz 3).
 * **‚Sofern ihre Identität bekannt oder ohne besonderen Verfahrensaufwand feststellbar ist‘ (§ 139 Abs 2 Satz 2):** Das Modell rechnet die Pflicht, wenn eines von beiden erfüllt ist (Kleene-„oder“); sind beide nicht erfüllt, sagt der Satz nichts (nicht geregelt).
 * **‚Soweit … zulässig ist‘ (§ 140 Abs 2 Satz 1):** Das Modell rechnet die Pflicht zum gesonderten Akt, wenn ein Hinweis auf eine andere strafbare Handlung vorliegt und die Verwendung als Beweismittel zulässig ist; ist sie es nicht, sagt der Absatz nichts (nicht geregelt, wie bei § 115j Abs 2).
 
@@ -58,23 +59,27 @@ Gelesen und nicht übernommen: RS0027491, RS0116050, RS0097346, RS0072916, RS009
 
 * **Einsicht (`ergebnisse_einsicht_beispiele`):** Der Beschuldigte kann die gesamten Ergebnisse einsehen und anhören; Teile, die für das Verfahren nicht von Bedeutung sind, nimmt die Staatsanwaltschaft aus, soweit berechtigte Interessen Dritter es erfordern, außer wenn in der Hauptverhandlung von ihnen Gebrauch gemacht wird; die betroffenen Personen haben das Recht zur Einsicht insoweit, als ihre Daten, Nachrichten, Gespräche oder Bilder betroffen sind, und sind darüber zu informieren (Brücke `information_wie_115i`).
 * **Weitere Ergebnisse und Vernichtung (`uebertragung_vernichtung_beispiele`, `vernichtung_nach_beschwerde`):** Auf Antrag des Beschuldigten sind weitere Ergebnisse in Bild- oder Schriftform zu übertragen, wenn sie von Bedeutung sind und verwendet werden dürfen (Brücke `uebertragung_wie_115i`); Ergebnisse sind zu vernichten, wenn sie für ein Strafverfahren nicht von Bedeutung sein können oder nicht als Beweismittel verwendet werden dürfen; das Antragsrecht haben der Beschuldigte und die Betroffenen insoweit; nach stattgebender Beschwerde ordnet das Gericht die Vernichtung nach § 89 Abs 4 an (`Beschluesse.vernichtungAnzuordnen`).
-* **Verwendung (`ergebnisse_verwendung_beispiele`):** Die Ergebnisse dürfen nur verwendet werden, wenn die Voraussetzungen der jeweiligen Maßnahme vorlagen, sie rechtmäßig angeordnet und bewilligt wurde (außer bei der Überwachung nach § 136 Abs 1 Z 1) und nur zum Nachweis eines Verbrechens (§ 136 Abs 1 Z 2 und 3) oder einer vorsätzlich begangenen Straftat, derentwegen die Maßnahme angeordnet wurde oder hätte angeordnet werden können (die genannten Fälle des § 135); sonst ist die Verwendung ausgeschlossen; die Verwendung trotz Verbots ist ein Nichtigkeitsgrund.
+* **Verwendung (`ergebnisse_verwendung_beispiele`):** Die Ergebnisse dürfen nur verwendet werden (nach RS0129378 gilt das Verbot auch für die Begründung des Tatverdachts bei Festnahme und Untersuchungshaft, als Lesart; es hindert nicht, sie zum Anlass weiterer Erhebungen zu nehmen), wenn die Voraussetzungen der jeweiligen Maßnahme vorlagen, sie rechtmäßig angeordnet und bewilligt wurde (außer bei der Überwachung nach § 136 Abs 1 Z 1) und nur zum Nachweis eines Verbrechens (§ 136 Abs 1 Z 2 und 3) oder einer vorsätzlich begangenen Straftat, derentwegen die Maßnahme angeordnet wurde oder hätte angeordnet werden können (die genannten Fälle des § 135); sonst ist die Verwendung ausgeschlossen; die Verwendung trotz Verbots ist ein Nichtigkeitsgrund.
 * **Gesonderter Akt (`gesonderter_akt_beispiele`, `gesonderter_akt_wie_115j`):** Ergeben sich Hinweise auf eine andere strafbare Handlung als die, die Anlass zur Überwachung gegeben hat, ist mit diesem Teil der Ergebnisse ein gesonderter Akt anzulegen, soweit die Verwendung zulässig ist.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Ob ein Fall des § 135 in der Aufzählung der Z 4 steht (Abs 1, Abs 2 Z 2, 3 und 4, Abs 2a, Abs 3 Z 2 bis 4), entscheidet die Eingabe `Massnahme` (`paragraph135ZNr4` oder `paragraph135Uebrige`); das Modul prüft die Einordnung nicht. Die Rechtmäßigkeit der Anordnung und der Bewilligung ist eine Wertung (`StPO.Ueberwachung.pruefe` liefert sie in der Form von `Ergebnis`).
+
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 30 Mutanten, 29 gültig, 24 getötet, 5 überlebt, 1 ungültig. Die 5 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig). Satz ohne brechenden Mutanten: `vernichtung_nach_beschwerde` (Brücke in `Beschluesse.vernichtungAnzuordnen`).
 
 ## Nicht modelliert
 
 Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`), außer den ausdrücklich als nicht modelliert angeführten. Nicht abgebildet sind innerhalb der Stellen:
 
 * @nicht-modelliert p140/abs2/satz2: Der Eintrag besagt nur, dass Abs 3 aufgehoben ist (Anmerkung zu BGBl. I Nr. 204/2013); er enthält keine Norm.
-* Die Form der Übertragung (‚Bild- oder Schriftform‘, § 139 Abs 3), der Inhalt der Information (§ 139 Abs 2 Satz 2), die Verweise auf § 144 und § 157 Abs 2 (Verwendung als Beweismittel, Ausnahmen für Berufsgeheimnisse) und die Berufung auf die Nichtigkeit im Verfahren.
+* Die Form der Übertragung (‚Bild- oder Schriftform‘, § 139 Abs 3), der Inhalt der Information (§ 139 Abs 2 Satz 2), die Verweise auf § 144 und § 157 Abs 2 (Verwendung als Beweismittel, Ausnahmen für Berufsgeheimnisse; diese Paragraphen gehören zu späteren Paketen und sind noch nicht modelliert, die Brücken sind Folgearbeit) und die Berufung auf die Nichtigkeit im Verfahren.
 * Die Begriffe ‚berechtigte Interessen Dritter‘ und ‚von Bedeutung sein können‘ sind Eingaben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 139, 140 StPO, OGH RS0129378: Einsicht in die Ergebnisse, Information der Betroffenen, Übertragung weiterer Ergebnisse, Vernichtung, Verwendung als Beweismittel, gesonderter Akt | `ergebnisse_einsicht_beispiele`, `information_wie_115i`, `uebertragung_wie_115i`, `uebertragung_vernichtung_beispiele`, `vernichtung_nach_beschwerde`, `ergebnisse_verwendung_beispiele`, `gesonderter_akt_beispiele`, `gesonderter_akt_wie_115j`
+-- Modultabelle: §§ 139, 140 StPO, OGH RS0129378 | `ergebnisse_einsicht_beispiele`, `information_wie_115i`, `uebertragung_wie_115i`, `uebertragung_vernichtung_beispiele`, `vernichtung_nach_beschwerde`, `ergebnisse_verwendung_beispiele`, `gesonderter_akt_beispiele`, `gesonderter_akt_wie_115j`
 
 namespace AustrianLawLean.StPO.ErgebnisseEinsichtVerwendung
 
@@ -91,18 +96,33 @@ def einsichtUndAnhoerenDesBeschuldigten : Betroffener → Ausgang
   | .beschuldigter => .besteht
   | _ => .nichtGeregelt
 
-/-- § 139 Abs 1 Satz 2 und 3: Soweit berechtigte Interessen Dritter dies erfordern, hat die Staatsanwaltschaft Teile der Ergebnisse, die nicht für das Verfahren von Bedeutung sind, von der Kenntnisnahme durch den Beschuldigten auszunehmen (Satz 2: hinreichend, beide Voraussetzungen zusammen). Dies gilt nicht, soweit während der Hauptverhandlung von den Ergebnissen Gebrauch gemacht wird (Satz 3): dann besteht die Pflicht insoweit nicht (`ausgeschlossen`). Lesart: ‚Dies‘ ist das Ausnehmen nach Satz 2.
+/-- Ein Teil der Ergebnisse, über den die Staatsanwaltschaft nach § 139 Abs 1 Satz 2 und 3 entscheidet: Die Voraussetzungen und der Gebrauch in der Hauptverhandlung gelten je Teil (‚soweit‘, ‚Teile der Ergebnisse‘). -/
+structure Teil where
+  /-- Berechtigte Interessen Dritter erfordern es, den Teil auszunehmen. -/
+  berechtigteInteressenDritterErfordern : Wertung
+  /-- Der Teil ist für das Verfahren von Bedeutung. -/
+  fuerDasVerfahrenVonBedeutung : Wertung
+  /-- Von dem Teil wird während der Hauptverhandlung Gebrauch gemacht. -/
+  gebrauchInDerHauptverhandlung : Bool
+  deriving DecidableEq, Repr
+
+/-- § 139 Abs 1 Satz 2 und 3 für einen Teil: Soweit berechtigte Interessen Dritter dies erfordern, hat die Staatsanwaltschaft Teile der Ergebnisse, die nicht für das Verfahren von Bedeutung sind, von der Kenntnisnahme durch den Beschuldigten auszunehmen (Satz 2: hinreichend, beide Voraussetzungen zusammen). „Dies gilt nicht, soweit während der Hauptverhandlung von den Ergebnissen Gebrauch gemacht wird“ (Satz 3): dann besteht die Pflicht für diesen Teil nicht (`ausgeschlossen`, ausdrücklich ‚gilt nicht‘). Lesart: ‚Dies‘ ist das Ausnehmen nach Satz 2; ‚soweit‘ wirkt je Teil (`teileAuszunehmen`).
     * @key p139/abs1/satz2
     * @key p139/abs1/satz3 -/
-def teileAuszunehmen (berechtigteInteressenDritterErfordern teileVonBedeutungFuerDasVerfahren : Wertung) (gebrauchInDerHauptverhandlung : Bool) : Ausgang :=
-  if gebrauchInDerHauptverhandlung then .ausgeschlossen
-  else vonWertungHinreichend (Wertung.und berechtigteInteressenDritterErfordern (Wertung.nicht teileVonBedeutungFuerDasVerfahren))
+def teilAuszunehmen (t : Teil) : Ausgang :=
+  if t.gebrauchInDerHauptverhandlung then .ausgeschlossen
+  else vonWertungHinreichend (Wertung.und t.berechtigteInteressenDritterErfordern (Wertung.nicht t.fuerDasVerfahrenVonBedeutung))
 
-/-- § 139 Abs 2 Satz 1: Die von der Durchführung der Ermittlungsmaßnahme betroffenen Personen haben das Recht, die Ergebnisse insoweit einzusehen, als ihre Daten einer Nachrichtenübermittlung, für sie bestimmte oder von ihnen ausgehende Nachrichten oder von ihnen geführte Gespräche oder Bilder, auf denen sie dargestellt sind, betroffen sind: `besteht` für die Betroffenen im Umfang ihrer Daten, Nachrichten, Gespräche oder Bilder; darüber hinaus ist die Einsicht `ausgeschlossen`; für die anderen sagt der Satz nichts (`nichtGeregelt`).
+/-- § 139 Abs 1 Satz 2 und 3 für die Ergebnisse insgesamt: Das ‚soweit‘ rechnet je Teil; das Ergebnis führt für jeden Teil die Folge (`teilAuszunehmen`), sodass die Pflicht für einzelne Teile bestehen kann und für andere nicht.
+    * @key p139/abs1/satz2
+    * @key p139/abs1/satz3 -/
+def teileAuszunehmen (teile : List Teil) : List Ausgang := teile.map teilAuszunehmen
+
+/-- § 139 Abs 2 Satz 1: Die von der Durchführung der Ermittlungsmaßnahme betroffenen Personen haben das Recht, die Ergebnisse insoweit einzusehen, als ihre Daten einer Nachrichtenübermittlung, für sie bestimmte oder von ihnen ausgehende Nachrichten oder von ihnen geführte Gespräche oder Bilder, auf denen sie dargestellt sind, betroffen sind: `besteht` für die Betroffenen im Umfang ihrer Daten, Nachrichten, Gespräche oder Bilder; darüber hinaus sagt der Satz nichts (`nichtGeregelt`, ‚insoweit … als‘ ohne ‚nur‘: kein Ausschluss); für die anderen ebenso (`nichtGeregelt`).
     * @key p139/abs2/satz1 -/
 def einsichtDerBetroffenen (p : Betroffener) (soweitIhreDatenNachrichtenGespraecheOderBilderBetroffenSind : Bool) : Ausgang :=
   match p with
-  | .vonDerAuswertungBetroffene => if soweitIhreDatenNachrichtenGespraecheOderBilderBetroffenSind then .besteht else .ausgeschlossen
+  | .vonDerAuswertungBetroffene => if soweitIhreDatenNachrichtenGespraecheOderBilderBetroffenSind then .besteht else .nichtGeregelt
   | _ => .nichtGeregelt
 
 /-- § 139 Abs 2 Satz 2: Über das Einsichtsrecht und das Antragsrecht nach Abs 4 sind die Betroffenen, sofern ihre Identität bekannt oder ohne besonderen Verfahrensaufwand feststellbar ist, von der Staatsanwaltschaft zu informieren: Pflicht, wenn eines von beiden erfüllt ist (Kleene-„oder“, `besteht`); sonst sagt der Satz nichts (`nichtGeregelt`).
@@ -118,13 +138,15 @@ theorem information_wie_115i :
     informationspflicht false .offen = AustrianLawLean.StPO.AufbereitungAuswertungDaten.informationspflicht false .offen := by
   decide
 
-/-- Beispiele zur Einsicht: Der Beschuldigte darf einsehen; andere nicht kraft Abs 1; die Betroffenen haben die Einsicht im Umfang ihrer Daten (darüber hinaus ausgeschlossen); Teile werden ausgenommen bei berechtigten Interessen Dritter und fehlender Bedeutung, nicht aber bei Gebrauch in der Hauptverhandlung; die Information bei bekannter oder feststellbarer Identität. -/
+/-- Beispiele zur Einsicht: Der Beschuldigte darf einsehen; andere nicht kraft Abs 1; die Betroffenen haben die Einsicht im Umfang ihrer Daten (darüber hinaus sagt der Satz nichts); Teile werden je Teil ausgenommen bei berechtigten Interessen Dritter und fehlender Bedeutung, nicht aber bei Gebrauch in der Hauptverhandlung (das ‚soweit‘ wirkt je Teil); die Information bei bekannter oder feststellbarer Identität. -/
 theorem ergebnisse_einsicht_beispiele :
     einsichtUndAnhoerenDesBeschuldigten .beschuldigter = .besteht ∧ einsichtUndAnhoerenDesBeschuldigten .opfer = .nichtGeregelt ∧
     einsichtUndAnhoerenDesBeschuldigten .andere = .nichtGeregelt ∧
-    teileAuszunehmen .ja .nein false = .besteht ∧ teileAuszunehmen .nein .nein false = .nichtGeregelt ∧ teileAuszunehmen .ja .ja false = .nichtGeregelt ∧
-    teileAuszunehmen .ja .nein true = .ausgeschlossen ∧ teileAuszunehmen .offen .nein false = .offen ∧
-    einsichtDerBetroffenen .vonDerAuswertungBetroffene true = .besteht ∧ einsichtDerBetroffenen .vonDerAuswertungBetroffene false = .ausgeschlossen ∧
+    teilAuszunehmen ⟨.ja, .nein, false⟩ = .besteht ∧ teilAuszunehmen ⟨.nein, .nein, false⟩ = .nichtGeregelt ∧ teilAuszunehmen ⟨.ja, .ja, false⟩ = .nichtGeregelt ∧
+    teilAuszunehmen ⟨.ja, .nein, true⟩ = .ausgeschlossen ∧ teilAuszunehmen ⟨.offen, .nein, false⟩ = .offen ∧
+    teileAuszunehmen [⟨.ja, .nein, false⟩, ⟨.ja, .nein, true⟩, ⟨.ja, .ja, false⟩, ⟨.nein, .nein, false⟩, ⟨.offen, .nein, false⟩] = [.besteht, .ausgeschlossen, .nichtGeregelt, .nichtGeregelt, .offen] ∧
+    teileAuszunehmen [] = [] ∧
+    einsichtDerBetroffenen .vonDerAuswertungBetroffene true = .besteht ∧ einsichtDerBetroffenen .vonDerAuswertungBetroffene false = .nichtGeregelt ∧
     einsichtDerBetroffenen .beschuldigter true = .nichtGeregelt ∧ einsichtDerBetroffenen .andere true = .nichtGeregelt ∧
     informationspflicht true .nein = .besteht ∧ informationspflicht false .ja = .besteht ∧ informationspflicht false .nein = .nichtGeregelt ∧
     informationspflicht false .offen = .offen := by
@@ -148,17 +170,17 @@ inductive Massnahme where
   | paragraph135Uebrige
   deriving DecidableEq, Repr
 
-/-- § 140 Abs 1 Satz 1 mit Z 1 bis 4: Als Beweismittel dürfen Ergebnisse (§ 134 Z 5) bei sonstiger Nichtigkeit nur verwendet werden, (Z 1) wenn die Voraussetzungen der Überwachung nach § 136 Abs 1 Z 1 vorlagen, (Z 2) wenn die Maßnahme nach § 135 oder § 136 Abs 1 Z 2 oder 3 oder Abs 3 rechtmäßig angeordnet und bewilligt wurde (§ 137), und (Z 3) in den Fällen des § 136 Abs 1 Z 2 und 3 nur zum Nachweis eines Verbrechens, (Z 4) in den Fällen des § 135 Abs 1, Abs 2 Z 2, 3 und 4, Abs 2a, Abs 3 Z 2 bis 4 nur zum Nachweis einer vorsätzlich begangenen strafbaren Handlung, derentwegen die Maßnahme angeordnet wurde oder hätte angeordnet werden können. Notwendige Bedingungen („nur“): Fehlt eine, ist die Verwendung `ausgeschlossen`; sind alle erfüllt, folgt daraus allein nichts (`nichtGeregelt`; § 144 und § 157 Abs 2 bleiben); offen bleibt `offen`. Lesart: Die Überwachung nach § 136 Abs 1 Z 1 braucht nur Z 1, nicht Z 2 (Z 2 nennt sie nicht).
+/-- § 140 Abs 1 Satz 1 mit Z 1 bis 4: Als Beweismittel dürfen Ergebnisse (§ 134 Z 5) bei sonstiger Nichtigkeit nur verwendet werden, (Z 1) wenn die Voraussetzungen der Überwachung nach § 136 Abs 1 Z 1 vorlagen, (Z 2) wenn die Maßnahme nach § 135 oder § 136 Abs 1 Z 2 oder 3 oder Abs 3 rechtmäßig angeordnet und bewilligt wurde (§ 137), und (Z 3) in den Fällen des § 136 Abs 1 Z 2 und 3 nur zum Nachweis eines Verbrechens, (Z 4) in den Fällen des § 135 Abs 1, Abs 2 Z 2, 3 und 4, Abs 2a, Abs 3 Z 2 bis 4 nur zum Nachweis einer vorsätzlich begangenen strafbaren Handlung, derentwegen die Maßnahme angeordnet wurde oder hätte angeordnet werden können. Notwendige Bedingungen („nur“): Fehlt eine, ist die Verwendung `ausgeschlossen`; sind alle erfüllt, folgt daraus allein nichts (`nichtGeregelt`; § 144 und § 157 Abs 2 bleiben); offen bleibt `offen`. **Lesart (Wortlautfrage):** Ob die Überwachung nach § 136 Abs 1 Z 1 nur Z 1 braucht, weil Z 2 sie nicht nennt (`entfuehrungNurNachZ1` `ja`), oder auch rechtmäßig angeordnet und bewilligt sein muss, weil Z 1 und Z 2 mit ‚und‘ verbunden sein können (`nein`), sagt der Text nicht; `offen` bleibt `offen`.
     * @key p140/abs1/satz1
     * @key p140/abs1/z1
     * @key p140/abs1/z2
     * @key p140/abs1/z3
     * @key p140/abs1/z4 -/
 def beweismittelVerwendbar (m : Massnahme)
-    (voraussetzungenNachParagraph136Abs1Z1Vorlagen rechtmaessigAngeordnetUndBewilligt zumNachweisEinesVerbrechens zumNachweisEinerVorsaetzlichenTatDerentwegenAngeordnet : Wertung) : Ausgang :=
+    (voraussetzungenNachParagraph136Abs1Z1Vorlagen rechtmaessigAngeordnetUndBewilligt zumNachweisEinesVerbrechens zumNachweisEinerVorsaetzlichenTatDerentwegenAngeordnet entfuehrungNurNachZ1 : Wertung) : Ausgang :=
   vonWertungNotwendig
     (match m with
-     | .ueberwachungParagraph136Abs1Z1 => voraussetzungenNachParagraph136Abs1Z1Vorlagen
+     | .ueberwachungParagraph136Abs1Z1 => Wertung.und voraussetzungenNachParagraph136Abs1Z1Vorlagen (Wertung.oder entfuehrungNurNachZ1 rechtmaessigAngeordnetUndBewilligt)
      | .ueberwachungParagraph136Abs1Z2 | .ueberwachungParagraph136Abs1Z3 => Wertung.und rechtmaessigAngeordnetUndBewilligt zumNachweisEinesVerbrechens
      | .ueberwachungParagraph136Abs3 => rechtmaessigAngeordnetUndBewilligt
      | .paragraph135ZNr4 => Wertung.und rechtmaessigAngeordnetUndBewilligt zumNachweisEinerVorsaetzlichenTatDerentwegenAngeordnet
@@ -180,12 +202,17 @@ inductive Verwendungsart where
   | ergebnisseWeitererErhebungen
   deriving DecidableEq, Repr
 
-/-- RS0129378 zu § 140 Abs 1: Das Verwertungsverbot gilt für die Verwendung als Beweismittel und – nach dem Rechtssatz – für die Begründung des Tatverdachts bei Festnahme und Untersuchungshaft (Ergebnis wie `beweismittelVerwendbar`); es hindert nicht, die Ergebnisse zum Anlass weiterer Erhebungen zu nehmen und die Ergebnisse dieser Erhebungen als Beweismittel zu verwerten (`besteht`, nach dem Rechtssatz, nicht nach dem Text).
+/-- RS0129378 zu § 140 Abs 1: (1) Das Verwertungsverbot gilt nach dem Wortlaut für die Verwendung als Beweismittel (Ergebnis wie `beweismittelVerwendbar`). (2) **Lesart (Spannung):** Nach dem Rechtssatz ist es „auch im Rahmen der Begründung des der Festnahme oder Untersuchungshaft eines Beschuldigten zu Grunde liegenden Tatverdachts zu beachten“ (`rechtssatzAnwenden` `ja`: Ergebnis wie nach Abs 1); nach dem Wortlaut sagt Abs 1 dazu nichts (`nein`: `nichtGeregelt`); ist die Lesart offen, ist auch ein sonst feststehendes Verbot `offen`. (3) Das Verbot „hindert nicht“, die Ergebnisse zum Anlass weiterer Erhebungen zu nehmen und die Ergebnisse dieser Erhebungen als Beweismittel zu verwerten: Der Rechtssatz sagt nur, dass das Verbot sie nicht erfasst (`nichtGeregelt`, kein positives Recht und kein Verbot aus Abs 1).
     * @key p140/abs1/satz1 -/
-def verwendungDerErgebnisse (art : Verwendungsart) (verwendbarNachAbs1 : Ausgang) : Ausgang :=
+def verwendungDerErgebnisse (art : Verwendungsart) (verwendbarNachAbs1 : Ausgang) (rechtssatzAnwenden : Wertung) : Ausgang :=
   match art with
-  | .alsBeweismittel | .tatverdachtFuerFestnahmeOderUntersuchungshaft => verwendbarNachAbs1
-  | .anlassWeitererErhebungen | .ergebnisseWeitererErhebungen => .besteht
+  | .alsBeweismittel => verwendbarNachAbs1
+  | .tatverdachtFuerFestnahmeOderUntersuchungshaft =>
+      match rechtssatzAnwenden with
+      | .ja => verwendbarNachAbs1
+      | .nein => .nichtGeregelt
+      | .offen => if verwendbarNachAbs1 = .nichtGeregelt then .nichtGeregelt else .offen
+  | .anlassWeitererErhebungen | .ergebnisseWeitererErhebungen => .nichtGeregelt
 
 /-- § 140 Abs 2 Satz 1: Ergeben sich bei Prüfung der Ergebnisse Hinweise auf die Begehung einer anderen strafbaren Handlung als derjenigen, die Anlass zur Überwachung gegeben hat, so ist mit diesem Teil der Ergebnisse ein gesonderter Akt anzulegen, soweit die Verwendung als Beweismittel zulässig ist (Abs 1, § 144, § 157 Abs 2): Pflicht, wenn sie zulässig ist (`besteht`); ist sie es nicht, sagt der Absatz nichts (`nichtGeregelt`); ohne anderen Hinweis nichts geregelt.
     * @key p140/abs2/satz1 -/
@@ -227,13 +254,13 @@ theorem uebertragung_wie_115i :
 def vernichtungspflicht (nichtVonBedeutungSeinKoennen : Wertung) (verwendbar : Ausgang) : Ausgang :=
   vonWertungHinreichend (Wertung.oder nichtVonBedeutungSeinKoennen (Wertung.nicht (beweisverwendungAlsWertung verwendbar)))
 
-/-- § 139 Abs 4 Satz 1 und 2: Das Antragsrecht auf Vernichtung hat der Beschuldigte (`besteht`); es steht auch den von der Ermittlungsmaßnahme Betroffenen zu, insoweit für sie bestimmte oder von ihnen ausgehende Nachrichten oder Bilder, auf denen sie dargestellt sind, oder von ihnen geführte Gespräche betroffen sind: `besteht` im Umfang, darüber hinaus `ausgeschlossen`; für andere sagt der Absatz nichts (`nichtGeregelt`).
+/-- § 139 Abs 4 Satz 1 und 2: Das Antragsrecht auf Vernichtung hat der Beschuldigte (`besteht`); es steht auch den von der Ermittlungsmaßnahme Betroffenen zu, insoweit für sie bestimmte oder von ihnen ausgehende Nachrichten oder Bilder, auf denen sie dargestellt sind, oder von ihnen geführte Gespräche betroffen sind: `besteht` im Umfang, darüber hinaus sagt der Absatz nichts (`nichtGeregelt`, ‚insoweit‘ ohne ‚nur‘); für andere ebenso (`nichtGeregelt`).
     * @key p139/abs4/satz1
     * @key p139/abs4/satz2 -/
 def antragAufVernichtung (p : Betroffener) (soweitNachrichtenBilderOderGespraecheBetroffenSind : Bool) : Ausgang :=
   match p with
   | .beschuldigter => .besteht
-  | .vonDerAuswertungBetroffene => if soweitNachrichtenBilderOderGespraecheBetroffenSind then .besteht else .ausgeschlossen
+  | .vonDerAuswertungBetroffene => if soweitNachrichtenBilderOderGespraecheBetroffenSind then .besteht else .nichtGeregelt
   | _ => .nichtGeregelt
 
 /-- Brücke: Nach stattgebender Beschwerde wegen Unzulässigkeit ordnet das Gericht die Vernichtung der Ergebnisse an (§ 89 Abs 4, `Beschluesse.vernichtungAnzuordnen`, für die §§ 134 bis 143): auch für § 139 und § 140; ohne Stattgabe sagt § 89 Abs 4 nichts. -/
@@ -250,38 +277,43 @@ theorem uebertragung_vernichtung_beispiele :
     vernichtungspflicht .ja .nichtGeregelt = .besteht ∧ vernichtungspflicht .nein .ausgeschlossen = .besteht ∧ vernichtungspflicht .nein .nichtGeregelt = .nichtGeregelt ∧
     vernichtungspflicht .nein .offen = .offen ∧ vernichtungspflicht .ja .offen = .besteht ∧
     antragAufVernichtung .beschuldigter false = .besteht ∧ antragAufVernichtung .vonDerAuswertungBetroffene true = .besteht ∧
-    antragAufVernichtung .vonDerAuswertungBetroffene false = .ausgeschlossen ∧ antragAufVernichtung .andere true = .nichtGeregelt ∧
+    antragAufVernichtung .vonDerAuswertungBetroffene false = .nichtGeregelt ∧ antragAufVernichtung .andere true = .nichtGeregelt ∧
     antragAufVernichtung .opfer true = .nichtGeregelt := by
   decide
 
 /-- Beispiele zur Verwendung: Die Entführungsüberwachung braucht nur Z 1; Überwachung nach § 136 Abs 1 Z 2 oder 3 braucht rechtmäßige Anordnung und den Nachweis eines Verbrechens; die optische Überwachung nach Abs 3 und die übrigen Fälle des § 135 nur rechtmäßige Anordnung; die genannten Fälle des § 135 zusätzlich den Nachweis einer vorsätzlichen Tat; ein offenes Merkmal macht das Ergebnis offen, ein fehlendes schließt aus; eine Verwendung trotz Verbots begründet Nichtigkeit; als Anlass weiterer Erhebungen gilt das Verbot nach RS0129378 nicht, wohl für die Begründung des Tatverdachts bei Festnahme. -/
 theorem ergebnisse_verwendung_beispiele :
-    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z1 .ja .nein .nein .nein = .nichtGeregelt ∧
-    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z1 .nein .ja .ja .ja = .ausgeschlossen ∧
-    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z2 .nein .ja .ja .nein = .nichtGeregelt ∧
-    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z2 .nein .ja .nein .ja = .ausgeschlossen ∧
-    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z3 .nein .nein .ja .ja = .ausgeschlossen ∧
-    beweismittelVerwendbar .ueberwachungParagraph136Abs3 .nein .ja .nein .nein = .nichtGeregelt ∧
-    beweismittelVerwendbar .ueberwachungParagraph136Abs3 .nein .nein .ja .ja = .ausgeschlossen ∧
-    beweismittelVerwendbar .paragraph135ZNr4 .nein .ja .nein .ja = .nichtGeregelt ∧
-    beweismittelVerwendbar .paragraph135ZNr4 .nein .ja .ja .nein = .ausgeschlossen ∧
-    beweismittelVerwendbar .paragraph135Uebrige .nein .ja .nein .nein = .nichtGeregelt ∧
-    beweismittelVerwendbar .paragraph135Uebrige .nein .offen .ja .ja = .offen ∧
-    beweismittelVerwendbar .paragraph135ZNr4 .nein .offen .ja .nein = .ausgeschlossen ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z1 .ja .nein .nein .nein .ja = .nichtGeregelt ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z1 .nein .ja .ja .ja .ja = .ausgeschlossen ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z1 .ja .nein .nein .nein .ja = .nichtGeregelt ∧ beweismittelVerwendbar .ueberwachungParagraph136Abs1Z1 .ja .nein .nein .nein .nein = .ausgeschlossen ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z1 .ja .ja .nein .nein .nein = .nichtGeregelt ∧ beweismittelVerwendbar .ueberwachungParagraph136Abs1Z1 .ja .nein .nein .nein .offen = .offen ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z2 .nein .ja .ja .nein .ja = .nichtGeregelt ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z2 .nein .ja .nein .ja .ja = .ausgeschlossen ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs1Z3 .nein .nein .ja .ja .ja = .ausgeschlossen ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs3 .nein .ja .nein .nein .ja = .nichtGeregelt ∧
+    beweismittelVerwendbar .ueberwachungParagraph136Abs3 .nein .nein .ja .ja .ja = .ausgeschlossen ∧
+    beweismittelVerwendbar .paragraph135ZNr4 .nein .ja .nein .ja .ja = .nichtGeregelt ∧
+    beweismittelVerwendbar .paragraph135ZNr4 .nein .ja .ja .nein .ja = .ausgeschlossen ∧
+    beweismittelVerwendbar .paragraph135Uebrige .nein .ja .nein .nein .ja = .nichtGeregelt ∧
+    beweismittelVerwendbar .paragraph135Uebrige .nein .offen .ja .ja .ja = .offen ∧
+    beweismittelVerwendbar .paragraph135ZNr4 .nein .offen .ja .nein .ja = .ausgeschlossen ∧
     nichtigkeitDerVerwendung true .ausgeschlossen = true ∧ nichtigkeitDerVerwendung false .ausgeschlossen = false ∧
     nichtigkeitDerVerwendung true .nichtGeregelt = false ∧ nichtigkeitDerVerwendung true .offen = false ∧
-    verwendungDerErgebnisse .alsBeweismittel .ausgeschlossen = .ausgeschlossen ∧ verwendungDerErgebnisse .alsBeweismittel .nichtGeregelt = .nichtGeregelt ∧
-    verwendungDerErgebnisse .tatverdachtFuerFestnahmeOderUntersuchungshaft .ausgeschlossen = .ausgeschlossen ∧
-    verwendungDerErgebnisse .anlassWeitererErhebungen .ausgeschlossen = .besteht ∧
-    verwendungDerErgebnisse .ergebnisseWeitererErhebungen .ausgeschlossen = .besteht := by
+    verwendungDerErgebnisse .alsBeweismittel .ausgeschlossen .nein = .ausgeschlossen ∧ verwendungDerErgebnisse .alsBeweismittel .nichtGeregelt .ja = .nichtGeregelt ∧
+    verwendungDerErgebnisse .tatverdachtFuerFestnahmeOderUntersuchungshaft .ausgeschlossen .ja = .ausgeschlossen ∧
+    verwendungDerErgebnisse .tatverdachtFuerFestnahmeOderUntersuchungshaft .ausgeschlossen .nein = .nichtGeregelt ∧
+    verwendungDerErgebnisse .tatverdachtFuerFestnahmeOderUntersuchungshaft .ausgeschlossen .offen = .offen ∧
+    verwendungDerErgebnisse .tatverdachtFuerFestnahmeOderUntersuchungshaft .nichtGeregelt .offen = .nichtGeregelt ∧
+    verwendungDerErgebnisse .anlassWeitererErhebungen .ausgeschlossen .ja = .nichtGeregelt ∧
+    verwendungDerErgebnisse .ergebnisseWeitererErhebungen .ausgeschlossen .nein = .nichtGeregelt := by
   decide
 
 /-- Beispiele zum gesonderten Akt: Bei einem Hinweis auf eine andere Straftat und zulässiger Verwendung ist er anzulegen; ist die Verwendung nicht zulässig oder fehlt der Hinweis, sagt der Absatz nichts; bei offener Zulässigkeit bleibt es offen. -/
 theorem gesonderter_akt_beispiele :
     gesondertenAktAnlegen true .ja = .besteht ∧ gesondertenAktAnlegen true .nein = .nichtGeregelt ∧ gesondertenAktAnlegen true .offen = .offen ∧
     gesondertenAktAnlegen false .ja = .nichtGeregelt ∧
-    gesondertenAktAnlegen true (beweisverwendungAlsWertung (beweismittelVerwendbar .paragraph135Uebrige .nein .ja .nein .nein)) = .besteht ∧
-    gesondertenAktAnlegen true (beweisverwendungAlsWertung (beweismittelVerwendbar .paragraph135Uebrige .nein .nein .nein .nein)) = .nichtGeregelt := by
+    gesondertenAktAnlegen true (beweisverwendungAlsWertung (beweismittelVerwendbar .paragraph135Uebrige .nein .ja .nein .nein .ja)) = .besteht ∧
+    gesondertenAktAnlegen true (beweisverwendungAlsWertung (beweismittelVerwendbar .paragraph135Uebrige .nein .nein .nein .nein .ja)) = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.StPO.ErgebnisseEinsichtVerwendung

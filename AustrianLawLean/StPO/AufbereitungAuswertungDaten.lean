@@ -2,6 +2,7 @@ import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.ErmittlungsmassnahmenDefinitionen
 import AustrianLawLean.StPO.Akteneinsicht
 import AustrianLawLean.StPO.Sicherstellung
+import AustrianLawLean.StPO.Beweisantraege
 
 /-!
 # Aufbereitung und Auswertung von Daten, Verwendung der Ergebnisse als Beweismittel (§§ 115h, 115i, 115j StPO)
@@ -50,7 +51,10 @@ Keine.
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Gleiches gilt‘ (§ 115h Abs 1 Satz 4, Abs 2 Satz 3):** Das Modell liest Satz 4 so, dass die Pflichten der Sätze 1 bis 3 auch gelten, wenn Anlass besteht, nach § 101 Abs 2 zweiter Satz oder § 103 Abs 2 vorzugehen; die Eingabe sagt nur, ob dieser Anlass besteht (`aufbereitungspflichtig`). Bei Abs 2 Satz 3 gilt dieselbe Löschpflicht für die Staatsanwaltschaft bei Einstellung (loeschung).
-* **‚Soweit nicht … Verwendung finden‘ (§ 115h Abs 2 Satz 2):** Das Modell rechnet die Löschpflicht als ausgeschlossen, wenn die Verwendung als Beweismittel in einem anderen bereits anhängigen Strafverfahren feststeht; ob die Löschung teilweise zu unterbleiben hat, sagt der Text nicht (keine Teilung nach Daten).
+* **‚Soweit nicht … Verwendung finden‘ (§ 115h Abs 2 Satz 2):** ‚Soweit‘ ohne ‚nur‘ ist hinreichend: Das Modell rechnet die Löschpflicht (`besteht`), wenn das Ergebnis nicht in einem anderen bereits anhängigen Strafverfahren als Beweismittel Verwendung findet; findet es dort Verwendung, sagt der Satz nichts (`nichtGeregelt`, nicht `ausgeschlossen`). Ob die Löschung teilweise zu unterbleiben hat (‚soweit‘ als Teilung nach Daten), sagt der Text nicht: Das Modell rechnet nicht nach Teilen des Ergebnisses (siehe `ErgebnisseEinsichtVerwendung.teileAuszunehmen` für die Ergebnisse der Auswertung).
+* **‚Soweit‘, ‚sofern‘ und ‚wenn‘ ohne ‚nur‘ (§ 115i, § 115j Abs 2):** einheitlich hinreichende Bedingung, bei Fehlen `nichtGeregelt`; ausgeschlossen ist nur, was der Text mit ‚nur‘ oder ‚nicht zusteht‘ ausdrückt (§ 115i Abs 2 Satz 2, § 115j Abs 1).
+* **‚Zu dokumentieren‘, ‚herzustellen‘, ‚zu erstellen‘ (§ 115h Abs 1, § 115i Abs 1 Satz 2):** Ordnungsvorschriften ohne genannte Rechtsfolge: Das Modell zählt die Mängel auf (`aufbereitungsmaengel`, `dokumentationMaengel`) und sagt nichts über Nichtigkeit; die einzige Nichtigkeitsfolge steht in § 115j Abs 1.
+* **‚Antrag … (§ 55)‘ (§ 115i Abs 2 Satz 1):** Der Verweis auf § 55 rechnet das Recht, Beweise zu beantragen (`Beweisantraege.antragsrecht`) und die Form des Antrags (`Beweisantraege.antragFormgerecht`: Beweisthema, Beweismittel, Informationen, Eignung). § 55 nennt nur den Beschuldigten; ob das Opfer nach ‚§ 55‘ sinngemäß dasselbe Antragsrecht hat, sagt § 115i Abs 2 Satz 1 selbst (‚der Beschuldigte und das Opfer haben das Recht‘): Das Modell rechnet es für beide.
 * **‚Anderen Personen steht eine solche Einsichtnahme nicht zu‘ (§ 115i Abs 2 Satz 2):** Das Modell rechnet es für Personen, die weder Beschuldigter noch Opfer sind, als ausgeschlossen. Beschuldigter und Opfer, deren Datenträger und Daten nicht beschlagnahmt wurden, sind nicht gesondert genannt (nicht geregelt).
 * **‚Sofern ihre Identität bekannt oder ohne besonderen Verfahrensaufwand feststellbar ist‘ (§ 115i Abs 4 Satz 3):** Das Modell rechnet eine Pflicht (besteht), wenn eines von beiden erfüllt ist; ist keines erfüllt, sagt der Satz nichts (nicht geregelt), er verbietet die Information nicht.
 * **‚Soweit‘ (§ 115j Abs 2):** Das Modell rechnet die Pflicht, einen gesonderten Akt anzulegen, nur bei zulässiger Verwendung (besteht); ob bei unzulässiger Verwendung ein Akt zu unterbleiben hat, sagt der Text nicht (nicht geregelt, kein Verbot).
@@ -64,18 +68,22 @@ Keine.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Die Rechtmäßigkeit der Anordnung und Bewilligung ist das Ergebnis der Prüfung in `Sicherstellung.pruefeDaten` (§ 115f Abs 2 und 4, § 115g Abs 3); sie wird hier nicht neu gerechnet. Die Datenumfänge sind Kategorien und ein Tagesbereich (`ErmittlungsmassnahmenDefinitionen.Datenumfang`).
 
+## Mutationstest
+
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-05.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 49 Mutanten, 46 gültig, 42 getötet, 4 überlebt, 3 ungültig. Die 4 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig). Satz ohne brechenden Mutanten: `beweismittel_nur_bei_rechtmaessiger_anordnung` (die Definition `beweismittelVerwendbar` lässt keinen gültigen Mutanten zu; die Beispiele und der Allsatz tragen die Werte).
+
 ## Nicht modelliert
 
 Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht abgebildet sind innerhalb der Stellen:
 
 * Inhalt der Suchparameter und der Auswertung selbst; die Bedeutung eines Ergebnisses für das Verfahren (‚von Bedeutung‘) ist eine Eingabe.
-* Die Einzelheiten von § 101 Abs 2 zweiter Satz und § 103 Abs 2 (auf die § 115h Abs 1 Satz 4 verweist), von § 144 und § 157 Abs 2 (auf die § 115i Abs 1 Satz 3, Abs 3 und § 115j verweisen) sowie von § 55 (Antragsrecht auf weitere Suchparameter).
+* Die Einzelheiten von § 101 Abs 2 zweiter Satz und § 103 Abs 2 (auf die § 115h Abs 1 Satz 4 verweist) und von § 144 und § 157 Abs 2 (auf die § 115i Abs 1 Satz 3, Abs 3 und § 115j verweisen): Diese Paragraphen gehören zu späteren Paketen und sind noch nicht modelliert; die Verwendbarkeit als Beweismittel ist deshalb die Eingabe `alsBeweismittelVerwendbar`. Die Brücken zu § 144 und § 157 Abs 2 sind Folgearbeit, sobald deren Module vorliegen. § 55 ist modelliert (`Beweisantraege`) und wird über `antragAufWeitereSuchparameter` und `antragAufWeitereSuchparameterFormgerecht` gerechnet.
 * Die Form der Löschung der Originalsicherung und der Arbeitskopie im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 115h, 115i, 115j StPO: Aufbereitung und Auswertung von Daten nach der Beschlagnahme von Datenträgern und Daten, Aufbereitungsbericht, Löschung, Einsicht, Vernichtung, Verwendung als Beweismittel | `aufbereitung_beispiele`, `datenauswertung_loeschung_beispiele`, `auswertung_beispiele`, `datenauswertung_einsicht_beispiele`, `datenauswertung_vernichtung_beispiele`, `datenauswertung_beweismittel_beispiele`, `beweismittel_nur_bei_rechtmaessiger_anordnung`
+-- Modultabelle: §§ 115h, 115i, 115j StPO | `aufbereitung_beispiele`, `datenauswertung_loeschung_beispiele`, `auswertung_beispiele`, `datenauswertung_einsicht_beispiele`, `datenauswertung_vernichtung_beispiele`, `datenauswertung_beweismittel_beispiele`, `beweismittel_nur_bei_rechtmaessiger_anordnung`, `aufbereitung_mangelfrei_gdw`, `suchparameterantrag_wie_55`, `fehltWenn_eq_nil`
 
 namespace AustrianLawLean.StPO.AufbereitungAuswertungDaten
 
@@ -135,6 +143,18 @@ def aufbereitungsmaengel (a : Aufbereitung) : List Aufbereitungsmangel :=
   fehltWenn a.berichtDokumentiertAblauf .berichtOhneAblauf ++ fehltWenn a.berichtHaeltWiederherstellungFest .berichtOhneWiederherstellung ++
   fehltWenn a.berichtHaeltEinschraenkungskriterienFest .berichtOhneEinschraenkungskriterien
 
+/-- Eine Liste mit einem Eintrag fehlt genau dann, wenn die Bedingung erfüllt ist. -/
+theorem fehltWenn_eq_nil (b : Bool) (m : Aufbereitungsmangel) : fehltWenn b m = [] ↔ b = true := by
+  cases b <;> simp [fehltWenn]
+
+/-- Satz: Die Aufbereitung ist mangelfrei genau dann, wenn alle Anforderungen des Abs 1 Satz 1 bis 3 erfüllt sind, darunter der Umfang der Aufbereitung nach `ErmittlungsmassnahmenDefinitionen.imUmfangDerEntscheidung` (Z 2b). § 115h nennt keine Rechtsfolge eines Mangels; der Satz verbindet die Mängelliste mit den Anforderungen des Textes. -/
+theorem aufbereitung_mangelfrei_gdw (a : Aufbereitung) :
+    aufbereitungsmaengel a = [] ↔
+      (a.originalsicherungHergestellt = true ∧ a.arbeitskopieErstellt = true ∧ a.anhandDerArbeitskopieAufbereitet = true ∧ imUmfangDerEntscheidung a.bewilligung a.aufbereitet = true ∧
+       a.ergebnisInAllgemeinGebraeuchlichemDateiformat = true ∧ a.ergebnisStrukturiert = true ∧ a.ergebnisElektronischWeiterverarbeitbar = true ∧
+       a.berichtErstellt = true ∧ a.berichtDokumentiertAblauf = true ∧ a.berichtHaeltWiederherstellungFest = true ∧ a.berichtHaeltEinschraenkungskriterienFest = true) := by
+  simp [aufbereitungsmaengel, List.append_eq_nil_iff, fehltWenn_eq_nil]
+
 /-- Eine vollständige Aufbereitung als Beispiel: Bewilligung für die Datenkategorien 1 und 2 vom Tag 100 bis 200, aufbereitet die Kategorie 1 vom Tag 120 bis 180. -/
 def beispielAufbereitung : Aufbereitung :=
   ⟨true, true, true, ⟨[1, 2], 100, 200⟩, ⟨[1], 120, 180⟩, true, true, true, true, true, true, true⟩
@@ -180,28 +200,34 @@ def loeschungDurch : Verfahrensende → Option Stelle
   | .anderes => none
 
 /-- § 115h Abs 2 Satz 2 und 3: Das Gericht hat nach rechtskräftigem Abschluss des Verfahrens das Ergebnis zu löschen und die Löschung der Originalsicherung sowie der Arbeitskopie anzuordnen, soweit sie nicht in einem anderen, bereits anhängigen Strafverfahren als Beweismittel Verwendung finden; Gleiches gilt für die Staatsanwaltschaft im Fall der Einstellung. Findet das Ergebnis dort Verwendung, besteht die Pflicht nicht
-    (`ausgeschlossen`); sonst besteht sie (`besteht`); bei anderem Ende sagt der Absatz nichts (`nichtGeregelt`); ist die Verwendung offen, ist es auch das Ergebnis.
+    sagt der Satz nichts (`nichtGeregelt`, ‚soweit‘ ohne ‚nur‘: nicht `ausgeschlossen`); sonst besteht sie (`besteht`); bei anderem Ende sagt der Absatz nichts (`nichtGeregelt`); ist die Verwendung offen, ist es auch das Ergebnis.
     * @key p115h/abs2/satz2
     * @key p115h/abs2/satz3 -/
 def loeschung (e : Verfahrensende) (inAnderemAnhaengigemVerfahrenAlsBeweismittel : Wertung) : Ausgang :=
   match e with
   | .anderes => .nichtGeregelt
-  | _ => vonWertungAusloesend (Wertung.nicht inAnderemAnhaengigemVerfahrenAlsBeweismittel)
+  | _ => vonWertungHinreichend (Wertung.nicht inAnderemAnhaengigemVerfahrenAlsBeweismittel)
 
-/-- Beispiele zu Abs 2: Übermittlung bei Anklage; Löschung nach Rechtskraft durch das Gericht, bei Einstellung durch die Staatsanwaltschaft, außer bei Verwendung in einem anderen anhängigen Verfahren. -/
+/-- Beispiele zu Abs 2: Übermittlung bei Anklage; Löschung nach Rechtskraft durch das Gericht, bei Einstellung durch die Staatsanwaltschaft; bei Verwendung in einem anderen anhängigen Verfahren sagt der Satz nichts. -/
 theorem datenauswertung_loeschung_beispiele :
     ergebnisAnGerichtUebermitteln true = .besteht ∧ ergebnisAnGerichtUebermitteln false = .nichtGeregelt ∧
     loeschungDurch .rechtskraeftigerAbschluss = some .gericht ∧ loeschungDurch .einstellung = some .staatsanwaltschaft ∧ loeschungDurch .anderes = none ∧
-    loeschung .rechtskraeftigerAbschluss .nein = .besteht ∧ loeschung .einstellung .nein = .besteht ∧ loeschung .rechtskraeftigerAbschluss .ja = .ausgeschlossen ∧
+    loeschung .rechtskraeftigerAbschluss .nein = .besteht ∧ loeschung .einstellung .nein = .besteht ∧ loeschung .rechtskraeftigerAbschluss .ja = .nichtGeregelt ∧
     loeschung .einstellung .offen = .offen ∧ loeschung .anderes .nein = .nichtGeregelt := by
   decide
 
 /-! ## § 115i: Auswertung von Daten -/
 
-/-- § 115i Abs 1 Satz 2: Die Suchparameter und die Anzahl der durch sie erzielten Suchtreffer sind im Akt zu dokumentieren: Fehlt eines davon, ist das ein Mangel (Pflicht ohne genannte Rechtsfolge).
+/-- Woran die Dokumentation der Auswertung scheitert. -/
+inductive Dokumentationsmangel where
+  | suchparameterFehlen
+  | trefferzahlFehlt
+  deriving DecidableEq, Repr
+
+/-- § 115i Abs 1 Satz 2: Die Suchparameter und die Anzahl der durch sie erzielten Suchtreffer sind im Akt zu dokumentieren: Fehlt eines davon, ist das ein Mangel (Ordnungsvorschrift ohne genannte Rechtsfolge).
     * @key p115i/abs1/satz2 -/
-def dokumentationMaengel (suchparameterImAkt trefferzahlImAkt : Bool) : List String :=
-  (if suchparameterImAkt then [] else ["Suchparameter"]) ++ (if trefferzahlImAkt then [] else ["Anzahl der Suchtreffer"])
+def dokumentationMaengel (suchparameterImAkt trefferzahlImAkt : Bool) : List Dokumentationsmangel :=
+  (if suchparameterImAkt then [] else [.suchparameterFehlen]) ++ (if trefferzahlImAkt then [] else [.trefferzahlFehlt])
 
 /-- § 115i Abs 1 Satz 1: Das Ergebnis der Datenaufbereitung ist inhaltlich auszuwerten; zu diesem Zweck „können“ Suchparameter festgelegt werden: Befugnis, wenn das Ergebnis der Datenaufbereitung vorliegt (`besteht`); sonst nichts geregelt.
     * @key p115i/abs1/satz1 -/
@@ -220,11 +246,27 @@ inductive Betroffener where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 115i Abs 2 Satz 1: Der Beschuldigte und das Opfer haben das Recht, die Auswertung von Daten anhand weiterer Suchparameter zu beantragen (§ 55): `besteht` für beide; für andere Personen sagt der Satz nichts (`nichtGeregelt`).
+/-- § 115i Abs 2 Satz 1: Der Beschuldigte und das Opfer haben das Recht, die Auswertung von Daten anhand weiterer Suchparameter zu beantragen (§ 55): `besteht` für beide (für den Beschuldigten als das Recht nach § 55 Abs 1 Satz 1, `Beweisantraege.antragsrecht`); für andere Personen sagt der Satz nichts (`nichtGeregelt`).
     * @key p115i/abs2/satz1 -/
 def antragAufWeitereSuchparameter : Betroffener → Ausgang
-  | .beschuldigter | .opfer => .besteht
+  | .beschuldigter => AustrianLawLean.StPO.Beweisantraege.antragsrecht true
+  | .opfer => .besteht
   | _ => .nichtGeregelt
+
+/-- § 115i Abs 2 Satz 1 mit § 55 Abs 1 Satz 2 und 3: Die Form des Antrags auf weitere Suchparameter richtet sich nach § 55 (`Beweisantraege.antragFormgerecht`): Beweisthema, Beweismittel (hier: die Suchparameter), die erforderlichen Informationen und, soweit die Eignung nicht offensichtlich ist, deren Begründung sind notwendig (`ausgeschlossen`, wenn eines fehlt; sonst `nichtGeregelt`).
+    * @key p115i/abs2/satz1 -/
+def antragAufWeitereSuchparameterFormgerecht (a : AustrianLawLean.StPO.Beweisantraege.Beweisantrag) : Ausgang :=
+  AustrianLawLean.StPO.Beweisantraege.antragFormgerecht a
+
+/-- Brücke zu § 55: Das Antragsrecht des Beschuldigten auf weitere Suchparameter ist das des § 55 Abs 1 Satz 1 und die Form richtet sich nach § 55 Abs 1 Satz 2 und 3. -/
+theorem suchparameterantrag_wie_55 (a : AustrianLawLean.StPO.Beweisantraege.Beweisantrag) :
+    antragAufWeitereSuchparameter .beschuldigter = AustrianLawLean.StPO.Beweisantraege.antragsrecht true ∧
+    antragAufWeitereSuchparameterFormgerecht a = AustrianLawLean.StPO.Beweisantraege.antragFormgerecht a ∧
+    antragAufWeitereSuchparameterFormgerecht ⟨true, true, true, true, false⟩ = .nichtGeregelt ∧
+    antragAufWeitereSuchparameterFormgerecht ⟨true, true, true, false, false⟩ = .ausgeschlossen ∧
+    antragAufWeitereSuchparameterFormgerecht ⟨true, true, true, false, true⟩ = .nichtGeregelt ∧
+    antragAufWeitereSuchparameterFormgerecht ⟨false, true, true, true, true⟩ = .ausgeschlossen := by
+  refine ⟨rfl, rfl, ?_, ?_, ?_, ?_⟩ <;> decide
 
 /-- § 115i Abs 2 Satz 2: Wurden die Datenträger und Daten des Beschuldigten oder Opfers beschlagnahmt, ist ihnen zu ermöglichen, das Ergebnis der Datenaufbereitung einzusehen (`besteht`); „anderen Personen steht eine solche Einsichtnahme nicht zu“ (`ausgeschlossen`). Ob ein Beschuldigter oder ein Opfer, dessen Daten nicht beschlagnahmt wurden, eine „andere Person“ ist, sagt der Text nicht (`nichtGeregelt`). Das Einsichtsrecht der von der Auswertung betroffenen Personen nach Abs 4 Satz 2 betrifft das Ergebnis der
     Auswertung, nicht das der Aufbereitung.
@@ -256,7 +298,7 @@ def einsichtInErgebnisDerAuswertung (p : Betroffener) : Ausgang :=
   | .vonDerAuswertungBetroffene => .besteht
   | _ => .nichtGeregelt
 
-/-- § 115i Abs 4 Satz 3: Über das Einsichtsrecht und das Antragsrecht nach Abs 5 hat die Staatsanwaltschaft diese Personen, sofern ihre Identität bekannt oder ohne besonderen Verfahrensaufwand feststellbar ist, zu informieren (`besteht`); ist beides nicht der Fall, sagt der Satz nichts (`nichtGeregelt`; ob ‚sofern‘ die Pflicht ausschließt, ist eine Wortlautfrage).
+/-- § 115i Abs 4 Satz 3: Über das Einsichtsrecht und das Antragsrecht nach Abs 5 hat die Staatsanwaltschaft diese Personen, sofern ihre Identität bekannt oder ohne besonderen Verfahrensaufwand feststellbar ist, zu informieren (`besteht`); ist beides nicht der Fall, sagt der Satz nichts (`nichtGeregelt`; ‚sofern‘ ohne ‚nur‘ ist hinreichend, die Information ist nicht verboten; siehe die Wortlautfragen).
     * @key p115i/abs4/satz3 -/
 def informationspflicht (identitaetBekannt : Bool) (ohneBesonderenAufwandFeststellbar : Wertung) : Ausgang :=
   vonWertungHinreichend (Wertung.oder (Wertung.ofBool identitaetBekannt) ohneBesonderenAufwandFeststellbar)
@@ -274,8 +316,8 @@ def antragAufVernichtung : Betroffener → Ausgang
 
 /-- Beispiele zu § 115i Abs 1 bis 3: Dokumentation; Suchparameter; Ergebnisse zu den Akten; Antrags- und Einsichtsrechte; Beschränkung nach § 51 Abs 2 (nach Beendigung des Ermittlungsverfahrens ausgeschlossen, vorher bei Gefährdung des Zwecks). -/
 theorem auswertung_beispiele :
-    dokumentationMaengel true true = [] ∧ dokumentationMaengel false true = ["Suchparameter"] ∧ dokumentationMaengel true false = ["Anzahl der Suchtreffer"] ∧
-    dokumentationMaengel false false = ["Suchparameter", "Anzahl der Suchtreffer"] ∧
+    dokumentationMaengel true true = [] ∧ dokumentationMaengel false true = [.suchparameterFehlen] ∧ dokumentationMaengel true false = [.trefferzahlFehlt] ∧
+    dokumentationMaengel false false = [.suchparameterFehlen, .trefferzahlFehlt] ∧
     suchparameterFestlegbar true = .besteht ∧ suchparameterFestlegbar false = .nichtGeregelt ∧
     zuAktenZuNehmen .ja .ja = .besteht ∧ zuAktenZuNehmen .ja .nein = .nichtGeregelt ∧ zuAktenZuNehmen .nein .offen = .nichtGeregelt ∧ zuAktenZuNehmen .ja .offen = .offen ∧
     antragAufWeitereSuchparameter .beschuldigter = .besteht ∧ antragAufWeitereSuchparameter .opfer = .besteht ∧ antragAufWeitereSuchparameter .andere = .nichtGeregelt ∧
