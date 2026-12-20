@@ -250,3 +250,7 @@ Prüfungen nach dem Fix:
 * `Geschaeftsfuehrer15.disqualifiziert15` und `Aufsichtsrat29.wahlNichtig30` um die Übergangsregeln des § 127 (Abs 28, 24) ergänzen.
 * `UmgrStG.Gesellschaftsrecht.fristGewahrt`: Rahmen der Verschiebung offen lassen; `beschlussGmbH` ohne abgegebene Stimmen ausschließen.
 * `Anmeldung9.gruendungsprivilegierungEinzutragen11`: § 127 Abs 29 und 30 berücksichtigen.
+
+## Gate (20. Dezember 2026)
+
+Erstes Gate vor dem Fix: alles grün bis auf `stellen` (Text von § 24 FBG fehlte im Zwischenspeicher; nachgeladen). Nach dem Fix bc7c9231 und dem Review-Commit 57e7ecb4 (die Sätze `fusion84_null_und_98` und `mehrheit98_und_umgrstg` an die Berichtigung von `beschlussGmbH` in f6bf60c7 angepasst) volles Gate: alles grün bis auf `stellen`, dessen Fehler aus einem StPO-Modul auf main kam (f95b37f4 behoben); danach `tools/stellen.py` über alle Module 0 Fehler, 0 Warnungen. neg übersprungen. Den Fix hat der Hauptagent an den Kernstellen gegen die Befunde gelesen; kein zweites Review.
