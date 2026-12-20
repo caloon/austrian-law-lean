@@ -1,3 +1,4 @@
+import AustrianLawLean.UStG.Handelsfaelle
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Bleibt ein Erwerb beim erstmaligen Überschreiten um einen Cent von der Erwerbsschwelle gedeckt?
+    **Antwort:** Nein. Im geprüften Fall ist der gesamte auslösende Erwerb außerhalb der Ausnahme. -/
+theorem praxis_Handelsfaelle :
+    AustrianLawLean.UStG.Handelsfaelle.schwelle true false false 0 1000000 100001 = false := by decide +kernel
+
+/-- **Frage:** Genügt beim Systemausfall allein der richtige Stempel des Bewilligungsinhabers?
+    **Antwort:** Nein, die Zustimmung der Zollbehörde ist erforderlich. -/
+theorem praxis_Handelsfaelle_grenze :
+    AustrianLawLean.UStG.Handelsfaelle.formGeprueft (.notfall false true) = false := by decide +kernel
 
 end AustrianLawLean.Fragen

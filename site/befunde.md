@@ -110,6 +110,8 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 
 ## 5. Unternehmen und Steuern
 
+- **Bleibt ein Erwerb beim erstmaligen Überschreiten um einen Cent von der Erwerbsschwelle gedeckt?** Nein. Im geprüften Fall ist der gesamte auslösende Erwerb außerhalb der Ausnahme. (`praxis_Handelsfaelle`)
+- **Genügt beim Systemausfall allein der richtige Stempel des Bewilligungsinhabers?** Nein, die Zustimmung der Zollbehörde ist erforderlich. (`praxis_Handelsfaelle_grenze`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.
