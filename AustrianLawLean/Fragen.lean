@@ -1,3 +1,4 @@
+import AustrianLawLean.BAO.ErhebungUndNachweise
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Ändert die Amtshandlung 2030 das Ende der Einhebungsverjährung?
+    **Antwort:** Bei Fälligkeit 2024 und Festsetzungsende 2031 unterscheiden sich die Lesarten. -/
+theorem steuerfrage_konsens1 :
+    AustrianLawLean.Einhebungsvergleich.konsens 2024 [2030] 2031 = none := by decide +kernel
+
+/-- **Frage:** Wo liegt das Ende im selben Jahresmodell ohne Unterbrechung?
+    **Antwort:** Beide Lesarten ergeben 2031. -/
+theorem steuerfrage_konsens2 :
+    AustrianLawLean.Einhebungsvergleich.konsens 2024 [] 2031 = some 2031 := by decide +kernel
 
 end AustrianLawLean.Fragen
