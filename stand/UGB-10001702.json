@@ -315,6 +315,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/PKG/Information.lean"
       ],
       "notiz": "nur Abs 2 Satz 1 als Parallelnorm zitiert (Beginn der Aufbewahrungsfrist; Issue #326, Analogie)"
@@ -1825,6 +1826,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/UGB/BuchfuehrungInventar.lean"
       ]
     },

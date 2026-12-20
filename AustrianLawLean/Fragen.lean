@@ -1,3 +1,4 @@
+import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?
+    **Antwort:** Nein, die unmittelbare Barzahlung schließt diesen Weg aus. -/
+theorem steuerfrage_onlineKassenausnahme1 :
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true true = false := by decide +kernel
+
+/-- **Frage:** Ist der qualifizierte Onlineumsatz ohne direkte Barzahlung begünstigt?
+    **Antwort:** Ja, hier geht es allein um die Registrierkasse. -/
+theorem steuerfrage_onlineKassenausnahme2 :
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true false = true := by decide +kernel
 
 end AustrianLawLean.Fragen
