@@ -410,3 +410,7 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Geprüft (Methodenschicht):** AP 173 und AP 174 (`reviews/2026-12-10-ap173-ap174.md`), AP 176 mit dem Commit zu KSchG § 3 (Reihenfolge) und dem Abschnitt „Offenes Recht“ in `site/verwandte.md` (`reviews/2026-12-10-ap176.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
+
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] Rechnungsberichtigung, elektronische Belege, Gutschriften und Tickets (`AustrianLawLean/UStG/Belegformen.lean`). Senatex C-518/14 Rn 35–43 betrifft die UID des Leistenden. Im inländischen B2B-Grundfall ist die Empfänger-UID erst über 10.000 Euro brutto Pflicht. Fehlender Name oder fehlende Anschrift bleiben offen. Barlis C-516/14 Rn 43–46 erfordert eine Würdigung weiterer Unterlagen. Verwaltungslesart laut bestehendem Vorsteuermodul. VwGH 28.6.2017, Ro 2015/15/0016 Rn 11–12 erfasst die ergänzte Empfänger-UID bei sonst bestehender Rechnung im laufenden Verfahren. Vergleich mit der Verwaltungslesart, keine Aussage zur unionsrechtlichen Zulässigkeit der Pflicht oder zu fehlendem Namen und Anschrift. Der fehlende Schuldhinweis ist als gesonderter Dreiecksfall ohne rückwirkende Heilung zu behandeln.

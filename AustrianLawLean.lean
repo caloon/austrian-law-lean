@@ -2552,6 +2552,7 @@ import AustrianLawLean.UStG.Anlagegold
 import AustrianLawLean.UStG.Anlagen
 import AustrianLawLean.UStG.Aufzeichnung
 import AustrianLawLean.UStG.Ausfuhr
+import AustrianLawLean.UStG.Belegformen
 import AustrianLawLean.UStG.Bemessungsaenderung
 import AustrianLawLean.UStG.Differenzbesteuerung
 import AustrianLawLean.UStG.Durchschnittssaetze
