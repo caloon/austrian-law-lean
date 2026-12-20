@@ -197,6 +197,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ]
     },
@@ -210,6 +211,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ]
     },
@@ -341,6 +343,123 @@
       "hash_stand": "2026-12-19",
       "dateien": [
         "AustrianLawLean/GmbHG/Teilung79.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR40167757",
+      "hash": "sha256:47e993f63bfa79abed0d67e70e9fcc45c5b1263816071e5251ff72bf5ee0f440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Liquidation89.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "220a",
+      "dokumentnummer": "NOR40109363",
+      "hash": "sha256:d6d6fd6f1d1718201c6f7f73bd62d0eace6f327273f9ded9cfdd20dd5e8289ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "220b",
+      "dokumentnummer": "NOR40109364",
+      "hash": "sha256:56b65394bba53253b843f504d1d4c34a5e6ffd4b0a99201d88d0e0896d4c26bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "220c",
+      "dokumentnummer": "NOR40130154",
+      "hash": "sha256:de58ec5156f62e36c77a185c4e9a177800d9bbb9cdb6f3c993d582e6c039ab4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "221a",
+      "dokumentnummer": "NOR40194646",
+      "hash": "sha256:e8b9738226af1bb89e5ede79c1e352aafe23a7ce705bf364abaec2f4f8d1a0e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR12038728",
+      "hash": "sha256:cc6a3ef32282f4770da04953cf8c9941ba3148bfdb4f855fe2a5f7d663f1cdb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "225a",
+      "dokumentnummer": "NOR12038732",
+      "hash": "sha256:852453a05db82c6a56d741e8a1558e4ed0c4732169e72fe94f89f6531014412a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR40248483",
+      "hash": "sha256:3ec6ef17033b2516dbdabfb5fd6bc1bb39456bbe683747318fdf7c065e1e7734",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "232",
+      "dokumentnummer": "NOR40130158",
+      "hash": "sha256:511321e09916f0bf6148831a1c07e150b668f7e0042720ac97e66fa705e3d7e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean"
       ]
     }
   ],

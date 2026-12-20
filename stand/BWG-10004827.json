@@ -87,6 +87,19 @@
         "AustrianLawLean/FMGwG/Meldung.lean"
       ],
       "notiz": "Auskunftsverlangen der Staatsanwaltschaft, Bankarbeitstag"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40198745",
+      "hash": "sha256:664e1ca186bc314f9407a01a6cf1fa313971989052d38d92b2b2849264776bda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/GmbHG/Verfahren102.lean"
+      ]
     }
   ],
   "judikatur": [
