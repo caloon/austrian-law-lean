@@ -1,3 +1,4 @@
+import AustrianLawLean.UmgrStG.UebertragungUndGruendung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Reicht eine rechtzeitige Meldung ohne geklärte Zurechnung am Ersatzstichtag?
+    **Antwort:** Das Ergebnis bleibt offen. -/
+theorem steuerfrage_zurechnung1 :
+    AustrianLawLean.Zurechnung.zurechnung ⟨2026,1,1⟩ (some ⟨2026,2,1⟩) false false true none = none := by decide +kernel
+
+/-- **Frage:** Was ergibt die bestätigte Ersatzzurechnung bei sonst erfüllten Voraussetzungen?
+    **Antwort:** Für diese Eingaben gilt der Ersatzstichtag. -/
+theorem steuerfrage_zurechnung2 :
+    AustrianLawLean.Zurechnung.zurechnung ⟨2026,1,1⟩ (some ⟨2026,2,1⟩) false false true (some true) = some .ersatzstichtag := by decide +kernel
 
 end AustrianLawLean.Fragen
