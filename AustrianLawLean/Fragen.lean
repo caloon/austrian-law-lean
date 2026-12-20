@@ -1,3 +1,4 @@
+import AustrianLawLean.EStG.KapitalUndKryptomeldung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?
+    **Antwort:** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. -/
+theorem steuerfrage_imZweifel1 :
+    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 3 = some ⟨2,0,45000,⟨2,90000⟩⟩ := by decide +kernel
+
+/-- **Frage:** Wird eine Veräußerung ohne Menge ausgewertet?
+    **Antwort:** Nein, die Eingabe bleibt ohne Ergebnis. -/
+theorem steuerfrage_imZweifel2 :
+    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 0 = none := by decide +kernel
 
 end AustrianLawLean.Fragen
