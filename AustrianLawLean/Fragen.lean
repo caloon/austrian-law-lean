@@ -1,3 +1,4 @@
+import AustrianLawLean.UStG.Meldepflicht
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Reicht bei 55.000 Euro maßgeblichem Vorjahresumsatz eine um einen Cent zu niedrige Vorauszahlung für den Entfall?
+    **Antwort:** Nein. Der geschuldete Betrag muss im geprüften Fall bis zur Fälligkeit vollständig entrichtet sein. -/
+theorem praxis_Meldepflicht :
+    AustrianLawLean.UStG.Meldepflicht.entfall 2026 5500000 0 false (.zahlung 100 (some 99)) = some false := by decide +kernel
+
+/-- **Frage:** Verhindert ein einziges Vorquartal mit 50.000,01 Euro die EU-Betragsbedingung?
+    **Antwort:** Ja, auch bei niedrigem laufendem Umsatz. -/
+theorem praxis_Meldepflicht_grenze :
+    AustrianLawLean.UStG.Meldepflicht.quartalsbedingung 1 [0,5000001,0,0] = some false := by decide +kernel
 
 end AustrianLawLean.Fragen

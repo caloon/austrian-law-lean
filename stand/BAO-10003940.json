@@ -44,6 +44,7 @@
       "dateien": [
         "AustrianLawLean/BAO/Fristen.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean"
       ]
     },
@@ -335,9 +336,10 @@
         "AustrianLawLean/MinStG/Steuersaetze.lean",
         "AustrianLawLean/NEHG/Literpreis.lean",
         "AustrianLawLean/StabAbgG/Abgabe.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/WerbeAbgG/Abgabe.lean"
       ],
-      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent)"
+      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent) Abs 4 zum Tageszinssatz in Zahlungsfolgen."
     },
     {
       "kurz": "BAO",
@@ -534,6 +536,19 @@
         "AustrianLawLean/VerG/Statuten.lean"
       ],
       "notiz": "nur als Gegenüberstellung zu VereinsR 2001 Rz 106, 108 und 115 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40043933",
+      "hash": "sha256:6ae3cfa51e07113c6342155638787b4fae49e23b9e7a757c24b04fe6e3076071",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Meldepflicht.lean"
+      ]
     }
   ],
   "judikatur": [

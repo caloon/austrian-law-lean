@@ -110,6 +110,8 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 
 ## 5. Unternehmen und Steuern
 
+- **Reicht bei 55.000 Euro maßgeblichem Vorjahresumsatz eine um einen Cent zu niedrige Vorauszahlung für den Entfall?** Nein. Der geschuldete Betrag muss im geprüften Fall bis zur Fälligkeit vollständig entrichtet sein. (`praxis_Meldepflicht`)
+- **Verhindert ein einziges Vorquartal mit 50.000,01 Euro die EU-Betragsbedingung?** Ja, auch bei niedrigem laufendem Umsatz. (`praxis_Meldepflicht_grenze`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.

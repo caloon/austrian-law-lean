@@ -2562,6 +2562,7 @@ import AustrianLawLean.UStG.Istbesteuerung
 import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UStG.LandForst
 import AustrianLawLean.UStG.Lieferung
+import AustrianLawLean.UStG.Meldepflicht
 import AustrianLawLean.UStG.OrtSonstigeLeistung
 import AustrianLawLean.UStG.Rechnung
 import AustrianLawLean.UStG.Reisebuero

@@ -410,3 +410,7 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Geprüft (Methodenschicht):** AP 173 und AP 174 (`reviews/2026-12-10-ap173-ap174.md`), AP 176 mit dem Commit zu KSchG § 3 (Reihenfolge) und dem Abschnitt „Offenes Recht“ in `site/verwandte.md` (`reviews/2026-12-10-ap176.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
+
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] UVA-Entfall und Quartals-ZM (`AustrianLawLean/UStG/Meldepflicht.lean`). Bei Zahllast oder Überschuss zieht die Verwaltungslesart die steuerfreien Umsätze anders als die Wortlautlesart der VO nicht ab. Der Entfall der Pflicht ersetzt keine UVA zur Geltendmachung eines Überschusses. Eine gemeldete Zahlung ist noch kein Nachweis der fristgerechten Gutschrift. Die ZM für Dreiecksgeschäfte folgt einer anderen Zeitregel. Art 263 Abs 1a MwStSystRL hat eine eigene Quartalsbedingung. Bei Überschreitung muss die Umstellung ab dem Überschreitungsmonat einschließlich der Vormonate des Quartals getrennt geprüft werden. Keine Fortschreibung in das Meldesystem ab Juli 2030. Ob die Respirofrist für die Befreiung genügt, ist gesondert zu prüfen. Die ZM-Obergrenze ersetzt keine Prüfung des Mindestbetrags.
