@@ -81,7 +81,7 @@ Gelesen und nicht übernommen: RS0133225 (die Garantien der MRK fließen über �
 ## Befunde
 
 * **Einspruchsrecht und Verfahren (`einspruchsrecht_beispiele`, `einspruch_abs2_bis_5_beispiele`):** Die Behauptung genügt für das Recht, nicht aber ohne hoheitliche Befugnisausübung; sechs Wochen ab Kenntnis, Einbringung bei der Staatsanwaltschaft; die Staatsanwaltschaft entspricht dem berechtigten Einspruch oder leitet nach vier Wochen oder auf Verlangen an das Gericht weiter.
-* **Entscheidung (`einspruch_zurueckweisung_beispiele`, `einspruch_entscheidung_beispiele`, `bruecken_einspruch`):** Unzulässige, verspätete und erledigte Einsprüche werden zurückgewiesen, sonst entscheidet das Gericht in der Sache; Beschwerde der Staatsanwaltschaft und des Einspruchswerbers mit aufschiebender Wirkung; nach Stattgabe ist der Rechtszustand herzustellen, die Einstellung ist ausgeschlossen.
+* **Entscheidung (`rechtsverletzungseinspruch_zurueckweisung_beispiele`, `einspruch_entscheidung_beispiele`, `bruecken_einspruch`):** Unzulässige, verspätete und erledigte Einsprüche werden zurückgewiesen, sonst entscheidet das Gericht in der Sache; Beschwerde der Staatsanwaltschaft und des Einspruchswerbers mit aufschiebender Wirkung; nach Stattgabe ist der Rechtszustand herzustellen, die Einstellung ist ausgeschlossen.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Der Kalender ist `Grundlagen.Fristende.argKalender` (siehe `StPO.Fristberechnung84`).
 
@@ -96,7 +96,7 @@ Keine. Alle Stellen sind gerechnet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 106, 107 StPO, OGH RS0129012, RS0133888, RS0132414, RS0128498, RS0125168, RS0133857, RS0135522, RS0130013, RS0129023, RS0132510, RS0124006, RS0125171, RS0124162 | `einspruchsrecht_beispiele`, `einspruch_abs2_bis_5_beispiele`, `einspruch_zurueckweisung_beispiele`, `einspruch_entscheidung_beispiele`, `bruecken_einspruch`
+-- Modultabelle: §§ 106, 107 StPO, OGH RS0129012, RS0133888, RS0132414, RS0128498, RS0125168, RS0133857, RS0135522, RS0130013, RS0129023, RS0132510, RS0124006, RS0125171, RS0124162 | `einspruchsrecht_beispiele`, `einspruch_abs2_bis_5_beispiele`, `rechtsverletzungseinspruch_zurueckweisung_beispiele`, `einspruch_entscheidung_beispiele`, `bruecken_einspruch`
 namespace AustrianLawLean.StPO.EinspruchRechtsverletzung
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
@@ -303,7 +303,7 @@ def gerichtNachAnklage (anklageEingebracht : Bool) (entscheidendes imErmittlungs
   if anklageEingebracht && entscheidendes = imErmittlungsverfahrenZustaendiges then .besteht else .nichtGeregelt
 
 /-- Beispiele zu Abs 1: Unzulässige, verspätete oder vom Staatsanwalt erledigte Einsprüche werden zurückgewiesen, sonst entscheidet das Gericht in der Sache; ein Einspruch auf Feststellung einer kriminalpolizeilichen Art-5-Verletzung kann nicht durch Stattgabe der Staatsanwaltschaft erledigt werden (RS0125168); nach der Anklage entscheidet das im Ermittlungsverfahren zuständige Gericht. -/
-theorem einspruch_zurueckweisung_beispiele :
+theorem rechtsverletzungseinspruch_zurueckweisung_beispiele :
     einspruchZurueckzuweisen .ja .nein .nein false = .besteht ∧ einspruchZurueckzuweisen .nein .ja .nein false = .besteht ∧ einspruchZurueckzuweisen .nein .nein .ja false = .besteht ∧
     einspruchZurueckzuweisen .nein .nein .nein false = .nichtGeregelt ∧ einspruchZurueckzuweisen .nein .nein .ja true = .nichtGeregelt ∧ einspruchZurueckzuweisen .nein .nein .offen false = .offen ∧
     einspruchZurueckzuweisen .nein .nein .offen true = .nichtGeregelt ∧ einspruchZurueckzuweisen .ja .nein .offen false = .besteht ∧
