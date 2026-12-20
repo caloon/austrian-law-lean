@@ -169,3 +169,7 @@ Als offene Annahmen festgehalten (keine Änderung am Code):
 * Befund 5: Art 55 (2001): Der Vorbehalt „soweit im Folgenden nichts anderes bestimmt ist“ ist nur durch Z 4 gedeckt; Z 2, 3 und 5 sind im Zwischenspeicher nur Bruchstücke.
 
 Die Datumsrechnung vor 2000 (`Grundlagen.Datum.toTag` zählt erst ab 2000) rechnet in keinem Modul still falsch (Review); die allgemeine Frage steht in Issue #718.
+
+## Gate (20. Dezember 2026)
+
+Erstes Gate: alles grün bis auf `stellen` (Texte von NOR12160175, NOR12160299, NOR40130184, NOR40248467 fehlten im Zwischenspeicher; nachgeladen, danach 94/94, 123/123, 0/0). Nach dem Review-Commit bc187a3e volles Gate: alle Spalten grün, neg übersprungen.
