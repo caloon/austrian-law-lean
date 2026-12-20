@@ -3,7 +3,7 @@ import AustrianLawLean.EO.Mitwirkung27a
 /-!
 # Vollzugsort, Auskunft, Bericht, Durchsuchung, Öffnen von Türen und Umfang der Exekution (§§ 25b, 25c, 25d, 26, 26a, 27 EO)
 
-Das Modul erfasst den Ort des Vollzugs und das Aufsuchen anderer Orte (§ 25b Abs 1 und 2), die Auskunft aus der Zulassungsevidenz (§ 25b Abs 2a), das Überschreiten der Gebietsgrenzen und das Ersuchen eines anderen Vollstreckungsorgans (§ 25b Abs 3), die Aufforderung, sich zu melden (§ 25c), den Bericht mit der Frist von vier Monaten (§ 25d), die Durchsuchung, das Öffnen, die Zeugen und die Hilfe bei Widerstand (§ 26), das Öffnen von Haus- und Wohnungstüren mit Kostenvorschuss, Arbeitskräften und Kostenteilung (§ 26a) und den Umfang der Exekution (§ 27). Die Sperrzeit des § 26a Abs 1 Z 1 kommt aus `Mitwirkung27a` (`Mitwirkung27a.sperrzeit30`), die Fristen rechnen über `Grundlagen.Fristende` (`Grundlagen.Fristende.argKalender`) und `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`.
+Das Modul erfasst den Ort des Vollzugs und das Aufsuchen anderer Orte (§ 25b Abs 1 und 2), die Auskunft aus der Zulassungsevidenz (§ 25b Abs 2a), das Überschreiten der Gebietsgrenzen und das Ersuchen eines anderen Vollstreckungsorgans (§ 25b Abs 3), die Aufforderung, sich zu melden (§ 25c), den Bericht mit der Frist von vier Monaten (§ 25d), die Durchsuchung, das Öffnen, die Zeugen und die Hilfe bei Widerstand (§ 26), das Öffnen von Haus- und Wohnungstüren mit Kostenvorschuss, Arbeitskräften und Kostenteilung (§ 26a) und den Umfang der Exekution (§ 27). Die Sperrzeit des § 26a Abs 1 Z 1 kommt aus `Mitwirkung27a` (`Mitwirkung27a.sperrzeit30`), die Fristen rechnen über `Grundlagen.Fristende` (`Grundlagen.Fristende.argKalender`) im offenen Rahmen `Bewilligung7.rahmen7` (derselbe wie `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`, `Mitwirkung27a.rahmen7_wie_tagesfrist27a`). Das Überschreiten der Gebietsgrenzen (§ 25b Abs 3) ist an § 24 angeschlossen: wer als Vollstreckungsorgan einschreitet (`Vollstreckungsorgan24.vollstreckungsorgan24`, über `Mitwirkung27a.alsOrgan27a`) und ob es Gebiete gibt (`Vollstreckungsorgan24.aufteilung24`). Sichten über `Zustaendigkeit5b.Sicht5b` und `Zustaendigkeit5b.beide5b`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 25b (`NOR40233539`), § 25c (`NOR40041554`), § 25d (`NOR40233540`), § 26 (`NOR40233541`), § 26a (`NOR40096247`), § 27 (`NOR40233542`).
 
@@ -100,6 +100,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 25b (1 Tr
 * **Verschiebung der vier Monate (§ 25d):** Ob die Frist des Organs an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO über § 78 Abs 1 EO endet, sagt der Text nicht; beide Enden (`berichtsfristEnde25d`, `berichtsfrist25d_feiertag`). Ebenso die Frist für den Kostenvorschuss (§ 26a Abs 2 Satz 2), deren Länge das Gesetz nicht nennt (Eingabe).
 * **Mehr als zwei Zeugen (§ 26 Abs 1 Satz 3):** ob ‚zwei‘ auch mehr zulässt, ist offen (`zeugenGenuegen26`).
 * **Schlosstausch bei Zimmertüren und Behältnissen (§ 26 Abs 1 Satz 2):** Die Bedingung des jederzeit behebbaren Schlüssels nennt der Text nur für Haus- und Wohnungstüren; das Modell nimmt den Schlosstausch sonst als Art des Öffnens an (`oeffnen26`).
+* **Versperrt (§ 26a Abs 1):** ‚Verschlossene‘ (Satz 1) und ‚versperrt sind‘ (Z 3) sind gleich gelesen; ist die Tür jetzt nicht versperrt, gibt § 26a in keiner Ziffer etwas (‚nicht geregelt‘, `oeffnung26a_nur_versperrt`).
+* **Anfrage am Tag des Versuchs (§ 25b Abs 2a Satz 2):** ‚vor dem … Vollzugsversuch‘ verlangt eine Reihenfolge; am selben Tag kennt das Modell die Uhrzeit nicht (`anfrageVorVersuch25b`: `offen`).
 * **Rundung (§ 26a Abs 3):** Das Verhältnis der Forderungen ergibt nicht immer ganze Cent; weniger als ein Cent daneben ist `offen` (`kostenanteil26a`).
 
 ## Befunde
@@ -110,6 +112,8 @@ Das Modul `Vollzugsort25b` bildet §§ 25b bis 27 in Definitionen und Sätzen ab
 * **§ 26a Abs 1 Z 1 am 8. Dezember (`oeffnung26a_feiertag`):** Ein versperrter Versuch am Feiertag öffnet die Tür, einer am Montag, 7. 12., 10:00 Uhr nicht (`offen` zwischen den Lesarten), einer um 23:00 Uhr schon.
 * **Lesarten (`oeffnung26a_lesarten`):** Für alle Lagen ist die Öffnung nach der einen Lesart genau dann zulässig, wenn nach der anderen.
 * **Arbeitskräfte (`arbeitskraefte26a_grenze`):** Aufforderung am 24. 11. 2026 mit 14 Tagen: Bekanntgabe am 8. 12. `besteht`, am 9. 12. `offen`, am 10. 12. ‚nicht geregelt‘.
+* **Zuständigkeit (`ausserhalbDurch25b_nach24`, `ausserhalbDurch25b_beispiele`):** Für alle Eingaben besteht die Befugnis des § 25b Abs 3 nur für eine Person, die nach § 24 Abs 1 als Vollstreckungsorgan einschreitet, und nur außerhalb ihres Gebiets oder Sprengels; bei weniger als zwei Gerichtsvollziehern gibt es keine Gebiete nach § 24 Abs 2.
+* **Nur verschlossene Türen (`oeffnung26a_nur_versperrt`):** Für alle Lagen mit nicht versperrter Tür gibt § 26a weder Befugnis noch Ausschluss.
 * **Kosten (`kosten26a_beispiele`, `kosten26a_einziger`):** Verhältnis der Forderungen auf den Cent; ein einziger Gläubiger trägt für alle Beträge genau alles.
 * **Umfang (`weiterePfaendung27_grenze`, `weiterePfaendung27_kosten_mono`):** Grenze auf den Cent; für alle Beträge erweitern künftige Kosten den zulässigen Umfang.
 
@@ -118,11 +122,13 @@ Das Modul `Vollzugsort25b` bildet §§ 25b bis 27 in Definitionen und Sätzen ab
 * Kodierung: Pflicht oder Befugnis = `besteht`; ausdrücklich ausgeschlossen (‚nur dann‘, ‚nicht im weiteren Umfange‘, ‚nur abzuweisen‘) = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. ‚kann … wenn‘ (§ 25c, § 26a Abs 2 Satz 2) ist eine Befugnis, keine notwendige Bedingung; ‚soweit‘ (§ 26 Abs 1 Satz 1) ebenso.
 * Tage als `KalenderTag`; die Fristen beginnen am Tag des Ereignisses (er zählt nicht mit); vier Monate über `Datum.plusMonate`. Unmögliche Eingaben (Bericht vor Erhalt, ‚früherer‘ Versuch danach, Forderung null) geben `none`.
 * Beträge in Cent (`Nat`).
-* Wer Vollstreckungsorgan ist und wofür es zuständig ist (§§ 24, 25 EO, Module des anderen Teils von Paket 2), ist keine Eingabe; das Modul nimmt an, dass das handelnde Organ zuständig ist. Gerichte in § 25b Abs 3 Satz 3 sind Nummern.
+* Für § 25b Abs 3 rechnet `ausserhalbDurch25b`, wer nach § 24 Abs 1 als Vollstreckungsorgan einschreitet und ob es nach § 24 Abs 2 Gebiete gibt; ohne Aufteilung nach Gebieten ist das Gebiet der Sprengel. Die übrigen Funktionen nehmen an, dass die handelnde Person ein zuständiges Vollstreckungsorgan ist. Gerichte in § 25b Abs 3 Satz 3 sind Nummern.
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 1`): 107 Mutanten, 89 gültig, 80 getötet, 9 überlebt, 18 ungültig. Alle neun Überlebenden sind gleichwertig: Tausch der Argumente von `Wertung.und` und `Wertung.oder` (Kleene, vertauschbar) in `aufsuchen25b`, `aufforderung25c`, `befugnis26`, `oeffnen26`, `vorgesetzter26` und zweimal in `grund26a`; der Karfreitag-Schalter in `berichtsfristEnde25d` (bei `Regel.zpo126` ohne Wirkung); Tausch von Tag und Tageszahl in `arbeitskraefte26a` (`tagesfristEndeOffen` addiert beide). Ohne gültigen Mutanten des Werkzeugs: `weisungsantrag25b`, `berichtAn25d`, `oeffnungNach26a`, `vorschuss26a`, `oeffnender26`, `notwendigNach74_26a`, `umfang27`, `abweisung27`; je ein Handmutant (ein Ausgang vertauscht, bei `umfang27` `folgeWenn` statt `ausschlussWenn`) bricht den Bau, alle acht.
+Erster Lauf (`tools/mutiere.py`, `-j 1`, vor dem Review): 107 Mutanten, 89 gültig, 80 getötet, 9 überlebt, 18 ungültig, alle neun gleichwertig (Tausch vertauschbarer Argumente von `Wertung.und` und `Wertung.oder`; zwei davon betrafen Schalter der damals eigenen Fristrahmen, die es nicht mehr gibt). Handmutanten für `berichtAn25d`, `vorschuss26a`, `oeffnender26`, `notwendigNach74_26a`, `umfang27`, `abweisung27`: alle brechen den Bau.
+
+Nachlauf nach dem Review (nur `anfrageVorVersuch25b`, `weisungsantrag25b`, `ausserhalbDurch25b`, `berichtsfristEnde25d`, `arbeitskraefte26a`, `grund26a`, `oeffnungNach26a`, `oeffnungTuer26a`): 35 Mutanten, 23 gültig, 21 getötet, 2 überlebt, 12 ungültig. Beide Überlebenden sind gleichwertig: Tausch der Argumente von `Wertung.oder` in `grund26a` (zweimal). Ohne gültigen Mutanten des Werkzeugs: `weisungsantrag25b`, `oeffnungNach26a`; sechs Handmutanten (Kopien unter dem Scratch-Verzeichnis, nicht im Repo: beide Sichten des Weisungsantrags vertauscht, unversperrte Tür `besteht`, Prüfung der versperrten Tür entfernt, ohne Grund abschließend ‚nicht geregelt‘, offener Grund `besteht`) brechen alle den Bau.
 
 ## Nicht modelliert
 
@@ -131,7 +137,7 @@ Alle Stellen der §§ 25b bis 27 sind zugeordnet. Ferner nicht abgebildet: die D
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25b, 25c, 25d, 26, 26a, 27 EO, OGH RS0000672, RS0000572, RS0000681, RS0000551, LG für ZRS Graz RGZ0000081, LG Wiener Neustadt RWN0000024 | `berichtsfrist25d_feiertag`, `oeffnung26a_feiertag`, `oeffnung26a_lesarten`, `arbeitskraefte26a_grenze`, `kosten26a_einziger`, `weiterePfaendung27_kosten_mono`
+-- Modultabelle: §§ 25b, 25c, 25d, 26, 26a, 27 EO, OGH RS0000672, RS0000572, RS0000681, RS0000551, LG für ZRS Graz RGZ0000081, LG Wiener Neustadt RWN0000024 | `berichtsfrist25d_feiertag`, `oeffnung26a_feiertag`, `oeffnung26a_lesarten`, `oeffnung26a_nur_versperrt`, `arbeitskraefte26a_grenze`, `kosten26a_einziger`, `weiterePfaendung27_kosten_mono`, `ausserhalbDurch25b_nach24`
 
 namespace AustrianLawLean.EO.Vollzugsort25b
 
@@ -142,7 +148,9 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel argKalender 
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn folgeWenn notwendigeBedingung)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.EO.Mitwirkung27a (beide27a zuvor27a Zeitpunkt30 frueher30 sperrzeit30)
+open AustrianLawLean.EO.Mitwirkung27a (zuvor27a Zeitpunkt30 frueher30 sperrzeit30 alsOrgan27a)
+open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
+open AustrianLawLean.EO.Vollstreckungsorgan24 (Bediensteter24 vollstreckungsorgan24 aufteilung24)
 
 /-! ## Vollzugsort (§ 25b) -/
 
@@ -183,14 +191,19 @@ def auskunft25b (anfrage : Bool) (s : Stelle25b) : Ausgang :=
   | true, .versichererEvidenz => .besteht
   | _, _ => .nichtGeregelt
 
-/-- **§ 25b Abs 2a Satz 2:** Bei einer Exekution auf bewegliche Sachen hat das Vollstreckungsorgan die Anfrage ‚vor dem auf einen Vollzugsauftrag folgenden Vollzugsversuch von Amts wegen durchzuführen‘. Ergebnis: ist die Pflicht erfüllt? Ohne Exekution auf bewegliche Sachen ‚nicht geregelt‘; sonst die Wertung, ob die Anfrage vor dem Tag des Versuchs lag (`zuvor27a`; derselbe Tag `offen`, keine Anfrage `nein`). Eine Folge der Verletzung nennt Satz 2 nicht (Ordnungsvorschrift).
+/-- **§ 25b Abs 2a Satz 2:** Bei einer Exekution auf bewegliche Sachen hat das Vollstreckungsorgan die Anfrage ‚vor dem auf einen Vollzugsauftrag folgenden Vollzugsversuch von Amts wegen durchzuführen‘. Ergebnis: Ist die Pflicht vor dem Versuch am Tag `versuch` erfüllt? Lag die Anfrage vor dem Tag des Versuchs (`zuvor27a`), `besteht`; keine oder eine spätere Anfrage `ausgeschlossen` (‚vor‘); am selben Tag `offen` (die Reihenfolge innerhalb des Tages ist keine Eingabe). Ohne Exekution auf bewegliche Sachen sagt Satz 2 nichts (‚nicht geregelt‘); unmögliche Eingaben gibt es nicht. Eine Folge der Verletzung nennt Satz 2 nicht (Ordnungsvorschrift).
     * @key p25b/abs2a/satz2 -/
-def anfrageVorVersuch25b (beweglicheSachen : Bool) (anfrage : Option KalenderTag) (versuch : KalenderTag) : Option Wertung :=
-  if beweglicheSachen then some (zuvor27a anfrage versuch) else none
+def anfrageVorVersuch25b (beweglicheSachen : Bool) (anfrage : Option KalenderTag) (versuch : KalenderTag) : Ausgang :=
+  if beweglicheSachen then
+    match zuvor27a anfrage versuch with
+    | .ja => .besteht
+    | .nein => .ausgeschlossen
+    | .offen => .offen
+  else .nichtGeregelt
 
 /-- **LG für ZRS Graz RGZ0000081 (zu § 25b Abs 2a idF EO-Nov 2008, je Sicht):** Hat eine Partei das Recht, eine Weisung zu beantragen, dass Einsicht in die zentrale Zulassungsevidenz genommen wird? Der **Wortlaut** sagt dazu nichts (‚nicht geregelt‘); nach der **Rechtsprechung** (Gericht zweiter Instanz, frühere Fassung) hat sie dieses Recht nicht (`ausgeschlossen`).
     * @key p25b/abs2a/satz2 -/
-def weisungsantrag25b (s : Mitwirkung27a.Sicht27a) : Ausgang :=
+def weisungsantrag25b (s : Sicht5b) : Ausgang :=
   match s with
   | .wortlaut => .nichtGeregelt
   | .rechtsprechung => .ausgeschlossen
@@ -211,6 +224,14 @@ def ausserhalb25b (vollzugsortImEigenenGebiet : Bool) (v : Vorgehen25b) : Ausgan
   else match v with
     | .selbst => .besteht
     | .ersuchen => .besteht
+
+/-- **§ 25b Abs 3 Satz 1 und 2 mit § 24 (Zuständigkeit):** Darf die Person `b` so vorgehen? Die Befugnis des Abs 3 hat nur ein Vollstreckungsorgan (§ 24 Abs 1, über `Mitwirkung27a.alsOrgan27a`). Ein eigenes Gebiet hat es, wenn die Geschäfte nach § 24 Abs 2 nach Gebieten aufzuteilen sind (`Vollstreckungsorgan24.aufteilung24`, mindestens zwei Gerichtsvollzieher am Gericht, Zahl `gerichtsvollzieherAmGericht`); sonst zählt nur die Grenze des Sprengels (Annahme: ohne Aufteilung ist das Gebiet der Sprengel). Liegt der Vollzugsort innerhalb, wie `ausserhalb25b` ‚nicht geregelt‘.
+    * @key p25b/abs3/satz1
+    * @key p25b/abs3/satz2 -/
+def ausserhalbDurch25b (b : Bediensteter24) (besondererFall geeignet : Wertung) (gerichtsvollzieherAmGericht : Nat)
+    (imEigenenGebiet imSprengel : Bool) (v : Vorgehen25b) : Ausgang :=
+  let innerhalb := if aufteilung24 gerichtsvollzieherAmGericht = .besteht then imEigenenGebiet && imSprengel else imSprengel
+  alsOrgan27a b besondererFall geeignet (ausserhalb25b innerhalb v)
 
 /-- **§ 25b Abs 3 Satz 3:** ‚Das ersuchte Vollstreckungsorgan wird dabei im Auftrag des Gerichts, das den Vollzug angeordnet hat, tätig.‘ Wird das ersuchte Organ im Auftrag des Gerichts `g` tätig? Für das anordnende Gericht `besteht`; für ein anderes, auch das Gericht des ersuchten Organs, sagt Satz 3 nichts (‚nicht geregelt‘). Gilt nur beim Ersuchen.
     * @key p25b/abs3/satz3 -/
@@ -251,11 +272,10 @@ def berichtAn25d (i : Inhalt25d) (e : Empfaenger25d) : Ausgang :=
   | _, .verpflichteter => .nichtGeregelt
   | _, _ => .besteht
 
-/-- **§ 25d (Frist):** ‚spätestens vier Monate nach Erhalt des Vollzugsauftrags‘ (`Datum.plusMonate`, Klemmregel am Monatsende). Ob ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag verschoben wird (§ 126 Abs 2 ZPO über § 78 Abs 1 EO, Höchstfrist des Organs), sagt der Text nicht: zwischen keiner Verschiebung und `Regel.zpo126`.
+/-- **§ 25d (Frist):** ‚spätestens vier Monate nach Erhalt des Vollzugsauftrags‘ (`Datum.plusMonate`, Klemmregel am Monatsende). Ob ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag verschoben wird (§ 126 Abs 2 ZPO über § 78 Abs 1 EO, Höchstfrist des Organs), sagt der Text nicht: der offene Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und `Regel.zpo126`.
     * @key p25d/t1 -/
 def berichtsfristEnde25d (k : Fristkalender) (erhalt : KalenderTag) : Ende :=
-  let t := (Datum.plusMonate erhalt.val 4).toTag
-  Ende.aus t (Regel.zpo126.verschiebe k false t)
+  Bewilligung7.rahmen7 .keine .zpo126 k (Datum.plusMonate erhalt.val 4).toTag
 
 /-- **§ 25d (rechtzeitig):** Ist der Bericht über den Stand am Tag `bericht` rechtzeitig? Die Wertung aus `berichtsfristEnde25d`. Bericht vor dem Erhalt des Auftrags: `none`.
     * @key p25d/t1 -/
@@ -379,7 +399,7 @@ structure Lage26a where
   ueberVierMonateVersperrt : Wertung
   /-- Z 3: Der jetzige Versuch ist zur dem Verpflichteten bekannt gegebenen Vollzugszeit. -/
   bekanntGegebeneVollzugszeit : Bool
-  /-- Die Tür ist jetzt versperrt. -/
+  /-- Die Tür ist jetzt versperrt (Satz 1 ‚Verschlossene‘, Z 3 ‚versperrt sind‘). -/
   jetztVersperrt : Bool
   /-- Z 4: Die am Vollzugsort anwesende Person öffnet nicht. -/
   anwesendePersonOeffnetNicht : Bool
@@ -387,13 +407,13 @@ structure Lage26a where
   glaeubigerVerzichtet : Bool
   deriving DecidableEq
 
-/-- **§ 26a Abs 1 Z 1 bis 4:** Liegt ein Grund vor? Z 1: ein früherer Versuch mit versperrter Tür ‚bei Unternehmen zur Geschäftszeit, sonst an Samstagen, Sonntagen und gesetzlichen Feiertagen sowie von 22 bis 6 Uhr‘ (`Mitwirkung27a.sperrzeit30`); Z 2: Wertung; Z 3: jetzt versperrt zur bekannt gegebenen Vollzugszeit; Z 4: die anwesende Person öffnet nicht und der Gläubiger hat nicht verzichtet. Die Ziffern sind mit ‚oder‘ verbunden (`Wertung.oder`). Ein ‚früherer‘ Versuch, der nicht vor dem jetzigen liegt: `none`.
+/-- **§ 26a Abs 1 Z 1 bis 4:** Liegt ein Grund vor? Z 1: ein früherer Versuch mit versperrter Tür ‚bei Unternehmen zur Geschäftszeit, sonst an Samstagen, Sonntagen und gesetzlichen Feiertagen sowie von 22 bis 6 Uhr‘ (`Mitwirkung27a.sperrzeit30`); Z 2: Wertung; Z 3: der jetzige Versuch ist zur bekannt gegebenen Vollzugszeit; Z 4: die anwesende Person öffnet nicht und der Gläubiger hat nicht verzichtet. Die Ziffern sind mit ‚oder‘ verbunden (`Wertung.oder`). Dass die Tür jetzt versperrt ist (Z 3 ‚versperrt sind‘), verlangt Satz 1 (‚Verschlossene … Türen‘) für alle Ziffern; das prüft `oeffnungNach26a`, nicht diese Funktion. Ein ‚früherer‘ Versuch, der nicht vor dem jetzigen liegt: `none`.
     * @key p26a/abs1/z1
     * @key p26a/abs1/z2
     * @key p26a/abs1/z3
     * @key p26a/abs1/z4 -/
 def grund26a (k : Fristkalender) (l : Lage26a) : Option Wertung :=
-  let z3 := Wertung.ofBool (l.bekanntGegebeneVollzugszeit && l.jetztVersperrt)
+  let z3 := Wertung.ofBool l.bekanntGegebeneVollzugszeit
   let z4 := Wertung.ofBool (l.anwesendePersonOeffnetNicht && !l.glaeubigerVerzichtet)
   let rest := Wertung.oder l.ueberVierMonateVersperrt (Wertung.oder z3 z4)
   match l.fruehererVersuchVersperrt with
@@ -411,19 +431,22 @@ inductive Lesart26a where
   | nebenParagraph26
   deriving DecidableEq, Repr
 
-/-- **§ 26a Abs 1 Satz 1 (eine Lesart):** Verschlossene Haus- und Wohnungstüren ‚dürfen geöffnet werden, wenn‘ ein Grund der Z 1 bis 4 vorliegt (`besteht`). Ohne Grund: nach der Lesart ‚abschließend‘ `ausgeschlossen`, nach der Lesart ‚neben § 26‘ ‚nicht geregelt‘ (§ 26 Abs 1 Satz 2, `oeffnen26`); offener Grund: `offen` bzw. bei ‚neben § 26‘ ‚nicht geregelt‘ oder `besteht`, also `offen`. `none` wie `grund26a`.
+/-- **§ 26a Abs 1 Satz 1 (eine Lesart):** ‚Verschlossene Haus- und Wohnungstüren dürfen geöffnet werden, wenn‘ ein Grund der Z 1 bis 4 vorliegt (`besteht`). Ist die Tür jetzt nicht versperrt, betrifft Satz 1 sie nicht (‚nicht geregelt‘, für alle Ziffern). Ohne Grund: nach der Lesart ‚abschließend‘ `ausgeschlossen`, nach der Lesart ‚neben § 26‘ ‚nicht geregelt‘ (§ 26 Abs 1 Satz 2, `oeffnen26`); offener Grund: `offen` bzw. bei ‚neben § 26‘ ‚nicht geregelt‘ oder `besteht`, also `offen`. `none` wie `grund26a`.
     * @key p26a/abs1/satz1 -/
 def oeffnungNach26a (les : Lesart26a) (k : Fristkalender) (l : Lage26a) : Option Ausgang :=
-  (grund26a k l).map fun g => match g, les with
-    | .ja, _ => .besteht
-    | .nein, .abschliessend => .ausgeschlossen
-    | .nein, .nebenParagraph26 => .nichtGeregelt
-    | .offen, _ => .offen
+  (grund26a k l).map fun g =>
+    if l.jetztVersperrt then
+      match g, les with
+      | .ja, _ => .besteht
+      | .nein, .abschliessend => .ausgeschlossen
+      | .nein, .nebenParagraph26 => .nichtGeregelt
+      | .offen, _ => .offen
+    else .nichtGeregelt
 
 /-- **§ 26a Abs 1 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p26a/abs1/satz1 -/
 def oeffnungTuer26a (k : Fristkalender) (l : Lage26a) : Option Ausgang :=
-  (oeffnungNach26a .abschliessend k l).bind fun a => (oeffnungNach26a .nebenParagraph26 k l).map (beide27a a)
+  (oeffnungNach26a .abschliessend k l).bind fun a => (oeffnungNach26a .nebenParagraph26 k l).map (beide5b a)
 
 /-- **§ 26a Abs 2 Satz 1:** ‚Das Vollstreckungsorgan hat den betreibenden Gläubiger zum Erlag eines Kostenvorschusses aufzufordern‘: Pflicht, wenn die Öffnung zulässig ist (`oeffnungTuer26a` `besteht`), `offen` bei offener Öffnung, sonst ‚nicht geregelt‘.
     * @key p26a/abs2/satz1 -/
@@ -433,11 +456,11 @@ def vorschuss26a (oeffnung : Ausgang) : Ausgang :=
   | .offen => .offen
   | _ => .nichtGeregelt
 
-/-- **§ 26a Abs 2 Satz 2:** Der Gläubiger ‚kann auch die zur Öffnung erforderlichen Arbeitskräfte bereitstellen, wenn er dies während der zum Erlag des Kostenvorschusses offen stehenden Frist bekannt gibt‘. Die Frist setzt das Vollstreckungsorgan in Tagen ab der Aufforderung (Eingabe); Ende über `ZPO.Bevollmaechtigte34.tagesfristEndeOffen` (Verschiebung nach § 126 Abs 2 ZPO offen). Bekanntgabe in der Frist `besteht`, danach ‚nicht geregelt‘ (‚kann … wenn‘), im offenen Rahmen `offen`. Frist von null Tagen oder Bekanntgabe vor der Aufforderung: `none`.
+/-- **§ 26a Abs 2 Satz 2:** Der Gläubiger ‚kann auch die zur Öffnung erforderlichen Arbeitskräfte bereitstellen, wenn er dies während der zum Erlag des Kostenvorschusses offen stehenden Frist bekannt gibt‘. Die Frist setzt das Vollstreckungsorgan in Tagen ab der Aufforderung (Eingabe); Ende im offenen Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und `Regel.zpo126` (Verschiebung nach § 126 Abs 2 ZPO offen; gleich `ZPO.Bevollmaechtigte34.tagesfristEndeOffen`, `Mitwirkung27a.rahmen7_wie_tagesfrist27a`). Bekanntgabe in der Frist `besteht`, danach ‚nicht geregelt‘ (‚kann … wenn‘), im offenen Rahmen `offen`. Frist von null Tagen oder Bekanntgabe vor der Aufforderung: `none`.
     * @key p26a/abs2/satz2 -/
 def arbeitskraefte26a (k : Fristkalender) (aufforderung : KalenderTag) (fristTage : Nat) (bekanntgabe : KalenderTag) : Option Ausgang :=
   if fristTage = 0 ∨ Datum.lt bekanntgabe.val aufforderung.val then none
-  else some (folgeWenn ((ZPO.Bevollmaechtigte34.tagesfristEndeOffen k aufforderung.val.toTag fristTage).rechtzeitig bekanntgabe.val.toTag))
+  else some (folgeWenn ((Bewilligung7.rahmen7 .keine .zpo126 k (aufforderung.val.toTag + fristTage)).rechtzeitig bekanntgabe.val.toTag))
 
 /-- **§ 26 Abs 1 Satz 2, § 26a Abs 2 Satz 2 und OGH RS0000672:** Wer darf die Öffnung ausführen lassen? Die Bestellung eines Schlossers ‚kommt nicht dem betreibenden Gläubiger, sondern dem Gerichtsvollzieher zu‘ (RS0000672, Amtsgeschäft): Bestellung durch das Vollstreckungsorgan `besteht`, durch den Gläubiger `ausgeschlossen`. Arbeitskräfte des Gläubigers nach § 26a Abs 2 Satz 2 wie `arbeitskraefte26a` (als Eingabe `bereitstellung`).
     * @key p26/abs1/satz2
@@ -512,14 +535,15 @@ theorem aufsuchen25b_beispiele :
     aufsuchen25b .anderer .nein .nein .nein = .nichtGeregelt ∧ aufsuchen25b .anderer .nein .offen .nein = .offen := by
   decide
 
-/-- **§ 25b Abs 2a und RGZ0000081:** Auskunft beider Stellen auf Anfrage; Anfrage am Vortag des Versuchs erfüllt die Pflicht, am selben Tag `offen`, keine `nein`; ohne bewegliche Sachen `none`. Weisungsantrag: Wortlaut ‚nicht geregelt‘, Rechtsprechung `ausgeschlossen`. -/
+/-- **§ 25b Abs 2a und RGZ0000081:** Auskunft beider Stellen auf Anfrage; Anfrage am Vortag des Versuchs erfüllt die Pflicht (`besteht`), am selben Tag `offen`, keine oder eine spätere `ausgeschlossen`; ohne bewegliche Sachen ‚nicht geregelt‘, auch mit Anfrage. Weisungsantrag: Wortlaut ‚nicht geregelt‘, Rechtsprechung `ausgeschlossen`. -/
 theorem abs2a25b_beispiele :
     auskunft25b true .innenministerZulassungsevidenz = .besteht ∧ auskunft25b true .versichererEvidenz = .besteht ∧
     auskunft25b true .andere = .nichtGeregelt ∧ auskunft25b false .versichererEvidenz = .nichtGeregelt ∧
-    anfrageVorVersuch25b true (some (kt 2026 12 7)) (kt 2026 12 8) = some .ja ∧
-    anfrageVorVersuch25b true (some (kt 2026 12 8)) (kt 2026 12 8) = some .offen ∧
-    anfrageVorVersuch25b true (some (kt 2026 12 9)) (kt 2026 12 8) = some .nein ∧
-    anfrageVorVersuch25b true none (kt 2026 12 8) = some .nein ∧ anfrageVorVersuch25b false none (kt 2026 12 8) = none ∧
+    anfrageVorVersuch25b true (some (kt 2026 12 7)) (kt 2026 12 8) = .besteht ∧
+    anfrageVorVersuch25b true (some (kt 2026 12 8)) (kt 2026 12 8) = .offen ∧
+    anfrageVorVersuch25b true (some (kt 2026 12 9)) (kt 2026 12 8) = .ausgeschlossen ∧
+    anfrageVorVersuch25b true none (kt 2026 12 8) = .ausgeschlossen ∧ anfrageVorVersuch25b false none (kt 2026 12 8) = .nichtGeregelt ∧
+    anfrageVorVersuch25b false (some (kt 2026 12 7)) (kt 2026 12 8) = .nichtGeregelt ∧
     weisungsantrag25b .wortlaut = .nichtGeregelt ∧ weisungsantrag25b .rechtsprechung = .ausgeschlossen := by
   decide
 
@@ -529,6 +553,34 @@ theorem abs3_25b_beispiele :
     ausserhalb25b true .selbst = .nichtGeregelt ∧ ausserhalb25b true .ersuchen = .nichtGeregelt ∧
     imAuftrag25b .ersuchen 3 3 = .besteht ∧ imAuftrag25b .ersuchen 3 5 = .nichtGeregelt ∧ imAuftrag25b .selbst 3 3 = .nichtGeregelt := by
   decide
+
+/-- **§ 25b Abs 3 mit § 24:** Gericht mit drei Gerichtsvollziehern, Vollzugsort im Sprengel, aber außerhalb des eigenen Gebiets: ein Gerichtsvollzieher darf die Grenze überschreiten oder ersuchen (`besteht`); im eigenen Gebiet ‚nicht geregelt‘. Gericht mit einem Gerichtsvollzieher: im Sprengel ‚nicht geregelt‘, außerhalb `besteht`. Ein anderer Gerichtsbediensteter ohne besonderen Fall und eine Person, die kein Gerichtsbediensteter ist: ‚nicht geregelt‘; offene Eignung `offen`. -/
+theorem ausserhalbDurch25b_beispiele :
+    ausserhalbDurch25b .gerichtsvollzieher .nein .nein 3 false true .selbst = .besteht ∧
+    ausserhalbDurch25b .gerichtsvollzieher .nein .nein 3 false true .ersuchen = .besteht ∧
+    ausserhalbDurch25b .gerichtsvollzieher .nein .nein 3 true true .selbst = .nichtGeregelt ∧
+    ausserhalbDurch25b .gerichtsvollzieher .nein .nein 3 true false .selbst = .besteht ∧
+    ausserhalbDurch25b .gerichtsvollzieher .nein .nein 1 false true .selbst = .nichtGeregelt ∧
+    ausserhalbDurch25b .gerichtsvollzieher .nein .nein 1 true false .selbst = .besteht ∧
+    ausserhalbDurch25b .gerichtsvollzieher .nein .nein 2 false true .selbst = .besteht ∧
+    ausserhalbDurch25b .andererGerichtsbediensteter .nein .ja 3 false true .selbst = .nichtGeregelt ∧
+    ausserhalbDurch25b .andererGerichtsbediensteter .ja .offen 3 false true .selbst = .offen ∧
+    ausserhalbDurch25b .andererGerichtsbediensteter .ja .ja 3 false true .selbst = .besteht ∧
+    ausserhalbDurch25b .keinGerichtsbediensteter .ja .ja 3 false false .selbst = .nichtGeregelt := by
+  decide
+
+/-- **Satz (§§ 24 und 25b Abs 3, Zuständigkeit, für alle Eingaben):** Die Befugnis des § 25b Abs 3 besteht nur für eine Person, die nach § 24 Abs 1 als Vollstreckungsorgan einschreitet (`Vollstreckungsorgan24.vollstreckungsorgan24`), und nur, wenn der Vollzugsort außerhalb ihres Gebiets oder Sprengels liegt; bei weniger als zwei Gerichtsvollziehern am Gericht gibt es keine Gebiete nach § 24 Abs 2, das eigene Gebiet ist dann ohne Belang. -/
+theorem ausserhalbDurch25b_nach24 (b : Bediensteter24) (f g : Wertung) (n : Nat) (e sp : Bool) (v : Vorgehen25b) :
+    (ausserhalbDurch25b b f g n e sp v = .besteht → vollstreckungsorgan24 b f g = .besteht ∧ (e && sp) = false) ∧
+    (n < 2 → ausserhalbDurch25b b f g n e sp v = ausserhalbDurch25b b f g n true sp v) := by
+  constructor
+  · intro h
+    have ⟨h1, h2⟩ := (Mitwirkung27a.alsOrgan27a_nach24 b f g _).1 h
+    refine ⟨h1, ?_⟩
+    revert h2; unfold ausserhalb25b
+    cases e <;> cases sp <;> by_cases ha : aufteilung24 n = .besteht <;> simp [ha]
+  · intro hn
+    simp [ausserhalbDurch25b, aufteilung24, show ¬ 2 ≤ n by omega]
 
 /-- **§§ 25c und 25d:** Aufforderung bei Nichtantreffen ohne Vereitelung; Bericht über die Durchführung an alle drei, über Hindernisse und Stand nicht an den Verpflichteten. -/
 theorem bericht25d_beispiele :
@@ -602,12 +654,15 @@ theorem oeffnung26a_feiertag :
     oeffnungTuer26a (argKalender .offen) { musterLage26a (some ⟨kt 2026 12 8, Uhrzeit.um 10 0⟩) with unternehmen := true } = some .offen := by
   decide +kernel
 
-/-- **§ 26a Abs 1 Z 2 bis 4:** Ohne früheren Versuch: vier Monate versperrt `besteht`, offen `offen`; versperrt zur bekannt gegebenen Zeit `besteht`; anwesende Person öffnet nicht `besteht`, außer der Gläubiger hat verzichtet. -/
+/-- **§ 26a Abs 1 Z 2 bis 4:** Ohne früheren Versuch: vier Monate versperrt `besteht`, offen `offen`; versperrt zur bekannt gegebenen Zeit `besteht`; anwesende Person öffnet nicht `besteht`, außer der Gläubiger hat verzichtet. Ist die Tür jetzt nicht versperrt, ‚nicht geregelt‘ in jeder Ziffer, auch nach einem versperrten Versuch am Feiertag (Z 1). -/
 theorem oeffnung26a_ziffern :
     oeffnungTuer26a kalender2026 { musterLage26a none with ueberVierMonateVersperrt := .ja } = some .besteht ∧
     oeffnungTuer26a kalender2026 { musterLage26a none with ueberVierMonateVersperrt := .offen } = some .offen ∧
     oeffnungTuer26a kalender2026 { musterLage26a none with bekanntGegebeneVollzugszeit := true } = some .besteht ∧
-    oeffnungTuer26a kalender2026 { musterLage26a none with bekanntGegebeneVollzugszeit := true, jetztVersperrt := false } = some .offen ∧
+    oeffnungTuer26a kalender2026 { musterLage26a none with bekanntGegebeneVollzugszeit := true, jetztVersperrt := false } = some .nichtGeregelt ∧
+    oeffnungTuer26a kalender2026 { musterLage26a none with ueberVierMonateVersperrt := .ja, jetztVersperrt := false } = some .nichtGeregelt ∧
+    oeffnungTuer26a kalender2026 { musterLage26a none with anwesendePersonOeffnetNicht := true, jetztVersperrt := false } = some .nichtGeregelt ∧
+    oeffnungTuer26a (argKalender .offen) { musterLage26a (some ⟨kt 2026 12 8, Uhrzeit.um 10 0⟩) with jetztVersperrt := false } = some .nichtGeregelt ∧
     oeffnungTuer26a kalender2026 { musterLage26a none with anwesendePersonOeffnetNicht := true } = some .besteht ∧
     oeffnungTuer26a kalender2026 { musterLage26a none with anwesendePersonOeffnetNicht := true, glaeubigerVerzichtet := true } = some .offen ∧
     oeffnungNach26a .abschliessend kalender2026 (musterLage26a none) = some .ausgeschlossen := by
@@ -619,7 +674,13 @@ theorem oeffnung26a_lesarten (k : Fristkalender) (l : Lage26a) :
   unfold oeffnungNach26a
   cases grund26a k l with
   | none => simp
-  | some g => cases g <;> simp
+  | some g => cases g <;> cases l.jetztVersperrt <;> simp
+
+/-- **Satz (§ 26a Abs 1 Satz 1, für alle Lagen):** Ist die Tür jetzt nicht versperrt, gibt § 26a keine Befugnis und keinen Ausschluss, in welcher Ziffer auch immer ein Grund vorläge (‚nicht geregelt‘, oder `none` bei unmöglicher Eingabe). -/
+theorem oeffnung26a_nur_versperrt (k : Fristkalender) (l : Lage26a) (h : l.jetztVersperrt = false) :
+    oeffnungTuer26a k l = none ∨ oeffnungTuer26a k l = some .nichtGeregelt := by
+  unfold oeffnungTuer26a oeffnungNach26a
+  cases grund26a k l <;> simp [h, beide5b]
 
 /-- **Grenze (§ 26a Abs 2 Satz 2):** Aufforderung am 24. 11. 2026 mit 14 Tagen: Ende am Feiertag 8. 12. 2026, verschoben am 9. 12. Bekanntgabe am 8. 12. `besteht`, am 9. 12. `offen`, am 10. 12. ‚nicht geregelt‘; am Tag der Aufforderung `besteht`; davor oder bei null Tagen `none`. Vorschuss nur bei zulässiger Öffnung. -/
 theorem arbeitskraefte26a_grenze :

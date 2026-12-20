@@ -72,22 +72,23 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 16 (18 Treffer), § 17 (27 
 * **Wofür das Ruhen gilt (§ 18 Abs 2):** ‚Das Exekutionsverfahren ruht‘ steht nach Abs 1 (Exekution ohne angeführte Vermögensobjekte). Ob Abs 2 nur diese Exekution meint oder jede Exekution zur Hereinbringung einer Geldforderung, sagt der Text nicht (`LesartBezug18`, `ruht18`).
 * **Ende der sechs Monate an einem freien Tag (§ 18 Abs 3):** ‚nach Ablauf‘ ist eine Wartefrist; ob ein Ende an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO (über § 78 EO) verschoben wird, sagt der Text nicht: offener Rahmen zwischen keiner Verschiebung und § 126 ZPO (`ruhensfristEnde18`).
 * **Ende der Fortsetzung von Amts wegen (§ 18 Abs 1):** ‚so lange … bis‘ begrenzt die Pflicht; dass danach eine Fortsetzung ausgeschlossen wäre, sagt der Text nicht (‚nicht geregelt‘, `vonAmtsWegen18`).
+* **Ruhen und Fortsetzung von Amts wegen (§ 18 Abs 1 und 3):** Abs 1 sagt nicht, dass ein ruhendes Verfahren nicht von Amts wegen fortzusetzen ist; Abs 3 ordnet die Fortsetzung ‚auf Antrag‘ an. Ein Ausschluss der Fortsetzung von Amts wegen wäre ein Umkehrschluss aus Abs 3; das Modell gibt für das ruhende Verfahren nach Abs 1 ‚nicht geregelt‘ (`vonAmtsWegen18`) und rechnet die Fortsetzung auf Antrag nach Abs 3 (`fortsetzung18`).
 * **Organe des Vollzugs (§ 16 Abs 2):** Der Relativsatz ‚welche dabei im Auftrage und unter Leitung des Gerichtes handeln‘ bezieht sich im Modell auf Vollstreckungsorgane und Verwalter; für das Gericht, das unmittelbar vollzieht, sagt er nichts (`imAuftragDesGerichts16`).
 
 ## Befunde
 
 Das Modul `Vollzug16` bildet §§ 16 bis 18 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Abgleich mit `EO.Zustaendigkeit5b` (`beginn16_wie_6a`, `beginn16_beispiele`):** Für alle Gerichte beginnt der Vollzug genau dann mit dem Einlangen des Ersuchens, wenn das Bewilligungsgericht nach § 6a Abs 1 um den Vollzug zu ersuchen hat; sonst mit dem Auftrag zur ersten Exekutionshandlung. Am Tag des Beginns ist der Vollzug begonnen, am Tag davor nicht.
+* **Abgleich mit `EO.Zustaendigkeit5b` (`beginn16_gericht_6a`, `beginn16_beispiele`):** Für alle Gerichte und Tage beginnt der Vollzug beim Bewilligungsgericht selbst mit dem Auftrag zur ersten Exekutionshandlung, bei einem anderen Gericht (Ersuchen nach § 6a Abs 1) mit dem Einlangen des Ersuchens. Am Tag des Beginns ist der Vollzug begonnen, am Tag davor nicht.
 * **Vorrang der anderen Bestimmung (`vonAmtsWegen16_andere`):** Bestimmt die EO anderes (etwa einen Vollzugsantrag), regelt § 16 Abs 1 den Vollzug für alle Ergebnisse der Bewilligung nicht.
-* **Ruhen vor Fortsetzung von Amts wegen (`vonAmtsWegen18_beispiele`):** Forderung 1 000 Euro: bei 999,99 Euro eingebracht von Amts wegen fortzusetzen, bei 1 000 Euro nicht mehr; ruht das Verfahren, nicht von Amts wegen.
+* **Fortsetzung von Amts wegen (`vonAmtsWegen18_beispiele`):** Forderung 1 000 Euro: bei 999,99 Euro eingebracht von Amts wegen fortzusetzen, bei 1 000 Euro nicht mehr; ruht das Verfahren, sagt Abs 1 nichts.
 * **Sechs Monate mit Feiertag (`fortsetzung18_feiertag`, `fortsetzung18_samstag`):** Ruhen seit Montag, 8. 6. 2026: Die sechs Monate enden rechnerisch am Feiertag 8. 12. 2026, mit Verschiebung nach § 126 ZPO am 9. 12. Fortsetzung auf Antrag am 8. 12. nach der Lesart der Wartefrist ausgeschlossen, am 9. 12. `offen`, am 10. 12. fortzusetzen. Ruhen seit 5. 6.: Ende am Samstag, 5. 12., spätestens am Montag, 7. 12.; am 8. 12. fortzusetzen.
 * **Glaubhaftmachung (`fortsetzung18_glaubhaft`):** Mit glaubhaft gemachtem Vermögen ist schon am ersten Tag des Ruhens fortzusetzen; eine Entscheidung vor dem Ruhen ist unmögliche Eingabe (`none`).
 * **Fortsetzung zugunsten aller (`zugunstenAller18_beispiele`):** Ohne schon begründetes Pfandrecht `ausgeschlossen`, mit Pfandrecht wie die Fortsetzung nach Abs 3.
 
 **Annahmen:**
 
-* Kodierung: Pflicht, Zuständigkeit oder Befugnis = `besteht`; ‚nur dann … wenn‘ nicht erfüllt, ‚ruht‘ für die Fortsetzung von Amts wegen und eine Rechtsprechung mit ‚nur dann‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘. Ob die EO anderes bestimmt (§ 16 Abs 1, § 17 Abs 1, § 18 Abs 3), ist eine Wertung.
+* Kodierung: Pflicht, Zuständigkeit oder Befugnis = `besteht`; ‚nur dann … wenn‘ nicht erfüllt und eine Rechtsprechung mit ‚nur dann‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘ (auch für die Fortsetzung eines ruhenden Verfahrens von Amts wegen). Ob die EO anderes bestimmt (§ 16 Abs 1, § 17 Abs 1, § 18 Abs 3), ist eine Wertung.
 * Die sechs Monate rechnen mit `Datum.plusMonate` ab dem Tag, an dem das Verfahren zu ruhen beginnt (Klemmregel am Monatsende wie § 125 Abs 2 ZPO). Maßgeblich ist der Tag der Entscheidung über die Fortsetzung; ‚nach Ablauf‘ heißt ab dem Tag nach dem letzten Tag der Frist.
 * Gerichte sind Nummern ihres Sprengels wie in `EO.Zustaendigkeit5b`; Beträge in Cent.
 
@@ -100,6 +101,8 @@ Das Modul `Vollzug16` bildet §§ 16 bis 18 EO in Definitionen und Sätzen ab; a
 
 Handmutanten für `fortsetzungOhneSicherheit16`, `imAuftragDesGerichts16`, `pruefungDerBewilligung17`, `vollzugVerweigern17` und `zustellung18`, die keinen gültigen Werkzeug-Mutanten haben (Kopien unter `~/scratch/eo/tmp-Vollzug16/hm/`): 14, alle getötet (Wertung nicht verneint oder Ausschluss statt Folge, je ein Zweig auf einen anderen Ausgang; `vonAmtsWegen16_beispiele`, `organ16_beispiele`, `befugnisse17_beispiele`, `zugunstenAller18_beispiele`).
 
+Nachlauf nach dem Review (`-j 1 --def vonAmtsWegen18 --def beginn16 --def begonnen16`): 14 Mutanten, 11 gültig, 11 getötet, 0 überlebt, 3 ungültig.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Bestimmungen der EO, die anderes bestimmen (§ 16 Abs 1, § 17 Abs 1, § 18 Abs 3; als Wertung), die einzelnen Mitwirkungspflichten (§ 17 Abs 2; als Eingabe), die Einstellung (§§ 39 ff EO) und die gelesenen Rechtssätze zu früheren Gliederungen des § 18 (Zuständigkeit).
@@ -109,7 +112,7 @@ Alle Stellen der §§ 16 bis 18 sind in Definitionen oder Sätzen zugeordnet; es
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16, 17, 18 EO, OGH RS0000624, RS0000016, RS0000599, RS0000606 | `beginn16_wie_6a`, `vonAmtsWegen16_andere`, `fortsetzung18_feiertag`, `lesartenFrist18_abweichung`, `zugunstenAller18_beispiele`
+-- Modultabelle: §§ 16, 17, 18 EO, OGH RS0000624, RS0000016, RS0000599, RS0000606 | `beginn16_gericht_6a`, `vonAmtsWegen16_andere`, `fortsetzung18_feiertag`, `lesartenFrist18_abweichung`, `zugunstenAller18_beispiele`
 
 namespace AustrianLawLean.EO.Vollzug16
 
@@ -169,7 +172,7 @@ def imAuftragDesGerichts16 : Organ16 → Ausgang
 def beginn16 (bewilligungsgericht vollzugsgericht : Nat) (auftrag einlangen : KalenderTag) : KalenderTag :=
   if Zustaendigkeit5b.ersuchen6a bewilligungsgericht vollzugsgericht = .besteht then einlangen else auftrag
 
-/-- **§ 16 Abs 3:** Ist der Vollzug am Tag `tag` als begonnen anzusehen? Ab dem Tag nach `beginn16` einschließlich dieses Tages.
+/-- **§ 16 Abs 3:** Ist der Vollzug am Tag `tag` als begonnen anzusehen? `true` ab dem Tag `beginn16` (an diesem Tag schon), `false` an den Tagen davor.
     * @key p16/abs3 -/
 def begonnen16 (bewilligungsgericht vollzugsgericht : Nat) (auftrag einlangen tag : KalenderTag) : Bool :=
   decide ((beginn16 bewilligungsgericht vollzugsgericht auftrag einlangen).val.toTag ≤ tag.val.toTag)
@@ -239,14 +242,14 @@ def ruht18 (vermoegensobjekteAngefuehrt keineErmitteltOderVorgefunden alleVerwer
     (ruhtNach18 .jedeGeldexekution vermoegensobjekteAngefuehrt keineErmitteltOderVorgefunden alleVerwertet erloesVerteilt)
     (ruhtNach18 .nurOhneVermoegensobjekte vermoegensobjekteAngefuehrt keineErmitteltOderVorgefunden alleVerwertet erloesVerteilt)
 
-/-- **§ 18 Abs 1 mit Abs 2:** Ist die Exekution von Amts wegen fortzusetzen? Bewilligt ohne angeführte Vermögensobjekte: so lange, bis die Forderung hereingebracht (eingebracht mindestens die Forderung, Cent) oder das Verfahren eingestellt ist (`besteht`); danach endet die Pflicht (‚nicht geregelt‘). Ruht das Verfahren (`ruht`, etwa aus `ruht18`), ist es nicht von Amts wegen fortzusetzen (`ausgeschlossen`; Fortsetzung nur auf Antrag, Abs 3). Mit angeführten Vermögensobjekten sagt Abs 1 nichts. Forderung null: `none`.
+/-- **§ 18 Abs 1 mit Abs 2:** Ist die Exekution von Amts wegen fortzusetzen? Bewilligt ohne angeführte Vermögensobjekte: so lange, bis die Forderung hereingebracht (eingebracht mindestens die Forderung, Cent) oder das Verfahren eingestellt ist (`besteht`); danach endet die Pflicht (‚nicht geregelt‘). Ruht das Verfahren (`ruht`, etwa aus `ruht18`), sagt Abs 1 nichts (‚nicht geregelt‘); dass es dann auf Antrag fortzusetzen ist, rechnet Abs 3 (`fortsetzung18`), einen Ausschluss der Fortsetzung von Amts wegen sagt Abs 1 nicht. Ruhen offen: `offen`. Mit angeführten Vermögensobjekten sagt Abs 1 nichts. Forderung null: `none`.
     * @key p18/abs1 -/
 def vonAmtsWegen18 (vermoegensobjekteAngefuehrt : Bool) (forderung eingebracht : Nat) (eingestellt : Bool) (ruht : Ausgang) : Option Ausgang :=
   if forderung = 0 then none
   else if vermoegensobjekteAngefuehrt then some .nichtGeregelt
   else if forderung ≤ eingebracht || eingestellt then some .nichtGeregelt
   else some (match ruht with
-    | .besteht => .ausgeschlossen
+    | .besteht => .nichtGeregelt
     | .offen => .offen
     | _ => .besteht)
 
@@ -351,11 +354,10 @@ theorem organ16_beispiele :
     imAuftragDesGerichts16 .vollstreckungsorgan = .besteht ∧ imAuftragDesGerichts16 .verwalter = .besteht ∧
     imAuftragDesGerichts16 .gericht = .nichtGeregelt := by decide
 
-/-- **Abgleich mit `EO.Zustaendigkeit5b` (§ 16 Abs 3 und § 6a Abs 1, für alle Gerichte und Tage):** Der Vollzug beginnt mit dem Einlangen des Ersuchens genau dann, wenn das Bewilligungsgericht um den Vollzug zu ersuchen hat; sonst mit dem Auftrag. -/
-theorem beginn16_wie_6a (b v : Nat) (a e : KalenderTag) :
-    beginn16 b v a e = (if Zustaendigkeit5b.ersuchen6a b v = .besteht then e else a) ∧
+/-- **Abgleich mit `EO.Zustaendigkeit5b` (§ 16 Abs 3 und § 6a Abs 1, für alle Gerichte und Tage):** Vollzieht das Bewilligungsgericht selbst, beginnt der Vollzug mit dem Auftrag; vollzieht ein anderes Gericht (dann ist nach § 6a um den Vollzug zu ersuchen), mit dem Einlangen des Ersuchens. -/
+theorem beginn16_gericht_6a (b v : Nat) (a e : KalenderTag) :
     (b = v → beginn16 b v a e = a) ∧ (b ≠ v → beginn16 b v a e = e) := by
-  refine ⟨rfl, ?_, ?_⟩
+  refine ⟨?_, ?_⟩
   · intro h; subst h; simp [beginn16, Zustaendigkeit5b.ersuchen6a]
   · intro h
     have h' : ¬ (v = b) := fun hv => h hv.symm
@@ -388,12 +390,13 @@ theorem ruht18_beispiele :
     ruhtNach18 .nurOhneVermoegensobjekte true true false false = .nichtGeregelt ∧
     ruht18 true false false false = .nichtGeregelt := by decide
 
-/-- **Grenze (§ 18 Abs 1):** Forderung 1 000 Euro, ohne angeführte Vermögensobjekte: bei 999,99 Euro eingebracht von Amts wegen fortzusetzen, bei 1 000 Euro nicht mehr; eingestellt ‚nicht geregelt‘; ruhend `ausgeschlossen`, offen `offen`; angeführte Vermögensobjekte ‚nicht geregelt‘; Forderung null `none`. -/
+/-- **Grenze (§ 18 Abs 1):** Forderung 1 000 Euro, ohne angeführte Vermögensobjekte: bei 999,99 Euro eingebracht von Amts wegen fortzusetzen, bei 1 000 Euro nicht mehr; eingestellt ‚nicht geregelt‘; ruhend ‚nicht geregelt‘, offen `offen`; angeführte Vermögensobjekte ‚nicht geregelt‘; Forderung null `none`. -/
 theorem vonAmtsWegen18_beispiele :
     vonAmtsWegen18 false 100000 99999 false .nichtGeregelt = some .besteht ∧
     vonAmtsWegen18 false 100000 100000 false .nichtGeregelt = some .nichtGeregelt ∧
     vonAmtsWegen18 false 100000 0 true .nichtGeregelt = some .nichtGeregelt ∧
-    vonAmtsWegen18 false 100000 0 false .besteht = some .ausgeschlossen ∧
+    vonAmtsWegen18 false 100000 0 false .besteht = some .nichtGeregelt ∧
+    vonAmtsWegen18 false 100000 0 false .ausgeschlossen = some .besteht ∧
     vonAmtsWegen18 false 100000 0 false .offen = some .offen ∧
     vonAmtsWegen18 true 100000 0 false .nichtGeregelt = some .nichtGeregelt ∧
     vonAmtsWegen18 false 0 0 false .nichtGeregelt = none := by decide

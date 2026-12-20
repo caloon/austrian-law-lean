@@ -44,7 +44,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 23 (2 Treffer, beide gelese
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Oberlandesgericht von Amts wegen (§ 23 Abs 2 Satz 2):** ‚nur von dem Oberlandesgericht, und zwar auf Anzeige … oder auf Antrag‘. Im Modell erfasst das ‚nur‘ auch den Anstoß; eine Anordnung des Oberlandesgerichts ohne Anzeige und ohne Antrag ist `ausgeschlossen` (`anordnung23`).
+* **Oberlandesgericht von Amts wegen (§ 23 Abs 2 Satz 2):** ‚nur von dem Oberlandesgericht, und zwar auf Anzeige … oder auf Antrag‘. Ob das ‚nur‘ auch den Anstoß erfasst (eine Anordnung des Oberlandesgerichts ohne Anzeige und ohne Antrag ist ausgeschlossen) oder nur das Gericht (‚und zwar‘ nennt die Anstöße, über die Amtswegigkeit sagt Satz 2 nichts), sagt der Text nicht eindeutig. Beide Lesarten sind Eingabe (`LesartAnstoss23`, `anordnungNach23`); zusammen `offen` (`anordnung23`, `lesartenAnstoss23_abweichung`).
 * **Anzeige bei nur einem Gericht (§ 23 Abs 2 Satz 1):** Satz 1 nennt ‚von amtswegen oder auf Antrag‘ und kein ‚nur‘; für das Oberlandesgericht bei einem einzigen Vollzugsgericht sagt Satz 1 nichts (‚nicht geregelt‘).
 * **Benachbart (§ 23 Abs 1):** Ob Gerichte benachbart sind, ist eine Eingabe (`Vollzug23`).
 * **Andere Antragsteller (§ 23 Abs 3 Satz 1):** ‚sowohl … wie‘ zählt die Befugten auf, ohne andere auszuschließen; für andere Personen ‚nicht geregelt‘ (`antragsbefugt23`).
@@ -57,6 +57,7 @@ Das Modul `Verbindung23` bildet §§ 23 und 23a EO in Definitionen und Sätzen a
 * **Alle Voraussetzungen des Abs 1 (`verbindung23_beispiele`):** Fehlt eine Voraussetzung (etwa nur eine Liegenschaft oder Gerichte in verschiedenen Sprengeln), regelt § 23 die Verbindung nicht; ist eine Wertung offen und die übrigen erfüllt, ist das Ergebnis `offen`.
 * **Anderer Sprengel (`verbindung23_anderer_sprengel`):** Für alle übrigen Eingaben: Liegen die Gerichte nicht im selben Oberlandesgerichtssprengel, gibt § 23 ‚nicht geregelt‘, nicht `ausgeschlossen`; das passt zu RS0122189 (Delegation nach § 31 JN bleibt möglich).
 * **Wer anordnet (`anordnung23_beispiele`, `befugnis23_mehrere_nur_olg`):** Bei einem Vollzugsgericht dieses von Amts wegen oder auf Antrag; bei mehreren für alle Eingaben nie ein Exekutionsgericht, das Oberlandesgericht auf Anzeige oder Antrag.
+* **Oberlandesgericht von Amts wegen (`lesartenAnstoss23_abweichung`):** Für alle Entscheider und Anstöße weichen die Lesarten des § 23 Abs 2 Satz 2 genau bei der Anordnung des Oberlandesgerichts von Amts wegen ab (`ausgeschlossen` gegen ‚nicht geregelt‘).
 * **Rekurs (`rekurs23_sichten`):** Die Sichten weichen für alle Entscheider und Entscheidungen genau bei der Abweisung durch das Oberlandesgericht ab.
 * **§ 23 und § 23a ergänzen sich (`verbindung23_23a_ergaenzen`):** Eine Liegenschaft, zwei Verpflichtete: § 23 regelt nichts, § 23a lässt die Verbindung zu; mehrere Liegenschaften, ein Verpflichteter: umgekehrt.
 
@@ -71,6 +72,8 @@ Das Modul `Verbindung23` bildet §§ 23 und 23a EO in Definitionen und Sätzen a
 
 Handmutanten für `antragsbefugt23` und `rekurs23`, die keinen gültigen Werkzeug-Mutanten haben (Kopien unter `~/scratch/eo/tmp-Verbindung23/hm/`): 6, alle getötet (Verpflichteter nicht befugt, andere ausgeschlossen, `abs3_23_beispiele`; Rekurs gegen Entscheidungen des Exekutionsgerichts ausgeschlossen, gegen die Anordnung des Oberlandesgerichts ‚nicht geregelt‘, beide Sichten gleich bei der Abweisung, `rekurs23_sichten`).
 
+Nachlauf nach dem Review (`-j 1 --def anordnungNach23 --def anordnung23 --def befugnis23`): 6 Mutanten, 6 gültig, 6 getötet, 0 überlebt. Für `anordnungNach23` (ein Werkzeug-Mutant) 6 Handmutanten (Kopien unter `~/scratch/eo/fix2/tmp-Verbindung23/hm/`), alle getötet: je eine Lesart beim Oberlandesgericht von Amts wegen auf den anderen Ausgang, Exekutionsgericht bei mehreren Gerichten ‚nicht geregelt‘, Oberlandesgericht auf Anzeige oder Antrag nicht `besteht`, ein Gericht von Amts wegen ‚nicht geregelt‘ (`anordnung23_beispiele`, `lesartenAnstoss23_abweichung`, `befugnis23_mehrere_nur_olg`).
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Wirkungen der Verbindung auf den Vollzug, die Delegation nach § 31 JN (RS0122189) und der Rekurs gegen Entscheidungen eines Exekutionsgerichts (allgemeine Regeln, §§ 65 ff EO).
@@ -80,7 +83,7 @@ Alle Stellen der §§ 23 und 23a sind in Definitionen oder Sätzen zugeordnet; e
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 23, 23a EO, OGH RS0000659, RS0000660, RS0122189 | `verbindung23_anderer_sprengel`, `befugnis23_mehrere_nur_olg`, `rekurs23_sichten`, `verbindung23_23a_ergaenzen`
+-- Modultabelle: §§ 23, 23a EO, OGH RS0000659, RS0000660, RS0122189 | `verbindung23_anderer_sprengel`, `befugnis23_mehrere_nur_olg`, `lesartenAnstoss23_abweichung`, `rekurs23_sichten`, `verbindung23_23a_ergaenzen`
 
 namespace AustrianLawLean.EO.Verbindung23
 
@@ -147,20 +150,39 @@ inductive Anstoss23 where
   | anzeige
   deriving DecidableEq, Repr
 
-/-- **§ 23 Abs 2:** Darf dieser Entscheider auf diesen Anstoß die Verbindung anordnen? Ist ein Gericht zum Vollzug sämtlicher Exekutionen berufen (`mehrereGerichte = false`), dieses von Amts wegen oder auf Antrag (Satz 1); bei mehreren Exekutionsgerichten ‚nur‘ das Oberlandesgericht, ‚und zwar‘ auf Anzeige oder Antrag (Satz 2), sonst `ausgeschlossen`.
+/-- Lesart von ‚nur von dem Oberlandesgericht, und zwar auf Anzeige eines der Exekutionsgerichte oder auf Antrag‘ (§ 23 Abs 2 Satz 2; keine Voreinstellung). -/
+inductive LesartAnstoss23 where
+  /-- Das ‚nur‘ erfasst auch den Anstoß: Eine Anordnung des Oberlandesgerichts von Amts wegen ist ausgeschlossen. -/
+  | nurAufAnzeigeOderAntrag
+  /-- Das ‚nur‘ erfasst das Gericht; ‚und zwar‘ nennt die Anstöße, ohne andere auszuschließen: Über eine Anordnung des Oberlandesgerichts von Amts wegen sagt Satz 2 nichts. -/
+  | nurDasGericht
+  deriving DecidableEq, Repr
+
+/-- **§ 23 Abs 2 (eine Lesart):** Darf dieser Entscheider auf diesen Anstoß die Verbindung anordnen? Ist ein Gericht zum Vollzug sämtlicher Exekutionen berufen (`mehrereGerichte = false`), dieses von Amts wegen oder auf Antrag (Satz 1); für andere sagt Satz 1 nichts. Bei mehreren Exekutionsgerichten ‚nur‘ das Oberlandesgericht (ein Exekutionsgericht: `ausgeschlossen`), ‚und zwar‘ auf Anzeige oder Antrag (Satz 2, `besteht`); von Amts wegen nach der Lesart `LesartAnstoss23.nurAufAnzeigeOderAntrag` `ausgeschlossen`, nach `LesartAnstoss23.nurDasGericht` ‚nicht geregelt‘.
     * @key p23/abs2/satz1
     * @key p23/abs2/satz2 -/
-def anordnung23 (mehrereGerichte : Bool) (wer : Entscheider23) (anstoss : Anstoss23) : Ausgang :=
+def anordnungNach23 (l : LesartAnstoss23) (mehrereGerichte : Bool) (wer : Entscheider23) (anstoss : Anstoss23) : Ausgang :=
   if mehrereGerichte then
     match wer, anstoss with
     | .oberlandesgericht, .anzeige => .besteht
     | .oberlandesgericht, .antrag => .besteht
-    | _, _ => .ausgeschlossen
+    | .oberlandesgericht, .vonAmtsWegen =>
+      match l with
+      | .nurAufAnzeigeOderAntrag => .ausgeschlossen
+      | .nurDasGericht => .nichtGeregelt
+    | .exekutionsgericht, _ => .ausgeschlossen
   else
     match wer, anstoss with
     | .exekutionsgericht, .vonAmtsWegen => .besteht
     | .exekutionsgericht, .antrag => .besteht
     | _, _ => .nichtGeregelt
+
+/-- **§ 23 Abs 2 (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen` (nur bei einer Anordnung des Oberlandesgerichts von Amts wegen, `lesartenAnstoss23_abweichung`).
+    * @key p23/abs2/satz1
+    * @key p23/abs2/satz2 -/
+def anordnung23 (mehrereGerichte : Bool) (wer : Entscheider23) (anstoss : Anstoss23) : Ausgang :=
+  beide5b (anordnungNach23 .nurAufAnzeigeOderAntrag mehrereGerichte wer anstoss)
+    (anordnungNach23 .nurDasGericht mehrereGerichte wer anstoss)
 
 /-- **§ 23 Abs 1 und 2 zusammen:** Ist die Verbindung nach Abs 1 möglich, entscheidet Abs 2, wer sie auf welchen Anstoß anordnet; regelt Abs 1 sie nicht, dann auch Abs 2 nicht; ist Abs 1 offen, bleibt das Ergebnis offen, außer Abs 2 regelt ohnehin nichts. Mehrere Exekutionsgerichte heißt: benachbarte Gerichte desselben Sprengels.
     * @key p23/abs1
@@ -272,7 +294,7 @@ theorem verbindung23_anderer_sprengel (l : Verbindungslage23) (h : l.vollzug = .
   generalize (l.gleichartig.oder l.zusammenfassung).und ((l.vereinfachung.oder l.verwertung).oder l.kosten) = w
   cases w <;> simp [Wertung.ofBool, Wertung.und, folgeWenn]
 
-/-- **§ 23 Abs 2:** Ein Gericht: von Amts wegen oder auf Antrag; mehrere Gerichte: nur das Oberlandesgericht auf Anzeige oder Antrag. -/
+/-- **§ 23 Abs 2:** Ein Gericht: von Amts wegen oder auf Antrag; mehrere Gerichte: nur das Oberlandesgericht auf Anzeige oder Antrag, von Amts wegen nach den Lesarten `ausgeschlossen` oder ‚nicht geregelt‘ (zusammen `offen`). -/
 theorem anordnung23_beispiele :
     anordnung23 false .exekutionsgericht .vonAmtsWegen = .besteht ∧
     anordnung23 false .exekutionsgericht .antrag = .besteht ∧
@@ -280,7 +302,11 @@ theorem anordnung23_beispiele :
     anordnung23 false .oberlandesgericht .antrag = .nichtGeregelt ∧
     anordnung23 true .oberlandesgericht .anzeige = .besteht ∧
     anordnung23 true .oberlandesgericht .antrag = .besteht ∧
-    anordnung23 true .oberlandesgericht .vonAmtsWegen = .ausgeschlossen ∧
+    anordnung23 true .oberlandesgericht .vonAmtsWegen = .offen ∧
+    anordnungNach23 .nurAufAnzeigeOderAntrag true .oberlandesgericht .vonAmtsWegen = .ausgeschlossen ∧
+    anordnungNach23 .nurDasGericht true .oberlandesgericht .vonAmtsWegen = .nichtGeregelt ∧
+    anordnungNach23 .nurDasGericht true .exekutionsgericht .vonAmtsWegen = .ausgeschlossen ∧
+    anordnung23 false .oberlandesgericht .vonAmtsWegen = .nichtGeregelt ∧
     anordnung23 true .exekutionsgericht .antrag = .ausgeschlossen ∧
     anordnung23 true .exekutionsgericht .vonAmtsWegen = .ausgeschlossen ∧
     befugnis23 lageBeispiel23 .exekutionsgericht .vonAmtsWegen = .besteht ∧
@@ -292,11 +318,19 @@ theorem anordnung23_beispiele :
     befugnis23 { lageBeispiel23 with vollzug := .benachbartGleicherSprengel, verwertung := .offen }
       .exekutionsgericht .antrag = .offen := by decide
 
+/-- **§ 23 Abs 2 Satz 2, Lesarten (für alle Entscheider und Anstöße):** Die Lesarten weichen genau bei einer Anordnung des Oberlandesgerichts von Amts wegen bei mehreren Exekutionsgerichten ab; dort gibt die eine `ausgeschlossen`, die andere ‚nicht geregelt‘. -/
+theorem lesartenAnstoss23_abweichung (m : Bool) (wer : Entscheider23) (a : Anstoss23) :
+    (anordnungNach23 .nurAufAnzeigeOderAntrag m wer a ≠ anordnungNach23 .nurDasGericht m wer a ↔
+      m = true ∧ wer = .oberlandesgericht ∧ a = .vonAmtsWegen) ∧
+    anordnungNach23 .nurAufAnzeigeOderAntrag true .oberlandesgericht .vonAmtsWegen = .ausgeschlossen ∧
+    anordnungNach23 .nurDasGericht true .oberlandesgericht .vonAmtsWegen = .nichtGeregelt := by
+  cases m <;> cases wer <;> cases a <;> decide
+
 /-- **§ 23 Abs 2 Satz 2 (für alle Lagen und Anstöße):** Sind mehrere Exekutionsgerichte beteiligt, darf nie ein Exekutionsgericht die Verbindung anordnen. -/
 theorem befugnis23_mehrere_nur_olg (l : Verbindungslage23) (a : Anstoss23) (h : l.vollzug = .benachbartGleicherSprengel) :
     befugnis23 l .exekutionsgericht a ≠ .besteht := by
   unfold befugnis23
-  simp only [h, anordnung23]
+  simp only [h, anordnung23, anordnungNach23]
   generalize verbindung23 l = v
   cases v <;> cases a <;> decide
 

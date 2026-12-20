@@ -66,7 +66,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 19 (1 Treffer, gelesen), §
 
 * **Nicht bewilligte Vermögensobjekte (§ 19 Abs 1 Satz 1):** Die Exekution ‚wird auf die … geführt, die … bewilligt wurden‘. Dass sie auf anderes nicht geführt wird, steht nicht ausdrücklich da (kein ‚nur‘): ‚nicht geregelt‘ (`erfasst19`).
 * **Gleicher frühester Zeitpunkt (§ 21 Abs 2 Satz 3):** Haben zwei Gläubiger derselben Klasse ihr frühestes Pfandrecht am selben Tag erworben, sagt der Text nichts über ihren Rang (‚nicht geregelt‘, `vorrang21`). Der zweite Halbsatz (‚der Rang richtet sich nach dem frühesten Zeitpunkt‘) gilt im Modell innerhalb jeder Klasse (bereits anhängig oder nicht).
-* **Mehrerlös (§ 22):** Was ‚Mehrerlös‘ ist, sagt der Text nicht; im Modell der Erlös abzüglich der Forderungen, für die im erweiterten Paket Pfandrechte an diesem Vermögensobjekt bestehen (`mehrerloes22`).
+* **Mehrerlös (§ 22):** Was ‚Mehrerlös‘ ist und wie er zu rechnen ist, sagt der Text nicht; das Modell rechnet ihn nicht (siehe Nicht modelliert), `kurator22` nennt nur, ob der Verwalter als Kurator tätig wird.
 * **Drei Monate (§ 21 Abs 2 Satz 2):** ‚mehr als drei Monate vergangen‘ ist kein Fristende für eine Handlung; im Modell ohne Verschiebung an freien Tagen, ab dem Tag nach dem Tag gleicher Zahl (`erneuerung21`). Ebenso ‚mehr als ein Jahr‘ in § 49 Abs 1 Satz 3 (`neuerlichesVerzeichnis20`).
 
 ## Befunde
@@ -74,7 +74,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 19 (1 Treffer, gelesen), §
 Das Modul `Exekutionspaket19` bildet §§ 19 bis 22 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Erweitertes Paket umfasst das einfache (`erweitert20_umfasst_19`):** Für alle Exekutionsarten gilt: Was das Exekutionspaket des § 19 Abs 2 erfasst, erfasst auch das erweiterte Paket des § 20 Abs 1. Umgekehrt nicht: eine nicht wiederkehrende Forderung oder ein Vermögensrecht erfasst nur das erweiterte (`umfang19_20_beispiele`).
-* **Abgleich mit `EO.Existenzminimum` (`paket19_pfaendbar_wie_291a`):** Für eine vom Dachverband ermittelte Forderung rechnet der im Paket pfändbare Teil für alle Bezüge wie § 291a; im Beispiel 2 000 Euro monatlich mit Sonderzahlungen, ohne Unterhaltspflicht: 484,40 Euro pfändbar.
+* **Pfändbarer Teil im Paket (`pfaendbarImPaket19_beispiele`):** Ein genannter Bezug von 2 000 Euro monatlich mit Sonderzahlungen, ohne Unterhaltspflicht: 484,40 Euro pfändbar (über `EO.Existenzminimum.pfaendbar`); mit anderem Antrag oder für einen Bezug, der weder genannt noch ermittelt ist, nichts im Paket.
 * **Grenze 10 000 Euro (`bewilligung20_grenze`):** Bei 10 000 Euro Kapital setzt die Bewilligung ein ergebnisloses Paket voraus (sonst `ausgeschlossen`), bei 10 000,01 Euro nicht.
 * **Abgleich mit `AbgEO.Sachen` (`ueberlassung20_wie_abgeo`):** Für alle Beträge darf das Gericht auf Antrag genau dann überlassen, wenn auch der Vollstrecker der Abgabenbehörde bei offenkundig geringem Ertrag nicht pfändet (erwarteter Ertrag nicht über den Kosten).
 * **§ 49 Abs 1 im erweiterten Paket nicht anzuwenden (`neuerlichesVerzeichnis20_abweichung`):** Vermögensverzeichnis am 8. 12. 2025 abgegeben: Außerhalb des Pakets ist der Verpflichtete am 8. 12. 2026 ohne Glaubhaftmachung nicht zur neuerlichen Abgabe verpflichtet (`ausgeschlossen`), am 9. 12. 2026 schon nicht mehr gesperrt; im erweiterten Paket kann der Verwalter ihn an beiden Tagen auffordern.
@@ -93,16 +93,18 @@ Das Modul `Exekutionspaket19` bildet §§ 19 bis 22 EO in Definitionen und Sätz
 
 Handmutanten für `verwalter20` und `pfandrecht21`, die keinen gültigen Werkzeug-Mutanten haben (Kopien unter `~/scratch/eo/tmp-Exekutionspaket19/hm/`): 5, alle getötet (Verwalter beim erweiterten Paket ‚nicht geregelt‘ oder bei jedem Antrag `besteht`, `verwalter20_im_auftrag`; Pfandrecht trotz Ruhens, `ausgeschlossen` bei offenem Ruhen, ‚nicht geregelt‘ ohne Ruhen, `pfandrecht21_ruht18`).
 
+Nachlauf nach dem Review (`-j 1 --def pfaendbarImPaket19 --def kurator22`): 13 Mutanten, 8 gültig, 8 getötet, 0 überlebt, 5 ungültig.
+
 ## Nicht modelliert
 
-Nicht abgebildet sind die Exekutionsarten selbst (§§ 249 bis 345), die Voraussetzungen des Vermögensverzeichnisses (§ 47), die Ergebnislosigkeit nach § 252e Abs 3 (Eingabe), die Anfrage beim Dachverband (§ 295), die Kosten und der Kostenvorschuss des Verwalters und die Verwertung und Verteilung.
+Nicht abgebildet sind die Exekutionsarten selbst (§§ 249 bis 345), die Voraussetzungen des Vermögensverzeichnisses (§ 47), die Ergebnislosigkeit nach § 252e Abs 3 (Eingabe), die Anfrage beim Dachverband (§ 295), die Kosten und der Kostenvorschuss des Verwalters, die Verwertung und Verteilung und die Höhe des Mehrerlöses (§ 22; der Text gibt keine Rechenregel, er setzt den Mehrerlös voraus).
 
 Alle Stellen der §§ 19 bis 22 sind in Definitionen oder Sätzen zugeordnet; es gibt keine `@nicht-modelliert`-Stelle.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 20, 21, 22 EO, LG für ZRS Wien RWZ0000225 | `erweitert20_umfasst_19`, `paket19_pfaendbar_wie_291a`, `bewilligung20_grenze`, `ueberlassung20_wie_abgeo`, `neuerlichesVerzeichnis20_abweichung`, `beitritt21_nachrangig`
+-- Modultabelle: §§ 19, 20, 21, 22 EO, LG für ZRS Wien RWZ0000225 | `erweitert20_umfasst_19`, `bewilligung20_grenze`, `ueberlassung20_wie_abgeo`, `neuerlichesVerzeichnis20_abweichung`, `beitritt21_nachrangig`
 
 namespace AustrianLawLean.EO.Exekutionspaket19
 
@@ -328,14 +330,10 @@ def vorrang21 (a b : Glaeubiger21) : Ausgang :=
 
 /-! ## Verwalter als Kurator (§ 22) -/
 
-/-- **§ 22:** Wird der Verwalter als Kurator für den weiteren betreibenden Gläubiger tätig? Ist ein Verwalter bestellt und wird auf Antrag eines weiteren Gläubigers ein Vermögensobjekt gepfändet, das der Verwalter bereits gepfändet hat: `besteht` (hinsichtlich des Mehrerlöses, `mehrerloes22`); sonst ‚nicht geregelt‘.
+/-- **§ 22:** Wird der Verwalter als Kurator für den weiteren betreibenden Gläubiger tätig? Ist ein Verwalter bestellt und wird auf Antrag eines weiteren Gläubigers ein Vermögensobjekt gepfändet, das der Verwalter bereits gepfändet hat: `besteht` (hinsichtlich des Mehrerlöses; dessen Höhe rechnet das Modell nicht); sonst ‚nicht geregelt‘.
     * @key p22/t1 -/
 def kurator22 (verwalterBestellt aufAntragEinesWeiterenGlaeubigers bereitsVomVerwalterGepfaendet : Bool) : Ausgang :=
   if verwalterBestellt && aufAntragEinesWeiterenGlaeubigers && bereitsVomVerwalterGepfaendet then .besteht else .nichtGeregelt
-
-/-- **§ 22 (Mehrerlös):** Der Erlös aus der Verwertung des Vermögensobjekts abzüglich der Forderungen mit Pfandrechten im erweiterten Paket (Cent), nicht unter null (Annahme im Kopf).
-    * @key p22/t1 -/
-def mehrerloes22 (erloes forderungenImPaket : Nat) : Nat := erloes - forderungenImPaket
 
 /-! ## Sätze -/
 
@@ -355,14 +353,15 @@ theorem umfang19_20_beispiele :
     erfasst19 (.mittel [.unbeweglich]) .unbeweglich = .besteht ∧ erfasst19 (.mittel [.unbeweglich]) .fahrnis = .nichtGeregelt := by
   decide
 
-/-- **Abgleich mit `EO.Existenzminimum` (§ 19 Abs 2 Z 2 mit § 291a, für alle Bezüge):** Ist der vom Dachverband ermittelte Bezug im Paket, ist pfändbar, was § 291a pfändbar lässt; mit anderem Antrag nichts im Paket. Beispiel: 2 000 Euro monatlich, Richtsatz 2026, mit Sonderzahlungen, ohne Unterhaltspflicht: 484,40 Euro. -/
-theorem paket19_pfaendbar_wie_291a (z : Existenzminimum.Zeitraum) (r : Nat) (s : Bool) (n bg : Nat) :
-    pfaendbarImPaket19 (.ohneMittel true) .bezugErmittelt z r s n bg = some (Existenzminimum.pfaendbar z r s n bg) ∧
-    pfaendbarImPaket19 (.ohneMittel false) .bezugErmittelt z r s n bg = none ∧
-    pfaendbarImPaket19 (.ohneMittel true) .bezugSonst z r s n bg = none ∧
-    pfaendbarImPaket19 (.erweitert true) .bezugSonst z r s n bg = none ∧
-    pfaendbarImPaket19 (.ohneMittel true) .bezugGenannt .monat Existenzminimum.richtsatz2026 true 0 200000 = some 48440 := by
-  refine ⟨rfl, rfl, rfl, rfl, by decide⟩
+/-- **§ 19 Abs 2 Z 2 mit § 291a, Beispiele:** 2 000 Euro monatlich, Richtsatz 2026, mit Sonderzahlungen, ohne Unterhaltspflicht: genannter oder ermittelter Bezug im Paket 484,40 Euro pfändbar, mit einer Unterhaltspflicht 258,60 Euro; mit anderem Antrag, für einen weder genannten noch ermittelten Bezug und für die Fahrnis nichts (`none`). -/
+theorem pfaendbarImPaket19_beispiele :
+    pfaendbarImPaket19 (.ohneMittel true) .bezugGenannt .monat Existenzminimum.richtsatz2026 true 0 200000 = some 48440 ∧
+    pfaendbarImPaket19 (.ohneMittel true) .bezugErmittelt .monat Existenzminimum.richtsatz2026 true 0 200000 = some 48440 ∧
+    pfaendbarImPaket19 (.ohneMittel true) .bezugErmittelt .monat Existenzminimum.richtsatz2026 true 1 200000 = some 25860 ∧
+    pfaendbarImPaket19 (.ohneMittel false) .bezugGenannt .monat Existenzminimum.richtsatz2026 true 0 200000 = none ∧
+    pfaendbarImPaket19 (.ohneMittel true) .bezugSonst .monat Existenzminimum.richtsatz2026 true 0 200000 = none ∧
+    pfaendbarImPaket19 (.ohneMittel true) .fahrnis .monat Existenzminimum.richtsatz2026 true 0 200000 = none := by
+  decide
 
 /-- **§ 19 Abs 1 Satz 2:** Auf alle Vermögensobjekte gerichtet: Verzicht auf genannte Objekte und Drittschuldner möglich; sonst ‚nicht geregelt‘. -/
 theorem verzicht19_beispiele :
@@ -471,10 +470,9 @@ theorem pfandrecht21_ruht18 :
     pfandrecht21 (Vollzug16.ruht18 false false false false) = .besteht ∧
     pfandrecht21 (Vollzug16.ruht18 true true false false) = .offen ∧ pfandrecht21 .ausgeschlossen = .besteht := by decide
 
-/-- **§ 22:** Verwalter bestellt, weiterer Gläubiger pfändet ein schon gepfändetes Objekt: Kurator; Erlös 8 000 Euro, Forderungen im Paket 5 000 Euro: Mehrerlös 3 000 Euro; Forderungen über dem Erlös: kein Mehrerlös. -/
+/-- **§ 22:** Verwalter bestellt, weiterer Gläubiger pfändet ein schon gepfändetes Objekt: Kurator; fehlt eine Voraussetzung, ‚nicht geregelt‘. -/
 theorem kurator22_beispiele :
     kurator22 true true true = .besteht ∧ kurator22 false true true = .nichtGeregelt ∧
-    kurator22 true false true = .nichtGeregelt ∧ kurator22 true true false = .nichtGeregelt ∧
-    mehrerloes22 800000 500000 = 300000 ∧ mehrerloes22 500000 800000 = 0 := by decide
+    kurator22 true false true = .nichtGeregelt ∧ kurator22 true true false = .nichtGeregelt := by decide
 
 end AustrianLawLean.EO.Exekutionspaket19

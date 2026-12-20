@@ -57,12 +57,14 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt.
 * **Ende der vier oder sechs Wochen an einem freien Tag (§ 25 Abs 3):** Die Frist ist eine Frist des Vollstreckungsorgans; ob ihr Ende an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO (über § 78 EO) verschoben wird, sagt der Text nicht: offener Rahmen zwischen keiner Verschiebung und § 126 ZPO (`vollzugsfrist25`). Ob das Vollzugsgebiet überwiegend dünn und verstreut besiedelt ist, ist eine Wertung; ist sie offen, reicht der Rahmen vom frühesten Ende der vier bis zum spätesten Ende der sechs Wochen.
 * **‚möglichst nach der Reihenfolge‘ (§ 25 Abs 1 Satz 2):** Wann die Minimierung der Wegstrecken eine andere Reihenfolge rechtfertigt, ist eine Wertung (`reihenfolge25`).
 * **Erfüllung und Schuldurkunden (§ 25a Abs 2 Satz 1):** ‚wenn er durch die Leistung seine Verbindlichkeit erfüllt hat‘ liest das Modell als: das Geleistete erreicht die hereinzubringende Forderung (`schuldurkunde25a`). Bei einer Teilleistung sagt der Text nichts.
+* **Andere Aufforderung (§ 25a Abs 1):** Der Text ordnet die Aufforderung am Vollzugsort unmittelbar vor dem Vollzug an den Verpflichteten an; ob eine Aufforderung an einem anderen Ort, zu anderer Zeit oder an einen anderen die Pflicht erfüllt, sagt er nicht (kein ‚nur‘): ‚nicht geregelt‘ (`aufforderung25a`).
 * **Andere Kosten (§ 25a Abs 3 Satz 2):** Wer andere Kosten der bargeldlosen Zahlung trägt (etwa Bankspesen), sagt der Text nicht (`kostenBund25a`).
 
 ## Befunde
 
 Das Modul `Vollstreckungsorgan24` bildet §§ 24, 25 und 25a EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
+* **Vollstreckungsorgane für andere Module (`Organ24`, `einschreiten24_gdw`):** Die Aufzählung `Organ24` (Gerichtsvollzieher, anderer Gerichtsbediensteter) rechnet über `einschreiten24` mit § 24 Abs 1: Für alle Wertungen schreitet ein Gerichtsvollzieher ein, ein anderer Gerichtsbediensteter sicher genau dann, wenn der besondere Fall vorliegt und er geeignet ist.
 * **Gerichtsvollzieher im Auftrag des Gerichts (`organ24_wie_16`):** Für alle Bediensteten und Wertungen: Wer als Vollstreckungsorgan einschreitet, handelt nach `Vollzug16.imAuftragDesGerichts16` im Auftrag und unter Leitung des Gerichts.
 * **Aufteilung nach Gebieten (`aufteilung24_grenze`):** Ein Gerichtsvollzieher: ‚nicht geregelt‘; zwei: aufzuteilen.
 * **Vier Wochen mit Feiertag (`vollzugsfrist25_feiertag`):** Vollzugsauftrag am Dienstag, 10. 11. 2026 erhalten: Die vier Wochen enden rechnerisch am Feiertag 8. 12. 2026, mit Verschiebung nach § 126 ZPO am 9. 12.; die erste Vollzugshandlung am 8. 12. ist rechtzeitig, am 9. 12. `offen`, am 10. 12. nicht mehr; am Tag des Erhalts rechtzeitig, vor dem Erhalt unmögliche Eingabe (`none`). Im dünn besiedelten Gebiet enden die sechs Wochen am Dienstag, 22. 12. 2026.
@@ -71,7 +73,7 @@ Das Modul `Vollstreckungsorgan24` bildet §§ 24, 25 und 25a EO in Definitionen 
 
 **Annahmen:**
 
-* Kodierung: Pflicht oder Befugnis = `besteht`; ‚erst nach‘, ‚darf nicht‘ und ‚innerhalb‘ nicht eingehalten = `ausgeschlossen`; ‚so lange … bis‘ begrenzt die Pflicht, danach ‚nicht geregelt‘; der Text schweigt = ‚nicht geregelt‘.
+* Kodierung: Pflicht oder Befugnis = `besteht`; ‚erst nach‘, ‚darf nicht‘ und ‚innerhalb‘ nicht eingehalten = `ausgeschlossen`; ‚so lange … bis‘ begrenzt die Pflicht, danach ‚nicht geregelt‘; der Text schweigt = ‚nicht geregelt‘, auch für eine Aufforderung, die nicht den Merkmalen des § 25a Abs 1 entspricht (kein Umkehrschluss).
 * Die Wochen rechnen ab dem Tag des Erhalts wie § 125 Abs 2 ZPO; rechtzeitig ist eine Vollzugshandlung bis zum letzten Tag der Frist einschließlich. Beträge in Cent.
 
 ## Mutationstest
@@ -79,6 +81,8 @@ Das Modul `Vollstreckungsorgan24` bildet §§ 24, 25 und 25a EO in Definitionen 
 `tools/mutiere.py` mit `-j 1`: 59 Mutanten, 49 gültig, 46 getötet, 3 überlebt, 10 ungültig. Zwei Überlebende setzten in `zahlungAnOrgan25a` zusätzlich ‚Gläubiger‘ oder ‚gerichtlich erkannt‘; getötet mit den Teilsätzen zu den Feldern in `zahlungAnOrgan25a_befreit`. Nachlauf `-j 1 --def zahlungAnOrgan25a`: 3 Mutanten, 3 gültig, 3 getötet. Gleichwertig überlebt: `zahlungsweg25a` mit `empfang25a .sonstige` statt `empfang25a .zahlung` (beide `besteht`).
 
 Handmutanten für `rechtsmittelGegenWeisung25`, `benachrichtigung25`, `empfang25a` und `kostenBund25a`, die keinen gültigen Werkzeug-Mutanten haben (Kopien unter `~/scratch/eo/tmp-Vollstreckungsorgan24/hm/`): 9, alle getötet (je ein Zweig auf einen anderen Ausgang, Wertung nicht verneint, Folge statt Ausschluss; `taetigkeit25_beispiele`, `benachrichtigung25_beispiele`, `leistung25a_beispiele`, `gegenleistung25a_beispiele`).
+
+Nachlauf nach dem Review (`-j 1 --def aufforderung25a --def einschreiten24 --def Organ24.bediensteter --def quittungen25a`): 11 Mutanten, 10 gültig, 9 getötet, 1 überlebt, 1 ungültig. Gleichwertig überlebt: `einschreiten24` mit vertauschten Wertungen (über `vollstreckungsorgan24` geht beides in das kommutative Kleene-‚und‘).
 
 ## Nicht modelliert
 
@@ -89,7 +93,7 @@ Alle Stellen der §§ 24, 25 und 25a sind in Definitionen oder Sätzen zugeordne
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24, 25, 25a EO, OGH RS0000671, RS0000668, RS0000669 | `organ24_wie_16`, `vollzugsfrist25_feiertag`, `vollzugsfrist25_wie_125`, `zahlungAnOrgan25a_befreit`, `schuldurkunde25a_wie_1428`
+-- Modultabelle: §§ 24, 25, 25a EO, OGH RS0000671, RS0000668, RS0000669 | `einschreiten24_gdw`, `organ24_wie_16`, `vollzugsfrist25_feiertag`, `vollzugsfrist25_wie_125`, `zahlungAnOrgan25a_befreit`, `schuldurkunde25a_wie_1428`
 
 namespace AustrianLawLean.EO.Vollstreckungsorgan24
 
@@ -120,6 +124,25 @@ def vollstreckungsorgan24 (b : Bediensteter24) (besondererFall geeignet : Wertun
   | .gerichtsvollzieher => .besteht
   | .andererGerichtsbediensteter => folgeWenn (besondererFall.und geeignet)
   | .keinGerichtsbediensteter => .nichtGeregelt
+
+/-- Die Vollstreckungsorgane des § 24 Abs 1, wie andere Module sie verwenden (§§ 25 bis 34 sprechen vom ‚Vollstreckungsorgan‘): ein Gerichtsvollzieher (Satz 1) oder ein anderer Gerichtsbediensteter, der in einem besonderen Fall herangezogen wird (Satz 2). Ob er wirklich einschreiten darf, rechnet `einschreiten24`. -/
+inductive Organ24 where
+  /-- Ein Gerichtsvollzieher (§ 24 Abs 1 Satz 1). -/
+  | gerichtsvollzieher
+  /-- Ein anderer Gerichtsbediensteter, in einem besonderen Fall herangezogen (§ 24 Abs 1 Satz 2). -/
+  | andererGerichtsbediensteter
+  deriving DecidableEq, Repr
+
+/-- Das Organ als Bediensteter im Sinn von `Bediensteter24`.
+    * Keine Stelle des Gesetzes; Baustein. -/
+def Organ24.bediensteter : Organ24 → Bediensteter24
+  | .gerichtsvollzieher => .gerichtsvollzieher
+  | .andererGerichtsbediensteter => .andererGerichtsbediensteter
+
+/-- **§ 24 Abs 1 (für andere Module):** Darf das Organ als Vollstreckungsorgan einschreiten? Rechnet über `vollstreckungsorgan24`: ein Gerichtsvollzieher immer (`besteht`), ein anderer Gerichtsbediensteter im besonderen Fall und wenn er geeignet ist (Wertungen).
+    * Keine Stelle des Gesetzes; Baustein zu § 24 Abs 1 (`vollstreckungsorgan24`). -/
+def einschreiten24 (o : Organ24) (besondererFall geeignet : Wertung) : Ausgang :=
+  vollstreckungsorgan24 o.bediensteter besondererFall geeignet
 
 /-- **§ 24 Abs 2:** Sind die Geschäfte nach Gebieten aufzuteilen? Bei mindestens zwei Gerichtsvollziehern an einem Gericht `besteht`; sonst sagt der Text nichts.
     * @key p24/abs2 -/
@@ -191,10 +214,10 @@ def benachrichtigung25 (gesetzSiehtAnderesVor : Wertung) : Ausgang :=
 
 /-! ## Aufforderung zur Leistung, Empfang, Quittung (§ 25a) -/
 
-/-- **§ 25a Abs 1:** Genügt die Aufforderung der Pflicht des Vollstreckungsorgans? Nur am Vollzugsort, unmittelbar vor dem Vollzug, an den Verpflichteten zur Leistung der hereinzubringenden Forderung: `besteht`; fehlt eines davon, `ausgeschlossen`.
+/-- **§ 25a Abs 1:** Genügt die Aufforderung der Pflicht des Vollstreckungsorgans? Am Vollzugsort, unmittelbar vor dem Vollzug, an den Verpflichteten zur Leistung der hereinzubringenden Forderung: `besteht`. Fehlt eines davon, sagt Abs 1 nichts (‚nicht geregelt‘): Der Text normiert die Pflicht, nicht die Unzulänglichkeit einer anderen Aufforderung (kein ‚nur‘).
     * @key p25a/abs1 -/
 def aufforderung25a (amVollzugsort unmittelbarVorVollzug anVerpflichteten : Bool) : Ausgang :=
-  if amVollzugsort && unmittelbarVorVollzug && anVerpflichteten then .besteht else .ausgeschlossen
+  if amVollzugsort && unmittelbarVorVollzug && anVerpflichteten then .besteht else .nichtGeregelt
 
 /-- Was dem Vollstreckungsorgan geleistet wird (§ 25a Abs 2 Satz 1). -/
 inductive Leistung25a where
@@ -300,6 +323,12 @@ theorem organ24_wie_16 (b : Bediensteter24) (f g : Wertung) (h : vollstreckungso
   rintro rfl
   simp [vollstreckungsorgan24] at h
 
+/-- **§ 24 Abs 1, Organe für andere Module (für alle Wertungen):** Ein Gerichtsvollzieher schreitet immer ein; ein anderer Gerichtsbediensteter genau dann sicher, wenn der besondere Fall vorliegt und er geeignet ist. -/
+theorem einschreiten24_gdw (f g : Wertung) :
+    einschreiten24 .gerichtsvollzieher f g = .besteht ∧
+    (einschreiten24 .andererGerichtsbediensteter f g = .besteht ↔ f = .ja ∧ g = .ja) := by
+  cases f <;> cases g <;> decide
+
 /-- **§ 24 Abs 2, Grenze:** Ein Gerichtsvollzieher: ‚nicht geregelt‘; zwei: nach Gebieten aufzuteilen. -/
 theorem aufteilung24_grenze :
     aufteilung24 1 = .nichtGeregelt ∧ aufteilung24 2 = .besteht ∧ aufteilung24 0 = .nichtGeregelt := by decide
@@ -378,16 +407,17 @@ theorem benachrichtigung25_beispiele :
     benachrichtigung25 .nein = .ausgeschlossen ∧ benachrichtigung25 .ja = .nichtGeregelt ∧
     benachrichtigung25 .offen = .offen := by decide
 
-/-- **§ 25a Abs 1 und 2:** Aufforderung am Vollzugsort unmittelbar vor dem Vollzug; Empfang und Quittung; Schuldurkunden nur bei voller Leistung, auf Verlangen und wenn ausgehändigt; Grenze 1 Cent. -/
+/-- **§ 25a Abs 1 und 2:** Aufforderung am Vollzugsort unmittelbar vor dem Vollzug (eine andere Aufforderung regelt Abs 1 nicht); Empfang; Quittung durch das Organ nach einer Leistung an das Organ; Schuldurkunden nur bei voller Leistung, auf Verlangen und wenn ausgehändigt; Grenze 1 Cent. -/
 theorem leistung25a_beispiele :
-    aufforderung25a true true true = .besteht ∧ aufforderung25a false true true = .ausgeschlossen ∧
-    aufforderung25a true false true = .ausgeschlossen ∧ aufforderung25a true true false = .ausgeschlossen ∧
+    aufforderung25a true true true = .besteht ∧ aufforderung25a false true true = .nichtGeregelt ∧
+    aufforderung25a true false true = .nichtGeregelt ∧ aufforderung25a true true false = .nichtGeregelt ∧
     empfang25a .zahlung = .besteht ∧ empfang25a .sonstige = .besteht ∧ empfang25a .nichtZuErzwingen = .nichtGeregelt ∧
     schuldurkunde25a 100000 100000 true true = some .besteht ∧
     schuldurkunde25a 99999 100000 true true = some .nichtGeregelt ∧
     schuldurkunde25a 100000 100000 false true = some .nichtGeregelt ∧
     schuldurkunde25a 100000 100000 true false = some .nichtGeregelt ∧
-    schuldurkunde25a 0 0 true true = none := by decide
+    schuldurkunde25a 0 0 true true = none ∧
+    (quittungen25a true .nichtGeregelt).organ = .besteht ∧ (quittungen25a false .besteht).organ = .nichtGeregelt := by decide
 
 /-- **Abgleich mit `ABGB.ZahlungPerson` (RS0000669 und § 1424 ABGB):** Die Zahlung an das Vollstreckungsorgan befreit, und zwar allein als Zahlung an einen Machthaber (das Organ ist weder Gläubiger noch gerichtlich erkannter Eigentümer der Forderung); nach ihr ist eine Aufschiebung ausgeschlossen (RS0000668). -/
 theorem zahlungAnOrgan25a_befreit :
@@ -400,13 +430,6 @@ theorem schuldurkunde25a_wie_1428 (g f : Nat) (hf : f ≠ 0) :
     schuldurkunde25a g f true true = some .besteht ↔
       ABGB.HinterlegungQuittung.pflicht1428 (decide (f ≤ g)) = .rueckgabe := by
   by_cases h : f ≤ g <;> simp [schuldurkunde25a, ABGB.HinterlegungQuittung.pflicht1428, hf, h]
-
-/-- **§ 25a Abs 2 Satz 2 (für alle Eingaben):** Das Recht auf eine Quittung des Gläubigers ist gleich, ob an das Vollstreckungsorgan geleistet wurde oder nicht. -/
-theorem quittungen25a_unberuehrt (r : Ausgang) :
-    (quittungen25a true r).glaeubiger = (quittungen25a false r).glaeubiger ∧
-    (quittungen25a true r).glaeubiger = r ∧ (quittungen25a true r).organ = .besteht ∧
-    (quittungen25a false r).organ = .nichtGeregelt := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- **§ 25a Abs 2 Satz 3 und Abs 3:** Gegenleistung durch das Organ während des Verfahrens; bar und bargeldlos gleich; Kosten der Geräte trägt der Bund. -/
 theorem gegenleistung25a_beispiele :

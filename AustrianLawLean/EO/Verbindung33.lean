@@ -1,10 +1,12 @@
 import AustrianLawLean.EO.Mitwirkung27a
 import AustrianLawLean.ZPO.UnterbrechungVerfahren
+import AustrianLawLean.EO.Zustaendigkeit5b
+import AustrianLawLean.EO.Vollzug16
 
 /-!
 # Verbindung und Trennung der Exekutionsverfahren, Tod des Verpflichteten (§§ 33, 34 EO)
 
-Das Modul erfasst die Pflicht, alle Exekutionsverfahren auf das bewegliche Vermögen wegen einer Geldforderung gegen einen Verpflichteten zu verbinden, samt Übersendung des Verbindungsbeschlusses und den Kosten des Abs 3 (§ 33 Abs 1 und 3), die Trennung nach der Bewilligung (§ 33 Abs 2 und 4) und die Fortführung der Exekution nach dem Tod des Verpflichteten mit Erbantrittserklärung, Verlassenschaftskurator oder einstweiligem Vertreter des Nachlasses (§ 34). Tage als `ZPO.UebergangRegel.KalenderTag`; die Bausteine `Mitwirkung27a.beide27a` und `Mitwirkung27a.zuvor27a` kommen aus `Mitwirkung27a`. § 34 wird mit der Unterbrechung des Prozesses durch den Tod einer Partei verglichen (§ 155 ZPO, `ZPO.UnterbrechungVerfahren`).
+Das Modul erfasst die Pflicht, alle Exekutionsverfahren auf das bewegliche Vermögen wegen einer Geldforderung gegen einen Verpflichteten zu verbinden, samt Übersendung des Verbindungsbeschlusses und den Kosten des Abs 3 (§ 33 Abs 1 und 3), die Trennung nach der Bewilligung (§ 33 Abs 2 und 4) und die Fortführung der Exekution nach dem Tod des Verpflichteten mit Erbantrittserklärung, Verlassenschaftskurator oder einstweiligem Vertreter des Nachlasses (§ 34). Tage als `ZPO.UebergangRegel.KalenderTag`; der Baustein `Mitwirkung27a.zuvor27a` kommt aus `Mitwirkung27a`, die Sichten aus `Zustaendigkeit5b` (`Zustaendigkeit5b.Sicht5b`, `Zustaendigkeit5b.beide5b`), die Empfänger des Verbindungsbeschlusses aus der Aufzählung der Organe `Vollzug16.Organ16`. § 34 wird mit der Unterbrechung des Prozesses durch den Tod einer Partei verglichen (§ 155 ZPO, `ZPO.UnterbrechungVerfahren`).
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 33 (`NOR40233547`), § 34 (`NOR40237067`).
 
@@ -48,14 +50,14 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 33 (2 Tre
 
 **Modell:** `fortfuehrung34` rechnet beide Sichten: Tod vor der Bewilligung nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung wie nach der Bewilligung; `fortfuehrungBeide34` gibt dort `offen` (`fortfuehrung34_sichten`). Für einen Tod nach der Bewilligung stimmen die Sichten für alle Eingaben überein (`fortfuehrung34_nach_bewilligung_gleich`).
 
-### Antrag beim Exekutionsgericht nur in dringenden Fällen
+### Antrag beim Exekutionsgericht in dringenden Fällen
 **Art:** Einschränkung
 
 **Wortlaut:** § 34 Abs 1 Satz 3 EO: „Der Antrag kann bei dem zur Abhandlung des Nachlasses oder bei dem zur Bewilligung der Exekution zuständigen Gericht gestellt werden.“ (`NOR40237067`)
 
 **Rechtsprechung:** OGH RS0000692, Entscheidung von 1974: »Wenn noch keine Erbserklärung abgegeben und kein Verlassenschaftskurator bestellt worden ist, kann der betreibende Gläubiger in sinngemäßer Anwendung des § 811 ABGB und des § 34 Abs 1 EO die Bestellung eines Verwalters beim Abhandlungsgericht, in dringenden Fällen beim Exekutionsgericht beantragen.«
 
-**Modell:** `antragsgericht34` rechnet beide Sichten: beim Bewilligungsgericht nach dem Wortlaut `besteht`, nach der Rechtsprechung nur bei Dringlichkeit (Wertung); beim Abhandlungsgericht in beiden (`antragsgericht34_sichten`). Der Rechtssatz ist von 1974; ob er zur geltenden Fassung des Satzes 3 noch trägt, ist nicht geprüft.
+**Modell:** `antragsgericht34` rechnet beide Sichten: beim Bewilligungsgericht nach dem Wortlaut `besteht`; nach der Rechtsprechung ist die Dringlichkeit (Wertung) notwendige Bedingung, ohne sie `ausgeschlossen` (Folgerung aus der Gegenüberstellung ‚beim Abhandlungsgericht, in dringenden Fällen beim Exekutionsgericht‘); beim Abhandlungsgericht in beiden `besteht`. `antragsgerichtBeide34` gibt ohne Dringlichkeit `offen` (`antragsgericht34_sichten`). Der Rechtssatz ist von 1974; ob er zur geltenden Fassung des Satzes 3 noch trägt, ist nicht geprüft.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -71,18 +73,21 @@ Das Modul `Verbindung33` bildet §§ 33 und 34 in Definitionen und Sätzen ab; a
 * **Symmetrie (`verbinden33_symm`):** Für alle Verfahren ist die Verbindungspflicht symmetrisch.
 * **Abs 1 und 4 (`trennung33_keine_verbindung`):** Für alle Verfahren gegen mehrere Verpflichtete gibt es keine Verbindungspflicht nach Abs 1, nur die Trennung nach Abs 4.
 * **Übersendung (`uebersendung33_grenze`):** Vollzugsauftrag am 7. 12. 2026: Beschluss am 8. 12. zu übersenden, am 7. 12. `offen`, am 6. 12. ‚nicht geregelt‘.
-* **Abweichung von § 155 ZPO (`fortfuehrung34_und_155ZPO`):** Im Prozess unterbricht der Tod einer durch einen Rechtsanwalt vertretenen Partei das Verfahren nicht (`ZPO.UnterbrechungVerfahren.unterbrechungBeiTodWortlaut`); im Exekutionsverfahren kann ohne Erbantrittserklärung, Kurator oder einstweiligen Vertreter nicht fortgeführt werden, wie immer der Verpflichtete vertreten war. Mit dem Kurator stimmen beide überein (`ZPO.UnterbrechungVerfahren.unterbrechungDauert`). § 34 ist eine andere Anordnung im Sinn des § 78 Abs 1 EO.
+* **Abweichung von § 155 ZPO (`fortfuehrung34_und_155ZPO`):** Für jede Vertretung durch einen Rechtsanwalt unterbricht im Prozess der Tod der Partei das Verfahren nicht (`ZPO.UnterbrechungVerfahren.unterbrechungBeiTodWortlaut`); im Exekutionsverfahren kann für jeden Tod nach der Bewilligung ohne Erbantrittserklärung, Kurator oder einstweiligen Vertreter nicht fortgeführt werden (Folgerung aus ‚Sonst muss … beantragen‘ und ‚zu diesem Behufe‘). § 34 kennt die Vertretung nicht als Voraussetzung; das gilt daher auch bei anwaltlicher Vertretung. Mit dem Kurator stimmen beide überein (`ZPO.UnterbrechungVerfahren.unterbrechungDauert`). § 34 ist eine andere Anordnung im Sinn des § 78 Abs 1 EO.
+* **Verschiedene Verpflichtete (`verbinden33_beispiele`):** Räumungskosten vor der Räumung schließen die Verbindung nur gegen denselben Verpflichteten aus; gegen verschiedene oder mehrere Verpflichtete sagt Abs 1 nichts.
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis = `besteht`; ausdrücklich ausgeschlossen (‚erst nach Durchführung der Räumung‘, ‚nur gegen die Erben‘, ‚nur wegen Nachlaßschulden‘) = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. ‚kann‘ in § 34 ist eine Befugnis.
 * Verpflichtete und Gerichte sind Nummern; ein Verfahren ohne Verpflichteten ist eine unmögliche Eingabe (`none`).
 * Tage als `KalenderTag`; die Reihenfolge innerhalb eines Tages ist keine Eingabe.
-* Wer Vollstreckungsorgan oder Verwalter ist (§§ 24, 25 EO, Module des anderen Teils von Paket 2), ist keine Eingabe.
+* Wer Vollstreckungsorgan oder Verwalter ist (§ 24 EO, `Vollstreckungsorgan24.vollstreckungsorgan24`), ist hier keine Eingabe; die Empfänger des Beschlusses sind die Organe der Aufzählung `Vollzug16.Organ16`.
 
 ## Mutationstest
 
-`tools/mutiere.py` (`-j 1`): 28 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 6 ungültig. Ohne gültigen Mutanten des Werkzeugs: `erfasst33`, `uebersendung33`, `antragsgericht34`; fünf Handmutanten (Kosten des Abs 3 ‚nicht geregelt‘, Räumungskosten vor der Räumung `besteht`, Übersendung an andere `besteht`, Wortlaut beim Bewilligungsgericht nur bei Dringlichkeit, anderes Gericht `ausgeschlossen`) brechen alle den Bau.
+Erster Lauf (`tools/mutiere.py`, `-j 1`, vor dem Review): 28 Mutanten, 22 gültig, 22 getötet, 0 überlebt, 6 ungültig; Handmutanten für `erfasst33` brechen den Bau.
+
+Nachlauf nach dem Review (nur `verbinden33`, `uebersendung33`, `antragsgericht34`, `antragsgerichtBeide34`, `fortfuehrungBeide34`): 15 Mutanten, 9 gültig, 9 getötet, 0 überlebt, 6 ungültig. Ohne gültigen Mutanten des Werkzeugs: `uebersendung33`, `antragsgericht34`, `antragsgerichtBeide34`; sieben Handmutanten (Kopien unter dem Scratch-Verzeichnis: Übersendung an das Gericht `besteht`, `notwendigeBedingung` statt `folgeWenn`, ohne Dringlichkeit ‚nicht geregelt‘, mit Dringlichkeit ‚nicht geregelt‘, anderes Gericht `ausgeschlossen`, beide Sichten nur Wortlaut, nur Rechtsprechung) brechen alle den Bau.
 
 ## Nicht modelliert
 
@@ -91,7 +96,7 @@ Alle Stellen der §§ 33 und 34 sind zugeordnet. Ferner nicht abgebildet: die Be
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33, 34 EO, OGH RS0000690, RS0000692, RS0000321, RS0000693 | `verbinden33_symm`, `trennung33_keine_verbindung`, `fortfuehrung34_sichten`, `fortfuehrung34_nach_bewilligung_gleich`, `fortfuehrung34_und_155ZPO`
+-- Modultabelle: §§ 33, 34 EO, OGH RS0000690, RS0000692, RS0000321, RS0000693 | `verbinden33_symm`, `trennung33_keine_verbindung`, `fortfuehrung34_sichten`, `fortfuehrung34_nach_bewilligung_gleich`, `fortfuehrung34_und_155ZPO`, `antragsgericht34_sichten`
 
 namespace AustrianLawLean.EO.Verbindung33
 
@@ -100,7 +105,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn folgeWenn notwendigeBedingung)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.EO.Mitwirkung27a (beide27a zuvor27a Sicht27a)
+open AustrianLawLean.EO.Mitwirkung27a (zuvor27a)
+open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 
 /-! ## Verbindung (§ 33) -/
 
@@ -140,27 +146,24 @@ def erfasst33 (v : Verfahren33) : Ausgang :=
   | .beweglich, .kostenRaeumung false => .ausgeschlossen
   | _, _ => .nichtGeregelt
 
-/-- **§ 33 Abs 1 Satz 1:** ‚Alle Exekutionsverfahren auf das bewegliche Vermögen zur Hereinbringung einer Geldforderung gegen einen Verpflichteten sind zu verbinden‘: Sind beide erfasst (`erfasst33`) und richten sie sich gegen denselben einen Verpflichteten, `besteht` die Pflicht; ist eines vor der Räumung (`ausgeschlossen`), `ausgeschlossen`; verschiedene Verpflichtete oder mehrere in einem Verfahren: ‚nicht geregelt‘ (für mehrere gilt Abs 4, `trennung33`). Ein Verfahren ohne Verpflichteten: `none`.
+/-- **§ 33 Abs 1 Satz 1:** ‚Alle Exekutionsverfahren auf das bewegliche Vermögen zur Hereinbringung einer Geldforderung gegen einen Verpflichteten sind zu verbinden‘: Richten sich beide gegen denselben einen Verpflichteten, `besteht` die Pflicht, wenn beide erfasst sind (`erfasst33`), und ist sie `ausgeschlossen`, wenn eines vor der Räumung steht (Abs 3: ‚erst nach Durchführung der Räumung‘). Verschiedene Verpflichtete oder mehrere in einem Verfahren: Abs 1 sagt nichts, auch nicht vor der Räumung (‚nicht geregelt‘, kein Umkehrschluss; für mehrere gilt Abs 4, `trennung33`). Ein Verfahren ohne Verpflichteten: `none`.
     * @key p33/abs1/satz1 -/
 def verbinden33 (a b : Verfahren33) : Option Ausgang :=
   if a.verpflichtete = [] ∨ b.verpflichtete = [] then none
-  else if erfasst33 a = .ausgeschlossen ∨ erfasst33 b = .ausgeschlossen then some .ausgeschlossen
   else match a.verpflichtete, b.verpflichtete with
-    | [x], [y] => some (if x = y ∧ erfasst33 a = .besteht ∧ erfasst33 b = .besteht then .besteht else .nichtGeregelt)
+    | [x], [y] =>
+      if x = y then
+        if erfasst33 a = .ausgeschlossen ∨ erfasst33 b = .ausgeschlossen then some .ausgeschlossen
+        else if erfasst33 a = .besteht ∧ erfasst33 b = .besteht then some .besteht
+        else some .nichtGeregelt
+      else some .nichtGeregelt
     | _, _ => some .nichtGeregelt
 
-/-- Wem ein Verbindungsbeschluss zu übersenden ist (§ 33 Abs 1 Satz 2). -/
-inductive Empfaenger33 where
-  | verwalter
-  | vollstreckungsorgan
-  | andere
-  deriving DecidableEq, Repr
-
-/-- **§ 33 Abs 1 Satz 2:** ‚Ein nach Erteilung des Vollzugsauftrags ergehender Verbindungsbeschluss ist dem Verwalter und dem Vollstreckungsorgan zu übersenden‘: Liegt der Vollzugsauftrag vor dem Beschluss (`zuvor27a`), `besteht` die Pflicht gegenüber beiden; am selben Tag `offen`; ein früherer Beschluss: ‚nicht geregelt‘. Anderen gegenüber ‚nicht geregelt‘.
+/-- **§ 33 Abs 1 Satz 2:** ‚Ein nach Erteilung des Vollzugsauftrags ergehender Verbindungsbeschluss ist dem Verwalter und dem Vollstreckungsorgan zu übersenden‘: Liegt der Vollzugsauftrag vor dem Beschluss (`zuvor27a`), `besteht` die Pflicht gegenüber beiden; am selben Tag `offen`; ein früherer Beschluss: ‚nicht geregelt‘. Empfänger nach der Aufzählung der Organe `Vollzug16.Organ16`; dem Gericht gegenüber ‚nicht geregelt‘.
     * @key p33/abs1/satz2 -/
-def uebersendung33 (vollzugsauftrag : Option KalenderTag) (beschluss : KalenderTag) (e : Empfaenger33) : Ausgang :=
+def uebersendung33 (vollzugsauftrag : Option KalenderTag) (beschluss : KalenderTag) (e : Vollzug16.Organ16) : Ausgang :=
   match e with
-  | .andere => .nichtGeregelt
+  | .gericht => .nichtGeregelt
   | _ => folgeWenn (zuvor27a vollzugsauftrag beschluss)
 
 /-- **§ 33 Abs 2 und 4:** Sind die Verfahren nach der Exekutionsbewilligung zu trennen? Abs 2: eine Exekution nach Abs 1, die mit einem Antrag auf Exekution auf das unbewegliche Vermögen zur Hereinbringung einer Geldforderung verbunden wird; Abs 4: die Exekution ‚gegen mehr als einen Verpflichteten bewilligt‘. Nach der Bewilligung `besteht`; vor ihr ‚nicht geregelt‘ (‚nach der Exekutionsbewilligung‘). Keine Verpflichteten: `none`.
@@ -191,7 +194,7 @@ inductive Stand34 where
     * @key p34/abs1/satz1
     * @key p34/abs1/satz2
     * @key p34/abs2 -/
-def fortfuehrung34 (s : Sicht27a) (bewilligung tod : KalenderTag) (hinterlassenesVermoegen : Bool) (stand : Stand34)
+def fortfuehrung34 (s : Sicht5b) (bewilligung tod : KalenderTag) (hinterlassenesVermoegen : Bool) (stand : Stand34)
     (liegenschaftAngemerktVorTod : Bool) : Ausgang :=
   let kern : Ausgang :=
     if !hinterlassenesVermoegen then .nichtGeregelt
@@ -206,7 +209,7 @@ def fortfuehrung34 (s : Sicht27a) (bewilligung tod : KalenderTag) (hinterlassene
 /-- **§ 34 Abs 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p34/abs1/satz1 -/
 def fortfuehrungBeide34 (bewilligung tod : KalenderTag) (hinterlassenesVermoegen : Bool) (stand : Stand34) (liegenschaftAngemerktVorTod : Bool) : Ausgang :=
-  beide27a (fortfuehrung34 .wortlaut bewilligung tod hinterlassenesVermoegen stand liegenschaftAngemerktVorTod)
+  beide5b (fortfuehrung34 .wortlaut bewilligung tod hinterlassenesVermoegen stand liegenschaftAngemerktVorTod)
     (fortfuehrung34 .rechtsprechung bewilligung tod hinterlassenesVermoegen stand liegenschaftAngemerktVorTod)
 
 /-- **§ 34 Abs 1 Satz 2 und Abs 2:** Muss der Gläubiger die Bestellung eines einstweiligen Vertreters beantragen? ‚Sonst‘ (weder Erbantrittserklärung noch Kurator noch Vertreter) `besteht` das Erfordernis, außer bei der vor dem Tod angemerkten Liegenschaftsexekution (Abs 2: ‚ohne vorherige Bestellung‘, `ausgeschlossen`). Sonst ‚nicht geregelt‘.
@@ -217,15 +220,25 @@ def vertreterZuBeantragen34 (stand : Stand34) (liegenschaftAngemerktVorTod : Boo
   | .keiner => if liegenschaftAngemerktVorTod then .ausgeschlossen else .besteht
   | _ => .nichtGeregelt
 
-/-- **§ 34 Abs 1 Satz 3 (je Sicht):** Bei welchem Gericht kann der Antrag gestellt werden? Nach dem **Wortlaut** ‚bei dem zur Abhandlung des Nachlasses oder bei dem zur Bewilligung der Exekution zuständigen Gericht‘ (`besteht`; ein anderes ‚nicht geregelt‘). Nach der **Rechtsprechung** (OGH RS0000692, 1974) beim Abhandlungsgericht, ‚in dringenden Fällen beim Exekutionsgericht‘ (hier das Bewilligungsgericht; Befugnis bei Dringlichkeit, Wertung).
+/-- **§ 34 Abs 1 Satz 3 (je Sicht):** Bei welchem Gericht kann der Antrag gestellt werden? Nach dem **Wortlaut** ‚bei dem zur Abhandlung des Nachlasses oder bei dem zur Bewilligung der Exekution zuständigen Gericht‘ (`besteht`; ein anderes ‚nicht geregelt‘). Nach der **Rechtsprechung** (OGH RS0000692, 1974) beim Abhandlungsgericht, ‚in dringenden Fällen beim Exekutionsgericht‘ (hier das Bewilligungsgericht): Dringlichkeit (Wertung) ist eine notwendige Bedingung, ohne sie `ausgeschlossen` (Folgerung aus der Gegenüberstellung der beiden Gerichte; das Wort ‚nur‘ steht nicht im Rechtssatz). Ist sie erfüllt, gibt Satz 3 die Befugnis (`besteht`).
     * @key p34/abs1/satz3 -/
-def antragsgericht34 (s : Sicht27a) (abhandlungsgericht bewilligungsgericht g : Nat) (dringend : Wertung) : Ausgang :=
+def antragsgericht34 (s : Sicht5b) (abhandlungsgericht bewilligungsgericht g : Nat) (dringend : Wertung) : Ausgang :=
   if g = abhandlungsgericht then .besteht
   else if g = bewilligungsgericht then
     match s with
     | .wortlaut => .besteht
-    | .rechtsprechung => folgeWenn dringend
+    | .rechtsprechung =>
+      match dringend with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen
   else .nichtGeregelt
+
+/-- **§ 34 Abs 1 Satz 3 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen`.
+    * @key p34/abs1/satz3 -/
+def antragsgerichtBeide34 (abhandlungsgericht bewilligungsgericht g : Nat) (dringend : Wertung) : Ausgang :=
+  beide5b (antragsgericht34 .wortlaut abhandlungsgericht bewilligungsgericht g dringend)
+    (antragsgericht34 .rechtsprechung abhandlungsgericht bewilligungsgericht g dringend)
 
 /-- **OGH RS0000321, RS0000054 und RS0000693 (zu § 34):** Exekution gegen die Verlassenschaft: War bei der Bewilligung schon eingeantwortet, ist das Verfahren nichtig, die Exekution kann ‚nur gegen die Erben‘ geführt werden (`ausgeschlossen`). Bis zur Einantwortung ‚kann nur wegen Nachlaßschulden Exekution geführt werden‘ (notwendige Bedingung, Wertung).
     * Keine Stelle des Gesetzes; Rechtssätze zu § 34. -/
@@ -237,12 +250,15 @@ def gegenNachlass34 (eingeantwortetBeiBewilligung : Bool) (nachlassschuld : Wert
 /-- Muster: ein Verfahren gegen einen Verpflichteten. -/
 def musterVerfahren33 (g : Gegenstand33) (z : Zweck33) (p : Nat) : Verfahren33 := ⟨g, z, [p]⟩
 
-/-- **§ 33 Abs 1 und 3:** Zwei Fahrnisexekutionen wegen Geld gegen denselben Verpflichteten: verbinden; gegen verschiedene ‚nicht geregelt‘; Kosten einer Unterlassungsexekution: verbinden; Räumungskosten vor der Räumung `ausgeschlossen`, danach verbinden; Liegenschaft ‚nicht geregelt‘; ohne Verpflichteten `none`. -/
+/-- **§ 33 Abs 1 und 3:** Zwei Fahrnisexekutionen wegen Geld gegen denselben Verpflichteten: verbinden; gegen verschiedene ‚nicht geregelt‘; Kosten einer Unterlassungsexekution: verbinden; Räumungskosten vor der Räumung gegen denselben Verpflichteten `ausgeschlossen`, gegen einen anderen oder neben einem Verfahren gegen mehrere ‚nicht geregelt‘, nach der Räumung verbinden; Liegenschaft ‚nicht geregelt‘; ohne Verpflichteten `none`. -/
 theorem verbinden33_beispiele :
     verbinden33 (musterVerfahren33 .beweglich .geldforderung 1) (musterVerfahren33 .beweglich .geldforderung 1) = some .besteht ∧
     verbinden33 (musterVerfahren33 .beweglich .geldforderung 1) (musterVerfahren33 .beweglich .geldforderung 2) = some .nichtGeregelt ∧
     verbinden33 (musterVerfahren33 .beweglich .geldforderung 1) (musterVerfahren33 .beweglich .kostenHandlungDuldungUnterlassung 1) = some .besteht ∧
     verbinden33 (musterVerfahren33 .beweglich .geldforderung 1) (musterVerfahren33 .beweglich (.kostenRaeumung false) 1) = some .ausgeschlossen ∧
+    verbinden33 (musterVerfahren33 .beweglich .geldforderung 1) (musterVerfahren33 .beweglich (.kostenRaeumung false) 2) = some .nichtGeregelt ∧
+    verbinden33 (musterVerfahren33 .beweglich (.kostenRaeumung false) 1) ⟨.beweglich, .geldforderung, [1, 2]⟩ = some .nichtGeregelt ∧
+    verbinden33 (musterVerfahren33 .beweglich (.kostenRaeumung false) 1) (musterVerfahren33 .unbeweglich .geldforderung 1) = some .ausgeschlossen ∧
     verbinden33 (musterVerfahren33 .beweglich .geldforderung 1) (musterVerfahren33 .beweglich (.kostenRaeumung true) 1) = some .besteht ∧
     verbinden33 (musterVerfahren33 .beweglich .geldforderung 1) (musterVerfahren33 .unbeweglich .geldforderung 1) = some .nichtGeregelt ∧
     verbinden33 (musterVerfahren33 .beweglich .geldforderung 1) (musterVerfahren33 .beweglich .anderer 1) = some .nichtGeregelt ∧
@@ -262,7 +278,7 @@ theorem verbinden33_symm (a b : Verfahren33) : verbinden33 a b = verbinden33 b a
 theorem uebersendung33_grenze :
     uebersendung33 (some (kt 2026 12 7)) (kt 2026 12 8) .verwalter = .besteht ∧
     uebersendung33 (some (kt 2026 12 7)) (kt 2026 12 8) .vollstreckungsorgan = .besteht ∧
-    uebersendung33 (some (kt 2026 12 7)) (kt 2026 12 8) .andere = .nichtGeregelt ∧
+    uebersendung33 (some (kt 2026 12 7)) (kt 2026 12 8) .gericht = .nichtGeregelt ∧
     uebersendung33 (some (kt 2026 12 7)) (kt 2026 12 7) .verwalter = .offen ∧
     uebersendung33 (some (kt 2026 12 7)) (kt 2026 12 6) .verwalter = .nichtGeregelt ∧
     uebersendung33 none (kt 2026 12 6) .verwalter = .nichtGeregelt := by
@@ -312,11 +328,14 @@ theorem fortfuehrung34_sichten :
     fortfuehrung34 .rechtsprechung (kt 2026 12 1) (kt 2026 11 30) true .keiner false = .ausgeschlossen := by
   decide
 
-/-- **Spannung (RS0000692):** Abhandlungsgericht 1, Bewilligungsgericht 2: Antrag beim Bewilligungsgericht nach dem Wortlaut `besteht`, nach der Rechtsprechung nur bei Dringlichkeit; beim Abhandlungsgericht in beiden; bei Gericht 3 ‚nicht geregelt‘. -/
+/-- **Spannung (RS0000692):** Abhandlungsgericht 1, Bewilligungsgericht 2: Antrag beim Bewilligungsgericht nach dem Wortlaut `besteht`, nach der Rechtsprechung in dringenden Fällen `besteht`, sonst `ausgeschlossen`, offene Dringlichkeit `offen`; beide Sichten zusammen ohne Dringlichkeit `offen`, mit ihr `besteht`; beim Abhandlungsgericht in beiden `besteht`; bei Gericht 3 ‚nicht geregelt‘. Sind Abhandlungs- und Bewilligungsgericht dasselbe, `besteht` auch ohne Dringlichkeit. -/
 theorem antragsgericht34_sichten :
-    antragsgericht34 .wortlaut 1 2 2 .nein = .besteht ∧ antragsgericht34 .rechtsprechung 1 2 2 .nein = .nichtGeregelt ∧
+    antragsgericht34 .wortlaut 1 2 2 .nein = .besteht ∧ antragsgericht34 .rechtsprechung 1 2 2 .nein = .ausgeschlossen ∧
     antragsgericht34 .rechtsprechung 1 2 2 .ja = .besteht ∧ antragsgericht34 .rechtsprechung 1 2 2 .offen = .offen ∧
-    antragsgericht34 .rechtsprechung 1 2 1 .nein = .besteht ∧ antragsgericht34 .wortlaut 1 2 3 .ja = .nichtGeregelt := by
+    antragsgericht34 .rechtsprechung 1 2 1 .nein = .besteht ∧ antragsgericht34 .wortlaut 1 2 3 .ja = .nichtGeregelt ∧
+    antragsgericht34 .rechtsprechung 1 2 3 .ja = .nichtGeregelt ∧ antragsgericht34 .rechtsprechung 2 2 2 .nein = .besteht ∧
+    antragsgerichtBeide34 1 2 2 .nein = .offen ∧ antragsgerichtBeide34 1 2 2 .ja = .besteht ∧ antragsgerichtBeide34 1 2 2 .offen = .offen ∧
+    antragsgerichtBeide34 1 2 1 .nein = .besteht ∧ antragsgerichtBeide34 1 2 3 .ja = .nichtGeregelt := by
   decide
 
 /-- **RS0000321, RS0000054, RS0000693:** Schon eingeantwortet: `ausgeschlossen`; vorher nur wegen Nachlassschulden. -/
@@ -325,13 +344,17 @@ theorem gegenNachlass34_beispiele :
     gegenNachlass34 false .ja = .nichtGeregelt ∧ gegenNachlass34 false .offen = .offen := by
   decide
 
-/-- **Abweichung von `ZPO.UnterbrechungVerfahren` (§ 155 ZPO, über § 78 Abs 1 EO):** Im Prozess unterbricht der Tod einer durch einen Rechtsanwalt vertretenen Partei das Verfahren nicht (`ausgeschlossen`); im Exekutionsverfahren kann nach § 34 ohne Erbantrittserklärung, Kurator oder einstweiligen Vertreter nicht fortgeführt werden, wie immer der Verpflichtete vertreten war (§ 34 ist eine andere Anordnung im Sinn des § 78 Abs 1). Gleich ist das Ende durch den Kurator: Im Prozess endet die Unterbrechung mit der Aufnahme durch den früh beantragten Kurator, im Exekutionsverfahren kann mit dem Kurator fortgeführt werden. -/
-theorem fortfuehrung34_und_155ZPO :
-    ZPO.UnterbrechungVerfahren.unterbrechungBeiTodWortlaut ⟨true, false⟩ = .ausgeschlossen ∧
-    fortfuehrungBeide34 (kt 2026 12 1) (kt 2026 12 8) true .keiner false = .ausgeschlossen ∧
+/-- **Abweichung von `ZPO.UnterbrechungVerfahren` (§ 155 ZPO, über § 78 Abs 1 EO; für jede Vertretung durch einen Rechtsanwalt und jeden Tod nach der Bewilligung):** Für jede Vertretung `v` der verstorbenen Partei mit Rechtsanwalt unterbricht im Prozess ihr Tod das Verfahren nicht (`ausgeschlossen`); im Exekutionsverfahren kann nach § 34 ohne Erbantrittserklärung, Kurator oder einstweiligen Vertreter nicht fortgeführt werden (`ausgeschlossen`; Folgerung aus ‚Sonst muss … beantragen‘ und ‚zu diesem Behufe‘). Die Vertretung ist keine Eingabe von `fortfuehrung34`: § 34 unterscheidet nicht danach, darum gilt der zweite Teil für jede Vertretung, auch die anwaltliche (§ 34 ist eine andere Anordnung im Sinn des § 78 Abs 1). Gleich ist das Ende durch den Kurator: Im Prozess endet die Unterbrechung mit der Aufnahme durch den früh beantragten Kurator, im Exekutionsverfahren kann mit dem Kurator fortgeführt werden. -/
+theorem fortfuehrung34_und_155ZPO (v : ZPO.UnterbrechungVerfahren.Vertretung) (hv : v.rechtsanwalt = true) (b t : KalenderTag)
+    (h : Datum.lt b.val t.val = true) :
+    ZPO.UnterbrechungVerfahren.unterbrechungBeiTodWortlaut v = .ausgeschlossen ∧
+    fortfuehrungBeide34 b t true .keiner false = .ausgeschlossen ∧
     ZPO.UnterbrechungVerfahren.unterbrechungDauert true true .durchKurator = .ausgeschlossen ∧
-    fortfuehrungBeide34 (kt 2026 12 1) (kt 2026 12 8) true .verlassenschaftskurator false = .besteht := by
-  decide
+    fortfuehrungBeide34 b t true .verlassenschaftskurator false = .besteht := by
+  refine ⟨?_, ?_, rfl, ?_⟩
+  · simp [ZPO.UnterbrechungVerfahren.unterbrechungBeiTodWortlaut, ZPO.UnterbrechungVerfahren.Vertretung.vertreten, hv]
+  · simp [fortfuehrungBeide34, fortfuehrung34, h, beide5b]
+  · simp [fortfuehrungBeide34, fortfuehrung34, h, beide5b]
 
 /-- **Satz (§ 34, für alle Eingaben):** Die Sichten weichen nur ab, wenn der Verpflichtete nicht nach der Bewilligung gestorben ist. -/
 theorem fortfuehrung34_nach_bewilligung_gleich (b t : KalenderTag) (h : Datum.lt b.val t.val = true) (v : Bool) (st : Stand34) (l : Bool) :
