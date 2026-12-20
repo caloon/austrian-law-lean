@@ -35,14 +35,14 @@ Gelesen und nicht übernommen: RS0113612, RS0096876, RS0091039, RS0096552, RS011
 * **OGH RS0132694** (`ECLI:AT:OGH0002:2019:RS0132694`): »Ein Angeklagter, der die Verfahrenssprache nicht versteht, hat das Recht auf schriftliche Übersetzung des noch nicht rechtskräftigen Urteils und Zustellung derselben gemeinsam mit dem Urteil.«
 * **OGH RS0135335** (`ECLI:AT:OGH0002:2025:RS0135335`): »Die Wortfolge "auf Verlangen" in § 56 Abs 2 erster Satz StPO stellt auf das Erfordernis eines vorherigen Herantretens des Beschuldigten an das Gericht (die Staatsanwaltschaft) als Voraussetzung für die Gewährung von kostenloser Übersetzungshilfe für den Kontakt mit dem Verteidiger ab.«
 * **OGH RS0132695** (`ECLI:AT:OGH0002:2019:RS0132695`): »Die Belehrung über die dem Angeklagten zustehenden Rechtsmittel gegen ein erstinstanzliches Urteil hat gemäß § 268 letzter Satz StPO grundsätzlich mündlich - im Fall des § 56 Abs 1 StPO samt Übersetzung - im Anschluss an die Urteilsverkündung zu erfolgen. Davon umfasst sind nicht nur die in Bezug auf die Anmeldung, sondern auch auf die Ausführung der in Frage kommenden Rechtsmittel zustehenden Rechte einschließlich der Belehrung über die Fristen, die Formerfordernisse für die Geltendmachung von Nichtigkeitsgründen und über die Beigebung eines Verteidigers nach § 61 Abs 2 StPO.«
-@@RS:RL0000250@@
-@@RS:RL0000173@@
+* **OLG Linz RL0000250** (`ECLI:AT:OLG0459:2024:RL0000250`, Oberlandesgericht Linz, 7Bs84/24p; Gericht zweiter Instanz, nicht der Oberste Gerichtshof): »Da auch § 56 StPO dem Angeklagten Rechte einräumt, ist die Abweisung der von diesem vor Beginn der Hauptverhandlung beauftragten Übersetzung weiterer Aktenteile eine beschlussmäßige Erledigung, gegen die Beschwerde nach § 87 Abs 1 StPO zusteht.«
+* **OLG Linz RL0000173** (`ECLI:AT:OLG0459:2016:RL0000173`, Oberlandesgericht Linz, 8Bs65/16i; Gericht zweiter Instanz, nicht der Oberste Gerichtshof): »Eine vom Vorsitzenden des Schöffensenates zwischen Anklageeinbringung und Beginn der Hauptverhandlung getroffene Entscheidung, entgegen dem darauf abzielenden Antrag des Angeklagten eine Übersetzung von (weiteren) Aktenteilen (derzeit) nicht zu veranlassen, ist eine (bloße) prozessleitende Verfügung (iSd § 35 Abs 2 letzter Halbsatz StPO), gegen die eine Beschwerde nicht zulässig ist.«
 
 ## Spannungen
 
 **Rechtsprechung gegeneinander:**
 
-* **Beschwerde gegen die Ablehnung der Übersetzung weiterer Aktenteile vor der Hauptverhandlung (RL0000250 gegen RL0000173):** Das Oberlandesgericht Wien hält die Abweisung der vor Beginn der Hauptverhandlung beauftragten Übersetzung weiterer Aktenteile einmal für eine beschlussmäßige Erledigung, gegen die die Beschwerde nach § 87 Abs 1 zusteht (RL0000250), einmal für eine bloße prozessleitende Verfügung, gegen die keine Beschwerde zulässig ist (RL0000173, Vorsitzender des Schöffensenats zwischen Anklageeinbringung und Beginn der Hauptverhandlung). Beide stammen vom Oberlandesgericht Wien (Zwischeninstanz, nicht vom Obersten Gerichtshof); das Modell rechnet die Frage nicht.
+* **Beschwerde gegen die Ablehnung der Übersetzung weiterer Aktenteile vor der Hauptverhandlung (RL0000250 gegen RL0000173):** Das Oberlandesgericht Linz (Geschäftszahlen 7Bs84/24p und 8Bs65/16i) hält die Abweisung der vor Beginn der Hauptverhandlung beauftragten Übersetzung weiterer Aktenteile einmal für eine beschlussmäßige Erledigung, gegen die die Beschwerde nach § 87 Abs 1 zusteht (RL0000250), einmal für eine bloße prozessleitende Verfügung, gegen die keine Beschwerde zulässig ist (RL0000173, Vorsitzender des Schöffensenats zwischen Anklageeinbringung und Beginn der Hauptverhandlung). Beide stammen vom Oberlandesgericht Linz (Zwischeninstanz, nicht vom Obersten Gerichtshof); das Modell rechnet die Frage nicht.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -91,9 +91,9 @@ def dolmetschRecht (sprichtVerfahrenssprache verstehtVerfahrenssprache : Bool) :
 def schriftlicheUebersetzungsRecht (dolmetschRechtBesteht : Ausgang) (zurWahrungDerVerteidigungsrechteErforderlich : Wertung) : Ausgang :=
   if dolmetschRechtBesteht = .besteht then vonWertungHinreichend zurWahrungDerVerteidigungsrechteErforderlich else .nichtGeregelt
 
-/-- § 56 Abs 1 Satz 3: Für das Verfahren zur Geltendmachung dieses Rechts gilt § 53 Abs 1 erster Satz sinngemäß: Die Stellen, bei denen das Recht geltend gemacht werden kann, sind jene der Akteneinsicht.
+/-- § 56 Abs 1 Satz 3: Für das Verfahren zur Geltendmachung dieses Rechts gilt § 53 Abs 1 erster Satz sinngemäß: Die Stellen, bei denen das Recht geltend gemacht werden kann, sind jene der Akteneinsicht (`none` im Rechtsmittelverfahren: der Satz nennt dort keine Stelle).
     * @key p56/abs1/satz3 -/
-def stellenFuerGeltendmachung (abschnitt : Verfahrensabschnitt) (abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt : Bool) : List Stelle :=
+def stellenFuerGeltendmachung (abschnitt : Verfahrensabschnitt) (abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt : Bool) : Option (List Stelle) :=
   Akteneinsicht.stellenFuerEinsicht abschnitt abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt
 
 /-- Ein Anlass für Dolmetschleistungen nach § 56 Abs 2 Satz 1. -/
@@ -128,7 +128,7 @@ theorem dolmetsch_beispiele :
     dolmetschRecht false true = .besteht ∧ dolmetschRecht true false = .besteht ∧ dolmetschRecht true true = .nichtGeregelt ∧
     schriftlicheUebersetzungsRecht .besteht .ja = .besteht ∧ schriftlicheUebersetzungsRecht .besteht .nein = .nichtGeregelt ∧
     schriftlicheUebersetzungsRecht .nichtGeregelt .ja = .nichtGeregelt ∧ schriftlicheUebersetzungsRecht .besteht .offen = .offen ∧
-    stellenFuerGeltendmachung .ermittlungsverfahren false false false = [Stelle.staatsanwaltschaft, Stelle.kriminalpolizei] ∧
+    stellenFuerGeltendmachung .ermittlungsverfahren false false false = some [Stelle.staatsanwaltschaft, Stelle.kriminalpolizei] ∧
     dolmetschAnlass .beweisaufnahmeMitTeilnahme = .besteht ∧ dolmetschAnlass .verhandlung = .besteht ∧
     dolmetschAnlass (.kontaktMitVerteidiger true true) = .besteht ∧ dolmetschAnlass (.kontaktMitVerteidiger false true) = .ausgeschlossen ∧
     dolmetschAnlass (.kontaktMitVerteidiger true false) = .ausgeschlossen ∧ dolmetschAnlass .sonstiges = .nichtGeregelt ∧
@@ -273,10 +273,11 @@ theorem bruecke_rechte_verweis : Rechte.Beschuldigtenrecht.verweis .uebersetzung
 
 /-- Proben zu den Stellen der Geltendmachung: wie bei der Akteneinsicht, das Gericht nur bei Ausforschungsverfahren auf Verlangen des Opfers. -/
 theorem geltendmachung_proben :
-    stellenFuerGeltendmachung .ermittlungsverfahren true true true = [Stelle.staatsanwaltschaft, Stelle.gericht] ∧
-    stellenFuerGeltendmachung .ermittlungsverfahren true true false = [Stelle.staatsanwaltschaft] ∧
-    stellenFuerGeltendmachung .ermittlungsverfahren true false true = [Stelle.staatsanwaltschaft] ∧
-    stellenFuerGeltendmachung .hauptverfahren false false false = [Stelle.gericht] := by
+    stellenFuerGeltendmachung .ermittlungsverfahren true true true = some [Stelle.staatsanwaltschaft, Stelle.gericht] ∧
+    stellenFuerGeltendmachung .ermittlungsverfahren true true false = some [Stelle.staatsanwaltschaft] ∧
+    stellenFuerGeltendmachung .ermittlungsverfahren true false true = some [Stelle.staatsanwaltschaft] ∧
+    stellenFuerGeltendmachung .hauptverfahren false false false = some [Stelle.gericht] ∧
+    stellenFuerGeltendmachung .rechtsmittelverfahren false false false = none := by
   decide
 
 end AustrianLawLean.StPO.Uebersetzungshilfe

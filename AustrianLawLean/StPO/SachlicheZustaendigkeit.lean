@@ -111,7 +111,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 29: 4 Treffer, § 30: 1, § 32a: 0; alle gelesen). **§§ 31 und 32: nicht abgefragt** (nicht Teil der Paketliste). Nicht abgefragt: VwGH und VfGH. Zu § 32a ist im RIS nichts verzeichnet; das heißt nicht, dass es keine Rechtsprechung gibt.
-Gelesen und nicht übernommen: § 29 RS0096412 und RS0096487 (Beschwerderecht des Staatsanwalts, kein Bezug zur Zuständigkeit), RI0000011 (Richteramtsanwärter als Sitzungsvertreter, OLG-Entscheidung ohne Bezug zu den Gerichten des § 29); § 30 RS0096415 (der Rechtssatz betrifft den Zuständigkeitsstreit zwischen Staatsanwaltschaften nach der alten Fassung des § 30, die es heute als § 28 gibt).
+Gelesen und nicht übernommen: § 29 RS0096412 und RS0096487 (Beschwerderecht des Staatsanwalts, kein Bezug zur Zuständigkeit), RI0000011 (Richteramtsanwärter als Sitzungsvertreter, Rechtssatz des Oberlandesgerichts Innsbruck ohne Bezug zu den Gerichten des § 29); § 30 RS0096415 (der Rechtssatz betrifft den Zuständigkeitsstreit zwischen Staatsanwaltschaften nach der alten Fassung des § 30, die es heute als § 28 gibt).
 
 * **OGH RS0127776** (`ECLI:AT:OGH0002:2012:RS0127776`): »Die Möglichkeit einer Überschreitung des Höchstmaßes der Strafe nach § 39 StGB ist bei der Bestimmung der sachlichen Zuständigkeit bereits seit dem am 17. Juni 2009 kundgemachten Budgetbegleitgesetz 2009, BGBl I 2009/52, nicht mehr zu berücksichtigen.« Das Modell rechnet deshalb nur mit der Möglichkeit nach dem Paragraphen 313 StGB (so nennt es § 29 Abs 2 im geltenden Wortlaut); die Erhöhung wegen Rückfalls kommt nicht vor (die Anklagetat hat kein Feld dafür).
 
@@ -143,7 +143,6 @@ Siehe den Bericht zum Paket (`reviews/2026-12-19-stpo-paket-02.md`).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p31/abs1/z1: Die Aufgabe des Einzelrichters im Ermittlungsverfahren steht als Aufzählung (`Landesgerichtsaufgabe`); die Voraussetzungen der Beweisaufnahme regelt § 104 (nicht Teil dieses Pakets).
 * @nicht-modelliert p32a/abs2/satz2: Der Ausschluss von § 213 Abs 6 zweiter und dritter Satz wirkt nur dort (Hauptverfahren, späteres Paket); hier gibt es keinen Satz, den er ausnehmen könnte.
 * @nicht-modelliert p32/abs4/satz3: Verweis auf das Geschworenen- und Schöffengesetz 1990 (anderes Gesetz); das Modell nimmt die Geschworenen und Schöffen als berufen an.
 
@@ -579,6 +578,8 @@ inductive Aufgabenbesetzung where
 
 /-- Die Aufgaben des Landesgerichts außerhalb des Hauptverfahrens: im Ermittlungsverfahren (Abs 1), Beschwerden über Kosten und Gebühren (Abs 5) und als Senat (Abs 6). -/
 inductive Landesgerichtsaufgabe where
+  /-- Abs 1 Z 1: Aufnahme von Beweisen gemäß § 104. Wann sie zu bewilligen ist, regelt § 104 (nicht Teil des Pakets); hier steht nur, wer sie aufnimmt: der Einzelrichter. -/
+  | beweisaufnahme
   /-- Abs 1 Z 2: Anträge auf Beschlagnahme, Verwertung sichergestellter oder beschlagnahmter Vermögenswerte, Untersuchungshaft und andere Zwangsmittel (§ 105). -/
   | zwangsmittelantraege
   /-- Abs 1 Z 3: Einsprüche wegen Verletzung eines subjektiven Rechts durch Staatsanwaltschaft oder Kriminalpolizei (§§ 106, 107). -/
@@ -604,6 +605,7 @@ inductive Landesgerichtsaufgabe where
 /-- § 31 Abs 1, 5, 6: Der Einzelrichter des Landesgerichts entscheidet im Ermittlungsverfahren (Abs 1) und über Beschwerden zu Kosten und Gebühren (Abs 5); der Senat von drei
     Richtern entscheidet über Rechtsmittel gegen das Bezirksgericht, Wiederaufnahme sowie Fortführung und Verfolgung (Abs 6).
     * @key p31/abs1/satz1
+    * @key p31/abs1/z1
     * @key p31/abs1/z2
     * @key p31/abs1/z3
     * @key p31/abs1/z4
@@ -619,13 +621,13 @@ inductive Landesgerichtsaufgabe where
     * @key p31/abs6/z2
     * @key p31/abs6/z3 -/
 def Landesgerichtsaufgabe.besetzung : Landesgerichtsaufgabe → Aufgabenbesetzung
-  | .zwangsmittelantraege | .einspruchSubjektivesRecht | .einstellungsantrag | .ausforschungBeschuldigter | .verteidigungskostenbeitrag => .einzelrichter
+  | .beweisaufnahme | .zwangsmittelantraege | .einspruchSubjektivesRecht | .einstellungsantrag | .ausforschungBeschuldigter | .verteidigungskostenbeitrag => .einzelrichter
   | .beschwerdeKosten | .beschwerdeGebuehren => .einzelrichter
   | .rechtsmittelGegenBezirksgericht | .wiederaufnahme | .fortfuehrungUndVerfolgung => .senatDreiRichter
 
 /-- Die Aufgaben des Ermittlungsverfahrens nach Abs 1. -/
 def ermittlungsaufgaben : List Landesgerichtsaufgabe :=
-  [.zwangsmittelantraege, .einspruchSubjektivesRecht, .einstellungsantrag, .ausforschungBeschuldigter, .verteidigungskostenbeitrag]
+  [.beweisaufnahme, .zwangsmittelantraege, .einspruchSubjektivesRecht, .einstellungsantrag, .ausforschungBeschuldigter, .verteidigungskostenbeitrag]
 
 /-- Alle Aufgaben des Abs 1 (Ermittlungsverfahren) und des Abs 5 (Beschwerden über Kosten und Gebühren) gehören dem Einzelrichter, alle des Abs 6 dem Senat von drei Richtern. -/
 theorem landesgerichtsaufgaben_besetzung :
@@ -962,10 +964,10 @@ theorem betrag_und_abschnitt_proben :
     abschnitt25 ⟨321, 0, none, none, none⟩ = true ∧ abschnitt25 ⟨320, 0, none, none, none⟩ = false ∧ abschnitt25 ⟨322, 0, none, none, none⟩ = false := by
   decide
 
-/-- Proben zu den Aufgaben des Ermittlungsverfahrens und zur Besetzung: Genau die fünf Aufgaben des Abs 1; die Zahl der Richter und Laien je Besetzung. -/
+/-- Proben zu den Aufgaben des Ermittlungsverfahrens und zur Besetzung: Genau die sechs Aufgaben des Abs 1 (Z 1 bis 4, 6 und 7; Z 5 ist aufgehoben); die Zahl der Richter und Laien je Besetzung. -/
 theorem aufgaben_besetzung_proben :
-    ermittlungsaufgaben.length = 5 ∧
-    (∀ a ∈ [Landesgerichtsaufgabe.zwangsmittelantraege, .einspruchSubjektivesRecht, .einstellungsantrag, .ausforschungBeschuldigter, .verteidigungskostenbeitrag], a ∈ ermittlungsaufgaben) ∧
+    ermittlungsaufgaben.length = 6 ∧ Landesgerichtsaufgabe.beweisaufnahme.besetzung = .einzelrichter ∧
+    (∀ a ∈ [Landesgerichtsaufgabe.beweisaufnahme, .zwangsmittelantraege, .einspruchSubjektivesRecht, .einstellungsantrag, .ausforschungBeschuldigter, .verteidigungskostenbeitrag], a ∈ ermittlungsaufgaben) ∧
     Gerichtsbesetzung.einzelrichter.richter = 1 ∧ Gerichtsbesetzung.schoeffenEinRichter.richter = 1 ∧ Gerichtsbesetzung.schoeffenZweiRichter.richter = 2 ∧ Gerichtsbesetzung.schwurgericht.richter = 3 ∧
     Gerichtsbesetzung.einzelrichter.laien = 0 ∧ Gerichtsbesetzung.schoeffenEinRichter.laien = 2 ∧ Gerichtsbesetzung.schoeffenZweiRichter.laien = 2 ∧ Gerichtsbesetzung.schwurgericht.laien = 8 := by
   decide

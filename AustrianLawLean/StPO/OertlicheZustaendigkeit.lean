@@ -77,6 +77,7 @@ Gelesen und nicht übernommen: § 36 RS0130479 (Eintritt des Vermögensschadens 
 * **‚Sonderzuständigkeiten bleiben unberührt‘ (§ 36 Abs 3 Satz 4):** Der Text sagt nicht, dass die Sonderzuständigkeit der Zuständigkeit nach Satz 1 bis 3 vorgeht; das Modell liest ‚unberührt‘ so, dass eine bestehende Sonderzuständigkeit gilt (`istOertlichZustaendig`).
 * **‚es sei denn‘ (§ 36 Abs 4):** Das Modell liest die Ausnahme als Ausschluss: Scheidet ein Gericht mit Sonderzuständigkeit eine allgemeine Strafsache aus oder ein Landesgericht eine Bezirksgerichtssache, bleibt es nicht zuständig (`gerichtBleibtNachAusscheidung`).
 * **Reihenfolge der Kriterien (§ 37 Abs 2 und 3):** Der Text nennt höhere Ordnung, Sonderzuständigkeit, unmittelbaren Täter, die ermittelnde Staatsanwaltschaft und die frühere Straftat in dieser Reihenfolge; das Modell liest sie als Rangfolge (`fuehrendeGerichte`; RS0124935 bestätigt, dass Satz 2 und 3 nur gleichrangige Gerichte höherer Ordnung betreffen).
+* **‚Einer Person wegen mehrerer Straftaten‘ (§ 37 Abs 1 Satz 1):** Die mehreren Straftaten einer Person verbinden nur deren eigenes Verfahren, nicht die Verfahren anderer Personen ohne Zusammenhang; der Text sagt es mit ‚einer Person‘, und RS0127578 trennt nicht konnexe Taten mehrerer Personen. Das Modell führt die Fälle getrennt (`Verbindungsfall`: mehrere Straftaten einer Person, mehrere Beteiligte, mehrere Personen ohne Beteiligung; `gemeinsamesHauptverfahren`).
 * **‚gleiche Ordnung‘ (§ 39 Abs 1):** Der Text nennt ‚Gericht gleicher Ordnung‘ ohne Definition; das Modell vergleicht die Stufe (Bezirksgericht, Landesgericht) und verlangt dasselbe Oberlandesgericht für die Delegierung durch das Oberlandesgericht (`delegierungMoeglich`).
 * **‚vorletzter Satz‘ (§ 39 Abs 1a Satz 2):** Gemeint ist nach der Zählung des § 36 Abs 3 der dritte Satz (Sitz der anklagenden Staatsanwaltschaft; der vierte Satz ‚Sonderzuständigkeiten bleiben unberührt‘ ist der letzte).
 
@@ -86,7 +87,7 @@ Gelesen und nicht übernommen: § 36 RS0130479 (Eintritt des Vermögensschadens 
 * **Brücke zu § 25 (`hauptverfahren_wie_ermittlungsverfahren`):** Die Anknüpfung stimmt mit der der Staatsanwaltschaft im Ermittlungsverfahren überein; dort und hier führt derselbe Ort zur selben Nummer.
 * **Zusammenhang (`fuehrende_gerichte_beispiele`, `fuehrendes_gericht_hoechste_ordnung`):** Die höhere Ordnung geht vor, dann die Sonderzuständigkeit, der unmittelbare Täter, die ermittelnde Staatsanwaltschaft und die frühere Straftat (bei Verbindung nach Abs 3 die zuerst rechtswirksame Anklage).
 * **Delegierung (`delegierung_beispiele`, `delegierung_entscheider_beispiele`):** Der Oberste Gerichtshof entscheidet nur bei Delegierung in den Sprengel eines anderen Oberlandesgerichts, sonst das Oberlandesgericht; wichtige Gründe sind enger als bloße Bequemlichkeit (RS0129146, RS0127777).
-* **Brücke zu § 32a (`wiener_abteilung_nach_uebertragung`):** Die Übertragung nach § 39 Abs 1a begründet die Zuständigkeit der Wiener Gerichtsabteilung.
+* **Brücke zu § 32a (`abteilung_wien_nur_nach_uebertragung`):** Die Zuständigkeit der Wiener Gerichtsabteilung durch Übertragung besteht nur bei Antrag, Grund, einer in § 20a genannten Straftat und wenn nicht schon § 36 Abs 3 Satz 3 die Zuständigkeit begründet.
 
 **Annahmen:** Gerichte sind durch Nummern ihres Sprengels gekennzeichnet (dieselbe Nummer für das Gericht und die Staatsanwaltschaft an seinem Sitz); Zeitpunkte sind Tageszahlen. Wo ein Gericht ‚zuständig sein kann‘, ist die Rechtsfolge ‚nicht geregelt‘, wenn nur eine Voraussetzung erfüllt ist (`vonWertungNotwendig`).
 
@@ -258,15 +259,29 @@ theorem bruecke_haft_bezirksgericht :
 /-- RS0127579: Ein enger sachlicher Zusammenhang liegt unter anderem dann vor, wenn es in mehreren Verfahren auf dieselben Beweismittel ankommt; sonst offen (der Rechtssatz sagt ‚unter anderem‘). -/
 def engerZusammenhang (gleicheBeweismittel : Bool) : Wertung := if gleicheBeweismittel then .ja else .offen
 
-/-- § 37 Abs 1 und Abs 2 Satz 4: Bei gleichzeitiger Anklage mehrerer beteiligter Personen oder einer Person wegen mehrerer Straftaten ist das Hauptverfahren gemeinsam zu führen, ebenso bei mehreren Personen
-    mit engem sachlichem Zusammenhang; sind die Taten mehrerer Personen nicht konnex, ist zu trennen (ausgeschlossen, RS0127578); bei vorläufigem Rücktritt von der Verfolgung gilt Abs 1 nicht.
+/-- Welche Verfahren gemeinsam geführt werden sollen (§ 37 Abs 1): Die Fälle des Satzes 1 betreffen entweder mehrere beteiligte Personen oder die mehreren Straftaten *einer* Person; Satz 2 betrifft mehrere Personen,
+    die nicht als Beteiligte angeklagt sind. Die Fälle sind getrennt, damit die Straftaten einer Person nicht die Verbindung mit anderen Personen herbeiführen, deren Taten nicht zusammenhängen. -/
+inductive Verbindungsfall where
+  /-- Satz 1, zweiter Fall: Eine Person ist wegen mehrerer Straftaten angeklagt (nur deren Verfahren). -/
+  | mehrereStraftatenEinerPerson
+  /-- Satz 1, erster Fall: Mehrere beteiligte Personen (§ 12 StGB) sind angeklagt. -/
+  | mehrereBeteiligte
+  /-- Satz 2: Mehrere Personen sind verdächtig, die nicht als Beteiligte gelten; sie kommen nur bei engem sachlichem Zusammenhang gemeinsam vor Gericht. -/
+  | mehrerePersonenOhneBeteiligung
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 1 und Abs 2 Satz 4: Bei gleichzeitiger Anklage mehrerer beteiligter Personen oder einer Person wegen mehrerer Straftaten ist das Hauptverfahren gemeinsam zu führen (`Verbindungsfall`: Satz 1), ebenso
+    bei mehreren Personen mit engem sachlichem Zusammenhang (Satz 2); sind die Taten mehrerer Personen nicht konnex, ist zu trennen (ausgeschlossen, RS0127578); bei vorläufigem Rücktritt von der Verfolgung gilt
+    Abs 1 nicht. Die mehreren Straftaten einer Person verbinden nicht mit den Verfahren anderer Personen; für diese gilt `mehrerePersonenOhneBeteiligung`.
     * @key p37/abs1/satz1
     * @key p37/abs1/satz2
     * @key p37/abs2/satz4 -/
-def gemeinsamesHauptverfahren (gleichzeitigAngeklagt beteiligte mehrereStraftaten : Bool) (engerSachlicherZusammenhang : Wertung) (vorlaeufigerRuecktritt : Bool) : Ausgang :=
+def gemeinsamesHauptverfahren (gleichzeitigAngeklagt : Bool) (fall : Verbindungsfall) (engerSachlicherZusammenhang : Wertung) (vorlaeufigerRuecktritt : Bool) : Ausgang :=
   if vorlaeufigerRuecktritt || !gleichzeitigAngeklagt then .nichtGeregelt
-  else if beteiligte || mehrereStraftaten then .besteht
-  else vonWertungAusloesend engerSachlicherZusammenhang
+  else
+    match fall with
+    | .mehrereStraftatenEinerPerson | .mehrereBeteiligte => .besteht
+    | .mehrerePersonenOhneBeteiligung => vonWertungAusloesend engerSachlicherZusammenhang
 
 /-- Ein Gericht, das für die gemeinsame Führung in Frage kommt, mit den Angaben, die § 37 Abs 2 und 3 verwenden. -/
 structure Kandidat where
@@ -393,10 +408,10 @@ def trennungHauptverfahren (anlass : Antragsteller) : Ausgang :=
 /-- Beispiele zu den Verbindungs- und Trennungsregeln: Beteiligte werden gemeinsam geführt, nicht konnexe Taten mehrerer Personen getrennt; Verbindung ohne rechtswirksame Anklage ausgeschlossen; Trennung
     durch das Gericht, wo die Staatsanwaltschaft sie im Ermittlungsverfahren hat (`trennungAnordnen`). -/
 theorem verbindung_trennung_beispiele :
-    gemeinsamesHauptverfahren true true false .nein false = .besteht ∧ gemeinsamesHauptverfahren true false true .nein false = .besteht ∧
-    gemeinsamesHauptverfahren true false false .ja false = .besteht ∧ gemeinsamesHauptverfahren true false false .nein false = .ausgeschlossen ∧
-    gemeinsamesHauptverfahren true false false .offen false = .offen ∧ gemeinsamesHauptverfahren true true false .nein true = .nichtGeregelt ∧
-    gemeinsamesHauptverfahren false true false .nein false = .nichtGeregelt ∧ engerZusammenhang true = .ja ∧ engerZusammenhang false = .offen ∧
+    gemeinsamesHauptverfahren true .mehrereBeteiligte .nein false = .besteht ∧ gemeinsamesHauptverfahren true .mehrereStraftatenEinerPerson .nein false = .besteht ∧
+    gemeinsamesHauptverfahren true .mehrerePersonenOhneBeteiligung .ja false = .besteht ∧ gemeinsamesHauptverfahren true .mehrerePersonenOhneBeteiligung .nein false = .ausgeschlossen ∧
+    gemeinsamesHauptverfahren true .mehrerePersonenOhneBeteiligung .offen false = .offen ∧ gemeinsamesHauptverfahren true .mehrereBeteiligte .nein true = .nichtGeregelt ∧
+    gemeinsamesHauptverfahren false .mehrereBeteiligte .nein false = .nichtGeregelt ∧ engerZusammenhang true = .ja ∧ engerZusammenhang false = .offen ∧
     verbindungNachAbs3 true true = .besteht ∧ verbindungNachAbs3 true false = .ausgeschlossen ∧ verbindungNachAbs3 false true = .nichtGeregelt ∧
     trennungHauptverfahren .staatsanwaltschaft = .besteht ∧ trennungHauptverfahren .gericht = .besteht ∧ trennungHauptverfahren .andere = .nichtGeregelt ∧
     trennungAnordnen .gericht = .nichtGeregelt := by
@@ -514,17 +529,34 @@ def uebertragungAnWienerAbteilung (antragVonAngeklagtemOderWksta : Bool) (grund 
 def uebertragungEntscheider (zustaendigesGericht : Gerichtssitz) : Gerichtsstufe :=
   if zustaendigesGericht.oberlandesgericht = .wien then .oberlandesgericht else .obersterGerichtshof
 
-/-- **Brücke zu § 32a Abs 1:** Wird das Verfahren nach § 39 Abs 1a Satz 2 übertragen, besteht die Zuständigkeit der besonderen Gerichtsabteilung für die in § 20a genannten Straftaten; ohne Übertragung nicht. -/
-theorem wiener_abteilung_nach_uebertragung (antrag : Bool) (grund : Wertung) (schon : Bool) (genannt20a : Ausgang) (h : genannt20a = .besteht) :
-    uebertragungAnWienerAbteilung antrag grund schon = .besteht → gerichtsabteilungWien genannt20a true = .besteht := by
-  intro _; subst h; rfl
+/-- **Brücke zu § 32a Abs 1:** Die Zuständigkeit der besonderen Gerichtsabteilung für die in § 20a genannten Straftaten durch Übertragung nach § 39 Abs 1a Satz 2: Die Übertragung (`uebertragungAnWienerAbteilung`) ist die
+    Delegierung, von der § 32a Abs 1 spricht (`SachlicheZustaendigkeit.gerichtsabteilungWien`); das Ergebnis ist `ausgeschlossen`, wenn nicht übertragen wird, `offen`, wenn die Übertragung offen ist (Delegierungsgrund offen) und die Abteilung sonst zuständig wäre, und sonst das der Straftatenfrage des § 20a. -/
+def abteilungWienDurchUebertragung (antragVonAngeklagtemOderWksta : Bool) (grund : Wertung) (zustaendigkeitSchonNachAbs3Satz3 : Bool) (genannt20a : Ausgang) : Ausgang :=
+  match uebertragungAnWienerAbteilung antragVonAngeklagtemOderWksta grund zustaendigkeitSchonNachAbs3Satz3 with
+  | .besteht => gerichtsabteilungWien genannt20a true
+  | .offen =>
+    match gerichtsabteilungWien genannt20a true with
+    | .besteht | .offen => .offen
+    | a => a
+  | _ => gerichtsabteilungWien genannt20a false
+
+/-- Die Zuständigkeit der Wiener Gerichtsabteilung durch Übertragung besteht nur, wenn ein Antrag des Angeklagten oder der WKStA vorliegt, der Delegierungsgrund feststeht, die Zuständigkeit nicht ohnehin nach
+    § 36 Abs 3 Satz 3 begründet wäre und die Straftat in § 20a genannt ist. Notwendige Bedingungen (Implikation, keine Äquivalenz: die Abteilung kann auch aus anderen Gründen zuständig sein). -/
+theorem abteilung_wien_nur_nach_uebertragung (antrag : Bool) (grund : Wertung) (schon : Bool) (genannt20a : Ausgang) :
+    abteilungWienDurchUebertragung antrag grund schon genannt20a = .besteht → antrag = true ∧ grund = .ja ∧ schon = false ∧ genannt20a = .besteht := by
+  cases antrag <;> cases grund <;> cases schon <;> cases genannt20a <;>
+    simp [abteilungWienDurchUebertragung, gerichtsabteilungWien, uebertragungAnWienerAbteilung, vonWertungHinreichend, Wertung.und, Wertung.ofBool]
 
 /-- Beispiele zu Abs 1a: Antrag und Grund genügen, ist die Zuständigkeit nach Satz 3 ohnehin begründet, entfällt die Übertragung; das Oberlandesgericht Wien entscheidet nur für Gerichte seines Sprengels. -/
 theorem uebertragung_beispiele :
     uebertragungAnWienerAbteilung true .ja false = .besteht ∧ uebertragungAnWienerAbteilung true .ja true = .ausgeschlossen ∧
     uebertragungAnWienerAbteilung false .ja false = .nichtGeregelt ∧ uebertragungAnWienerAbteilung true .offen false = .offen ∧
     uebertragungEntscheider ⟨.landesgericht, 1, .wien⟩ = .oberlandesgericht ∧ uebertragungEntscheider ⟨.landesgericht, 5, .graz⟩ = .obersterGerichtshof ∧
-    gerichtsabteilungWien .besteht true = .besteht := by
+    gerichtsabteilungWien .besteht true = .besteht ∧
+    abteilungWienDurchUebertragung true .ja false .besteht = .besteht ∧ abteilungWienDurchUebertragung false .ja false .besteht = .ausgeschlossen ∧
+    abteilungWienDurchUebertragung true .ja true .besteht = .ausgeschlossen ∧ abteilungWienDurchUebertragung true .nein false .besteht = .ausgeschlossen ∧
+    abteilungWienDurchUebertragung true .ja false .nichtGeregelt = .nichtGeregelt ∧ abteilungWienDurchUebertragung true .offen false .besteht = .offen ∧
+    abteilungWienDurchUebertragung true .offen false .nichtGeregelt = .nichtGeregelt := by
   decide
 
 /-- § 39 Abs 2 Satz 1: Ein Antrag auf Delegierung steht der Staatsanwaltschaft und dem Beschuldigten zu; andere Personen: nicht geregelt. -/
@@ -541,7 +573,7 @@ def anregungsberechtigt (a : Antragsteller) : Ausgang :=
   | _ => .nichtGeregelt
 
 /-- § 39 Abs 2 Satz 2: Der Antrag ist bei dem Gericht einzubringen, das für das Verfahren zuständig ist, und hat eine Begründung zu enthalten, die das Gericht nennt, an das delegiert werden soll
-    (RS0134063, RS0143700: Gericht nennen; RL0000173 nicht gemeint). Alle drei sind notwendige Bedingungen. Gilt sinngemäß für die Delegierung durch die Oberstaatsanwaltschaft nach § 28 Abs 1 (dort
+    (RS0134063, RS0143700: Gericht nennen). Alle drei sind notwendige Bedingungen. Gilt sinngemäß für die Delegierung durch die Oberstaatsanwaltschaft nach § 28 Abs 1 (dort
     `beimVerfahrenszustaendigen`: bei der zuständigen Staatsanwaltschaft).
     * @key p39/abs2/satz2
     * @key p28/abs1/satz5 -/

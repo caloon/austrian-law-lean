@@ -75,7 +75,7 @@ Gelesen und nicht übernommen: § 43 RS0097037 (alte Zählung §§ 72 bis 74a; h
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚ausgeschlossen, wenn‘ (§ 43 Abs 1, 2, 3, 4):** Die Gründe sind hinreichend: Liegt einer vor, ist der Richter ausgeschlossen; liegt keiner vor, sagt der Text nichts (nicht geregelt, `richterAusgeschlossen`).
-* **Ehe (§ 43 Abs 1 Z 1):** Die durch Ehe begründete Eigenschaft als Angehöriger bleibt auch nach Auflösung der Ehe; das Modell nimmt die Beziehung, wie sie war oder ist, als Eingabe (`Person.angehoeriger`) und rechnet die Ehe nicht eigens (kein Parameter).
+* **Ehe (§ 43 Abs 1 Z 1, § 47 Abs 1 Z 1):** Die durch Ehe begründete Eigenschaft als Angehöriger bleibt auch nach Auflösung der Ehe aufrecht. Das Modell hat dafür die Eingabe `Person.nachAufloesungDerEhe` (die Ehe besteht nicht mehr, `beziehung` ist die, welche die Ehe begründet hat): sie zählt als Angehöriger, wenn die Beziehung durch Ehe begründet sein kann (Ehegatte, Verwandte und Verschwägerte, Geschwister, sonstige Angehörige), nicht bei eingetragenem Partner, Lebensgefährten und Fremden. Ob die Eigenschaft tatsächlich durch Ehe begründet war, ist Eingabe. Die Klausel steht im Gesetz nur in Z 1 der §§ 43 und 47; `ausschlussAbs3` benutzt dieselbe `Person`, ohne dass der Text dort die Klausel nennt (Lesart: § 72 StGB als Ganzes, wie in Z 1).
 * **‚Sein könnte‘ (§ 43 Abs 1 Z 1, § 47 Abs 1 Z 1):** Ob jemand durch die Straftat geschädigt worden sein könnte, ist eine Wertung (offen, solange sie offen ist).
 * **Die Rolle des Staatsanwalts (§ 47 Abs 1 Z 1):** Anders als § 43 Abs 1 Z 1 nennt Z 1 hier Staatsanwalt und Verteidiger nicht, sondern Beschuldigter, Privatankläger, Privatbeteiligter und Vertreter; das Modell folgt dem Text.
 * **‚Sinngemäß‘ (§ 46 Satz 1):** Für Geschworene und Schöffen gelten die Bestimmungen über Richter sinngemäß; das Modell nimmt alle vier Absätze des § 43 als anwendbar an, ohne den Rechtsmittelrichter des Abs 3 auf Laien zu übertragen (`gruendeAnwendbar`).
@@ -84,6 +84,7 @@ Gelesen und nicht übernommen: § 43 RS0097037 (alte Zählung §§ 72 bis 74a; h
 
 * **Ausschlussgründe (`ausschluss_beispiele`, `richter_ausgeschlossen_beispiele`):** Angehörige und Rollen, Zeugenstellung, Zweifel (Anschein genügt, aber nur bei zureichenden, naheliegenden Anhaltspunkten), Vorbefassung (Abs 2 auch bei Formalurteil, RS0125375), Instanzidentität (Abs 3), Wiederaufnahme (Abs 4).
 * **Anzeige und Entscheidung (`anzeige_beispiele`, `entscheider_beispiele`):** Richter zeigen dem Vorsteher oder Präsidenten an; Vorsteher und Präsidenten dem Präsidenten des übergeordneten Gerichts; der Präsident des Obersten Gerichtshofs dem Vizepräsidenten; über Mitglieder des Obersten Gerichtshofs entscheidet ein Dreiersenat, über einen Antrag in der Verhandlung das erkennende Gericht.
+* **Ehe (`ehe_aufgeloest_bleibt_angehoerig`, `ehe_aufgeloest_beispiele`, `organ_ehe_beispiele`):** Die durch Ehe begründete Eigenschaft als Angehöriger bleibt nach Auflösung der Ehe aufrecht: ein früherer Ehegatte als Beschuldigter schließt den Richter aus (§ 43 Abs 1 Z 1) und verpflichtet Organe zur Enthaltung (§ 47 Abs 1 Z 1); Lebensgefährte und eingetragener Partner nach Ende der Beziehung nicht.
 * **Geschworene, Schöffen, Protokollführer, Organe (`laien_protokollfuehrer_beispiele`, `organ_beispiele`):** Die Gründe des § 43 gelten sinngemäß; für Protokollführer nur Abs 1.
 
 **Annahmen:** Der Präsident des Obersten Gerichtshofs wird durch Stufe `obersterGerichtshof` und `leitung := true` ausgedrückt; Vorsteher eines Bezirksgerichts durch Stufe `bezirksgericht` und `leitung := true`.
@@ -94,7 +95,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-19-stpo-paket-02.md`).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p47/abs1/satz1: Der Satz leitet die Ziffern ein (Enthaltung und Veranlassung der Vertretung); die Voraussetzungen stehen in Z 1 bis 3, die Rechtsfolge ist `organMussSichEnthalten`.
+Keine; alle Sätze der §§ 43 bis 47 sind gerechnet (§ 47 Abs 1 Satz 1: Enthaltung `organMussSichEnthalten` und Veranlassung der Vertretung `organMussVertretungVeranlassen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -114,16 +115,26 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 /-- Wer im Verfahren eine Rolle hat: der Richter selbst oder einer seiner Angehörigen (§ 72 StGB). -/
 inductive Person where
   | selbst
+  /-- Ein Angehöriger nach § 72 StGB (Beziehung, wie sie jetzt besteht). -/
   | angehoeriger (beziehung : Beziehung)
+  /-- Eine Person, deren Eigenschaft als Angehörige durch Ehe begründet wurde und deren Ehe nicht mehr besteht (aufgelöst, geschieden, für nichtig erklärt). `beziehung` ist die Beziehung, die die Ehe begründet hat
+      (Ehegatte, Verschwägerter, Schwager und dergleichen); eingetragener Partner, Lebensgefährte und Fremde sind nicht durch Ehe begründet. -/
+  | nachAufloesungDerEhe (beziehung : Beziehung)
   deriving DecidableEq, Repr
 
-/-- Zählt die Person als der Richter selbst oder als dessen Angehöriger nach § 72 StGB? -/
+/-- Zählt die Person als der Richter selbst oder als dessen Angehöriger nach § 72 StGB? Nach § 43 Abs 1 Z 1 und § 47 Abs 1 Z 1 bleibt die durch Ehe begründete Eigenschaft auch aufrecht, wenn die Ehe nicht mehr besteht
+    (`Person.nachAufloesungDerEhe`). -/
 def Person.zaehlt : Person → Bool
   | .selbst => true
   | .angehoeriger b => istAngehoeriger72 b
+  | .nachAufloesungDerEhe b =>
+    match b with
+    | .fremd | .eingetragenerPartner | .lebensgefaehrte => false
+    | .geradeLinie | .ehegatte | .geschwister | .sonstigerAngehoeriger => true
 
 /-- § 43 Abs 1 Z 1: Der Richter ist ausgeschlossen, wenn er selbst oder einer seiner Angehörigen im Verfahren Staatsanwalt, Privatankläger, Privatbeteiligter, Beschuldigter, Verteidiger oder Vertreter ist oder
-    war (`istOderWarBeteiligt`: eine dieser Rollen) oder durch die Straftat geschädigt worden sein könnte (`geschaedigtWordenSeinKoennte`, Wertung).
+    war (`istOderWarBeteiligt`: eine dieser Rollen) oder durch die Straftat geschädigt worden sein könnte (`geschaedigtWordenSeinKoennte`, Wertung). Die durch Ehe begründete Eigenschaft als Angehöriger bleibt auch dann
+    aufrecht, wenn die Ehe nicht mehr besteht (`Person.nachAufloesungDerEhe`, `Person.zaehlt`).
     * @key p43/abs1/satz1
     * @key p43/abs1/z1 -/
 def ausschlussZ1 (p : Person) (istOderWarBeteiligt : Bool) (geschaedigtWordenSeinKoennte : Wertung) : Wertung :=
@@ -213,11 +224,33 @@ def richterAusgeschlossen (gruende : List Wertung) : Ausgang :=
 theorem ausschluss_beispiele :
     ausschlussZ1 (.angehoeriger .ehegatte) true .nein = .ja ∧ ausschlussZ1 (.angehoeriger .fremd) true .nein = .nein ∧ ausschlussZ1 .selbst false .offen = .offen ∧
     ausschlussZ1 .selbst false .ja = .ja ∧ ausschlussZ2 true false = .ja ∧ ausschlussZ2 false false = .nein ∧
-    ausschlussZ3 (.anhaltspunkte .ja) = .ja ∧ ausschlussZ3 (.meinungVorHauptverhandlung .nein) = .nein ∧ ausschlussZ3 .pauschalvorwurf = .nein ∧
+    ausschlussZ3 (.anhaltspunkte .ja) = .ja ∧ ausschlussZ3 (.anhaltspunkte .offen) = .offen ∧ ausschlussZ3 (.anhaltspunkte .nein) = .nein ∧
+    ausschlussZ3 (.meinungVorHauptverhandlung .ja) = .ja ∧ ausschlussZ3 (.meinungVorHauptverhandlung .offen) = .offen ∧ ausschlussZ3 (.meinungVorHauptverhandlung .nein) = .nein ∧
+    ausschlussZ3 .pauschalvorwurf = .nein ∧
     ausschlussZ3 .erledigungVerfahrenGegenBeteiligte = .nein ∧ ausschlussZ3 .abweisungVonBeweisantraegen = .nein ∧
     ausschlussAbs2 [.beweisaufnahme] = .ja ∧ ausschlussAbs2 [.urteilMitgewirkt true] = .ja ∧ ausschlussAbs2 [.urteilMitgewirkt false] = .nein ∧ ausschlussAbs2 [] = .nein ∧
     ausschlussAbs3 .rechtsmittelgericht .selbst true false = .ja ∧ ausschlussAbs3 .ersteInstanz (.angehoeriger .geschwister) false true = .ja ∧
     ausschlussAbs3 .rechtsmittelgericht .selbst false true = .nein ∧ ausschlussAbs4 true = .ja := by
+  decide
+
+/-- § 43 Abs 1 Z 1 und § 47 Abs 1 Z 1, Satzteil „wobei die durch Ehe begründete Eigenschaft einer Person als Angehörige auch dann aufrecht bleibt, wenn die Ehe nicht mehr besteht“: Ein früherer Ehegatte oder
+    Verschwägerter, dessen Ehe nicht mehr besteht, zählt weiter als Angehöriger (Z 1 ist erfüllt, wenn er im Verfahren Beschuldigter war); ohne die Klausel (`Beziehung.fremd`, die Lage nach der Scheidung) wäre er es nicht.
+    Eine nicht durch Ehe begründete Beziehung (Lebensgefährte, eingetragener Partner) bleibt nicht auf Grund dieser Klausel aufrecht. Gilt für den Richter (§ 43) und über `organAusschlussZ1` ebenso für Organe der Kriminalpolizei und der
+    Staatsanwaltschaft (§ 47; `organ_ehe_beispiele`). Allsatz über die durch Ehe begründbaren Beziehungen und über die Rollen. -/
+theorem ehe_aufgeloest_bleibt_angehoerig (b : Beziehung) (hb : b ≠ .fremd ∧ b ≠ .eingetragenerPartner ∧ b ≠ .lebensgefaehrte)
+    (rolle : Bool) (w : Wertung) :
+    ausschlussZ1 (.nachAufloesungDerEhe b) rolle w = ausschlussZ1 (.angehoeriger .ehegatte) rolle w := by
+  obtain ⟨h1, h2, h3⟩ := hb
+  cases b <;> simp_all [ausschlussZ1, Person.zaehlt, istAngehoeriger72]
+
+/-- Beispiele zur Ehe: Der Ehegatte nach aufgelöster Ehe als Beschuldigter schließt aus (Z 1), als Fremder gerechnet (ohne die Klausel) nicht; der Lebensgefährte nach Ende der Beziehung nicht; -/
+theorem ehe_aufgeloest_beispiele :
+    ausschlussZ1 (.nachAufloesungDerEhe .ehegatte) true .nein = .ja ∧ ausschlussZ1 (.angehoeriger .fremd) true .nein = .nein ∧
+    ausschlussZ1 (.nachAufloesungDerEhe .sonstigerAngehoeriger) true .nein = .ja ∧
+    ausschlussZ1 (.nachAufloesungDerEhe .lebensgefaehrte) true .nein = .nein ∧ ausschlussZ1 (.nachAufloesungDerEhe .eingetragenerPartner) true .nein = .nein ∧
+    ausschlussZ1 (.nachAufloesungDerEhe .fremd) true .nein = .nein ∧ ausschlussZ1 (.nachAufloesungDerEhe .ehegatte) false .offen = .offen ∧
+    ausschlussZ1 (.nachAufloesungDerEhe .ehegatte) false .ja = .ja ∧
+    ausschlussAbs3 .rechtsmittelgericht (.nachAufloesungDerEhe .ehegatte) true false = .ja := by
   decide
 
 /-- Beispiele zu den Folgen: Liegt ein Grund vor, ist der Richter ausgeschlossen (`besteht`), sonst nicht geregelt; ist ein Grund offen und keiner sicher, bleibt es offen. -/
@@ -421,8 +454,22 @@ def organAusschlussZ2 (o : Organ) (zuvorRichter zuvorStaatsanwalt zuvorKriminalp
     * @key p47/abs1/z3 -/
 def organAusschlussZ3 (a : Anlass) : Wertung := a.gewicht
 
-/-- § 47 Abs 1 Satz 1: Jedes Organ hat sich der Ausübung seines Amtes zu enthalten und seine Vertretung zu veranlassen, wenn ein Grund der Z 1 bis 3 vorliegt. -/
+/-- § 47 Abs 1 Satz 1, erster Teil: Jedes Organ hat sich der Ausübung seines Amtes zu enthalten, wenn ein Grund der Z 1 bis 3 vorliegt (hinreichend; liegt keiner vor, sagt der Text nichts).
+    * @key p47/abs1/satz1 -/
 def organMussSichEnthalten (gruende : List Wertung) : Ausgang := vonWertungHinreichend (gruende.foldl Wertung.oder .nein)
+
+/-- § 47 Abs 1 Satz 1, zweiter Teil: Das Organ hat auch seine Vertretung zu veranlassen, unter derselben Voraussetzung (ein Grund der Z 1 bis 3). Die Vertretung selbst und der Fall, dass sie nicht sogleich bewirkt werden
+    kann, regelt Abs 2 (`befangenesOrganHandelt`).
+    * @key p47/abs1/satz1 -/
+def organMussVertretungVeranlassen (gruende : List Wertung) : Ausgang := vonWertungHinreichend (gruende.foldl Wertung.oder .nein)
+
+/-- § 47 Abs 1 Satz 1: Enthaltung und Veranlassung der Vertretung treffen das Organ unter derselben Voraussetzung; sie sind aber zwei eigene Pflichten (Satz entfaltet beide Definitionen, dieselbe Voraussetzung ist der Inhalt
+    des Gesetzestextes: „und“). Ein Grund (`ja`) löst beide aus, kein Grund keine. -/
+theorem enthaltung_und_vertretung_gleiche_voraussetzung (gruende : List Wertung) :
+    organMussSichEnthalten gruende = organMussVertretungVeranlassen gruende ∧
+    (gruende.foldl Wertung.oder .nein = .ja → organMussVertretungVeranlassen gruende = .besteht) ∧
+    (gruende.foldl Wertung.oder .nein = .nein → organMussVertretungVeranlassen gruende = .nichtGeregelt) := by
+  refine ⟨rfl, ?_, ?_⟩ <;> intro h <;> simp [organMussVertretungVeranlassen, vonWertungHinreichend, h]
 
 /-- § 47 Abs 2: Bei Gefahr im Verzug hat, wenn die Vertretung durch ein anderes Organ nicht sogleich bewirkt werden kann, auch das befangene Organ unaufschiebbare Amtshandlungen vorzunehmen, soweit es nicht gegen
     sich selbst oder gegen einen Angehörigen einzuschreiten hätte.
@@ -454,11 +501,18 @@ theorem organ_beispiele :
     organAusschlussZ2 .kriminalpolizei true false false = .ja ∧ organAusschlussZ2 .kriminalpolizei false false true = .nein ∧
     organAusschlussZ2 .staatsanwalt false false true = .ja ∧ organAusschlussZ2 .staatsanwalt false true false = .nein ∧
     organAusschlussZ1 .selbst true .nein = .ja ∧ organAusschlussZ3 .pauschalvorwurf = .nein ∧
-    organMussSichEnthalten [.nein, .ja] = .besteht ∧ organMussSichEnthalten [.nein] = .nichtGeregelt ∧
+    organMussSichEnthalten [.nein, .ja] = .besteht ∧ organMussSichEnthalten [.nein] = .nichtGeregelt ∧ organMussSichEnthalten [.nein, .offen] = .offen ∧
+    organMussVertretungVeranlassen [.nein, .ja] = .besteht ∧ organMussVertretungVeranlassen [.nein] = .nichtGeregelt ∧ organMussVertretungVeranlassen [.nein, .offen] = .offen ∧
     befangenesOrganHandelt true false false = .besteht ∧ befangenesOrganHandelt true false true = .ausgeschlossen ∧
     befangenesOrganHandelt true true false = .nichtGeregelt ∧ befangenesOrganHandelt false false false = .nichtGeregelt ∧
     entscheiderBefangenheitOrgan true = .uebergeordnete ∧ entscheiderBefangenheitOrgan false = .eigene ∧
     gerichtBeurteiltBefangenheit .staatsanwalt = .ausgeschlossen ∧ gerichtBeurteiltBefangenheit .kriminalpolizei = .nichtGeregelt := by
+  decide
+
+/-- Beispiele zu § 47 Abs 1 Z 1: Auch bei Organen bleibt die durch Ehe begründete Eigenschaft als Angehöriger nach Auflösung der Ehe aufrecht. -/
+theorem organ_ehe_beispiele :
+    organAusschlussZ1 (.nachAufloesungDerEhe .ehegatte) true .nein = .ja ∧ organAusschlussZ1 (.angehoeriger .fremd) true .nein = .nein ∧
+    organAusschlussZ1 (.nachAufloesungDerEhe .lebensgefaehrte) true .nein = .nein := by
   decide
 
 /-- Grenzproben: wem die Anzeige der Richter jeder Stufe gilt, und für welche Absätze des § 43 die Gründe bei Richtern, Laien und Protokollführern gelten (Absätze 0 und 5 gibt es nicht). -/

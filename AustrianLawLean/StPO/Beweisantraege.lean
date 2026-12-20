@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 19. Dezember 2026, Justiz, mit Text (§ 55: 17 Treffer, die ersten zehn gelesen). Nicht abgefragt: VwGH und VfGH.
-Gelesen und nicht übernommen: RS0132807 (Antrag zur Befragung des Belastungszeugen bei verlesenem Sachverständigenbefund; Nichtigkeitsgrund § 281 Abs 1 Z 4, späteres Paket), RS0132298 (Berufungsgericht und nicht verlesene Urkunden; Berufungsverfahren, späteres Paket), RS0129286 und RS0129608 (Sachverständiger der Staatsanwaltschaft ohne Beweisthema als Organ der Ermittlungsbehörde, Befangenheit nach § 126 Abs 4; der Gedanke, dass der Beschuldigte nach Abs 1 Satz 3 begründen muss, ist in `unterbleibenDarf` Z 2 enthalten), RS0130320 (Rettungspflicht nach § 2 Abs 2 AHG, Amtshaftung).
+Gelesen und nicht übernommen: RS0132807 (Antrag zur Befragung des Belastungszeugen bei verlesenem Sachverständigenbefund; Nichtigkeitsgrund § 281 Abs 1 Z 4, späteres Paket), RS0132298 (Berufungsgericht und nicht verlesene Urkunden; Berufungsverfahren, späteres Paket), RS0129286 und RS0129608 (Sachverständiger der Staatsanwaltschaft ohne Beweisthema als Organ der Ermittlungsbehörde, Befangenheit nach § 126 Abs 4; sie sagen nichts zu § 55 Abs 2 und sind weder im Code noch in einem Docstring herangezogen; ob eine fehlende Begründung der Eignung (Abs 1 Satz 3) die Aufnahme nach Abs 2 Z 2 unterbleiben lässt, ist eine Wertung der Eignung und steht nur in `Beweisantrag.eignungBegruendet` und `antragFormgerecht`), RS0130320 (Rettungspflicht nach § 2 Abs 2 AHG, Amtshaftung).
 
 * **OGH RS0124908** (`ECLI:AT:OGH0002:2009:RS0124908`): »Nach § 55 Abs 1 StPO ist der Beschuldigte im Ermittlungsverfahren berechtigt, die Aufnahme von Beweisen zu beantragen, wobei Beweisthema, Beweismittel und jene Informationen, die für die Durchführung der Beweisaufnahme erforderlich sind, zu bezeichnen sind und, soweit dies nicht offensichtlich ist, zu begründen ist, weswegen das Beweismittel geeignet sein könnte, das Beweisthema zu klären. Unzulässige, unverwertbare und unmögliche Beweise sind nicht aufzunehmen. Im Übrigen darf eine beantragte Beweisaufnahme nur unterbleiben, wenn das Beweisthema offenkundig oder für die Beurteilung des Tatverdachts ohne Bedeutung ist, das beantragte Beweismittel nicht geeignet ist, eine erhebliche Tatsache zu beweisen oder das Beweisthema als erwiesen gelten kann. Diese Grundsätze gelten auch für in der Hauptverhandlung gestellte Beweisanträge (§ 238 Abs 1 StPO).«
 * **OGH RS0118444** (`ECLI:AT:OGH0002:2004:RS0118444`): »Einem Beweisantrag muss neben Beweismittel und Beweisthema stets zu entnehmen sein, warum die beantragte Beweisaufnahme das vom Antragsteller behauptete Ergebnis erwarten lasse (WK-StPO § 281 Rz 330) und inwieweit dieses für die Schuldfrage und Subsumtionsfrage von Bedeutung ist.«
@@ -39,7 +39,7 @@ Gelesen und nicht übernommen: RS0132807 (Antrag zur Befragung des Belastungszeu
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Nur unterbleiben, wenn‘ (Abs 2 Satz 2):** Die Bedingungen der Z 1 bis 3 sind notwendig (`unterbleibenDarf`): Liegt keine vor, darf die Aufnahme nicht unterbleiben; liegt eine vor, sagt der Text nicht, ob sie unterbleiben muss.
+* **‚Nur unterbleiben, wenn‘ (Abs 2 Satz 2):** Die Bedingungen der Z 1 bis 3 sind notwendig (`unterbleibenDarf`): Liegt keine vor, darf die Aufnahme nicht unterbleiben; liegt eine vor, sagt der Text nicht, ob sie unterbleiben muss. Das gilt nur für Beweise, die nicht schon nach Satz 1 (unzulässig, unverwertbar, unmöglich) nicht aufzunehmen sind; für sie steht die Prüfung des Satzes 2 nicht an (‚im Übrigen‘), `unterbleibenDarf` ist dort `besteht`.
 * **‚Erhebliche Tatsache‘ und ‚offenkundig‘ (Abs 2 Satz 2 Z 1, 2):** Wertungen (Eingaben); gerechnet wird die Rechtsfolge.
 * **‚Soweit dies nicht offensichtlich ist‘ (Abs 1 Satz 3):** Die Begründung der Eignung entfällt nur, wenn die Eignung offensichtlich ist (`antragFormgerecht`).
 
@@ -47,7 +47,7 @@ Gelesen und nicht übernommen: RS0132807 (Antrag zur Befragung des Belastungszeu
 
 * **Antrag (`antrag_beispiele`):** Beweisthema, Beweismittel und Informationen müssen bezeichnet sein; die Eignung ist zu begründen, außer sie ist offensichtlich (RS0118444: auch, warum das Ergebnis zu erwarten ist). Die Grundsätze gelten auch für Anträge in der Hauptverhandlung (RS0124908) und im Berufungsverfahren (RS0132297).
 * **Verfahrensrüge (`antrag_beispiele`):** Nur in der Hauptverhandlung gestellte oder dort wiederholte Anträge können Grundlage einer Verfahrensrüge sein; die bloße Verlesung genügt nicht (RS0099099).
-* **Aufnahme (`aufnahme_beispiele`):** Unzulässige, unverwertbare und unmögliche Beweise sind nicht aufzunehmen; sonst darf die Aufnahme nur bei offenkundigem oder bedeutungslosem Thema, ungeeignetem Beweismittel oder bereits erwiesenem Thema unterbleiben; ein Vorbehalt für die Hauptverhandlung scheidet aus, wenn der Beweis den Tatverdacht unmittelbar beseitigen kann oder Verlust droht.
+* **Aufnahme (`aufnahme_beispiele`, `unaufnehmbarer_beweis_unterbleibt`, `unterbleiben_nur_bei_z1_bis_z3`):** Unzulässige, unverwertbare und unmögliche Beweise sind nicht aufzunehmen (Satz 1; für sie unterbleibt die Aufnahme ohne weitere Prüfung); im Übrigen darf die Aufnahme nur bei offenkundigem oder bedeutungslosem Thema, ungeeignetem Beweismittel oder bereits erwiesenem Thema unterbleiben; ein Vorbehalt für die Hauptverhandlung scheidet aus, wenn der Beweis den Tatverdacht unmittelbar beseitigen kann oder Verlust droht.
 * **Pflichten (`pflichten_beispiele`):** Die Kriminalpolizei nimmt auf oder legt mit Anlassbericht vor; die Staatsanwaltschaft veranlasst oder verständigt den Beschuldigten mit Gründen.
 * **Amtswegige Aufnahme (`aufnahme_beispiele`):** Das Gericht ist dazu ermächtigt und nicht an Abs 1 gebunden, wenn Aufklärung über erhebliche Tatsachen zu erwarten ist (RS0125728).
 
@@ -118,15 +118,20 @@ theorem antrag_beispiele :
 def nichtAufzunehmen (unzulaessig unverwertbar unmoeglich : Bool) : Ausgang :=
   if unzulaessig || unverwertbar || unmoeglich then .ausgeschlossen else .nichtGeregelt
 
-/-- § 55 Abs 2 Satz 2: Im Übrigen darf eine Beweisaufnahme auf Antrag des Beschuldigten nur unterbleiben, wenn das Beweisthema offenkundig oder für die Beurteilung des Tatverdachts ohne Bedeutung ist (Z 1), das
-    beantragte Beweismittel nicht geeignet ist, eine erhebliche Tatsache zu beweisen (Z 2), oder das Beweisthema als erwiesen gelten kann (Z 3). Die Bedingungen sind notwendig; fehlt die Begründung der Eignung
-    nach Abs 1 Satz 3, darf die Aufnahme nach Z 2 unterbleiben (RS0129608).
+/-- § 55 Abs 2 Satz 1 und 2: Ob die Aufnahme eines beantragten Beweises unterbleiben darf (`besteht`: sie darf, bei Satz 1 sogar: sie ist nicht aufzunehmen).
+    * Satz 1: Unzulässige, unverwertbare und unmögliche Beweise sind nicht aufzunehmen; das Unterbleiben besteht dann ohne weitere Prüfung (`nichtAufzunehmen`).
+    * Satz 2 („im Übrigen“, also nur für die nicht von Satz 1 erfassten Beweise): Die Aufnahme darf auf Antrag des Beschuldigten nur unterbleiben, wenn das Beweisthema offenkundig oder für die Beurteilung des Tatverdachts
+      ohne Bedeutung ist (Z 1), das beantragte Beweismittel nicht geeignet ist, eine erhebliche Tatsache zu beweisen (Z 2), oder das Beweisthema als erwiesen gelten kann (Z 3). Die Bedingungen sind notwendig:
+      Liegt keine vor, ist das Unterbleiben `ausgeschlossen`; liegt eine vor, sagt der Text nicht, ob die Aufnahme unterbleiben muss (`nichtGeregelt`).
+    * @key p55/abs2/satz1
     * @key p55/abs2/satz2
     * @key p55/abs2/z1
     * @key p55/abs2/z2
     * @key p55/abs2/z3 -/
-def unterbleibenDarf (themaOffenkundigOderOhneBedeutung mittelUngeeignet themaAlsErwiesen : Wertung) : Ausgang :=
-  vonWertungNotwendig (Wertung.oder themaOffenkundigOderOhneBedeutung (Wertung.oder mittelUngeeignet themaAlsErwiesen))
+def unterbleibenDarf (unzulaessig unverwertbar unmoeglich : Bool)
+    (themaOffenkundigOderOhneBedeutung mittelUngeeignet themaAlsErwiesen : Wertung) : Ausgang :=
+  if unzulaessig || unverwertbar || unmoeglich then .besteht
+  else vonWertungNotwendig (Wertung.oder themaOffenkundigOderOhneBedeutung (Wertung.oder mittelUngeeignet themaAlsErwiesen))
 
 /-- Das Gericht darf auch ohne Antrag Beweise aufnehmen lassen (amtswegige Aufklärungspflicht); es ist nicht an die Regeln des § 55 Abs 1 gebunden, sondern es genügt, dass die Beweisaufnahme Aufklärung über
     erhebliche Tatsachen erwarten lässt; es darf davon nicht willkürlich ausgehen (RS0125728).
@@ -149,13 +154,31 @@ def vorbehaltFuerHauptverhandlung (imErmittlungsverfahren : Bool) (kannTatverdac
 theorem aufnahme_beispiele :
     nichtAufzunehmen true false false = .ausgeschlossen ∧ nichtAufzunehmen false true false = .ausgeschlossen ∧ nichtAufzunehmen false false true = .ausgeschlossen ∧
     nichtAufzunehmen false false false = .nichtGeregelt ∧
-    unterbleibenDarf .ja .nein .nein = .nichtGeregelt ∧ unterbleibenDarf .nein .ja .nein = .nichtGeregelt ∧ unterbleibenDarf .nein .nein .ja = .nichtGeregelt ∧
-    unterbleibenDarf .nein .nein .nein = .ausgeschlossen ∧ unterbleibenDarf .nein .offen .nein = .offen ∧
+    unterbleibenDarf false false false .ja .nein .nein = .nichtGeregelt ∧ unterbleibenDarf false false false .nein .ja .nein = .nichtGeregelt ∧
+    unterbleibenDarf false false false .nein .nein .ja = .nichtGeregelt ∧
+    unterbleibenDarf false false false .nein .nein .nein = .ausgeschlossen ∧ unterbleibenDarf false false false .nein .offen .nein = .offen ∧
+    unterbleibenDarf true false false .nein .nein .nein = .besteht ∧ unterbleibenDarf false true false .nein .nein .nein = .besteht ∧
+    unterbleibenDarf false false true .nein .nein .nein = .besteht ∧
     gerichtNimmtVonAmtsWegenAuf .ja = .besteht ∧ gerichtNimmtVonAmtsWegenAuf .nein = .nichtGeregelt ∧
     vorbehaltFuerHauptverhandlung true .nein .nein = .besteht ∧ vorbehaltFuerHauptverhandlung true .ja .nein = .ausgeschlossen ∧
     vorbehaltFuerHauptverhandlung true .nein .ja = .ausgeschlossen ∧ vorbehaltFuerHauptverhandlung true .nein .offen = .offen ∧
     vorbehaltFuerHauptverhandlung false .nein .nein = .nichtGeregelt := by
   decide
+
+/-- § 55 Abs 2 Satz 1 vor Satz 2 („im Übrigen“): Ein unzulässiger, unverwertbarer oder unmöglicher Beweis ist nicht aufzunehmen, gleichgültig, was die Wertungen der Z 1 bis 3 sagen; das Unterbleiben besteht dann
+    (Allsatz über die drei Wertungen). Gegenprobe: Ohne Satz-1-Grund ist `unterbleibenDarf` die notwendige Bedingung der Z 1 bis 3 (`ausgeschlossen`, wenn keine vorliegt).
+    * Rechtsfolge und Rangfolge: Satz 1 geht der Prüfung des Satzes 2 vor. -/
+theorem unaufnehmbarer_beweis_unterbleibt (unzulaessig unverwertbar unmoeglich : Bool) (h : (unzulaessig || unverwertbar || unmoeglich) = true) (z1 z2 z3 : Wertung) :
+    unterbleibenDarf unzulaessig unverwertbar unmoeglich z1 z2 z3 = .besteht ∧ nichtAufzunehmen unzulaessig unverwertbar unmoeglich = .ausgeschlossen := by
+  simp [unterbleibenDarf, nichtAufzunehmen, h]
+
+/-- § 55 Abs 2 Satz 2 („nur unterbleiben, wenn“): Ist der Beweis nicht schon nach Satz 1 auszuschließen, ist das Unterbleiben `ausgeschlossen`, sobald keine der Bedingungen Z 1 bis 3 vorliegt; liegt eine vor, entscheidet
+    der Text nicht (`nichtGeregelt`).
+    * Notwendige Bedingung. -/
+theorem unterbleiben_nur_bei_z1_bis_z3 (z1 z2 z3 : Wertung) :
+    (z1 = .nein → z2 = .nein → z3 = .nein → unterbleibenDarf false false false z1 z2 z3 = .ausgeschlossen) ∧
+    (z1 = .ja ∨ z2 = .ja ∨ z3 = .ja → unterbleibenDarf false false false z1 z2 z3 = .nichtGeregelt) := by
+  cases z1 <;> cases z2 <;> cases z3 <;> simp [unterbleibenDarf, vonWertungNotwendig, Wertung.oder]
 
 /-- § 55 Abs 4 Satz 1: Die Kriminalpolizei hat im Ermittlungsverfahren den beantragten Beweis aufzunehmen oder den Antrag mit Anlassbericht (§ 100 Abs 2 Z 2) der Staatsanwaltschaft vorzulegen; eines von beiden
     erfüllt die Pflicht.

@@ -5,7 +5,7 @@ import AustrianLawLean.StPO.SachlicheZustaendigkeit
 
 Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 40 (`NOR40050499`), § 41 (`NOR40164013`), § 42 (`NOR40164014`).
 
-Das Modul rechnet, **in welcher Reihenfolge** die Mitglieder eines Senats abstimmen (`abstimmungsreihenfolge`: Berichterstatter zuerst, Geschworene und Schöffen alphabetisch vor den Richtern, die anderen Richter nach der Dienstzeit, der Vorsitzende zuletzt), **welche Meinung sich durchsetzt** (`entscheidung`: Mehrheit; bei Stimmengleichheit die für den Angeklagten günstigere; ohne Mehrheit werden die nachteiligeren Stimmen den günstigeren zugezählt), **wer sich der Stimme enthalten darf** (`stimmenthaltungZulaessig`), **worüber in welcher Reihenfolge abzustimmen ist** (`abstimmungsplan`) und **wann die Schuldfrage gegen den Vorsitzenden nicht bejaht werden kann** (`schuldfrageBejaht`). Die Senatsgröße (§ 40 Abs 1 Satz 3) ist an die Besetzung nach § 32 gebunden (`StPO.SachlicheZustaendigkeit.Gerichtsbesetzung`).
+Das Modul rechnet, **in welcher Reihenfolge** die Mitglieder eines Senats abstimmen (`abstimmungsreihenfolge`: Berichterstatter zuerst, Geschworene und Schöffen alphabetisch vor den Richtern, die anderen Richter nach der Dienstzeit, der Vorsitzende zuletzt), **welche Meinung sich durchsetzt** (`entscheidung`: Mehrheit; bei Stimmengleichheit die für den Angeklagten günstigere; ohne Mehrheit werden die nachteiligeren Stimmen den günstigeren zugezählt), **wer sich der Stimme enthalten darf** (`stimmenthaltungZulaessig`), **worüber in welcher Reihenfolge abzustimmen ist** (`abstimmungsplan`) und **wann die Schuldfrage gegen den Vorsitzenden nicht bejaht werden kann** (`schuldfrageBejaht`, `nachteiligereBeurteilung`). Die Senatsgröße (§ 40 Abs 1 Satz 3) ist an die Besetzung nach § 32 gebunden (`StPO.SachlicheZustaendigkeit.Gerichtsbesetzung`).
 
 Zitate:
 * **§ 40 StPO:**
@@ -38,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 40: 9 Treffer, § 41: 158, § 42: 21; die ersten zehn je Paragraph gelesen). Nicht abgefragt: VwGH und VfGH.
-Gelesen und nicht übernommen: alle Rechtssätze zu den §§ 40 bis 42, weil sie zur früheren Zählung ergingen, in der diese Paragraphen die Verteidigung regelten (heute §§ 48 ff): § 40 RS0117602, RS0097300, RS0124742, RS0096215, RS0117600, RS0097287, RS0115007, RS0097290, RS0097304; § 41 RS0087515, RS0100172, RS0100175, RS0098070, RS0098131, RS0097555, RS0119765, RS0072335, RS0098107, RS0098019; § 42 RS0113952, RS0098186, RS0098026, RS0119250, RS0119251, RS0098179, RW0000217, RW0000128, RS0096565. RS0125375 steht unter § 42, betrifft aber § 43 Abs 2 (siehe `StPO.AusschliessungBefangenheit`). Zu den heutigen §§ 40 bis 42 ist im RIS nach dieser Abfrage nichts verzeichnet; das heißt nicht, dass es keine Rechtsprechung gibt.
+Gelesen und nicht übernommen: alle Rechtssätze zu den §§ 40 bis 42, weil sie zur früheren Zählung ergingen, in der diese Paragraphen die Verteidigung regelten (heute §§ 48 ff): § 40 RS0117602, RS0097300, RS0124742, RS0096215, RS0117600, RS0097287, RS0115007, RS0097290, RS0097304; § 41 RS0087515, RS0100172, RS0100175, RS0098070, RS0098131, RS0097555, RS0119765, RS0072335, RS0098107, RS0098019; § 42 RS0113952, RS0098186, RS0098026, RS0119250, RS0119251, RS0098179, RW0000217 und RW0000128 (Oberlandesgericht Wien), RS0096565. RS0125375 steht unter § 42, betrifft aber § 43 Abs 2 (siehe `StPO.AusschliessungBefangenheit`). Zu den heutigen §§ 40 bis 42 ist im RIS nach dieser Abfrage nichts verzeichnet; das heißt nicht, dass es keine Rechtsprechung gibt.
 
 ## Spannungen
 
@@ -46,6 +46,7 @@ Gelesen und nicht übernommen: alle Rechtssätze zu den §§ 40 bis 42, weil sie
 
 * **‚Die älteren vor den jüngeren‘ (§ 40 Abs 2 Satz 4):** Der Text ordnet nach der Dienstzeit bei dem Gericht, bei Gleichheit nach der für die Vorrückung maßgebenden Dienstzeit; bei auch dann gleicher Dienstzeit sagt er nichts, das Modell lässt die Eingabereihenfolge (stabile Sortierung, `abstimmungsreihenfolge`).
 * **‚Zuzuzählen‘ (§ 41 Abs 2 Satz 2):** Der Text zählt die nachteiligeren Stimmen den ‚jeweils günstigeren‘ zu, ‚solange bis sich eine Mehrheit ergibt‘; das Modell liest das als Zuzählung zur jeweils nächst günstigeren Meinung von der nachteiligsten her (`entscheidung`: die nachteiligste Meinung, deren Stimmen samt allen nachteiligeren die Hälfte übersteigen). Das stimmt bei zwei Meinungen mit Abs 1 überein (`entscheidung_zwei_meinungen_beispiele`).
+* **Berichterstatter und Laien (§ 40 Abs 2 Satz 2 und 5):** Satz 2 sagt, der Berichterstatter stimme ‚zuerst‘, Satz 5, die Geschworenen und Schöffen gäben ihre Stimme ‚vor den Richtern‘ ab. Der Berichterstatter ist ein Richter; ob er in einem Senat mit Laien vor ihnen (Satz 2) oder nach ihnen (Satz 5) stimmt, sagt der Text nicht ausdrücklich, und ob das Gesetz in einem Senat mit Laien überhaupt einen Berichterstatter vorsieht, ist nicht abgefragt. Das Modell liest ‚zuerst‘ wörtlich (Lesart): Der Berichterstatter stimmt vor allen, auch vor den Laien (`Rolle.gruppe`: Berichterstatter 0, Laien 1, andere Richter 2, Vorsitzender 3; die Folge zeigt `reihenfolge_proben`: `stimmtVorOderGleich` Berichterstatter vor Laie `true`, Laie vor Berichterstatter `false`).
 * **‚Versuch‘ (§ 41 Abs 2 Satz 1):** Die Teilung der Fragen und die neuerliche Umfrage sind Handlungen des Vorsitzenden ohne berechenbares Ergebnis; gerechnet wird die Pflicht (`versuchDerTeilung`), das Ergebnis geht als geänderte Stimmenliste in `entscheidung` ein.
 * **‚Günstigere Meinung‘ (§ 41):** Die Günstigkeit für den Angeklagten ist die Eingabe: eine kleinere Zahl ist eine günstigere Meinung (z. B. die geringere Strafe).
 
@@ -266,11 +267,18 @@ def versuchDerTeilung (keineMehrheit : Bool) (anzahlMeinungen : Nat) : Ausgang :
 def meinungAGuenstiger (stimmenFuerA stimmenFuerB : Nat) (vorsitzenderStimmtFuerA : Bool) : Wertung :=
   if stimmenFuerA = stimmenFuerB then Wertung.ofBool vorsitzenderStimmtFuerA else Wertung.ofBool (stimmenFuerB < stimmenFuerA)
 
-/-- § 41 Abs 1 Satz 3: Gegen die Stimme des Vorsitzenden des nach § 32 Abs 1 zuständigen Schöffengerichts (ein Richter und zwei Schöffen) kann die Schuldfrage nicht bejaht und keine für den Angeklagten nachteiligere
-    rechtliche Beurteilung der Schuld vorgenommen werden; bei den anderen Besetzungen (zwei Richter nach Abs 1a) und in anderen Gerichten gilt die Mehrheit. Ohne dieses Veto entscheidet die Mehrheit.
+/-- § 41 Abs 1 Satz 3, erster Teil: Gegen die Stimme des Vorsitzenden des nach § 32 Abs 1 zuständigen Schöffengerichts (ein Richter und zwei Schöffen) kann die Schuldfrage nicht bejaht werden; bei den anderen
+    Besetzungen (zwei Richter nach Abs 1a) und in anderen Gerichten gilt die Mehrheit. Ohne dieses Veto entscheidet die Mehrheit. Der zweite Teil des Satzes (keine nachteiligere rechtliche Beurteilung der Schuld) steht in
+    `nachteiligereBeurteilung`.
     * @key p41/abs1/satz3 -/
 def schuldfrageBejaht (b : Gerichtsbesetzung) (mehrheitFuerSchuld vorsitzenderStimmtFuerSchuld : Bool) : Ausgang :=
   if b = .schoeffenEinRichter && !vorsitzenderStimmtFuerSchuld then .ausgeschlossen else hinreichend mehrheitFuerSchuld
+
+/-- § 41 Abs 1 Satz 3, zweiter Teil: Gegen die Stimme des Vorsitzenden des nach § 32 Abs 1 zuständigen Schöffengerichts kann auch keine für den Angeklagten nachteiligere rechtliche Beurteilung der Schuld
+    vorgenommen werden (etwa die Annahme eines schwereren Delikts); bei anderen Besetzungen gilt die Mehrheit.
+    * @key p41/abs1/satz3 -/
+def nachteiligereBeurteilung (b : Gerichtsbesetzung) (mehrheitFuerNachteiligere vorsitzenderStimmtFuerNachteiligere : Bool) : Ausgang :=
+  if b = .schoeffenEinRichter && !vorsitzenderStimmtFuerNachteiligere then .ausgeschlossen else hinreichend mehrheitFuerNachteiligere
 
 /-- Beispiele zu Abs 3 und Abs 1 Satz 3: Der Vorsitzende gibt bei Gleichstand den Ausschlag; im Schöffengericht mit einem Richter kann gegen seine Stimme die Schuld nicht bejaht werden, im Schöffengericht mit zwei
     Richtern und im Geschworenengericht genügt die Mehrheit. -/
@@ -279,6 +287,9 @@ theorem schuldfrage_beispiele :
     schuldfrageBejaht .schoeffenEinRichter true false = .ausgeschlossen ∧ schuldfrageBejaht .schoeffenEinRichter true true = .besteht ∧
     schuldfrageBejaht .schoeffenZweiRichter true false = .besteht ∧ schuldfrageBejaht .schwurgericht true false = .besteht ∧
     schuldfrageBejaht .schoeffenEinRichter false true = .nichtGeregelt ∧
+    nachteiligereBeurteilung .schoeffenEinRichter true false = .ausgeschlossen ∧ nachteiligereBeurteilung .schoeffenEinRichter true true = .besteht ∧
+    nachteiligereBeurteilung .schoeffenZweiRichter true false = .besteht ∧ nachteiligereBeurteilung .schwurgericht true false = .besteht ∧
+    nachteiligereBeurteilung .schoeffenEinRichter false true = .nichtGeregelt ∧
     versuchDerTeilung true 3 = .besteht ∧ versuchDerTeilung true 2 = .nichtGeregelt ∧ versuchDerTeilung false 3 = .nichtGeregelt := by
   decide
 

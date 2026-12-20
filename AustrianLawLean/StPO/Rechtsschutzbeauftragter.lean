@@ -1,4 +1,6 @@
 import AustrianLawLean.StPO.AusschliessungBefangenheit
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Rechtsschutzbeauftragter (§ 47a StPO)
@@ -41,12 +43,14 @@ Gelesen und nicht übernommen: RS0096028 (15Os10/91 zu einem früheren § 47a, d
 * **‚Beruf mit Erfahrungen im Straf- und Strafverfahrensrecht‘ (Abs 2 Satz 1):** Ob der Beruf diese Erfahrungen mit sich brachte, ist Eingabe (`berufMitStrafrechtserfahrung`); die Jahre werden gezählt.
 * **‚Soweit und solange‘ (Abs 4 Satz 2):** Die Geheimhaltungspflicht besteht nur, soweit und solange sie erforderlich und verhältnismäßig ist; beides sind Wertungen.
 * **‚Notwendige und adäquate Ressourcen‘ (Abs 4a Satz 1):** Wertung ohne Maßstab im Text; nicht modelliert.
+* **Berichtstermin und Fristverschiebung (Abs 7):** Der 31. März ist ein Termin im Gesetz. Ob das Ende, wenn es auf einen Samstag, Sonntag, Feiertag oder Karfreitag fällt, nach § 84 Abs 1 Z 5 auf den nächsten Werktag rückt, sagt der Text des § 47a nicht; das Modell rechnet beide Enden (`berichtFristgerecht`: `ja` bis zum 31. März, `nein` nach dem verschobenen Ende, dazwischen `offen`).
 
 ## Befunde
 
 * **Bestellung (`bestellung_beispiele`):** Ohne gemeinsamen Vorschlag der drei Stellen, mit weniger als doppelt so vielen Namen oder ohne Zustimmung ist die Bestellung nicht möglich.
 * **Bestellbarkeit (`bestellbarkeit_beispiele`):** Richter und Staatsanwälte des Dienststandes, eingetragene Rechtsanwälte und vom Schöffenamt Ausgeschlossene dürfen nicht bestellt werden; sonst müssen Kenntnisse und fünf Berufsjahre vorliegen.
 * **Erlöschen (`erloeschen_beispiele`):** Bei Ablauf der Bestellungsdauer erlischt die Bestellung nicht vor der neuerlichen Bestellung; bei Verzicht, Tod und nachträglicher Unvereinbarkeit sofort.
+* **Bericht (`bericht_beispiele`):** Der Bericht für das Berichtsjahr ist bis zum 31. März des Folgejahres zu übermitteln; fällt der 31. März auf einen freien Tag, ist offen, ob das Ende rückt (§ 84 Abs 1 Z 5; Lesart, siehe Spannungen). Unmögliche Tage lassen sich nicht eingeben.
 * **Entschädigung (`entschaedigung_beispiele`):** Auch eine begonnene Stunde zählt voll; ein Zehntel des Sitzungstagssatzes je Stunde.
 
 **Annahmen:** Der Sitzungstagssatz eines Ersatzmitglieds des Verfassungsgerichtshofs (§ 4 Abs 3 VfGG) wird nicht abgefragt und ist Eingabe (in Cent).
@@ -59,8 +63,8 @@ Siehe den Bericht zum Paket (`reviews/2026-12-19-stpo-paket-02.md`).
 
 * @nicht-modelliert p47a/abs4/satz3: Stellvertreter haben gleiche Rechte und Pflichten; das Modell kennt keine Unterscheidung von Rechtsschutzbeauftragtem und Stellvertreter, die Rechenregeln gelten für beide.
 * @nicht-modelliert p47a/abs4a/satz1: Pflicht der Bundesministerin für Justiz zu ‚notwendigen und adäquaten‘ Personal- und Sachressourcen; der Text gibt keinen Maßstab.
-* @nicht-modelliert p47a/abs6/satz2: Reisekostenvergütung sinngemäß nach der Reisegebührenvorschrift für Bundesbedienstete (Wohnsitz als Dienstort, Gebührenstufe 3); die Vorschrift wurde nicht abgefragt.
-* @nicht-modelliert p47a/abs6/satz3: Zuständigkeit des Bundesministers für Justiz für die Bemessung der Gebühren; keine Eingabe, keine Rechenregel.
+
+Gerechnet sind die Maßgaben des § 47a Abs 6 Satz 2 (Wohnsitz als Dienstort, Gebührenstufe 3: `reisegebuehrMassgabe`) und die Zuständigkeit des Bundesministers für Justiz in Satz 3 (`bemessungZustaendig`). Nicht gerechnet ist der Inhalt der Reisegebührenvorschrift für Bundesbedienstete selbst (Verweis auf eine andere Vorschrift, nicht abgefragt): die Höhe der Reisezulage in der Gebührenstufe 3 und die Berechnung der Reisekosten sind keine Eingabe dieses Moduls.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,6 +74,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StPO.Rechtsschutzbeauftragter
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft (hinreichend)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.AusschliessungBefangenheit (Person Anlass ausschlussZ1 ausschlussZ2 ausschlussZ3 richterAusgeschlossen)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -197,16 +203,54 @@ theorem entschaedigung_beispiele :
     entschaedigungCent 10005 60 = 1000 := by
   decide
 
-/-- § 47a Abs 7: Bis zum 31. März eines jeden Jahres hat der Rechtsschutzbeauftragte dem Bundesminister für Justiz einen Bericht über das vorangegangene Jahr zu übermitteln. Gerechnet wird, ob der Eingang
-    (Monat und Tag des Folgejahres) spätestens am 31. März liegt; ein unmöglicher Tag ergibt eine offene Wertung.
+/-- § 47a Abs 7: Bis zum 31. März eines jeden Jahres hat der Rechtsschutzbeauftragte dem Bundesminister für Justiz einen Bericht über seine Tätigkeit im vorangegangenen Jahr zu übermitteln. Gerechnet wird, ob der Eingang
+    (ein Kalendertag, `Datum.gueltig`: ein unmöglicher Tag wie der 31. Februar lässt sich nicht eingeben) spätestens am 31. März des Folgejahres des Berichtsjahres liegt. Fällt der 31. März auf einen Samstag, Sonntag,
+    Feiertag oder Karfreitag, ist offen, ob das Ende auf den nächsten Werktag rückt (§ 84 Abs 1 Z 5; Lesart): `ja` bis zum 31. März, `nein` nach dem verschobenen Ende, dazwischen `offen`
+    (`Fristende.rechtzeitigMitOderOhneVerschiebung`). Der Kalender rechnet ab dem Jahr 2000; davor ist das Ergebnis `offen`.
     * @key p47a/abs7 -/
-def berichtFristgerecht (monat tag : Nat) : Wertung :=
-  if 1 ≤ monat ∧ monat ≤ 12 ∧ 1 ≤ tag ∧ tag ≤ 31 then Wertung.ofBool (decide (monat ≤ 3)) else .offen
+def berichtFristgerecht (berichtsjahr : Nat) (eingang : { d : Datum // d.gueltig = true }) : Wertung :=
+  if 2000 ≤ berichtsjahr + 1 ∧ 2000 ≤ eingang.val.jahr then
+    AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ⟨berichtsjahr + 1, 3, 31⟩ eingang.val
+  else .offen
 
-/-- Beispiele zur Berichtsfrist. -/
+/-- Beispiele zur Berichtsfrist: Eingang am 31. März 2027 (Mittwoch) für das Berichtsjahr 2026 ist rechtzeitig, am 1. April 2027 nicht; der 31. März 2029 ist ein Samstag (Karfreitag 30. März, Ostermontag 2. April
+    2029): bis dahin `ja`, am 4. April 2029 `nein`, vom 1. bis 3. April 2029 `offen` (Lesart der Verschiebung auf den 3. April, den ersten Werktag nach Ostermontag); vor dem Jahr 2000 offen. -/
 theorem bericht_beispiele :
-    berichtFristgerecht 3 31 = .ja ∧ berichtFristgerecht 1 15 = .ja ∧ berichtFristgerecht 4 1 = .nein ∧ berichtFristgerecht 13 1 = .offen ∧ berichtFristgerecht 3 0 = .offen := by
+    berichtFristgerecht 2026 ⟨⟨2027, 3, 31⟩, by decide⟩ = .ja ∧ berichtFristgerecht 2026 ⟨⟨2027, 4, 1⟩, by decide⟩ = .nein ∧
+    berichtFristgerecht 2026 ⟨⟨2027, 1, 15⟩, by decide⟩ = .ja ∧
+    berichtFristgerecht 2028 ⟨⟨2029, 3, 31⟩, by decide⟩ = .ja ∧ berichtFristgerecht 2028 ⟨⟨2029, 4, 2⟩, by decide⟩ = .offen ∧
+    berichtFristgerecht 2028 ⟨⟨2029, 4, 3⟩, by decide⟩ = .offen ∧ berichtFristgerecht 2028 ⟨⟨2029, 4, 4⟩, by decide⟩ = .nein ∧
+    berichtFristgerecht 1990 ⟨⟨1991, 3, 31⟩, by decide⟩ = .offen := by
   decide
+
+/-- Ein unmöglicher Berichtstag lässt sich nicht eingeben: Der 31. Februar und der 31. April sind keine Kalendertage (`Datum.gueltig`), und der 29. Februar nur im Schaltjahr. -/
+theorem berichtstag_nur_kalendertage :
+    (Datum.mk 2027 2 31).gueltig = false ∧ (Datum.mk 2027 4 31).gueltig = false ∧ (Datum.mk 2027 2 29).gueltig = false ∧ (Datum.mk 2028 2 29).gueltig = true ∧
+    (Datum.mk 2027 0 1).gueltig = false ∧ (Datum.mk 2027 13 1).gueltig = false ∧ (Datum.mk 2027 1 0).gueltig = false := by
+  decide
+
+/-- Der Maßstab der Reisekosten des Rechtsschutzbeauftragten nach § 47a Abs 6 Satz 2: Dienstort und Gebührenstufe, mit denen die Reisegebührenvorschrift für Bundesbedienstete sinngemäß angewandt wird. -/
+structure ReisegebuehrMassgabe (Ort : Type) where
+  /-- Der als Dienstort geltende Ort. -/
+  dienstort : Ort
+  /-- Die Gebührenstufe der Reisezulage. -/
+  gebuehrenstufe : Nat
+
+/-- § 47a Abs 6 Satz 2: Für die Vergütung seiner Reisekosten gelten die Bestimmungen der Reisegebührenvorschrift für Bundesbedienstete sinngemäß, mit der Maßgabe, dass sein Wohnsitz als Dienstort gilt und dass ihm
+    die Reisezulage in der Gebührenstufe 3 gebührt. Gerechnet werden nur diese Maßgaben (Dienstort und Stufe); die Vorschrift selbst (Höhe der Zulage) steht nicht im Modell.
+    * @key p47a/abs6/satz2 -/
+def reisegebuehrMassgabe {Ort : Type} (wohnsitz : Ort) : ReisegebuehrMassgabe Ort := ⟨wohnsitz, 3⟩
+
+/-- § 47a Abs 6 Satz 3: Für die Bemessung der dem Rechtsschutzbeauftragten zustehenden Gebühren ist der Bundesminister für Justiz zuständig (`besteht`); für andere Stellen sagt der Satz nichts (`nichtGeregelt`).
+    * @key p47a/abs6/satz3 -/
+def bemessungZustaendig (istBundesministerFuerJustiz : Bool) : Ausgang := hinreichend istBundesministerFuerJustiz
+
+/-- Die Maßgaben des Abs 6 Satz 2 gelten für jeden Wohnsitz: Der Wohnsitz ist der Dienstort und die Gebührenstufe ist 3 (Satz entfaltet die Definition der Maßgabe; der Inhalt ist der Gesetzestext), und die Bemessung
+    liegt beim Bundesminister für Justiz (Beispiel). -/
+theorem reisegebuehr_massgabe_beispiele (Ort : Type) (wohnsitz : Ort) :
+    (reisegebuehrMassgabe wohnsitz).dienstort = wohnsitz ∧ (reisegebuehrMassgabe wohnsitz).gebuehrenstufe = 3 ∧
+    bemessungZustaendig true = .besteht ∧ bemessungZustaendig false = .nichtGeregelt :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Proben zur Enthaltung wegen eines sonstigen Anlasses, zur Geheimhaltung, zur Tätigkeit bei Gericht, zum Zustellweg und zur Berichtsfrist (Grenzen der Monate und Tage). -/
 theorem rsb_proben :
@@ -216,9 +260,10 @@ theorem rsb_proben :
     gleichzeitigeTaetigkeit true true = .ausgeschlossen ∧ gleichzeitigeTaetigkeit true false = .nichtGeregelt ∧ gleichzeitigeTaetigkeit false true = .nichtGeregelt ∧
     gleichzeitigeTaetigkeit false false = .nichtGeregelt ∧
     zustellungZulaessig .geschaeftsstelleObersterGerichtshof = .nichtGeregelt ∧ zustellungZulaessig .unmittelbar = .ausgeschlossen ∧
-    berichtFristgerecht 1 1 = .ja ∧ berichtFristgerecht 2 28 = .ja ∧ berichtFristgerecht 3 1 = .ja ∧ berichtFristgerecht 3 31 = .ja ∧ berichtFristgerecht 4 1 = .nein ∧
-    berichtFristgerecht 12 31 = .nein ∧ berichtFristgerecht 12 32 = .offen ∧ berichtFristgerecht 1 32 = .offen ∧ berichtFristgerecht 0 1 = .offen ∧ berichtFristgerecht 13 1 = .offen ∧
-    berichtFristgerecht 1 0 = .offen ∧ weisungBindet = .ausgeschlossen := by
+    berichtFristgerecht 2026 ⟨⟨2027, 1, 1⟩, by decide⟩ = .ja ∧ berichtFristgerecht 2026 ⟨⟨2027, 2, 28⟩, by decide⟩ = .ja ∧ berichtFristgerecht 2026 ⟨⟨2027, 3, 1⟩, by decide⟩ = .ja ∧
+    berichtFristgerecht 2026 ⟨⟨2027, 3, 31⟩, by decide⟩ = .ja ∧ berichtFristgerecht 2026 ⟨⟨2027, 4, 1⟩, by decide⟩ = .nein ∧ berichtFristgerecht 2026 ⟨⟨2027, 12, 31⟩, by decide⟩ = .nein ∧
+    berichtFristgerecht 1999 ⟨⟨2000, 3, 31⟩, by decide⟩ = .ja ∧ berichtFristgerecht 1998 ⟨⟨1999, 3, 31⟩, by decide⟩ = .offen ∧ berichtFristgerecht 1998 ⟨⟨2000, 1, 1⟩, by decide⟩ = .offen ∧ berichtFristgerecht 2026 ⟨⟨1999, 3, 31⟩, by decide⟩ = .offen ∧
+    weisungBindet = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.StPO.Rechtsschutzbeauftragter

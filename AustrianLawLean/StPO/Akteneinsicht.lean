@@ -44,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 51: 36 Treffer, § 52: 15, § 53: 8, § 54: 6; die ersten zehn je Paragraph gelesen). Nicht abgefragt: VwGH und VfGH.
-Gelesen und nicht übernommen: RS0092340, RS0091810, RS0096552, RS0091795 (§ 51 alt: Tatort; Gerichtszuständigkeit nach der früheren Zählung), RS0097391, RS0096576, RS0096607, RS0096689 (§ 53 alt: Wiederaufnahme, Zuständigkeitsfragen), RS0117219, RS0117220, RS0102728, RS0096691 (§ 54 alt: Zuständigkeit bei Auslandstaten); RL0000246 (Abfragekosten sind keine Barauslagen nach § 393 Abs 2; Kostenrecht), RL0000181 und RL0000090 (Beschwerde, Aufnahmen kontradiktorischer Einvernahme, frühere Fassung), RL0000155 (Kopie eines sichergestellten Datenträgers, Landesgericht), RS0127380 (Verweisung an das OLG Wien zur Antragstellung beim VfGH zu einer früheren Wortfolge in § 52 Abs 1), RL0000159 (verfassungsrechtliche Bedenken zu § 52 Abs 1 erster und zweiter Satz in der Fassung BGBl I 2013/195; ob die geltende Fassung dem entspricht, wurde nicht abgeglichen).
+Gelesen und nicht übernommen: RS0092340, RS0091810, RS0096552, RS0091795 (§ 51 alt: Tatort; Gerichtszuständigkeit nach der früheren Zählung), RS0097391, RS0096576, RS0096607, RS0096689 (§ 53 alt: Wiederaufnahme, Zuständigkeitsfragen), RS0117219, RS0117220, RS0102728, RS0096691 (§ 54 alt: Zuständigkeit bei Auslandstaten); Rechtssätze des Oberlandesgerichts Linz: RL0000246 (Abfragekosten sind keine Barauslagen nach § 393 Abs 2; Kostenrecht), RL0000181 und RL0000090 (Beschwerde, Aufnahmen kontradiktorischer Einvernahme, frühere Fassung), RL0000155 (Kopie eines sichergestellten Datenträgers), RS0127380 (Verweisung an das OLG Wien zur Antragstellung beim VfGH zu einer früheren Wortfolge in § 52 Abs 1), RL0000159 (verfassungsrechtliche Bedenken zu § 52 Abs 1 erster und zweiter Satz in der Fassung BGBl I 2013/195; ob die geltende Fassung dem entspricht, wurde nicht abgeglichen).
 
 * **OGH RS0129024** (`ECLI:AT:OGH0002:2013:RS0129024`): »Das - verfassungsrechtlich geschützte - Recht des Beschuldigten, in sämtliche der Kriminalpolizei, der Staatsanwaltschaft und dem Gericht vorliegenden Ergebnisse des Ermittlungs- (und des Haupt-)verfahrens Einsicht zu nehmen (§ 51 Abs 1 StPO), darf - insoweit mit Art 6 Abs 3 MRK vereinbar - nur in den in § 51 Abs 2 StPO normierten Ausnahmefällen beschränkt werden. Das Gericht hat, wenn es infolge eines Einspruchs wegen Rechtsverletzung die Rechtmäßigkeit der von der Staatsanwaltschaft angeordneten Verweigerung der Akteneinsicht bestätigt, die besonderen Umstände anzuführen, die die Annahme ernster Gefahr im Sinn des § 162 StPO oder eine Gefährdung des Zwecks der Ermittlungen im Sinn des § 51 Abs 2 zweiter Fall StPO nach seiner Überzeugung rechtfertigen.«
 * **OGH RS0134541** (`ECLI:AT:OGH0002:2023:RS0134541`): »Die Entscheidung über die Akteneinsicht kommt im Ermittlungsverfahren in der Regel der Staatsanwaltschaft (und bis zur Erstattung des Abschlussberichts auch der Kriminalpolizei) zu (§ 53 Abs 1 StPO). Soweit das Gesetz jedoch das Gericht dazu verpflichtet, dem Beschuldigten im Ermittlungsverfahren Akteneinsicht zu gewähren (§ 52 Abs 3 erster Satz StPO; § 53 Abs 1 zweiter Satz StPO), hat es auch über deren allfällige Beschränkung (§ 51 Abs 2 StPO) zu entscheiden.«
@@ -62,6 +62,7 @@ Gelesen und nicht übernommen: RS0092340, RS0091810, RS0096552, RS0091795 (§ 51
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Im Verfahren zur Ausforschung … auf Verlangen des Opfers … bei Gericht‘ (§ 53 Abs 1 Satz 1):** Der Satz lässt offen, ob ‚bei Gericht‘ auch das Ausforschungsverfahren auf Verlangen des Opfers erfasst; das Modell liest es so (`stellenFuerEinsicht`: das Gericht kommt dann zur Staatsanwaltschaft hinzu).
+* **‚Gleiches gilt für die Fälle des Abs 2 Z 2 und 3‘ (§ 52 Abs 3 Satz 2):** ‚Gleiches‘ kann die ganze Anordnung des Satzes 1 meinen (von Amts wegen, im Haftfall durch das Gericht) oder nur die Zustellung von Amts wegen. Das Modell liest es als die ganze Anordnung: Z 2 setzt Haft voraus, daher stellt dort das Gericht zu; Z 3 (Befunde und Gutachten) in Haft das Gericht, sonst von Amts wegen ohne Stellenangabe (`zustellungAnVerteidiger`, `zustellung_gleiches_beispiele`).
 * **‚Ohne Nachteil für die Ermittlungen‘ (§ 51 Abs 1 Satz 2):** Eine Wertung (Eingabe); gerechnet wird die Rechtsfolge (Augenschein nur ohne Nachteil: notwendige Bedingung).
 * **‚Besondere Umstände‘ (§ 51 Abs 2 Satz 2):** Wertung (Eingabe); mit der Beendigung des Ermittlungsverfahrens endet die Beschränkungsmöglichkeit.
 * **‚Gefahr nach § 162‘ (§ 51 Abs 2 Satz 1):** Der Verweis führt zur ernsten Gefahr für Leben, Gesundheit oder Freiheit; das Modell nimmt die Gefahr als Eingabe (`gefahrNach162`), ohne § 162 zu rechnen.
@@ -81,7 +82,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-19-stpo-paket-02.md`).
 
 ## Nicht modelliert
 
-* @nicht-modelliert p51/abs3/satz2: Verweis auf die sinngemäße Geltung der Bestimmungen über die Akteneinsicht für einfache Auskünfte; keine eigene Rechenregel.
+Keine; alle Sätze der §§ 51 bis 54 sind gerechnet (§ 51 Abs 3 Satz 2: `beschraenkungAuskunft`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -136,6 +137,33 @@ def beschraenkungInHaft (inUntersuchungshaft : Bool) (bedeutungFuerTatverdachtOd
 /-- § 51 Abs 3 Satz 1: Einfache Auskünfte können auch mündlich erteilt werden.
     * @key p51/abs3/satz1 -/
 def auskunftMuendlich (einfacheAuskunft : Bool) : Ausgang := hinreichend einfacheAuskunft
+
+/-- § 51 Abs 3 Satz 2: Für einfache Auskünfte gelten die Bestimmungen über die Akteneinsicht sinngemäß: Eine Beschränkung der Auskunft ist unter denselben Voraussetzungen zulässig oder unzulässig wie die der
+    Akteneinsicht (Abs 2 Satz 1: bei Gefahr nach § 162 `besteht`, wie `ausnahmeBeiGefahr`; Satz 2: nur vor Beendigung des Ermittlungsverfahrens und bei Gefährdung des Zwecks; Satz 3: in Untersuchungshaft hinsichtlich haftrelevanter
+    Aktenstücke unzulässig). Feststehend schlägt offen: Ist die Beschränkung nach Satz 2 oder 3 feststehend ausgeschlossen, ist das Ergebnis `ausgeschlossen`. Für Auskünfte, die nicht einfach sind, sagt der Satz nichts.
+    * @key p51/abs3/satz2 -/
+def beschraenkungAuskunft (einfacheAuskunft gefahrNach162 ermittlungsverfahrenBeendet : Bool) (zweckGefaehrdet : Wertung) (inUntersuchungshaft : Bool)
+    (bedeutungFuerTatverdachtOderHaftgruende : Wertung) : Ausgang :=
+  if !einfacheAuskunft then .nichtGeregelt
+  else if gefahrNach162 then .besteht
+  else
+    match beschraenkungZulaessig ermittlungsverfahrenBeendet zweckGefaehrdet, beschraenkungInHaft inUntersuchungshaft bedeutungFuerTatverdachtOderHaftgruende with
+    | .ausgeschlossen, _ => .ausgeschlossen
+    | _, .ausgeschlossen => .ausgeschlossen
+    | .offen, _ => .offen
+    | _, .offen => .offen
+    | a, _ => a
+
+/-- Beispiele zu den einfachen Auskünften: Es gelten dieselben Beschränkungen wie bei der Akteneinsicht; kein einfacher Auskunftsfall bleibt ungeregelt. -/
+theorem auskunft_beschraenkung_beispiele :
+    beschraenkungAuskunft true true false .nein false .nein = .besteht ∧
+    beschraenkungAuskunft true false false .ja false .nein = .nichtGeregelt ∧
+    beschraenkungAuskunft true false true .ja false .nein = .ausgeschlossen ∧ beschraenkungAuskunft true false false .nein false .nein = .ausgeschlossen ∧
+    beschraenkungAuskunft true false false .ja true .ja = .ausgeschlossen ∧ beschraenkungAuskunft true false false .ja true .nein = .nichtGeregelt ∧
+    beschraenkungAuskunft true false false .ja true .offen = .offen ∧ beschraenkungAuskunft true false false .offen false .nein = .offen ∧
+    beschraenkungAuskunft true false false .nein true .ja = .ausgeschlossen ∧
+    beschraenkungAuskunft false false false .ja false .nein = .nichtGeregelt ∧ beschraenkungAuskunft false true false .ja false .nein = .nichtGeregelt := by
+  decide
 
 /-- Die Gerichtsentscheidung, die die Verweigerung der Akteneinsicht bestätigt, hat die besonderen Umstände anzuführen, die die ernste Gefahr nach § 162 oder die Gefährdung des Ermittlungszwecks nach § 51 Abs 2
     nach ihrer Überzeugung rechtfertigen (RS0129024); ohne diese Angabe ist die Bestätigung nicht möglich (notwendige Bedingung).
@@ -215,11 +243,14 @@ inductive Zusteller where
 
 /-- § 52 Abs 3 Satz 1 und 2: Dem Verfahrenshilfeverteidiger sind unverzüglich Kopien des Aktes von Amts wegen, im Haftfall durch das Gericht zuzustellen; Gleiches gilt für die Fälle des Abs 2 Z 2 und 3 (Haft bis zur
     ersten Haftverhandlung, Befunde und Gutachten).
+    **Lesart (Satz 2, ‚Gleiches‘):** ‚Gleiches‘ umfasst die ganze Anordnung des Satzes 1, also auch ‚im Haftfall durch das Gericht‘. Z 2 setzt Haft voraus (`fallAbs2Z2` gilt als Haftfall, `inHaft` wird dort nicht
+    zusätzlich gelesen); Z 3 gilt für Befunde und Gutachten gleich, in Haft durch das Gericht, sonst von Amts wegen (ohne Stellenangabe). Der Text sagt nicht ausdrücklich, ob der Haftfall im Satz 2 so zu lesen ist;
+    das Modell folgt dem Wortlaut ‚Gleiches‘ (`zustellung_gleiches_beispiele`).
     * @key p52/abs3/satz1
     * @key p52/abs3/satz2 -/
 def zustellungAnVerteidiger (verfahrenshilfeverteidiger inHaft fallAbs2Z2 fallAbs2Z3 : Bool) : Zusteller :=
   if verfahrenshilfeverteidiger then (if inHaft then .gericht else .vonAmtsWegen)
-  else if fallAbs2Z2 || fallAbs2Z3 then .vonAmtsWegen
+  else if fallAbs2Z2 || fallAbs2Z3 then (if inHaft || fallAbs2Z2 then .gericht else .vonAmtsWegen)
   else .keine
 
 /-- Dem Gebot, dem Verfahrenshelfer unverzüglich Kopien des Aktes von Amts wegen zuzustellen, wird auch durch die Freischaltung des elektronisch geführten Aktes für den Verteidiger entsprochen (RS0134433).
@@ -230,6 +261,13 @@ def zustellungsgebotErfuellt (kopienZugestellt aktFuerVerteidigerFreigeschaltet 
     weiterer Folge von Amts wegen übermittelt werden.
     * @key p52/abs3/satz3 -/
 def antragWeitereUebermittlung (verteidiger beschuldigterInHaft : Bool) : Ausgang := hinreichend (verteidiger && beschuldigterInHaft)
+
+/-- Beispiele zur Lesart von § 52 Abs 3 Satz 2 („Gleiches“): Z 2 (Haft) führt zur Zustellung durch das Gericht, Z 3 ohne Haft zur Zustellung von Amts wegen, Z 3 in Haft durch das Gericht; ohne Fall keine Pflicht. -/
+theorem zustellung_gleiches_beispiele :
+    zustellungAnVerteidiger false false true false = .gericht ∧ zustellungAnVerteidiger false true true false = .gericht ∧
+    zustellungAnVerteidiger false false false true = .vonAmtsWegen ∧ zustellungAnVerteidiger false true false true = .gericht ∧
+    zustellungAnVerteidiger false true false false = .keine := by
+  decide
 
 /-- Beispiele zu § 52. -/
 theorem kopien_beispiele :
@@ -243,7 +281,7 @@ theorem kopien_beispiele :
     gebuehrenfrei false false false .befundOderGutachten = .besteht ∧ gebuehrenfrei false false false .vernehmungsprotokoll = .besteht ∧
     gebuehrenfrei false false false .sonstiges = .nichtGeregelt ∧
     zustellungAnVerteidiger true true false false = .gericht ∧ zustellungAnVerteidiger true false false false = .vonAmtsWegen ∧
-    zustellungAnVerteidiger false false true false = .vonAmtsWegen ∧ zustellungAnVerteidiger false false false false = .keine ∧
+    zustellungAnVerteidiger false false false false = .keine ∧
     zustellungsgebotErfuellt false true = true ∧ zustellungsgebotErfuellt false false = false ∧
     antragWeitereUebermittlung true true = .besteht ∧ antragWeitereUebermittlung true false = .nichtGeregelt := by
   decide
@@ -251,14 +289,15 @@ theorem kopien_beispiele :
 /-! ## § 53: Stellen und Form der Einsicht -/
 
 /-- § 53 Abs 1 Satz 1: Einsicht in den Akt kann im Ermittlungsverfahren bei der Staatsanwaltschaft und bis zur Erstattung des Abschlussberichts auch bei der Kriminalpolizei begehrt werden, im Verfahren zur Ausforschung des
-    Beschuldigten auf Verlangen des Opfers und im Hauptverfahren bei Gericht (zur Lesart siehe Spannungen).
+    Beschuldigten auf Verlangen des Opfers und im Hauptverfahren bei Gericht (zur Lesart siehe Spannungen). Für das Rechtsmittelverfahren nennt der Satz keine Stelle: das Ergebnis ist `none` („nicht geregelt“), nicht
+    die leere Liste (die „keine Stelle“ hieße).
     * @key p53/abs1/satz1 -/
-def stellenFuerEinsicht (abschnitt : Verfahrensabschnitt) (abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt : Bool) : List Stelle :=
+def stellenFuerEinsicht (abschnitt : Verfahrensabschnitt) (abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt : Bool) : Option (List Stelle) :=
   match abschnitt with
   | .ermittlungsverfahren =>
-    [Stelle.staatsanwaltschaft] ++ (if abschlussberichtErstattet then [] else [Stelle.kriminalpolizei]) ++ (if verfahrenZurAusforschung && opferVerlangt then [Stelle.gericht] else [])
-  | .hauptverfahren => [Stelle.gericht]
-  | .rechtsmittelverfahren => []
+    some ([Stelle.staatsanwaltschaft] ++ (if abschlussberichtErstattet then [] else [Stelle.kriminalpolizei]) ++ (if verfahrenZurAusforschung && opferVerlangt then [Stelle.gericht] else []))
+  | .hauptverfahren => some [Stelle.gericht]
+  | .rechtsmittelverfahren => none
 
 /-- § 53 Abs 1 Satz 2: Solange der Beschuldigte in Untersuchungshaft angehalten wird, hat ihm auf Antrag auch das Gericht Akteneinsicht in die im § 52 Abs 2 Z 2 angeführten Aktenstücke zu gewähren.
     * @key p53/abs1/satz2 -/
@@ -267,8 +306,8 @@ def gerichtGewaehrtInHaft (inUntersuchungshaft antragGestellt : Bool) : Ausgang 
 /-- Wer über die Akteneinsicht und deren Beschränkung entscheidet: die Stelle(n), bei denen die Einsicht begehrt werden kann; soweit das Gesetz das Gericht zur Gewährung im Ermittlungsverfahren verpflichtet (§ 52 Abs 3
     Satz 1, § 53 Abs 1 Satz 2), entscheidet das Gericht auch über deren Beschränkung (RS0134541).
     * Rechtsprechung zu §§ 51 bis 53. -/
-def entscheidendeStellen (gerichtGesetzlichVerpflichtet : Bool) (abschnitt : Verfahrensabschnitt) (abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt : Bool) : List Stelle :=
-  if gerichtGesetzlichVerpflichtet then [Stelle.gericht] else stellenFuerEinsicht abschnitt abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt
+def entscheidendeStellen (gerichtGesetzlichVerpflichtet : Bool) (abschnitt : Verfahrensabschnitt) (abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt : Bool) : Option (List Stelle) :=
+  if gerichtGesetzlichVerpflichtet then some [Stelle.gericht] else stellenFuerEinsicht abschnitt abschlussberichtErstattet verfahrenZurAusforschung opferVerlangt
 
 /-- § 53 Abs 2 Satz 1: Soweit Akteneinsicht zusteht, ist sie grundsätzlich während der Amtsstunden in den jeweiligen Amtsräumen zu ermöglichen (RS0126343: auch die Augenscheinnahme von Beweisgegenständen).
     * @key p53/abs2/satz1 -/
@@ -286,12 +325,12 @@ def aktenMitgeben (zurHerstellungVonKopienAusserhalbDesAmtsgebaeudes : Bool) : A
 
 /-- Beispiele zu § 53. -/
 theorem stellen_beispiele :
-    stellenFuerEinsicht .ermittlungsverfahren false false false = [Stelle.staatsanwaltschaft, Stelle.kriminalpolizei] ∧
-    stellenFuerEinsicht .ermittlungsverfahren true false false = [Stelle.staatsanwaltschaft] ∧
-    stellenFuerEinsicht .ermittlungsverfahren true true true = [Stelle.staatsanwaltschaft, Stelle.gericht] ∧
-    stellenFuerEinsicht .hauptverfahren true false false = [Stelle.gericht] ∧
-    entscheidendeStellen true .ermittlungsverfahren false false false = [Stelle.gericht] ∧
-    entscheidendeStellen false .ermittlungsverfahren true false false = [Stelle.staatsanwaltschaft] ∧
+    stellenFuerEinsicht .ermittlungsverfahren false false false = some [Stelle.staatsanwaltschaft, Stelle.kriminalpolizei] ∧
+    stellenFuerEinsicht .ermittlungsverfahren true false false = some [Stelle.staatsanwaltschaft] ∧
+    stellenFuerEinsicht .ermittlungsverfahren true true true = some [Stelle.staatsanwaltschaft, Stelle.gericht] ∧
+    stellenFuerEinsicht .hauptverfahren true false false = some [Stelle.gericht] ∧
+    entscheidendeStellen true .ermittlungsverfahren false false false = some [Stelle.gericht] ∧
+    entscheidendeStellen false .ermittlungsverfahren true false false = some [Stelle.staatsanwaltschaft] ∧
     gerichtGewaehrtInHaft true true = .besteht ∧ gerichtGewaehrtInHaft false true = .nichtGeregelt ∧
     einsichtInAmtsraeumen true = .besteht ∧ einsichtElektronisch true = .besteht ∧ einsichtElektronisch false = .nichtGeregelt ∧
     aktenMitgeben true = .ausgeschlossen ∧ aktenMitgeben false = .nichtGeregelt := by
@@ -351,13 +390,14 @@ def akteneinsichtParagraphen : List Nat := [51, 52, 53]
 theorem bruecke_rechte_verweis : Rechte.Beschuldigtenrecht.verweis .akteneinsicht = akteneinsichtParagraphen := by
   decide
 
-/-- Proben zu den Stellen: Das Gericht kommt nur bei Ausforschungsverfahren und Verlangen des Opfers hinzu (beides nötig); im Rechtsmittelverfahren nennt der Text keine Stelle. -/
+/-- Proben zu den Stellen: Das Gericht kommt nur bei Ausforschungsverfahren und Verlangen des Opfers hinzu (beides nötig); im Rechtsmittelverfahren nennt der Text keine Stelle (`none`, nicht die leere Liste). -/
 theorem stellen_proben :
-    stellenFuerEinsicht .ermittlungsverfahren true true false = [Stelle.staatsanwaltschaft] ∧ stellenFuerEinsicht .ermittlungsverfahren true false true = [Stelle.staatsanwaltschaft] ∧
-    stellenFuerEinsicht .ermittlungsverfahren false true true = [Stelle.staatsanwaltschaft, Stelle.kriminalpolizei, Stelle.gericht] ∧
-    stellenFuerEinsicht .rechtsmittelverfahren false false false = [] ∧
-    entscheidendeStellen false .ermittlungsverfahren true true true = [Stelle.staatsanwaltschaft, Stelle.gericht] ∧
-    entscheidendeStellen false .ermittlungsverfahren true true false = [Stelle.staatsanwaltschaft] ∧ entscheidendeStellen false .ermittlungsverfahren true false true = [Stelle.staatsanwaltschaft] := by
+    stellenFuerEinsicht .ermittlungsverfahren true true false = some [Stelle.staatsanwaltschaft] ∧ stellenFuerEinsicht .ermittlungsverfahren true false true = some [Stelle.staatsanwaltschaft] ∧
+    stellenFuerEinsicht .ermittlungsverfahren false true true = some [Stelle.staatsanwaltschaft, Stelle.kriminalpolizei, Stelle.gericht] ∧
+    stellenFuerEinsicht .rechtsmittelverfahren false false false = none ∧ entscheidendeStellen false .rechtsmittelverfahren false false false = none ∧
+    entscheidendeStellen true .rechtsmittelverfahren false false false = some [Stelle.gericht] ∧
+    entscheidendeStellen false .ermittlungsverfahren true true true = some [Stelle.staatsanwaltschaft, Stelle.gericht] ∧
+    entscheidendeStellen false .ermittlungsverfahren true true false = some [Stelle.staatsanwaltschaft] ∧ entscheidendeStellen false .ermittlungsverfahren true false true = some [Stelle.staatsanwaltschaft] := by
   decide
 
 end AustrianLawLean.StPO.Akteneinsicht
