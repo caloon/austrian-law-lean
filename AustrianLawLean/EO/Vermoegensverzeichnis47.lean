@@ -139,7 +139,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 47 (52 Treffer, nur die ers
 * **Abgleich mit `Exekutionspaket19` (`neuerlicheAbgabe49_wie_20`):** Für alle Tage und Wertungen ist die neuerliche Abgabe nach § 49 Abs 1 bei gegebener Pflicht nach § 47 genau dann ausgeschlossen (und genau dann unmöglich), wenn `Exekutionspaket19.neuerlichesVerzeichnis20` außerhalb des erweiterten Pakets das sagt; im erweiterten Paket fällt die Sperre weg (`neuerlicheAbgabe49_und_paket`).
 * **Grenze ein Jahr (`neuerlicheAbgabe49_grenze`, `neuerlicheHaft49_grenze`):** Abgabe oder Haft bis 8. 12. 2025: am 8. 12. 2026 ohne Glaubhaftmachung ausgeschlossen, am 9. 12. 2026 nicht mehr gesperrt; ohne Voraussetzungen des § 47 auch nach dem Jahr keine Pflicht.
 * **Haft am Feiertag (`haftAm48_feiertag`):** Haft ab 8. 6. 2026: sechs Monate enden am Feiertag 8. 12. 2026; am 7. 12. innerhalb, am 8. und 9. 12. `offen`, am 10. 12. ausgeschlossen. Mit § 361 enden zwei Monate am Samstag 8. 8. 2026; ab 11. 8. ausgeschlossen.
-* **Abgabe beendet die Haft (`haft48_endet_mit_abgabe`):** Für alle Tage und beide Lesarten ist die Haft ab dem Tag der Abgabe ausgeschlossen.
+* **Abgabe beendet die Haft (`haft48_endet_mit_abgabe`):** Für alle Tage und beide Lesarten ist die Haft ab dem Tag der Abgabe ausgeschlossen, solange die frühere Haft die sechs Monate nicht überschreitet; mehr frühere Tage sind eine unmögliche Eingabe (`haftAm48_fruehereTage_unmoeglich`).
 * **Wortlaut ohne Ausschluss (`pflicht47_wortlaut_nie_ausgeschlossen`):** Für alle Eingaben ist die Pflicht nach § 47 Abs 1 nach dem Wortlaut nie `ausgeschlossen`.
 * **Sperre (`gesperrt49_ausschluss`):** Für alle Tage bleibt ein Ausschluss ausgeschlossen; innerhalb des Jahres ohne Glaubhaftmachung ist jedes Ergebnis ausgeschlossen.
 * **Vorführung (`vorfuehrung48_grenze`):** nach einem oder zwei Fehlversuchen ein weiterer Versuch, nach dem dritten nicht; ab dem dritten ist die Vorführung gescheitert und Haft nach § 48 Abs 2 Satz 4 möglich (`haft48_beispiele`).
@@ -156,6 +156,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 47 (52 Treffer, nur die ers
 Die übrigen 14 Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-‚und‘ oder ‚oder‘ (`z1_47` zweimal, `pflichtNach47` zweimal, `haftZurVorfuehrung48`, `uebersendung49`) und von `Zustaendigkeit5b.beide5b` (`pflicht47`, `haftAm48`, `wirksam48`, `ergaenzung49`; symmetrisch); `pflicht47` mit verneintem ‚beide beantragt‘ in der Wortlautsicht (die sie nicht liest); `abgabeErmoeglichen48` mit vertauschten Wertungen von `Mitwirkung27a.alsOrgan27a` (dort nur durch ‚und‘ verknüpft); `wirksamNach48` mit ‚<‘ statt ‚≤‘ zwischen Vollzugstag und Tag (bei Gleichheit rechnen beide Zweige denselben Tag); `neuerlicheHaft49` mit `neuerlicheAbgabe49` statt `gesperrt49` (gleiche Rechnung).
 
 Handmutanten für `anzugebenNach47`, `aufnahmePflicht47`, `zusatzNach47`, `aufnahmeDurchOrgan48` und `wirksamAus48`, die keinen gültigen Werkzeug-Mutanten haben (Kopien unter `~/scratch/eo/tmp-Vermoegensverzeichnis47/hm/`): 15, alle getötet (je ein Zweig auf einen anderen Ausgang, Wertung nicht verneint, Organprüfung weggelassen; `anzugeben47_sichten`, `aufnahme47_beispiele`, `abs3_abs4_47_beispiele`, `vorfuehrung48_grenze`, `wirksam48_sichten`, `wirksam48_feiertag`). Der Mutant ohne Organprüfung in `aufnahmeDurchOrgan48` überlebte zuerst und ist seit dem Zusatz in `vorfuehrung48_grenze` getötet.
+
+Nachlauf nach dem Review (`-j 1 --def hoechstTage48 --def haftAmNach48`, unmögliche frühere Haft als `none`): 30 Mutanten, 20 gültig, 20 getötet, 0 überlebt, 10 ungültig (`haftAm48_fruehereTage_unmoeglich`, `haftAm48_feiertag`).
 
 ## Nicht modelliert
 
@@ -435,25 +437,30 @@ inductive Lesart48 where
   | mit361
   deriving DecidableEq, Repr
 
-/-- **§ 48 Abs 2 Satz 3 (Grenze in Tagen):** Wie viele Tage darf die Haft ab `beginn` höchstens dauern? Sechs Monate (`Datum.plusMonate`) abzüglich der Tage früherer Haft zur Erzwingung desselben Verzeichnisses (‚Gesamtdauer‘); nach `Lesart48.mit361` höchstens zwei Monate.
+/-- **§ 48 Abs 2 Satz 3 (Grenze in Tagen):** Wie viele Tage darf die Haft ab `beginn` höchstens dauern? Sechs Monate (`Datum.plusMonate`) abzüglich der Tage früherer Haft zur Erzwingung desselben Verzeichnisses (`fruehereTage`, ‚Gesamtdauer‘); nach `Lesart48.mit361` höchstens zwei Monate. Mehr frühere Tage als die sechs Monate kann es nach derselben Grenze nicht geben (unmögliche Eingabe): `none`; genau sechs Monate: `some 0`.
     * @key p48/abs2/satz3 -/
-def hoechstTage48 (l : Lesart48) (beginn : KalenderTag) (fruehereTage : Nat) : Nat :=
-  let gesamt := (Datum.plusMonate beginn.val 6).toTag - beginn.val.toTag - fruehereTage
-  match l with
-  | .ohne361 => gesamt
-  | .mit361 => min gesamt ((Datum.plusMonate beginn.val 2).toTag - beginn.val.toTag)
+def hoechstTage48 (l : Lesart48) (beginn : KalenderTag) (fruehereTage : Nat) : Option Nat :=
+  let sechs := (Datum.plusMonate beginn.val 6).toTag - beginn.val.toTag
+  if sechs < fruehereTage then none
+  else
+    let gesamt := sechs - fruehereTage
+    match l with
+    | .ohne361 => some gesamt
+    | .mit361 => some (min gesamt ((Datum.plusMonate beginn.val 2).toTag - beginn.val.toTag))
 
-/-- **§ 48 Abs 2 Satz 3 (eine Lesart):** Darf die Haft am Tag `tag` andauern? Sie ‚endet, sobald der Verpflichtete das Vermögensverzeichnis abgibt‘: ab dem Tag der Abgabe `ausgeschlossen`. Sie ‚darf in ihrer Gesamtdauer sechs Monate nicht überschreiten‘ (`hoechstTage48`): vor dem Tag gleicher Zahl ‚nicht geregelt‘ (innerhalb der Grenze); an diesem Tag `offen` (Zählweise: ob er noch zur Dauer gehört, sagt der Text nicht) und bis zu einem nach § 126 Abs 2 ZPO verschobenen Ende ebenso `offen` (`Bewilligung7.rahmen7`, ob eine Höchstdauer verschoben wird, sagt der Text nicht); danach `ausgeschlossen`. Tag vor dem Beginn: `none`.
+/-- **§ 48 Abs 2 Satz 3 (eine Lesart):** Darf die Haft am Tag `tag` andauern? Sie ‚endet, sobald der Verpflichtete das Vermögensverzeichnis abgibt‘: ab dem Tag der Abgabe `ausgeschlossen`. Sie ‚darf in ihrer Gesamtdauer sechs Monate nicht überschreiten‘ (`hoechstTage48`): vor dem Tag gleicher Zahl ‚nicht geregelt‘ (innerhalb der Grenze); an diesem Tag `offen` (Zählweise: ob er noch zur Dauer gehört, sagt der Text nicht) und bis zu einem nach § 126 Abs 2 ZPO verschobenen Ende ebenso `offen` (`Bewilligung7.rahmen7`, ob eine Höchstdauer verschoben wird, sagt der Text nicht); danach `ausgeschlossen`. Tag vor dem Beginn oder mehr frühere Tage als die sechs Monate (`hoechstTage48` gibt `none`): `none`.
     * @key p48/abs2/satz3 -/
 def haftAmNach48 (l : Lesart48) (k : Fristkalender) (beginn tag : KalenderTag) (fruehereTage : Nat) (abgabe : Option KalenderTag) : Option Ausgang :=
   if tag.val.toTag < beginn.val.toTag then none
-  else
+  else match hoechstTage48 l beginn fruehereTage with
+  | none => none
+  | some h =>
     let abgegeben : Bool := match abgabe with
       | some a => decide (a.val.toTag ≤ tag.val.toTag)
       | none => false
     if abgegeben then some .ausgeschlossen
     else
-      let grenze := beginn.val.toTag + hoechstTage48 l beginn fruehereTage
+      let grenze := beginn.val.toTag + h
       if tag.val.toTag < grenze then some .nichtGeregelt
       else if tag.val.toTag ≤ (Bewilligung7.rahmen7 .keine .zpo126 k grenze).spaet then some .offen
       else some .ausgeschlossen
@@ -724,6 +731,16 @@ theorem haftAm48_feiertag :
     haftAmNach48 .ohne361 (argKalender .offen) (kt 2026 6 8) (kt 2026 11 28) 10 none = some .offen ∧
     haftAm48 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 7) 0 none = none := by decide +kernel
 
+/-- **§ 48 Abs 2 Satz 3 (unmögliche Eingabe):** Haft ab 8. 6. 2026; die sechs Monate bis 8. 12. 2026 sind 183 Tage. Mit 183 Tagen früherer Haft bleiben 0 Tage (am Tag des Beginns `offen` wie am Tag gleicher Zahl, danach ausgeschlossen); mit 184 Tagen wäre die Gesamtdauer schon überschritten: `none`, nach beiden Lesarten und zusammen. -/
+theorem haftAm48_fruehereTage_unmoeglich :
+    hoechstTage48 .ohne361 (kt 2026 6 8) 183 = some 0 ∧ hoechstTage48 .ohne361 (kt 2026 6 8) 184 = none ∧
+    hoechstTage48 .mit361 (kt 2026 6 8) 183 = some 0 ∧ hoechstTage48 .mit361 (kt 2026 6 8) 184 = none ∧
+    hoechstTage48 .mit361 (kt 2026 6 8) 0 = some 61 ∧
+    haftAmNach48 .ohne361 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 8) 183 none = some .offen ∧
+    haftAmNach48 .ohne361 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 9) 183 none = some .ausgeschlossen ∧
+    haftAmNach48 .ohne361 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 9) 184 none = none ∧
+    haftAm48 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 9) 184 (some (kt 2026 6 9)) = none := by decide +kernel
+
 /-- **§ 48 Abs 2 Satz 3:** Abgabe am 1. 7. 2026: am 30. 6. Haft innerhalb der Grenze, ab dem 1. 7. ausgeschlossen. -/
 theorem haftAm48_abgabe :
     haftAm48 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 30) 0 (some (kt 2026 7 1)) = some .nichtGeregelt ∧
@@ -731,13 +748,15 @@ theorem haftAm48_abgabe :
     haftAm48 (argKalender .offen) (kt 2026 6 8) (kt 2026 7 2) 0 (some (kt 2026 7 1)) = some .ausgeschlossen := by
   decide +kernel
 
-/-- **§ 48 Abs 2 Satz 3 (für alle Tage):** Hat der Verpflichtete das Verzeichnis an oder vor dem Tag abgegeben, ist die Haft an diesem Tag nach jeder Lesart ausgeschlossen (sie ‚endet, sobald‘ er abgibt). -/
+/-- **§ 48 Abs 2 Satz 3 (für alle Tage):** Hat der Verpflichtete das Verzeichnis an oder vor dem Tag abgegeben, ist die Haft an diesem Tag nach jeder Lesart ausgeschlossen (sie ‚endet, sobald‘ er abgibt); vorausgesetzt, die früheren Tage `f` überschreiten die sechs Monate nicht (sonst `none`, `haftAm48_fruehereTage_unmoeglich`). -/
 theorem haft48_endet_mit_abgabe (l : Lesart48) (k : Fristkalender) (b t a : KalenderTag) (f : Nat)
-    (hb : b.val.toTag ≤ t.val.toTag) (ha : a.val.toTag ≤ t.val.toTag) :
+    (hb : b.val.toTag ≤ t.val.toTag) (ha : a.val.toTag ≤ t.val.toTag)
+    (hf : f ≤ (Datum.plusMonate b.val 6).toTag - b.val.toTag) :
     haftAmNach48 l k b t f (some a) = some .ausgeschlossen := by
-  unfold haftAmNach48
   have h1 : ¬ (t.val.toTag < b.val.toTag) := by omega
-  simp [h1, ha]
+  have h2 : ¬ ((Datum.plusMonate b.val 6).toTag - b.val.toTag < f) := by omega
+  unfold haftAmNach48 hoechstTage48
+  cases l <;> simp [h1, h2, ha]
 
 /-- **§ 48 Abs 3:** Auf Antrag des Verhafteten: Gerichtsvollzieher des Exekutionsgerichts oder des Bezirksgerichts des Haftorts verpflichtet; eines anderen Gerichts ‚nicht geregelt‘; ohne Antrag ‚nicht geregelt‘. -/
 theorem abgabeErmoeglichen48_beispiele :

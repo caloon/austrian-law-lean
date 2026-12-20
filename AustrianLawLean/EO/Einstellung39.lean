@@ -4,7 +4,7 @@ import AustrianLawLean.EO.Einwendungen35
 /-!
 # Einstellung und Einschränkung der Exekution (§§ 39, 40, 41, 41a EO)
 
-Das Modul erfasst die Einstellungsgründe des § 39 Abs 1 (je Ziffer ein Konstruktor von `Grund39`, mit den Tatsachen in `Fall39`), die Einstellung nur auf Antrag in den Fällen der Z 1, 6 und 7 und von Amts wegen sonst, die Einvernehmung, die Zustellung, die Verbindung mit der Klage gegen den Titel und mit dem Antrag auf Aufhebung der Bestätigung (§ 39 Abs 2 bis 4), den Kostenersatz (Abs 5), die Einstellung auf Antrag ohne Klage nach § 40 (Befriedigung, Stundung, Verzicht; Einvernehmung, unbedenkliche Urkunden, Verweisung auf den Rechtsweg), die Einschränkung statt Einstellung und wegen Überdeckung (§ 41) und die Feststellung der Beendigung (§ 41a). Die Sichten rechnen über `Zustaendigkeit5b.Sicht5b`; die Wahlschuld über `Bewilligung7.wahlrecht12`, die Gemeinde über `Bewilligung7.Erklaerung15`, die Verbindung über `Bewilligung7.verbindung7`, der Zeitpunkt des § 40 über `Einwendungen35.nachStichtag35`, der Verzicht über `Einwendungen35.verzichtWirkt35`.
+Das Modul erfasst die Einstellungsgründe des § 39 Abs 1 (je Ziffer ein Konstruktor von `Grund39`, mit den Tatsachen in `Fall39`), die Einstellung nur auf Antrag in den Fällen der Z 1, 6 und 7 und von Amts wegen sonst, die Einvernehmung, die Zustellung, die Verbindung mit der Klage gegen den Titel und mit dem Antrag auf Aufhebung der Bestätigung (§ 39 Abs 2 bis 4), den Kostenersatz (Abs 5), die Einstellung auf Antrag ohne Klage nach § 40 (Befriedigung, Stundung, Verzicht; Einvernehmung, unbedenkliche Urkunden, Verweisung auf den Rechtsweg), die Einschränkung statt Einstellung und wegen Überdeckung (§ 41) und die Feststellung der Beendigung (§ 41a). Die Sichten rechnen über `Zustaendigkeit5b.Sicht5b`; die Wahlschuld über `Bewilligung7.wahlrecht12`, die Gemeinde über `Bewilligung7.Erklaerung15`, die Verbindung über `Bewilligung7.verbindung7`, der Zeitpunkt des § 40 über `Einwendungen35.nachStichtag35`, der Verzicht über `Einwendungen35.verzichtBeide35`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 39 (`NOR40237069`), § 40 (`NOR40233552`), § 41 (`NOR40233553`), § 41a (`NOR40214113`).
 
@@ -48,7 +48,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 39 (199 Treffer), § 40 (47 Treffer), § 41 (25 Treffer), § 41a (1 Treffer, gelesen). Zu §§ 39, 40 und 41 sind nur die ersten zehn Treffer gelesen, die übrigen nicht (189, 37 und 15). VwGH/VfGH: nicht abgefragt. Rechtssätze im Wortlaut:
-* § 39, OGH **RS0001245** (`ECLI:AT:OGH0002:1980:RS0001245`, 3Ob74/80; 3Ob12/87; 3Ob1086/91; 3Ob72/98d; 3Ob233/00m; 3Ob78/02w; 3Ob96/13h; 3Ob206/15p; 4Ob29/16t; 3Ob87/26d; 3Ob124/26w; 2026-09-29): »Eine Beendigung der Exekution liegt dann vor, wenn die Exekution durch Vollzugsmaßnahmen zum vollen Erfolg geführt hat.« Einordnung: Wann eine Exekution beendet ist; die Beendigung ist Eingabe (Wertung `beendet` in `Einwendungen35.anhaengig35`). Für § 39 nicht modelliert.
+* § 39, OGH **RS0001245** (`ECLI:AT:OGH0002:1980:RS0001245`, 3Ob74/80; 3Ob12/87; 3Ob1086/91; 3Ob72/98d; 3Ob233/00m; 3Ob78/02w; 3Ob96/13h; 3Ob206/15p; 4Ob29/16t; 3Ob87/26d; 3Ob124/26w; 2026-09-29): »Eine Beendigung der Exekution liegt dann vor, wenn die Exekution durch Vollzugsmaßnahmen zum vollen Erfolg geführt hat.« Einordnung: Wann eine Exekution beendet ist; die Beendigung ist Eingabe (Wertung, ob die Exekution beendet ist, in `Einwendungen35.anhaengig35`). Für § 39 nicht modelliert.
 * § 39, OGH **RS0001098** (`ECLI:AT:OGH0002:1987:RS0001098`, 3Ob12/87; 3Ob233/00m; 3Ob96/13h; 3Ob206/15p; 3Ob87/26d; 2026-06-23): »Eine Forderungsexekution ist nicht schon beendet, wenn der Drittschuldner die gepfändete Forderung gemäß den §§ 307 EO, 1425 ABGB gerichtlich erlegt hat, sondern erst dann, wenn dieser Erlagsbetrag der betreibenden Partei ausgefolgt wurde.« Einordnung: Beendigung der Forderungsexekution erst mit Ausfolgung des Erlags; für die Feststellung nach § 41a ist die Tilgung Eingabe (`beendigung41a`). Nicht modelliert.
 * § 39, OGH **RS0001493** (`ECLI:AT:OGH0002:1966:RS0001493`, 3Ob135/66; 3Ob96/26b; 2026-06-23): »Nach Beginn der Versteigerung ist auch eine Einstellung der Exektution nach § 39 Abs 1 Z 6 EO nicht mehr zulässig.« Einordnung: Über den Wortlaut hinaus (siehe Spannungen); gerechnet in `einstellung39` mit `Fall39.z6` (Beginn der Versteigerung).
 * § 39, OGH **RS0106417** (`ECLI:AT:OGH0002:1996:RS0106417`, 3Ob2155/96z; 3Ob87/26d; 2026-06-23): »Bei Forderungsabtretung geht die Exekution ins Leere. Der Zessionar der gepfändeten Geldforderung hat keine Beteiligtenstellung im Exekutionsverfahren und damit keine Legitimation zum Antrag auf Einstellung der Exekution.« Einordnung: Der Zessionar ist nicht antragsberechtigt (siehe Spannungen); gerechnet in `antrag39` mit `Anstoss39.zessionar`.
@@ -121,6 +121,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 39 (199 Treffer), § 40 (47
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Verzicht ‚für eine einstweilen noch nicht abgelaufene Frist‘ (§ 39 Abs 1 Z 6, § 40 Abs 1 Satz 1):** Ob eine Frist, die an einem Feiertag endet, am nächsten Werktag noch läuft, sagt der Text nicht: offener Rahmen bis § 903 ABGB (`Einwendungen35.verzichtWirkt35`, `erklaerung39_sichten`).
+* **Bezugstag dieser Frist (§ 39 Abs 1 Z 6, § 40 Abs 1 Satz 1):** An welchem Tag die Frist ‚einstweilen noch nicht abgelaufen‘ sein muss, sagt der Text nicht: am Tag der Bewilligung oder am Tag der Entscheidung über die Einstellung (Lesart `Einwendungen35.Bezugstag35`, ohne Voreinstellung). Gerechnet werden beide, wo sie abweichen `offen` (`Einwendungen35.verzichtBeide35`, `einstellung39_40_bezugstag`); ebenso für § 36 Abs 1 Z 3 in `Einwendungen35.klage36`.
 * **‚nach Abs. 1 Abs. 1 Z 6‘ (§ 39 Abs 2 Satz 3):** Der Text wiederholt ‚Abs. 1‘; das Modell liest Abs 1 Z 6 (`zustellungUnterbleibt39`).
 * **Weiterleitung (§ 39 Abs 4 Satz 2 und § 7 Abs 5):** § 39 leitet beide Anträge, auch den auf Aufhebung der Bestätigung, an das zuständige Gericht weiter; § 7 Abs 5 regelt nur den Einstellungsantrag (`weiterleitung39_und_7`).
 * **Ertrag gleich den Kosten (§ 39 Abs 1 Z 8):** ‚einen die Kosten … übersteigenden Ertrag‘: Ein Ertrag in Höhe der Kosten übersteigt sie nicht, die Exekution ist einzustellen (`tatbestand39_beispiele`).
@@ -133,6 +134,7 @@ Das Modul `Einstellung39` bildet §§ 39, 40, 41 und 41a in Definitionen und Sä
 * **Einstellungsgründe (`tatbestand39_beispiele`, `wahlrecht39_beispiele`):** Z 4 nur nach der Erklärung ‚nicht verwendbar‘ (`Bewilligung7.Erklaerung15.nichtVerwendbar`); Z 8 an der Grenze: Ertrag gleich den Kosten (1 000 Euro) einzustellen, um einen Cent höher nicht; Z 7 mit § 12 Abs 2: andere Leistung bewirkt, solange der Gläubiger nichts empfangen hat.
 * **Antrag oder von Amts wegen (`einstellung39_sichten`, `einstellung39_amtswegig`, `einstellung39_nur_auf_antrag`):** Für alle Fälle, Sichten und Tage: außer bei Z 1, 6 und 7 rechnet die Einstellung von Amts wegen wie auf Antrag; bei Z 1, 6 und 7 ist sie von Amts wegen ausgeschlossen, sobald der Tatbestand nicht feststehend fehlt. Die Anzeige des Drittschuldners gilt nur bei Exekution auf Geldforderungen als Antrag.
 * **Verbindung und Weiterleitung mit `Bewilligung7` (`verbindung39_nur_z9`, `weiterleitung39_wie_7`, `weiterleitung39_und_7`):** Verbunden werden kann genau der Antrag nach Z 9 (wie `Bewilligung7.verbindung7`); werden die Anträge bei der für die Aufhebung zuständigen Stelle eingebracht, rechnen § 39 Abs 4 und § 7 Abs 5 für alle Gerichte gleich. Abweichung beim Exekutionsgericht: § 39 leitet den Aufhebungsantrag weiter, § 7 Abs 5 sagt dazu nichts.
+* **Bezugstag des Verzichts (`einstellung39_40_bezugstag`):** Verzicht bis Montag, 30. 11. 2026, Bewilligung am 20. 11., Entscheidung am 15. 12.: zur Bewilligung läuft die Frist noch, zur Entscheidung nicht mehr; die Einstellung nach § 39 Abs 1 Z 6 und nach § 40 ist `offen`. Entscheidung am 30. 11.: `besteht`.
 * **§ 40 mit § 35 (`einstellung40_beispiele`, `einstellung40_und_35`):** Gerichtlicher Vergleich vom 1. 6. 2026: Befriedigung am 2. 6. einzustellen, am 1. 6. `offen`, am 31. 5. ‚nicht geregelt‘; streitige Tatumstände: Verweisung auf den Rechtsweg (`ausgeschlossen`). Für alle Titel, Tage, Gründe und Sichten gilt: Wo die Einstellung nach § 40 `besteht`, ist dieselbe Tatsache als Einwendung nach § 35 nicht präkludiert. Die Stundungsentscheidung einer Behörde führt nicht zur Einstellung (§ 40 Abs 1 Satz 4, `Zahlungsvereinbarung45a`).
 * **Einschränkung (`massnahme41_beispiele`, `massnahme41_nie_beide`, `ueberdeckung41_grenze`, `einvernehmung40_und_41`):** Einstellung und Einschränkung bestehen nie zugleich; Deckung aus zwei Exekutionen 5 000 und 3 000 Euro: bei einer Forderung von 8 000 Euro keine Überdeckung, um einen Cent weniger einzuschränken. Mit unbedenklichen Urkunden entfällt die Einvernehmung nach § 40, nicht aber nach § 41 Abs 2.
 * **Beendigung (`beendigung41a_beispiele`):** Zwei Forderungen ganz getilgt, auf Antrag: festzustellen; ein Cent Rest oder kein Antrag: ‚nicht geregelt‘. Kein Rechtsmittel, aber Abänderung auf Antrag.
@@ -140,14 +142,16 @@ Das Modul `Einstellung39` bildet §§ 39, 40, 41 und 41a in Definitionen und Sä
 **Annahmen:**
 
 * Kodierung: Pflicht zur Einstellung oder Befugnis = `besteht`, ‚nur auf Antrag‘, ‚unzulässig‘ und die Verweisung auf den Rechtsweg = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘. Ob ein Titel für ungültig erklärt, eine Sache der Exekution entzogen oder die Exekution gedeckt ist, sind Wertungen der Eingabe.
-* Der Verzicht nach § 40 wird am Tag der Bewilligung gemessen, die Erklärung nach § 39 Abs 1 Z 6 am Tag der Entscheidung (Eingabe `tag`).
+* Der Bezugstag des Verzichts für eine Frist nach § 39 Abs 1 Z 6 und § 40 Abs 1 ist Lesart: Tag der Bewilligung oder Tag der Entscheidung über die Einstellung, beide gerechnet; dass die Entscheidung nicht vor der Bewilligung liegt, wird nicht geprüft.
 * Beträge in Cent; die Deckung nach § 41 Abs 2 ist je vollzogener Exekution Eingabe (ohne erlegte Sicherheiten, RS0116018). Die Forderung nach § 41a samt Nebengebühren ist Eingabe.
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`: 102 Mutanten, 89 gültig, 74 getötet, 15 überlebt, 13 ungültig. Danach getötet mit neuen Sätzen: die neun Überlebenden in `Fall39.grund` (Ziffer vertauscht, `grund39_je_ziffer`) und `nurAufAntrag39` mit Z 7 statt Z 6 (`nurAufAntrag39_genau`). Nachprüfung als Handmutanten (Kopien unter `~/scratch/eo/tmp-Einstellung39/`): getötet.
+Nachlauf nach dem Review (voller Lauf, `tools/mutiere.py` mit `-j 2`): 101 Mutanten, 90 gültig, 84 getötet, 6 überlebt, 11 ungültig. Alle sechs Überlebenden sind gleichwertig (siehe unten); die im ersten Lauf überlebenden und danach durch neue Sätze getöteten Mutanten in `Fall39.grund` und `nurAufAntrag39` sind getötet.
 
-Gleichwertig und deshalb überlebend (5): vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ in `wahlrecht39`, `tatbestand39` (Z 3 und Z 10) und `einstellung40` (kommutativ) sowie vertauschte Sichten in `einstellungBeide39` (`Zustaendigkeit5b.beide5b` ist symmetrisch).
+Erster Lauf (vor dem Review): `tools/mutiere.py` mit `-j 1`: 102 Mutanten, 89 gültig, 74 getötet, 15 überlebt, 13 ungültig. Danach getötet mit neuen Sätzen: die neun Überlebenden in `Fall39.grund` (Ziffer vertauscht, `grund39_je_ziffer`) und `nurAufAntrag39` mit Z 7 statt Z 6 (`nurAufAntrag39_genau`). Nachprüfung als Handmutanten (Kopien unter `~/scratch/eo/tmp-Einstellung39/`): getötet.
+
+Gleichwertig und deshalb überlebend im Nachlauf (6): vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ in `wahlrecht39`, `tatbestand39` (Z 3 und Z 10) und `einstellung40` (kommutativ), vertauschte Sichten in `einstellungBeide39` (`Zustaendigkeit5b.beide5b` ist symmetrisch) und in `grund40` vertauschter Tag der Bewilligung und der Entscheidung (`Einwendungen35.verzichtBeide35` ist in den beiden Tagen symmetrisch). Im ersten Lauf waren es dieselben ohne `grund40` (5).
 
 Handmutanten für die Definitionen ohne gültigen Werkzeug-Mutanten (`sicht7`, `einvernehmung40`, `massnahme41`, `behelf41a`): 9 Mutanten, alle getötet: `sicht7` mit einer Sicht für beide (`sicht7_wahlrecht39`; über `wahlrecht39` wären sie gleichwertig, weil § 12 bei der Erfüllung nicht nach Sichten unterscheidet), `einvernehmung40` mit `besteht` trotz unbedenklicher Urkunden oder bei offener Wertung (`einvernehmung40_und_41`), `massnahme41` mit Einschränkung bei ganzem Umfang, mit ‚nicht geregelt‘ statt `ausgeschlossen` für die Einstellung bei Teilgrund und mit fester Einstellung bei ganzem Umfang (`massnahme41_beispiele`, `massnahme41_nie_beide`), `behelf41a` mit vertauschten Ausgängen (`beendigung41a_beispiele`).
 
@@ -175,7 +179,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn folgeWenn not
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.EO.Exekutionstitel1 (Akt1)
-open AustrianLawLean.EO.Einwendungen35 (nachTag35 nachStichtag35 verzichtWirkt35)
+open AustrianLawLean.EO.Einwendungen35 (nachTag35 nachStichtag35 verzichtBeide35)
 
 /-! ## Die Einstellungsgründe (§ 39 Abs 1) -/
 
@@ -266,12 +270,12 @@ def sicht7 : Sicht5b → Bewilligung7.Sicht7
   | .wortlaut => .wortlaut
   | .rechtsprechung => .rechtsprechung
 
-/-- **§ 39 Abs 1 Z 6 (je Sicht):** Liegt eine Erklärung nach Z 6 vor? Zurückziehung, Verzicht überhaupt und Abstehen: `ja`; Verzicht ‚für eine einstweilen noch nicht abgelaufene Frist‘: solange die Frist am Tag `tag` noch läuft (offener Rahmen wie `Einwendungen35.verzichtWirkt35`). Das bloße Einverständnis mit dem Innehalten oder der Absetzung eines Termins genügt nach der **Rechtsprechung** nicht (OGH RS0000598: `nein`); der **Wortlaut** lässt offen, ob es ein Abstehen ist (`offen`).
+/-- **§ 39 Abs 1 Z 6 (je Sicht):** Liegt eine Erklärung nach Z 6 vor? Zurückziehung, Verzicht überhaupt und Abstehen: `ja`; Verzicht ‚für eine einstweilen noch nicht abgelaufene Frist‘: solange die Frist am Bezugstag noch läuft (offener Rahmen wie `Einwendungen35.verzichtWirkt35`); ob das der Tag `bewilligung` der Bewilligung oder der Tag `tag` der Entscheidung über die Einstellung ist, sagt der Text nicht (`Einwendungen35.verzichtBeide35`: beide Lesarten, `offen` wo sie abweichen). Das bloße Einverständnis mit dem Innehalten oder der Absetzung eines Termins genügt nach der **Rechtsprechung** nicht (OGH RS0000598: `nein`); der **Wortlaut** lässt offen, ob es ein Abstehen ist (`offen`).
     * @key p39/abs1/z6 -/
-def erklaerung39 (s : Sicht5b) (k : Fristkalender) (tag : KalenderTag) : Erklaerung39 → Wertung
+def erklaerung39 (s : Sicht5b) (k : Fristkalender) (bewilligung tag : KalenderTag) : Erklaerung39 → Wertung
   | .zurueckgezogen => .ja
   | .verzichtUeberhaupt => .ja
-  | .verzichtBis e => verzichtWirkt35 k (some e) tag
+  | .verzichtBis e => verzichtBeide35 k (some e) bewilligung tag
   | .abgestanden => .ja
   | .einverstandenMitInnehalten => match s with
     | .wortlaut => .offen
@@ -286,7 +290,7 @@ def wahlrecht39 (s : Sicht5b) (wahlschuld : Bool) (empfangen andereLeistungBewir
     | _ => .nein
   Wertung.und (Wertung.ofBool wahlschuld) (Wertung.und andereLeistungBewirkt ausuebbar)
 
-/-- **§ 39 Abs 1 Z 1 bis 11 (je Sicht):** Liegt der Tatbestand der Ziffer vor? Z 1, 2, 5, 9 und 11: die Wertung. Z 3: Titel nach § 2 ZPO und Vermögen außerhalb der freien Verfügung. Z 4: die Verwaltungsbehörde hat die Vermögensbestandteile nach § 15 für nicht verwendbar erklärt (`Bewilligung7.Erklaerung15.nichtVerwendbar`); vor der Erklärung nicht. Z 6: `erklaerung39`. Z 7: `wahlrecht39`. Z 8: der zu erwartende Ertrag übersteigt die Kosten nicht. Z 10: nicht gedeckt oder ohne Bestätigung (Kleene-‚oder‘).
+/-- **§ 39 Abs 1 Z 1 bis 11 (je Sicht):** Liegt der Tatbestand der Ziffer vor? Z 1, 2, 5, 9 und 11: die Wertung. Z 3: Titel nach § 2 ZPO und Vermögen außerhalb der freien Verfügung. Z 4: die Verwaltungsbehörde hat die Vermögensbestandteile nach § 15 für nicht verwendbar erklärt (`Bewilligung7.Erklaerung15.nichtVerwendbar`); vor der Erklärung nicht. Z 6: `erklaerung39` (Tag `bewilligung` der Bewilligung, Tag `tag` der Entscheidung). Z 7: `wahlrecht39`. Z 8: der zu erwartende Ertrag übersteigt die Kosten nicht. Z 10: nicht gedeckt oder ohne Bestätigung (Kleene-‚oder‘).
     * @key p39/abs1/z1
     * @key p39/abs1/z2
     * @key p39/abs1/z3
@@ -296,13 +300,13 @@ def wahlrecht39 (s : Sicht5b) (wahlschuld : Bool) (empfangen andereLeistungBewir
     * @key p39/abs1/z9
     * @key p39/abs1/z10
     * @key p39/abs1/z11 -/
-def tatbestand39 (s : Sicht5b) (k : Fristkalender) (tag : KalenderTag) : Fall39 → Wertung
+def tatbestand39 (s : Sicht5b) (k : Fristkalender) (bewilligung tag : KalenderTag) : Fall39 → Wertung
   | .z1 w => w
   | .z2 w => w
   | .z3 t w => Wertung.und (Wertung.ofBool t) w
   | .z4 e => if e = .nichtVerwendbar then .ja else .nein
   | .z5 w => w
-  | .z6 e _ => erklaerung39 s k tag e
+  | .z6 e _ => erklaerung39 s k bewilligung tag e
   | .z7 w e a => wahlrecht39 s w e a
   | .z8 ertrag kosten => Wertung.ofBool (decide (ertrag ≤ kosten))
   | .z9 w => w
@@ -339,8 +343,8 @@ def nurAufAntrag39 (g : Grund39) : Bool :=
 /-- **§ 39 Abs 1 und Abs 2 Satz 1 (je Sicht):** Ist die Exekution unter gleichzeitiger Aufhebung aller bis dahin vollzogenen Exekutionsakte einzustellen? Liegt der Tatbestand der Ziffer vor (`tatbestand39`), `besteht`; liegt er nicht vor, sagt § 39 nichts (‚nicht geregelt‘; die §§ 35 bis 37 und 40 und andere Gesetze kennen weitere Gründe). In den Fällen der Z 1, 6 und 7 ‚nur auf Antrag‘ (`nurAufAntrag39`, `antrag39`): ohne Antrag `ausgeschlossen`; sonst ‚kann sie auch von amtswegen erfolgen‘. Nach der **Rechtsprechung** ist nach Beginn der Versteigerung auch eine Einstellung nach Z 6 nicht mehr zulässig (OGH RS0001493: `ausgeschlossen`); der Wortlaut sagt das nicht.
     * @key p39/abs1/satz1
     * @key p39/abs2/satz1 -/
-def einstellung39 (s : Sicht5b) (k : Fristkalender) (tag : KalenderTag) (f : Fall39) (a : Anstoss39) : Ausgang :=
-  let t := tatbestand39 s k tag f
+def einstellung39 (s : Sicht5b) (k : Fristkalender) (bewilligung tag : KalenderTag) (f : Fall39) (a : Anstoss39) : Ausgang :=
+  let t := tatbestand39 s k bewilligung tag f
   let versteigerung : Bool := match s, f with
     | .rechtsprechung, .z6 _ true => true
     | _, _ => false
@@ -355,8 +359,8 @@ def einstellung39 (s : Sicht5b) (k : Fristkalender) (tag : KalenderTag) (f : Fal
 
 /-- **§ 39 Abs 1 und 2 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
     * @key p39/abs1/satz1 -/
-def einstellungBeide39 (k : Fristkalender) (tag : KalenderTag) (f : Fall39) (a : Anstoss39) : Ausgang :=
-  beide5b (einstellung39 .wortlaut k tag f a) (einstellung39 .rechtsprechung k tag f a)
+def einstellungBeide39 (k : Fristkalender) (bewilligung tag : KalenderTag) (f : Fall39) (a : Anstoss39) : Ausgang :=
+  beide5b (einstellung39 .wortlaut k bewilligung tag f a) (einstellung39 .rechtsprechung k bewilligung tag f a)
 
 /-- **§ 39 Abs 2 Satz 1, zweiter Halbsatz:** Hat der Einstellung eine Einvernehmung der Parteien vorauszugehen? Bei der Einstellung von Amts wegen in den Fällen der Z 2 und 3, sofern nicht schon eine rechtskräftige Entscheidung über die Unzulässigkeit der Exekutionsführung vorliegt: `besteht`; sonst sagt der Halbsatz nichts.
     * @key p39/abs2/satz1 -/
@@ -408,25 +412,25 @@ inductive Grund40 where
   | anderer
   deriving DecidableEq
 
-/-- **§ 40 Abs 1 Satz 1 und 4 (je Sicht):** Ist der Grund einer des § 40? Befriedigung, Stundung durch den Gläubiger und der Verzicht, solange die Frist am Tag `bewilligung` der Einleitung noch läuft (`Einwendungen35.verzichtWirkt35`): `ja`. Die Stundungsentscheidung einer Behörde nicht: für sie gilt § 45a Abs 2 (Satz 4, gerechnet in `Zahlungsvereinbarung45a`): `nein`. Abtretung, Ausgleich der Gesellschaft und Verjährung nennt der **Wortlaut** nicht (`nein`, keine Folge); nach der **Rechtsprechung** sind sie nur mit Klage nach § 35 geltend zu machen (OGH RS0000326, RS0001126; LG Salzburg RSA0000056) und schließen die Einstellung nach § 40 aus (siehe `einstellung40`).
+/-- **§ 40 Abs 1 Satz 1 und 4 (je Sicht):** Ist der Grund einer des § 40? Befriedigung, Stundung durch den Gläubiger und der Verzicht, solange die Frist ‚einstweilen noch nicht abgelaufen‘ ist: Ob das am Tag `bewilligung` der Bewilligung oder am Tag `entscheidung` der Entscheidung über den Antrag zu messen ist, sagt der Text nicht (`Einwendungen35.verzichtBeide35`: beide Lesarten, `offen` wo sie abweichen): `ja`. Die Stundungsentscheidung einer Behörde nicht: für sie gilt § 45a Abs 2 (Satz 4, gerechnet in `Zahlungsvereinbarung45a`): `nein`. Abtretung, Ausgleich der Gesellschaft und Verjährung nennt der **Wortlaut** nicht (`nein`, keine Folge); nach der **Rechtsprechung** sind sie nur mit Klage nach § 35 geltend zu machen (OGH RS0000326, RS0001126; LG Salzburg RSA0000056) und schließen die Einstellung nach § 40 aus (siehe `einstellung40`).
     * @key p40/abs1/satz1 -/
-def grund40 (k : Fristkalender) (bewilligung : KalenderTag) : Grund40 → Wertung
+def grund40 (k : Fristkalender) (bewilligung entscheidung : KalenderTag) : Grund40 → Wertung
   | .befriedigung => .ja
   | .stundung b => Wertung.ofBool !b
-  | .verzicht e => verzichtWirkt35 k e bewilligung
+  | .verzicht e => verzichtBeide35 k e bewilligung entscheidung
   | _ => .nein
 
-/-- **§ 40 Abs 1 und 2 (je Sicht):** Ist die Exekution auf Antrag des Verpflichteten ohne Klage einzustellen? Der Grund (`grund40`) muss nach der Entstehung des Titels, bei gerichtlichen Entscheidungen nach dem Zeitpunkt des § 35 Abs 1 eingetreten sein (`Einwendungen35.nachStichtag35`, Tag `ereignis`). Erscheint die Entscheidung nach der Einvernehmung von streitigen Tatumständen abhängig (Abs 2, Wertung `streitig`), ist der Verpflichtete auf den Rechtsweg zu verweisen: die Einstellung auf diesen Antrag ist dann `ausgeschlossen`. Sonst `besteht` bei vorliegendem Grund; liegt er nicht vor, sagt § 40 nichts. Nach der **Rechtsprechung** ist der Antrag bei Abtretung, Ausgleich der Gesellschaft und Verjährung `ausgeschlossen` (nur Klage nach § 35).
+/-- **§ 40 Abs 1 und 2 (je Sicht):** Ist die Exekution auf Antrag des Verpflichteten ohne Klage einzustellen? Der Grund (`grund40`, mit dem Tag `bewilligung` der Bewilligung und dem Tag `entscheidung` der Entscheidung über den Antrag) muss nach der Entstehung des Titels, bei gerichtlichen Entscheidungen nach dem Zeitpunkt des § 35 Abs 1 eingetreten sein (`Einwendungen35.nachStichtag35`, Tag `ereignis`). Erscheint die Entscheidung nach der Einvernehmung von streitigen Tatumständen abhängig (Abs 2, Wertung `streitig`), ist der Verpflichtete auf den Rechtsweg zu verweisen: die Einstellung auf diesen Antrag ist dann `ausgeschlossen`. Sonst `besteht` bei vorliegendem Grund; liegt er nicht vor, sagt § 40 nichts. Nach der **Rechtsprechung** ist der Antrag bei Abtretung, Ausgleich der Gesellschaft und Verjährung `ausgeschlossen` (nur Klage nach § 35).
     * @key p40/abs1/satz1
     * @key p40/abs2 -/
-def einstellung40 (s : Sicht5b) (k : Fristkalender) (a : Akt1) (entstehung gebrauchBis ereignis bewilligung : KalenderTag)
+def einstellung40 (s : Sicht5b) (k : Fristkalender) (a : Akt1) (entstehung gebrauchBis ereignis bewilligung entscheidung : KalenderTag)
     (g : Grund40) (streitig : Wertung) : Ausgang :=
   let rechtsprechungAus : Bool := match s, g with
     | .rechtsprechung, .abtretung => true
     | .rechtsprechung, .ausgleichDerGesellschaft => true
     | .rechtsprechung, .verjaehrung => true
     | _, _ => false
-  let w := Wertung.und (grund40 k bewilligung g) (nachStichtag35 a entstehung gebrauchBis ereignis)
+  let w := Wertung.und (grund40 k bewilligung entscheidung g) (nachStichtag35 a entstehung gebrauchBis ereignis)
   if rechtsprechungAus then .ausgeschlossen
   else if streitig = .ja then .ausgeschlossen
   else if w = .nein then .nichtGeregelt
@@ -519,33 +523,48 @@ theorem nurAufAntrag39_genau (g : Grund39) : nurAufAntrag39 g = true ↔ g = .z1
 
 /-- **§ 39 Abs 1, Tatbestände:** Z 4 nur nach der Erklärung ‚nicht verwendbar‘; Z 8 an der Grenze: Ertrag gleich den Kosten (1 000 Euro) `ja`, um einen Cent höher `nein`; Z 10 bei fehlender Deckung oder fehlender Bestätigung; Z 3 nur bei einem Titel nach § 2 ZPO. -/
 theorem tatbestand39_beispiele :
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z4 .nichtVerwendbar) = .ja ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z4 .verwendbar) = .nein ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z4 .ausstehend) = .nein ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z8 100000 100000) = .ja ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z8 100001 100000) = .nein ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z10 .ja .ja) = .nein ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z10 .nein .ja) = .ja ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z10 .ja .nein) = .ja ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z10 .ja .offen) = .offen ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z3 true .ja) = .ja ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z3 false .ja) = .nein ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z1 .offen) = .offen ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z2 .ja) = .ja ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z5 .nein) = .nein ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z9 .ja) = .ja ∧
-    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (.z11 .ja) = .ja := by decide
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z4 .nichtVerwendbar) = .ja ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z4 .verwendbar) = .nein ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z4 .ausstehend) = .nein ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z8 100000 100000) = .ja ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z8 100001 100000) = .nein ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z10 .ja .ja) = .nein ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z10 .nein .ja) = .ja ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z10 .ja .nein) = .ja ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z10 .ja .offen) = .offen ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z3 true .ja) = .ja ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z3 false .ja) = .nein ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .offen) = .offen ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z2 .ja) = .ja ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z5 .nein) = .nein ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z9 .ja) = .ja ∧
+    tatbestand39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z11 .ja) = .ja := by decide
 
-/-- **§ 39 Abs 1 Z 6 (je Sicht, Feiertag):** Verzicht auf den Vollzug bis Dienstag, 8. 12. 2026: am 8. 12. `ja`, am 9. 12. `offen`, am 10. 12. `nein`. Einverständnis mit dem Innehalten: Wortlaut `offen`, Rechtsprechung `nein` (RS0000598). -/
+/-- **§ 39 Abs 1 Z 6 (je Sicht, Feiertag):** Verzicht auf den Vollzug bis Dienstag, 8. 12. 2026, Bewilligung am 1. 12.: Entscheidung am 8. 12. `ja`, am 9. 12. `offen`, am 10. 12. `offen` (zur Bewilligung lief die Frist noch, zur Entscheidung nicht mehr: die Lesarten des Bezugstags weichen ab). Bewilligung und Entscheidung am 10. 12.: `nein`. Einverständnis mit dem Innehalten: Wortlaut `offen`, Rechtsprechung `nein` (RS0000598). -/
 theorem erklaerung39_sichten :
-    erklaerung39 .wortlaut kalender2026 (kt 2026 12 8) (.verzichtBis (kt 2026 12 8)) = .ja ∧
-    erklaerung39 .wortlaut kalender2026 (kt 2026 12 9) (.verzichtBis (kt 2026 12 8)) = .offen ∧
-    erklaerung39 .wortlaut kalender2026 (kt 2026 12 10) (.verzichtBis (kt 2026 12 8)) = .nein ∧
-    erklaerung39 .wortlaut kalender2026 (kt 2026 12 10) .zurueckgezogen = .ja ∧
-    erklaerung39 .wortlaut kalender2026 (kt 2026 12 10) .verzichtUeberhaupt = .ja ∧
-    erklaerung39 .wortlaut kalender2026 (kt 2026 12 10) .abgestanden = .ja ∧
-    erklaerung39 .wortlaut kalender2026 (kt 2026 12 10) .einverstandenMitInnehalten = .offen ∧
-    erklaerung39 .rechtsprechung kalender2026 (kt 2026 12 10) .einverstandenMitInnehalten = .nein := by decide
+    erklaerung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 8) (.verzichtBis (kt 2026 12 8)) = .ja ∧
+    erklaerung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 9) (.verzichtBis (kt 2026 12 8)) = .offen ∧
+    erklaerung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 10) (.verzichtBis (kt 2026 12 8)) = .offen ∧
+    erklaerung39 .wortlaut kalender2026 (kt 2026 12 10) (kt 2026 12 10) (.verzichtBis (kt 2026 12 8)) = .nein ∧
+    erklaerung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 10) .zurueckgezogen = .ja ∧
+    erklaerung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 10) .verzichtUeberhaupt = .ja ∧
+    erklaerung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 10) .abgestanden = .ja ∧
+    erklaerung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 10) .einverstandenMitInnehalten = .offen ∧
+    erklaerung39 .rechtsprechung kalender2026 (kt 2026 12 1) (kt 2026 12 10) .einverstandenMitInnehalten = .nein := by decide
+
+/-- **Bezugstag der ‚einstweilen noch nicht abgelaufenen Frist‘ (§ 39 Abs 1 Z 6 und § 40 Abs 1, je Lesart):** Verzicht bis Montag, 30. 11. 2026 (Werktag), Bewilligung am 20. 11., Entscheidung über die Einstellung am 15. 12.: Zur Bewilligung läuft die Frist noch, zur Entscheidung ist sie abgelaufen. Die Erklärung nach Z 6 ist daher `offen`, ebenso die Einstellung nach § 39 auf Antrag und nach § 40 (Befriedigung nicht streitig, Gericht vor Erlassung eines Vergleichs vom 1. 6. 2026). Entscheidung am 30. 11.: beide Lesarten `ja`, die Einstellung `besteht`. Bewilligung am 1. 12.: beide `nein`, § 39 und § 40 sagen nichts (‚nicht geregelt‘). -/
+theorem einstellung39_40_bezugstag :
+    erklaerung39 .wortlaut kalender2026 (kt 2026 11 20) (kt 2026 12 15) (.verzichtBis (kt 2026 11 30)) = .offen ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 11 20) (kt 2026 12 15) (.z6 (.verzichtBis (kt 2026 11 30)) false) .antrag = .offen ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 11 20) (kt 2026 11 30) (.z6 (.verzichtBis (kt 2026 11 30)) false) .antrag = .besteht ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 15) (.z6 (.verzichtBis (kt 2026 11 30)) false) .antrag = .nichtGeregelt ∧
+    grund40 kalender2026 (kt 2026 11 20) (kt 2026 12 15) (.verzicht (some (kt 2026 11 30))) = .offen ∧
+    grund40 kalender2026 (kt 2026 11 20) (kt 2026 11 30) (.verzicht (some (kt 2026 11 30))) = .ja ∧
+    grund40 kalender2026 (kt 2026 12 1) (kt 2026 12 15) (.verzicht (some (kt 2026 11 30))) = .nein ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 11 20) (kt 2026 12 15)
+      (.verzicht (some (kt 2026 11 30))) .nein = .offen ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 11 20) (kt 2026 11 30)
+      (.verzicht (some (kt 2026 11 30))) .nein = .besteht := by decide
 
 /-- **Sichten zu § 39 Abs 1 Z 7 und § 12 (für alle Sichten und Wertungen):** `sicht7` übersetzt jede Sicht in dieselbe Sicht von `Bewilligung7`; für die Ausübung durch Erfüllung gehen die Sichten des § 12 nicht auseinander, `wahlrecht39` ist daher in beiden Sichten gleich. -/
 theorem sicht7_wahlrecht39 (w : Bool) (e a : Wertung) :
@@ -562,33 +581,33 @@ theorem wahlrecht39_beispiele :
 
 /-- **§ 39 Abs 2 Satz 1 und 2 (je Sicht):** Z 1 auf Antrag `besteht`, von Amts wegen `ausgeschlossen`; die Anzeige des Drittschuldners bei Exekution auf Geldforderungen gilt als Antrag, sonst nicht; Antrag des Zessionars: Wortlaut `offen`, Rechtsprechung `ausgeschlossen`. Z 2 von Amts wegen `besteht`. Kein Tatbestand: ‚nicht geregelt‘. Z 6 nach Beginn der Versteigerung: Wortlaut `besteht`, Rechtsprechung `ausgeschlossen` (RS0001493), beide `offen`. -/
 theorem einstellung39_sichten :
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z1 .ja) .antrag = .besteht ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z1 .ja) .vonAmtsWegen = .ausgeschlossen ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z1 .ja) (.anzeigeDrittschuldner true) = .besteht ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z1 .ja) (.anzeigeDrittschuldner false) = .ausgeschlossen ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z1 .ja) .zessionar = .offen ∧
-    einstellung39 .rechtsprechung kalender2026 (kt 2026 12 1) (.z1 .ja) .zessionar = .ausgeschlossen ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z1 .offen) .antrag = .offen ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z1 .nein) .vonAmtsWegen = .nichtGeregelt ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z2 .ja) .vonAmtsWegen = .besteht ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z7 true .nein .ja) .vonAmtsWegen = .ausgeschlossen ∧
-    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z6 .abgestanden true) .antrag = .besteht ∧
-    einstellung39 .rechtsprechung kalender2026 (kt 2026 12 1) (.z6 .abgestanden true) .antrag = .ausgeschlossen ∧
-    einstellung39 .rechtsprechung kalender2026 (kt 2026 12 1) (.z6 .abgestanden false) .antrag = .besteht ∧
-    einstellungBeide39 kalender2026 (kt 2026 12 1) (.z6 .abgestanden true) .antrag = .offen ∧
-    einstellungBeide39 kalender2026 (kt 2026 12 1) (.z6 .einverstandenMitInnehalten false) .antrag = .offen ∧
-    einstellungBeide39 kalender2026 (kt 2026 12 1) (.z8 0 100) .vonAmtsWegen = .besteht := by decide
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .ja) .antrag = .besteht ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .ja) .vonAmtsWegen = .ausgeschlossen ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .ja) (.anzeigeDrittschuldner true) = .besteht ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .ja) (.anzeigeDrittschuldner false) = .ausgeschlossen ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .ja) .zessionar = .offen ∧
+    einstellung39 .rechtsprechung kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .ja) .zessionar = .ausgeschlossen ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .offen) .antrag = .offen ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z1 .nein) .vonAmtsWegen = .nichtGeregelt ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z2 .ja) .vonAmtsWegen = .besteht ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z7 true .nein .ja) .vonAmtsWegen = .ausgeschlossen ∧
+    einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z6 .abgestanden true) .antrag = .besteht ∧
+    einstellung39 .rechtsprechung kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z6 .abgestanden true) .antrag = .ausgeschlossen ∧
+    einstellung39 .rechtsprechung kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z6 .abgestanden false) .antrag = .besteht ∧
+    einstellungBeide39 kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z6 .abgestanden true) .antrag = .offen ∧
+    einstellungBeide39 kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z6 .einverstandenMitInnehalten false) .antrag = .offen ∧
+    einstellungBeide39 kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z8 0 100) .vonAmtsWegen = .besteht := by decide
 
 /-- **§ 39 Abs 2 Satz 1 (für alle Fälle, Sichten und Tage):** Außer in den Fällen der Z 1, 6 und 7 rechnet die Einstellung von Amts wegen wie auf Antrag. -/
-theorem einstellung39_amtswegig (s : Sicht5b) (k : Fristkalender) (tag : KalenderTag) (f : Fall39)
+theorem einstellung39_amtswegig (s : Sicht5b) (k : Fristkalender) (bewilligung tag : KalenderTag) (f : Fall39)
     (h : nurAufAntrag39 f.grund = false) :
-    einstellung39 s k tag f .vonAmtsWegen = einstellung39 s k tag f .antrag := by
+    einstellung39 s k bewilligung tag f .vonAmtsWegen = einstellung39 s k bewilligung tag f .antrag := by
   cases f <;> simp_all [einstellung39, nurAufAntrag39, Fall39.grund]
 
 /-- **§ 39 Abs 2 Satz 1 (für alle Fälle, Sichten und Tage):** In den Fällen der Z 1, 6 und 7 ist die Einstellung von Amts wegen ausgeschlossen, sobald der Tatbestand nicht feststehend fehlt. -/
-theorem einstellung39_nur_auf_antrag (s : Sicht5b) (k : Fristkalender) (tag : KalenderTag) (f : Fall39)
-    (h : nurAufAntrag39 f.grund = true) (ht : tatbestand39 s k tag f ≠ .nein) :
-    einstellung39 s k tag f .vonAmtsWegen = .ausgeschlossen := by
+theorem einstellung39_nur_auf_antrag (s : Sicht5b) (k : Fristkalender) (bewilligung tag : KalenderTag) (f : Fall39)
+    (h : nurAufAntrag39 f.grund = true) (ht : tatbestand39 s k bewilligung tag f ≠ .nein) :
+    einstellung39 s k bewilligung tag f .vonAmtsWegen = .ausgeschlossen := by
   simp [einstellung39, ht, h, antrag39]
 
 /-- **§ 39 Abs 2 Satz 1 bis 3, Abs 3 und 5:** Einvernehmung nur von Amts wegen in Z 2 und 3 ohne rechtskräftige Entscheidung; Zustellung kann nur bei Z 6 unterbleiben; Verbindung mit der Klage gegen den Titel; kein Kostenersatz bei Einstellung auf Antrag des Verpflichteten. -/
@@ -617,32 +636,32 @@ theorem weiterleitung39_und_7 :
     weiterleitung39 1 1 1 = .nichtGeregelt ∧
     weiterleitung39 3 1 2 = .nichtGeregelt ∧ Bewilligung7.weiterleitung7 .einstellung39Z9 3 2 = .besteht := by decide
 
-/-- **§ 40 (je Sicht):** Gerichtlicher Vergleich vom 1. 6. 2026. Befriedigung am 2. 6.: `besteht`; am 1. 6. `offen`; am 31. 5. ‚nicht geregelt‘; streitige Tatumstände: `ausgeschlossen` (Verweisung auf den Rechtsweg). Stundung der Behörde: ‚nicht geregelt‘ (§ 45a Abs 2). Abtretung: Wortlaut ‚nicht geregelt‘, Rechtsprechung `ausgeschlossen`. Urteil vom 1. 6. nach Schluss der Verhandlung am 15. 5.: Zahlung am 20. 5. `besteht`. Verzicht bis 8. 12. 2026, Bewilligung am 9. 12.: `offen`. -/
+/-- **§ 40 (je Sicht):** Gerichtlicher Vergleich vom 1. 6. 2026. Befriedigung am 2. 6.: `besteht`; am 1. 6. `offen`; am 31. 5. ‚nicht geregelt‘; streitige Tatumstände: `ausgeschlossen` (Verweisung auf den Rechtsweg). Stundung der Behörde: ‚nicht geregelt‘ (§ 45a Abs 2). Abtretung: Wortlaut ‚nicht geregelt‘, Rechtsprechung `ausgeschlossen`. Urteil vom 1. 6. nach Schluss der Verhandlung am 15. 5.: Zahlung am 20. 5. `besteht`. Verzicht bis 8. 12. 2026, Bewilligung und Entscheidung am selben Tag: am 8. 12. `besteht`, am 9. 12. `offen` (Rahmen bis § 903 ABGB), am 10. 12. ‚nicht geregelt‘. -/
 theorem einstellung40_beispiele :
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) .befriedigung .nein = .besteht ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 1) (kt 2026 7 1) .befriedigung .nein = .offen ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 5 31) (kt 2026 7 1) .befriedigung .nein = .nichtGeregelt ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) .befriedigung .ja = .ausgeschlossen ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) .befriedigung .offen = .offen ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (.stundung false) .nein = .besteht ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (.stundung true) .nein = .nichtGeregelt ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) .abtretung .nein = .nichtGeregelt ∧
-    einstellung40 .rechtsprechung kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) .abtretung .nein = .ausgeschlossen ∧
-    einstellung40 .rechtsprechung kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) .ausgleichDerGesellschaft .nein = .ausgeschlossen ∧
-    einstellung40 .rechtsprechung kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) .verjaehrung .nein = .ausgeschlossen ∧
-    einstellung40 .rechtsprechung kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) .anderer .nein = .nichtGeregelt ∧
-    einstellung40 .wortlaut kalender2026 (.urteil .ja .nein) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 5 20) (kt 2026 7 1) .befriedigung .nein = .besteht ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 12 9) (.verzicht (some (kt 2026 12 8))) .nein = .offen ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 12 8) (.verzicht (some (kt 2026 12 8))) .nein = .besteht ∧
-    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) .nein = .nichtGeregelt := by decide
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) .befriedigung .nein = .besteht ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 1) (kt 2026 7 1) (kt 2026 7 1) .befriedigung .nein = .offen ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 5 31) (kt 2026 7 1) (kt 2026 7 1) .befriedigung .nein = .nichtGeregelt ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) .befriedigung .ja = .ausgeschlossen ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) .befriedigung .offen = .offen ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) (.stundung false) .nein = .besteht ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) (.stundung true) .nein = .nichtGeregelt ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) .abtretung .nein = .nichtGeregelt ∧
+    einstellung40 .rechtsprechung kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) .abtretung .nein = .ausgeschlossen ∧
+    einstellung40 .rechtsprechung kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) .ausgleichDerGesellschaft .nein = .ausgeschlossen ∧
+    einstellung40 .rechtsprechung kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) .verjaehrung .nein = .ausgeschlossen ∧
+    einstellung40 .rechtsprechung kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 7 1) (kt 2026 7 1) .anderer .nein = .nichtGeregelt ∧
+    einstellung40 .wortlaut kalender2026 (.urteil .ja .nein) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 5 20) (kt 2026 7 1) (kt 2026 7 1) .befriedigung .nein = .besteht ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 12 9) (kt 2026 12 9) (.verzicht (some (kt 2026 12 8))) .nein = .offen ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 12 8) (kt 2026 12 8) (.verzicht (some (kt 2026 12 8))) .nein = .besteht ∧
+    einstellung40 .wortlaut kalender2026 (.vergleichVorGericht .ja false) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 6 2) (kt 2026 12 10) (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) .nein = .nichtGeregelt := by decide
 
 /-- **Abgleich § 40 mit § 35 Abs 1 (für alle Titel, Tage, Gründe und Sichten):** Wo die Einstellung nach § 40 `besteht`, ist dieselbe Tatsache als Einwendung nach § 35 nicht präkludiert (‚nicht geregelt‘, wenn sie aufhebend oder hemmend ist): § 40 übernimmt den Zeitpunkt des § 35 Abs 1. -/
-theorem einstellung40_und_35 (s : Sicht5b) (k : Fristkalender) (a : Akt1) (entstehung gebrauchBis ereignis bewilligung : KalenderTag)
-    (g : Grund40) (streitig : Wertung) (h : einstellung40 s k a entstehung gebrauchBis ereignis bewilligung g streitig = .besteht) :
+theorem einstellung40_und_35 (s : Sicht5b) (k : Fristkalender) (a : Akt1) (entstehung gebrauchBis ereignis bewilligung entscheidung : KalenderTag)
+    (g : Grund40) (streitig : Wertung) (h : einstellung40 s k a entstehung gebrauchBis ereignis bewilligung entscheidung g streitig = .besteht) :
     Einwendungen35.einwendung35 a entstehung gebrauchBis ereignis .ja = .nichtGeregelt := by
   unfold einstellung40 at h
   unfold Einwendungen35.einwendung35
-  cases h1 : grund40 k bewilligung g <;> cases h2 : nachStichtag35 a entstehung gebrauchBis ereignis <;>
+  cases h1 : grund40 k bewilligung entscheidung g <;> cases h2 : nachStichtag35 a entstehung gebrauchBis ereignis <;>
     cases streitig <;> simp_all [Wertung.und, notwendigeBedingung] <;> (split at h <;> simp_all)
 
 /-- **§ 40 Abs 1 Satz 2 und 3, § 41 Abs 2 Satz 2:** Mit unbedenklichen Urkunden entfällt die Pflicht zur Einvernehmung nach § 40, nicht aber nach § 41 Abs 2. -/
@@ -654,9 +673,9 @@ theorem einvernehmung40_und_41 :
 theorem massnahme41_beispiele :
     massnahme41 (Einwendungen35.einstellungNachKlage35 true .ganzStattgegeben) .teilDesAnspruchs .einschraenkung = .besteht ∧
     massnahme41 (Einwendungen35.einstellungNachKlage35 true .ganzStattgegeben) .teilDesAnspruchs .einstellung = .ausgeschlossen ∧
-    massnahme41 (einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z2 .ja) .vonAmtsWegen) .einzelneGegenstaende .einschraenkung = .besteht ∧
-    massnahme41 (einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z2 .ja) .vonAmtsWegen) .ganz .einstellung = .besteht ∧
-    massnahme41 (einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (.z2 .ja) .vonAmtsWegen) .ganz .einschraenkung = .nichtGeregelt ∧
+    massnahme41 (einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z2 .ja) .vonAmtsWegen) .einzelneGegenstaende .einschraenkung = .besteht ∧
+    massnahme41 (einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z2 .ja) .vonAmtsWegen) .ganz .einstellung = .besteht ∧
+    massnahme41 (einstellung39 .wortlaut kalender2026 (kt 2026 12 1) (kt 2026 12 1) (.z2 .ja) .vonAmtsWegen) .ganz .einschraenkung = .nichtGeregelt ∧
     massnahme41 .offen .einzelneGegenstaende .einstellung = .offen ∧
     massnahme41 .nichtGeregelt .teilDesAnspruchs .einstellung = .nichtGeregelt := by decide
 

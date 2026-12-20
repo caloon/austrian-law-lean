@@ -52,7 +52,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 35 (444 Treffer), § 36 (190 Treffer), § 37 (245 Treffer), § 38 (1 Treffer, gelesen). Zu §§ 35, 36 und 37 sind nur die ersten zehn Treffer gelesen, die übrigen nicht (434, 180 und 235). VwGH/VfGH: nicht abgefragt. Rechtssätze im Wortlaut:
-* § 35, OGH **RS0012385** (`ECLI:AT:OGH0002:1993:RS0012385`, 3Ob51/93; 3Ob163/02w; 3Ob111/03z; 3Ob206/15p; 3Ob87/26d; 3Ob124/26w; 2026-09-29): »Beendet ist eine Exekution, wenn sie durch Vollzugsmaßnahmen zum vollen Erfolg geführt, der Gläubiger bei der Forderungsexekution demnach durch Zahlung des Drittschuldners volle Befriedigung erlangt hat; dem kann nicht gleichgestellt werden, dass die Exekution wegen Austrittes des Verpflichteten aus dem Dienstverhältnis oder wegen Beendigung des Leistungsanspruches ins Leere geht.« Einordnung: Wann eine Exekution beendet ist; die Beendigung ist Eingabe von `anhaengig35` (Wertung `beendet`; nach der Rechtsprechung schließt sie die Oppositionsklage aus).
+* § 35, OGH **RS0012385** (`ECLI:AT:OGH0002:1993:RS0012385`, 3Ob51/93; 3Ob163/02w; 3Ob111/03z; 3Ob206/15p; 3Ob87/26d; 3Ob124/26w; 2026-09-29): »Beendet ist eine Exekution, wenn sie durch Vollzugsmaßnahmen zum vollen Erfolg geführt, der Gläubiger bei der Forderungsexekution demnach durch Zahlung des Drittschuldners volle Befriedigung erlangt hat; dem kann nicht gleichgestellt werden, dass die Exekution wegen Austrittes des Verpflichteten aus dem Dienstverhältnis oder wegen Beendigung des Leistungsanspruches ins Leere geht.« Einordnung: Wann eine Exekution beendet ist; die Beendigung ist Eingabe von `anhaengig35` (Wertung, ob die Exekution beendet ist; nach der Rechtsprechung schließt sie die Oppositionsklage aus).
 * § 35, OGH **RS0000072** (`ECLI:AT:OGH0002:1979:RS0000072`, 3Ob88/79; 3Ob172/09d; 3Ob201/12y; 3Ob89/14f; 3Ob242/14f; 3Ob85/26k; 3Ob95/26f; 2026-09-29): »Die Frage, ob die Exekutionsbewilligung durch den Exekutionstitel gedeckt ist, kann nicht Gegenstand einer Impugnationsklage sein; diese ist vielmehr auf die im § 36 Abs 1 EO angeführten Einwendungen beschränkt.« Einordnung: Die Impugnationsklage ist auf die Gründe des § 36 Abs 1 beschränkt (siehe Spannungen); gerechnet in `klage36` mit `Grund36.deckung7Abs1`.
 * § 35, OGH **RS0000653** (`ECLI:AT:OGH0002:1990:RS0000653`, 2Ob155/89; 2Ob79/97z; 2Ob27/16h; 2Ob142/16w; 9Ob59/20x; 2Ob48/26m; 2026-07-28): »Rentenansprüche unterliegen wie sonstige Unterhaltsansprüche der clausula rebus sic stantibus (SZ 36/132 ua). Künftige Veränderungen, die sich zB aus einem höheren Rentenanspruch des Klägers wegen Vermehrung seiner Bedürfnisse oder infolge inflationärer Entwicklung ergeben können, rechtfertigen eine Rentenanpassung, müssen aber gesondert eingeklagt werden. Sollte einer Herabsetzung der geschuldeten Rente berechtigt sein, müssten dies die Beklagten mit Oppositionsklage geltend machen (hier: Veränderungen im Bereich des Hilflosenzuschusses). Eine Berücksichtigung derartiger Änderungen bereits im Titel ist mangels Bestimmtheit (§ 7 Abs 1 EO) nicht möglich.« Einordnung: Umstandsklausel bei Rentenansprüchen; materielles Unterhaltsrecht; nicht modelliert.
 * § 35, OGH **RS0000833** (`ECLI:AT:OGH0002:1963:RS0000833`, 8Ob348/62; 7Ob206/71; 8Ob529/84; 4Ob7/02m; 4Ob17/11w; 2Ob219/11m; 10Ob62/12h; 3Ob190/13g; 5Ob55/24k; 3Ob211/25p; 5Ob113/25s; 2026-07-14): »Eine negative Feststellungsklage (Klage auf Herabsetzung der Unterhaltsleistung) ist bei anhängiger Exekution wegen denselben Unterhaltsraten unzulässig. Nur die Oppositionsklage kann erhoben werden (vgl auch SZ 26/1).« Einordnung: Verhältnis der Oppositionsklage zur negativen Feststellungsklage; nicht modelliert.
@@ -72,7 +72,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 35 (444 Treffer), § 36 (19
 * § 36, OGH **RS0000762** (`ECLI:AT:OGH0002:1953:RS0000762`, 3Ob750/53 (3Ob751/53); 3Ob59/54; 1Ob927/54; 3Ob605/57; 3Ob337/58; 3Ob338/58; 3Ob58/54; 3Ob167/59; 3Ob100/61; 3Ob2/63; 3Ob18/64; 3Ob67/64; 4Ob304/67; 3Ob63/67; 3Ob4/68; 3Ob103/68; 3Ob138/69; 3Ob122/71; 3Ob104/72; 3Ob239/75; 3Ob245/75; 3Ob172/76; 3Ob163/76; 4Ob397/76; 7Ob562/77; 3Ob130/77; 3Ob42/78 (3Ob43/78); 3Ob92/78; 4Ob381/79; 3Ob49/81; 3Ob136/81; 4Ob380/82; 3Ob85/82; 3Ob80/84; 3Ob4/85; 3Ob8/94; 3Ob215/02t (3Ob321/02f); 3Ob30/05s; 3Ob8/07h; 3Ob8/12s; 3Ob32/12w; 3Ob41/15y; 3Ob132/25w; 2025-11-26): »Für die Bewilligung einer Exekution nach § 355 EO genügt die Behauptung, die verpflichtet Partei habe dem im Exekutionstitel erteilten Auftrag oder Verbot zuwidergehandelt; dem Verpflichteten bleibt es vorbehalten, das Nichtvorhandensein der Voraussetzungen für den Bewilligungsbeschluß mit Klage nach § 36 Z 1 EO geltend zu machen. Zur Bedeutung der von der betreibenden Partei zum Beweise der Richtigkeit ihrer Behauptung angeschlossenen Urkunden.« Einordnung: Impugnationsklage bei der Exekution nach § 355 (Unterlassung, Strafbeschlüsse); § 355 ist nicht modelliert; nicht modelliert.
 * § 36, OGH **RS0000989** (`ECLI:AT:OGH0002:1973:RS0000989`, 3Ob76/73 (3Ob77/73-3Ob81/73); 3Ob4/74; 3Ob131/75; 3Ob44/77; 3Ob164/79; 3Ob205/07d; 3Ob127/10p; 3Ob132/25w; 2025-11-26): »Die Klage nach § 36 Abs 1 Z 1 EO ist nur aus dem angeführten Grunde (§§ 7 Abs 2, 9 EO) berechtigt, nicht aber, wenn bei der Exekutionsbewilligung sonstige Grundsätze des § 7 EO verletzt wurden und aus diesem Grund Einwendungen nach § 36 EO erhoben werden.« Einordnung: Die Klage nach § 36 Abs 1 Z 1 nur aus den Gründen der §§ 7 Abs 2 und 9 (siehe Spannungen); gerechnet in `klage36` (`Grund36.faelligkeit7Abs2`, `Grund36.rechtsnachfolge9`, `Grund36.anderer`).
 * § 36, OGH **RS0000756** (`ECLI:AT:OGH0002:1984:RS0000756`, 3Ob80/84; 4Ob124/93; 3Ob185/94; 3Ob162/00w; 3Ob106/99f; 3Ob19/01t; 3Ob153/03a; 3Ob254/03d; 3Ob261/03h; 7Ob261/04i; 3Ob45/05x; 3Ob131/05v; 3Ob159/06p; 3Ob205/07d; 3Ob129/08d; 3Ob219/09s; 3Ob151/10t; 3Ob235/10w; 3Ob237/10i; 3Ob236/10t; 3Ob190/11d; 3Ob19/12h; 3Ob11/12g; 3Ob133/12y; 3Ob115/13b; 3Ob89/14f; 3Ob242/14f; 3Ob129/16s; 3Ob191/16h; 3Ob118/17z; 3Ob119/17x; 3Ob117/17b; 3Ob1/18w; 3Ob132/25w; 2025-11-26): »Im Impugnationsstreit ist es in erster Linie Sache des Beklagten, das im Exekutionsantrag behauptete Zuwiderhandeln des Verpflichteten zu beweisen. Dies entspricht der Grundregel der Beweislast, dass jede Partei die für ihren Rechtsstandpunkt günstigen Tatsachen beweisen muss. Wer ein Recht für sich in Anspruch nimmt, muss alle rechtsbegründenden Tatsache beweisen. Wer sich hingegen darauf beruft, dass ein Recht nicht wirksam oder wieder beseitigt worden sei, muss die rechtshindernden oder vernichtenden Tatsachen beweisen (Grundsatz der sog. "subjektiven Günstigkeit der Norm").« Einordnung: Beweislast im Impugnationsstreit; nicht modelliert.
-* § 37, OGH **RS0001245** (`ECLI:AT:OGH0002:1980:RS0001245`, 3Ob74/80; 3Ob12/87; 3Ob1086/91; 3Ob72/98d; 3Ob233/00m; 3Ob78/02w; 3Ob96/13h; 3Ob206/15p; 4Ob29/16t; 3Ob87/26d; 3Ob124/26w; 2026-09-29): »Eine Beendigung der Exekution liegt dann vor, wenn die Exekution durch Vollzugsmaßnahmen zum vollen Erfolg geführt hat.« Einordnung: Wann eine Exekution beendet ist; Eingabe von `anhaengig35` (Wertung `beendet`). Für § 37 nicht modelliert.
+* § 37, OGH **RS0001245** (`ECLI:AT:OGH0002:1980:RS0001245`, 3Ob74/80; 3Ob12/87; 3Ob1086/91; 3Ob72/98d; 3Ob233/00m; 3Ob78/02w; 3Ob96/13h; 3Ob206/15p; 4Ob29/16t; 3Ob87/26d; 3Ob124/26w; 2026-09-29): »Eine Beendigung der Exekution liegt dann vor, wenn die Exekution durch Vollzugsmaßnahmen zum vollen Erfolg geführt hat.« Einordnung: Wann eine Exekution beendet ist; Eingabe von `anhaengig35` (Wertung, ob die Exekution beendet ist). Für § 37 nicht modelliert.
 * § 37, OGH **RS0001252** (`ECLI:AT:OGH0002:1971:RS0001252`, 3Ob152/70; 3Ob61/71; 3Ob108/71; 3Ob187/73; 5Ob566/76; 7Ob673/78; 7Ob504/79; 3Ob128/80; 6Ob547/81; 3Ob119/81; 3Ob142/83; 3Ob1021/84; 5Ob302/85; 1Ob662/87; 1Ob666/90; 9ObA225/93 (9ObA226/93); 9ObA101/94; 4Ob40/95; 8Ob38/95; 8Ob269/98m; 3Ob197/97k; 8Ob330/99h; 4Ob274/01z; 1Ob138/02d; 8ObA56/03y; 8Ob19/04h; 8Ob11/06k; 7Ob148/08b; 17Ob7/09t; 7Ob268/08z; 7Ob155/09h; 10Ob10/10h; 4Ob207/11m; 5Ob37/13x; 2Ob73/13v; 4Ob197/15x; 7Ob31/16h; 9ObA160/16v; 4Ob109/17h; 7Ob28/18w; 7Ob152/22m; 7Ob56/23w; 7Ob191/23y; 8Ob1/24s; 7Ob58/26v; 2026-06-24): »Zur Schlüssigkeit der Klage bedarf es der Behauptung der rechtserzeugenden Tatsachen in ihr. Der Hinweis auf angeschlossene urkundliche Belege genügt nicht.« Einordnung: Schlüssigkeit der Klage (allgemeines Prozessrecht); nicht modelliert.
 * § 37, OGH **RS0022840** (`ECLI:AT:OGH0002:1955:RS0022840`, 1Ob7/54 (1Ob8/54); 5Ob16/71; 7Ob21/73; 4Ob573/78; 1Ob641/81 (1Ob642/81; 1Ob643/81); 7Ob549/82; 1Ob563/84; 2Ob647/84 (2Ob648/84); 4Ob148/84 (4Ob149/84); 1Ob600/86; 7Ob583/92; 4Ob168/93; 4Ob61/95; 1Ob1571/95; 10Ob1535/96; 6Ob167/98x; 6Ob305/98s; 3Ob161/97s; 1Ob198/99w; 10Ob104/00t; 1Ob228/02i; 7Ob251/02s; 3Ob260/02k; 5Ob261/02x; 1Ob223/03f; 8Ob3/07k; 4Ob114/07d; 7Ob218/07w; 10ObS142/07s; 6Ob18/08b; 8ObA43/08v; 1Ob71/09m; 17Ob9/11i; 4Ob8/11x; 5Ob62/11w; 7Ob92/11x; 1Ob153/11y; 9ObA52/12f; 3Ob169/12t; 3Ob90/13a; 10Ob27/15s; 4Ob37/16v; 6Ob129/16p; 9Ob37/17g; 3Ob29/18p; 3Ob160/20f; 4Ob179/23m; 2Ob197/25x; 2025-12-18): »Das Verhalten desjenigen, der sich in einen Prozess eingelassen hat, obwohl er bei nötiger Aufmerksamkeit (§ 1297 ABGB) hätte erkennen müssen, dass der Prozess aussichtslos ist, ist seiner Natur nach rechtswidrig und schuldhaft, sodass es zum Schadenersatz gemäß §§ 1295 ff ABGB verpflichtet.« Einordnung: Schadenersatz wegen aussichtsloser Prozessführung; nicht modelliert.
 * § 37, OGH **RS0000907** (`ECLI:AT:OGH0002:1971:RS0000907`, 1Ob42/71; 7Ob152/71; 1Ob570/80 (1Ob571/80); 4Ob503/81; 3Ob134/82; 3Ob136/83; 3Ob87/85; 3Ob58/86; 3Ob29/89; 5Ob33/02t; 3Ob32/04h; 3Ob77/22b; 1Ob240/22h; 3Ob87/25b; 2025-09-24): »Nach ständiger Rechtsprechung umfaßt der Räumungsvollzug alle Personen, die Rechte an dem zu räumenden Bestandgegenstand lediglich vom Verpflichteten ableiten. Gleiches gilt für andere Räumungsverpflichtungen. Nur solche Personen fallen nicht unter § 568 ZPO, die selbständige Rechte auf Grund eines zwischen ihnen und der betreibenden Partei bestehenden direkten Rechtsverhältnissen haben. Aber auch ihnen steht nur die Möglichkeit offen, dem Räumungsvollzug mit einer Widerspruchsklage nach § 37 EO zu begegnen.« Einordnung: Personen, die der Räumungsvollzug erfasst (§ 349); nicht modelliert.
@@ -123,9 +123,11 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 35 (444 Treffer), § 36 (19
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Gerichtliche Entscheidung (§ 35 Abs 1 Satz 2):** Ob die gerichtliche Aufkündigung und der Schiedsspruch gerichtliche Entscheidungen sind, sagt der Text nicht (`gerichtlich35`: `offen`); weichen die Zeitpunkte ab, ist das Ergebnis `offen` (`einwendung35_beispiele`).
+* **Gerichtliche Entscheidung (§ 35 Abs 1 Satz 2):** Ob die gerichtliche Aufkündigung und der Schiedsspruch gerichtliche Entscheidungen sind, sagt der Text nicht (`gerichtlich35`: `offen`); ebenso bei den Titeln nach § 1 Z 12 und 14, die neben Bescheiden der Verwaltungsbehörden auch Erkenntnisse und Beschlüsse der Verwaltungsgerichte, des VwGH und des VfGH bzw. Entscheidungen eines Gerichts umfassen (`Exekutionstitel1.Akt1.verwaltungsakt`, `Exekutionstitel1.Akt1.verwaltungsstrafe`). Weichen die Zeitpunkte ab, ist das Ergebnis `offen` (`einwendung35_beispiele`).
+* **Behörde, von der der Titel ausgegangen ist (§ 35 Abs 2 Satz 5):** Ob ein Verwaltungsgericht, der VwGH, der VfGH oder ein Gericht eine solche ‚Behörde‘ ist, sagt der Text nicht: Für die Titel nach § 1 Z 12 und 14 ist `behoerdentitel35` `offen`; die Stelle ist dann bei der Behörde und beim Bewilligungsgericht `offen` (`stelle35_beispiele`, `behoerdentitel35_einteilung`).
 * **Behördentitel in einer Arbeitsrechts- oder Unterhaltssache (§ 35 Abs 2):** Welcher Satz vorgeht, sagt der Text nicht (`stelle35`: `offen`).
 * **§ 36 Abs 2 und § 35 Abs 2:** § 36 nennt weder die Behörde noch das Bewilligungsgericht für eine Unterhaltssache ohne zuständiges österreichisches Gericht (`stelle35_und_36`); für die übrigen Titel rechnen beide gleich (`stelle36_wie_35`).
+* **Bezugstag des Verzichts ‚für eine einstweilen noch nicht abgelaufene Frist‘ (§ 36 Abs 1 Z 3):** An welchem Tag die Frist noch laufen muss, sagt der Text nicht: am Tag der Bewilligung oder am Tag der Entscheidung über die Klage (Lesart `Bezugstag35`, ohne Voreinstellung); gerechnet werden beide, wo sie abweichen `offen` (`verzichtBeide35`, `verzichtBezugstag35_beispiel`). Ebenso in § 39 Abs 1 Z 6 und § 40 Abs 1 (`Einstellung39`).
 * **Verzicht und Fälligkeit an einem Feiertag (§ 36 Abs 1 Z 1 und 3):** Ob sich ein vereinbartes Ende verschiebt, sagt der Text nicht: offener Rahmen bis § 903 ABGB (`verzichtWirkt35_feiertag`); für die Fälligkeit wie § 7 Abs 2 (`faelligkeitBestritten36_feiertag`).
 * **Derselbe Tag (§ 35 Abs 1, Abs 3, § 37 Abs 3):** Ob eine Tatsache am Tag der Entstehung des Titels, der ersten Geltendmachung oder des Vollzugsbeginns davor oder danach liegt, ist nicht Eingabe (`nachTag35`: `offen`).
 * **‚wenngleich die Streitsache sonst zur sachlichen Zuständigkeit eines Gerichtshofes gehören würde‘ (§ 38 Abs 1):** Muss die Klage beim Bezirksgericht angebracht werden, ist es zuständig, auch wenn die Jurisdiktionsnorm den Gerichtshof bestimmte (`sachlich38_bezirksgericht`, `sachlich38_gegen_jn`).
@@ -135,8 +137,9 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 35 (444 Treffer), § 36 (19
 Das Modul `Einwendungen35` bildet §§ 35 bis 38 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Zeitpunkt (`nachTag35_grenze`, `einwendung35_beispiele`):** Gerichtlicher Vergleich vom 1. 6. 2026: Zahlung am 31. 5. präkludiert (`ausgeschlossen`), am 1. 6. `offen`, am 2. 6. nicht. Urteil vom 1. 6. 2026 nach Schluss der Verhandlung am 15. 5.: Zahlung am 20. 5. nicht präkludiert (Satz 2), beim Vergleich mit denselben Tagen schon.
-* **Stelle (`stelle35_beispiele`, `stelle35_und_36`, `stelle36_wie_35`):** Für alle Titel, die keine Behördentitel sind, alle Sachen und Stellen rechnen § 35 Abs 2 und § 36 Abs 2 gleich, außer in einer Unterhaltssache ohne zuständiges österreichisches Gericht. Rückstandsausweis: Opposition bei der Behörde, Impugnation beim Bewilligungsgericht.
+* **Stelle (`stelle35_beispiele`, `stelle35_und_36`, `stelle36_wie_35`):** Für alle Titel, die keine Behördentitel sind, alle Sachen und Stellen rechnen § 35 Abs 2 und § 36 Abs 2 gleich, außer in einer Unterhaltssache ohne zuständiges österreichisches Gericht. Rückstandsausweis: Opposition bei der Behörde, Impugnation beim Bewilligungsgericht. Bescheid oder Erkenntnis nach § 1 Z 12 in einer anderen Sache: bei der Behörde und beim Bewilligungsgericht `offen`.
 * **Gleichzeitige Geltendmachung (`gleichzeitig35_grenze`, `gleichzeitig35_unterhalt`, `gleichzeitig35_ausser_unterhalt`):** Erste Klage am 10. 11. 2026: eine nicht gleichzeitig erhobene Einwendung aus einer Tatsache vom 9. 11. ist ausgeschlossen, vom 10. 11. `offen`, vom 11. 11. nicht. In Unterhaltssachen nimmt § 35 Abs 3 Satz 2 die Änderung der Verhältnisse aus, § 36 Abs 2 Satz 4 (nur der erste Satz) nicht.
+* **Bezugstag des Verzichts (`verzichtBezugstag35_beispiel`, `klage36_sichten`):** Verzicht bis Montag, 30. 11. 2026, Bewilligung am 20. 11., Entscheidung über die Klage am 15. 12.: zur Bewilligung läuft die Frist noch, zur Entscheidung ist sie abgelaufen; die Impugnationsklage ist ohne Rekurs `offen`. Entscheidung am 30. 11.: `besteht`.
 * **Verzicht und Fälligkeit mit Feiertag (`verzichtWirkt35_feiertag`, `faelligkeitBestritten36_feiertag`):** Verzicht bis Dienstag, 8. 12. 2026: am 8. 12. wirksam, am 9. 12. `offen`, am 10. 12. nicht. Fällig laut Titel am 8. 12. 2026: Bewilligung am 7. 12. begründet die Einwendung, am 8. und 9. 12. `offen`, am 10. 12. nicht.
 * **Widerspruch (`widerspruch37_sichten`, `streitgenossen37_beispiele`, `gericht37_grenze`):** Vollzugsbeginn am 10. 11. 2026: Klage am 9. 11. beim Gericht der Bewilligung, am 11. 11. beim Exekutionsgericht, am 10. 11. bei beiden `offen` (außer sie sind dasselbe).
 * **Zuständigkeit mit der Jurisdiktionsnorm (`sachlich38_gegen_jn`, `gerichtsbarkeit38_beispiele`):** Streitwert 20 000 Euro: nach der Jurisdiktionsnorm der Gerichtshof, nach § 38 Abs 1 das Bezirksgericht. Eine wirksame Vereinbarung nach § 104 Abs 1 JN begründet die inländische Gerichtsbarkeit nicht, außer nach Abs 3 ist ausdrücklich anderes bestimmt; ebenso die Einlassung nach § 104 Abs 3 JN.
@@ -145,16 +148,18 @@ Das Modul `Einwendungen35` bildet §§ 35 bis 38 in Definitionen und Sätzen ab;
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis = `besteht`, ‚nur insofern‘, ‚bei sonstigem Ausschluss‘ und ‚nicht anzuwenden‘ = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘. Ob eine Tatsache den Anspruch aufhebt oder hemmt, ob ein Recht die Exekution unzulässig machen würde und ob Unions- oder Völkerrecht abweicht, sind Wertungen der Eingabe.
-* Der Verzicht nach § 36 Abs 1 Z 3 wird am Tag der Bewilligung gemessen. Tage als `KalenderTag`; die Reihenfolge innerhalb eines Tages ist nicht Eingabe.
+* Der Bezugstag des Verzichts nach § 36 Abs 1 Z 3 ist Lesart (Tag der Bewilligung oder der Entscheidung, beide gerechnet); dass die Entscheidung nicht vor der Bewilligung liegt, wird nicht geprüft. Tage als `KalenderTag`; die Reihenfolge innerhalb eines Tages ist nicht Eingabe.
 * Für § 38 Abs 1 gilt im Übrigen die Jurisdiktionsnorm (`JN.Zustaendigkeit.sachlichZustaendig`); die Gerichtsstandsvereinbarung und die Einlassung nach § 104 JN sind über `JN.Zustaendigkeit.Gerichtsstandslage` Eingabe.
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`: 120 Mutanten, 108 gültig, 88 getötet, 20 überlebt, 12 ungültig. Danach getötet mit neuen Teilsätzen: die 16 Überlebenden in `gerichtlich35` (eine andere Einteilung eines Titels, die in keinem Beispiel vorkam; `gerichtlich35_einteilung` nennt jetzt jeden Konstruktor von `Exekutionstitel1.Akt1`) und die verneinte Belehrung in `gerichtsbarkeit38` (`gerichtsbarkeit38_beispiele`, Einlassung nach Belehrung ohne Vertretung). Nachprüfung als Handmutanten (Kopien unter `~/scratch/eo/tmp-Einwendungen35/`): getötet.
+Nachlauf nach dem Review (voller Lauf, `tools/mutiere.py` mit `-j 2`): 131 Mutanten, 116 gültig, 113 getötet, 3 überlebt, 15 ungültig. Die drei Überlebenden sind gleichwertig (siehe unten); die geänderten Definitionen `gerichtlich35`, `behoerdentitel35`, `stelle35`, `genannt36`, `klage36`, `klageBeide36` und die neue `verzichtBeide35` haben keinen weiteren Überlebenden.
 
-Gleichwertig und deshalb überlebend (3): `einwendung35` und `anhaengig35` mit vertauschten Gliedern des Kleene-‚und‘ (kommutativ), `klageBeide36` mit vertauschten Sichten (`Zustaendigkeit5b.beide5b` ist symmetrisch).
+Erster Lauf (vor dem Review): `tools/mutiere.py` mit `-j 1`: 120 Mutanten, 108 gültig, 88 getötet, 20 überlebt, 12 ungültig. Danach getötet mit neuen Teilsätzen: die 16 Überlebenden in `gerichtlich35` (eine andere Einteilung eines Titels, die in keinem Beispiel vorkam; `gerichtlich35_einteilung` nennt jetzt jeden Konstruktor von `Exekutionstitel1.Akt1`) und die verneinte Belehrung in `gerichtsbarkeit38` (`gerichtsbarkeit38_beispiele`, Einlassung nach Belehrung ohne Vertretung). Nachprüfung als Handmutanten (Kopien unter `~/scratch/eo/tmp-Einwendungen35/`): getötet.
 
-Handmutanten für `faelligkeitBestritten36`, das keinen gültigen Werkzeug-Mutanten hat: ohne die Verneinung von `Bewilligung7.eingetreten7` und mit festem `offen`; beide getötet (`faelligkeitBestritten36_feiertag`).
+Gleichwertig und deshalb überlebend im Nachlauf (3): `einwendung35` und `anhaengig35` mit vertauschten Gliedern des Kleene-‚und‘ (kommutativ), `genannt36` mit vertauschtem Tag der Bewilligung und der Entscheidung (`verzichtBeide35` ist in den beiden Tagen symmetrisch: Vertauschen tauscht nur die beiden Lesarten, und gleich oder `offen` hängt nicht von der Reihenfolge ab). Im ersten Lauf überlebte statt `genannt36` noch `klageBeide36` mit vertauschten Sichten (`Zustaendigkeit5b.beide5b` ist symmetrisch).
+
+Handmutanten für `verzichtLesart35`, das keinen gültigen Werkzeug-Mutanten hat: vertauschte Tage der beiden Lesarten und der Tag der Bewilligung für beide Lesarten; beide getötet (`verzichtBezugstag35_beispiel`, Kopien unter `~/scratch/eo/tmp-Einwendungen35/`). Handmutanten für `faelligkeitBestritten36`, das ebenfalls keinen gültigen Werkzeug-Mutanten hat: ohne die Verneinung von `Bewilligung7.eingetreten7` und mit festem `offen`; beide getötet (`faelligkeitBestritten36_feiertag`).
 
 ## Nicht modelliert
 
@@ -191,7 +196,7 @@ def nachTag35 (stichtag tag : KalenderTag) : Wertung :=
   else if tag.val.toTag < stichtag.val.toTag then .nein
   else .offen
 
-/-- **§ 35 Abs 1 Satz 2 (Verweis auf `Exekutionstitel1.Akt1`):** Besteht der Exekutionstitel in einer gerichtlichen Entscheidung? Urteile und Beschlüsse der Zivilgerichte, Zahlungsauftrag, Unterlassungsauftrag, Zahlungsbefehl, Übergabeauftrag, Beschlüsse außer Streitsachen und im Insolvenz- und Restrukturierungsverfahren, Erkenntnisse der Strafgerichte und Geldstrafen der Gerichte: `ja`. Vergleiche, Notariatsakt, Eintragung in das Anmeldungsverzeichnis und die Akte der Verwaltungsbehörden und Versicherungsträger: `nein`. Die gerichtliche Aufkündigung (eine Erklärung des Bestandgebers durch das Gericht) und der Spruch eines Schiedsgerichts: `offen` (Wortlautfrage).
+/-- **§ 35 Abs 1 Satz 2 (Verweis auf `Exekutionstitel1.Akt1`):** Besteht der Exekutionstitel in einer gerichtlichen Entscheidung? Urteile und Beschlüsse der Zivilgerichte, Zahlungsauftrag, Unterlassungsauftrag, Zahlungsbefehl, Übergabeauftrag, Beschlüsse außer Streitsachen und im Insolvenz- und Restrukturierungsverfahren, Erkenntnisse der Strafgerichte und Geldstrafen der Gerichte: `ja`. Vergleiche, Notariatsakt, Eintragung in das Anmeldungsverzeichnis, die Entscheidung einer Verwaltungsbehörde über einen privatrechtlichen Anspruch (§ 1 Z 10), der Bescheid eines Versicherungsträgers, Zahlungsauftrag und Rückstandsausweis über Abgaben (Z 13): `nein`. `offen` (Wortlautfrage): die gerichtliche Aufkündigung (eine Erklärung des Bestandgebers durch das Gericht), der Spruch eines Schiedsgerichts, die Titel nach § 1 Z 12 (`Akt1.verwaltungsakt`: auch Erkenntnisse und Beschlüsse der Verwaltungsgerichte, des VwGH und des VfGH) und Z 14 (`Akt1.verwaltungsstrafe`: auch Entscheidungen eines Gerichts über Geldstrafe, Geldbuße oder Kostenersatz); der Konstruktor unterscheidet nicht, ob eine Verwaltungsbehörde oder ein Gericht entschieden hat, und ob die Entscheidung eines Verwaltungsgerichts eine ‚gerichtliche Entscheidung‘ im Sinn des Satzes 2 ist, sagt der Text nicht.
     * @key p35/abs1/satz2 -/
 def gerichtlich35 : Akt1 → Wertung
   | .urteil _ _ => .ja
@@ -208,10 +213,10 @@ def gerichtlich35 : Akt1 → Wertung
   | .geldstrafeDesGerichts _ => .ja
   | .verwaltungsentscheidungPrivatrecht _ _ => .nein
   | .bescheidDesVersicherungstraegers => .nein
-  | .verwaltungsakt _ _ => .nein
+  | .verwaltungsakt _ _ => .offen
   | .zahlungsauftragAbgaben _ => .nein
   | .rueckstandsausweis _ _ => .nein
-  | .verwaltungsstrafe _ _ => .nein
+  | .verwaltungsstrafe _ _ => .offen
   | .vergleichVorOrgan _ => .nein
   | .schiedsspruch _ => .offen
   | .schiedsvergleich => .nein
@@ -269,17 +274,17 @@ inductive Stelle35 where
   | behoerde
   deriving DecidableEq, Repr
 
-/-- **§ 35 Abs 2 Satz 5 (Verweis auf § 1 Z 10 und 12 bis 14):** Stützt sich der Anspruch auf einen der dort angeführten Titel? Gerechnet über die Konstruktoren von `Exekutionstitel1.Akt1`: Entscheidung einer Verwaltungsbehörde über einen privatrechtlichen Anspruch (Z 10), Bescheid oder Erkenntnis (Z 12), Zahlungsauftrag und Rückstandsausweis (Z 13), Geldstrafe, Geldbuße oder Kostenersatz (Z 14).
+/-- **§ 35 Abs 2 Satz 5 (Verweis auf § 1 Z 10 und 12 bis 14):** Stützt sich der Anspruch auf einen der dort angeführten Titel, der von einer ‚Behörde‘ ausgegangen ist, bei der die Einwendungen anzubringen sind? Gerechnet über die Konstruktoren von `Exekutionstitel1.Akt1`: Entscheidung einer Verwaltungsbehörde über einen privatrechtlichen Anspruch (Z 10), Zahlungsauftrag und Rückstandsausweis (Z 13): `ja`. Bescheid, Erkenntnis oder Beschluss (Z 12, `Akt1.verwaltungsakt`) und Geldstrafe, Geldbuße oder Kostenersatz (Z 14, `Akt1.verwaltungsstrafe`): `offen`, denn diese Konstruktoren umfassen auch Entscheidungen der Verwaltungsgerichte, des VwGH und des VfGH bzw. eines Gerichts, und ob ein Gericht die ‚Behörde, von welcher der Exekutionstitel ausgegangen ist‘ sein kann, sagt der Text nicht. Alle anderen Titel: `nein`.
     * @key p35/abs2/satz5 -/
-def behoerdentitel35 : Akt1 → Bool
-  | .verwaltungsentscheidungPrivatrecht _ _ => true
-  | .verwaltungsakt _ _ => true
-  | .zahlungsauftragAbgaben _ => true
-  | .rueckstandsausweis _ _ => true
-  | .verwaltungsstrafe _ _ => true
-  | _ => false
+def behoerdentitel35 : Akt1 → Wertung
+  | .verwaltungsentscheidungPrivatrecht _ _ => .ja
+  | .verwaltungsakt _ _ => .offen
+  | .zahlungsauftragAbgaben _ => .ja
+  | .rueckstandsausweis _ _ => .ja
+  | .verwaltungsstrafe _ _ => .offen
+  | _ => .nein
 
-/-- **§ 35 Abs 2:** Sind die Einwendungen bei der Stelle `bei` geltend zu machen? Behördentitel (Satz 5, `behoerdentitel35`): bei der Behörde, von der der Titel ausgegangen ist. Arbeitsrechtssache nach § 50 ASGG (Satz 2): beim Prozessgericht erster Instanz. Unterhaltssache (Satz 3): beim für diese Sache zuständigen Gericht; ist kein österreichisches Gericht zuständig (Satz 4), beim Bewilligungsgericht, wenn sich aus Unions- oder Völkerrecht nichts Abweichendes ergibt (`abweichend`: Wertung; `ja`: das Unions- oder Völkerrecht entscheidet, ‚nicht geregelt‘). Sonst (Satz 1) beim Bewilligungsgericht im Wege der Klage, unbeschadet eines Rekurses gegen die Bewilligung (der Rekurs ist hier nicht modelliert). Ein Behördentitel in einer Arbeitsrechts- oder Unterhaltssache: welcher Satz vorgeht, sagt der Text nicht (`offen` für beide Stellen). Für jede nicht genannte Stelle ‚nicht geregelt‘.
+/-- **§ 35 Abs 2:** Sind die Einwendungen bei der Stelle `bei` geltend zu machen? Behördentitel (Satz 5, `behoerdentitel35`): bei der Behörde, von der der Titel ausgegangen ist. Arbeitsrechtssache nach § 50 ASGG (Satz 2): beim Prozessgericht erster Instanz. Unterhaltssache (Satz 3): beim für diese Sache zuständigen Gericht; ist kein österreichisches Gericht zuständig (Satz 4), beim Bewilligungsgericht, wenn sich aus Unions- oder Völkerrecht nichts Abweichendes ergibt (`abweichend`: Wertung; `ja`: das Unions- oder Völkerrecht entscheidet, ‚nicht geregelt‘). Sonst (Satz 1) beim Bewilligungsgericht im Wege der Klage, unbeschadet eines Rekurses gegen die Bewilligung (der Rekurs ist hier nicht modelliert). Ein Behördentitel in einer Arbeitsrechts- oder Unterhaltssache: welcher Satz vorgeht, sagt der Text nicht (`offen` für beide Stellen). Ist offen, ob ein Behördentitel vorliegt (`behoerdentitel35`), gilt das Ergebnis beider Rechnungen, wenn es gleich ist, sonst `offen`. Für jede nicht genannte Stelle ‚nicht geregelt‘.
     * @key p35/abs2/satz1
     * @key p35/abs2/satz2
     * @key p35/abs2/satz3
@@ -297,10 +302,13 @@ def stelle35 (a : Akt1) (sache : Sache35) (abweichend : Wertung) (bei : Stelle35
           | .offen => .offen)
       else .nichtGeregelt
     | .andere => if b = .bewilligungsgericht then .besteht else .nichtGeregelt
-  if behoerdentitel35 a then
+  let alsBehoerde : Ausgang :=
     if sache = .andere then (if bei = .behoerde then .besteht else .nichtGeregelt)
     else if bei = .behoerde ∨ nachSache bei ≠ .nichtGeregelt then .offen else .nichtGeregelt
-  else nachSache bei
+  match behoerdentitel35 a with
+  | .ja => alsBehoerde
+  | .nein => nachSache bei
+  | .offen => if alsBehoerde = nachSache bei then alsBehoerde else .offen
 
 /-- **§ 36 Abs 2 Satz 1 bis 3:** Ist die Klage bei der Stelle `bei` anzubringen? Beim Bewilligungsgericht (Satz 1), in einer Arbeitsrechtssache nach § 50 ASGG beim Prozessgericht (Satz 2), in einer Unterhaltssache beim für diese Sache zuständigen Gericht (Satz 3). Anders als § 35 Abs 2 nennt § 36 weder die Behörde noch das Bewilligungsgericht für eine Unterhaltssache ohne zuständiges österreichisches Gericht: dann ‚nicht geregelt‘.
     * @key p36/abs2/satz1
@@ -367,6 +375,28 @@ def verzichtWirkt35 (k : Fristkalender) (ende : Option KalenderTag) (tag : Kalen
   | none => .ja
   | some e => (Bewilligung7.rahmen7 .keine .abgb903 k e.val.toTag).rechtzeitig tag.val.toTag
 
+/-- An welchem Tag die Frist eines Verzichts ‚einstweilen noch nicht abgelaufen‘ sein muss (§ 36 Abs 1 Z 3, § 39 Abs 1 Z 6, § 40 Abs 1 Satz 1; Lesart, keine Voreinstellung): Der Text nennt den Bezugstag nicht. -/
+inductive Bezugstag35 where
+  /-- Am Tag der Bewilligung der Exekution. -/
+  | bewilligung
+  /-- Am Tag der Entscheidung über die Klage oder den Antrag. -/
+  | entscheidung
+  deriving DecidableEq, Repr
+
+/-- **§ 36 Abs 1 Z 3, § 39 Abs 1 Z 6, § 40 Abs 1 Satz 1 (je Lesart):** Läuft die Frist des Verzichts (`verzichtWirkt35`, Ende `ende`) am Bezugstag nach `Bezugstag35` noch: am Tag `bewilligung` der Bewilligung oder am Tag `entscheidung` der Entscheidung über die Klage oder den Antrag?
+    * @key p36/abs1/z3 -/
+def verzichtLesart35 (l : Bezugstag35) (k : Fristkalender) (ende : Option KalenderTag) (bewilligung entscheidung : KalenderTag) : Wertung :=
+  verzichtWirkt35 k ende (match l with
+    | .bewilligung => bewilligung
+    | .entscheidung => entscheidung)
+
+/-- **§ 36 Abs 1 Z 3, § 39 Abs 1 Z 6, § 40 Abs 1 Satz 1 (beide Lesarten des Bezugstags):** Gehen beide Lesarten von `verzichtLesart35` gleich aus, dieses Ergebnis; sonst `offen`. Die Reihenfolge der Tage (die Entscheidung liegt nicht vor der Bewilligung) prüft die Funktion nicht; die Lesarten rechnen jede für sich mit ihrem Tag.
+    * @key p36/abs1/z3 -/
+def verzichtBeide35 (k : Fristkalender) (ende : Option KalenderTag) (bewilligung entscheidung : KalenderTag) : Wertung :=
+  let b := verzichtLesart35 .bewilligung k ende bewilligung entscheidung
+  let e := verzichtLesart35 .entscheidung k ende bewilligung entscheidung
+  if b = e then b else .offen
+
 /-- Was der Verpflichtete mit der Klage nach § 36 bestreitet oder behauptet. -/
 inductive Grund36 where
   /-- Z 1: den Eintritt der für die Fälligkeit oder Vollstreckbarkeit maßgebenden Tatsachen (§ 7 Abs 2). -/
@@ -383,25 +413,25 @@ inductive Grund36 where
   | anderer
   deriving DecidableEq
 
-/-- Liegt ein Grund des § 36 Abs 1 vor? Z 1 und 2: `ja`; Z 3: wenn der Verzicht am Tag der Bewilligung noch wirkt (`verzichtWirkt35`); sonst `nein`.
+/-- Liegt ein Grund des § 36 Abs 1 vor? Z 1 und 2: `ja`; Z 3: wenn der Verzicht am Bezugstag noch wirkt; ob das der Tag `bewilligung` der Bewilligung oder der Tag `entscheidung` der Entscheidung über die Klage ist, sagt der Text nicht (`verzichtBeide35`: beide Lesarten, `offen` wo sie abweichen); sonst `nein`.
     * @key p36/abs1/satz1
     * @key p36/abs1/z1
     * @key p36/abs1/z2
     * @key p36/abs1/z3 -/
-def genannt36 (k : Fristkalender) (bewilligung : KalenderTag) : Grund36 → Wertung
+def genannt36 (k : Fristkalender) (bewilligung entscheidung : KalenderTag) : Grund36 → Wertung
   | .faelligkeit7Abs2 => .ja
   | .rechtsnachfolge9 => .ja
   | .wertsicherung => .ja
-  | .verzicht e => verzichtWirkt35 k e bewilligung
+  | .verzicht e => verzichtBeide35 k e bewilligung entscheidung
   | .deckung7Abs1 => .nein
   | .anderer => .nein
 
-/-- **§ 36 Abs 1 (je Sicht):** Hat der Verpflichtete die Einwendung im Wege der Klage geltend zu machen? Für die Gründe der Z 1 bis 3 (`genannt36`), ‚falls sie nicht mittels Rekurs gegen die Exekutionsbewilligung angebracht werden können‘ (`rekursMoeglich`): ohne Rekurs `besteht`; ist der Rekurs möglich, sagt der **Wortlaut** nichts (‚nicht geregelt‘). Nach der **Rechtsprechung** kann die Bewilligung bei Fehlen der Voraussetzungen des § 7 Abs 2 und § 9 auch dann mit Klage bekämpft werden, wenn der Rekurs möglich wäre (OGH RS0000938: `besteht`), und die Klage ist auf die Einwendungen des Abs 1 beschränkt (OGH RS0000072, RS0000989): für andere Gründe, auch die Deckung durch den Titel (OGH RS0000327), `ausgeschlossen`; der Wortlaut sagt dazu nichts.
+/-- **§ 36 Abs 1 (je Sicht):** Hat der Verpflichtete die Einwendung im Wege der Klage geltend zu machen? Für die Gründe der Z 1 bis 3 (`genannt36`; den Verzicht der Z 3 am Tag `bewilligung` oder `entscheidung`, beide Lesarten nach `verzichtBeide35`), ‚falls sie nicht mittels Rekurs gegen die Exekutionsbewilligung angebracht werden können‘ (`rekursMoeglich`): ohne Rekurs `besteht`; ist der Rekurs möglich, sagt der **Wortlaut** nichts (‚nicht geregelt‘). Nach der **Rechtsprechung** kann die Bewilligung bei Fehlen der Voraussetzungen des § 7 Abs 2 und § 9 auch dann mit Klage bekämpft werden, wenn der Rekurs möglich wäre (OGH RS0000938: `besteht`), und die Klage ist auf die Einwendungen des Abs 1 beschränkt (OGH RS0000072, RS0000989): für andere Gründe, auch die Deckung durch den Titel (OGH RS0000327), `ausgeschlossen`; der Wortlaut sagt dazu nichts.
     * @key p36/abs1/satz1
     * @key p36/abs1/z1
     * @key p36/abs1/z2
     * @key p36/abs1/z3 -/
-def klage36 (s : Sicht5b) (k : Fristkalender) (bewilligung : KalenderTag) (g : Grund36) (rekursMoeglich : Bool) : Ausgang :=
+def klage36 (s : Sicht5b) (k : Fristkalender) (bewilligung entscheidung : KalenderTag) (g : Grund36) (rekursMoeglich : Bool) : Ausgang :=
   let ausserhalb : Ausgang := match s with
     | .wortlaut => .nichtGeregelt
     | .rechtsprechung => .ausgeschlossen
@@ -411,15 +441,16 @@ def klage36 (s : Sicht5b) (k : Fristkalender) (bewilligung : KalenderTag) (g : G
       | .rechtsprechung, .faelligkeit7Abs2 => .besteht
       | .rechtsprechung, .rechtsnachfolge9 => .besteht
       | _, _ => .nichtGeregelt
-  match genannt36 k bewilligung g with
+  match genannt36 k bewilligung entscheidung g with
   | .ja => innerhalb
   | .nein => ausserhalb
   | .offen => if innerhalb = ausserhalb then innerhalb else .offen
 
 /-- **§ 36 Abs 1 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
     * @key p36/abs1/satz1 -/
-def klageBeide36 (k : Fristkalender) (bewilligung : KalenderTag) (g : Grund36) (rekursMoeglich : Bool) : Ausgang :=
-  beide5b (klage36 .wortlaut k bewilligung g rekursMoeglich) (klage36 .rechtsprechung k bewilligung g rekursMoeglich)
+def klageBeide36 (k : Fristkalender) (bewilligung entscheidung : KalenderTag) (g : Grund36) (rekursMoeglich : Bool) : Ausgang :=
+  beide5b (klage36 .wortlaut k bewilligung entscheidung g rekursMoeglich)
+    (klage36 .rechtsprechung k bewilligung entscheidung g rekursMoeglich)
 
 /-- **§ 36 Abs 1 Z 1 mit § 7 Abs 2 (`Bewilligung7.eingetreten7`):** Ist die Einwendung, die für die Fälligkeit oder Vollstreckbarkeit maßgebenden Tatsachen seien nicht eingetreten, für den Tag der Bewilligung begründet? Genau dann, wenn sie nach § 7 Abs 2 Satz 1 an diesem Tag nicht eingetreten waren (Verneinung von `Bewilligung7.eingetreten7`); `none` wie dort.
     * @key p36/abs1/z1 -/
@@ -509,14 +540,15 @@ theorem nachTag35_grenze :
     nachTag35 (kt 2026 12 8) (kt 2026 12 7) = .nein ∧ nachTag35 (kt 2026 12 8) (kt 2026 12 8) = .offen ∧
     nachTag35 (kt 2026 12 8) (kt 2026 12 9) = .ja := by decide
 
-/-- **§ 35 Abs 1 Satz 2, Einteilung der Titel:** Urteil und Zahlungsbefehl sind gerichtliche Entscheidungen, Vergleich vor Gericht, Notariatsakt und Rückstandsausweis nicht; Aufkündigung und Schiedsspruch sind offen. -/
+/-- **§ 35 Abs 1 Satz 2, Einteilung der Titel:** Urteil und Zahlungsbefehl sind gerichtliche Entscheidungen, Vergleich vor Gericht, Notariatsakt und Rückstandsausweis nicht; Aufkündigung, Schiedsspruch, Bescheid oder Erkenntnis nach § 1 Z 12 und Geldstrafe nach § 1 Z 14 sind offen. -/
 theorem gerichtlich35_beispiele :
     gerichtlich35 (.urteil .ja .nein) = .ja ∧ gerichtlich35 (.zahlungsbefehl .ja) = .ja ∧
     gerichtlich35 (.vergleichVorGericht .ja false) = .nein ∧ gerichtlich35 (.notariatsakt .ja) = .nein ∧
     gerichtlich35 (.rueckstandsausweis .ja .ja) = .nein ∧
-    gerichtlich35 (.aufkuendigung .ja .ja) = .offen ∧ gerichtlich35 (.schiedsspruch .ja) = .offen := by decide
+    gerichtlich35 (.aufkuendigung .ja .ja) = .offen ∧ gerichtlich35 (.schiedsspruch .ja) = .offen ∧
+    gerichtlich35 (.verwaltungsakt .ja .ja) = .offen ∧ gerichtlich35 (.verwaltungsstrafe .ja .ja) = .offen := by decide
 
-/-- **§ 35 Abs 1 Satz 2, alle Titel des § 1:** Gerichtliche Entscheidungen sind Urteile, Zahlungs-, Unterlassungs- und Übergabeaufträge, Zahlungsbefehle, Beschlüsse außer Streitsachen, im Insolvenz- und Restrukturierungsverfahren, Erkenntnisse der Strafgerichte und Geldstrafen der Gerichte; keine sind Vergleiche, Anmeldungsverzeichnis, Akte der Verwaltungsbehörden und Versicherungsträger, Schiedsvergleich und Notariatsakt; offen sind Aufkündigung und Schiedsspruch (für alle Eingaben der Konstruktoren). -/
+/-- **§ 35 Abs 1 Satz 2, alle Titel des § 1:** Gerichtliche Entscheidungen sind Urteile, Zahlungs-, Unterlassungs- und Übergabeaufträge, Zahlungsbefehle, Beschlüsse außer Streitsachen, im Insolvenz- und Restrukturierungsverfahren, Erkenntnisse der Strafgerichte und Geldstrafen der Gerichte; keine sind Vergleiche, Anmeldungsverzeichnis, Entscheidungen der Verwaltungsbehörden über privatrechtliche Ansprüche (§ 1 Z 10), Bescheide der Versicherungsträger, Zahlungsaufträge und Rückstandsausweise über Abgaben (§ 1 Z 13), Schiedsvergleich und Notariatsakt; offen sind Aufkündigung, Schiedsspruch, Bescheide und Erkenntnisse nach § 1 Z 12 (auch der Verwaltungsgerichte, des VwGH und des VfGH) und Geldstrafen nach § 1 Z 14 (auch eines Gerichts) (für alle Eingaben der Konstruktoren). -/
 theorem gerichtlich35_einteilung :
     (∀ x y, gerichtlich35 (.urteil x y) = .ja) ∧ (∀ x, gerichtlich35 (.zahlungsauftragWechsel x) = .ja) ∧
     (∀ x y, gerichtlich35 (.unterlassungsauftrag x y) = .ja) ∧ (∀ x, gerichtlich35 (.zahlungsbefehl x) = .ja) ∧
@@ -526,8 +558,8 @@ theorem gerichtlich35_einteilung :
     (∀ x, gerichtlich35 (.strafgerichtserkenntnis x) = .ja) ∧ (∀ x, gerichtlich35 (.geldstrafeDesGerichts x) = .ja) ∧
     (∀ x y, gerichtlich35 (.verwaltungsentscheidungPrivatrecht x y) = .nein) ∧
     gerichtlich35 .bescheidDesVersicherungstraegers = .nein ∧
-    (∀ x y, gerichtlich35 (.verwaltungsakt x y) = .nein) ∧ (∀ x, gerichtlich35 (.zahlungsauftragAbgaben x) = .nein) ∧
-    (∀ x y, gerichtlich35 (.rueckstandsausweis x y) = .nein) ∧ (∀ x y, gerichtlich35 (.verwaltungsstrafe x y) = .nein) ∧
+    (∀ x y, gerichtlich35 (.verwaltungsakt x y) = .offen) ∧ (∀ x, gerichtlich35 (.zahlungsauftragAbgaben x) = .nein) ∧
+    (∀ x y, gerichtlich35 (.rueckstandsausweis x y) = .nein) ∧ (∀ x y, gerichtlich35 (.verwaltungsstrafe x y) = .offen) ∧
     (∀ x, gerichtlich35 (.vergleichVorOrgan x) = .nein) ∧ (∀ x, gerichtlich35 (.schiedsspruch x) = .offen) ∧
     gerichtlich35 .schiedsvergleich = .nein ∧ (∀ x, gerichtlich35 (.notariatsakt x) = .nein) ∧
     (∀ x, gerichtlich35 (.restrukturierungsbeschluss x) = .ja) := by
@@ -556,7 +588,7 @@ theorem anhaengig35_sichten :
     anhaengig35 .rechtsprechung (some (kt 2026 11 9)) (kt 2026 11 10) .offen = .offen ∧
     anhaengig35 .wortlaut none (kt 2026 11 10) .ja = .nichtGeregelt := by decide
 
-/-- **§ 35 Abs 2:** Je Sache die Stelle: Urteil in einer anderen Sache beim Bewilligungsgericht, in einer Arbeitsrechtssache beim Prozessgericht, in einer Unterhaltssache beim Unterhaltsgericht; ohne zuständiges österreichisches Gericht beim Bewilligungsgericht, außer das Unions- oder Völkerrecht weicht ab (‚nicht geregelt‘) oder das ist offen. Rückstandsausweis: bei der Behörde; Behördentitel in einer Unterhaltssache: `offen`. -/
+/-- **§ 35 Abs 2:** Je Sache die Stelle: Urteil in einer anderen Sache beim Bewilligungsgericht, in einer Arbeitsrechtssache beim Prozessgericht, in einer Unterhaltssache beim Unterhaltsgericht; ohne zuständiges österreichisches Gericht beim Bewilligungsgericht, außer das Unions- oder Völkerrecht weicht ab (‚nicht geregelt‘) oder das ist offen. Rückstandsausweis: bei der Behörde; Behördentitel in einer Unterhaltssache: `offen`. Bescheid oder Erkenntnis nach § 1 Z 12 und Geldstrafe nach § 1 Z 14 in einer anderen Sache (offen, ob von einer Behörde ausgegangen): bei der Behörde und beim Bewilligungsgericht `offen`, beim Prozessgericht ‚nicht geregelt‘. -/
 theorem stelle35_beispiele :
     stelle35 (.urteil .ja .nein) .andere .nein .bewilligungsgericht = .besteht ∧
     stelle35 (.urteil .ja .nein) .andere .nein .prozessgericht = .nichtGeregelt ∧
@@ -571,19 +603,28 @@ theorem stelle35_beispiele :
     stelle35 (.rueckstandsausweis .ja .ja) .andere .nein .bewilligungsgericht = .nichtGeregelt ∧
     stelle35 (.verwaltungsakt .ja .ja) (.unterhalt true) .nein .behoerde = .offen ∧
     stelle35 (.verwaltungsakt .ja .ja) (.unterhalt true) .nein .unterhaltsgericht = .offen ∧
-    stelle35 (.verwaltungsakt .ja .ja) (.unterhalt true) .nein .bewilligungsgericht = .nichtGeregelt := by decide
+    stelle35 (.verwaltungsakt .ja .ja) (.unterhalt true) .nein .bewilligungsgericht = .nichtGeregelt ∧
+    stelle35 (.verwaltungsentscheidungPrivatrecht .ja .ja) (.unterhalt true) .nein .behoerde = .offen ∧
+    stelle35 (.verwaltungsentscheidungPrivatrecht .ja .ja) (.unterhalt true) .nein .bewilligungsgericht = .nichtGeregelt ∧
+    stelle35 (.verwaltungsakt .ja .ja) .andere .nein .behoerde = .offen ∧
+    stelle35 (.verwaltungsakt .ja .ja) .andere .nein .bewilligungsgericht = .offen ∧
+    stelle35 (.verwaltungsakt .ja .ja) .andere .nein .prozessgericht = .nichtGeregelt ∧
+    stelle35 (.verwaltungsstrafe .ja .ja) .andere .nein .behoerde = .offen ∧
+    stelle35 (.verwaltungsstrafe .ja .ja) .andere .nein .unterhaltsgericht = .nichtGeregelt := by decide
 
-/-- **§ 35 Abs 2 Satz 5, Einteilung:** Die Titel der § 1 Z 10, 12, 13 und 14 sind Behördentitel, der Bescheid eines Versicherungsträgers (Z 11) und der gerichtliche Vergleich nicht. -/
-theorem behoerdentitel35_beispiele :
-    behoerdentitel35 (.verwaltungsentscheidungPrivatrecht .ja .ja) = true ∧ behoerdentitel35 (.verwaltungsakt .ja .ja) = true ∧
-    behoerdentitel35 (.zahlungsauftragAbgaben .ja) = true ∧ behoerdentitel35 (.rueckstandsausweis .ja .ja) = true ∧
-    behoerdentitel35 (.verwaltungsstrafe .ja .ja) = true ∧
-    behoerdentitel35 .bescheidDesVersicherungstraegers = false ∧
-    behoerdentitel35 (.vergleichVorGericht .ja false) = false := by decide
+/-- **§ 35 Abs 2 Satz 5, Einteilung (für alle Eingaben der Konstruktoren):** Die Titel der § 1 Z 10 und 13 sind Behördentitel; bei denen der Z 12 und 14 ist offen, ob sie von einer Behörde ausgegangen sind (sie umfassen auch Entscheidungen der Verwaltungsgerichte, des VwGH, des VfGH und eines Gerichts); der Bescheid eines Versicherungsträgers (Z 11), das Urteil und der gerichtliche Vergleich nicht. -/
+theorem behoerdentitel35_einteilung :
+    (∀ x y, behoerdentitel35 (.verwaltungsentscheidungPrivatrecht x y) = .ja) ∧
+    (∀ x y, behoerdentitel35 (.verwaltungsakt x y) = .offen) ∧
+    (∀ x, behoerdentitel35 (.zahlungsauftragAbgaben x) = .ja) ∧ (∀ x y, behoerdentitel35 (.rueckstandsausweis x y) = .ja) ∧
+    (∀ x y, behoerdentitel35 (.verwaltungsstrafe x y) = .offen) ∧
+    behoerdentitel35 .bescheidDesVersicherungstraegers = .nein ∧
+    (∀ x y, behoerdentitel35 (.urteil x y) = .nein) ∧ (∀ x y, behoerdentitel35 (.vergleichVorGericht x y) = .nein) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> rfl
 
 /-- **Abgleich § 35 Abs 2 mit § 36 Abs 2 (für alle Titel, Wertungen und Stellen):** Für einen Titel, der kein Behördentitel ist, rechnen beide gleich, außer in einer Unterhaltssache ohne zuständiges österreichisches Gericht (dort nennt nur § 35 Abs 2 Satz 4 das Bewilligungsgericht). -/
 theorem stelle36_wie_35 (a : Akt1) (sache : Sache35) (w : Wertung) (bei : Stelle35)
-    (ha : behoerdentitel35 a = false) (hs : sache ≠ .unterhalt false) :
+    (ha : behoerdentitel35 a = .nein) (hs : sache ≠ .unterhalt false) :
     stelle35 a sache w bei = stelle36 sache bei := by
   cases sache with
   | arbeitsrecht50ASGG => simp [stelle35, stelle36, ha]
@@ -639,24 +680,37 @@ theorem verzichtWirkt35_feiertag :
     verzichtWirkt35 kalender2026 (some (kt 2026 12 7)) (kt 2026 12 8) = .nein ∧
     verzichtWirkt35 kalender2026 none (kt 2026 12 10) = .ja := by decide
 
-/-- **§ 36 Abs 1 (je Sicht):** Fälligkeit bestritten, Rekurs möglich: Wortlaut ‚nicht geregelt‘, Rechtsprechung `besteht` (RS0000938), beide `offen`. Ohne Rekurs: beide `besteht`. Wertsicherung mit Rekurs: beide ‚nicht geregelt‘. Deckung durch den Titel: Wortlaut ‚nicht geregelt‘, Rechtsprechung `ausgeschlossen`. Verzicht bis 8. 12. 2026, Bewilligung am 9. 12.: im Rahmen `offen` je Sicht verschieden. -/
+/-- **§ 36 Abs 1 (je Sicht):** Fälligkeit bestritten, Rekurs möglich: Wortlaut ‚nicht geregelt‘, Rechtsprechung `besteht` (RS0000938), beide `offen`. Ohne Rekurs: beide `besteht`. Wertsicherung mit Rekurs: beide ‚nicht geregelt‘. Deckung durch den Titel: Wortlaut ‚nicht geregelt‘, Rechtsprechung `ausgeschlossen`. Verzicht bis 8. 12. 2026, Bewilligung und Entscheidung am selben Tag: am 8. 12. `besteht`, am 9. 12. im Rahmen `offen`, am 10. 12. je Sicht ‚nicht geregelt‘ bzw. `ausgeschlossen`. Bewilligung am 8. 12., Entscheidung am 10. 12.: die Lesarten des Bezugstags gehen auseinander, `offen`. -/
 theorem klage36_sichten :
-    klage36 .wortlaut kalender2026 (kt 2026 12 9) .faelligkeit7Abs2 true = .nichtGeregelt ∧
-    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) .faelligkeit7Abs2 true = .besteht ∧
-    klageBeide36 kalender2026 (kt 2026 12 9) .faelligkeit7Abs2 true = .offen ∧
-    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) .rechtsnachfolge9 true = .besteht ∧
-    klageBeide36 kalender2026 (kt 2026 12 9) .faelligkeit7Abs2 false = .besteht ∧
-    klageBeide36 kalender2026 (kt 2026 12 9) .wertsicherung true = .nichtGeregelt ∧
-    klageBeide36 kalender2026 (kt 2026 12 9) .wertsicherung false = .besteht ∧
-    klage36 .wortlaut kalender2026 (kt 2026 12 9) .deckung7Abs1 false = .nichtGeregelt ∧
-    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) .deckung7Abs1 false = .ausgeschlossen ∧
-    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) .anderer false = .ausgeschlossen ∧
-    klage36 .wortlaut kalender2026 (kt 2026 12 8) (.verzicht (some (kt 2026 12 8))) false = .besteht ∧
-    klage36 .wortlaut kalender2026 (kt 2026 12 9) (.verzicht (some (kt 2026 12 8))) false = .offen ∧
-    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) (.verzicht (some (kt 2026 12 8))) false = .offen ∧
-    klage36 .rechtsprechung kalender2026 (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) false = .ausgeschlossen ∧
-    klage36 .wortlaut kalender2026 (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) false = .nichtGeregelt ∧
-    klage36 .wortlaut kalender2026 (kt 2026 12 9) (.verzicht (some (kt 2026 12 8))) true = .nichtGeregelt := by decide
+    klage36 .wortlaut kalender2026 (kt 2026 12 9) (kt 2026 12 9) .faelligkeit7Abs2 true = .nichtGeregelt ∧
+    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) (kt 2026 12 9) .faelligkeit7Abs2 true = .besteht ∧
+    klageBeide36 kalender2026 (kt 2026 12 9) (kt 2026 12 9) .faelligkeit7Abs2 true = .offen ∧
+    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) (kt 2026 12 9) .rechtsnachfolge9 true = .besteht ∧
+    klageBeide36 kalender2026 (kt 2026 12 9) (kt 2026 12 9) .faelligkeit7Abs2 false = .besteht ∧
+    klageBeide36 kalender2026 (kt 2026 12 9) (kt 2026 12 9) .wertsicherung true = .nichtGeregelt ∧
+    klageBeide36 kalender2026 (kt 2026 12 9) (kt 2026 12 9) .wertsicherung false = .besteht ∧
+    klage36 .wortlaut kalender2026 (kt 2026 12 9) (kt 2026 12 9) .deckung7Abs1 false = .nichtGeregelt ∧
+    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) (kt 2026 12 9) .deckung7Abs1 false = .ausgeschlossen ∧
+    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) (kt 2026 12 9) .anderer false = .ausgeschlossen ∧
+    klage36 .wortlaut kalender2026 (kt 2026 12 8) (kt 2026 12 8) (.verzicht (some (kt 2026 12 8))) false = .besteht ∧
+    klage36 .wortlaut kalender2026 (kt 2026 12 9) (kt 2026 12 9) (.verzicht (some (kt 2026 12 8))) false = .offen ∧
+    klage36 .rechtsprechung kalender2026 (kt 2026 12 9) (kt 2026 12 9) (.verzicht (some (kt 2026 12 8))) false = .offen ∧
+    klage36 .rechtsprechung kalender2026 (kt 2026 12 10) (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) false = .ausgeschlossen ∧
+    klage36 .wortlaut kalender2026 (kt 2026 12 10) (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) false = .nichtGeregelt ∧
+    klage36 .wortlaut kalender2026 (kt 2026 12 9) (kt 2026 12 9) (.verzicht (some (kt 2026 12 8))) true = .nichtGeregelt ∧
+    klage36 .wortlaut kalender2026 (kt 2026 12 8) (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) false = .offen ∧
+    klage36 .rechtsprechung kalender2026 (kt 2026 12 8) (kt 2026 12 10) (.verzicht (some (kt 2026 12 8))) false = .offen := by decide
+
+/-- **Bezugstag der ‚einstweilen noch nicht abgelaufenen Frist‘ (§ 36 Abs 1 Z 3, je Lesart):** Verzicht bis Montag, 30. 11. 2026 (Werktag), Bewilligung am 20. 11., Entscheidung über die Klage am 15. 12.: am Tag der Bewilligung läuft die Frist noch (`ja`), am Tag der Entscheidung ist sie abgelaufen (`nein`); beide Lesarten zusammen `offen`, die Impugnationsklage ist daher ohne Rekurs `offen`. Entscheidung am 30. 11.: beide `ja`. Bewilligung und Entscheidung nach dem 30. 11.: beide `nein`. Verzicht überhaupt: beide `ja`. -/
+theorem verzichtBezugstag35_beispiel :
+    verzichtLesart35 .bewilligung kalender2026 (some (kt 2026 11 30)) (kt 2026 11 20) (kt 2026 12 15) = .ja ∧
+    verzichtLesart35 .entscheidung kalender2026 (some (kt 2026 11 30)) (kt 2026 11 20) (kt 2026 12 15) = .nein ∧
+    verzichtBeide35 kalender2026 (some (kt 2026 11 30)) (kt 2026 11 20) (kt 2026 12 15) = .offen ∧
+    klageBeide36 kalender2026 (kt 2026 11 20) (kt 2026 12 15) (.verzicht (some (kt 2026 11 30))) false = .offen ∧
+    verzichtBeide35 kalender2026 (some (kt 2026 11 30)) (kt 2026 11 20) (kt 2026 11 30) = .ja ∧
+    klageBeide36 kalender2026 (kt 2026 11 20) (kt 2026 11 30) (.verzicht (some (kt 2026 11 30))) false = .besteht ∧
+    verzichtBeide35 kalender2026 (some (kt 2026 11 30)) (kt 2026 12 1) (kt 2026 12 15) = .nein ∧
+    verzichtBeide35 kalender2026 none (kt 2026 11 20) (kt 2026 12 15) = .ja := by decide
 
 /-- **§ 36 Abs 1 Z 1 mit § 7 Abs 2 (Feiertag):** Fällig laut Titel am Dienstag, 8. 12. 2026 (Feiertag): Bewilligung am 7. 12.: Einwendung begründet (`ja`); am 8. und 9. 12. `offen` (Rahmen bis § 903 ABGB); am 10. 12. nicht begründet. -/
 theorem faelligkeitBestritten36_feiertag :

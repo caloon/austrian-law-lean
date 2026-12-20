@@ -54,7 +54,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 49a (1 Treffer, gelesen). V
 
 * **Beide Ziffern des Abs 5:** Satz 1 und die Ziffern sind mit ‚und‘ verbunden (‚nicht … fortgesetzt wird und‘ / ‚bei Eröffnung‘). Ob beide zusammen oder jede für sich das Erlöschen bewirken, sagt der Text nicht eindeutig; beide Lesarten (`Lesart49a`, `erloschen49a`). Die kumulative ist enger (`erloschen49a_kumulativ_staerker`).
 * **Zählweise und freie Tage (Abs 3 Z 4, Abs 5 Z 1):** Ob der Tag gleicher Zahl noch zur Frist gehört und ob ein Ende an einem freien Tag verschoben wird, sagt der Text nicht: `offen` zwischen den Enden (`Bewilligung7.rahmen7`, `z4_49a_feiertag`, `erloschen49a_feiertag`).
-* **Mehr als drei Jahre (Abs 4):** ‚nach mehr als drei Jahre nach Bekanntmachung‘: ohne Verschiebung, ab dem Tag nach dem Tag gleicher Zahl (`anwendbar49a`); ‚erst‘ ist notwendige Bedingung.
+* **Mehr als drei Jahre (Abs 4):** ‚nach mehr als drei Jahre nach Bekanntmachung‘: ohne Verschiebung, ab dem Tag nach dem Tag gleicher Zahl (`anwendbar49a`); ‚erst‘ ist notwendige Bedingung: davor ausgeschlossen, danach und ohne fortgesetztes Verfahren sagt Abs 4 nichts (‚nicht geregelt‘), Abs 1 und 2 gelten dann aus sich.
 * **Ruhen (Abs 2 Satz 2):** Ab wann die Verfahren ruhen (Beschluss, Rechtskraft oder Bekanntmachung), sagt der Text nicht; das Modell nimmt die Feststellung als Eingabe (`ruht49a`).
 * **Einvernehmung (Abs 2 Satz 1):** Vor der Einvernehmung der Parteien ist die Feststellung ‚nicht geregelt‘ (`feststellung49a`); die Folgen einer unterlassenen Einvernehmung sagt § 49a nicht.
 
@@ -63,7 +63,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 49a (1 Treffer, gelesen). V
 * **Abgleich mit `IO.Insolvenzgruende` (`zahlungsunfaehig49a_wie_66IO`):** Für alle Zahlungslagen und fälligen Beträge gilt ohne Unbeglichenes die Zahlungsunfähigkeit nach § 66 IO; mit 50,01 von 1 000 Euro unbeglichen ist die Partei nach dem Rechtssatz zahlungsunfähig, nach dem IO-Modell nicht (`zahlungsunfaehig49a_grenze`).
 * **Abweichung von § 18 Abs 3 (`fortsetzung49a_und_18`):** Ein nach § 18 Abs 2 ruhendes Verfahren ist nach sechs Monaten auf Antrag fortzusetzen (`Vollzug16.fortsetzung18`), ein nach § 49a ruhendes nur mit einem Grund des Abs 3.
 * **Unterschiedsbetrag (`bewilligung49a_grenze`):** Monatlicher Richtsatz 1 250 Euro, eine unterhaltsberechtigte und betreibende Person, Berechnungsgrundlage 2 000 Euro: bis 609,35 Euro (`EO.Unterhaltsexekution.unterschiedsbetrag`) trotz Feststellung nicht gesperrt, 609,36 Euro ausgeschlossen.
-* **Drei Jahre (`anwendbar49a_grenze`):** Bekanntmachung am 8. 12. 2023: Vollzug am 8. 12. 2026 nicht erfasst, am 9. 12. 2026 erfasst.
+* **Drei Jahre (`anwendbar49a_grenze`):** Bekanntmachung am 8. 12. 2023: Vollzug am 8. 12. 2026 ausgeschlossen, am 9. 12. 2026 schließt Abs 4 nicht mehr aus (Innehalten und Feststellung wieder Pflicht).
 * **Feiertag (`z4_49a_feiertag`, `erloschen49a_feiertag`):** Drei Monate ab 8. 9. 2026 und sechs Monate ab 8. 6. 2026 enden am Feiertag 8. 12. 2026; am 9. 12. `offen`, ab 10. 12. abgelaufen.
 * **Kumulativ enger (`erloschen49a_kumulativ_staerker`):** Für alle Eingaben: Erloschen nach der kumulativen Lesart heißt erloschen nach der Lesart, nach der jede Ziffer genügt.
 
@@ -77,6 +77,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 49a (1 Treffer, gelesen). V
 `tools/mutiere.py` mit `-j 1` (ohne die Muster `musterLage49a` und `musterUnterhalt49a`): 88 Mutanten, 65 gültig, 53 getötet, 12 überlebt, 23 ungültig. Sechs Überlebende sind nach Ergänzung der Sätze getötet, alle Grenzen am selben Tag oder Betrag (`zahlungsunfaehig49a_grenze`, `anwendbar49a_grenze`, `z4_49a_feiertag`, `erloschen49a_feiertag` für `vor49a`, `z2_49a` und `erloschenNach49a`); Nachlauf (`-j 1 --def zahlungsunfaehig49a --def anwendbar49a --def z4_49a --def vor49a --def z2_49a --def erloschenNach49a`): 40 Mutanten, 27 gültig, 25 getötet, 2 überlebt, 13 ungültig.
 
 Die übrigen 6 Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-‚oder‘ (`bewilligung49a`, `gruende49a`), von `verknuepft49a` (‚und‘ und ‚oder‘ sind kommutativ) und von `Zustaendigkeit5b.beide5b` (`erloschen49a`); ‚<‘ statt ‚≤‘ zwischen Entscheidungs- oder Fortsetzungstag und Tag (`z4_49a`, `z1_49a`; bei Gleichheit rechnen beide Zweige denselben Tag).
+
+Nachlauf nach dem Review (`-j 1 --def anwendbar49a --def innehalten49a --def feststellung49a`, Abs 4 nach den drei Jahren ‚nicht geregelt‘): 16 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 4 ungültig.
 
 ## Nicht modelliert
 
@@ -111,14 +113,14 @@ def zahlungsunfaehig49a (l : IO.Insolvenzgruende.Zahlungslage) (unbeglichen fael
 
 /-! ## Innehalten des Vollstreckungsorgans (§ 49a Abs 1 und 4) -/
 
-/-- **§ 49a Abs 4:** Sind Abs 1 und 2 auf einen Vollzug am Tag `vollzug` anzuwenden? In einem nach der Bekanntmachung (Tag `bekanntmachung`) fortgesetzten Verfahren ‚erst bei Vollzügen, die nach mehr als drei Jahre nach Bekanntmachung … stattfinden‘ (`Datum.plusJahre`, Tag gleicher Zahl noch nicht; keine Verschiebung, weil kein Fristende für eine Handlung): vorher `ausgeschlossen`, danach `besteht`. Kein fortgesetztes Verfahren (`none`): `besteht`. Vollzug vor der Bekanntmachung: `none`.
+/-- **§ 49a Abs 4:** Sind Abs 1 und 2 auf einen Vollzug am Tag `vollzug` anzuwenden? In einem nach der Bekanntmachung (Tag `bekanntmachung`) fortgesetzten Verfahren ‚erst bei Vollzügen, die nach mehr als drei Jahre nach Bekanntmachung … stattfinden‘ (`Datum.plusJahre`, Tag gleicher Zahl noch nicht; keine Verschiebung, weil kein Fristende für eine Handlung): vorher `ausgeschlossen`. ‚erst‘ ist nur eine notwendige Bedingung: danach und ohne fortgesetztes Verfahren (`bekanntmachung` = `none`) sagt Abs 4 nichts (‚nicht geregelt‘); die Anwendung folgt dann aus Abs 1 und 2 selbst (`innehalten49a`, `feststellung49a` lesen nur den Ausschluss). Vollzug vor der Bekanntmachung: `none`.
     * @key p49a/abs4 -/
 def anwendbar49a (bekanntmachung : Option KalenderTag) (vollzug : KalenderTag) : Option Ausgang :=
   match bekanntmachung with
-  | none => some .besteht
+  | none => some .nichtGeregelt
   | some b =>
     if vollzug.val.toTag < b.val.toTag then none
-    else if (Datum.plusJahre b.val 3).toTag < vollzug.val.toTag then some .besteht
+    else if (Datum.plusJahre b.val 3).toTag < vollzug.val.toTag then some .nichtGeregelt
     else some .ausgeschlossen
 
 /-- Wer den Vollzug zur Ermittlung von Vermögen durchführt (§ 49a Abs 1). -/
@@ -131,7 +133,7 @@ inductive Vollziehender49a where
   | gericht
   deriving DecidableEq, Repr
 
-/-- **§ 49a Abs 1 mit Abs 4:** Hat der Vollziehende nach diesem Vollzug mit den aufgetragenen Exekutionshandlungen innezuhalten? Bei einem zur Ermittlung von Vermögen stattfindenden Vollzug (Tatsache), wenn sich offenkundige Zahlungsunfähigkeit herausstellt (Wertung): Pflicht für das Vollstreckungsorgan (`Mitwirkung27a.alsOrgan27a`) und den Verwalter; das Gericht nennt Abs 1 nicht. ‚soweit nicht Vermögensobjekte zugunsten des betreibenden Gläubigers verpfändet worden sind oder gesetzliche Pfandrechte bestehen‘: für ein solches Objekt ‚nicht geregelt‘. Schließt Abs 4 die Anwendung aus (`anwendbar49a`), `ausgeschlossen`.
+/-- **§ 49a Abs 1 mit Abs 4:** Hat der Vollziehende nach diesem Vollzug mit den aufgetragenen Exekutionshandlungen innezuhalten? Bei einem zur Ermittlung von Vermögen stattfindenden Vollzug (Tatsache), wenn sich offenkundige Zahlungsunfähigkeit herausstellt (Wertung): Pflicht für das Vollstreckungsorgan (`Mitwirkung27a.alsOrgan27a`) und den Verwalter; das Gericht nennt Abs 1 nicht. ‚soweit nicht Vermögensobjekte zugunsten des betreibenden Gläubigers verpfändet worden sind oder gesetzliche Pfandrechte bestehen‘: für ein solches Objekt ‚nicht geregelt‘. Schließt Abs 4 die Anwendung aus (`anwendbar49a` gibt `ausgeschlossen`), `ausgeschlossen`; jeder andere Wert von `anwendbar` (nach Abs 4 ‚nicht geregelt‘) blockiert nicht.
     * @key p49a/abs1
     * @key p49a/abs4 -/
 def innehalten49a (v : Vollziehender49a) (ermittlungsvollzug : Bool) (offenkundigZahlungsunfaehig : Wertung)
@@ -147,7 +149,7 @@ def innehalten49a (v : Vollziehender49a) (ermittlungsvollzug : Bool) (offenkundi
 
 /-! ## Feststellung, Ruhen und Bewilligung (§ 49a Abs 2) -/
 
-/-- **§ 49a Abs 2 Satz 1 mit Abs 4:** Hat das Exekutionsgericht die offenkundige Zahlungsunfähigkeit mit Beschluss festzustellen? ‚nach Einvernehmung der Parteien‘: ist sie noch nicht erfolgt (Tatsache), ist die Feststellung noch nicht fällig (‚nicht geregelt‘); danach Pflicht bei offenkundiger Zahlungsunfähigkeit (Wertung). Schließt Abs 4 die Anwendung aus, `ausgeschlossen`.
+/-- **§ 49a Abs 2 Satz 1 mit Abs 4:** Hat das Exekutionsgericht die offenkundige Zahlungsunfähigkeit mit Beschluss festzustellen? ‚nach Einvernehmung der Parteien‘: ist sie noch nicht erfolgt (Tatsache), ist die Feststellung noch nicht fällig (‚nicht geregelt‘); danach Pflicht bei offenkundiger Zahlungsunfähigkeit (Wertung). Schließt Abs 4 die Anwendung aus (`anwendbar` = `ausgeschlossen`), `ausgeschlossen`; sonst blockiert `anwendbar` nicht.
     * @key p49a/abs2/satz1 -/
 def feststellung49a (offenkundigZahlungsunfaehig : Wertung) (parteienEinvernommen : Bool) (anwendbar : Ausgang) : Ausgang :=
   if anwendbar = .ausgeschlossen then .ausgeschlossen
@@ -317,30 +319,35 @@ theorem zahlungsunfaehig49a_wie_66IO (l : IO.Insolvenzgruende.Zahlungslage) (f :
   have h1 : f ≠ 0 := by omega
   simp [h1]
 
-/-- **Grenze (§ 49a Abs 4):** Bekanntmachung am 8. 12. 2023: Vollzug am 8. 12. 2026 (genau drei Jahre) noch nicht erfasst (`ausgeschlossen`), am 9. 12. 2026 erfasst; ohne fortgesetztes Verfahren erfasst; Vollzug vor der Bekanntmachung `none`. -/
+/-- **Grenze (§ 49a Abs 4):** Bekanntmachung am 8. 12. 2023: Vollzug am 8. 12. 2026 (genau drei Jahre) noch nicht erfasst (`ausgeschlossen`), am 9. 12. 2026 schließt Abs 4 nicht mehr aus (‚nicht geregelt‘, ‚erst‘ ist nur notwendige Bedingung); ohne fortgesetztes Verfahren ebenso ‚nicht geregelt‘; Vollzug vor der Bekanntmachung `none`. Mit den Aufrufern: am 8. 12. 2026 kein Innehalten und keine Feststellung (`ausgeschlossen`), am 9. 12. 2026 Pflicht nach Abs 1 und Abs 2 Satz 1. -/
 theorem anwendbar49a_grenze :
     anwendbar49a (some (kt 2023 12 8)) (kt 2026 12 8) = some .ausgeschlossen ∧
-    anwendbar49a (some (kt 2023 12 8)) (kt 2026 12 9) = some .besteht ∧
-    anwendbar49a none (kt 2026 12 8) = some .besteht ∧
+    anwendbar49a (some (kt 2023 12 8)) (kt 2026 12 9) = some .nichtGeregelt ∧
+    anwendbar49a none (kt 2026 12 8) = some .nichtGeregelt ∧
+    ((anwendbar49a (some (kt 2023 12 8)) (kt 2026 12 8)).map (innehalten49a .verwalter true .ja false)) = some .ausgeschlossen ∧
+    ((anwendbar49a (some (kt 2023 12 8)) (kt 2026 12 9)).map (innehalten49a .verwalter true .ja false)) = some .besteht ∧
+    ((anwendbar49a none (kt 2026 12 8)).map (innehalten49a .verwalter true .ja false)) = some .besteht ∧
+    ((anwendbar49a (some (kt 2023 12 8)) (kt 2026 12 8)).map (feststellung49a .ja true)) = some .ausgeschlossen ∧
+    ((anwendbar49a (some (kt 2023 12 8)) (kt 2026 12 9)).map (feststellung49a .ja true)) = some .besteht ∧
     anwendbar49a (some (kt 2023 12 8)) (kt 2023 12 8) = some .ausgeschlossen ∧
     anwendbar49a (some (kt 2023 12 8)) (kt 2023 12 7) = none := by decide +kernel
 
 /-- **§ 49a Abs 1:** Ermittlungsvollzug durch den Gerichtsvollzieher oder den Verwalter, offenkundig zahlungsunfähig: innehalten; für verpfändete Objekte, bei einem anderen Vollzug, für das Gericht oder eine Person, die kein Gerichtsbediensteter ist: ‚nicht geregelt‘; offene Zahlungsunfähigkeit `offen`; innerhalb der drei Jahre des Abs 4 ausgeschlossen. -/
 theorem innehalten49a_beispiele :
-    innehalten49a (.organ .gerichtsvollzieher .nein .nein) true .ja false .besteht = .besteht ∧
-    innehalten49a .verwalter true .ja false .besteht = .besteht ∧
-    innehalten49a .verwalter true .ja true .besteht = .nichtGeregelt ∧
-    innehalten49a .verwalter false .ja false .besteht = .nichtGeregelt ∧
-    innehalten49a .gericht true .ja false .besteht = .nichtGeregelt ∧
-    innehalten49a (.organ .keinGerichtsbediensteter .ja .ja) true .ja false .besteht = .nichtGeregelt ∧
-    innehalten49a .verwalter true .offen false .besteht = .offen ∧
-    innehalten49a .verwalter true .nein false .besteht = .nichtGeregelt ∧
+    innehalten49a (.organ .gerichtsvollzieher .nein .nein) true .ja false .nichtGeregelt = .besteht ∧
+    innehalten49a .verwalter true .ja false .nichtGeregelt = .besteht ∧
+    innehalten49a .verwalter true .ja true .nichtGeregelt = .nichtGeregelt ∧
+    innehalten49a .verwalter false .ja false .nichtGeregelt = .nichtGeregelt ∧
+    innehalten49a .gericht true .ja false .nichtGeregelt = .nichtGeregelt ∧
+    innehalten49a (.organ .keinGerichtsbediensteter .ja .ja) true .ja false .nichtGeregelt = .nichtGeregelt ∧
+    innehalten49a .verwalter true .offen false .nichtGeregelt = .offen ∧
+    innehalten49a .verwalter true .nein false .nichtGeregelt = .nichtGeregelt ∧
     innehalten49a .verwalter true .ja false .ausgeschlossen = .ausgeschlossen := by decide
 
 /-- **§ 49a Abs 2 Satz 1:** Nach Einvernehmung festzustellen; vorher ‚nicht geregelt‘; innerhalb der drei Jahre ausgeschlossen. Rechtskraft am 9. 12. 2026: Bekanntmachung ab diesem Tag, am 8. 12. noch nicht. -/
 theorem feststellung49a_beispiele :
-    feststellung49a .ja true .besteht = .besteht ∧ feststellung49a .ja false .besteht = .nichtGeregelt ∧
-    feststellung49a .offen true .besteht = .offen ∧ feststellung49a .ja true .ausgeschlossen = .ausgeschlossen ∧
+    feststellung49a .ja true .nichtGeregelt = .besteht ∧ feststellung49a .ja false .nichtGeregelt = .nichtGeregelt ∧
+    feststellung49a .offen true .nichtGeregelt = .offen ∧ feststellung49a .ja true .ausgeschlossen = .ausgeschlossen ∧
     bekanntmachung49a true (some (kt 2026 12 9)) (kt 2026 12 9) = .besteht ∧
     bekanntmachung49a true (some (kt 2026 12 9)) (kt 2026 12 8) = .nichtGeregelt ∧
     bekanntmachung49a true none (kt 2026 12 9) = .nichtGeregelt ∧

@@ -78,7 +78,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 42 (184 Treffer), § 43 (19
 * § 44, OGH **RS0116779**: siehe § 42 (derselbe Rechtssatz).
 * § 44, OGH **RS0107697**: siehe § 43 (derselbe Rechtssatz).
 * § 44, OGH **RS0002277** (`ECLI:AT:OGH0002:1980:RS0002277`, 6Ob718/80; 3Ob51/81; 4Ob325/83 (4Ob326/83); 2Ob596/86; 7Ob592/87; 4Ob511/96; 3Ob179/97p; 3Ob4/97b; 5Ob81/98t; 7Ob164/01w; 4Ob172/03b; 9Ob22/06k; 3Ob156/06x; 8Ob95/25s; 3Ob51/26k; 2026-04-29): »Sicherheit kann auch in Form der Vorlage einer Bankgarantie geleistet werden.« Einordnung: Gerechnet in `formNach44` (siehe Spannungen).
-* § 44, OGH **RS0103123** (`ECLI:AT:OGH0002:1996:RS0103123`, 3Ob2142/96p; 10ObS74/13z; 3Ob92/25p; 2025-06-24): »Der notwendige Unterhalt einer betreibenden Partei ist nur dann sichergestellt, wenn sie über Einkünfte in der Höhe des Ausgleichszulagenrichtsatzes verfügt.« Einordnung: Gerechnet in `unterhaltSichergestellt44`.
+* § 44, OGH **RS0103123** (`ECLI:AT:OGH0002:1996:RS0103123`, 3Ob2142/96p; 10ObS74/13z; 3Ob92/25p; 2025-06-24): »Der notwendige Unterhalt einer betreibenden Partei ist nur dann sichergestellt, wenn sie über Einkünfte in der Höhe des Ausgleichszulagenrichtsatzes verfügt.« Einordnung: Gerechnet in `unterhaltSichergestellt44` als notwendige Bedingung: unter dem Richtsatz nicht sichergestellt, ab dem Richtsatz `offen` (`unterhaltSichergestellt44_grenze`).
 * § 44, OGH **RS0001703** (`ECLI:AT:OGH0002:1978:RS0001703`, 3Ob64/78; 3Ob145/79; 3Ob121/83; 3Ob2142/96p; 3Ob209/02k; 3Ob92/25p; 2025-06-24): »Voraussetzung für eine Exekutionsaufschiebung bei einer Exekutionsbewilligung zur Hereinbringung des laufenden Unterhaltes ist auch, daß der Unterhalt der betreibenden Partei anderweitig sichergestellt ist. Dies ist vom Aufschiebungswerber zu behaupten und zu bescheinigen.« Einordnung: Gerechnet in `bewilligungNach44` (laufender Unterhalt).
 * § 44, OGH **RS0001391** (`ECLI:AT:OGH0002:1974:RS0001391`, 3Ob77/74; 3Ob131/80; 3Ob16/84; 3Ob85/84; 3Ob71/90; 5Ob140/10i; 3Ob207/11d; 6Ob5/13y; 2Ob178/13k; 4Ob166/14m; 2Ob75/17v; 2Ob124/21f; 3Ob170/22d; 2022-11-17): »Unbedenkliche Urkunden sind nicht solche, die frei von besonderen, ihre Glaubwürdigkeit beeinträchtigenden Mängeln sind (§ 27 GBG), es muss sich vielmehr um Schriftstücke handeln, denen eine besondere Glaubwürdigkeit zukommt, wie etwa Postaufgabescheine, gerichtliche Entscheidungen usw.« Einordnung: Was unbedenkliche Urkunden sind; Inhalt der Wertung in `z1_44`.
 * § 44, OGH **RS0001395** (`ECLI:AT:OGH0002:1984:RS0001395`, 3Ob16/84; 5Ob140/10i; 2Ob124/21f; 2021-10-21): »Sollen private Urkunden als unbedenklich angesehen werden, wird in der Regel erforderlich sein, daß sie nicht nur frei von ihre Glaubwürdigkeit beeinträchtigenden Mängeln, wie etwa Radierungen, Ausbesserungen und dergleichen sind, sondern daß auch Zweifel darüber, daß die auf der Urkunde bekundeten Erklärungen von der betreibenden Partei (oder ihrem Vertreter) stammen und von ihr gefertigt sind, nicht bestehen.« Einordnung: Ebenso, private Urkunden; Wertung in `z1_44`.
@@ -114,7 +114,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 42 (184 Treffer), § 43 (19
 
 **Rechtsprechung:** OGH RS0001613, zuletzt 3Ob92/25p, 2025-06-24: »Die Aufschiebung der Exekution zur Hereinbringung von laufenden Unterhaltsbeträgen ist nur dann zulässig, wenn bescheinigt ist, daß der Unterhalt anderweitig sichergestellt ist.«
 
-**Modell:** `bewilligungNach44` macht die Sicherstellung nach der Rechtsprechung zur notwendigen Bedingung; der Wortlaut kennt sie nicht. Was sichergestellt heißt, rechnet `unterhaltSichergestellt44` nach OGH RS0103123. `bewilligung44_sichten`.
+**Modell:** `bewilligungNach44` macht die Sicherstellung nach der Rechtsprechung zur notwendigen Bedingung; der Wortlaut kennt sie nicht. Nach OGH RS0103123 ist der Unterhalt unter dem Ausgleichszulagenrichtsatz nicht sichergestellt; ab dem Richtsatz bleibt es `offen` (`unterhaltSichergestellt44`, notwendige Bedingung). `bewilligung44_sichten`, `unterhaltSichergestellt44_grenze`.
 
 ### Noch nicht vollzogene Exekution nur gegen Sicherheit
 **Art:** Analogie
@@ -170,6 +170,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 42 (184 Treffer), § 43 (19
 `tools/mutiere.py` mit `-j 1` (ohne die Muster `musterAntrag44` und `musterLage44`): 103 Mutanten, 87 gültig, 80 getötet, 7 überlebt, 16 ungültig. Alle 7 Überlebenden sind gleichwertig: vertauschte Argumente des Kleene-‚und‘ oder ‚oder‘ (`aufhebung43`, `z1_44`, `sicherheitPflicht44`) und von `Zustaendigkeit5b.beide5b` (`bewilligung44`, `form44`; symmetrisch); `ohneVollzug43` mit verneintem ‚vollzogen‘ in der Wortlautsicht (die es nicht liest); `wiederaufnahmeOhneSicherheit44` mit ‚<‘ statt ‚≤‘ zwischen Erlag und Tag (bei Gleichheit rechnen beide Zweige denselben Tag).
 
 Handmutanten für `verbindung42`, `pruefungErfolgsaussicht44` und `formNach44`, die keinen gültigen Werkzeug-Mutanten haben (Kopien unter `~/scratch/eo/tmp-Aufschiebung42/hm/`): 7, alle getötet (Verbindung ‚nicht geregelt‘, Prüfung bei Z 2a nicht verneint oder für alle verneint, § 56 ZPO übergangen, Bankgarantie nach dem Wortlaut zulässig oder nach der Rechtsprechung nicht oder ausgeschlossen; `abs3_42_wie_7`, `bewilligung44_sichten`, `form44_sichten`).
+
+Nachlauf nach dem Review (`-j 1 --def unterhaltSichergestellt44`, notwendige Bedingung nach OGH RS0103123): 4 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 0 ungültig (`unterhaltSichergestellt44_grenze`).
 
 ## Nicht modelliert
 
@@ -373,9 +375,9 @@ def bewilligungNach44 (s : Sicht5b) (antrag : Bool) (a : Antrag44) : Ausgang :=
 def bewilligung44 (antrag : Bool) (a : Antrag44) : Ausgang :=
   beide5b (bewilligungNach44 .wortlaut antrag a) (bewilligungNach44 .rechtsprechung antrag a)
 
-/-- **OGH RS0103123:** Ist der notwendige Unterhalt des betreibenden Gläubigers sichergestellt? ‚nur dann‘, wenn seine Einkünfte (Cent je Monat) den Ausgleichszulagenrichtsatz (Eingabe) erreichen. Nach dem Rechtssatz eine notwendige Bedingung; das Modell nimmt sie als Wertung `ja`/`nein` für `Antrag44.unterhaltSichergestellt` (eine Folgerung: andere Sicherstellungen kennt der Rechtssatz nicht). -/
+/-- **OGH RS0103123:** Ist der notwendige Unterhalt des betreibenden Gläubigers sichergestellt? ‚nur dann‘, wenn seine Einkünfte (`einkuenfte`, Cent je Monat) den Ausgleichszulagenrichtsatz (`ausgleichszulagenrichtsatz`, Eingabe) erreichen. Der Rechtssatz nennt eine notwendige Bedingung: darunter `nein`; ab dem Richtsatz `offen` (der Rechtssatz sagt nicht, dass Einkünfte in dieser Höhe genügen). Der Wert dient als `Antrag44.unterhaltSichergestellt`. -/
 def unterhaltSichergestellt44 (einkuenfte ausgleichszulagenrichtsatz : Nat) : Wertung :=
-  Wertung.ofBool (ausgleichszulagenrichtsatz ≤ einkuenfte)
+  if einkuenfte < ausgleichszulagenrichtsatz then .nein else .offen
 
 /-- **§ 44 Abs 2 Z 1:** Stützen sich Einwendungen nach §§ 35 oder 36 (Tatsache) auf Tatsachen, die nicht durch unbedenkliche Urkunden dargetan sind (Wertung)?
     * @key p44/abs2/z1 -/
@@ -578,9 +580,16 @@ theorem bewilligung44_ohne_gefahr (antrag : Bool) (a : Antrag44) (h : a.gefahr =
     split <;> simp [hx]
   simp [bewilligung44, h1, h2, beide5b]
 
-/-- **OGH RS0103123 (Grenze):** Bei angenommenem Richtsatz von 1 200 Euro ist der Unterhalt mit Einkünften von 1 200 Euro sichergestellt, mit 1 199,99 Euro nicht. -/
+/-- **OGH RS0103123 (Grenze):** Bei angenommenem Richtsatz von 1 200 Euro ist der Unterhalt mit Einkünften von 1 199,99 Euro nicht sichergestellt; mit 1 200 Euro und mit 2 000 Euro ist er `offen` (notwendige, keine hinreichende Bedingung). Bei laufendem Unterhalt schließt die Rechtsprechung die Aufschiebung daher unter dem Richtsatz aus; ab dem Richtsatz bleibt sie `offen`. -/
 theorem unterhaltSichergestellt44_grenze :
-    unterhaltSichergestellt44 120000 120000 = .ja ∧ unterhaltSichergestellt44 119999 120000 = .nein := by decide
+    unterhaltSichergestellt44 119999 120000 = .nein ∧ unterhaltSichergestellt44 120000 120000 = .offen ∧
+    unterhaltSichergestellt44 200000 120000 = .offen ∧
+    bewilligungNach44 .rechtsprechung true
+      { musterAntrag44 with laufenderUnterhalt := true, unterhaltSichergestellt := unterhaltSichergestellt44 119999 120000 } = .ausgeschlossen ∧
+    bewilligungNach44 .rechtsprechung true
+      { musterAntrag44 with laufenderUnterhalt := true, unterhaltSichergestellt := unterhaltSichergestellt44 120000 120000 } = .offen ∧
+    bewilligung44 true
+      { musterAntrag44 with laufenderUnterhalt := true, unterhaltSichergestellt := unterhaltSichergestellt44 120000 120000 } = .offen := by decide
 
 /-- **§ 44 Abs 2 Z 2, Ende am Feiertag:** Vollzug am Dienstag, 24. 11. 2026; die 14 Tage enden am Feiertag 8. 12. 2026. Widerspruchsklage eines nahen Angehörigen ohne Bescheinigung: am 8. 12. nicht ‚später‘, am 9. 12. `offen` (Verschiebung nach § 126 ZPO), am 10. 12. später. Mit Bescheinigung, ohne Angehörigen oder ohne Widerspruchsklage `nein`; Klage vor dem Vollzug `none`. -/
 theorem z2_44_feiertag :

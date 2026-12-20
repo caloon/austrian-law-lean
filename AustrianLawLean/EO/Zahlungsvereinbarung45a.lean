@@ -90,7 +90,9 @@ Das Modul `Zahlungsvereinbarung45a` bildet §§ 45a und 46 in Definitionen und S
 
 ## Mutationstest
 
-`tools/mutiere.py` mit `-j 1`: 63 Mutanten, 49 gültig, 40 getötet, 9 überlebt, 14 ungültig. Danach getötet mit neuen Teilsätzen: die verneinten Anträge in `aufschiebungBeide45a` (zwei, `aufschiebung45a_sichten` mit Antrag ohne Zustimmung) und `≤` statt `<` in `einstellung45a` (Beschluss am Tag des Einlangens, `einstellung45a_lesarten`). Nachprüfung als Handmutanten (Kopien unter `~/scratch/eo/tmp-Zahlungsvereinbarung45a/`): getötet.
+Nachlauf nach dem Review (voller Lauf, `tools/mutiere.py` mit `-j 2`): 63 Mutanten, 49 gültig, 43 getötet, 6 überlebt, 14 ungültig. Die sechs Überlebenden sind die unten als gleichwertig begründeten; die im ersten Lauf überlebenden und danach durch neue Teilsätze getöteten Mutanten sind getötet.
+
+Erster Lauf (vor dem Review): `tools/mutiere.py` mit `-j 1`: 63 Mutanten, 49 gültig, 40 getötet, 9 überlebt, 14 ungültig. Danach getötet mit neuen Teilsätzen: die verneinten Anträge in `aufschiebungBeide45a` (zwei, `aufschiebung45a_sichten` mit Antrag ohne Zustimmung) und `≤` statt `<` in `einstellung45a` (Beschluss am Tag des Einlangens, `einstellung45a_lesarten`). Nachprüfung als Handmutanten (Kopien unter `~/scratch/eo/tmp-Zahlungsvereinbarung45a/`): getötet.
 
 Gleichwertig und deshalb überlebend (6): vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ in `aufschiebung45a` (zwei), `fortsetzungNachBehoerde45a` und `innehalten46` (kommutativ) sowie vertauschte Sichten oder Lesarten in `einstellungBeide45a` und `innehaltenBeide46` (`Zustaendigkeit5b.beide5b` ist symmetrisch).
 
@@ -360,7 +362,7 @@ theorem behoerde45a_beispiele :
     aufschiebungDurchBehoerde45a .wortlaut .geldforderung true .nein true false .fristverlaengerung = .nichtGeregelt ∧
     aufschiebungDurchBehoerde45a .wortlaut .geldforderung false .nein true true .fristverlaengerung = .nichtGeregelt ∧
     Einstellung39.einstellung40 .wortlaut kalender2026 (.rueckstandsausweis .ja .ja) (kt 2026 6 1) (kt 2026 6 1) (kt 2026 6 2)
-      (kt 2026 7 1) (.stundung true) .nein = .nichtGeregelt := by decide
+      (kt 2026 7 1) (kt 2026 7 1) (.stundung true) .nein = .nichtGeregelt := by decide
 
 /-- **§ 45a Abs 2 Satz 2, 24. Dezember:** Zahlungsfrist bis Donnerstag, 24. 12. 2026: am 24. 12. ‚nicht geregelt‘, vom 25. bis 28. 12. `offen` (Rahmen bis § 33 Abs 2 AVG), am 29. 12. `besteht`. Terminverlust am 1. 12.: am 1. 12. `offen`, am 2. 12. `besteht`. -/
 theorem fortsetzungNachBehoerde45a_beispiele :
@@ -404,7 +406,7 @@ theorem befriedigung46_wie_40 (s : Sicht5b) (a : Akt1) (h : Einwendungen35.geric
 /-- **Abweichung § 46 und § 40 bei gerichtlichen Entscheidungen:** Urteil vom 1. 6. 2026, Schluss der Verhandlung am 15. 5., Zahlung am 20. 5.: Die Einstellung nach § 40 `besteht`, das Vollstreckungsorgan darf aber nicht innehalten (`ausgeschlossen`), weil die Zahlung vor der Erlassung liegt. -/
 theorem befriedigung46_und_40 :
     Einstellung39.einstellung40 .wortlaut kalender2026 (.urteil .ja .nein) (kt 2026 6 1) (kt 2026 5 15) (kt 2026 5 20)
-      (kt 2026 7 1) .befriedigung .nein = .besteht ∧
+      (kt 2026 7 1) (kt 2026 7 1) .befriedigung .nein = .besteht ∧
     innehalten46 .wortlaut (.befriedigung (kt 2026 6 1) (kt 2026 5 20)) .ja = .ausgeschlossen := by decide
 
 end AustrianLawLean.EO.Zahlungsvereinbarung45a
