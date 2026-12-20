@@ -98,7 +98,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-19-stpo-paket-02.md`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36 bis 39 StPO, OGH RS0127231, RS0130478, RS0124935, RS0128876, RS0123445, RS0129146 | `ort_beispiele`, `hauptverfahren_wie_ermittlungsverfahren`, `fuehrende_gerichte_beispiele`, `delegierung_beispiele`, `wiener_abteilung_nach_uebertragung`
+-- Modultabelle: §§ 36 bis 39 StPO, OGH RS0127231, RS0130478, RS0124935, RS0128876, RS0123445, RS0129146 | `ort_beispiele`, `hauptverfahren_wie_ermittlungsverfahren`, `fuehrende_gerichte_beispiele`, `delegierung_beispiele`, `abteilung_wien_nur_nach_uebertragung`
 
 namespace AustrianLawLean.StPO.OertlicheZustaendigkeit
 
