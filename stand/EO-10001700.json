@@ -200,6 +200,256 @@
       "dateien": [
         "AustrianLawLean/AbgEO/Vollzug.lean"
       ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40237063",
+      "hash": "sha256:efebc1f3ccde9be67338862cd63e45d12845aba0a84db35d51d08b8d0066a1de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Exekutionstitel1.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40233489",
+      "hash": "sha256:fc5c4188ded181880011d491188e0819000bbe728cea6a1fe7961ce4c7cbcf92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Exekutionstitel1.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40233490",
+      "hash": "sha256:c55c4beea7256043cd481687bc50bc3e71be93061b91c20a598151df7404281b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zustaendigkeit3.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40233491",
+      "hash": "sha256:71fd78f879331ec77c5017c5bbc6e597ef996792900f659461b043d7aeb8af7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zustaendigkeit3.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40233492",
+      "hash": "sha256:e32c054eb37cd2add90d5fb14943069f88c5a295edaa119483428d6b61b74c10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zustaendigkeit3.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40233498",
+      "hash": "sha256:386972bd66d6b52badeef584cf3d9a0ccf0a8dfa2e3673074269aa2af4368b70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zustaendigkeit3.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40233499",
+      "hash": "sha256:e8ce1dfb4fb7597c79d650ef8cc32b56343a67fb0e0b5b7cd63808a90a61625a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zustaendigkeit5b.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "5c",
+      "dokumentnummer": "NOR40233500",
+      "hash": "sha256:f97e80a7f6d7b068d6698956a35134f84c0f9f3919e16bf26621747d58843d79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zustaendigkeit5b.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40233493",
+      "hash": "sha256:6738d7f86f513e43a20dfe0f49c72abe93c45e1c95346f8f25c311e5a50dd1cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zustaendigkeit5b.lean"
+      ],
+      "historisch": [
+        "NOR12038075"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40233501",
+      "hash": "sha256:52a9b5df8dc54392502a25335d82c6e1d085a26617d8cb3be7ad18b7e24d9360",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zustaendigkeit5b.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40233494",
+      "hash": "sha256:bcec513122ac592f53973729635cf8dcac6ecb53f626a67c309c440b92126af0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40233495",
+      "hash": "sha256:456c3f500afa93ba081f2be37684b021eb6935cf0d95b7c33d9fa939f3c392c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40041548",
+      "hash": "sha256:8884d975d52e12491402f58f61665ac6e973d8ea8c72c661abefcb5800ae4c29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40233496",
+      "hash": "sha256:8a16759eb12e8ae23e34518ee259f8b093b27857a9e1ea494f558b92c0fa852e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40233497",
+      "hash": "sha256:5e02ce1c2438b7edebe83f159a87aee71423cf85227e93a93ead57f6e148e027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40233526",
+      "hash": "sha256:c2331807b5e1d62f09d985829aef1d0d513dd39d107b860f18e7ee18508ff609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40233527",
+      "hash": "sha256:92bd290f32d83d92cbf48c95cdca3ca472e6e1386005084cd4fac36fc4d56bbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40233528",
+      "hash": "sha256:1332eae1eb098cafe8d693d41844d44e9e3493c834efe39ad847d0f771c9c6b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40233529",
+      "hash": "sha256:7e1b07c06c1a7139d44495b0e6e8280ddf5a23b242f1742067a8a835c425a0ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bewilligung7.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -39,5 +39,6 @@
   {"kurz": "GmbHG", "gesetzesnummer": "10001720", "titel": "GmbH-Gesetz"},
   {"kurz": "BKUVG", "gesetzesnummer": "10008215", "titel": "Beamten-Kranken- und Unfallversicherungsgesetz"},
   {"kurz": "EAG", "gesetzesnummer": "20011619", "titel": "Erneuerbaren-Ausbau-Gesetz"},
-  {"kurz": "VGG", "gesetzesnummer": "20011654", "titel": "Verbrauchergewährleistungsgesetz"}
+  {"kurz": "VGG", "gesetzesnummer": "20011654", "titel": "Verbrauchergewährleistungsgesetz"},
+  {"kurz": "EO", "gesetzesnummer": "10001700", "titel": "Exekutionsordnung"}
  ]}
