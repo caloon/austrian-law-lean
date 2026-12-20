@@ -410,3 +410,7 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Geprüft (Methodenschicht):** AP 173 und AP 174 (`reviews/2026-12-10-ap173-ap174.md`), AP 176 mit dem Commit zu KSchG § 3 (Reihenfolge) und dem Abschnitt „Offenes Recht“ in `site/verwandte.md` (`reviews/2026-12-10-ap176.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
+
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] Berichtigung beweglicher Anlagen und EU-Erstattungsantrag (`AustrianLawLean/UStG/Vorsteuerwechsel.lean`). Bei Lieferung im Erstjahr bleibt die Prüfung außerhalb der Fünftelregel offen. Bei Veräußerung kann die Bagatellprüfung pro Jahr oder am Gesamtbetrag unterschiedliche Resultate liefern. Das ausländische materielle Abzugsrecht ist nicht entschieden. Bei bestätigtem Restjahr von drei bis elf Monaten und 50 bis unter 400 Euro bleiben die überlappenden Betragsregeln in Art 17 RL 2008/9/EG sichtbar. Der Erstattungsstaat entscheidet. Anträge ab Erstattungsjahr 2010. Bei Fristüberschreitung zuerst die Frist prüfen. Die Fünftelregel setzt einen tatsächlichen Wechsel voraus.

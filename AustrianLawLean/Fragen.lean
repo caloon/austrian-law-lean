@@ -1,3 +1,4 @@
+import AustrianLawLean.UStG.Vorsteuerwechsel
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Bleibt der Jahresbetrag von genau 60 Euro ohne Berichtigung?
+    **Antwort:** Ja. Die Bagatellgrenze ist im laufenden Nutzungsfall nicht überschritten. -/
+theorem praxis_Vorsteuerwechsel :
+    AustrianLawLean.UStG.Vorsteuerwechsel.korrekturbetrag 2025 2026 30000 10000 0 false = some 0 := by decide +kernel
+
+/-- **Frage:** Ist eine ursprünglich falsche Beurteilung allein ein nachträglicher Wechsel?
+    **Antwort:** Nein, der Wechselbetrag entfällt auf diesem Prüfweg. -/
+theorem praxis_Vorsteuerwechsel_grenze :
+    AustrianLawLean.UStG.Vorsteuerwechsel.folge .nurRechtsirrtum 0 10000 = none := by decide +kernel
 
 end AustrianLawLean.Fragen

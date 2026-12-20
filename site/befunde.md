@@ -110,6 +110,8 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 
 ## 5. Unternehmen und Steuern
 
+- **Bleibt der Jahresbetrag von genau 60 Euro ohne Berichtigung?** Ja. Die Bagatellgrenze ist im laufenden Nutzungsfall nicht überschritten. (`praxis_Vorsteuerwechsel`)
+- **Ist eine ursprünglich falsche Beurteilung allein ein nachträglicher Wechsel?** Nein, der Wechselbetrag entfällt auf diesem Prüfweg. (`praxis_Vorsteuerwechsel_grenze`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.
