@@ -1746,6 +1746,9 @@
       "art": "§",
       "nummer": "86",
       "dokumentnummer": "NOR40092925",
+      "hash": "sha256:3b399df65e6e296de73d5a5a8f730977df076a5a6a357925e116c2c227ea2311",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/StPO/Beschluesse.lean"
       ]
@@ -1756,6 +1759,9 @@
       "art": "§",
       "nummer": "87",
       "dokumentnummer": "NOR40050546",
+      "hash": "sha256:6beec563404b55e66bfd94d2a8c0bea871e4815a0b8d04d86d6fa1dbbcf6829f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/StPO/Beschluesse.lean"
       ]
@@ -1766,6 +1772,9 @@
       "art": "§",
       "nummer": "88",
       "dokumentnummer": "NOR40124599",
+      "hash": "sha256:adcceb4fa1a467df7be358e9de962c16e9eda0328fb49ae977502791b8128b91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/StPO/Beschluesse.lean"
       ]
@@ -1776,8 +1785,284 @@
       "art": "§",
       "nummer": "89",
       "dokumentnummer": "NOR40124600",
+      "hash": "sha256:5fac07ae1409137bd303daa36f7c1a5138ee276f6cd069effe6d4997e9abbc11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/StPO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40050549",
+      "hash": "sha256:f1460e8c2b6cc0f7d27eecfcad2482c802a9bdcbd78450ba52b801e5f76894d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VollstreckungGeldFreiheitsstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40267168",
+      "hash": "sha256:69b411c502093b915ec9c5614c1a8f5f6a029425ea0f7f64174dbe14d7a1e67f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ErmittlungsverfahrenErmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40050551",
+      "hash": "sha256:46426cb28e58f9faf3187ec0b7ff41632f7fe83480178af5597a4a2715bae30c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ErmittlungsverfahrenErmaechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40050552",
+      "hash": "sha256:b86dc5d516ee61cef3117271c17cf135a0aa54805d5668b13fdd47cf10661a38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZwangsgewaltBeugemittelOrdnungsstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40202489",
+      "hash": "sha256:2eedc6e1a2f574b9dd5c96a02e455ab2c16978e6b06deb6d3c3bd18ed0b0c302",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZwangsgewaltBeugemittelOrdnungsstrafen.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40050554",
+      "hash": "sha256:db328c3ab2a7c33201713bcbb7799183b4d42e4735f7c48c5cd463664351b23c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/Protokollierung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40217879",
+      "hash": "sha256:d5e579ed136d6aacb03742ac9311d672a0a944359cc46c57a52a3448abee17be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/Protokollierung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40105984",
+      "hash": "sha256:9f0cd40fd77c3d857cf3ee4bef503a6d02c6b3635e1708521745969d78de6a1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/Protokollierung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40050557",
+      "hash": "sha256:cb2017b693a7ae1430855b3a15c2cfd4900397577465405bcc533b5fea95475b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/KriminalpolizeiErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40202490",
+      "hash": "sha256:ee7c3ea71444e43795107548a20f6e727aa5e9d8dc67bdaea471124c9704dc03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/KriminalpolizeiErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40267169",
+      "hash": "sha256:d91b8e7c7376faaa5bae545fb4976194e08ec7265bd9b7ddf8d7c3d4422e3102",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/KriminalpolizeiErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "100a",
+      "dokumentnummer": "NOR40123709",
+      "hash": "sha256:bcc1080ae1a5a174f48df37400a61265d32b3745e549dcc0c8edf6d690fe8f64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/KriminalpolizeiErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40050560",
+      "hash": "sha256:7ce1017120dd2823fb339a0f666e45e7df1bdf1a1f183d04df105f325c57b280",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/StaatsanwaltschaftErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40267170",
+      "hash": "sha256:75d5a5fb5e11f805034f2ce71a6e4b546f14d289618dfe62332bd2a4e0da735a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/StaatsanwaltschaftErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40050562",
+      "hash": "sha256:df2a26699e87c06fd2141400d4a1ba1b5afdb0adc1680825c17a9e9387648a4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/StaatsanwaltschaftErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40164020",
+      "hash": "sha256:958f00e5039420097f46adbb76ecfe9c110cfdc6c08ca0329e5ed60f2de6e938",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/GerichtErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40267171",
+      "hash": "sha256:a72697d8b30bbb39e50be160d6550788c6702c85f8f3b374219fb2b378a3c954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/GerichtErmittlungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40172789",
+      "hash": "sha256:6b05f70d5677289944139d84d9c0103840fa8369e7078cc3d9480b1cc394812e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/EinspruchRechtsverletzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40153718",
+      "hash": "sha256:d2c850b54ca49f6776c2b07c4a5733db3633e0bed5528705dba391d51d364bf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/EinspruchRechtsverletzung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40267172",
+      "hash": "sha256:f3e1d82062ffa800a26dcc7d854e35b982c4270461e5be03c3225928d5e3fef8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/AntragEinstellung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40267173",
+      "hash": "sha256:316ccbd59c463033886d43f018b7aa40b621adf5e896b330f1d95b3d3e484dad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ErmittlungsmassnahmenDefinitionen.lean"
       ]
     }
   ],

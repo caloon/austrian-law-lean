@@ -65,10 +65,10 @@ RS0133323 (Aufklärungspflicht bei Anfangsverdacht, Erheblichkeit und Datenverar
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Werktag‘ (§ 102 Abs 3):** Das Gesetz sagt nicht, ob der Samstag ein Werktag ist; das Modell liest Werktag als einen Tag, der kein freier Tag nach § 84 Abs 1 Z 5 ist (kein Samstag, Sonntag, Feiertag oder Karfreitag; `naechsterWerktag`). Der Tag der Bewilligung zählt nicht mit.
-* **‚Widrigenfalls‘ (§ 102 Abs 3):** Ob die Bewilligung nur dann außer Kraft tritt, wenn die Anordnung nicht rechtzeitig ergeht, sagt der Text nicht ausdrücklich; das Modell ordnet den rechtzeitigen Fall als `nichtGeregelt` ein (`bewilligungAusserKraft`), nicht als ausgeschlossen.
+* **‚Widrigenfalls‘ (§ 102 Abs 3):** Ob die Bewilligung nur dann außer Kraft tritt, wenn die Anordnung nicht rechtzeitig ergeht, sagt der Text nicht ausdrücklich; das Modell ordnet den rechtzeitigen Fall als ‚nicht geregelt‘ (Ausgang nichtGeregelt) ein (`bewilligungAusserKraft`), nicht als ausgeschlossen.
 * **‚Soweit zweckmäßig‘ (§ 103 Abs 1 Satz 2):** Der Satz kann auf Beteiligung und Aufträge oder nur auf die Aufträge bezogen werden; das Modell bezieht ihn nur auf die einzelnen Aufträge (`mitwirkungZulaessig`), die Beteiligung an allen Ermittlungen steht ohne Einschränkung.
-* **‚Erklärter Wille‘ (§ 101 Abs 1 Satz 2):** Wann und wie die Staatsanwaltschaft ihren Willen erklärt, sagt der Text nicht; das Modell nimmt die Erklärung als Tatsache (`erklaerterWilleDagegen`).
-* **‚Mündlich‘ ohne Zwangsmaßnahme (§ 102 Abs 1 Satz 3):** Die Form anderer Anordnungen und Genehmigungen als Zwangsmaßnahmen sagt § 102 Abs 1 nicht; das Modell lässt sie offen (`nichtGeregelt`).
+* **‚Erklärter Wille‘ (§ 101 Abs 1 Satz 2):** Wann und wie die Staatsanwaltschaft ihren Willen erklärt, sagt der Text nicht; das Modell nimmt die Erklärung als Tatsache (Parameter erklaerterWilleDagegen von `verfahrenGegenWillenDerStaatsanwaltschaft`).
+* **‚Mündlich‘ ohne Zwangsmaßnahme (§ 102 Abs 1 Satz 3):** Die Form anderer Anordnungen und Genehmigungen als Zwangsmaßnahmen sagt § 102 Abs 1 nicht; das Modell lässt sie offen (Ausgang nichtGeregelt).
 
 ## Befunde
 
