@@ -1,3 +1,4 @@
+import AustrianLawLean.BAO.Abgabentermine
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Wie hoch ist die gerundete Kommunalsteuer bei 1.095,17 Euro Monatsbasis 2026?
+    **Antwort:** Ein Cent bei einem Betrieb in einer Gemeinde. -/
+theorem steuerfrage_steuerSelbstberechnung20261 :
+    AustrianLawLean.KommStG.Kommunalsteuer.steuerSelbstberechnung2026 109517 = 1 := by decide +kernel
+
+/-- **Frage:** Was ergibt sich einen Cent darunter?
+    **Antwort:** Bei 1.095,16 Euro bleiben es null Cent. -/
+theorem steuerfrage_steuerSelbstberechnung20262 :
+    AustrianLawLean.KommStG.Kommunalsteuer.steuerSelbstberechnung2026 109516 = 0 := by decide +kernel
 
 end AustrianLawLean.Fragen
