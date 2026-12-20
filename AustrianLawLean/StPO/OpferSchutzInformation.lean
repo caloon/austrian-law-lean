@@ -6,7 +6,7 @@ import AustrianLawLean.PersFrBVG.Festnahme
 /-!
 # Besondere Schutzbedürftigkeit, Prozessbegleitung und Information der Opfer (§§ 66a, 66b, 70 StPO)
 
-Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 66a (`NOR40250148`), § 66b (`NOR40267163`), § 70 (`NOR40229379`).
+Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 66a (`NOR40250148`), § 66b (`NOR40267163`), § 67 (`NOR40229378`), § 70 (`NOR40229379`).
 Wer Opfer ist und welche Grundrechte Opfer und Privatbeteiligte haben (§§ 65 bis 67), steht in `StPO.Rechte` (Typ `Betroffener`, `istOpfer`); die Akteneinsicht der Opfer (§ 68) und die privatrechtlichen Ansprüche (§ 69) stehen in `StPO.OpferAkteneinsichtAnsprueche`; die Beigebung und Bestellung des Rechtsanwalts nach § 67 Abs 7 Satz 3 rechnet dieses Modul über `StPO.Verteidiger` (§§ 61 bis 63).
 
 Das Modul rechnet, **wann ein Opfer besonders schutzbedürftig ist und welche Rechte es dann hat** (§ 66a), **wem auf Verlangen Prozessbegleitung zu gewähren ist** (§ 66b) und **wann und worüber das Opfer zu informieren ist** (§ 70).
