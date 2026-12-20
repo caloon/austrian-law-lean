@@ -34,13 +34,13 @@ Die Lehren aus den Reviews von Paket 1 bis 4 waren von Anfang an Teil des gemein
 
 | Modul | Paragraphen | Absätze | Sätze | Lean-Sätze (`theorem`) | Spannungen |
 |---|---|---|---|---|---|
-| `Aufloesung84` | §§ 84, 86, 88 | 9/9 | 22/22 | 16 | 2 |
-| `Liquidation89` | §§ 89 bis 95 (mit § 211 AktG) | 31/31 | 47/47 | 45 | 4 |
+| `Aufloesung84` | §§ 84, 86, 88 | 9/9 | 22/22 | 17 | 2 |
+| `Liquidation89` | §§ 89 bis 95 (mit § 211 AktG) | 31/31 | 47/47 | 44 | 4 |
 | `Verschmelzung96` | §§ 96 bis 101 (Verweisziele §§ 220 bis 232 AktG im Kopf) | 14/14 | 27/27 | 28 | 1 |
 | `Verfahren102` | §§ 102, 104 | 2/2 | 2/2 | 5 | 1 |
 | `Konzern115` | § 115 | 2/2 | 2/2 | 6 | 2 |
-| `AuslaendischeGesellschaften107` | §§ 107, 112 bis 114 | 11/11 | 17/17 | 27 | 1 |
-| `Schlussbestimmungen121` | §§ 121, 125, 127 (mit § 24 FBG) | 35/35 | 57/57 | 26 | 1 |
+| `AuslaendischeGesellschaften107` | §§ 107, 112 bis 114 | 11/11 | 17/17 | 28 | 1 |
+| `Schlussbestimmungen121` | §§ 121, 125, 127 (mit § 24 FBG) | 35/35 | 57/57 | 25 | 1 |
 
 `@nicht-modelliert`, je mit Grund im Kopf:
 
@@ -64,7 +64,7 @@ Alle mit `**Art:** Ergänzung`, außer RW0001068 (`Gerichte`).
 * **Liquidation89:**
   * Antrag auf Ernennung anderer Liquidatoren (RS0132583).
   * Ermächtigung nach § 150 Abs 2 UGB (RS0049011).
-  * Löschung: Erklärung aller Liquidatoren statt Entlastung (RW0001068, OLG Wien).
+  * Löschung: Erklärung aller Liquidatoren zusätzlich zur Entlastung, als Lesart (RW0001068, OLG Wien).
   * Einsicht gegenüber dem Verwahrer (RS0118726).
 * **Verschmelzung96:** Verschmelzung down stream (RS0112744, RS0112745, RS0112786).
 * **Verfahren102:** Informationsansprüche im Außerstreitverfahren (RS0060104, RS0005796).
@@ -90,8 +90,7 @@ Die älteren Module sind nicht geändert. Jede Abweichung ist als Satz bewiesen 
 
 * **Gleich gerechnet**, Konsistenzsätze möglichst für alle Eingaben:
   * § 48 (Minderheit) und § 50 (Mehrheit, für § 84 Z 2, § 90 Abs 4).
-  * § 74 Abs 2 gegen § 91 Abs 3 (`sperrfrist91_wie_74`).
-  * § 82 gegen § 91 Abs 3 Satz 2 (`anteil91_wie_82`).
+  * § 74 Abs 2 gegen § 91 Abs 3 (gleiche Frist) und § 82 gegen § 91 Abs 3 Satz 2 (`anteil91` rechnet nach dem Review über `Kapitalerhaltung82.anspruchAufGewinnanteil82`).
   * §§ 15a, 25 über § 92; § 1 Abs 2 gegen § 86 Z 1; § 86 gegen § 94 Abs 3.
   * § 149 UGB (`befugt90_wie_149`) und § 157 UGB beim Verwahrer.
   * `UmgrStG.Gesellschaftsrecht`: Übersendung entspricht `Lesart97.differenz` ohne Verschiebung.
@@ -161,7 +160,7 @@ Die älteren Module sind nicht geändert. Jede Abweichung ist als Satz bewiesen 
 * **Richtlinien:** `verify/richtlinien_gate.py` meldet 0 Fehler.
 * **Linkprüfung:** `verify/ApiIndex.lean` und `site/build.py --check-only` enden mit Exit 0. Die zwei Warnungen betreffen BPGG (Bestand).
 * **Namen:** Die Deklarationsnamen sind projektweit eindeutig. Es gibt kein `sorry`, `axiom` und kein `native_decide`.
-* **`rfl`-Sätze:** Es gibt zwei, `sperrfrist91_wie_74` und `anteil91_wie_82`. Beide vergleichen getrennt geschriebene Definitionen für alle Eingaben (Abgleich), keine Identitätsfunktion.
+* **`rfl`-Sätze:** Nach dem Review gibt es keine mehr; die beiden Abgleiche `sperrfrist91_wie_74` und `anteil91_wie_82` sind gestrichen (Befund 12).
 * **Geänderte Dateien:**
   * sieben neue Dateien in `AustrianLawLean/GmbHG/`;
   * in `stand/` die Dateien GmbHG, AktG, BWG und neu FBG;
@@ -170,10 +169,59 @@ Die älteren Module sind nicht geändert. Jede Abweichung ist als Satz bewiesen 
 
   `PLAN.md` ist nicht angefasst.
 
+## Review und Fix
+
+Das Review zu PR #1184 (Head `4ac103fc`) steht in `reviews/2026-12-20-gmbhg-paket-5-review.md` (15 Befunde, im PR-Kommentar zu sieben Punkten zusammengefasst). `origin/main` war vor dem Fix schon enthalten (kein neuer Commit). Die Fixes haben die Teil-Agenten A (`Aufloesung84`, `Liquidation89`) und C (`AuslaendischeGesellschaften107`, `Schlussbestimmungen121`) gemacht, die zu `Verschmelzung96` und `Verfahren102` der Hauptagent des Pakets.
+
+| Befund | Stelle | Fix |
+|---|---|---|
+| 1 | `fusion84` (§ 84 Abs 1 Z 3) | Rechnet über `Verschmelzung96.mehrheit98` statt `UmgrStG.Gesellschaftsrecht.beschlussGmbH`, mit Enthaltungen als Eingabe. 0:0 ist nicht mehr `besteht`. Satz `fusion84_null_und_98` zeigt die Abweichung von `beschlussGmbH` bei 0:0; das UmgrStG-Modul ist nicht geändert. |
+| 2 | `ersteZwangsstrafe125` (§ 24 Abs 3, 4 FBG) | ‚nicht geregelt‘ statt `ausgeschlossen`, wenn Androhung und Zwangsstrafverfügung fehlen oder der Verstoß nicht naheliegt. |
+| 3 | `fassungAnzuwenden125` (§ 127 Abs 10) | Gibt `Ausgang`; die frühere Fassung ist ‚nicht geregelt‘, solange § 127 keine neuere anordnet; ordnet er eine an, `ausgeschlossen` (Annahme ‚je Verstoß eine Fassung‘ im Kopf). |
+| 4 | `disqualifiziert127` (§ 127 Abs 28) | Neue Lesart `LesartAbs28_127` (wörtlich ‚nicht geregelt‘, Gegenlesart ‚nur spätere Rechtskraft‘ `ausgeschlossen`) mit `abs28Anzuwenden127`. `disqualifiziert127_abweichung` zeigt `ja` (§ 15), `nein` (Gegenlesart), `offen` (wörtlich). |
+| 5 | `solcheGesellschaft127` (§ 127 Abs 30) | Eintragung vor dem 1. 3. 2014 ist `offen`, kein `none` mehr; abhängige Funktionen geben `Ausgang` ohne `Option`. Zweifel von Teil-Agent C: Nach § 127 Abs 13 trat § 10b erst am 1. 3. 2014 in Kraft, das GesRÄG 2013 senkte nur das Stammkapital. Die Prämisse des Reviews (Privilegierung schon seit 1. 7. 2013) ist deshalb nicht belegt; `offen` ist trotzdem gesetzt und begründet. |
+| 6 | `fehlendeAngaben107` (§ 107 Abs 5) | Neue Funktion `angabenVollstaendig107` nimmt die Angaben nach §§ 3 und 5 FBG als Wertung auf (Kleene-‚und‘ mit `fehlendeAngaben107`). Docstring und Kopf sagen, dass `fehlendeAngaben107` nur § 11 und § 12 Abs 3 UGB rechnet. |
+| 7 | `sicherheit96` (§ 226 AktG) | Neue Eingabe ‚Vorrecht aus einer Deckungsmasse‘: `ausgeschlossen` nach § 226 Abs 2 AktG über `verweisung96`. Neu `rechteInhaber96` für § 226 Abs 3 AktG. Wortlaut beider Absätze im Kopf. |
+| 8 | `amtswegig88` (§ 88 Abs 3) | ‚nicht geregelt‘ statt `ausgeschlossen` ohne Wiederholung, ohne Beisatz und vor Fristablauf. |
+| 9 | `ernennung89`, `sonstigerGrund84` | `ausgeschlossen` bleibt, im Docstring und in den Spannungen jetzt ausdrücklich als Folgerung aus dem Wortlaut gekennzeichnet (das Review lässt diesen Weg zu); Überschrift ‚Beschränkung der Antragsteller (Folgerung)‘. |
+| 10 | `verteilung91` (§ 91 Abs 3) | Neue `Lesart91` (`bedingung` oder `objekt`) mit `verteilungNach91` und Satz `verteilung91_lesarten`. `verteilung91` bleibt die Lesart ‚Bedingung‘, weil § 113 in `AuslaendischeGesellschaften107` darauf aufbaut. |
+| 11 | `verbot89` (§ 89 Abs 5) | Neu `anwenden92`: ein Ausschluss im Verweis gibt `ausgeschlossen`. `verbot89`, `haftung92`, `notliquidator92` und `bestellungNotliquidator92` laufen darüber; `verbot89_nie` zeigt `ausgeschlossen`. |
+| 12 | Entfaltungssätze | `sperrfrist91_wie_74`, `anteil91_wie_82` und `inKraftAb127_tage` sind gestrichen; `anteil91` rechnet über `Kapitalerhaltung82.anspruchAufGewinnanteil82`. `verweisung96_umfang` bleibt (bindet den Umfang des Verweises für den Mutationstest, wie in Paket 4 verlangt), ist im Docstring als Entfaltung gekennzeichnet und steht nicht mehr in der Modultabelle. |
+| 13 | Überschrift `Liquidation89` | ‚… zusätzlich zur Entlastung (Lesart)‘. |
+| 14 | Docstring `wahlNichtig127_und_30` | Klar formuliert: ohne § 127 Abs 24 wäre die Wahl nichtig, mit ihm ist sie ‚nicht geregelt‘. |
+| 15 | `Verfahren102`, KWG | Dass das KWG außer Kraft ist, steht jetzt als Annahme (nur aus dem BWG-Text erschlossen) im Kopf und im Docstring von `Lesart104`. |
+
+Mutation nach dem Fix, nur `--def` über die geänderten Definitionen (`-j 1`):
+
+| Modul | Mutanten | gültig | getötet | überlebt | ungültig |
+|---|---|---|---|---|---|
+| `Aufloesung84` | 18 | 12 | 12 | 0 | 6 |
+| `Liquidation89` | 26 | 19 | 16 | 3 | 7 |
+| `Verschmelzung96` | 17 | 12 | 9 | 3 | 5 |
+| `AuslaendischeGesellschaften107` | 4 | 3 | 3 | 0 | 1 |
+| `Schlussbestimmungen121` | 162 | 153 | 148 | 5 | 9 |
+
+Alle Überlebenden sind gleichwertig und im jeweiligen Kopf begründet:
+
+* Tausche des Verweisziels zwischen Zielen mit gleichem Ergebnis: `haftung92`, `sicherheit96`, drei Ziele in `verweis125`, zweimal `p127Abs16und17` statt `p10b` (gleicher letzter Tag).
+* `verbot89`: `anwenden92 .p24` gibt immer `ausgeschlossen`.
+* Ein kommutatives Kleene-‚und‘ in `sicherheit96`.
+
+Der Handmutant für `beendigungDurchZeitablauf127` ist neu gelaufen und getötet.
+
+Prüfungen nach dem Fix:
+
+* `lake build --wfail` der sieben Module und `lake build AustrianLawLean` (5827 Jobs) waren erfolgreich.
+* `stellen --streng`: 104/104 Absätze, 174/174 Sätze, 0 Fehler, 0 Warnungen.
+* `zitate` ist OK; `hinweise` meldet 0 Fehler und 0 Hinweise bei 107 Rechtssatz-Zitaten.
+* `check_sources` endet mit Exit 0, `richtlinien_gate` meldet 0 Fehler, `module_erzeugen --pruefen` ist OK.
+* Die Linkprüfung endet mit Exit 0 (zwei BPGG-Warnungen, Bestand).
+* Die Namen sind eindeutig, und alle Namen der Modultabellen gibt es.
+
 ## Offen und nicht geprüft
 
 * **Gate und Vollbau sind nicht gelaufen** (nicht verlangt). `verify/zitate_gate.py` ist nicht gelaufen (der RIS-Zwischenspeicher des Klons ist unvollständig).
-* **Kein Mensch hat den Inhalt geprüft, und es gab noch kein unabhängiges Review.** Der Hauptagent des Pakets hat die Berichte und Prüfungen durchgesehen und einzelne Definitionen gelesen (§ 98, § 125), die Module aber nicht Zeile für Zeile gegen den Text.
+* **Kein Mensch hat den Inhalt geprüft.** Das unabhängige Review des Projekt-Hauptagenten (`reviews/2026-12-20-gmbhg-paket-5-review.md`) ist ebenfalls maschinell; seine Befunde sind unter „Review und Fix“ behandelt. Der Hauptagent des Pakets hat die Berichte und Prüfungen durchgesehen und einzelne Definitionen gelesen (§ 98, § 125), die Module aber nicht Zeile für Zeile gegen den Text.
 * **Annahmen, die ein Review prüfen sollte:**
   * § 89 Abs 1: Konkurs gibt `offen`, weil die IO nicht modelliert ist.
   * § 88 Abs 2: Eintragungsweg bei ‚mangels Vermögens‘, Fusion und vertraglichen Gründen gibt `none`.

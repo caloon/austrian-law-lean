@@ -122,14 +122,14 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 89 (23 Treffer), § 90 (14 
 
 ## Spannungen
 
-### Antrag auf Ernennung anderer Liquidatoren: wer nicht genannt ist, ist ausgeschlossen
+### Antrag auf Ernennung anderer Liquidatoren: Beschränkung der Antragsteller (Folgerung)
 **Art:** Ergänzung
 
 **Wortlaut:** § 89 Abs 2 Satz 2 GmbHG: „Doch kann das Handelsgericht auch außer dem Falle des § 88 Abs. 3 auf Antrag des Aufsichtsrates oder auf Antrag von Gesellschaftern, deren Stammeinlagen den zehnten Teil des Stammkapitals oder den Nennbetrag von 700 000 Euro oder eine im Gesellschaftsvertrag festgelegte geringere Höhe erreichen, aus wichtigen Gründen neben diesen oder an deren Stelle andere Liquidatoren ernennen.“ (`NOR40078416`)
 
 **Rechtsprechung:** OGH RS0132583, 6Ob26/19w, 2019-02-27: »Im Liquidationsstadium sind wichtige Gründe im Sinn des § 89 GmbHG nicht der Prüfungsmaßstab nach § 15a GmbHG, andernfalls die Beschränkung der Antragslegitimation nach § 89 GmbHG unterlaufen würde.«
 
-**Modell:** `ernennung89` rechnet beide Sichten: Ein Antrag anderer Personen oder einer Minderheit unter der Schwelle ist nach dem Wortlaut ‚nicht geregelt‘ (der Satz nennt die Antragsteller, ohne andere auszuschließen), nach der Rechtsprechung `ausgeschlossen` (`ernennung89_sichten`).
+**Modell:** `ernennung89` rechnet beide Sichten: Ein Antrag anderer Personen oder einer Minderheit unter der Schwelle ist nach dem Wortlaut ‚nicht geregelt‘ (der Satz nennt die Antragsteller, ohne andere auszuschließen), in der Sicht der Rechtsprechung `ausgeschlossen` (`ernennung89_sichten`). Das ist eine Folgerung: Der Rechtssatz sagt, die wichtigen Gründe des § 89 seien nicht der Maßstab des § 15a, und setzt dabei eine ‚Beschränkung der Antragslegitimation nach § 89‘ voraus; dass andere Antragsteller ausgeschlossen sind, sagt er nicht ausdrücklich.
 
 ### Ermächtigung eines Liquidators nach § 150 Abs 2 UGB
 **Art:** Ergänzung
@@ -140,7 +140,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 89 (23 Treffer), § 90 (14 
 
 **Modell:** `vertretung90` rechnet ohne Ermächtigung wie § 150 Abs 1 UGB (`UGB.LiquidationGesellschaft.handelnWirksam`). Mit Ermächtigung ist das Handeln eines Teils der Liquidatoren nach dem Wortlaut `offen` (§ 150 Abs 2 ist nicht genannt), nach der Rechtsprechung wirksam (`vertretung90_ermaechtigung`).
 
-### Löschung: Erklärung über den ordnungsgemäßen Abschluss statt Entlastung
+### Löschung: Erklärung über den ordnungsgemäßen Abschluss zusätzlich zur Entlastung (Lesart)
 **Art:** Gerichte
 
 **Wortlaut:** § 93 Abs 1 GmbHG: „Nach Beendigung der Liquidation haben die Liquidatoren unter Nachweisung der durch Beschluß der Gesellschafter erwirkten Entlastung bei dem Handelsgerichte um die Löschung der Liquidationsfirma anzusuchen.“ (`NOR40013464`)
@@ -176,9 +176,9 @@ Das Modul `Liquidation89` bildet §§ 89 bis 95 in Definitionen und Sätzen ab; 
 * **Abgleich mit `GmbHG.Stammeinlagen61` (`ausschreibung90_und_63`):** § 63 Abs 2 lässt eine andere Bestimmung zu, § 90 Abs 3 Satz 2 verlangt ‚stets‘ das Verhältnis: eine unverhältnismäßige Einforderung ist nach § 90 `ausgeschlossen`.
 * **Abgleich mit `GmbHG.Vertragsaenderung49` (`veraeusserung90_wie_50`):** Die Veräußerung als Ganzes braucht für alle Stimmenzahlen genau die Mehrheit einer Abänderung des Vertrags ohne Vertragsbestimmung.
 * **Abgleich mit `GmbHG.Minderheitsrechte45` (`pruefung91_und_45`):** Die Prüfung des Jahresabschlusses (§ 211 Abs 3 Satz 2 AktG sinngemäß) verlangt 5 vom Hundert oder 350 000 Euro; 6 vom Hundert reichen dort, für die Sonderprüfung nach § 45 nicht.
-* **Abgleich mit `GmbHG.Nachschuesse72` (`sperrfrist91_wie_74`):** Die drei Monate des § 91 Abs 3 und des § 74 Abs 2 enden für alle Tage gleich.
-* **Abgleich mit `GmbHG.Kapitalerhaltung82` (`anteil91_wie_82`):** Der Anteil an der Verteilung (§ 91 Abs 3 Satz 2) rechnet für alle Eingaben wie der Anteil am Bilanzgewinn (§ 82 Abs 2).
-* **Abgleich mit `GmbHG.Pflichten21`, `GmbHG.Haftung25`, `GmbHG.Geschaeftsfuehrer15` (`verweis92_umfang`, `verbot89_nie`, `haftung92_wie_25`, `notliquidator92_wie_15a`):** § 24 gilt für Liquidatoren nie, § 25 und § 15a gelten wie für Geschäftsführer.
+* **`GmbHG.Kapitalerhaltung82` (`anteil91_beispiele`):** Der Anteil an der Verteilung (§ 91 Abs 3 Satz 2) ist gleich lautend mit dem Anteil am Bilanzgewinn (§ 82 Abs 2) und rechnet über `Kapitalerhaltung82.anspruchAufGewinnanteil82`.
+* **Lesart der Schuldenberichtigung (`verteilung91_lesarten`):** Ob die Berichtigung und Sicherstellung der Schulden Bedingung der Verteilung ist oder nur ihr Objekt bestimmt, ist Lesart (`Lesart91`); sie weichen nach Ablauf der Frist bei nicht berichtigten Schulden ab. `verteilung91` rechnet in der Lesart der Bedingung (RS0103902, RS0060106).
+* **Abgleich mit `GmbHG.Pflichten21`, `GmbHG.Haftung25`, `GmbHG.Geschaeftsfuehrer15` (`verweis92_umfang`, `verbot89_nie`, `haftung92_wie_25`, `notliquidator92_wie_15a`):** § 24 ist auf Liquidatoren nicht anzuwenden (`ausgeschlossen`), § 25 und § 15a gelten wie für Geschäftsführer.
 * **Abgleich mit `UGB.AnmeldungErloeschensEinsichtsrecht` (`einsicht93_und_157`, `verwahrer93_wie_157`):** Gesellschafter und Rechtsnachfolger (Erben) haben das Einsichtsrecht wie bei § 157 UGB; Gläubiger haben es nach § 93 Abs 4 Satz 2 mit Ermächtigung des Gerichts, § 157 UGB nennt sie nicht. Der Verwahrer wird in beiden Fällen ohne Bestimmung der Beteiligten vom Gericht bestimmt.
 * **Abgleich mit `GmbHG.Aufloesung84` (`liquidation94_wie_89`, `einstellung94_wie_86`):** Nach Auflösung durch Verwaltungsbehörde oder Handelsgericht folgt die Liquidation; die Einstellung der Organe setzt dieselben Gründe wie die Verfügung nach § 86 voraus.
 * **Fristen (`verteilung91_feiertag`, `aufbewahrung93_rahmen`):** Veröffentlichung des Gläubigeraufrufs am 8. 9. 2026: die drei Monate enden am Feiertag 8. 12.; Verteilung am 8. 12. `ausgeschlossen`, am 9. 12. `offen`, am 10. 12. zulässig. Liquidation 2026 beendet: Aufbewahrung bis Samstag, 31. 12. 2033, im Rahmen bis Montag, 2. 1. 2034.
@@ -204,7 +204,7 @@ Voller Lauf (`tools/mutiere.py`, `-j 2`): 193 Mutanten, 166 gültig, 154 getöte
 * Argumenttausch in `Nachschuesse72.anwenden73`, gleichwertig, weil der Verweis `besteht` gibt und das Zielergebnis nie `ausgeschlossen` ist:
   * `beschlussGegenstand91`: das Ziel ist `besteht` oder ‚nicht geregelt‘.
   * `pruefung91`: das Ziel ist `folgeWenn`.
-* `verbot89`, `imAmt` negiert: gleichwertig, weil `verweis92 .p24` `ausgeschlossen` gibt und das Ergebnis deshalb für alle Eingaben ‚nicht geregelt‘ ist (`verbot89_nie`, § 89 Abs 5).
+* `verbot89`, `imAmt` negiert: gleichwertig, weil `verweis92 .p24` `ausgeschlossen` gibt und das Ergebnis deshalb für alle Eingaben gleich ist (`verbot89_nie`, § 89 Abs 5; seit dem Review `ausgeschlossen` über `anwenden92`).
 
 Nachlauf mit `-j 1 --def pruefung91 betrag211_91 aufbewahrung93 liquidation94`: 24 Mutanten, 18 gültig, 16 getötet, 2 überlebt, 6 ungültig. Die zwei Überlebenden sind die gleichwertigen in `pruefung91` (Verweisziel `.abs4`, Argumenttausch). Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-Liquidation89/hand_*.lean`), alle getötet:
 
@@ -215,6 +215,13 @@ Nachlauf mit `-j 1 --def pruefung91 betrag211_91 aufbewahrung93 liquidation94`: 
 * `einsichtGegen93`: die Sicht der Rechtsprechung gibt ‚nicht geregelt‘.
 * `aufstellung91`: ohne Lagebericht.
 
+
+Nachlauf nach dem Review mit `-j 1 --def`, über `anwenden92`, `verbot89`, `haftung92`, `notliquidator92`, `bestellungNotliquidator92`, `verteilungNach91`, `verteilung91` und `anteil91`: 26 Mutanten, 19 gültig, 16 getötet, 3 überlebt, 7 ungültig. Alle drei Überlebenden sind gleichwertig:
+
+* `verbot89`: `imAmt` negiert, und `gleicherGeschaeftszweig` mit `einwilligung` vertauscht. `anwenden92 .p24` gibt für jedes Zielergebnis `ausgeschlossen`.
+* `haftung92`: `.p25` gegen `.p15a`. `verweis92` gibt für beide `besteht`.
+
+`sperrfrist91_wie_74` und `anteil91_wie_82` (reine `rfl`-Sätze) sind gestrichen; `anteil91` rechnet jetzt über `Kapitalerhaltung82.anspruchAufGewinnanteil82`.
 ## Nicht modelliert
 
 Nicht abgebildet sind die Fortsetzung der aufgelösten Gesellschaft, die Insolvenzverwertung, die Bindung an rechtskräftige Bestellungen, Kuratoren, die sofortige Wirkung der Abberufung, Rechnungslegung für frühere Geschäftsjahre (RS0116955) und der allgemeine Informationsanspruch.
@@ -336,7 +343,7 @@ inductive Antrag89 where
 
 /-- **§ 89 Abs 2 Satz 2 (Voraussetzungen, eine Sicht):** Kann das Handelsgericht auf diesen Antrag andere Liquidatoren ernennen?
     * Aufsichtsrat: `folgeWenn` wichtiger Grund.
-    * Gesellschafter: erreicht die Minderheit (`Minderheitsrechte45.minderheitErreicht48`, gleiche Schwelle) `folgeWenn` wichtiger Grund; sonst nach dem Wortlaut ‚nicht geregelt‘, nach OGH RS0132583 `ausgeschlossen`.
+    * Gesellschafter: erreicht die Minderheit (`Minderheitsrechte45.minderheitErreicht48`, gleiche Schwelle) `folgeWenn` wichtiger Grund; sonst nach dem Wortlaut ‚nicht geregelt‘, in der Sicht der Rechtsprechung `ausgeschlossen` (Folgerung aus der ‚Beschränkung der Antragslegitimation‘, die OGH RS0132583 voraussetzt; ausdrücklich sagt der Rechtssatz das nicht).
     * Andere: ebenso.
     * Unmögliche Beträge (`minderheitErreicht48` gibt `none`): `none`.
     * @key 10001720/p89/abs2/satz2 -/
@@ -435,28 +442,35 @@ def verweis92 : Bestimmung92 → Ausgang
   | .p16 | .p17 => .nichtGeregelt
   | .p15a | .p22 | .p25 => .besteht
 
-/-- **§ 89 Abs 5 mit § 24:** Verstößt der Liquidator gegen das Verbot des § 24? Über `verweis92` und `Nachschuesse72.anwenden73`: nie `besteht`.
+/-- **§ 92 Abs 1 (Verweis anwenden):** Ist die Bestimmung ausdrücklich nicht anzuwenden (`verweis92` gibt `ausgeschlossen`, § 89 Abs 5), ist das Ergebnis `ausgeschlossen`; sonst wie `Nachschuesse72.anwenden73` (anwendbar: das Zielergebnis; nicht geregelt: ‚nicht geregelt‘).
+    * @key 10001720/p92/abs1 -/
+def anwenden92 (b : Bestimmung92) (ziel : Ausgang) : Ausgang :=
+  match verweis92 b with
+  | .ausgeschlossen => .ausgeschlossen
+  | v => Nachschuesse72.anwenden73 v ziel
+
+/-- **§ 89 Abs 5 mit § 24:** Trifft den Liquidator das Verbot des § 24? ‚findet … keine Anwendung‘: für alle Eingaben `ausgeschlossen` (`anwenden92`).
     * @key 10001720/p89/abs5 -/
 def verbot89 (imAmt : Bool) (t : Pflichten21.Taetigkeit24) (gleicherGeschaeftszweig einwilligung : Wertung) : Ausgang :=
-  Nachschuesse72.anwenden73 (verweis92 .p24) (Pflichten21.verstoss24 imAmt t gleicherGeschaeftszweig einwilligung)
+  anwenden92 .p24 (Pflichten21.verstoss24 imAmt t gleicherGeschaeftszweig einwilligung)
 
 /-- **§ 92 Abs 1 mit § 25:** Haftet der Liquidator der Gesellschaft? Sinngemäß wie ein Geschäftsführer (`Haftung25.ersatzpflicht25`).
     * @key 10001720/p92/abs1 -/
 def haftung92 (obliegenheitVerletzt schadenDarausEntstanden : Wertung) : Ausgang :=
-  Nachschuesse72.anwenden73 (verweis92 .p25) (Haftung25.ersatzpflicht25 .geschaeftsfuehrer obliegenheitVerletzt schadenDarausEntstanden)
+  anwenden92 .p25 (Haftung25.ersatzpflicht25 .geschaeftsfuehrer obliegenheitVerletzt schadenDarausEntstanden)
 
 /-- **§ 92 Abs 1 mit § 15a:** Notliquidator wie Notgeschäftsführer (`Geschaeftsfuehrer15.notgeschaeftsfuehrer15a`, OGH RS0118770).
     * @key 10001720/p92/abs1 -/
 def notliquidator92 (erforderlicheFehlen keinerMitAufenthaltImInland antragEinesBeteiligten : Bool)
     (vertretungLahmgelegt dringend organeKoennenSelbstAbhelfen : Wertung) : Ausgang :=
-  Nachschuesse72.anwenden73 (verweis92 .p15a)
+  anwenden92 .p15a
     (Geschaeftsfuehrer15.notgeschaeftsfuehrer15a erforderlicheFehlen keinerMitAufenthaltImInland antragEinesBeteiligten
       vertretungLahmgelegt dringend organeKoennenSelbstAbhelfen)
 
 /-- **§ 92 Abs 1 mit § 15a Abs 2 (OGH RS0119046):** Die Bestellung des Notliquidators wird mit seiner Zustimmung wirksam (`Geschaeftsfuehrer15.bestellungsbeschlussWirksam15a`).
     * @key 10001720/p92/abs1 -/
 def bestellungNotliquidator92 (zustimmung : Wertung) (zugestellt anderesAngeordnet : Bool) : Ausgang :=
-  Nachschuesse72.anwenden73 (verweis92 .p15a) (Geschaeftsfuehrer15.bestellungsbeschlussWirksam15a zustimmung zugestellt anderesAngeordnet)
+  anwenden92 .p15a (Geschaeftsfuehrer15.bestellungsbeschlussWirksam15a zustimmung zugestellt anderesAngeordnet)
 
 /-- **§ 92 Abs 2:** Gelten die Anordnungen des Gesetzes über die Gesellschafter, die Gesellschaft gegenüber Dritten und den Aufsichtsrat weiter? Bis zur Beendigung der Liquidation `besteht`, soweit sich aus dem Abschnitt und dem Zweck der Liquidation nichts anderes ergibt (Wertung `abweichend`); nach der Beendigung sagt der Absatz nichts.
     * @key 10001720/p92/abs2 -/
@@ -678,13 +692,21 @@ def zurueckbehaltung91 : Schuld91 → Behandlung91
 def sperrfristEnde91 (k : Fristkalender) (veroeffentlichung : KalenderTag) : Ende :=
   Kapitalherabsetzung54.rahmenOffen54 .keine .art5 k (Datum.plusMonate veroeffentlichung.val 3).toTag
 
-/-- **§ 91 Abs 3 Satz 1 (OGH RS0103902, RS0060106):** Dürfen die Liquidatoren am Tag `tag` das Vermögen verteilen?
+/-- Was ‚das nach Berichtigung und Sicherstellung der Schulden verbleibende Vermögen‘ in § 91 Abs 3 Satz 1 ist (Lesart, keine Voreinstellung). -/
+inductive Lesart91 where
+  /-- Die Berichtigung und Sicherstellung ist Bedingung der Verteilung (gestützt auf OGH RS0103902 und RS0060106: ‚erst nach Berichtigung‘). -/
+  | bedingung
+  /-- Sie bestimmt das Objekt der Verteilung (den Rest); eine Bedingung nennt der Satz nicht. -/
+  | objekt
+  deriving DecidableEq, Repr
+
+/-- **§ 91 Abs 3 Satz 1 (eine Lesart):** Dürfen die Liquidatoren am Tag `tag` das Vermögen verteilen?
     * Ohne Veröffentlichung des Aufrufs läuft die Frist nicht: `ausgeschlossen`.
     * ‚nicht vor Ablauf von drei Monaten‘: bis zum frühesten Ende `ausgeschlossen`, im Rahmen `offen`.
-    * Danach ist die Berichtigung und Sicherstellung der Schulden notwendige Bedingung (`notwendigeBedingung`).
+    * Danach in `Lesart91.bedingung` die Berichtigung und Sicherstellung der Schulden als notwendige Bedingung (`notwendigeBedingung`); in `Lesart91.objekt` ‚nicht geregelt‘ (verteilt wird der Rest).
     * Ein Tag vor der Veröffentlichung: `none`.
     * @key 10001720/p91/abs3/satz1 -/
-def verteilung91 (k : Fristkalender) (veroeffentlichung : Option KalenderTag) (tag : KalenderTag)
+def verteilungNach91 (l : Lesart91) (k : Fristkalender) (veroeffentlichung : Option KalenderTag) (tag : KalenderTag)
     (schuldenBerichtigtUndSichergestellt : Wertung) : Option Ausgang :=
   match veroeffentlichung with
   | none => some .ausgeschlossen
@@ -693,14 +715,20 @@ def verteilung91 (k : Fristkalender) (veroeffentlichung : Option KalenderTag) (t
     else some (match (sperrfristEnde91 k v).rechtzeitig tag.val.toTag with
       | .ja => .ausgeschlossen
       | .offen => .offen
-      | .nein => notwendigeBedingung schuldenBerichtigtUndSichergestellt)
+      | .nein => match l with
+        | .bedingung => notwendigeBedingung schuldenBerichtigtUndSichergestellt
+        | .objekt => .nichtGeregelt)
 
-/-- **§ 91 Abs 3 Satz 2 (OGH RS0060114):** Steht dem Gesellschafter der begehrte Betrag aus der Verteilung zu? Ohne besondere Bestimmung des Vertrags nach dem Verhältnis der eingezahlten Stammeinlagen (Kreuzmultiplikation): bis zum Anteil `besteht`, darüber `ausgeschlossen`. Mit besonderer Bestimmung rechnet das Modell sie nicht: bis zum verteilbaren Betrag ‚nicht geregelt‘, darüber `ausgeschlossen`. Keine eingezahlten Stammeinlagen oder eigene über der Summe: `none`.
+/-- **§ 91 Abs 3 Satz 1 in `Lesart91.bedingung`:** `verteilungNach91 .bedingung`; so rechnen die Verweise (etwa § 113 Abs 2 in `GmbHG.AuslaendischeGesellschaften107`). Die andere Lesart und die Abweichung: `verteilung91_lesarten`.
+    * @key 10001720/p91/abs3/satz1 -/
+def verteilung91 (k : Fristkalender) (veroeffentlichung : Option KalenderTag) (tag : KalenderTag)
+    (schuldenBerichtigtUndSichergestellt : Wertung) : Option Ausgang :=
+  verteilungNach91 .bedingung k veroeffentlichung tag schuldenBerichtigtUndSichergestellt
+
+/-- **§ 91 Abs 3 Satz 2 (OGH RS0060114):** Steht dem Gesellschafter der begehrte Betrag aus der Verteilung zu? Ohne besondere Bestimmung des Vertrags nach dem Verhältnis der eingezahlten Stammeinlagen (Kreuzmultiplikation): bis zum Anteil `besteht`, darüber `ausgeschlossen`. Mit besonderer Bestimmung rechnet das Modell sie nicht: bis zum verteilbaren Betrag ‚nicht geregelt‘, darüber `ausgeschlossen`. Keine eingezahlten Stammeinlagen oder eigene über der Summe: `none`. Gleich lautend mit § 82 Abs 2 (‚in Ermangelung besonderer Bestimmungen … nach Verhältnis der eingezahlten Stammeinlagen‘): gerechnet über `Kapitalerhaltung82.anspruchAufGewinnanteil82`.
     * @key 10001720/p91/abs3/satz2 -/
 def anteil91 (besondereBestimmung : Bool) (verteilbar eingezahlt summeEingezahlt begehrt : Nat) : Option Ausgang :=
-  if summeEingezahlt = 0 ∨ summeEingezahlt < eingezahlt then none
-  else if besondereBestimmung then some (if begehrt ≤ verteilbar then .nichtGeregelt else .ausgeschlossen)
-  else some (if begehrt * summeEingezahlt ≤ verteilbar * eingezahlt then .besteht else .ausgeschlossen)
+  Kapitalerhaltung82.anspruchAufGewinnanteil82 besondereBestimmung verteilbar eingezahlt summeEingezahlt begehrt
 
 /-- **§ 91 Abs 4:** Sind nicht behobene Beträge vor Beendigung zu Gericht zu erlegen? Mit nicht behobenen Beträgen `besteht` die Pflicht, ohne sie sagt der Absatz nichts. Nach der Beendigung sagt er nichts.
     * @key 10001720/p91/abs4 -/
@@ -940,24 +968,24 @@ theorem verweis92_umfang :
     verweis92 .p15a = .besteht ∧ verweis92 .p22 = .besteht ∧ verweis92 .p25 = .besteht ∧
     verweis92 .p16 = .nichtGeregelt ∧ verweis92 .p17 = .nichtGeregelt ∧ verweis92 .p24 = .ausgeschlossen := by decide
 
-/-- **Abgleich mit `GmbHG.Pflichten21` (§ 89 Abs 5, für alle Eingaben):** Das Verbot des § 24 trifft den Liquidator nie, obwohl es den Geschäftsführer treffen kann. -/
+/-- **Abgleich mit `GmbHG.Pflichten21` (§ 89 Abs 5, für alle Eingaben):** Das Verbot des § 24 ist auf den Liquidator nicht anzuwenden (`ausgeschlossen`), obwohl es den Geschäftsführer treffen kann. -/
 theorem verbot89_nie (imAmt : Bool) (t : Pflichten21.Taetigkeit24) (g e : Wertung) :
-    verbot89 imAmt t g e = .nichtGeregelt ∧
+    verbot89 imAmt t g e = .ausgeschlossen ∧
     Pflichten21.verstoss24 true .geschaeftFuerEigeneRechnung .ja .nein = .besteht := by
   refine ⟨?_, by decide⟩
-  simp [verbot89, verweis92, Nachschuesse72.anwenden73]
+  simp [verbot89, anwenden92, verweis92]
 
 /-- **Abgleich mit `GmbHG.Haftung25` (§ 92 Abs 1, für alle Wertungen):** Der Liquidator haftet wie ein Geschäftsführer. -/
 theorem haftung92_wie_25 (o s : Wertung) :
     haftung92 o s = Haftung25.ersatzpflicht25 .geschaeftsfuehrer o s := by
-  simp [haftung92, verweis92, Nachschuesse72.anwenden73]
+  simp [haftung92, anwenden92, verweis92, Nachschuesse72.anwenden73]
 
 /-- **Abgleich mit `GmbHG.Geschaeftsfuehrer15` (§ 92 Abs 1 mit § 15a, für alle Eingaben):** Notliquidator wie Notgeschäftsführer; die Bestellung wirkt mit Zustimmung und Zustellung (RS0119046). -/
 theorem notliquidator92_wie_15a (a b c : Bool) (x y z : Wertung) :
     notliquidator92 a b c x y z = Geschaeftsfuehrer15.notgeschaeftsfuehrer15a a b c x y z ∧
     bestellungNotliquidator92 .ja true false = .besteht ∧ bestellungNotliquidator92 .nein true false = .ausgeschlossen := by
   refine ⟨?_, by decide, by decide⟩
-  simp [notliquidator92, verweis92, Nachschuesse72.anwenden73]
+  simp [notliquidator92, anwenden92, verweis92, Nachschuesse72.anwenden73]
 
 /-- **§ 92 Abs 2:** Vor Beendigung gilt das Gesetz weiter, wenn nichts anderes folgt; bei Abweichung nicht; nach Beendigung sagt der Absatz nichts. -/
 theorem fortgeltung92_beispiele :
@@ -1071,10 +1099,6 @@ theorem zurueckbehaltung91_beispiele :
     zurueckbehaltung91 .nichtFaellig = .zurueckbehalten ∧ zurueckbehaltung91 .streitig = .zurueckbehalten ∧
     zurueckbehaltung91 .schwebend = .zurueckbehalten := by decide
 
-/-- **Abgleich mit `GmbHG.Nachschuesse72` (§ 91 Abs 3 und § 74 Abs 2, für alle Tage):** Die drei Monate enden gleich. -/
-theorem sperrfrist91_wie_74 (k : Fristkalender) (t : KalenderTag) :
-    sperrfristEnde91 k t = Nachschuesse72.sperrfristEnde74 k t := rfl
-
 /-- **§ 91 Abs 3 Satz 1, Ende am Feiertag:** Veröffentlichung am 8. 9. 2026; die drei Monate enden am Feiertag 8. 12. (Rahmen bis 9. 12.). Verteilung am 8. 12. `ausgeschlossen`, am 9. 12. `offen`, am 10. 12. zulässig (‚nicht geregelt‘), wenn die Schulden berichtigt und sichergestellt sind; sonst `ausgeschlossen`. Ohne Veröffentlichung `ausgeschlossen`; vor ihr `none`; am Tag der Veröffentlichung `ausgeschlossen`. -/
 theorem verteilung91_feiertag :
     sperrfristEnde91 (argKalender .offen) (kt 2026 9 8) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
@@ -1088,9 +1112,16 @@ theorem verteilung91_feiertag :
     verteilung91 (argKalender .offen) (some (kt 2026 9 8)) (kt 2026 9 8) .ja = some .ausgeschlossen := by
   decide +kernel
 
-/-- **Abgleich mit `GmbHG.Kapitalerhaltung82` (§ 91 Abs 3 Satz 2 und § 82 Abs 2, für alle Eingaben):** Der Anteil an der Verteilung rechnet wie der Anteil am Bilanzgewinn. -/
-theorem anteil91_wie_82 (b : Bool) (v e s x : Nat) :
-    anteil91 b v e s x = Kapitalerhaltung82.anspruchAufGewinnanteil82 b v e s x := rfl
+/-- **§ 91 Abs 3 Satz 1, Lesarten:** Nach Ablauf der Frist (10. 12. 2026) mit nicht berichtigten Schulden: als Bedingung `ausgeschlossen`, als Objekt der Verteilung ‚nicht geregelt‘; bei berichtigten Schulden in beiden ‚nicht geregelt‘; vor Ablauf in beiden `ausgeschlossen`. -/
+theorem verteilung91_lesarten :
+    verteilungNach91 .bedingung (argKalender .offen) (some (kt 2026 9 8)) (kt 2026 12 10) .nein = some .ausgeschlossen ∧
+    verteilungNach91 .objekt (argKalender .offen) (some (kt 2026 9 8)) (kt 2026 12 10) .nein = some .nichtGeregelt ∧
+    verteilungNach91 .objekt (argKalender .offen) (some (kt 2026 9 8)) (kt 2026 12 10) .ja = some .nichtGeregelt ∧
+    verteilungNach91 .objekt (argKalender .offen) (some (kt 2026 9 8)) (kt 2026 12 8) .nein = some .ausgeschlossen ∧
+    verteilungNach91 .objekt (argKalender .offen) (some (kt 2026 9 8)) (kt 2026 12 9) .nein = some .offen ∧
+    verteilungNach91 .objekt (argKalender .offen) none (kt 2026 12 10) .ja = some .ausgeschlossen ∧
+    verteilungNach91 .objekt (argKalender .offen) (some (kt 2026 9 8)) (kt 2026 9 7) .ja = none := by
+  decide +kernel
 
 /-- **§ 91 Abs 3 Satz 2 und Abs 4:** 1 000 zu verteilen, ein Viertel eingezahlt: 250 `besteht`, 251 `ausgeschlossen`. Erlag nicht behobener Beträge vor Beendigung `besteht`. -/
 theorem anteil91_beispiele :

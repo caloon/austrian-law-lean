@@ -77,6 +77,8 @@ Zitate:
   * § 225a Abs 3 Z 4 AktG: „Der Mangel der notariellen Beurkundung des Verschmelzungsvertrags wird geheilt.“
 * **Verweisziel des § 96 Abs 2 (AktG, Gesetzesnummer `10002070`, `NOR40248483`):**
   * § 226 Abs 1 Satz 1 AktG: „Den Gläubigern der beteiligten Gesellschaften ist, wenn sie sich binnen sechs Monaten nach der Eintragung der Verschmelzung zu diesem Zwecke melden, Sicherheit zu leisten, soweit sie nicht Befriedigung verlangen können; dieses Recht steht den Gläubigern jedoch nur zu, wenn sie glaubhaft machen, daß durch die Verschmelzung die Erfüllung ihrer Forderung gefährdet wird.“
+  * § 226 Abs 2 AktG: „Das Recht, Sicherheitsleistung zu verlangen, steht solchen Gläubigern nicht zu, die im Insolvenzverfahren ein Recht auf vorzugsweise Befriedigung aus einer nach gesetzlicher Vorschrift zu ihrem Schutz errichteten und behördlich überwachten Deckungsmasse haben.“
+  * § 226 Abs 3 AktG: „Den Inhabern von Schuldverschreibungen und Genußrechten sind gleichwertige Rechte zu gewähren oder die Änderung der Rechte oder das Recht selbst angemessen abzugelten.“
 * **Verweisziel des § 96 Abs 2 (AktG, Gesetzesnummer `10002070`, `NOR40130158`):**
   * § 232 Abs 2 AktG: „Die §§ 220a bis 220c und § 221a Abs. 1 bis 3 sind nicht anzuwenden, wenn sämtliche Aktionäre aller beteiligten Gesellschaften schriftlich oder in der Niederschrift zur Hauptversammlung auf die Einhaltung dieser Bestimmungen verzichten.“
 
@@ -159,6 +161,8 @@ Gleichwertig und deshalb überlebend (25 im vollen Lauf):
 
 Handmutanten für Definitionen ohne gültigen Werkzeug-Mutanten (Kopien unter `~/scratch/gmbhg/tmp-Verschmelzung96/`), alle getötet: `verweisung96` ohne Ausschluss des § 221a Abs 1 AktG (`verweisung96_umfang`, `unterlagen97_beispiele`), `anmeldungEnde96` mit `Regel.abgb903` statt `Regel.keine` und mit `Regel.keine` statt `Regel.art5` (`schlussbilanz96_feiertag`), `wartezeitEndeNach97` stets mit der Differenz (`frist97_feiertag`), `beschlussRechtzeitigNach97` ohne Verneinung (`frist97_samstag`, `frist97_feiertag`), `form98` mit ‚nicht geregelt‘ für den Notariatsakt (`form98_wie_49`, `beschluss98_beispiele`), `verweisung77_99` mit Verweis auf § 77 Satz 3 (`vinkulierung99_beispiele`).
 
+Nachlauf nach dem Review (§ 226 Abs 2 und 3 AktG in `sicherheit96`, neu `rechteInhaber96`) mit `-j 1` über `sicherheit96`, `rechteInhaber96` und `verweisung96`: 17 Mutanten, 12 gültig, 9 getötet, 3 überlebt, 5 ungültig. Die drei Überlebenden sind gleichwertig: zwei Tausche des Verweisziels zwischen § 226 Abs 1, 2 und 3 AktG (alle `besteht` in `verweisung96`) und ein Tausch der Glieder des Kleene-‚und‘.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind Inhalt und Aufstellung von Verschmelzungsvertrag, Bericht, Prüfung und Schlussbilanz (§§ 220 bis 220c AktG über den Verweis), der Inhalt der Zwischenbilanz (§ 221a Abs 3 und 4 AktG), die Verschmelzung ohne Gewährung von Anteilen (§ 224 AktG), die Eintragung (§ 225a Abs 1 und 2 AktG), die Haftung der Organe und die Überprüfung des Umtauschverhältnisses (§§ 225b ff, 227 ff AktG), die Konzernverschmelzung nach § 232 Abs 1 und 1a AktG, die Umwandlung (RS0109700, RS0109701, RS0109702, RS0109699, RS0109697), die Auslegung von Aufgriffsrechten (RS0109698) und die versicherungs-, grundbuchs- und bilanzrechtlichen Rechtssätze RS0114789, RS0118486 und der zweite Satz von RS0112786.
@@ -168,7 +172,7 @@ Alle Stellen der §§ 96 bis 101 sind in Definitionen oder Sätzen zugeordnet; e
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 96, 97, 98, 99, 100, 101 GmbHG, OGH RS0112744, RS0112745, RS0117286, RS0060147, RS0117801, RS0123152 | `downstream96_wortlaut_und_rechtsprechung`, `verweisung96_umfang`, `schlussbilanz96_feiertag`, `frist97_wie_umgrstg`, `mehrheit98_wie_50`, `ersetzung99_wie_77`, `vorrecht101_wie_52`
+-- Modultabelle: §§ 96, 97, 98, 99, 100, 101 GmbHG, OGH RS0112744, RS0112745, RS0117286, RS0060147, RS0117801, RS0123152 | `downstream96_wortlaut_und_rechtsprechung`, `sicherheit96_beispiele`, `schlussbilanz96_feiertag`, `frist97_wie_umgrstg`, `mehrheit98_wie_50`, `ersetzung99_wie_77`, `vorrecht101_wie_52`
 
 namespace AustrianLawLean.GmbHG.Verschmelzung96
 
@@ -258,6 +262,10 @@ inductive ZielAktG96 where
   | p225aAbs3
   /-- § 226 Abs 1 AktG: Gläubigerschutz. -/
   | p226abs1
+  /-- § 226 Abs 2 AktG: kein Recht auf Sicherheit bei vorzugsweiser Befriedigung aus einer Deckungsmasse. -/
+  | p226abs2
+  /-- § 226 Abs 3 AktG: gleichwertige Rechte oder Abgeltung für Inhaber von Schuldverschreibungen und Genussrechten. -/
+  | p226abs3
   /-- § 232 Abs 2 AktG: Verzicht aller Aktionäre auf §§ 220a bis 220c und § 221a Abs 1 bis 3. -/
   | p232abs2
   /-- Die übrigen Vorschriften der §§ 220 bis 233 AktG. -/
@@ -333,14 +341,20 @@ def meldefristEnde96 (k : Fristkalender) (eintragung : KalenderTag) : Ende :=
 def gefaehrdung96 (glaubhaftGemacht : Wertung) (bilanzenNegativ : Bool) : Wertung :=
   if bilanzenNegativ then .ja else glaubhaftGemacht
 
-/-- **§ 96 Abs 2 mit § 226 Abs 1 Satz 1 AktG:** Ist dem Gläubiger Sicherheit zu leisten? Meldung binnen sechs Monaten nach der Eintragung (`meldefristEnde96`) und glaubhaft gemachte Gefährdung (‚nur, wenn‘; `gefaehrdung96`): `besteht`; fehlt eines, `ausgeschlossen`; offen bleibt `offen`. Kann er Befriedigung verlangen, ist keine Sicherheit zu leisten (‚soweit sie nicht‘; ‚nicht geregelt‘, er hat den Anspruch auf Befriedigung). Meldung vor der Eintragung: `none`.
+/-- **§ 96 Abs 2 mit § 226 Abs 1 Satz 1 AktG:** Ist dem Gläubiger Sicherheit zu leisten? Meldung binnen sechs Monaten nach der Eintragung (`meldefristEnde96`) und glaubhaft gemachte Gefährdung (‚nur, wenn‘; `gefaehrdung96`): `besteht`; fehlt eines, `ausgeschlossen`; offen bleibt `offen`. Kann er Befriedigung verlangen, ist keine Sicherheit zu leisten (‚soweit sie nicht‘; ‚nicht geregelt‘, er hat den Anspruch auf Befriedigung). Hat er im Insolvenzverfahren ein Recht auf vorzugsweise Befriedigung aus einer gesetzlichen, behördlich überwachten Deckungsmasse, ‚steht‘ ihm das Recht ‚nicht zu‘ (§ 226 Abs 2 AktG): `ausgeschlossen`, über den Verweis (`verweisung96 .p226abs2`). Meldung vor der Eintragung: `none`. Inhaber von Schuldverschreibungen und Genussrechten: `rechteInhaber96` (§ 226 Abs 3 AktG); der Text nimmt sie vom Recht auf Sicherheit nicht aus.
     * @key 10001720/p96/abs2 -/
-def sicherheit96 (k : Fristkalender) (eintragung meldung : KalenderTag) (gefaehrdung befriedigungVerlangbar : Wertung) : Option Ausgang :=
+def sicherheit96 (k : Fristkalender) (eintragung meldung : KalenderTag) (deckungsmasse : Bool) (gefaehrdung befriedigungVerlangbar : Wertung) : Option Ausgang :=
   if meldung.val.toTag < eintragung.val.toTag then none
+  else if deckungsmasse then some (anwenden73 (verweisung96 .p226abs2) .ausgeschlossen)
   else if befriedigungVerlangbar = .ja then some .nichtGeregelt
   else some (anwenden73 (verweisung96 .p226abs1)
     (ausWertung61 (Wertung.und ((meldefristEnde96 k eintragung).rechtzeitig meldung.val.toTag)
       (Wertung.und gefaehrdung (Wertung.nicht befriedigungVerlangbar)))))
+
+/-- **§ 96 Abs 2 mit § 226 Abs 3 AktG:** Den Inhabern von Schuldverschreibungen und Genussrechten ‚sind gleichwertige Rechte zu gewähren oder die Änderung der Rechte oder das Recht selbst angemessen abzugelten‘. Für einen solchen Inhaber `besteht` die Pflicht (über den Verweis `verweisung96 .p226abs3`); für andere Gläubiger sagt Abs 3 nichts. Was gleichwertig oder angemessen ist, rechnet das Modell nicht.
+    * @key 10001720/p96/abs2 -/
+def rechteInhaber96 (inhaberSchuldverschreibungOderGenussrecht : Bool) : Ausgang :=
+  if inhaberSchuldverschreibungOderGenussrecht then anwenden73 (verweisung96 .p226abs3) .besteht else .nichtGeregelt
 
 /-- Welche Sicht gerechnet wird: der Wortlaut oder die Rechtsprechung (keine Voreinstellung). -/
 inductive Sicht96 where
@@ -800,7 +814,7 @@ theorem art96_beispiele :
     verschmelzbar96 false .bestehendeGesellschaft 1 = some .nichtGeregelt ∧ verschmelzbar96 true .neueGesellschaft 0 = none ∧
     abwicklung96 .besteht = .ausgeschlossen ∧ abwicklung96 .nichtGeregelt = .nichtGeregelt := by decide
 
-/-- **§ 96 Abs 2, Umfang des Verweises (für alle Ziele):** Ausgeschlossen sind genau § 221 Abs 2 AktG (§ 98) und § 221a Abs 1 AktG (§ 97 Abs 1 Satz 3); offen genau die Bereitstellung, die Auflegung in der Versammlung und der Verzicht nach § 232 Abs 2 AktG; alles andere gilt sinngemäß. -/
+/-- **§ 96 Abs 2, Umfang des Verweises (für alle Ziele; entfaltet `verweisung96`, bindet den Umfang für den Mutationstest):** Ausgeschlossen sind genau § 221 Abs 2 AktG (§ 98) und § 221a Abs 1 AktG (§ 97 Abs 1 Satz 3); offen genau die Bereitstellung, die Auflegung in der Versammlung und der Verzicht nach § 232 Abs 2 AktG; alles andere gilt sinngemäß. -/
 theorem verweisung96_umfang (z : ZielAktG96) :
     (verweisung96 z = .ausgeschlossen ↔ z = .p221abs2 ∨ z = .p221aAbs1) ∧
     (verweisung96 z = .offen ↔ z = .p221aAbs2Bereitstellung ∨ z = .p221aAbs5Auflegung ∨ z = .p232abs2) ∧
@@ -838,20 +852,23 @@ theorem wirkung96_beispiele :
     wirkung96 (some (kt 2026 12 9)) (kt 2026 12 9) .kuendigungNach70VersVG = .ausgeschlossen ∧
     wirkung96 none (kt 2026 12 9) .vermoegenUndSchulden = .nichtGeregelt := by decide +kernel
 
-/-- **§ 96 Abs 2 mit § 226 Abs 1 AktG, Feiertag und Samstag:** Eintragung am 8. 6. 2026: Die sechs Monate enden am Feiertag 8. 12., in beiden Rahmen am 9. 12.; Meldung am 9. 12. mit glaubhafter Gefährdung: Sicherheit; am 10. 12. ausgeschlossen. Ohne Gefährdung ausgeschlossen, bei negativen Bilanzen evident (`gefaehrdung96`). Kann der Gläubiger Befriedigung verlangen, ‚nicht geregelt‘. Eintragung am 5. 6. 2026 (Ende am Samstag, 5. 12.): Meldung am 7. 12. `offen`. Meldung am Tag der Eintragung rechtzeitig, vor ihr `none`. -/
+/-- **§ 96 Abs 2 mit § 226 Abs 1 AktG, Feiertag und Samstag:** Eintragung am 8. 6. 2026: Die sechs Monate enden am Feiertag 8. 12., in beiden Rahmen am 9. 12.; Meldung am 9. 12. mit glaubhafter Gefährdung: Sicherheit; am 10. 12. ausgeschlossen. Ohne Gefährdung ausgeschlossen, bei negativen Bilanzen evident (`gefaehrdung96`). Kann der Gläubiger Befriedigung verlangen, ‚nicht geregelt‘. Eintragung am 5. 6. 2026 (Ende am Samstag, 5. 12.): Meldung am 7. 12. `offen`. Meldung am Tag der Eintragung rechtzeitig, vor ihr `none`. Gläubiger mit Vorrecht aus einer Deckungsmasse (§ 226 Abs 2 AktG): ausgeschlossen. Inhaber von Schuldverschreibungen oder Genussrechten: Pflicht nach § 226 Abs 3 AktG. -/
 theorem sicherheit96_beispiele :
     meldefristEnde96 (argKalender .offen) (kt 2026 6 8) = .am (tagNr 2026 12 9) ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) .ja .nein = some .besteht ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 10) .ja .nein = some .ausgeschlossen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) .nein .nein = some .ausgeschlossen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) (gefaehrdung96 .nein true) .nein = some .besteht ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) .ja .ja = some .nichtGeregelt ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) .ja .offen = some .offen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false .ja .nein = some .besteht ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 10) false .ja .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false .nein .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false (gefaehrdung96 .nein true) .nein = some .besteht ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false .ja .ja = some .nichtGeregelt ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false .ja .offen = some .offen ∧
     meldefristEnde96 (argKalender .offen) (kt 2026 6 5) = .offen (tagNr 2026 12 5) (tagNr 2026 12 7) ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 5) (kt 2026 12 7) .ja .nein = some .offen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 5) (kt 2026 12 8) .ja .nein = some .ausgeschlossen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 8) .ja .nein = some .besteht ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 7) .ja .nein = none := by
+    sicherheit96 (argKalender .offen) (kt 2026 6 5) (kt 2026 12 7) false .ja .nein = some .offen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 5) (kt 2026 12 8) false .ja .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 8) false .ja .nein = some .besteht ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 7) false .ja .nein = none ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) true .ja .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 7) true .ja .nein = none ∧
+    rechteInhaber96 true = .besteht ∧ rechteInhaber96 false = .nichtGeregelt := by
   decide +kernel
 
 /-- **Spannung (RS0112744, RS0112745, RS0112786):** Mutter mit 100 000 Euro auf Tochter mit 35 000 Euro Stammkapital, positiver Verkehrswert, Auskehrung festgelegt, aber keine Kapitalherabsetzung und kein Gläubigerschutz: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung ausgeschlossen, zusammen `offen`. Mit Gläubigerschutz in beiden Sichten erfüllt. Ohne Auskehrung oder ohne positiven Verkehrswert ausgeschlossen; ist die Mutter nicht höher ausgestattet, zählt die Herabsetzung nicht. Ein Stammkapital null `none`. -/

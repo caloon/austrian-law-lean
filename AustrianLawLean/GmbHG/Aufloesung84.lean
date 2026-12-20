@@ -7,6 +7,7 @@ import AustrianLawLean.GmbHG.Vertragsaenderung49
 import AustrianLawLean.GmbHG.Kapitalherabsetzung54
 import AustrianLawLean.UGB.OGAufloesung
 import AustrianLawLean.UmgrStG.Gesellschaftsrecht
+import AustrianLawLean.GmbHG.Verschmelzung96
 
 /-!
 # Auflösung der GmbH, Auflösung durch die Verwaltungsbehörde, Anmeldung und Eintragung (§§ 84, 86, 88 GmbHG)
@@ -78,7 +79,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 84 (47 Treffer), § 86 (0 T
 
 **Rechtsprechung:** OGH RS0114677, 3Ob57/00d, 2001: »Für eine analoge Anwendung des § 133 HGB beziehungsweise für eine Rechtsanalogie durch Einordnung der GmbH in die jederzeit aus wichtigen Gründen lösbaren Dauerschuldverhältnisse besteht mangels Vorliegens einer Gesetzeslücke keine Möglichkeit.«
 
-**Modell:** `sonstigerGrund84` gibt für den wichtigen Grund ohne Vertragsbestimmung nach dem Wortlaut ‚nicht geregelt‘ (§ 84 schweigt), nach der Rechtsprechung `ausgeschlossen`. `wichtiger_grund84_und_133` zeigt den Unterschied zur offenen Gesellschaft, bei der § 133 UGB die gerichtliche Auflösung trägt.
+**Modell:** `sonstigerGrund84` gibt für den wichtigen Grund ohne Vertragsbestimmung nach dem Wortlaut ‚nicht geregelt‘ (§ 84 schweigt), nach der Rechtsprechung `ausgeschlossen`. Das ist eine Folgerung: Der Rechtssatz verneint die Analogie zu § 133 HGB, eine Auflösung aus wichtigem Grund ohne Vertragsbestimmung ausdrücklich auszuschließen sagt er nicht. `wichtiger_grund84_und_133` zeigt den Unterschied zur offenen Gesellschaft, bei der § 133 UGB die gerichtliche Auflösung trägt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -96,7 +97,7 @@ Das Modul `Aufloesung84` bildet §§ 84, 86 und 88 in Definitionen und Sätzen a
 * **Abgleich mit `UGB.OGAufloesung` (`insolvenz84_und_131`, `insolvenz84_wortlaut_und_rechtsprechung`):** Für alle Insolvenzereignisse außer der noch nicht rechtskräftigen Konkurseröffnung löst die GmbH nach der Rechtsprechung genau dann auf, wenn die offene Gesellschaft nach § 131 Z 3 UGB aufgelöst wird. Abweichung: § 84 Abs 1 Z 4 knüpft an die Eröffnung des Konkursverfahrens, § 131 Z 3 UGB an die rechtskräftige Eröffnung.
 * **Abgleich mit `UGB.OGAufloesung` bei der gerichtlichen Auflösung (`wichtiger_grund84_und_133`):** Bei der offenen Gesellschaft löst die gerichtliche Entscheidung nach § 133 UGB auf; bei der GmbH ist die Auflösung aus wichtigem Grund ohne Vertragsbestimmung nach RS0114677 `ausgeschlossen`.
 * **Abgleich mit `GmbHG.Generalversammlung34` und `GmbHG.Vertragsaenderung49` (`beschluss84_lesarten`, `beschluss84_dreiviertel_wie_50`, `aenderung84_erst_nach_eintragung`):** In der Lesart des § 50 erreicht der Auflösungsbeschluss ohne Vertragsbestimmung die Mehrheit für alle Stimmenzahlen genau wie eine Abänderung des Vertrags (`Vertragsaenderung49.mehrheitErreicht50`). Eine durch Satzungsänderung festgelegte Mehrheit zählt erst ab dem Tag ihrer Eintragung (§ 49 Abs 2, RS0059704); `GmbHG.Generalversammlung34` führt RS0059704 als nicht modelliert.
-* **Abgleich mit `UmgrStG.Gesellschaftsrecht` (`fusion84_beispiele`):** Der Beschluss auf Fusion löst auf, wenn er nach `UmgrStG.Gesellschaftsrecht.beschlussGmbH` (§ 98) zustande kommt: drei Viertel und notarielle Beurkundung.
+* **Abgleich mit `GmbHG.Verschmelzung96` und `UmgrStG.Gesellschaftsrecht` (`fusion84_beispiele`, `fusion84_null_und_98`):** Der Beschluss auf Fusion löst auf, wenn er die drei Viertel des § 98 (`Verschmelzung96.mehrheit98`) erreicht und notariell beurkundet ist. Abweichung: Ohne jede Stimme gibt `UmgrStG.Gesellschaftsrecht.beschlussGmbH` ‚zustande‘, `fusion84` keinen Beschluss (‚nicht geregelt‘).
 * **Abgleich mit `GmbHG.Errichtung1` (`grenzen86_wie_1`):** Steht fest, dass die Gesellschaft Versicherungsgeschäfte betreibt oder als politischer Verein tätig ist, schließt § 1 Abs 2 die Errichtung aus, und die Behörde ist für alle übrigen Wertungen zur Verfügung der Auflösung berufen (§ 86 Abs 1 Z 1).
 * **Fristen (`zeitablauf84_grenze`, `zeitablauf84_feiertag`, `berufung86_feiertag`, `amtswegig88_feiertag`):** Vertragszeit bis Montag, 7. 12. 2026: am 7. 12. nicht aufgelöst, am 8. 12. aufgelöst. Zeit bis zum Feiertag 8. 12. 2026: am 9. 12. `offen`, am 10. 12. aufgelöst. Berufung gegen eine am 24. 11. 2026 zugestellte Entscheidung des Landeshauptmanns: nach § 33 AVG bis 9. 12. (der 8. 12. ist Feiertag).
 
@@ -111,7 +112,7 @@ Das Modul `Aufloesung84` bildet §§ 84, 86 und 88 in Definitionen und Sätzen a
 
 Voller Lauf (`tools/mutiere.py`, `-j 2`): 91 Mutanten, 65 gültig, 59 getötet, 6 überlebt, 26 ungültig. Behandlung der Überlebenden:
 
-* `amtswegig88`, `<` gegen `≤` am Tag der Wiederholung: getötet durch einen neuen Teilsatz in `amtswegig88_feiertag` (am Tag der Wiederholung `some .ausgeschlossen`).
+* `amtswegig88`, `<` gegen `≤` am Tag der Wiederholung: getötet durch einen neuen Teilsatz in `amtswegig88_feiertag` (am Tag der Wiederholung `some …`).
 * `vertraglicheMehrheit84`, `true` gegen `false` im Argument von `Vertragsaenderung49.wirkung49`: gleichwertig, weil `wirkung49` das Argument der Beurkundung bei `.formelleAenderung` nicht liest.
 * `insolvenzBeide84`, Konstruktor- und Argumenttausch: Die Definition ist gestrichen. Sie war gleich `insolvenz84 .wortlaut`, weil die Sichten nur dort auseinandergehen, wo der Wortlaut `offen` gibt. Der Satz `insolvenz84_wortlaut_und_rechtsprechung` rechnet jetzt direkt mit `insolvenz84`.
 * `verfuegungsgrund86`: Tausch der Glieder von `Wertung.oder`. `verfuegung86`: Tausch der zwei Wertungen in `Wertung.und`. Beides ist gleichwertig, weil Kleenes ‚oder‘ und ‚und‘ kommutativ sind.
@@ -123,6 +124,8 @@ Nachlauf mit `-j 1 --def amtswegig88`: 13 Mutanten, 9 gültig, 9 getötet, 0 üb
 * `sonstigerGrund84`: die Sicht der Rechtsprechung gibt ‚nicht geregelt‘.
 * `anmeldepflicht88`: ohne den Beschluss.
 
+
+Nachlauf nach dem Review mit `-j 1 --def fusion84 amtswegig88`: 18 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 6 ungültig.
 ## Nicht modelliert
 
 Nicht abgebildet sind die Fortsetzung der aufgelösten Gesellschaft (RS0059934, RW0001042), der Ausschluss eines Gesellschafters und die Abfindung (RS0059745, RS0118023, RS0121812), die Organe im Konkurs (RS0059995, RS0118043) und die Voraussetzungen der Verfügung nach anderen Gesetzen.
@@ -249,10 +252,14 @@ def beschluss84 (urspruenglich : Option Mehrheit) (aenderung : Option (Option Me
 
 /-! ## Fusion (§ 84 Abs 1 Z 3) -/
 
-/-- **§ 84 Abs 1 Z 3 mit § 98 (`UmgrStG.Gesellschaftsrecht.beschlussGmbH`):** Ist die Gesellschaft durch Beschluss auf Fusion aufgelöst? `besteht`, wenn der Beschluss nach § 98 zustande kommt (drei Viertel der abgegebenen Stimmen, notarielle Beurkundung); sonst ist kein Beschluss auf Fusion gefasst (‚nicht geregelt‘).
+/-- **§ 84 Abs 1 Z 3 mit § 98 (`Verschmelzung96.mehrheit98`):** Ist die Gesellschaft durch Beschluss auf Fusion aufgelöst? Der Beschluss braucht drei Viertel der abgegebenen Stimmen (`Verschmelzung96.mehrheit98`, Enthaltungen als offene Lesart des § 39; ohne Ja-Stimme nicht erreicht) und die notarielle Beurkundung. Beides erfüllt: `besteht`; Mehrheit offen: `offen`; sonst ist kein Beschluss auf Fusion gefasst (‚nicht geregelt‘).
     * @key p84/abs1/z3 -/
-def fusion84 (dafuer dagegen : Nat) (beurkundet : Bool) : Ausgang :=
-  if UmgrStG.Gesellschaftsrecht.beschlussGmbH dafuer dagegen beurkundet = .zustande then .besteht else .nichtGeregelt
+def fusion84 (ja nein enthaltungen : Nat) (beurkundet : Bool) : Ausgang :=
+  if !beurkundet then .nichtGeregelt
+  else match Verschmelzung96.mehrheit98 ja nein enthaltungen with
+    | .nichtGeregelt => .besteht
+    | .offen => .offen
+    | _ => .nichtGeregelt
 
 /-! ## Insolvenz (§ 84 Abs 1 Z 4) -/
 
@@ -305,7 +312,7 @@ inductive Sonstig84 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 84 Abs 2 (eine Sicht):** Ein im Vertrag festgesetzter Grund löst auf, wenn er eingetreten ist (`folgeWenn`). Für den wichtigen Grund ohne Vertragsbestimmung schweigt der Text (‚nicht geregelt‘); nach OGH RS0114677 ist eine analoge Anwendung des § 133 HGB nicht möglich (`ausgeschlossen`). Andere Gründe: ‚nicht geregelt‘.
+/-- **§ 84 Abs 2 (eine Sicht):** Ein im Vertrag festgesetzter Grund löst auf, wenn er eingetreten ist (`folgeWenn`). Für den wichtigen Grund ohne Vertragsbestimmung schweigt der Text (‚nicht geregelt‘); nach OGH RS0114677 ist eine analoge Anwendung des § 133 HGB nicht möglich. Daraus folgert das Modell für die Sicht der Rechtsprechung `ausgeschlossen`: Der Rechtssatz verneint die Analogie, die eine Auflösung aus wichtigem Grund tragen könnte; dass diese Auflösung ausgeschlossen ist, sagt er nicht ausdrücklich (Folgerung). Andere Gründe: ‚nicht geregelt‘.
     * @key p84/abs2 -/
 def sonstigerGrund84 (s : Sicht84) : Sonstig84 → Ausgang
   | .vertraglicherGrund w => folgeWenn w
@@ -412,8 +419,8 @@ def nachfristEnde88 (k : Fristkalender) (wiederholung : KalenderTag) (tage : Nat
 
 /-- **§ 88 Abs 3 Satz 1:** Trägt das Gericht am Tag `tag` die Auflösung unter gleichzeitiger Ernennung der Liquidatoren von Amts wegen ein?
     * Für die den Geschäftsführern ‚obliegende Anmeldung‘ (`anmeldepflicht88`), wenn sie einer Aufforderung nicht nachgekommen und noch nicht angemeldet haben; sonst ‚nicht geregelt‘.
-    * Die Aufforderung ist ‚unter Bestimmung einer Frist mit dem Beisatze zu wiederholen‘; ohne Wiederholung mit Frist und Beisatz `ausgeschlossen` (die Eintragung folgt erst ‚nach Ablauf der Frist‘).
-    * Nach Ablauf der Frist (`nachfristEnde88`) `besteht`, bis zum frühesten Ende `ausgeschlossen`, dazwischen `offen`.
+    * Die Aufforderung ist ‚unter Bestimmung einer Frist mit dem Beisatze zu wiederholen‘; der Satz ordnet die Eintragung für die Zeit ‚nach Ablauf der Frist‘ an. Ohne Wiederholung mit Frist und Beisatz und vor Ablauf der Frist sagt er nichts (‚nicht geregelt‘; ein ‚nur‘ oder ‚erst‘ steht nicht im Text).
+    * Nach Ablauf der Frist (`nachfristEnde88`) `besteht`, bis zum frühesten Ende ‚nicht geregelt‘, dazwischen `offen`.
     * Die Vernehmung nach Satz 2 ist keine Bedingung (Ordnungsvorschrift ohne genannte Rechtsfolge, `vernehmung88`).
     * Ein Tag vor der Wiederholung: `none`.
     * @key p88/abs3/satz1 -/
@@ -421,13 +428,13 @@ def amtswegig88 (k : Fristkalender) (g : Grund84) (aufforderungNichtBefolgt ange
     (wiederholung : Option (KalenderTag × Nat)) (mitBeisatz : Bool) (tag : KalenderTag) : Option Ausgang :=
   if anmeldepflicht88 g ≠ .besteht || !aufforderungNichtBefolgt || angemeldet then some .nichtGeregelt
   else match wiederholung with
-    | none => some .ausgeschlossen
+    | none => some .nichtGeregelt
     | some (w, tage) =>
       if tag.val.toTag < w.val.toTag then none
-      else if !mitBeisatz then some .ausgeschlossen
+      else if !mitBeisatz then some .nichtGeregelt
       else
         some (match (nachfristEnde88 k w tage).rechtzeitig tag.val.toTag with
-          | .ja => .ausgeschlossen
+          | .ja => .nichtGeregelt
           | .nein => .besteht
           | .offen => .offen)
 
@@ -508,9 +515,16 @@ theorem aenderung84_erst_nach_eintragung :
     vertraglicheMehrheit84 (some .einstimmig) (some (none, some (kt 2026 12 10))) (kt 2026 12 10) = none := by
   decide +kernel
 
-/-- **§ 84 Abs 1 Z 3 mit § 98:** 3 zu 1 und beurkundet: aufgelöst; ohne Beurkundung oder mit 2 zu 1 kein Beschluss auf Fusion. -/
+/-- **§ 84 Abs 1 Z 3 mit § 98:** 3 zu 1 und beurkundet: aufgelöst; ohne Beurkundung, mit 2 zu 1 oder ohne jede Stimme kein Beschluss auf Fusion; 3 zu 1 mit einer Enthaltung `offen` (Lesart der Enthaltungen). -/
 theorem fusion84_beispiele :
-    fusion84 3 1 true = .besteht ∧ fusion84 3 1 false = .nichtGeregelt ∧ fusion84 2 1 true = .nichtGeregelt := by decide
+    fusion84 3 1 0 true = .besteht ∧ fusion84 3 1 0 false = .nichtGeregelt ∧ fusion84 2 1 0 true = .nichtGeregelt ∧
+    fusion84 0 0 0 true = .nichtGeregelt ∧ fusion84 3 1 1 true = .offen := by decide
+
+/-- **Abweichung von `UmgrStG.Gesellschaftsrecht.beschlussGmbH` (§ 98):** Ohne eine Stimme gibt `beschlussGmbH` ‚zustande‘, weil die Bedingung `(0 + 0) · 3 > 0 · 4` falsch ist; nach `fusion84` (wie `Verschmelzung96.mehrheit98`) ist ohne Ja-Stimme kein Beschluss auf Fusion gefasst. -/
+theorem fusion84_null_und_98 :
+    fusion84 0 0 0 true = .nichtGeregelt ∧
+    UmgrStG.Gesellschaftsrecht.beschlussGmbH 0 0 true = .zustande ∧
+    Verschmelzung96.mehrheit98 0 0 0 = .ausgeschlossen := by decide
 
 /-- **Spannung (RS0133941):** Die Abänderung des Sanierungsverfahrens in ein Konkursverfahren: nach dem Wortlaut `offen`, nach der Rechtsprechung aufgelöst. Konkurseröffnung auch ohne Rechtskraft aufgelöst; Nichteröffnung mangels Vermögens erst mit der Rechtskraft; Sanierungsverfahren ‚nicht geregelt‘. -/
 theorem insolvenz84_wortlaut_und_rechtsprechung :
@@ -593,20 +607,20 @@ theorem anmeldung88_beispiele :
     artErsichtlich88 .beschluss (some .beschluss) = true ∧ artErsichtlich88 .beschluss (some .zeitablauf) = false ∧
     artErsichtlich88 .beschluss none = false := by decide
 
-/-- **§ 88 Abs 3, Fristende am Feiertag:** Wiederholte Aufforderung am 24. 11. 2026 mit 14 Tagen Frist (Ende rechnerisch am Feiertag 8. 12., nach beiden Rahmen am 9. 12.): amtswegige Eintragung am 9. 12. `ausgeschlossen`, am 10. 12. `besteht`. Ohne Wiederholung oder ohne Beisatz `ausgeschlossen`; nach Anmeldung, ohne nicht befolgte Aufforderung oder bei Konkurs ‚nicht geregelt‘; ein Tag vor der Wiederholung `none`, am Tag der Wiederholung `ausgeschlossen`. Mit 11 Tagen (Ende Samstag, 5. 12., Rahmen bis Montag, 7. 12.): am 5. 12. `ausgeschlossen`, am 7. 12. `offen`, am 8. 12. `besteht`. -/
+/-- **§ 88 Abs 3, Fristende am Feiertag:** Wiederholte Aufforderung am 24. 11. 2026 mit 14 Tagen Frist (Ende rechnerisch am Feiertag 8. 12., nach beiden Rahmen am 9. 12.): amtswegige Eintragung am 9. 12. ‚nicht geregelt‘, am 10. 12. `besteht`. Ohne Wiederholung oder ohne Beisatz, nach Anmeldung, ohne nicht befolgte Aufforderung oder bei Konkurs ‚nicht geregelt‘; ein Tag vor der Wiederholung `none`, am Tag der Wiederholung ‚nicht geregelt‘. Mit 11 Tagen (Ende Samstag, 5. 12., Rahmen bis Montag, 7. 12.): am 5. 12. ‚nicht geregelt‘, am 7. 12. `offen`, am 8. 12. `besteht`. -/
 theorem amtswegig88_feiertag :
     nachfristEnde88 (argKalender .offen) (kt 2026 11 24) 14 = .am (tagNr 2026 12 9) ∧
-    amtswegig88 (argKalender .offen) .beschluss true false (some (kt 2026 11 24, 14)) true (kt 2026 12 9) = some .ausgeschlossen ∧
+    amtswegig88 (argKalender .offen) .beschluss true false (some (kt 2026 11 24, 14)) true (kt 2026 12 9) = some .nichtGeregelt ∧
     amtswegig88 (argKalender .offen) .beschluss true false (some (kt 2026 11 24, 14)) true (kt 2026 12 10) = some .besteht ∧
-    amtswegig88 (argKalender .offen) .beschluss true false none true (kt 2026 12 10) = some .ausgeschlossen ∧
-    amtswegig88 (argKalender .offen) .beschluss true false (some (kt 2026 11 24, 14)) false (kt 2026 12 10) = some .ausgeschlossen ∧
+    amtswegig88 (argKalender .offen) .beschluss true false none true (kt 2026 12 10) = some .nichtGeregelt ∧
+    amtswegig88 (argKalender .offen) .beschluss true false (some (kt 2026 11 24, 14)) false (kt 2026 12 10) = some .nichtGeregelt ∧
     amtswegig88 (argKalender .offen) .beschluss true true (some (kt 2026 11 24, 14)) true (kt 2026 12 10) = some .nichtGeregelt ∧
     amtswegig88 (argKalender .offen) .beschluss false false (some (kt 2026 11 24, 14)) true (kt 2026 12 10) = some .nichtGeregelt ∧
     amtswegig88 (argKalender .offen) .konkurseroeffnung true false (some (kt 2026 11 24, 14)) true (kt 2026 12 10) = some .nichtGeregelt ∧
     amtswegig88 (argKalender .offen) .beschluss true false (some (kt 2026 11 24, 14)) true (kt 2026 11 23) = none ∧
-    amtswegig88 (argKalender .offen) .beschluss true false (some (kt 2026 11 24, 14)) true (kt 2026 11 24) = some .ausgeschlossen ∧
+    amtswegig88 (argKalender .offen) .beschluss true false (some (kt 2026 11 24, 14)) true (kt 2026 11 24) = some .nichtGeregelt ∧
     nachfristEnde88 (argKalender .offen) (kt 2026 11 24) 11 = .offen (tagNr 2026 12 5) (tagNr 2026 12 7) ∧
-    amtswegig88 (argKalender .offen) .zeitablauf true false (some (kt 2026 11 24, 11)) true (kt 2026 12 5) = some .ausgeschlossen ∧
+    amtswegig88 (argKalender .offen) .zeitablauf true false (some (kt 2026 11 24, 11)) true (kt 2026 12 5) = some .nichtGeregelt ∧
     amtswegig88 (argKalender .offen) .zeitablauf true false (some (kt 2026 11 24, 11)) true (kt 2026 12 7) = some .offen ∧
     amtswegig88 (argKalender .offen) .zeitablauf true false (some (kt 2026 11 24, 11)) true (kt 2026 12 8) = some .besteht := by
   decide +kernel

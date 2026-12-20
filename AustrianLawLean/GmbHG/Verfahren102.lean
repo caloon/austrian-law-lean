@@ -38,7 +38,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 102 (6 Treffer, alle gelese
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Kreditwesengesetz (§ 104):** § 104 verweist auf § 26 Abs 1 des Kreditwesengesetzes und das Aufsichtsrecht nach diesem Gesetz. Die Bestellung von Staatskommissären regelt heute § 76 des Bankwesengesetzes 1993 (`NOR40198745`, Staatskommissäre als Organe der FMA). Ob § 104 als Verweis auf das Bankwesengesetz zu lesen ist (`Lesart104.bankwesengesetz`) oder mit dem Kreditwesengesetz ins Leere geht (`Lesart104.kreditwesengesetz`), sagt der Text nicht; beide rechnen (`bestellungNach104`), zusammen `bestellung104`; `lesarten104_abweichung`.
+* **Kreditwesengesetz (§ 104):** § 104 verweist auf § 26 Abs 1 des Kreditwesengesetzes und das Aufsichtsrecht nach diesem Gesetz. Die Bestellung von Staatskommissären regelt heute § 76 des Bankwesengesetzes 1993 (`NOR40198745`, Staatskommissäre als Organe der FMA). Ob § 104 als Verweis auf das Bankwesengesetz zu lesen ist (`Lesart104.bankwesengesetz`) oder mit dem Kreditwesengesetz ins Leere geht (`Lesart104.kreditwesengesetz`; dass das Kreditwesengesetz außer Kraft ist, ist nur aus dem Text des BWG erschlossen, eine Annahme), sagt der Text nicht; beide rechnen (`bestellungNach104`), zusammen `bestellung104`; `lesarten104_abweichung`.
 * **Andere Gerichte und Verfahren (§ 102):** § 102 bestimmt Gericht und Verfahren, sagt aber nicht ‚ausschließlich‘ (anders als § 42 Abs 2 für die Anfechtungsklage). Das Modell rechnet die Zuweisung an den Gerichtshof im Verfahren außer Streitsachen; die Unzuständigkeit anderer Gerichte folgt aus der Jurisdiktionsnorm und ist nicht modelliert.
 
 ## Befunde
@@ -120,7 +120,7 @@ def zuweisung102 (a : Angelegenheit102) : Ausgang :=
 
 /-- Was § 104 mit dem Kreditwesengesetz meint (Lesart, keine Voreinstellung). -/
 inductive Lesart104 where
-  /-- Wörtlich das Kreditwesengesetz; nach ihm ist heute kein Aufsichtsrecht auszuüben, der Verweis geht ins Leere. -/
+  /-- Wörtlich das Kreditwesengesetz. Unter der Annahme, dass es außer Kraft ist (nur aus dem Text des BWG erschlossen, nicht förmlich geprüft), ist nach ihm heute kein Aufsichtsrecht auszuüben, und der Verweis geht ins Leere. -/
   | kreditwesengesetz
   /-- Sinngemäß das Bankwesengesetz 1993, das die Staatskommissäre in § 76 regelt. -/
   | bankwesengesetz

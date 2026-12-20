@@ -98,11 +98,12 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 121 (0 Treffer), § 125 (2 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Verstoß am 1. Jänner 2011 (§ 127 Abs 10):** Die Fassung des Budgetbegleitgesetzes 2011 gilt für Verstöße ‚nach dem 1. Jänner 2011‘. Für einen Verstoß an diesem Tag selbst sagt der Text nicht, welche Fassung gilt: `fassungAnzuwenden125` gibt für die frühere Fassung `offen`.
+* **Verstoß bis zum 1. Jänner 2011 (§ 127 Abs 10):** Die Fassung des Budgetbegleitgesetzes 2011 gilt für Verstöße ‚nach dem 1. Jänner 2011‘. Für frühere Verstöße und einen Verstoß an diesem Tag selbst ordnet § 127 keine Fassung an; dass die frühere gilt, wäre ein Umkehrschluss: `fassungAnzuwenden125` gibt ‚nicht geregelt‘.
 * **§ 125 in Abs 18 Satz 1 und Satz 3:** Satz 1 wendet § 125 in der Fassung BGBl. I Nr. 22/2015 erstmals auf Geschäftsjahre ab 2016 an, Satz 3 auf Verstöße nach dem 19. Juli 2015. Das Modell nimmt Satz 3 als besondere Regel für § 125 (Annahme): `fassungAnzuwenden125` rechnet nach dem Verstoß, `geschaeftsjahrRAEG127` gilt für die übrigen Bestimmungen des Satzes 1.
 * **‚nach diesem Zeitpunkt‘ (§ 127 Abs 4 Satz 2):** Der Zeitpunkt ist das Inkrafttreten mit 1. Jänner 2006. Ob eine Wahl an diesem Tag ‚nach‘ ihm liegt, sagt der Text nicht: `p30aAnzuwenden127` gibt an diesem Tag `offen`.
 * **Abs 14 gegen Abs 29 (Fassung des § 6 Abs 1 und § 10 Abs 1):** Für Gesellschaften, die vor dem 1. März 2014 angemeldet wurden, ordnet Abs 14 die Fassung des GesRÄG 2013 ‚weiter‘ an; Abs 29 setzt mit 1. Jänner 2024 die Fassung des GesRÄG 2023 in Kraft, ohne Abs 14 zu nennen. Welche ab 2024 gilt, sagt der Text nicht: `LesartAltfall127`, beide rechnen (`fassungKapitalNach127`); `altfall127_lesarten` zeigt, dass die Fassungen abweichen, der Mindestbetrag von 10 000 Euro aber gleich ist. Für Abs 15 (§ 54 Abs 3) gilt dasselbe.
-* **Inanspruchnahme am 1. Jänner 2024 eingetragen (§ 127 Abs 30 Satz 1):** § 10b ist mit Ablauf des 31. Dezember 2023 außer Kraft. Ob eine Eintragung an diesem Tag selbst noch erfasst ist, sagt der Text nicht: `solcheGesellschaft127` gibt `offen`.
+* **Inanspruchnahme am 1. Jänner 2024 eingetragen (§ 127 Abs 30 Satz 1):** § 10b ist mit Ablauf des 31. Dezember 2023 außer Kraft. Ob eine Eintragung an diesem Tag selbst noch erfasst ist, sagt der Text nicht: `solcheGesellschaft127` gibt `offen`. Ebenso für eine Eintragung vor dem 1. März 2014, an dem § 10b in Kraft trat (Abs 13): Der Text sieht sie nicht vor, sagt aber auch nicht, dass sie nicht erfasst ist (`offen`).
+* **Verurteilungen mit Rechtskraft vor dem 1. Jänner 2024 (§ 127 Abs 28):** Abs 28 ordnet die Anwendung des § 15 Abs 1a und 1b für spätere Rechtskraft an, ohne ‚nur‘. Ob frühere Verurteilungen ausgenommen sind, sagt der Text nicht: `LesartAbs28_127`, beide rechnen (`abs28Anzuwenden127`, `disqualifiziert127`); `disqualifiziert127_abweichung` zeigt die Abweichung.
 * **Abs 19 Satz 1 und 2:** Das RIS teilt den Satz nach ‚BGB.‘ (Anmerkung: richtig BGBl. I Nr. 112/2015). Das Modell liest beide Teile als einen Satz: § 25 in dieser Fassung tritt mit 1. Jänner 2016 in Kraft.
 * **Kundmachung des Gesetzes (§ 127 Abs 1):** Ob das Gesetz am Tag, der drei Monate nach der Kundmachung der Zahl nach entspricht, oder am Tag danach wirksam wird, sagt der Text nicht: `wirksamkeit127` gibt an diesem Tag `offen`. Der Tag der Kundmachung ist Eingabe.
 
@@ -111,7 +112,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 121 (0 Treffer), § 125 (2 
 Das Modul `Schlussbestimmungen121` bildet §§ 125 und 127 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Abgleich mit `UGB.UeberwachungUebermittlungspflicht` (§ 283 UGB; `zwangsstrafe125_und_283`):** Gleich: der Faktor drei für mittelgroße und sechs für große Gesellschaften (`UGB.UeberwachungUebermittlungspflicht.faktorAbAbs4`) und die Obergrenze von 3 600 Euro. Abweichend: § 125 kennt keine Untergrenze (§ 283 Abs 1: 700 Euro), für Kleinstgesellschaften gilt keine geringere Obergrenze (§ 283: 1 800 Euro), und der Faktor gilt erst, wenn die Pflicht auch nach einer weiteren Zwangsstrafe nicht befolgt wird (nach § 283 Abs 5 schon im ordentlichen Verfahren).
-* **Abgleich mit `GmbHG.Geschaeftsfuehrer15` (`disqualifiziert127_abweichung`):** `disqualifiziert15` rechnet die Disqualifikation auch für Verurteilungen, die vor dem 1. Jänner 2024 rechtskräftig wurden. Nach § 127 Abs 28 erfasst § 15 Abs 1a und 1b nur Verurteilungen mit Rechtskraft nach dem 31. Dezember 2023 (`disqualifiziert127`); für eine Rechtskraft am 1. Juni 2023 und den Stichtag 15. Jänner 2024 weichen beide ab. Für spätere Rechtskraft rechnen beide gleich (`disqualifiziert127_wie_15`).
+* **Abgleich mit `GmbHG.Geschaeftsfuehrer15` (`disqualifiziert127_abweichung`, `disqualifiziert127_wie_15`):** `disqualifiziert15` rechnet die Disqualifikation auch für Verurteilungen, die vor dem 1. Jänner 2024 rechtskräftig wurden. Für eine Rechtskraft am 1. Juni 2023 und den Stichtag 15. Jänner 2024 gibt es `ja`; nach § 127 Abs 28 in der Gegenlesart (nur spätere Rechtskraft) `nein`, nach dem Wortlaut `offen`. Für Rechtskraft nach dem 31. Dezember 2023 rechnen beide in beiden Lesarten gleich.
 * **Abgleich mit `GmbHG.Aufsichtsrat29` (`wahlNichtig127_und_30`):** `wahlNichtig30` rechnet die Nichtigkeit ohne Zeitpunkt der Wahl. Nach § 127 Abs 24 gilt das Mindestanteilsgebot nur für Wahlen und Entsendungen nach dem 31. Dezember 2017; für eine Wahl im Jahr 2017 weichen beide ab.
 * **Abgleich mit `GmbHG.Anmeldung9` (`privilegierung127_und_11`):** Der erste Tag ohne § 10b (`Anmeldung9.ersterTagOhneParagraph10b`) ist der Tag nach dem 31. Dezember 2023 (§ 127 Abs 29 Satz 2). Für eine Gesellschaft, deren Inanspruchnahme erst am 2. Jänner 2024 eingetragen wurde, gibt `Anmeldung9.gruendungsprivilegierungEinzutragen11` `offen`; nach § 127 Abs 29 und 30 ist § 10b auf sie nicht mehr anzuwenden (`ausgeschlossen`). § 127 könnte die dort offene Wortlautfrage schließen; das Modul ändert `Anmeldung9` nicht.
 * **Abgleich mit `GmbHG.Gesellschaftsvertrag4` (`mindestStammkapital127_wie_6`):** Nach der geltenden Fassung rechnen beide Module 10 000 Euro, in beiden Lesarten des Abs 14.
@@ -122,17 +123,19 @@ Das Modul `Schlussbestimmungen121` bildet §§ 125 und 127 in Definitionen und S
 * Beträge in Cent. Die Größenklasse (§ 24 Abs 5 FBG) ist Eingabe; die Zählung der Zwangsstrafen beginnt bei 1 (die erste Strafe nach § 125 Satz 1, die zweite die weitere nach § 24 Abs 2 FBG, ab der dritten gilt § 24 Abs 5 FBG). Ermessen in der Höhe innerhalb des Rahmens rechnet das Modell nicht.
 * Die Frist von zwei Monaten nach § 24 Abs 2 FBG: ob ein Ende an einem freien Tag verschoben wird, sagt der Text nicht; offener Rahmen zwischen keiner Verschiebung und Art 5 EuFrÜb (`Kapitalherabsetzung54.rahmenOffen54`). Tage als `KalenderTag`.
 * Die Fassung des § 6 Abs 1 vor dem GesRÄG 2013 nimmt das Modell mit 35 000 Euro (RIS, Fassung vom 1. Jänner 2013, Dokument NOR12040497); frühere Fassungen (Schilling) erfasst es nicht. Der Tag der Kundmachung des Nachhaltigkeitsberichtsgesetzes (Abs 31) ist Eingabe.
-* Für die frühere Fassung des § 125 gibt `fassungAnzuwenden125` für Verstöße vor dem 1. Jänner 2011 `ja` (Umkehrschluss aus Abs 10, Annahme). Den Inhalt der früheren Fassungen des § 125 rechnet das Modell nicht.
+* `fassungAnzuwenden125`: Ordnet § 127 für einen Verstoß eine neuere Fassung an, ist eine ältere für ihn `ausgeschlossen` (je Verstoß eine Fassung, Annahme). Den Inhalt der früheren Fassungen des § 125 rechnet das Modell nicht.
 
 ## Mutationstest
 
 `tools/mutiere.py` mit `-j 1` (voller Lauf, ohne das Beispiel `musterAlt127`): 400 Mutanten, 373 gültig, 328 getötet, 45 überlebt, 27 ungültig.
 
-Getötet mit neuen Teilsätzen (Nachlauf mit `-j 1` über `inKraftAb127`, `fassungAnzuwenden125`, `fassungKapitalNach127`, `geschaeftsjahrRAEG127`, `quoteZeitlich127`, `wahlNichtig127`, `solcheGesellschaft127`, `p10bAnzuwenden127` und `eintragungAenderung127`: 204 Mutanten, 199 gültig, 197 getötet, 2 überlebt, 5 ungültig): verschobene Tage des Inkrafttretens der Abs 6, 7, 18 und 21 (`inKraftAb127_tage`), die Grenzen 28. Februar 2014, 1. Juli 2013 und 31. Dezember 2023 (`fassungKapital127_beispiele`), der 31. Dezember 2015 (`uebergang127_beispiele`), ein Nachrücken am Tag der Wahl (`quoteZeitlich127_beispiele`), die Wahl am 31. Dezember 2017 und 1. Jänner 2018 (`wahlNichtig127_und_30`), Eintragungen am 1. März 2014 und 31. Dezember 2023 und der Stichtag 1. Jänner 2024 (`p10bAnzuwenden127_beispiele`), die Anmeldung am 1. Jänner 2025 (`abs30_127_beispiele`). Vier Überlebende in `fassungAnzuwenden125` zeigten eine wirkungslose Prüfung des 19. Juli 2015 für die frühere Fassung (jeder spätere Verstoß liegt nach dem 1. Jänner 2011); sie ist gestrichen.
+Getötet mit neuen Teilsätzen (Nachlauf mit `-j 1` über `inKraftAb127`, `fassungAnzuwenden125`, `fassungKapitalNach127`, `geschaeftsjahrRAEG127`, `quoteZeitlich127`, `wahlNichtig127`, `solcheGesellschaft127`, `p10bAnzuwenden127` und `eintragungAenderung127`: 204 Mutanten, 199 gültig, 197 getötet, 2 überlebt, 5 ungültig): verschobene Tage des Inkrafttretens der Abs 6, 7, 18 und 21 (`inKraft127_beispiele`), die Grenzen 28. Februar 2014, 1. Juli 2013 und 31. Dezember 2023 (`fassungKapital127_beispiele`), der 31. Dezember 2015 (`uebergang127_beispiele`), ein Nachrücken am Tag der Wahl (`quoteZeitlich127_beispiele`), die Wahl am 31. Dezember 2017 und 1. Jänner 2018 (`wahlNichtig127_und_30`), Eintragungen am 1. März 2014 und 31. Dezember 2023 und der Stichtag 1. Jänner 2024 (`p10bAnzuwenden127_beispiele`), die Anmeldung am 1. Jänner 2025 (`abs30_127_beispiele`). Vier Überlebende in `fassungAnzuwenden125` zeigten eine wirkungslose Prüfung des 19. Juli 2015 für die frühere Fassung (jeder spätere Verstoß liegt nach dem 1. Jänner 2011); sie ist gestrichen.
 
 Gleichwertig und deshalb überlebend: ein anderes Ziel desselben Zweigs von `verweis125` (Abs 2 bis 5) in `betrag125`, `weitereZwangsstrafe125`, `veroeffentlichung125` und `ersteZwangsstrafe125`; vertauschte Argumente von `Nachschuesse72.anwenden73` in `veroeffentlichung125` und `vollstreckung125` (der Verweis ist `besteht`, das Ziel nie `ausgeschlossen`); vertauschte Glieder des Kleene-‚und‘ in `weitereZwangsstrafe125`; `≤` statt `<` beim Tag der Erfüllung in `weitereZwangsstrafe125` (an diesem Tag ist die Erfüllung so rechtzeitig, wie die Frist noch läuft; beide Glieder ergeben dasselbe); die Lesarten und `fassung54_127` statt `fassung6_127` in `mindestStammkapitalAm127` (gleiche Beträge, `altfall127_lesarten`; gleiche Definition); `p127Abs16und17` statt `p10b` in `p10bAnzuwenden127` (gleicher letzter Tag, auch im Nachlauf).
 
 Handmutanten für Definitionen ohne gültigen Werkzeug-Mutanten (Kopien unter `~/scratch/gmbhg/tmp-Schlussbestimmungen121/`), alle getötet: `anzuhalten125` mit `besteht` für eine andere Pflicht (`anzuhalten125_beispiele`), `verweis125` mit `besteht` für Abs 1 (`verweis125_umfang`), `rechtsmittelDerGesellschaft125` mit `besteht` nach dem Wortlaut (`rechtsmittel125_sichten`), `beendigungDurchZeitablauf127` mit ‚nicht geregelt‘ bei Weitergeltung (`p10bAnzuwenden127_beispiele`).
+
+Nachlauf nach dem Review mit `-j 1` über die geänderten Definitionen `ersteZwangsstrafe125`, `fassungAnzuwenden125`, `abs28Anzuwenden127`, `disqualifiziert127`, `solcheGesellschaft127`, `p10bAnzuwenden127`, `beendigungDurchZeitablauf127`, `eintragungAenderung127`, `glaeubigeraufruf127` und `inKraftAb127` (dessen früherer Satz ‚alle Tage‘ ist gestrichen; die Tage prüft jetzt `inKraft127_beispiele` je Absatz am Tag des Inkrafttretens und am Tag davor): 162 Mutanten, 153 gültig, 148 getötet, 5 überlebt, 9 ungültig. Überlebend und gleichwertig: drei andere Ziele desselben Zweigs von `verweis125` in `ersteZwangsstrafe125` und zweimal `p127Abs16und17` statt `p10b` in `p10bAnzuwenden127` (gleicher letzter Tag). `beendigungDurchZeitablauf127` hat wieder keinen gültigen Werkzeug-Mutanten; der Handmutant mit ‚nicht geregelt‘ bei Weitergeltung ist getötet (`p10bAnzuwenden127_beispiele`).
 
 ## Nicht modelliert
 
@@ -258,18 +261,15 @@ def veroeffentlichung125 (nr : Nat) : Option Ausgang :=
   if nr = 0 then none
   else some (Nachschuesse72.anwenden73 (verweis125 .abs2) (if 3 ≤ nr then .besteht else .nichtGeregelt))
 
-/-- **§ 125 Satz 2 mit § 24 Abs 3 Satz 1 und Abs 4 FBG:** Darf die erste Zwangsstrafe verhängt werden? Nach Aufforderung und Androhung einer konkreten Strafe `besteht` die Befugnis (Abs 3). Ohne sie nur mit Zwangsstrafverfügung, wenn der Pflichtverstoß anhand der Umstände naheliegt (Abs 4, Wertung): naheliegend `besteht`, nicht naheliegend `ausgeschlossen`, offen `offen`. Ohne Androhung und ohne Zwangsstrafverfügung `ausgeschlossen`.
+/-- **§ 125 Satz 2 mit § 24 Abs 3 Satz 1 und Abs 4 FBG:** Darf die erste Zwangsstrafe verhängt werden? Nach Aufforderung und Androhung einer konkreten Strafe `besteht` die Befugnis (Abs 3). Ohne sie nur mit Zwangsstrafverfügung, wenn der Pflichtverstoß anhand der Umstände naheliegt (Abs 4, Wertung): naheliegend `besteht`, offen `offen`. Nicht naheliegend oder ganz ohne Androhung und Zwangsstrafverfügung: ‚nicht geregelt‘. Abs 3 (‚ist … aufzufordern‘) ist eine Ordnungsvorschrift ohne genannte Rechtsfolge, und Abs 4 (‚kann …, wenn‘) nennt keine notwendige Bedingung; ein Verbot wäre ein Umkehrschluss.
     * @key 10002997/p24/abs3/satz1
     * @key 10002997/p24/abs4 -/
 def ersteZwangsstrafe125 (aufgefordertUndAngedroht zwangsstrafverfuegung : Bool) (naheliegend : Wertung) : Ausgang :=
   if aufgefordertUndAngedroht then Nachschuesse72.anwenden73 (verweis125 .abs3) .besteht
   else if zwangsstrafverfuegung then
     Nachschuesse72.anwenden73 (verweis125 .abs4)
-      (match naheliegend with
-        | .ja => .besteht
-        | .nein => .ausgeschlossen
-        | .offen => .offen)
-  else Nachschuesse72.anwenden73 (verweis125 .abs3) .ausgeschlossen
+      (folgeWenn naheliegend)
+  else Nachschuesse72.anwenden73 (verweis125 .abs3) .nichtGeregelt
 
 /-- **§ 125 Satz 2 mit § 24 Abs 5 Satz 3 FBG (OGH RS0060240):** Ist eine Zwangsstrafe zu vollstrecken? Eine verhängte `besteht`, auch wenn der Anordnung nachgekommen wurde oder ihre Erfüllung unmöglich geworden ist; deshalb hat die Funktion für beides keine Eingabe. Ohne Verhängung ‚nicht geregelt‘.
     * @key 10002997/p24/abs5/satz3 -/
@@ -433,21 +433,18 @@ inductive Fassung125 where
   deriving DecidableEq, Repr
 
 /-- **§ 127 Abs 10 und Abs 18 Satz 3:** Ist die Fassung des § 125 auf einen Verstoß anzuwenden, der am Tag `verstoss` gesetzt wurde (`dauertNach19Juli2015Fort`: er dauert nach dem 19. Juli 2015 fort)?
-    * BGBl. I Nr. 22/2015: für Verstöße nach dem 19. Juli 2015 oder fortdauernde `ja`, sonst `nein`.
-    * Budgetbegleitgesetz 2011: sonst für Verstöße nach dem 1. Jänner 2011 `ja`, sonst `nein`.
-    * Die frühere Fassung: bei Fortdauer nach dem 19. Juli 2015 `nein`, sonst vor dem 1. Jänner 2011 `ja` (Annahme), am 1. Jänner 2011 `offen` (Wortlautfrage), danach `nein`.
+    * BGBl. I Nr. 22/2015: für Verstöße nach dem 19. Juli 2015 oder fortdauernde `besteht`, sonst ‚nicht geregelt‘ (Abs 18 Satz 3 sagt nicht ‚nur‘).
+    * Budgetbegleitgesetz 2011: ordnet Abs 18 Satz 3 die neuere Fassung an, `ausgeschlossen` (für einen Verstoß gilt eine Fassung); sonst für Verstöße nach dem 1. Jänner 2011 `besteht`, davor ‚nicht geregelt‘.
+    * Die frühere Fassung: ordnet Abs 10 oder Abs 18 Satz 3 eine neuere an, `ausgeschlossen`; sonst ‚nicht geregelt‘: § 127 sagt nicht, dass sie für frühere Verstöße gilt (kein Umkehrschluss).
     * @key 10001720/p127/abs10
     * @key 10001720/p127/abs18/satz3 -/
-def fassungAnzuwenden125 (verstoss : Datum) (dauertNach19Juli2015Fort : Bool) : Fassung125 → Wertung
-  | .bgbl22_2015 => Wertung.ofBool (nachDem127 ⟨2015, 7, 19⟩ verstoss || dauertNach19Juli2015Fort)
+def fassungAnzuwenden125 (verstoss : Datum) (dauertNach19Juli2015Fort : Bool) : Fassung125 → Ausgang
+  | .bgbl22_2015 => if nachDem127 ⟨2015, 7, 19⟩ verstoss || dauertNach19Juli2015Fort then .besteht else .nichtGeregelt
   | .bbg2011 =>
-    if nachDem127 ⟨2015, 7, 19⟩ verstoss || dauertNach19Juli2015Fort then .nein
-    else Wertung.ofBool (nachDem127 ⟨2011, 1, 1⟩ verstoss)
+    if nachDem127 ⟨2015, 7, 19⟩ verstoss || dauertNach19Juli2015Fort then .ausgeschlossen
+    else if nachDem127 ⟨2011, 1, 1⟩ verstoss then .besteht else .nichtGeregelt
   | .vorBBG2011 =>
-    if dauertNach19Juli2015Fort then .nein
-    else if Datum.lt verstoss ⟨2011, 1, 1⟩ then .ja
-    else if verstoss = ⟨2011, 1, 1⟩ then .offen
-    else .nein
+    if dauertNach19Juli2015Fort || nachDem127 ⟨2011, 1, 1⟩ verstoss then .ausgeschlossen else .nichtGeregelt
 
 /-- Welche Bestimmungen für eine Verschmelzung gelten. -/
 inductive Fassung100_127 where
@@ -565,54 +562,70 @@ def quoteZeitlich127 (wahl : Datum) (nachruecken : Option Datum) : Option Wertun
 def wahlNichtig127 (wahl : Datum) (anwendbar erfuellt : Wertung) : Ausgang :=
   Aufsichtsrat29.wahlNichtig30 (Wertung.und (Wertung.ofBool (nachDem127 ⟨2017, 12, 31⟩ wahl)) anwendbar) erfuellt
 
-/-- **§ 127 Abs 28 mit § 15 Abs 1a und 1b:** Ist die Person am Stichtag durch diese Verurteilung disqualifiziert? Nur bei Rechtskraft nach dem 31. Dezember 2023 wie `Geschaeftsfuehrer15.disqualifiziert15`; sonst ist der Tatbestand nicht anzuwenden (`nein`).
-    * @key 10001720/p127/abs28 -/
-def disqualifiziert127 (v : Geschaeftsfuehrer15.Verurteilung15) (stichtag : Datum) : Wertung :=
-  if nachDem127 ⟨2023, 12, 31⟩ v.rechtskraft then Geschaeftsfuehrer15.disqualifiziert15 v stichtag else .nein
+/-- Wie § 127 Abs 28 für Verurteilungen zu lesen ist, die vor dem 1. Jänner 2024 rechtskräftig wurden (Lesart, keine Voreinstellung). -/
+inductive LesartAbs28_127 where
+  /-- Wörtlich: Abs 28 ordnet die Anwendung für spätere Rechtskraft an und sagt über frühere nichts (‚nicht geregelt‘). -/
+  | wortlaut
+  /-- Gegenlesart (Umkehrschluss): auf frühere Verurteilungen sind § 15 Abs 1a und 1b nicht anzuwenden. -/
+  | nurSpaetereRechtskraft
+  deriving DecidableEq, Repr
 
-/-- **§ 127 Abs 30 Satz 1 (‚solche Gesellschaft‘):** Ist die Inanspruchnahme der Gründungsprivilegierung, eingetragen am Tag `eintragung`, ‚am 1. Jänner 2024 im Firmenbuch eingetragen‘? Ohne Eintragung `nein`; vor dem 1. Jänner 2024 `ja`; an diesem Tag `offen` (siehe Wortlautfragen); danach `nein`. Eine Eintragung vor dem 1. März 2014 (vor § 10b, Abs 13): `none`.
+/-- **§ 127 Abs 28 (eine Lesart):** Sind § 15 Abs 1a und 1b auf eine Verurteilung anzuwenden, die am Tag `rechtskraft` rechtskräftig wurde? Nach dem 31. Dezember 2023 `besteht`. Davor nach dem Wortlaut ‚nicht geregelt‘ (Abs 28 sagt nicht ‚nur‘), nach der Gegenlesart `ausgeschlossen`.
+    * @key 10001720/p127/abs28 -/
+def abs28Anzuwenden127 (l : LesartAbs28_127) (rechtskraft : Datum) : Ausgang :=
+  if nachDem127 ⟨2023, 12, 31⟩ rechtskraft then .besteht
+  else match l with
+    | .wortlaut => .nichtGeregelt
+    | .nurSpaetereRechtskraft => .ausgeschlossen
+
+/-- **§ 127 Abs 28 mit § 15 Abs 1a und 1b (eine Lesart):** Ist die Person am Stichtag durch diese Verurteilung disqualifiziert? Ist Abs 28 anzuwenden (`abs28Anzuwenden127`), wie `Geschaeftsfuehrer15.disqualifiziert15`; ist er ausgeschlossen, `nein`; sagt § 127 nichts, `offen`, außer § 15 ist schon dem Tatbestand nach nicht erfüllt (`nein`).
+    * @key 10001720/p127/abs28 -/
+def disqualifiziert127 (l : LesartAbs28_127) (v : Geschaeftsfuehrer15.Verurteilung15) (stichtag : Datum) : Wertung :=
+  match abs28Anzuwenden127 l v.rechtskraft with
+  | .besteht => Geschaeftsfuehrer15.disqualifiziert15 v stichtag
+  | .ausgeschlossen => .nein
+  | _ => Wertung.und (Geschaeftsfuehrer15.disqualifiziert15 v stichtag) .offen
+
+/-- **§ 127 Abs 30 Satz 1 (‚solche Gesellschaft‘):** Ist die Inanspruchnahme der Gründungsprivilegierung, eingetragen am Tag `eintragung`, ‚am 1. Jänner 2024 im Firmenbuch eingetragen‘? Ohne Eintragung `nein`; vor dem 1. Jänner 2024 `ja`; an diesem Tag `offen` (siehe Wortlautfragen); danach `nein`. Eine Eintragung vor dem 1. März 2014: § 10b trat erst mit diesem Tag in Kraft (Abs 13); ob eine frühere Eintragung erfasst ist, sagt der Text nicht: `offen`.
     * @key 10001720/p127/abs30/satz1 -/
-def solcheGesellschaft127 (eintragung : Option Datum) : Option Wertung :=
+def solcheGesellschaft127 (eintragung : Option Datum) : Wertung :=
   match eintragung with
-  | none => some .nein
+  | none => .nein
   | some e =>
-    if Datum.lt e ⟨2014, 3, 1⟩ then none
-    else if Datum.lt e ⟨2024, 1, 1⟩ then some .ja
-    else if e = ⟨2024, 1, 1⟩ then some .offen
-    else some .nein
+    if Datum.lt e ⟨2014, 3, 1⟩ then .offen
+    else if Datum.lt e ⟨2024, 1, 1⟩ then .ja
+    else if e = ⟨2024, 1, 1⟩ then .offen
+    else .nein
 
 /-- **§ 127 Abs 29 Satz 2 und Abs 30 Satz 1:** Ist § 10b am Tag `tag` auf die Gesellschaft anzuwenden? Bis zum 31. Dezember 2023 sagt § 127 nichts (‚nicht geregelt‘, § 10b ist in Kraft). Ab dem 1. Jänner 2024: für eine solche Gesellschaft `besteht` die Weitergeltung, sonst ist § 10b außer Kraft (`ausgeschlossen`), offen `offen`.
     * @key 10001720/p127/abs29/satz2
     * @key 10001720/p127/abs30/satz1 -/
-def p10bAnzuwenden127 (eintragung : Option Datum) (tag : Datum) : Option Ausgang :=
-  (solcheGesellschaft127 eintragung).map fun s =>
+def p10bAnzuwenden127 (eintragung : Option Datum) (tag : Datum) : Ausgang :=
     if Datum.lt tag ⟨2024, 1, 1⟩ then nochInKraft127 .p10b tag
-    else match s with
+    else match solcheGesellschaft127 eintragung with
       | .ja => .besteht
       | .nein => nochInKraft127 .p10b tag
       | .offen => .offen
 
 /-- **§ 127 Abs 30 Satz 1 (Maßgabe):** Endet die Gründungsprivilegierung am Tag `tag` durch Zeitablauf (§ 10b Abs 5 Satz 2)? Gilt § 10b nach Abs 30 weiter, kommt es ‚zu keiner Beendigung … durch Zeitablauf‘: `ausgeschlossen`; offen `offen`; sonst sagt Abs 30 nichts.
     * @key 10001720/p127/abs30/satz1 -/
-def beendigungDurchZeitablauf127 (eintragung : Option Datum) (tag : Datum) : Option Ausgang :=
-  (p10bAnzuwenden127 eintragung tag).map fun a =>
-    match a with
+def beendigungDurchZeitablauf127 (eintragung : Option Datum) (tag : Datum) : Ausgang :=
+    match p10bAnzuwenden127 eintragung tag with
     | .besteht => .ausgeschlossen
     | .offen => .offen
     | _ => .nichtGeregelt
 
 /-- **§ 127 Abs 30 Satz 2:** Kann die Abänderung des Gesellschaftsvertrags, angemeldet am Tag `anmeldung`, eingetragen werden? In einer solchen Gesellschaft bei Anmeldung nach dem 31. Dezember 2024 ‚nur …, wenn‘ die Bestimmungen über die Gründungsprivilegierung beseitigt wurden: notwendige Bedingung (sonst `ausgeschlossen`); im Übrigen ‚nicht geregelt‘.
     * @key 10001720/p127/abs30/satz2 -/
-def eintragungAenderung127 (eintragung : Option Datum) (anmeldung : Datum) (bestimmungenBeseitigt : Bool) : Option Ausgang :=
-  (solcheGesellschaft127 eintragung).map fun s =>
-    ausschlussWenn (Wertung.und s (Wertung.ofBool (nachDem127 ⟨2024, 12, 31⟩ anmeldung && !bestimmungenBeseitigt)))
+def eintragungAenderung127 (eintragung : Option Datum) (anmeldung : Datum) (bestimmungenBeseitigt : Bool) : Ausgang :=
+    ausschlussWenn (Wertung.und (solcheGesellschaft127 eintragung) (Wertung.ofBool (nachDem127 ⟨2024, 12, 31⟩ anmeldung && !bestimmungenBeseitigt)))
 
 /-- **§ 127 Abs 30 Satz 3:** Ist für die Anmeldung einer solchen Abänderung ein Gläubigeraufruf erforderlich? Sind die neuen Stammeinlagen (`neu`) je Gesellschafter mindestens so hoch wie die bisherigen gründungsprivilegierten (`bisher`, gleiche Reihenfolge), ist er ‚nicht erforderlich‘ (`ausgeschlossen`); sonst sagt Satz 3 nichts. Ungleich lange oder leere Listen: `none`.
     * @key 10001720/p127/abs30/satz3 -/
 def glaeubigeraufruf127 (eintragung : Option Datum) (neu bisher : List Nat) : Option Ausgang :=
   if neu.length ≠ bisher.length ∨ neu = [] then none
-  else (solcheGesellschaft127 eintragung).map fun s =>
-    ausschlussWenn (Wertung.und s (Wertung.ofBool ((neu.zip bisher).all fun p => decide (p.2 ≤ p.1))))
+  else some (
+    ausschlussWenn (Wertung.und (solcheGesellschaft127 eintragung) (Wertung.ofBool ((neu.zip bisher).all fun p => decide (p.2 ≤ p.1)))))
 
 /-! ## Sätze: § 125 -/
 
@@ -675,11 +688,11 @@ theorem veroeffentlichung125_beispiele :
     veroeffentlichung125 2 = some .nichtGeregelt ∧ veroeffentlichung125 3 = some .besteht ∧
     veroeffentlichung125 5 = some .besteht := by decide
 
-/-- **Erste Zwangsstrafe:** mit Androhung zulässig; ohne nur mit Zwangsstrafverfügung bei naheliegendem Verstoß. -/
+/-- **Erste Zwangsstrafe:** mit Androhung zulässig; ohne mit Zwangsstrafverfügung bei naheliegendem Verstoß; sonst sagt § 24 FBG nichts (kein Verbot). -/
 theorem ersteZwangsstrafe125_beispiele :
     ersteZwangsstrafe125 true false .nein = .besteht ∧ ersteZwangsstrafe125 false true .ja = .besteht ∧
-    ersteZwangsstrafe125 false true .nein = .ausgeschlossen ∧ ersteZwangsstrafe125 false true .offen = .offen ∧
-    ersteZwangsstrafe125 false false .ja = .ausgeschlossen := by decide
+    ersteZwangsstrafe125 false true .nein = .nichtGeregelt ∧ ersteZwangsstrafe125 false true .offen = .offen ∧
+    ersteZwangsstrafe125 false false .ja = .nichtGeregelt := by decide
 
 /-- **Vollstreckung (RS0060240):** eine verhängte Strafe ist zu vollstrecken. -/
 theorem vollstreckung125_beispiele :
@@ -697,25 +710,32 @@ theorem wirksamkeit127_beispiele :
     wirksamkeit127 ⟨1906, 3, 15⟩ ⟨1906, 6, 14⟩ = .ausgeschlossen ∧ wirksamkeit127 ⟨1906, 3, 15⟩ ⟨1906, 6, 15⟩ = .offen ∧
     wirksamkeit127 ⟨1906, 3, 15⟩ ⟨1906, 6, 16⟩ = .besteht := by decide +kernel
 
-/-- **Inkrafttreten:** am Tag des Inkrafttretens in Kraft, am Tag davor nicht; Abs 31 am Tag nach der Kundmachung. -/
+/-- **Inkrafttreten:** für jeden Absatz am Tag des Inkrafttretens in Kraft, am Tag davor nicht; Abs 31 am Tag nach der Kundmachung. -/
 theorem inKraft127_beispiele :
+    inKraft127 ⟨2026, 3, 5⟩ .abs2 ⟨2002, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs2 ⟨2001, 12, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs3 ⟨2002, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs3 ⟨2001, 12, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs4 ⟨2006, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs4 ⟨2005, 12, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs5 ⟨2007, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs5 ⟨2006, 12, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs6 ⟨2006, 7, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs6 ⟨2006, 6, 30⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs7 ⟨2007, 12, 15⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs7 ⟨2007, 12, 14⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs8 ⟨2008, 6, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs8 ⟨2008, 5, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs9 ⟨2010, 8, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs9 ⟨2010, 7, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs11 ⟨2011, 8, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs11 ⟨2011, 7, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs12 ⟨2013, 7, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs12 ⟨2013, 6, 30⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs13 ⟨2014, 3, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs13 ⟨2014, 2, 28⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs18 ⟨2015, 7, 20⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs18 ⟨2015, 7, 19⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs19 ⟨2016, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs19 ⟨2015, 12, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs20 ⟨2016, 6, 17⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs20 ⟨2016, 6, 16⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs21 ⟨2016, 12, 6⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs21 ⟨2016, 12, 5⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs22 ⟨2018, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs22 ⟨2017, 12, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs24 ⟨2018, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs24 ⟨2017, 12, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs25 ⟨2019, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs25 ⟨2018, 12, 31⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs27 ⟨2022, 12, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs27 ⟨2022, 11, 30⟩ = .ausgeschlossen ∧
+    inKraft127 ⟨2026, 3, 5⟩ .abs28 ⟨2024, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs28 ⟨2023, 12, 31⟩ = .ausgeschlossen ∧
     inKraft127 ⟨2026, 3, 5⟩ .abs29 ⟨2024, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs29 ⟨2023, 12, 31⟩ = .ausgeschlossen ∧
-    inKraft127 ⟨2026, 3, 5⟩ .abs21 ⟨2016, 12, 6⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs18 ⟨2015, 7, 19⟩ = .ausgeschlossen ∧
-    inKraft127 ⟨2026, 3, 5⟩ .abs7 ⟨2007, 12, 15⟩ = .besteht ∧ inKraft127 ⟨2026, 3, 5⟩ .abs6 ⟨2006, 6, 30⟩ = .ausgeschlossen ∧
     inKraft127 ⟨2026, 3, 5⟩ .abs31 ⟨2026, 3, 5⟩ = .ausgeschlossen ∧ inKraft127 ⟨2026, 3, 5⟩ .abs31 ⟨2026, 3, 6⟩ = .besteht ∧
     inKraft127 ⟨2026, 12, 31⟩ .abs31 ⟨2027, 1, 1⟩ = .besteht ∧ inKraft127 ⟨2026, 12, 31⟩ .abs31 ⟨2026, 12, 31⟩ = .ausgeschlossen := by
   decide +kernel
-
-/-- **Inkrafttreten, alle Tage:** die Tage der Abs 2 bis 29 nach dem Text. -/
-theorem inKraftAb127_tage (d : Datum) :
-    inKraftAb127 d .abs2 = ⟨2002, 1, 1⟩ ∧ inKraftAb127 d .abs3 = ⟨2002, 1, 1⟩ ∧ inKraftAb127 d .abs4 = ⟨2006, 1, 1⟩ ∧
-    inKraftAb127 d .abs5 = ⟨2007, 1, 1⟩ ∧ inKraftAb127 d .abs8 = ⟨2008, 6, 1⟩ ∧ inKraftAb127 d .abs9 = ⟨2010, 8, 1⟩ ∧
-    inKraftAb127 d .abs11 = ⟨2011, 8, 1⟩ ∧ inKraftAb127 d .abs12 = ⟨2013, 7, 1⟩ ∧ inKraftAb127 d .abs13 = ⟨2014, 3, 1⟩ ∧
-    inKraftAb127 d .abs19 = ⟨2016, 1, 1⟩ ∧ inKraftAb127 d .abs20 = ⟨2016, 6, 17⟩ ∧ inKraftAb127 d .abs22 = ⟨2018, 1, 1⟩ ∧
-    inKraftAb127 d .abs24 = ⟨2018, 1, 1⟩ ∧ inKraftAb127 d .abs25 = ⟨2019, 1, 1⟩ ∧ inKraftAb127 d .abs27 = ⟨2022, 12, 1⟩ ∧
-    inKraftAb127 d .abs28 = ⟨2024, 1, 1⟩ ∧ inKraftAb127 d .abs6 = ⟨2006, 7, 1⟩ ∧ inKraftAb127 d .abs7 = ⟨2007, 12, 15⟩ ∧
-    inKraftAb127 d .abs18 = ⟨2015, 7, 20⟩ ∧ inKraftAb127 d .abs21 = ⟨2016, 12, 6⟩ ∧ inKraftAb127 d .abs29 = ⟨2024, 1, 1⟩ := by
-  simp only [inKraftAb127, and_self]
 
 /-- **Außerkrafttreten:** am letzten Tag ‚nicht geregelt‘, am Tag danach `ausgeschlossen`. -/
 theorem nochInKraft127_beispiele :
@@ -744,15 +764,15 @@ theorem fassung100_127_beispiele :
     fassung100_127 (some ⟨2011, 7, 31⟩) = .bisher ∧ fassung100_127 (some ⟨2011, 8, 1⟩) = .gesRAEG2011 ∧
     fassung100_127 none = .gesRAEG2011 := by decide
 
-/-- **Abs 10 und Abs 18 Satz 3:** Verstoß am 31. 12. 2010: frühere Fassung; am 1. 1. 2011: frühere `offen`, BBG 2011 nicht; am 2. 1. 2011: BBG 2011; am 20. 7. 2015 oder fortdauernd: BGBl. I Nr. 22/2015. -/
+/-- **Abs 10 und Abs 18 Satz 3:** Verstoß am 31. 12. 2010 und am 1. 1. 2011: § 127 ordnet keine Fassung an; am 2. 1. 2011: BBG 2011, die frühere nicht; am 20. 7. 2015 oder fortdauernd: BGBl. I Nr. 22/2015, BBG 2011 nicht. -/
 theorem fassungAnzuwenden125_beispiele :
-    fassungAnzuwenden125 ⟨2010, 12, 31⟩ false .vorBBG2011 = .ja ∧ fassungAnzuwenden125 ⟨2010, 12, 31⟩ false .bbg2011 = .nein ∧
-    fassungAnzuwenden125 ⟨2011, 1, 1⟩ false .vorBBG2011 = .offen ∧ fassungAnzuwenden125 ⟨2011, 1, 1⟩ false .bbg2011 = .nein ∧
-    fassungAnzuwenden125 ⟨2011, 1, 2⟩ false .bbg2011 = .ja ∧ fassungAnzuwenden125 ⟨2011, 1, 2⟩ false .vorBBG2011 = .nein ∧
-    fassungAnzuwenden125 ⟨2015, 7, 19⟩ false .bbg2011 = .ja ∧ fassungAnzuwenden125 ⟨2015, 7, 19⟩ false .bgbl22_2015 = .nein ∧
-    fassungAnzuwenden125 ⟨2015, 7, 20⟩ false .bgbl22_2015 = .ja ∧ fassungAnzuwenden125 ⟨2015, 7, 20⟩ false .bbg2011 = .nein ∧
-    fassungAnzuwenden125 ⟨2014, 1, 1⟩ true .bgbl22_2015 = .ja ∧ fassungAnzuwenden125 ⟨2014, 1, 1⟩ true .bbg2011 = .nein ∧
-    fassungAnzuwenden125 ⟨2010, 1, 1⟩ true .vorBBG2011 = .nein := by decide
+    fassungAnzuwenden125 ⟨2010, 12, 31⟩ false .vorBBG2011 = .nichtGeregelt ∧ fassungAnzuwenden125 ⟨2010, 12, 31⟩ false .bbg2011 = .nichtGeregelt ∧
+    fassungAnzuwenden125 ⟨2011, 1, 1⟩ false .vorBBG2011 = .nichtGeregelt ∧ fassungAnzuwenden125 ⟨2011, 1, 1⟩ false .bbg2011 = .nichtGeregelt ∧
+    fassungAnzuwenden125 ⟨2011, 1, 2⟩ false .bbg2011 = .besteht ∧ fassungAnzuwenden125 ⟨2011, 1, 2⟩ false .vorBBG2011 = .ausgeschlossen ∧
+    fassungAnzuwenden125 ⟨2015, 7, 19⟩ false .bbg2011 = .besteht ∧ fassungAnzuwenden125 ⟨2015, 7, 19⟩ false .bgbl22_2015 = .nichtGeregelt ∧
+    fassungAnzuwenden125 ⟨2015, 7, 20⟩ false .bgbl22_2015 = .besteht ∧ fassungAnzuwenden125 ⟨2015, 7, 20⟩ false .bbg2011 = .ausgeschlossen ∧
+    fassungAnzuwenden125 ⟨2014, 1, 1⟩ true .bgbl22_2015 = .besteht ∧ fassungAnzuwenden125 ⟨2014, 1, 1⟩ true .bbg2011 = .ausgeschlossen ∧
+    fassungAnzuwenden125 ⟨2010, 1, 1⟩ true .vorBBG2011 = .ausgeschlossen := by decide
 
 /-- **Abs 12 bis 15 und 29:** Gesellschaft angemeldet am 1. 2. 2014 (Altfall) und am 1. 4. 2014. -/
 theorem fassungKapital127_beispiele :
@@ -798,7 +818,7 @@ theorem quoteZeitlich127_beispiele :
     quoteZeitlich127 ⟨2017, 6, 1⟩ (some ⟨2017, 6, 1⟩) = some .nein ∧
     quoteZeitlich127 ⟨2017, 6, 1⟩ (some ⟨2017, 5, 31⟩) = none := by decide
 
-/-- **Abgleich mit `GmbHG.Aufsichtsrat29`:** Für eine Wahl im Jahr 2018 rechnet § 127 Abs 24 für alle Wertungen wie `wahlNichtig30`; für eine Wahl am 31. 12. 2017 weicht `wahlNichtig30` ab (am 1. 1. 2018 nicht mehr) (nichtig statt ‚nicht geregelt‘). -/
+/-- **Abgleich mit `GmbHG.Aufsichtsrat29`:** Für eine Wahl im Jahr 2018 rechnet § 127 Abs 24 für alle Wertungen wie `wahlNichtig30`. Für eine Wahl am 31. 12. 2017 (Gebot anwendbar, nicht erfüllt) wäre die Wahl ohne § 127 Abs 24 nichtig (`wahlNichtig30`); mit ihm ist sie ‚nicht geregelt‘. Bei einer Wahl am 1. 1. 2018 ist sie auch nach § 127 Abs 24 nichtig. -/
 theorem wahlNichtig127_und_30 :
     (∀ a e : Wertung, wahlNichtig127 ⟨2018, 3, 1⟩ a e = Aufsichtsrat29.wahlNichtig30 a e) ∧
     wahlNichtig127 ⟨2017, 12, 31⟩ .ja .nein = .nichtGeregelt ∧ wahlNichtig127 ⟨2018, 1, 1⟩ .ja .nein = .besteht ∧
@@ -811,40 +831,46 @@ theorem wahlNichtig127_und_30 :
 def musterAlt127 : Geschaeftsfuehrer15.Verurteilung15 :=
   { Geschaeftsfuehrer15.musterVerurteilung15 12 0 with rechtskraft := ⟨2023, 6, 1⟩ }
 
-/-- **Abgleich mit `GmbHG.Geschaeftsfuehrer15` (Abweichung):** Rechtskraft am 1. 6. 2023, Stichtag 15. 1. 2024: nach `disqualifiziert15` disqualifiziert, nach § 127 Abs 28 nicht. -/
+/-- **Abgleich mit `GmbHG.Geschaeftsfuehrer15` (Abweichung unter der Gegenlesart):** Rechtskraft am 1. 6. 2023, Stichtag 15. 1. 2024: nach `disqualifiziert15` disqualifiziert; nach § 127 Abs 28 in der Gegenlesart nicht, nach dem Wortlaut `offen`. Die Lesarten weichen also voneinander und von `disqualifiziert15` ab. Am 31. 12. 2023 rechtskräftig: Abs 28 sagt nichts; am 1. 1. 2024: anzuwenden. -/
 theorem disqualifiziert127_abweichung :
-    Geschaeftsfuehrer15.disqualifiziert15 musterAlt127 ⟨2024, 1, 15⟩ = .ja ∧ disqualifiziert127 musterAlt127 ⟨2024, 1, 15⟩ = .nein := by
+    Geschaeftsfuehrer15.disqualifiziert15 musterAlt127 ⟨2024, 1, 15⟩ = .ja ∧
+    disqualifiziert127 .nurSpaetereRechtskraft musterAlt127 ⟨2024, 1, 15⟩ = .nein ∧
+    disqualifiziert127 .wortlaut musterAlt127 ⟨2024, 1, 15⟩ = .offen ∧
+    disqualifiziert127 .wortlaut musterAlt127 ⟨2027, 1, 15⟩ = .nein ∧
+    abs28Anzuwenden127 .wortlaut ⟨2023, 12, 31⟩ = .nichtGeregelt ∧ abs28Anzuwenden127 .nurSpaetereRechtskraft ⟨2023, 12, 31⟩ = .ausgeschlossen ∧
+    abs28Anzuwenden127 .wortlaut ⟨2024, 1, 1⟩ = .besteht ∧ abs28Anzuwenden127 .nurSpaetereRechtskraft ⟨2024, 1, 1⟩ = .besteht := by
   decide +kernel
 
-/-- **Abgleich mit `GmbHG.Geschaeftsfuehrer15`:** Bei Rechtskraft nach dem 31. Dezember 2023 rechnen beide für jeden Stichtag gleich. -/
-theorem disqualifiziert127_wie_15 (v : Geschaeftsfuehrer15.Verurteilung15) (s : Datum) (h : nachDem127 ⟨2023, 12, 31⟩ v.rechtskraft = true) :
-    disqualifiziert127 v s = Geschaeftsfuehrer15.disqualifiziert15 v s := by
-  simp [disqualifiziert127, h]
+/-- **Abgleich mit `GmbHG.Geschaeftsfuehrer15`:** Bei Rechtskraft nach dem 31. Dezember 2023 rechnen beide in beiden Lesarten für jeden Stichtag gleich. -/
+theorem disqualifiziert127_wie_15 (l : LesartAbs28_127) (v : Geschaeftsfuehrer15.Verurteilung15) (s : Datum)
+    (h : nachDem127 ⟨2023, 12, 31⟩ v.rechtskraft = true) :
+    disqualifiziert127 l v s = Geschaeftsfuehrer15.disqualifiziert15 v s := by
+  simp [disqualifiziert127, abs28Anzuwenden127, h]
 
-/-- **Abs 29 und 30:** Inanspruchnahme eingetragen am 1. 6. 2020: § 10b gilt 2026 weiter, ohne Beendigung durch Zeitablauf; eingetragen am 1. 1. 2024: `offen`; am 2. 1. 2024 oder nie: außer Kraft. Vor 2024 sagt § 127 nichts. Eintragung vor dem 1. 3. 2014: `none`. -/
+/-- **Abs 29 und 30:** Inanspruchnahme eingetragen am 1. 6. 2020: § 10b gilt 2026 weiter, ohne Beendigung durch Zeitablauf; eingetragen am 1. 1. 2024: `offen`; am 2. 1. 2024 oder nie: außer Kraft. Vor 2024 sagt § 127 nichts. Eintragung vor dem 1. 3. 2014: `offen`. -/
 theorem p10bAnzuwenden127_beispiele :
-    p10bAnzuwenden127 (some ⟨2020, 6, 1⟩) ⟨2026, 12, 20⟩ = some .besteht ∧
-    p10bAnzuwenden127 (some ⟨2020, 6, 1⟩) ⟨2023, 12, 31⟩ = some .nichtGeregelt ∧
-    p10bAnzuwenden127 (some ⟨2020, 6, 1⟩) ⟨2024, 1, 1⟩ = some .besteht ∧
-    p10bAnzuwenden127 (some ⟨2014, 3, 1⟩) ⟨2026, 12, 20⟩ = some .besteht ∧
-    p10bAnzuwenden127 (some ⟨2023, 12, 31⟩) ⟨2026, 12, 20⟩ = some .besteht ∧
-    p10bAnzuwenden127 (some ⟨2024, 1, 1⟩) ⟨2026, 12, 20⟩ = some .offen ∧
-    p10bAnzuwenden127 (some ⟨2024, 1, 2⟩) ⟨2026, 12, 20⟩ = some .ausgeschlossen ∧
-    p10bAnzuwenden127 none ⟨2026, 12, 20⟩ = some .ausgeschlossen ∧
-    p10bAnzuwenden127 (some ⟨2014, 2, 28⟩) ⟨2026, 12, 20⟩ = none ∧
-    beendigungDurchZeitablauf127 (some ⟨2020, 6, 1⟩) ⟨2026, 12, 20⟩ = some .ausgeschlossen ∧
-    beendigungDurchZeitablauf127 (some ⟨2024, 1, 1⟩) ⟨2026, 12, 20⟩ = some .offen ∧
-    beendigungDurchZeitablauf127 (some ⟨2020, 6, 1⟩) ⟨2023, 12, 31⟩ = some .nichtGeregelt ∧
-    beendigungDurchZeitablauf127 none ⟨2026, 12, 20⟩ = some .nichtGeregelt := by decide
+    p10bAnzuwenden127 (some ⟨2020, 6, 1⟩) ⟨2026, 12, 20⟩ = .besteht ∧
+    p10bAnzuwenden127 (some ⟨2020, 6, 1⟩) ⟨2023, 12, 31⟩ = .nichtGeregelt ∧
+    p10bAnzuwenden127 (some ⟨2020, 6, 1⟩) ⟨2024, 1, 1⟩ = .besteht ∧
+    p10bAnzuwenden127 (some ⟨2014, 3, 1⟩) ⟨2026, 12, 20⟩ = .besteht ∧
+    p10bAnzuwenden127 (some ⟨2023, 12, 31⟩) ⟨2026, 12, 20⟩ = .besteht ∧
+    p10bAnzuwenden127 (some ⟨2024, 1, 1⟩) ⟨2026, 12, 20⟩ = .offen ∧
+    p10bAnzuwenden127 (some ⟨2024, 1, 2⟩) ⟨2026, 12, 20⟩ = .ausgeschlossen ∧
+    p10bAnzuwenden127 none ⟨2026, 12, 20⟩ = .ausgeschlossen ∧
+    p10bAnzuwenden127 (some ⟨2014, 2, 28⟩) ⟨2026, 12, 20⟩ = .offen ∧
+    beendigungDurchZeitablauf127 (some ⟨2020, 6, 1⟩) ⟨2026, 12, 20⟩ = .ausgeschlossen ∧
+    beendigungDurchZeitablauf127 (some ⟨2024, 1, 1⟩) ⟨2026, 12, 20⟩ = .offen ∧
+    beendigungDurchZeitablauf127 (some ⟨2020, 6, 1⟩) ⟨2023, 12, 31⟩ = .nichtGeregelt ∧
+    beendigungDurchZeitablauf127 none ⟨2026, 12, 20⟩ = .nichtGeregelt := by decide
 
 /-- **Abs 30 Satz 2 und 3:** Anmeldung am 2. 1. 2025 ohne Beseitigung: nicht eintragbar; mit: ‚nicht geregelt‘; am 31. 12. 2024: ‚nicht geregelt‘. Gläubigeraufruf nicht erforderlich, wenn jede neue Einlage mindestens die bisherige erreicht. -/
 theorem abs30_127_beispiele :
-    eintragungAenderung127 (some ⟨2020, 6, 1⟩) ⟨2025, 1, 2⟩ false = some .ausgeschlossen ∧
-    eintragungAenderung127 (some ⟨2020, 6, 1⟩) ⟨2025, 1, 2⟩ true = some .nichtGeregelt ∧
-    eintragungAenderung127 (some ⟨2020, 6, 1⟩) ⟨2024, 12, 31⟩ false = some .nichtGeregelt ∧
-    eintragungAenderung127 (some ⟨2020, 6, 1⟩) ⟨2025, 1, 1⟩ false = some .ausgeschlossen ∧
-    eintragungAenderung127 (some ⟨2024, 1, 1⟩) ⟨2025, 1, 2⟩ false = some .offen ∧
-    eintragungAenderung127 none ⟨2025, 1, 2⟩ false = some .nichtGeregelt ∧
+    eintragungAenderung127 (some ⟨2020, 6, 1⟩) ⟨2025, 1, 2⟩ false = .ausgeschlossen ∧
+    eintragungAenderung127 (some ⟨2020, 6, 1⟩) ⟨2025, 1, 2⟩ true = .nichtGeregelt ∧
+    eintragungAenderung127 (some ⟨2020, 6, 1⟩) ⟨2024, 12, 31⟩ false = .nichtGeregelt ∧
+    eintragungAenderung127 (some ⟨2020, 6, 1⟩) ⟨2025, 1, 1⟩ false = .ausgeschlossen ∧
+    eintragungAenderung127 (some ⟨2024, 1, 1⟩) ⟨2025, 1, 2⟩ false = .offen ∧
+    eintragungAenderung127 none ⟨2025, 1, 2⟩ false = .nichtGeregelt ∧
     glaeubigeraufruf127 (some ⟨2020, 6, 1⟩) [500000, 500000] [500000, 500000] = some .ausgeschlossen ∧
     glaeubigeraufruf127 (some ⟨2020, 6, 1⟩) [500000, 400000] [500000, 500000] = some .nichtGeregelt ∧
     glaeubigeraufruf127 (some ⟨2020, 6, 1⟩) [400000, 600000] [500000, 500000] = some .nichtGeregelt ∧
@@ -856,8 +882,8 @@ theorem abs30_127_beispiele :
 theorem privilegierung127_und_11 :
     Datum.folgetag (letzterTag127 .p10b) = Anmeldung9.ersterTagOhneParagraph10b ∧
     Anmeldung9.gruendungsprivilegierungEinzutragen11 ⟨2024, 1, 2⟩ true = .offen ∧
-    p10bAnzuwenden127 (some ⟨2024, 1, 2⟩) ⟨2024, 1, 2⟩ = some .ausgeschlossen ∧
+    p10bAnzuwenden127 (some ⟨2024, 1, 2⟩) ⟨2024, 1, 2⟩ = .ausgeschlossen ∧
     Anmeldung9.gruendungsprivilegierungEinzutragen11 ⟨2023, 6, 1⟩ true = .besteht ∧
-    p10bAnzuwenden127 (some ⟨2023, 6, 1⟩) ⟨2023, 6, 1⟩ = some .nichtGeregelt := by decide
+    p10bAnzuwenden127 (some ⟨2023, 6, 1⟩) ⟨2023, 6, 1⟩ = .nichtGeregelt := by decide
 
 end AustrianLawLean.GmbHG.Schlussbestimmungen121

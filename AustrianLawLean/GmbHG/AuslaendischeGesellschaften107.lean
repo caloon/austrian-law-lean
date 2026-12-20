@@ -81,7 +81,7 @@ Das Modul `AuslaendischeGesellschaften107` bildet §§ 107, 112, 113 und 114 in 
 **Annahmen:**
 
 * Kodierung: Pflicht, Befugnis oder Wirkung = `besteht`, ausdrücklich ausgeschlossen oder unwirksam = `ausgeschlossen`, Norm schweigt = ‚nicht geregelt‘.
-* Das Personalstatut, der gewöhnliche Aufenthalt im Inland und die Befugnis zur ständigen gerichtlichen und außergerichtlichen Vertretung sind Tatsachen (Eingaben); ob ein Verfahren einem Insolvenzverfahren ähnlich ist und ob das ausländische Recht eine Abweichung notwendig macht, sind Wertungen.
+* Das Personalstatut, der gewöhnliche Aufenthalt im Inland und die Befugnis zur ständigen gerichtlichen und außergerichtlichen Vertretung sind Tatsachen (Eingaben); ob ein Verfahren einem Insolvenzverfahren ähnlich ist ob das ausländische Recht eine Abweichung notwendig macht und ob die Angaben nach §§ 3 und 5 FBG vollständig eingetragen sind, sind Wertungen.
 * Tage als `KalenderTag`. Die Fristen der Verweisziele rechnen in den Zielmodulen (zwei Wochen nach § 86 Abs 3 mit dem Rahmen als Eingabe, drei Monate nach § 91 Abs 3 mit offenem Rahmen).
 
 ## Mutationstest
@@ -90,9 +90,11 @@ Das Modul `AuslaendischeGesellschaften107` bildet §§ 107, 112, 113 und 114 in 
 
 Alle sieben Überlebenden sind gleichwertig: vertauschte Argumente von `Vertragsaenderung49.beide49` in `bestellpflicht107` und `beschraenkung107` (gleich oder `offen`, also symmetrisch); ein anderes Ziel desselben Zweigs von `verweis51_107` (`abs1` und `abs2`) in `anmeldungAenderung107` und von `verweis113` (Abs 1 bis 3 des § 86) in `aufloesung113` und `berufung113`; vertauschte Argumente von `Nachschuesse72.anwenden73` in `veroeffentlichungAenderung107` (`Vertragsaenderung49.veroeffentlichung51` mit veränderten Bestimmungen ist immer `besteht`) und `abwicklung113` (`verweis113 .abwicklung` ist `besteht`, und `folgeWenn` ergibt nie `ausgeschlossen`).
 
+Nachlauf nach dem Review mit `-j 1` über die neue Definition `angabenVollstaendig107` (Angaben nach §§ 3 und 5 FBG als Wertung): 4 Mutanten, 3 gültig, 3 getötet, 0 überlebt, 1 ungültig.
+
 ## Nicht modelliert
 
-Nicht abgebildet sind die Anerkennung ausländischer Gesellschaften nach dem Gründungsrecht (RS0112341), die Bestimmung des Personalstatuts (RS0112342), die Folgen mangelhafter Buchführung (RS0022723), der Inhalt der Angaben nach §§ 3 und 5 FBG (nicht gelesen) und das Gericht am Ort der Zweigniederlassung nach § 114.
+Nicht abgebildet sind die Anerkennung ausländischer Gesellschaften nach dem Gründungsrecht (RS0112341), die Bestimmung des Personalstatuts (RS0112342), die Folgen mangelhafter Buchführung (RS0022723), der Inhalt der Angaben nach §§ 3 und 5 FBG (nicht gelesen; ob sie eingetragen sind, ist in `angabenVollstaendig107` eine Wertung) und das Gericht am Ort der Zweigniederlassung nach § 114.
 
 * @nicht-modelliert p107/abs7/satz2: Verweis auf § 12 Abs 4 UGB, der seinerseits auf die ‚für einen derartigen Rechtsträger bestehenden inländischen Vorschriften‘ verweist; das Verweisziel ist im Projekt nicht modelliert (`UGB.FirmenbuchFuehrung` führt § 12 Abs 4 als nicht modelliert), und welche Vorschriften es im Einzelnen sind, sagt der Text nicht.
 
@@ -298,7 +300,7 @@ def maengel107 (b : Beilagen107) : List Mangel107 :=
   (if b.vertragsabschrift then [] else [.vertragsabschrift]) ++
   (if b.vertragDeutsch || b.uebersetzung then [] else [.uebersetzung])
 
-/-- **§ 107 Abs 5 Satz 1 (Angaben nach § 11):** Ist die Angabe nach § 11 einzutragen? Ja (`besteht`), ‚mit Ausnahme der Angaben über die Gesellschafter‘ (Name und Geburtsdatum, die Firmenbuchnummer eines Gesellschafters; Annahme), ‚die von ihnen übernommenen Stammeinlagen und die hierauf geleisteten Einzahlungen sowie der Angaben über die Aufsichtsratsmitglieder‘: diese verlangt Abs 5 nicht (‚nicht geregelt‘). Die Angaben nach §§ 3 und 5 FBG sind nicht gelesen.
+/-- **§ 107 Abs 5 Satz 1 (Angaben nach § 11):** Ist die Angabe nach § 11 einzutragen? Ja (`besteht`), ‚mit Ausnahme der Angaben über die Gesellschafter‘ (Name und Geburtsdatum, die Firmenbuchnummer eines Gesellschafters; Annahme), ‚die von ihnen übernommenen Stammeinlagen und die hierauf geleisteten Einzahlungen sowie der Angaben über die Aufsichtsratsmitglieder‘: diese verlangt Abs 5 nicht (‚nicht geregelt‘). Die Angaben nach §§ 3 und 5 FBG gehen als Wertung in `angabenVollstaendig107` ein.
     * @key p107/abs5/satz1 -/
 def angabe11Einzutragen107 : Anmeldung9.Angabe11 → Ausgang
   | .gesellschafter | .firmenbuchnummer | .stammeinlagenUndEinzahlungen | .aufsichtsrat => .nichtGeregelt
@@ -310,6 +312,13 @@ def fehlendeAngaben107 (e : Anmeldung9.Eintragung11) (registerVorgesehen : Bool)
     List Anmeldung9.Angabe11 × List UGB.FirmenbuchFuehrung.Angabe :=
   ((Anmeldung9.fehlendeAngaben11 e).filter (fun a => angabe11Einzutragen107 a = .besteht),
    (UGB.FirmenbuchFuehrung.eintragungsangaben registerVorgesehen).filter (fun a => !ugbEingetragen.contains a))
+
+/-- **§ 107 Abs 5 Satz 1 (vollständig):** Sind alle nach Satz 1 einzutragenden Angaben eingetragen? Es fehlt nichts nach § 11 und § 12 Abs 3 UGB (`fehlendeAngaben107`), und die Angaben ‚gemäß §§ 3 und 5 FBG‘ sind eingetragen. Deren Inhalt rechnet das Modell nicht; ob sie vollständig sind, ist eine Wertung (Eingabe). Kleene-‚und‘.
+    * @key p107/abs5/satz1 -/
+def angabenVollstaendig107 (e : Anmeldung9.Eintragung11) (registerVorgesehen : Bool) (ugbEingetragen : List UGB.FirmenbuchFuehrung.Angabe)
+    (fbgAngabenVollstaendig : Wertung) : Wertung :=
+  let f := fehlendeAngaben107 e registerVorgesehen ugbEingetragen
+  Wertung.und (Wertung.ofBool (f.1.isEmpty && f.2.isEmpty)) fbgAngabenVollstaendig
 
 /-- Eine Angabe über den ständigen Vertreter (Abs 5 Satz 2). -/
 inductive AngabeVertreter107 where
@@ -542,13 +551,21 @@ def musterEintragung107 : Anmeldung9.Eintragung11 :=
     stammeinlagenUndEinzahlungen := false, aufsichtsratBestellt := true, aufsichtsrat := false, zeitdauerImVertrag := false,
     zeitdauer := false, geschaeftsfuehrer := true, vertretungsbefugnis := true }
 
-/-- **Abgleich mit `GmbHG.Anmeldung9` (§ 107 Abs 5 Satz 1 und § 11):** Nach § 11 fehlen Gesellschafter, Firmenbuchnummer, Stammeinlagen und Aufsichtsrat; nach § 107 Abs 5 fehlt nichts davon. Fehlt zusätzlich die Firma, fehlt sie auch nach § 107. Nach § 12 Abs 3 UGB fehlen ohne Eintragungen die Angaben nach FBG, die Tätigkeit, das Personalstatut und, wo vorgesehen, das Register. -/
+/-- **Abgleich mit `GmbHG.Anmeldung9` (§ 107 Abs 5 Satz 1 und § 11):** Nach § 11 fehlen Gesellschafter, Firmenbuchnummer, Stammeinlagen und Aufsichtsrat; nach § 107 Abs 5 fehlt nichts davon (gerechnet sind hier nur § 11 und § 12 Abs 3 UGB; die Angaben nach §§ 3 und 5 FBG rechnet `angabenVollstaendig107`). Fehlt zusätzlich die Firma, fehlt sie auch nach § 107. Nach § 12 Abs 3 UGB fehlen ohne Eintragungen die Angaben nach FBG, die Tätigkeit, das Personalstatut und, wo vorgesehen, das Register. -/
 theorem fehlendeAngaben107_beispiele :
     Anmeldung9.fehlendeAngaben11 musterEintragung107 = [.gesellschafter, .firmenbuchnummer, .stammeinlagenUndEinzahlungen, .aufsichtsrat] ∧
     (fehlendeAngaben107 musterEintragung107 false [.angabenNachFbg, .taetigkeit, .personalstatut]).1 = [] ∧
     (fehlendeAngaben107 { musterEintragung107 with firma := false } false [.angabenNachFbg, .taetigkeit, .personalstatut]).1 = [.firma] ∧
     (fehlendeAngaben107 musterEintragung107 true []).2 = [.angabenNachFbg, .taetigkeit, .personalstatut, .registerUndNummer] ∧
     (fehlendeAngaben107 musterEintragung107 false [.taetigkeit]).2 = [.angabenNachFbg, .personalstatut] := by decide
+
+/-- **§ 107 Abs 5 Satz 1 (vollständig):** Fehlt nach § 11 und § 12 Abs 3 UGB nichts, hängt die Vollständigkeit an den Angaben nach §§ 3 und 5 FBG (`ja`, `nein`, `offen`); fehlt die Firma oder das Personalstatut, ist sie es nicht. -/
+theorem angabenVollstaendig107_beispiele :
+    angabenVollstaendig107 musterEintragung107 false [.angabenNachFbg, .taetigkeit, .personalstatut] .ja = .ja ∧
+    angabenVollstaendig107 musterEintragung107 false [.angabenNachFbg, .taetigkeit, .personalstatut] .nein = .nein ∧
+    angabenVollstaendig107 musterEintragung107 false [.angabenNachFbg, .taetigkeit, .personalstatut] .offen = .offen ∧
+    angabenVollstaendig107 { musterEintragung107 with firma := false } false [.angabenNachFbg, .taetigkeit, .personalstatut] .ja = .nein ∧
+    angabenVollstaendig107 musterEintragung107 false [.angabenNachFbg, .taetigkeit] .offen = .nein := by decide
 
 /-- **Abgleich mit `GmbHG.Anmeldung9` (§ 107 Abs 5 Satz 1, für alle Eingaben):** Jede nach § 107 fehlende Angabe fehlt auch nach § 11 und ist eine, die § 107 verlangt. -/
 theorem fehlendeAngaben107_teil (e : Anmeldung9.Eintragung11) (r : Bool) (u : List UGB.FirmenbuchFuehrung.Angabe)
