@@ -1,3 +1,4 @@
+import AustrianLawLean.UStG.RechnungUndTarif
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?
+    **Antwort:** Im Beispiel bleibt es bei zehn Prozent. -/
+theorem steuerfrage_vorrang1 :
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,6,30⟩ (.position 1 .ja) (some .zehn) = some .zehn := by decide +kernel
+
+/-- **Frage:** Was gilt für denselben Umsatz am 1. Juli 2026?
+    **Antwort:** Bei bestätigter Ausschließlichkeit haben 4,9 Prozent Vorrang. -/
+theorem steuerfrage_vorrang2 :
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,7,1⟩ (.position 1 .ja) (some .zehn) = some .viereinhalbNeun := by decide +kernel
 
 end AustrianLawLean.Fragen
