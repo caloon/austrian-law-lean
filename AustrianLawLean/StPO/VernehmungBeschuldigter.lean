@@ -53,7 +53,7 @@ Gelesen und nicht übernommen:
 * RS0097629 (Suggestivfragen weder verboten noch ist die Missachtung der Formvorschrift mit Nichtigkeit bedroht, zu §§ 167, 200 alt): Rechtssatz zur Fassung vor der Reform; der heutige § 164 Abs 4 Satz 4 und § 161 Abs 3 Satz 1 binden die Frage an die Erforderlichkeit (RS0124026). Eine Nichtigkeitsfolge nennt der Text nicht.
 * RS0132444 (die Erstinformation nach § 50 Abs 1 kann mündlich oder schriftlich erteilt werden; Umfang abhängig vom Verfahrensstand): betrifft § 50 (`StPO.Rechte`), nicht § 164.
 * RS0130417 (Erkundigungen und andere Beweisaufnahmen im Ermittlungsverfahren sind erst nichtig, wenn die Tatsachengrundlage offenbar wird): gerechnet in `StPO.ErkundigungenVernehmungen.umgehungsnichtigkeit`; § 164 und § 166 nennen die Nichtigkeit selbst (§ 166 Abs 2).
-* RG0000079 (kein subjektives Recht, Ladungen nicht zu befolgen; jederzeit frei, auszusagen oder die Aussage zu verweigern): gerechnet in `StPO.ErkundigungenVernehmungen.aussageDesBeschuldigtenFrei` (Brücke `freiheit_wie_153`).
+* RG0000079 (kein subjektives Recht, Ladungen nicht zu befolgen; jederzeit frei, auszusagen oder die Aussage zu verweigern): der erste Teil gerechnet in `StPO.ErkundigungenVernehmungen.subjektivesRechtAufNichtbefolgen`; der zweite Teil (Aussagefreiheit) wiederholt § 164 Abs 1 Satz 3 (`informationErforderlich`, Gegenstand `aeusserungFreiheit`) und § 7 Abs 2 und ist nicht eigens gerechnet.
 * RS0126444 (die Verlesung der Aussage eines geständigen, polizeilich vernommenen Zeugen verstößt nicht gegen das Umgehungsverbot des § 252 Abs 4, weil § 157 Abs 1 Z 1 auch für kriminalpolizeiliche Vernehmungen gilt): betrifft § 252 und § 157 Abs 1 Z 1, nicht Gegenstand dieses Moduls.
 * RS0131635 zu § 166 (siehe oben, gerechnet bei § 164).
 * RS0132343 (Mitwirkungspflichten im Asylverfahren machen Protokolle nicht zu erzwungenen Beweismitteln): Fremdenrecht; ob Zwang vorlag, ist die Wertung der Eingabe `folter` und `unerlaubteEinwirkung` in `verwendungDerAussage`.
@@ -75,8 +75,8 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Informationen und Verteidiger (`information_beispiele_164`, `verteidiger_beispiele`, `uebersetzung_wie_56`, `freiheit_wie_153`):** Prüfung der Übersetzungshilfe, Mitteilung der Tat, Information über Verteidiger, Äußerungsfreiheit und Beratung (außer bei Beschränkung nach § 59 Abs 2), Hinweis auf die Verwendung; Verteidigerrechte, Aufschub bis zum Eintreffen, Absehen nur bei unbedingter Erforderlichkeit, Zustellung der Begründung binnen 24 Stunden mit Aufnahme nach Möglichkeit.
-* **Frist (`frist_24_stunden_beispiele`, `aufnahme_wie_97`):** Die Zustellung der Begründung ist bis zum rechnerischen Ende rechtzeitig, danach nicht (zwischen rechnerischem und verschobenem Ende offen).
+* **Informationen und Verteidiger (`information_beispiele_164`, `verteidiger_beispiele`, `uebersetzung_wie_56`):** Prüfung der Übersetzungshilfe, Mitteilung der Tat, Information über Verteidiger, Äußerungsfreiheit und Beratung (außer bei Beschränkung nach § 59 Abs 2), Hinweis auf die Verwendung; Verteidigerrechte, Aufschub bis zum Eintreffen, Absehen nur bei unbedingter Erforderlichkeit, Zustellung der Begründung binnen 24 Stunden mit Aufnahme nach Möglichkeit.
+* **Frist (`frist_24_stunden_beispiele`, `frist_24_wie_59_abs2`, `aufnahme_wie_97`):** Die Zustellung der Begründung ist bis zum rechnerischen Ende rechtzeitig, danach nicht (zwischen rechnerischem und verschobenem Ende offen).
 * **Ablauf und Fragen (`ablauf_beispiele_164`, `fragen_beispiele_164`, `vorhalt_wie_161_abs3`):** Befragung zur Person, zusammenhängende Darstellung, schriftliche Ergänzung; unzulässige Mittel, Beeinträchtigungen, unklare, mehrdeutige und verfängliche Fragen, Vorhaltfragen nur bei Erforderlichkeit und wörtlich protokolliert, Fragen, die Nichtzugestandenes als zugestanden behandeln.
 * **Rechtsprechung (`rechtsprechung_164_beispiele`):** kein Nachteil aus Verteidigungsverhalten (Lesart), Adressaten, Vernehmung durch Rechtspraktikanten, keine erneute Belehrung beim Befund des Sachverständigen.
 * **Beweisverbot (`beweisverbot_beispiele`, `nichtigkeit_beispiele_164`, `fernwirkung_beispiele`):** Folter oder unerlaubte Einwirkung mit Verletzung fundamentaler Verfahrensgrundsätze und unerlässlichem Ausschluss ergeben das Verbot und die Nichtigkeit; keine Fernwirkung; Zeugen statt Beschuldigter allein genügt nicht.
@@ -85,7 +85,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 55 Mutanten, 47 gültig, 46 getötet, 1 überlebt, 8 ungültig. Der Überlebende vertauscht nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke): `freiheit_wie_153`, `vorhalt_wie_161_abs3`, `fernwirkung_beispiele`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 59 Mutanten, 54 gültig, 53 getötet, 1 überlebt, 5 ungültig. Der Überlebende vertauscht nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke): `vorhalt_wie_161_abs3`.
 
 ## Nicht modelliert
 
@@ -94,7 +94,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 164, 166 StPO, OGH RS0132356, RS0131635, RS0126133, RS0126995, RS0124026, RS0130052, RS0128604 | `information_beispiele_164`, `uebersetzung_wie_56`, `freiheit_wie_153`, `verteidiger_beispiele`, `frist_24_stunden_beispiele`, `aufnahme_wie_97`, `ablauf_beispiele_164`, `fragen_beispiele_164`, `vorhalt_wie_161_abs3`, `rechtsprechung_164_beispiele`, `beweisverbot_beispiele`, `nichtigkeit_beispiele_164`, `fernwirkung_beispiele`
+-- Modultabelle: §§ 164, 166 StPO, OGH RS0132356, RS0131635, RS0126133, RS0126995, RS0124026, RS0130052, RS0128604 | `information_beispiele_164`, `uebersetzung_wie_56`, `verteidiger_beispiele`, `frist_24_stunden_beispiele`, `frist_24_wie_59_abs2`, `aufnahme_wie_97`, `ablauf_beispiele_164`, `fragen_beispiele_164`, `vorhalt_wie_161_abs3`, `rechtsprechung_164_beispiele`, `beweisverbot_beispiele`, `nichtigkeit_beispiele_164`, `fernwirkung_beispiele`
 
 namespace AustrianLawLean.StPO.VernehmungBeschuldigter
 
@@ -138,9 +138,10 @@ def informationErforderlich (g : Informationsgegenstand) (kontaktNachParagraph59
 def hinweisAufVerwendung (vernehmungBeginnt : Bool) : Ausgang :=
   if vernehmungBeginnt then .besteht else .nichtGeregelt
 
-/-- § 164 Abs 2 Satz 1: Der Beschuldigte hat das Recht, seiner Vernehmung einen Verteidiger beizuziehen (`besteht`); § 59 Abs 1 gilt sinngemäß (`StPO.Rechte`).
+/-- § 164 Abs 2 Satz 1: Der Beschuldigte hat das Recht, seiner Vernehmung einen Verteidiger beizuziehen (`besteht`, wenn er als Beschuldigter vernommen wird); sonst `nichtGeregelt`. § 59 Abs 1 gilt sinngemäß (`StPO.Rechte`).
     * @key p164/abs2/satz1 -/
-def verteidigerBeiziehbar : Ausgang := .besteht
+def verteidigerBeiziehbar (alsBeschuldigterVernommen : Bool) : Ausgang :=
+  if alsBeschuldigterVernommen then .besteht else .nichtGeregelt
 
 /-- § 164 Abs 2 Satz 2: Nimmt der Beschuldigte dieses Recht in Anspruch, ist die Vernehmung bis zum Eintreffen des Verteidigers aufzuschieben (`besteht`); trifft der Verteidiger ein oder nimmt er das Recht nicht in Anspruch, sagt der Satz nichts (`nichtGeregelt`).
     * @key p164/abs2/satz2 -/
@@ -182,20 +183,15 @@ def zustellungRechtzeitig (k : Fristkalender) (beschraenkungDerBeiziehung zustel
 def aufnahmeNachMoeglichkeit (vonBeiziehungAbgesehen aufnahmeMoeglich : Bool) : Ausgang :=
   if vonBeiziehungAbgesehen && aufnahmeMoeglich then .besteht else .nichtGeregelt
 
-/-- Die Schritte der Vernehmung des Beschuldigten (§ 164 Abs 3). -/
-inductive Beschuldigtenphase where
-  | persoenlicheVerhaeltnisse
-  | zusammenhaengendeDarstellungZumTatvorwurf
-  | schriftlicheErgaenzung
-  deriving DecidableEq, Repr
+/-- § 164 Abs 3 Satz 1: Der Beschuldigte ist „zunächst“, also nach der Information nach Abs 1 und 2, über seine persönlichen Verhältnisse zu befragen (`besteht`, wenn die Information erfolgt ist); sonst `nichtGeregelt` (der Text nennt für eine abweichende Reihenfolge keine Rechtsfolge).
+    * @key p164/abs3/satz1 -/
+def persoenlicheVerhaeltnisseBefragen (informationNachAbs1Und2Erfolgt : Bool) : Ausgang :=
+  if informationNachAbs1Und2Erfolgt then .besteht else .nichtGeregelt
 
-/-- § 164 Abs 3 Satz 1 und 2: Der Beschuldigte ist zunächst über seine persönlichen Verhältnisse zu befragen (Satz 1); dann ist ihm Gelegenheit zu geben, sich in einer zusammenhängenden Darstellung zum Tatvorwurf zu äußern (Satz 2). Die Funktion gibt den nächsten Schritt an (`none` nach dem letzten).
-    * @key p164/abs3/satz1
+/-- § 164 Abs 3 Satz 2: „Dann“, also nach der Befragung zur Person, ist ihm Gelegenheit zu geben, sich in einer zusammenhängenden Darstellung zu dem gegen ihn erhobenen Tatvorwurf zu äußern (`besteht`, wenn die Befragung zur Person erfolgt ist); sonst `nichtGeregelt`.
     * @key p164/abs3/satz2 -/
-def naechstePhase : Beschuldigtenphase → Option Beschuldigtenphase
-  | .persoenlicheVerhaeltnisse => some .zusammenhaengendeDarstellungZumTatvorwurf
-  | .zusammenhaengendeDarstellungZumTatvorwurf => none
-  | .schriftlicheErgaenzung => none
+def gelegenheitZurDarstellung (befragungZurPersonErfolgt : Bool) : Ausgang :=
+  if befragungZurPersonErfolgt then .besteht else .nichtGeregelt
 
 /-- § 164 Abs 3 Satz 3: Zu schwierigen Fragen, die besondere Sachkunde voraussetzen oder eine Beurteilung durch einen Sachverständigen erfordern, ist ihm zu gestatten, sich binnen angemessener Frist ergänzend schriftlich zu äußern (hinreichende Bedingung der Pflicht, `besteht`; sonst `nichtGeregelt`; offen bleibt `offen`).
     * @key p164/abs3/satz3 -/
@@ -279,10 +275,10 @@ def bindungAnDieBestimmungen : Handelnder → Ausgang
   | .strafverfolgungsorgan => .besteht
   | .eigenmaechtigePrivatperson => .ausgeschlossen
 
-/-- RS0126133 (zu §§ 164 und 165): Die Vernehmung eines Beschuldigten durch einen Rechtspraktikanten ist nur dann eine Vernehmung im Sinn der §§ 164 und 165, die ein Abwesenheitsverfahren erlaubt, wenn sie von einer gesetzlich vernehmungsbefugten Person vorgenommen wird oder die Angaben vor einer solchen zumindest nachträglich bestätigt werden (`besteht`); sonst `ausgeschlossen`.
+/-- RS0126133 (zu §§ 164 und 165; Rechtssatz des OGH): Die Vernehmung eines Beschuldigten durch einen Rechtspraktikanten ohne zumindest nachträgliche Bestätigung der Angaben durch den Vernommenen vor einer gesetzlich vernehmungsbefugten Person ist keine Vernehmung im Sinn der §§ 164 und 165, die ein Abwesenheitsverfahren nach § 427 Abs 1 erlaubt (`ausgeschlossen`). Der Rechtssatz sagt nur das Negative: Mit Bestätigung folgt daraus allein noch keine Vernehmung im Sinn der §§ 164 und 165 (`nichtGeregelt`); ebenso für eine Vernehmung durch eine andere Person.
     * Rechtsprechung zu § 164 (RS0126133). -/
-def vernehmungImSinnDerParagraphen164Und165 (durchGesetzlichVernehmungsbefugtePerson nachtraeglichVorEinerBefugtenPersonBestaetigt : Bool) : Ausgang :=
-  if durchGesetzlichVernehmungsbefugtePerson || nachtraeglichVorEinerBefugtenPersonBestaetigt then .besteht else .ausgeschlossen
+def vernehmungImSinnDerParagraphen164Und165 (durchRechtspraktikanten nachtraeglichVorBefugterPersonBestaetigt : Bool) : Ausgang :=
+  if durchRechtspraktikanten && !nachtraeglichVorBefugterPersonBestaetigt then .ausgeschlossen else .nichtGeregelt
 
 /-- RS0126995 (zu § 164 Abs 1 Satz 3): Beschuldigte sind bei der Befundaufnahme durch einen psychiatrischen Sachverständigen über die Rechtsbelehrung des § 50 hinaus nicht erneut darüber zu belehren, dass es ihnen freisteht, sich zum Vorwurf zu äußern oder nichts auszusagen: Ist die Belehrung nach § 50 erfolgt, besteht die Pflicht zur erneuten Belehrung nicht (`ausgeschlossen`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 164 Abs 1 Satz 3 (RS0126995). -/
@@ -291,12 +287,12 @@ def neueBelehrungBeiSachverstaendigenbefund (bereitsNachParagraph50Belehrt : Boo
 
 /-! ## § 166: Beweisverbot -/
 
-/-- § 166 Abs 1 Satz 1, Z 1 und 2: Zum Nachteil eines Beschuldigten dürfen seine Aussagen sowie jene von Zeugen und Mitbeschuldigten nicht als Beweis verwendet werden (`ausgeschlossen`), soweit sie unter Folter zustande gekommen sind (Z 1) oder sonst durch unerlaubte Einwirkung auf die Freiheit der Willensentschließung oder Willensbetätigung oder durch unzulässige Vernehmungsmethoden, soweit sie fundamentale Verfahrensgrundsätze verletzen, gewonnen wurden und ihr Ausschluss zur Wiedergutmachung dieser Verletzung unerlässlich ist (Z 2: alle drei Merkmale). Das gilt nicht gegen eine Person, die im Zusammenhang mit einer Vernehmung einer Rechtsverletzung beschuldigt ist (`nichtGeregelt`). Sonst `nichtGeregelt`; offene Wertungen bleiben `offen` (feststehend `ja` schlägt `offen`).
+/-- § 166 Abs 1 Satz 1, Z 1 und 2: Zum Nachteil eines Beschuldigten dürfen seine Aussagen sowie jene von Zeugen und Mitbeschuldigten nicht als Beweis verwendet werden (`ausgeschlossen`), soweit sie unter Folter zustande gekommen sind (Z 1) oder sonst durch unerlaubte Einwirkung auf die Freiheit der Willensentschließung oder Willensbetätigung oder durch unzulässige Vernehmungsmethoden, soweit sie fundamentale Verfahrensgrundsätze verletzen, gewonnen wurden und ihr Ausschluss zur Wiedergutmachung dieser Verletzung unerlässlich ist (Z 2: alle drei Merkmale). Das gilt nur „zum Nachteil eines Beschuldigten“ (Eingabe ‚zum Nachteil des Beschuldigten‘): Wird die Aussage nicht zu seinem Nachteil verwendet, sagt der Satz nichts (`nichtGeregelt`, keine Aussage über die Verwendung zugunsten des Beschuldigten). Das Verbot gilt nicht gegen eine Person, die im Zusammenhang mit einer Vernehmung einer Rechtsverletzung beschuldigt ist (`nichtGeregelt`). Sonst `nichtGeregelt`; offene Wertungen bleiben `offen` (feststehend `ja` schlägt `offen`).
     * @key p166/abs1/satz1
     * @key p166/abs1/z1
     * @key p166/abs1/z2 -/
-def verwendungDerAussage (gegenPersonDieDerRechtsverletzungBeschuldigtIst : Bool) (folter unerlaubteEinwirkungOderUnzulaessigeMethode verletztFundamentaleVerfahrensgrundsaetze ausschlussUnerlaesslichZurWiedergutmachung : Wertung) : Ausgang :=
-  if gegenPersonDieDerRechtsverletzungBeschuldigtIst then .nichtGeregelt
+def verwendungDerAussage (zumNachteilDesBeschuldigten gegenPersonDieDerRechtsverletzungBeschuldigtIst : Bool) (folter unerlaubteEinwirkungOderUnzulaessigeMethode verletztFundamentaleVerfahrensgrundsaetze ausschlussUnerlaesslichZurWiedergutmachung : Wertung) : Ausgang :=
+  if !zumNachteilDesBeschuldigten || gegenPersonDieDerRechtsverletzungBeschuldigtIst then .nichtGeregelt
   else AustrianLawLean.StPO.AntragEinstellung.vonWertungVerbot
     (Wertung.oder folter (Wertung.und unerlaubteEinwirkungOderUnzulaessigeMethode (Wertung.und verletztFundamentaleVerfahrensgrundsaetze ausschlussUnerlaesslichZurWiedergutmachung)))
 
@@ -321,9 +317,15 @@ def begruendetBeweisverbot : Vernehmungsfehler → Ausgang
   | .zeugeStattBeschuldigterVernommen => .nichtGeregelt
   | .unerlaubteEinwirkung | .anderer => .offen
 
-/-- RS0130052 (zu § 166): Nach österreichischem Recht besteht keine Fernwirkung von Beweisverwertungsverboten: Dass ein Beweismittel auf Grund unverwertbaren Beweismaterials aufgefunden wurde, macht es nicht ‚jedenfalls‘ unverwertbar (die Fernwirkung ist `ausgeschlossen`). Das ist eine Konstante ohne Eingabe.
+/-- RS0130052 (zu § 166): Nach österreichischem Recht besteht keine Fernwirkung von Beweisverwertungsverboten in der Hinsicht, dass Beweismittel, die auf Grund unverwertbaren Beweismaterials aufgefunden wurden, ihrerseits aus diesem Grund „jedenfalls“ unverwertbar wären. Der Rechtssatz schließt nur die automatische Unverwertbarkeit aus dem Auffinden aus (`ausgeschlossen`: kein Verbot allein aus diesem Grund); ‚jedenfalls‘ lässt Ausnahmen oder andere Gründe der Unverwertbarkeit offen (Eingabe ‚Ausnahme oder anderer Grund der Unverwertbarkeit‘, Lesart wie bei `nachteilAusVerteidigungsverhalten`): Liegt einer vor, sagt der Rechtssatz nichts (`nichtGeregelt`; offen bleibt `offen`). Wurde das Beweismittel nicht auf Grund unverwertbaren Materials aufgefunden, stellt sich die Frage nicht (`nichtGeregelt`).
     * Rechtsprechung zu § 166 (RS0130052). -/
-def fernwirkungDesBeweisverbots : Ausgang := .ausgeschlossen
+def fernwirkungDesBeweisverbots (aufGrundUnverwertbarenBeweismaterialsAufgefunden : Bool) (ausnahmeOderAndererGrundDerUnverwertbarkeit : Wertung) : Ausgang :=
+  if aufGrundUnverwertbarenBeweismaterialsAufgefunden then
+    (match ausnahmeOderAndererGrundDerUnverwertbarkeit with
+     | .nein => .ausgeschlossen
+     | .ja => .nichtGeregelt
+     | .offen => .offen)
+  else .nichtGeregelt
 
 /-! ## Sätze -/
 
@@ -341,14 +343,9 @@ theorem uebersetzung_wie_56 :
     AustrianLawLean.StPO.Uebersetzungshilfe.dolmetschRecht true true = .nichtGeregelt := by
   decide
 
-/-- Brücke zu § 153 und RG0000079 (`ErkundigungenVernehmungen.aussageDesBeschuldigtenFrei`): Die Information über die Freiheit, sich zu äußern oder nicht auszusagen (§ 164 Abs 1 Satz 3), und die Freiheit des Beschuldigten, auszusagen oder die Aussage zu verweigern, stimmen überein. -/
-theorem freiheit_wie_153 :
-    informationErforderlich .aeusserungFreiheit false = .besteht ∧ AustrianLawLean.StPO.ErkundigungenVernehmungen.aussageDesBeschuldigtenFrei = .besteht := by
-  decide
-
 /-- Beispiele zu § 164 Abs 2: Recht auf Verteidiger, Aufschub, Handlungen des Verteidigers, Absehen nur bei unbedingter Erforderlichkeit, Zustellung, Aufnahme. -/
 theorem verteidiger_beispiele :
-    verteidigerBeiziehbar = .besteht ∧
+    verteidigerBeiziehbar true = .besteht ∧ verteidigerBeiziehbar false = .nichtGeregelt ∧
     vernehmungAufzuschieben true false = .besteht ∧ vernehmungAufzuschieben true true = .nichtGeregelt ∧ vernehmungAufzuschieben false false = .nichtGeregelt ∧
     verteidigerDarf .beteiligungWaehrendDerVernehmung = .ausgeschlossen ∧ verteidigerDarf .beratungUeberEinzelneFrage = .ausgeschlossen ∧
     verteidigerDarf .frageNachAbschlussOderAbschnitt = .besteht ∧ verteidigerDarf .erklaerungNachAbschlussOderAbschnitt = .besteht ∧
@@ -366,16 +363,33 @@ theorem frist_24_stunden_beispiele :
     zustellungRechtzeitig (argKalender .offen) (Zeitpunkt.um ⟨2026, 12, 11⟩ 10 0) (Zeitpunkt.um ⟨2026, 12, 15⟩ 0 0) = .nein := by
   decide +kernel
 
-/-- Brücke zu § 97 Abs 1 Satz 1 (`Protokollierung.aufnahmeZulaessig`) und § 59 Abs 2 Satz 2 (`Rechte.begruendungRechtzeitig`): Die Aufnahme nach § 164 Abs 2 Satz 6 ist nach § 97 zulässig, wenn der Beschuldigte ausdrücklich informiert wurde und zur Gänze aufgenommen wird; die Frist von 24 Stunden ist dieselbe wie bei § 59 Abs 2 Satz 2 (dort nur als Stundenzahl geprüft). -/
+/-- Brücke zu § 97 Abs 1 Satz 1 (`Protokollierung.aufnahmeZulaessig`): Die Aufnahme nach § 164 Abs 2 Satz 6 ist nach § 97 zulässig, wenn der Beschuldigte ausdrücklich informiert wurde und zur Gänze aufgenommen wird. -/
 theorem aufnahme_wie_97 :
     aufnahmeNachMoeglichkeit true true = .besteht ∧ AustrianLawLean.StPO.Protokollierung.aufnahmeZulaessig .ja .ja = .besteht ∧
-    AustrianLawLean.StPO.Protokollierung.aufnahmeZulaessig .ja .nein = .ausgeschlossen ∧
-    AustrianLawLean.StPO.Rechte.begruendungRechtzeitig 24 = true ∧ AustrianLawLean.StPO.Rechte.begruendungRechtzeitig 25 = false := by
+    AustrianLawLean.StPO.Protokollierung.aufnahmeZulaessig .ja .nein = .ausgeschlossen := by
   decide
 
-/-- Beispiele zu § 164 Abs 3: Reihenfolge, schriftliche Ergänzung. -/
+/-- Brücke zu § 59 Abs 2 Satz 2 (`Rechte.begruendungRechtzeitig`): Die 24 Stunden sind in beiden Normen dieselbe Frist. Liegt der Eingang genau n Stunden nach der Beschränkung, so ist die Stundenzahl-Probe `Rechte.begruendungRechtzeitig` genau dann wahr, wenn die Fristrechnung über § 84 (`zustellungRechtzeitig`, `Fristberechnung84.stundenfristRechtzeitig`) `ja` ergibt. Die Frist wird damit nur einmal gerechnet (über § 84); `Rechte.begruendungRechtzeitig` prüft dieselbe Frist nur als Stundenzahl. -/
+theorem frist_24_wie_59_abs2 (k : Fristkalender) (beginn eingang : Zeitpunkt) (n : Nat) (h : eingang.minuten = beginn.minuten + n * 60) :
+    AustrianLawLean.StPO.Rechte.begruendungRechtzeitig n = true ↔ zustellungRechtzeitig k beginn eingang = Wertung.ja := by
+  unfold zustellungRechtzeitig AustrianLawLean.StPO.Fristberechnung84.stundenfristRechtzeitig AustrianLawLean.StPO.Rechte.begruendungRechtzeitig
+  unfold AustrianLawLean.StPO.Fristberechnung84.stundenfristEndeMinuten
+  constructor
+  · intro hr
+    have h1 : n ≤ 24 := by simpa using hr
+    have h2 : eingang.minuten ≤ beginn.minuten + 60 * 24 := by omega
+    simp [h2]
+  · intro hj
+    by_cases hc : eingang.minuten ≤ beginn.minuten + 60 * 24
+    · have : n ≤ 24 := by omega
+      simpa using this
+    · simp only [hc, ite_false] at hj
+      split at hj <;> simp at hj
+
+/-- Beispiele zu § 164 Abs 3: Befragung zur Person, Gelegenheit zur Darstellung, schriftliche Ergänzung. -/
 theorem ablauf_beispiele_164 :
-    naechstePhase .persoenlicheVerhaeltnisse = some .zusammenhaengendeDarstellungZumTatvorwurf ∧ naechstePhase .zusammenhaengendeDarstellungZumTatvorwurf = none ∧
+    persoenlicheVerhaeltnisseBefragen true = .besteht ∧ persoenlicheVerhaeltnisseBefragen false = .nichtGeregelt ∧
+    gelegenheitZurDarstellung true = .besteht ∧ gelegenheitZurDarstellung false = .nichtGeregelt ∧
     schriftlicheErgaenzungZuGestatten .ja = .besteht ∧ schriftlicheErgaenzungZuGestatten .nein = .nichtGeregelt ∧ schriftlicheErgaenzungZuGestatten .offen = .offen := by
   decide
 
@@ -402,27 +416,30 @@ theorem vorhalt_wie_161_abs3 (w : Wertung) :
 theorem rechtsprechung_164_beispiele :
     nachteilAusVerteidigungsverhalten .nein = .ausgeschlossen ∧ nachteilAusVerteidigungsverhalten .ja = .nichtGeregelt ∧ nachteilAusVerteidigungsverhalten .offen = .offen ∧
     bindungAnDieBestimmungen .strafverfolgungsorgan = .besteht ∧ bindungAnDieBestimmungen .eigenmaechtigePrivatperson = .ausgeschlossen ∧
-    vernehmungImSinnDerParagraphen164Und165 true false = .besteht ∧ vernehmungImSinnDerParagraphen164Und165 false true = .besteht ∧
-    vernehmungImSinnDerParagraphen164Und165 false false = .ausgeschlossen ∧
+    vernehmungImSinnDerParagraphen164Und165 true false = .ausgeschlossen ∧ vernehmungImSinnDerParagraphen164Und165 true true = .nichtGeregelt ∧
+    vernehmungImSinnDerParagraphen164Und165 false false = .nichtGeregelt ∧
     neueBelehrungBeiSachverstaendigenbefund true = .ausgeschlossen ∧ neueBelehrungBeiSachverstaendigenbefund false = .nichtGeregelt := by
   decide
 
-/-- Beispiele zu § 166 Abs 1: Folter genügt allein; die unerlaubte Einwirkung braucht alle drei Merkmale; die Person, die der Rechtsverletzung beschuldigt ist, ist ausgenommen; offene Wertungen bleiben offen (feststehend `ja` schlägt `offen`). -/
+/-- Beispiele zu § 166 Abs 1: Folter genügt allein; die unerlaubte Einwirkung braucht alle drei Merkmale; ohne Verwendung zum Nachteil des Beschuldigten sagt der Satz nichts; die Person, die der Rechtsverletzung beschuldigt ist, ist ausgenommen; offene Wertungen bleiben offen (feststehend `ja` schlägt `offen`). -/
 theorem beweisverbot_beispiele :
-    verwendungDerAussage false .ja .nein .nein .nein = .ausgeschlossen ∧ verwendungDerAussage false .nein .ja .ja .ja = .ausgeschlossen ∧
-    verwendungDerAussage false .nein .ja .ja .nein = .nichtGeregelt ∧ verwendungDerAussage false .nein .ja .nein .ja = .nichtGeregelt ∧
-    verwendungDerAussage false .nein .nein .ja .ja = .nichtGeregelt ∧ verwendungDerAussage true .ja .ja .ja .ja = .nichtGeregelt ∧
-    verwendungDerAussage false .nein .ja .ja .offen = .offen ∧ verwendungDerAussage false .ja .offen .offen .offen = .ausgeschlossen := by
+    verwendungDerAussage true false .ja .nein .nein .nein = .ausgeschlossen ∧ verwendungDerAussage true false .nein .ja .ja .ja = .ausgeschlossen ∧
+    verwendungDerAussage true false .nein .ja .ja .nein = .nichtGeregelt ∧ verwendungDerAussage true false .nein .ja .nein .ja = .nichtGeregelt ∧
+    verwendungDerAussage true false .nein .nein .ja .ja = .nichtGeregelt ∧ verwendungDerAussage true true .ja .ja .ja .ja = .nichtGeregelt ∧
+    verwendungDerAussage true false .nein .ja .ja .offen = .offen ∧ verwendungDerAussage true false .ja .offen .offen .offen = .ausgeschlossen ∧
+    verwendungDerAussage false false .ja .ja .ja .ja = .nichtGeregelt ∧ verwendungDerAussage false false .ja .nein .nein .nein = .nichtGeregelt := by
   decide
 
 /-- Beispiele zu § 166 Abs 2 und RS0128604: Nichtigkeit folgt dem Beweisverbot; Zeugen statt Beschuldigter allein begründen es nicht. -/
 theorem nichtigkeit_beispiele_164 :
-    nichtigkeitDerAussage (verwendungDerAussage false .ja .nein .nein .nein) = .besteht ∧ nichtigkeitDerAussage (verwendungDerAussage false .nein .nein .nein .nein) = .nichtGeregelt ∧
-    nichtigkeitDerAussage (verwendungDerAussage false .nein .ja .ja .offen) = .offen ∧
+    nichtigkeitDerAussage (verwendungDerAussage true false .ja .nein .nein .nein) = .besteht ∧ nichtigkeitDerAussage (verwendungDerAussage true false .nein .nein .nein .nein) = .nichtGeregelt ∧
+    nichtigkeitDerAussage (verwendungDerAussage true false .nein .ja .ja .offen) = .offen ∧
     begruendetBeweisverbot .zeugeStattBeschuldigterVernommen = .nichtGeregelt ∧ begruendetBeweisverbot .unerlaubteEinwirkung = .offen ∧ begruendetBeweisverbot .anderer = .offen := by
   decide
 
-/-- RS0130052: Keine Fernwirkung des Beweisverbots (Konstante). -/
-theorem fernwirkung_beispiele : fernwirkungDesBeweisverbots = .ausgeschlossen := by decide
+/-- RS0130052: Das Auffinden auf Grund unverwertbaren Materials macht ein Beweismittel allein nicht unverwertbar; liegt eine Ausnahme oder ein anderer Grund vor, sagt der Rechtssatz nichts; ohne Auffinden stellt sich die Frage nicht. -/
+theorem fernwirkung_beispiele :
+    fernwirkungDesBeweisverbots true .nein = .ausgeschlossen ∧ fernwirkungDesBeweisverbots true .ja = .nichtGeregelt ∧
+    fernwirkungDesBeweisverbots true .offen = .offen ∧ fernwirkungDesBeweisverbots false .nein = .nichtGeregelt := by decide
 
 end AustrianLawLean.StPO.VernehmungBeschuldigter

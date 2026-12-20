@@ -168,6 +168,7 @@ theorem augenschein_begriff_beispiele :
     istAugenschein true false = .besteht ∧ istAugenschein true true = .nichtGeregelt ∧ istAugenschein false false = .nichtGeregelt := by
   decide
 
+/-- Beispiele zu § 149 Abs 1 Z 2 (Tatrekonstruktion): Sie braucht die Vernehmung, das Nachstellen des Tatverlaufs und den Ort mit Tatzusammenhang zugleich; alternativ genügt die Aufnahme darüber. Fehlt ein Merkmal, sagt die Begriffsbestimmung nichts (`nichtGeregelt`). -/
 theorem tatrekonstruktion_begriff_beispiele :
     istTatrekonstruktion true true true false = .besteht ∧ istTatrekonstruktion true true false false = .nichtGeregelt ∧
     istTatrekonstruktion true false true false = .nichtGeregelt ∧ istTatrekonstruktion false true true false = .nichtGeregelt ∧

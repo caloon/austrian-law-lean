@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 144: 3 Treffer). Nicht abgefragt: VwGH und VfGH.
 * § 144, OGH **RS0142759** (`ECLI:AT:OGH0002:2026:RS0142759`, 13Os123/25z; 2026-01-07): »Der Schutz des § 157 Abs 1 Z 4 und Abs 2 StPO und des § 144 Abs 2 StPO erfasst nur jene Informationen, in Ansehung derer der Journalist, Medieninhaber oder Mitarbeiter eines Medienunternehmens als Zeuge (berechtigt) die Aussage verweigern dürfte. Zielt eine gegen einen Angehörigen einer der genannten Berufsgruppen gerichtete Beschlagnahme von Datenträgern und Daten auf die Erhebung von Informationen, die nicht in den von § 157 Abs 1 Z 4 StPO umschriebenen Schutzbereich fallen, erfordert sie auch keine Ermächtigung des Rechtsschutzbeauftragten iSd § 115 l Abs 1 dritter und vierter Satz StPO.« Der Schutz des § 144 Abs 2 erfasst nur die Informationen, die der Berufsgeheimnisträger als Zeuge verweigern dürfte (Lesart im Modell: Eingabe informationImSchutzbereich, für Z 4 nach dem Rechtssatz, für Z 2 und 3 als **Analogie**).
 * § 144, OGH **RS0142758** (`ECLI:AT:OGH0002:2026:RS0142758`, 13Os123/25z; 2026-01-07): »Der Schutz des § 157 Abs 1 Z 4 und Abs 2 StPO und des § 144 Abs 2 StPO erfasst nur jene Informationen, in Ansehung derer der Journalist, Medieninhaber oder Mitarbeiter eines Medienunternehmens als Zeuge (berechtigt) die Aussage verweigern dürfte. Der Schutz besteht somit dann nicht, wenn der Berufsgeheimnisträger selbst der Tat dringend verdächtig ist. In einem solchen Fall ist daher auch keine Ermächtigung des Rechtsschutzbeauftragten iSd § 115 l Abs 1 dritter und vierter Satz StPO erforderlich.« Der Schutz besteht nicht, wenn der Berufsgeheimnisträger selbst der Tat dringend verdächtig ist; das deckt sich mit Abs 3 Satz 1 (`umgehungsverbot`, `dringender Tatverdacht schlägt den Schutz`). Zur Ermächtigung nach § 115l sagt der Rechtssatz, sie sei dann nicht erforderlich: Das betrifft § 115l (`VerwahrungRechtsschutzDaten.ermaechtigungsverfahren`), nicht die in Abs 3 Satz 2 genannten Maßnahmen nach den §§ 135 und 136.
-* § 144, OGH **RS0126452** (`ECLI:AT:OGH0002:2010:RS0126452`, 13Os130/10g (13Os136/10i); 2026-01-07): »§ 110 Abs 1 Z 1 StPO stellt eine gesetzliche Eingriffsbefugnis iSd Art 10 Abs 2 MRK dar, die jedoch durch den von § 31 MedienG garantierten Schutz des Redaktionsgeheimnisses eingeschränkt wird. Dieser umfasst unter anderem ausnahmslos alles, was Medieninhabern, Herausgebern, Medienmitarbeitern und Arbeitnehmern eines Medienunternehmens oder Mediendienstes im Hinblick auf ihre Tätigkeit mitgeteilt wurde, wenn die Mitteilung Aufschluss über schwere und schwerste Verbrechen geben könnte. Zwar gilt der Schutz des Redaktionsgeheimnisses nach § 144 Abs 3 erster Satz StPO nicht gegenüber Beschuldigten, jedoch nur, soweit diese „der Tat dringend verdächtig“ sind.« Der Schutz des Redaktionsgeheimnisses gilt nach Abs 3 Satz 1 nicht gegenüber Beschuldigten, ‚jedoch nur, soweit diese der Tat dringend verdächtig sind‘: Der bloße Tatverdacht reicht nicht, es kommt auf den dringenden Tatverdacht an (Eingabe dringenderTatverdacht; `nein` oder `offen` lässt das Verbot bestehen).
+* § 144, OGH **RS0126452** (`ECLI:AT:OGH0002:2010:RS0126452`, 13Os130/10g (13Os136/10i); 2026-01-07): »§ 110 Abs 1 Z 1 StPO stellt eine gesetzliche Eingriffsbefugnis iSd Art 10 Abs 2 MRK dar, die jedoch durch den von § 31 MedienG garantierten Schutz des Redaktionsgeheimnisses eingeschränkt wird. Dieser umfasst unter anderem ausnahmslos alles, was Medieninhabern, Herausgebern, Medienmitarbeitern und Arbeitnehmern eines Medienunternehmens oder Mediendienstes im Hinblick auf ihre Tätigkeit mitgeteilt wurde, wenn die Mitteilung Aufschluss über schwere und schwerste Verbrechen geben könnte. Zwar gilt der Schutz des Redaktionsgeheimnisses nach § 144 Abs 3 erster Satz StPO nicht gegenüber Beschuldigten, jedoch nur, soweit diese „der Tat dringend verdächtig“ sind.« Der Schutz des Redaktionsgeheimnisses gilt nach Abs 3 Satz 1 nicht gegenüber Beschuldigten, ‚jedoch nur, soweit diese der Tat dringend verdächtig sind‘: Der bloße Tatverdacht reicht nicht, es kommt auf den dringenden Tatverdacht an (Eingabe dringenderTatverdacht; `nein` lässt das Verbot bestehen, `offen` lässt das Ergebnis offen, soweit ein Verbot sonst in Betracht kommt).
 
 ## Spannungen
 
@@ -34,7 +34,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph 
 
 * **‚Auch unzulässig, soweit … umgangen wird‘ (Abs 2) und ‚unzulässig‘ (Abs 1 Satz 2):** Abs 2 nennt als Verbot eine Rechtsfolge (‚unzulässig‘), aber nur ‚soweit‘ das Recht umgangen wird; das Modell rechnet dies als hinreichenden Grund des Verbots (Umgehung `ja`: `ausgeschlossen`) und aus dem Fehlen einer Umgehung nichts (‚nicht geregelt‘, kein Umkehrschluss). Abs 1 Satz 2 sagt ‚in jedem Fall unzulässig‘: Kein Umstand, auch kein dringender Tatverdacht, nimmt das Verbot (`beichtstuhl_ueberwachung_immer_ausgeschlossen`).
 * **‚Bei sonstiger Nichtigkeit‘ nur in Abs 1 Satz 1:** Abs 2 nennt keine Nichtigkeit; ob sie auch für das Umgehungsverbot des Abs 2 gilt, sagt der Text nicht. § 157 Abs 2 nennt sie für dieselbe Umgehung; das Modell rechnet die Nichtigkeit nur für die geistliche Amtsverschwiegenheit (`nichtigkeitBeiVerstoss`), für Abs 2 ‚nicht geregelt‘.
-* **‚Insoweit nicht, als die betreffende Person selbst der Tat dringend verdächtig ist‘ (Abs 3 Satz 1):** Das Modell lässt das Verbot ‚insoweit‘ nur im Umfang des dringenden Verdachts entfallen; da es keine Teile der Maßnahme unterscheidet, steht die Wertung dringenderTatverdacht für die gesamte Maßnahme (offen bleibt offen).
+* **‚Insoweit nicht, als die betreffende Person selbst der Tat dringend verdächtig ist‘ (Abs 3 Satz 1):** Das Modell lässt das Verbot ‚insoweit‘ nur im Umfang des dringenden Verdachts entfallen; da es keine Teile der Maßnahme unterscheidet, steht die Wertung dringenderTatverdacht für die gesamte Maßnahme (ein offener Tatverdacht lässt ein sonst feststehendes oder offenes Verbot offen; ein feststehender Tatverdacht lässt es entfallen, auch wenn die Umgehung offen ist).
 * **‚In einem solchen Fall‘ (Abs 3 Satz 2):** Das Modell bezieht den Satz auf den Fall, dass das Umgehungsverbot wegen des dringenden Tatverdachts entfällt; die Ermächtigung ist dann Voraussetzung (notwendige Bedingung), und ihr Fehlen schließt die Maßnahme aus. Die Aufzählung der Maßnahmen (§ 135 Abs 1, 2, 2a und 3, § 136 Abs 1 Z 2 und 3) ist abschließend gelesen: Für andere Maßnahmen sagt der Satz nichts. Ohne ‚nur‘ im Wortlaut ist das eine Lesart.
 * **Ermächtigung nach § 115l:** Abs 3 Satz 2 nennt die Beschlagnahme von Datenträgern nach § 115l nicht; deren Ermächtigung regelt § 115l Abs 1 Satz 3 und 4 selbst (`VerwahrungRechtsschutzDaten.ermaechtigungsverfahren`, mit der Lesart nach RS0142758 und RS0142759).
 
@@ -79,17 +79,18 @@ def umgehungOhneAusnahme (p : Schutzperson) (massnahmeUmgehtDasRecht information
   | .keine => .nichtGeregelt
   | _ => AustrianLawLean.StPO.AntragEinstellung.vonWertungVerbot (Wertung.und massnahmeUmgehtDasRecht informationImSchutzbereich)
 
-/-- § 144 Abs 1 Satz 1, Abs 2 und Abs 3 Satz 1: Das Umgehungsverbot besteht „insoweit nicht, als die betreffende Person selbst der Tat dringend verdächtig ist“: Bei dringendem Tatverdacht entfällt das Verbot (`nichtGeregelt`: die Zulässigkeit der Maßnahme folgt dann aus den anderen Vorschriften); ohne dringenden Tatverdacht gilt das Verbot ohne Ausnahme; ist der Tatverdacht offen und das Verbot sonst feststehend, bleibt das Ergebnis `offen`; steht kein Verbot fest, gibt es nichts, was offen wäre (`nichtGeregelt`, feststehend schlägt offen).
+/-- § 144 Abs 1 Satz 1, Abs 2 und Abs 3 Satz 1: Das Umgehungsverbot besteht „insoweit nicht, als die betreffende Person selbst der Tat dringend verdächtig ist“: Bei dringendem Tatverdacht entfällt das Verbot (`nichtGeregelt`: die Zulässigkeit der Maßnahme folgt dann aus den anderen Vorschriften); ohne dringenden Tatverdacht gilt das Verbot ohne Ausnahme; ist der Tatverdacht offen und das Verbot sonst feststehend oder offen, bleibt das Ergebnis `offen`; steht kein Verbot fest und ist auch keines offen, gibt es nichts, was offen wäre (`nichtGeregelt`, feststehend schlägt offen). Ein feststehender dringender Tatverdacht lässt das Verbot in jedem Fall entfallen, auch wenn die Umgehung selbst noch offen ist (`nichtGeregelt`, nicht `offen`).
     Das Verbot der Überwachung im Beichtstuhl (Abs 1 Satz 2) steht in `ueberwachungImBeichtstuhl`; der dringende Tatverdacht nimmt es nicht.
     * @key p144/abs3/satz1 -/
 def umgehungsverbot (p : Schutzperson) (massnahmeUmgehtDasRecht informationImSchutzbereich dringenderTatverdacht : Wertung) : Ausgang :=
-  match umgehungOhneAusnahme p massnahmeUmgehtDasRecht informationImSchutzbereich with
-  | .ausgeschlossen =>
-      match dringenderTatverdacht with
-      | .ja => .nichtGeregelt
-      | .nein => .ausgeschlossen
-      | .offen => .offen
-  | a => a
+  let ohneAusnahme := umgehungOhneAusnahme p massnahmeUmgehtDasRecht informationImSchutzbereich
+  match dringenderTatverdacht with
+  | .ja => .nichtGeregelt
+  | .nein => ohneAusnahme
+  | .offen =>
+      match ohneAusnahme with
+      | .ausgeschlossen => .offen
+      | a => a
 
 /-- § 144 Abs 1 Satz 2: Die Anordnung oder Durchführung einer optischen oder akustischen Überwachung von Geistlichen unter Verwendung technischer Mittel in Beichtstühlen oder in Räumen, die zur geistlichen Aussprache bestimmt sind, ist in jedem Fall unzulässig (`ausgeschlossen`); fehlt eines der Merkmale, sagt der Satz nichts (`nichtGeregelt`).
     * @key p144/abs1/satz2 -/
@@ -139,7 +140,7 @@ def verwendbarNachUmgehungsverbot : Ausgang → Wertung
   | .offen => .offen
   | .besteht | .nichtGeregelt => .ja
 
-/-- Beispiele: Die Umgehung des Rechts zur Aussageverweigerung ist ausgeschlossen; dringender Tatverdacht nimmt das Verbot, offener Tatverdacht macht es offen; eine Information außerhalb des Schutzbereichs wird nicht umgangen (nicht geregelt); ohne Schutzperson nichts geregelt. -/
+/-- Beispiele: Die Umgehung des Rechts zur Aussageverweigerung ist ausgeschlossen; dringender Tatverdacht nimmt das Verbot (auch ein offenes), offener Tatverdacht macht ein feststehendes oder offenes Verbot offen; eine Information außerhalb des Schutzbereichs wird nicht umgangen (nicht geregelt); ohne Schutzperson nichts geregelt. -/
 theorem schutz_umgehung_beispiele :
     umgehungsverbot .aussageverweigerungParagraph157Abs1Z2 .ja .ja .nein = .ausgeschlossen ∧
     umgehungsverbot .aussageverweigerungParagraph157Abs1Z2 .ja .ja .ja = .nichtGeregelt ∧
@@ -148,6 +149,8 @@ theorem schutz_umgehung_beispiele :
     umgehungsverbot .aussageverweigerungParagraph157Abs1Z4 .nein .ja .nein = .nichtGeregelt ∧
     umgehungsverbot .aussageverweigerungParagraph157Abs1Z3 .offen .ja .nein = .offen ∧
     umgehungsverbot .aussageverweigerungParagraph157Abs1Z3 .nein .offen .offen = .nichtGeregelt ∧
+    umgehungsverbot .aussageverweigerungParagraph157Abs1Z3 .offen .ja .ja = .nichtGeregelt ∧
+    umgehungsverbot .aussageverweigerungParagraph157Abs1Z3 .offen .ja .offen = .offen ∧
     umgehungsverbot .zeugnisverbotParagraph155Abs1Z1 .ja .ja .nein = .ausgeschlossen ∧
     umgehungsverbot .keine .ja .ja .nein = .nichtGeregelt := by
   decide

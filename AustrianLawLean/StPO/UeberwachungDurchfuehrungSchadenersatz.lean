@@ -232,12 +232,12 @@ def uebermittlungBeiAnordnung (g : Kontrollgegenstand) (anordnungOderGenehmigung
       if anordnungOderGenehmigungDurchStaatsanwaltschaft then .besteht else .nichtGeregelt
   | _ => .nichtGeregelt
 
-/-- § 147 Abs 2 Satz 3: Im Fall des § 144 Abs 3 (die geschützte Person ist selbst der Tat dringend verdächtig und die Maßnahme eine nach § 144 Abs 3 Satz 2 genannte) hat die Staatsanwaltschaft zugleich um Ermächtigung zur Antragstellung zu ersuchen (`besteht`); ohne dringenden Tatverdacht und für andere Maßnahmen sagt der Satz nichts; ist der Tatverdacht offen, bleibt es `offen`.
+/-- § 147 Abs 2 Satz 3: Im Fall des § 144 Abs 3 (die geschützte Person ist selbst der Tat dringend verdächtig und die Maßnahme eine nach § 144 Abs 3 Satz 2 genannte) hat die Staatsanwaltschaft zugleich um Ermächtigung zur Antragstellung zu ersuchen (`besteht`); ohne dringenden Tatverdacht und für andere Maßnahmen sagt der Satz nichts (`nichtGeregelt`, hinreichende Bedingung, kein Verbot des Ersuchens); ist der Tatverdacht offen, bleibt es `offen`.
     * @key p147/abs2/satz3 -/
 def ermaechtigungErsuchen (m : Massnahme) (dringenderTatverdacht : Wertung) : Ausgang :=
   match m with
   | .andere => .nichtGeregelt
-  | _ => vonWertungAusloesend dringenderTatverdacht
+  | _ => vonWertungHinreichend dringenderTatverdacht
 
 /-- Die Maßnahmen, für die § 147 Abs 2 Satz 4 besondere Gründe verlangt: Überwachung von Nachrichten nach § 135 Abs 3, Überwachung verschlüsselter Nachrichten nach § 135a (Computersysteme) oder optische und akustische Überwachung nach § 136 Abs 1 Z 3 (Räume). -/
 inductive Ermaechtigungsmassnahme where
@@ -419,7 +419,7 @@ theorem uebermittlung_beispiele_145 :
     uebermittlungBeiAnordnung .verdeckteErmittlung131Abs2 true = .besteht ∧ uebermittlungBeiAnordnung .scheingeschaeft132 true = .besteht ∧
     uebermittlungBeiAnordnung .massnahmeGegenGeheimnistraeger true = .besteht ∧ uebermittlungBeiAnordnung .datenabgleich141 true = .nichtGeregelt ∧
     uebermittlungBeiAnordnung .ueberwachung136Abs1Z3 true = .nichtGeregelt ∧ uebermittlungBeiAnordnung .scheingeschaeft132 false = .nichtGeregelt ∧
-    ermaechtigungErsuchen .paragraph135Abs1 .ja = .besteht ∧ ermaechtigungErsuchen .paragraph135Abs1 .nein = .ausgeschlossen ∧ ermaechtigungErsuchen .paragraph135Abs1 .offen = .offen ∧
+    ermaechtigungErsuchen .paragraph135Abs1 .ja = .besteht ∧ ermaechtigungErsuchen .paragraph135Abs1 .nein = .nichtGeregelt ∧ ermaechtigungErsuchen .paragraph135Abs1 .offen = .offen ∧
     ermaechtigungErsuchen .andere .ja = .nichtGeregelt ∧
     ermaechtigungNurBeiSchwerwiegendenGruenden .raeume136Abs1Z3 .aussageverweigerungParagraph157Abs1Z3 true .ja .ja = .nichtGeregelt ∧
     ermaechtigungNurBeiSchwerwiegendenGruenden .raeume136Abs1Z3 .aussageverweigerungParagraph157Abs1Z3 true .nein .ja = .ausgeschlossen ∧
@@ -488,7 +488,7 @@ theorem ermaechtigung_ersuchen_und_144 :
     ermaechtigungErsuchen .paragraph135Abs3 .ja = .besteht ∧
     AustrianLawLean.StPO.SchutzBerufsgeheimnisse.ermaechtigungErforderlich .paragraph135Abs3 .ja false = .ausgeschlossen ∧
     AustrianLawLean.StPO.SchutzBerufsgeheimnisse.ermaechtigungErforderlich .paragraph135Abs3 .ja true = .nichtGeregelt ∧
-    ermaechtigungErsuchen .paragraph136Abs1Z3 .nein = .ausgeschlossen ∧
+    ermaechtigungErsuchen .paragraph136Abs1Z3 .nein = .nichtGeregelt ∧
     AustrianLawLean.StPO.SchutzBerufsgeheimnisse.ermaechtigungErforderlich .paragraph136Abs1Z3 .nein false = .nichtGeregelt := by
   decide
 

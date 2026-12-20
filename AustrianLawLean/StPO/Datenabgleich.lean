@@ -353,15 +353,16 @@ inductive Datenfeld where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 143 Abs 1 Satz 1 und 2: Der Verantwortliche ist verpflichtet, alle Daten, die die gesuchten Merkmale enthalten, zu übermitteln (Satz 1), und hat sich hierbei neben den gesuchten Merkmalen auf die Übermittlung der Namen, der Geburtsdaten und der Anschriften zu beschränken (Satz 2: ‚auf … beschränken‘ nennt die Grenze; weitere Felder sind ausgeschlossen).
-    Enthält der Datensatz die gesuchten Merkmale, ist die Übermittlung der vier genannten Felder Pflicht (`besteht`) und die jedes anderen Feldes `ausgeschlossen`; enthält er sie nicht, sagt Satz 1 nichts über die Datensätze (`nichtGeregelt`).
+/-- § 143 Abs 1 Satz 1 und 2: Der Verantwortliche ist verpflichtet, alle Daten, die die gesuchten Merkmale enthalten, zu übermitteln (Satz 1, Pflicht), und hat sich hierbei neben den gesuchten Merkmalen auf die Übermittlung der Namen, der Geburtsdaten und der Anschriften zu beschränken (Satz 2: ‚auf … beschränken‘ nennt nur die Grenze, keine Pflicht zur Übermittlung dieser drei Felder).
+    Enthält der Datensatz die gesuchten Merkmale, ist die Übermittlung der Merkmale Pflicht (`besteht`); Name, Geburtsdatum und Anschrift liegen innerhalb der Grenze, eine Pflicht folgt aus Satz 2 nicht (`nichtGeregelt`, zulässig, aber nicht verlangt); jedes andere Feld ist `ausgeschlossen`. Enthält der Datensatz die Merkmale nicht, sagt Satz 1 nichts über ihn (`nichtGeregelt`).
     * @key p143/abs1/satz1
     * @key p143/abs1/satz2 -/
 def uebermittlungDesFeldes (datensatzEnthaeltGesuchteMerkmale : Bool) (f : Datenfeld) : Ausgang :=
   if datensatzEnthaeltGesuchteMerkmale then
     (match f with
-     | .sonstiges => .ausgeschlossen
-     | _ => .besteht)
+     | .gesuchtesMerkmal => .besteht
+     | .name | .geburtsdatum | .anschrift => .nichtGeregelt
+     | .sonstiges => .ausgeschlossen)
   else .nichtGeregelt
 
 /-- Mängel der Mitwirkung des Verantwortlichen: Die Daten sind nicht auf einem elektronischen Datenträger oder nicht in einem allgemein gebräuchlichen Dateiformat übermittelt, die Ergebnisse des Suchvorgangs sind nicht vernichtet, die Daten der Übermittlung oder die Anordnung sind nicht protokolliert, oder es ist mehr als das protokolliert. -/
@@ -428,10 +429,10 @@ theorem mitwirkung_widerspruch_wie_112 (w : AustrianLawLean.StPO.Beschlagnahme.W
     mitwirkungWiderspruchLegitimiert w a b r = AustrianLawLean.StPO.Beschlagnahme.widerspruchLegitimiert w a b r := by
   rfl
 
-/-- Beispiele zu § 143: Bei einem Datensatz mit den gesuchten Merkmalen werden Merkmale, Name, Geburtsdatum und Anschrift übermittelt, ein sonstiges Feld nicht; ohne Merkmale ist die Übermittlung nicht geregelt. Die Mängelliste zeigt die fehlenden Schritte; die gesonderte Anordnung braucht die Staatsanwaltschaft, die Gesondertheit und die Bewilligung. -/
+/-- Beispiele zu § 143: Bei einem Datensatz mit den gesuchten Merkmalen sind diese zu übermitteln (Pflicht), Name, Geburtsdatum und Anschrift liegen in der Grenze von Satz 2 (keine Pflicht), ein sonstiges Feld ist ausgeschlossen; ohne Merkmale ist die Übermittlung nicht geregelt. Die Mängelliste zeigt die fehlenden Schritte; die gesonderte Anordnung braucht die Staatsanwaltschaft, die Gesondertheit und die Bewilligung. -/
 theorem datenabgleich_mitwirkung_beispiele :
-    uebermittlungDesFeldes true .gesuchtesMerkmal = .besteht ∧ uebermittlungDesFeldes true .name = .besteht ∧ uebermittlungDesFeldes true .geburtsdatum = .besteht ∧
-    uebermittlungDesFeldes true .anschrift = .besteht ∧ uebermittlungDesFeldes true .sonstiges = .ausgeschlossen ∧
+    uebermittlungDesFeldes true .gesuchtesMerkmal = .besteht ∧ uebermittlungDesFeldes true .name = .nichtGeregelt ∧ uebermittlungDesFeldes true .geburtsdatum = .nichtGeregelt ∧
+    uebermittlungDesFeldes true .anschrift = .nichtGeregelt ∧ uebermittlungDesFeldes true .sonstiges = .ausgeschlossen ∧
     uebermittlungDesFeldes false .name = .nichtGeregelt ∧ uebermittlungDesFeldes false .sonstiges = .nichtGeregelt ∧
     mitwirkungsMaengel ⟨true, true, true, true, true, false⟩ = [] ∧
     mitwirkungsMaengel ⟨false, true, false, true, false, true⟩ =

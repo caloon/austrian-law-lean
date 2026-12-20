@@ -66,7 +66,7 @@ Gelesen und nicht übernommen:
 * **‚Können in ihrer Wohnung … gehört werden‘ (Satz 2):** Befugnis bei Verhinderung durch Krankheit, Gebrechlichkeit oder andere berücksichtigungswürdige Umstände; die Verhinderung ist hinreichend (Eingabe).
 * **‚Auf Verlangen des Zeugen‘ und ‚jedenfalls‘ (§ 160 Abs 2 Satz 1, Abs 3):** Nach Abs 2 Satz 1 hängt die Gestattung vom Verlangen ab, nach Abs 3 ist bei psychisch Kranken, in der Entscheidungsfähigkeit Beschränkten und Kindern unter vierzehn Jahren ‚jedenfalls‘ eine Vertrauensperson beizuziehen (ohne Verlangen).
 * **‚Als Vertrauensperson kann ausgeschlossen werden‘ (§ 160 Abs 2 Satz 3):** Die vier Gründe sind hinreichend; die Wertung ‚besorgen lässt‘ ist nach RS0109957 sachlich zu begründen und muss das mit Vertrauenspersonen Übliche übersteigen (Eingabe).
-* **‚Danach‘, ‚sodann‘ (§ 161 Abs 1 und 2):** Das Modell rechnet die Reihenfolge (Ermahnung, Personalien, zusammenhängende Darstellung, Aufklärung von Unklarheiten); ob Abweichungen von der Reihenfolge zulässig sind, sagt der Text nicht (`nichtGeregelt`).
+* **‚Danach‘, ‚sodann‘ (§ 161 Abs 1 und 2):** Jeder Schritt ist als Pflicht mit der Voraussetzung gerechnet, dass der vorhergehende erfolgt ist (`ermahnungVorBeginn`, `personalienAbzufragen`, `zusammenhaengendeDarstellungErbitten`, `unklarheitenAufklaeren`); ob Abweichungen von der Reihenfolge zulässig sind oder welche Folge sie haben, sagt der Text nicht (`nichtGeregelt`), das Modell führt keine Reihenfolgeprüfung.
 * **‚Möglichst nicht öffentlich bekannt werden‘ (§ 161 Abs 1 Satz 3):** Eine Soll-Anordnung ohne genannte Rechtsfolge; das Modell rechnet die Pflicht, darauf zu achten, nicht den Erfolg.
 * **‚Es sei denn … unerlässlich‘ (§ 161 Abs 3 Satz 2):** Die Ausnahme ist eine Wertung der besonderen Umstände (Eingabe); fehlt sie, ist die Frage ausgeschlossen.
 * **‚Kann ihm gestattet werden‘ (§ 162 Satz 1) und ‚zu befürchten ist‘:** Die Gefahrenbefürchtung auf Grund bestimmter Tatsachen ist hinreichend (Eingabe); ob die Gestattung im Ermessen liegt, sagt der Text mit ‚kann‘ nur als Befugnis.
@@ -84,7 +84,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 58 Mutanten, 44 gültig, 42 getötet, 2 überlebt, 14 ungültig. Die 2 Überlebenden vertauschen nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke): `vernehmung_beispiele_160`, `anonymitaet_beispiele`, `verhuellung_beispiele`, `anonymitaet_wie_51_abs2`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 56 Mutanten, 45 gültig, 43 getötet, 2 überlebt, 11 ungültig. Die 2 Überlebenden vertauschen nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke): `vernehmung_beispiele_160`, `anonymitaet_beispiele`, `verhuellung_beispiele`, `anonymitaet_wie_51_abs2`.
 
 ## Nicht modelliert
 
@@ -116,10 +116,15 @@ def einzelneVernehmung (ausnahmegrundVorhanden : Wertung) : Ausgang :=
 def vernehmungAmAufenthaltsort (verhindertDurchKrankheitGebrechlichkeitOderBeruecksichtigungswuerdigeUmstaende : Wertung) : Ausgang :=
   vonWertungHinreichend verhindertDurchKrankheitGebrechlichkeitOderBeruecksichtigungswuerdigeUmstaende
 
-/-- § 160 Abs 2 Satz 1: Auf Verlangen des Zeugen ist einer Person seines Vertrauens die Anwesenheit bei der Vernehmung zu gestatten (`besteht`, wenn der Zeuge es verlangt); sonst `nichtGeregelt`.
+/-- § 160 Abs 2 Satz 1: Auf Verlangen des Zeugen ist einer Person seines Vertrauens die Anwesenheit bei der Vernehmung zu gestatten (`besteht`, wenn der Zeuge es verlangt und kein Ausschlussgrund nach Satz 3 vorliegt). Liegt ein Ausschlussgrund nach Satz 3 vor (der Ausschlussgrund ergibt `besteht`), kann die Person ausgeschlossen werden: Die Pflicht zur Gestattung besteht dann nicht ohne Weiteres (`nichtGeregelt`); ist der Ausschlussgrund offen, bleibt es `offen`. Verlangt der Zeuge es nicht, sagt der Satz nichts (`nichtGeregelt`). Der Ausschlussgrund kommt aus `ausschlussDerVertrauensperson`.
     * @key p160/abs2/satz1 -/
-def vertrauenspersonGestatten (zeugeVerlangtEs : Bool) : Ausgang :=
-  if zeugeVerlangtEs then .besteht else .nichtGeregelt
+def vertrauenspersonGestatten (zeugeVerlangtEs : Bool) (ausschlussNachSatz3 : Ausgang) : Ausgang :=
+  if zeugeVerlangtEs then
+    (match ausschlussNachSatz3 with
+     | .besteht => .nichtGeregelt
+     | .offen => .offen
+     | _ => .besteht)
+  else .nichtGeregelt
 
 /-- § 160 Abs 2 Satz 2: Auf dieses Recht ist in der Ladung hinzuweisen (`besteht` für die Ladung eines Zeugen); sonst `nichtGeregelt`.
     * @key p160/abs2/satz2 -/
@@ -143,24 +148,20 @@ def vertrauenspersonBeizuziehen (psychischKrankOderInDerEntscheidungsfaehigkeitB
 
 /-! ## § 161: Ablauf der Vernehmung -/
 
-/-- Die Schritte der Vernehmung des Zeugen (§ 161 Abs 1 und 2). -/
-inductive Vernehmungsphase where
-  | ermahnung
-  | personalien
-  | zusammenhaengendeDarstellung
-  | aufklaerungVonUnklarheiten
-  deriving DecidableEq, Repr
+/-- § 161 Abs 1 Satz 1: Der Zeuge ist vor Beginn der Vernehmung zu ermahnen, richtig und vollständig auszusagen (`besteht`, wenn eine Zeugenvernehmung beginnt); sonst `nichtGeregelt`.
+    * @key p161/abs1/satz1 -/
+def ermahnungVorBeginn (zeugenvernehmungBeginnt : Bool) : Ausgang :=
+  if zeugenvernehmungBeginnt then .besteht else .nichtGeregelt
 
-/-- § 161 Abs 1 Satz 1 und 2, Abs 2 Satz 1 und 2: Der Zeuge ist vor Beginn der Vernehmung zu ermahnen, richtig und vollständig auszusagen (Satz 1); sodann ist er über die Personalien und sein Verhältnis zum Beschuldigten zu befragen (Abs 1 Satz 2); danach ist er um eine zusammenhängende Darstellung seiner Wahrnehmungen zu ersuchen (Abs 2 Satz 1); sodann sind Unklarheiten oder Widersprüche aufzuklären (Abs 2 Satz 2). Die Funktion gibt den nächsten Schritt an (`none` nach dem letzten).
-    * @key p161/abs1/satz1
-    * @key p161/abs1/satz2
-    * @key p161/abs2/satz1
+/-- § 161 Abs 2 Satz 1: „Danach“, also nach der Befragung über Personalien und Verhältnis zum Beschuldigten (Abs 1 Satz 2), ist der Zeuge um eine zusammenhängende Darstellung seiner Wahrnehmungen zu ersuchen (`besteht`, wenn die Befragung nach Abs 1 Satz 2 erfolgt ist); sonst `nichtGeregelt` (der Text nennt für eine abweichende Reihenfolge keine Rechtsfolge).
+    * @key p161/abs2/satz1 -/
+def zusammenhaengendeDarstellungErbitten (befragungNachAbs1Satz2Erfolgt : Bool) : Ausgang :=
+  if befragungNachAbs1Satz2Erfolgt then .besteht else .nichtGeregelt
+
+/-- § 161 Abs 2 Satz 2: „Sodann“, also nach der zusammenhängenden Darstellung, sind allfällige Unklarheiten oder Widersprüche aufzuklären (`besteht`, wenn die Darstellung erfolgt ist und Unklarheiten oder Widersprüche bestehen); sonst `nichtGeregelt`; bleibt offen, ob welche bestehen, ist das Ergebnis `offen`.
     * @key p161/abs2/satz2 -/
-def naechstePhase : Vernehmungsphase → Option Vernehmungsphase
-  | .ermahnung => some .personalien
-  | .personalien => some .zusammenhaengendeDarstellung
-  | .zusammenhaengendeDarstellung => some .aufklaerungVonUnklarheiten
-  | .aufklaerungVonUnklarheiten => none
+def unklarheitenAufklaeren (darstellungErfolgt : Bool) (unklarheitenOderWidersprueche : Wertung) : Ausgang :=
+  if darstellungErfolgt then vonWertungHinreichend unklarheitenOderWidersprueche else .nichtGeregelt
 
 /-- Die Personalien, nach denen der Zeuge zu befragen ist (§ 161 Abs 1 Satz 2). -/
 inductive Personaldatum where
@@ -243,21 +244,20 @@ def verhuellungVerboten (r : Rolle) (mienenspielGenuegendWahrnehmbar : Wertung) 
 def gegenuebergestelltWerdenKoennen (mehrerePersonen darunterEineVerdaechtige : Bool) : Ausgang :=
   if mehrerePersonen && darunterEineVerdaechtige then .besteht else .nichtGeregelt
 
-/-- Die Schritte der Gegenüberstellung (§ 163 Abs 1 Satz 2 bis 4). -/
-inductive Gegenueberstellungsschritt where
-  | beschreibungDerKennzeichen
-  | erkennenAngeben
-  | protokollieren
-  deriving DecidableEq, Repr
+/-- § 163 Abs 1 Satz 2 (erster Teil): Zuvor, also vor der Gegenüberstellung, ist der Zeuge aufzufordern, zur Unterscheidung erforderliche Kennzeichen des Verdächtigen zu beschreiben (`besteht`, wenn eine Gegenüberstellung bevorsteht); sonst `nichtGeregelt`.
+    * @key p163/abs1/satz2 -/
+def beschreibungVorherAufzufordern (gegenueberstellungBevorsteht : Bool) : Ausgang :=
+  if gegenueberstellungBevorsteht then .besteht else .nichtGeregelt
 
-/-- § 163 Abs 1 Satz 2 bis 4: Zuvor ist der Zeuge aufzufordern, zur Unterscheidung erforderliche Kennzeichen des Verdächtigen zu beschreiben (Satz 2); sodann aufzufordern anzugeben, ob er eine Person erkenne und auf Grund welcher Umstände (Satz 3); dieser Vorgang ist zu protokollieren (Satz 4). Die Funktion gibt den nächsten Schritt an (`none` nach dem letzten).
-    * @key p163/abs1/satz2
-    * @key p163/abs1/satz3
+/-- § 163 Abs 1 Satz 3: Sodann, also nach der Gegenüberstellung, ist der Zeuge zur Angabe aufzufordern, ob er eine Person erkenne und auf Grund welcher Umstände dies der Fall sei (`besteht`, wenn die Gegenüberstellung stattgefunden hat); sonst `nichtGeregelt`.
+    * @key p163/abs1/satz3 -/
+def erkennenAngabeAufzufordern (gegenueberstellungDurchgefuehrt : Bool) : Ausgang :=
+  if gegenueberstellungDurchgefuehrt then .besteht else .nichtGeregelt
+
+/-- § 163 Abs 1 Satz 4 (erster Teil): Dieser Vorgang ist zu protokollieren (`besteht`, wenn die Gegenüberstellung durchgeführt wird); sonst `nichtGeregelt`.
     * @key p163/abs1/satz4 -/
-def naechsterSchritt : Gegenueberstellungsschritt → Option Gegenueberstellungsschritt
-  | .beschreibungDerKennzeichen => some .erkennenAngeben
-  | .erkennenAngeben => some .protokollieren
-  | .protokollieren => none
+def vorgangZuProtokollieren (gegenueberstellungDurchgefuehrt : Bool) : Ausgang :=
+  if gegenueberstellungDurchgefuehrt then .besteht else .nichtGeregelt
 
 /-- § 163 Abs 1 Satz 2 (zweiter Teil): Die gegenübergestellten Personen haben der Beschreibung möglichst ähnlich zu sein: Das Maß der Ähnlichkeit ist Eingabe; die Pflicht `besteht`, sobald eine Beschreibung vorliegt; sonst `nichtGeregelt`.
     * @key p163/abs1/satz2 -/
@@ -313,7 +313,11 @@ theorem vernehmung_beispiele_160 :
 
 /-- Beispiele zu § 160 Abs 2 und 3: Vertrauensperson auf Verlangen, Hinweis in der Ladung, Ausschluss bei jedem der vier Gründe (RS0109957: die Sorge muss sachlich begründet sein), Verschwiegenheit, Beiziehung bei Beschränkung und Kindern unter vierzehn. -/
 theorem vertrauensperson_beispiele_160 :
-    vertrauenspersonGestatten true = .besteht ∧ vertrauenspersonGestatten false = .nichtGeregelt ∧
+    vertrauenspersonGestatten true .nichtGeregelt = .besteht ∧ vertrauenspersonGestatten false .nichtGeregelt = .nichtGeregelt ∧
+    vertrauenspersonGestatten true (ausschlussDerVertrauensperson .ja .nein .nein .nein) = .nichtGeregelt ∧
+    vertrauenspersonGestatten true (ausschlussDerVertrauensperson .nein .nein .nein .offen) = .offen ∧
+    vertrauenspersonGestatten true (ausschlussDerVertrauensperson .nein .nein .nein .nein) = .besteht ∧
+    vertrauenspersonGestatten false .besteht = .nichtGeregelt ∧
     hinweisInDerLadung true = .besteht ∧ hinweisInDerLadung false = .nichtGeregelt ∧
     ausschlussDerVertrauensperson .ja .nein .nein .nein = .besteht ∧ ausschlussDerVertrauensperson .nein .ja .nein .nein = .besteht ∧
     ausschlussDerVertrauensperson .nein .nein .ja .nein = .besteht ∧ ausschlussDerVertrauensperson .nein .nein .nein .ja = .besteht ∧
@@ -329,10 +333,12 @@ theorem vertrauensperson_verschwiegenheit_wie_301 :
     AustrianLawLean.StGB.Beguenstigung.rahmen301 .geheimhaltung = ⟨0, 6, some 360⟩ := by
   decide
 
-/-- Beispiele zu § 161 Abs 1 und 2: Die Reihenfolge der Schritte und die Personalien. -/
+/-- Beispiele zu § 161 Abs 1 und 2: Ermahnung vor Beginn, Personalien, darauf folgende Schritte (zusammenhängende Darstellung, Aufklärung von Unklarheiten). -/
 theorem ablauf_beispiele_160 :
-    naechstePhase .ermahnung = some .personalien ∧ naechstePhase .personalien = some .zusammenhaengendeDarstellung ∧
-    naechstePhase .zusammenhaengendeDarstellung = some .aufklaerungVonUnklarheiten ∧ naechstePhase .aufklaerungVonUnklarheiten = none ∧
+    ermahnungVorBeginn true = .besteht ∧ ermahnungVorBeginn false = .nichtGeregelt ∧
+    zusammenhaengendeDarstellungErbitten true = .besteht ∧ zusammenhaengendeDarstellungErbitten false = .nichtGeregelt ∧
+    unklarheitenAufklaeren true .ja = .besteht ∧ unklarheitenAufklaeren true .nein = .nichtGeregelt ∧ unklarheitenAufklaeren true .offen = .offen ∧
+    unklarheitenAufklaeren false .ja = .nichtGeregelt ∧
     personalienAbzufragen .vornameUndFamilienname = .besteht ∧ personalienAbzufragen .geburtsort = .besteht ∧ personalienAbzufragen .geburtsdatum = .besteht ∧
     personalienAbzufragen .beruf = .besteht ∧ personalienAbzufragen .wohnortOderLadungsanschrift = .besteht ∧ personalienAbzufragen .verhaeltnisZumBeschuldigten = .besteht ∧
     personalienAbzufragen .anderes = .nichtGeregelt ∧ schutzDerPersoenlichenVerhaeltnisse true = .besteht ∧ schutzDerPersoenlichenVerhaeltnisse false = .nichtGeregelt := by
@@ -365,10 +371,12 @@ theorem anonymitaet_wie_51_abs2 :
     anonymitaetGestattbar .nein = .nichtGeregelt ∧ AustrianLawLean.StPO.Akteneinsicht.ausnahmeBeiGefahr false = .nichtGeregelt := by
   decide
 
-/-- Beispiele zu § 163 Abs 1 und 2: Befugnis, Reihenfolge, Ähnlichkeit, bildgebende Verfahren, Gleichstellung von Lichtbildern und Stimmproben, Beschreibung des Gegenstands. -/
+/-- Beispiele zu § 163 Abs 1 und 2: Befugnis, Aufforderungen vor und nach der Gegenüberstellung, Protokollierung, Ähnlichkeit, bildgebende Verfahren, Gleichstellung von Lichtbildern und Stimmproben, Beschreibung des Gegenstands. -/
 theorem gegenueberstellung_beispiele :
     gegenuebergestelltWerdenKoennen true true = .besteht ∧ gegenuebergestelltWerdenKoennen true false = .nichtGeregelt ∧ gegenuebergestelltWerdenKoennen false true = .nichtGeregelt ∧
-    naechsterSchritt .beschreibungDerKennzeichen = some .erkennenAngeben ∧ naechsterSchritt .erkennenAngeben = some .protokollieren ∧ naechsterSchritt .protokollieren = none ∧
+    beschreibungVorherAufzufordern true = .besteht ∧ beschreibungVorherAufzufordern false = .nichtGeregelt ∧
+    erkennenAngabeAufzufordern true = .besteht ∧ erkennenAngabeAufzufordern false = .nichtGeregelt ∧
+    vorgangZuProtokollieren true = .besteht ∧ vorgangZuProtokollieren false = .nichtGeregelt ∧
     aehnlichkeitMitDerBeschreibung true = .besteht ∧ aehnlichkeitMitDerBeschreibung false = .nichtGeregelt ∧
     bildgebendeVerfahrenZulaessig true = .besteht ∧ bildgebendeVerfahrenZulaessig false = .nichtGeregelt ∧
     ablaufNachAbs1 .gegenueberstellung = .besteht ∧ ablaufNachAbs1 .lichtbilder = .besteht ∧ ablaufNachAbs1 .stimmproben = .besteht ∧ ablaufNachAbs1 .anderes = .nichtGeregelt ∧

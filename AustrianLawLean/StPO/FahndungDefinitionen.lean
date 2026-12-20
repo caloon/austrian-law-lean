@@ -18,8 +18,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 167: 6 Treffer). Nicht abgefragt: VwGH und VfGH.
-* § 167, OGH **RS0097632** (`ECLI:AT:OGH0002:1976:RS0097632`, 9Os32/76; 1976-04-21): »Die Aufgabe des Zeugen besteht darin, über von ihm gemachte Beobachtungen zu berichten, nicht aber darüber auszusagen, welche Schlüsse er aus diesen Beobachtungen gezogen hat.« Die Aufgabe des Zeugen besteht darin, über von ihm gemachte Beobachtungen zu berichten, nicht aber darüber auszusagen, welche Schlüsse er aus diesen Beobachtungen gezogen hat (zu § 167 in der früheren Fassung; gerechnet in `StPO.ZeugenAussagepflichtBefreiung.gegenstandDerAussage`).
 Gelesen und nicht übernommen (die Rechtssätze sind unter ‚§ 167‘ verzeichnet, betreffen aber die frühere Gliederung der StPO, in der § 167 die Vernehmung von Zeugen regelte; § 167 heißt heute Fahndung):
+* RS0097632 (die Aufgabe des Zeugen besteht darin, über Beobachtungen zu berichten, nicht über Schlüsse daraus; zu § 167 in der früheren Fassung): gerechnet bei § 154 in `StPO.ZeugenAussagepflichtBefreiung.gegenstandDerAussage`, mit § 167 (Fahndung) nicht verbunden.
 * RS0097629 (Suggestivfragen weder verboten noch bei Missachtung der Formvorschriften nichtig): zu §§ 167, 200 alt; heute bindet § 164 Abs 4 Satz 4 und § 161 Abs 3 Satz 1 den Vorhalt an die Erforderlichkeit (`StPO.VernehmungBeschuldigter.vorhaltFrageNachAbs4`); eine Nichtigkeitsfolge sagt der Text nicht.
 * RS0097621 (Suggestivfragen nach dem Wortlaut der §§ 167 und 200 Abs 2 nicht verboten, anders als Kaptativ- und Fangfragen): zu §§ 167, 200 alt; derselbe Zusammenhang wie bei RS0097629.
 * RS0097607 (Die Verletzung der Vorschriften des § 167 bzw § 252 steht nicht unter Nichtigkeitssanktion): zu § 167 alt; die Nichtigkeit einzelner Aussagen regelt heute § 166 Abs 2 (`StPO.VernehmungBeschuldigter.nichtigkeitDerAussage`).
@@ -50,7 +50,7 @@ Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 167 StPO, OGH RS0097632 | `fahndung_beispiele`
+-- Modultabelle: § 167 StPO | `fahndung_beispiele`
 
 namespace AustrianLawLean.StPO.FahndungDefinitionen
 

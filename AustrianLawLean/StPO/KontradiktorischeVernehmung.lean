@@ -42,7 +42,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph 
 * § 165, OGH **RS0126133** (`ECLI:AT:OGH0002:2010:RS0126133`, 15Os80/10v (15Os109/10h); 2012-03-28): »Die Vernehmung eines Beschuldigten durch einen Rechtspraktikanten ohne zumindest nachträgliche Bestätigung der Angaben durch den Vernommenen vor einer gesetzlich vernehmungsbefugten Person stellt keine zur Durchführung eines Abwesenheitsverfahrens iSd § 427 Abs 1 StPO berechtigende Vernehmung iSd §§ 164, 165 StPO dar.« Die Vernehmung eines Beschuldigten durch einen Rechtspraktikanten ohne nachträgliche Bestätigung vor einer vernehmungsbefugten Person ist keine Vernehmung iSd §§ 164, 165 (gerechnet in `VernehmungBeschuldigter.vernehmungImSinnDerParagraphen164Und165`).
 * § 165, OGH **RS0097876** (`ECLI:AT:OGH0002:1996:RS0097876`, 15Os26/96; 1998-04-16): »Bei Vernehmung unmündiger Zeugen durch einen Sachverständigen (§ 162 a Abs 4 letzter Satz StPO) kann dieser auch die Belehrung gemäß § 152 Abs 5 StPO über ein dem Kind zustehendes Entschlagungsrecht erteilen.« Bei Vernehmung unmündiger Zeugen durch einen Sachverständigen kann dieser auch die Belehrung über das Entschlagungsrecht erteilen (zur früheren Fassung; heute ‚obliegt diesem‘ nach Abs 5 Satz 2 die Information und jene nach § 161 Abs 1; `informationDurch`, Brücke `belehrung_durch_sachverstaendigen`).
 Gelesen und nicht übernommen:
-* RS0128501 (Gegenstand der Befragung muss bekannt gegeben sein, sonst keine kontradiktorische Vernehmung im Umfang des einzelnen Tatvorwurfs, keine Aussagebefreiung nach § 156 Abs 1 Z 2 und keine Verlesungsermächtigung nach § 252 Abs 1 Z 2a): gerechnet in `StPO.ZeugenAussagepflichtBefreiung.aussagebefreiungOpfer` (Merkmal Gegenstand der Befragung bekanntgegeben); § 252 ist nicht Gegenstand dieses Moduls.
+* RS0128501 (Gegenstand der Befragung muss bekannt gegeben sein, sonst keine kontradiktorische Vernehmung im Umfang des einzelnen Tatvorwurfs, keine Aussagebefreiung nach § 156 Abs 1 Z 2 und keine Verlesungsermächtigung nach § 252 Abs 1 Z 2a): gerechnet in `StPO.ZeugenAussagepflichtBefreiung.aussagebefreiungOpfer` (Gelegenheit zur Teilnahme an der kontradiktorischen Vernehmung; Bekanntgabe von Ort, Zeit und Gegenstand der Befragung als deren Voraussetzung); § 252 ist nicht Gegenstand dieses Moduls.
 * RS0130728 (der Inhalt einer Ton- und Bildaufnahme der kontradiktorischen Vernehmung ist dem OGH nur zugänglich, soweit er im Hauptverhandlungsprotokoll, in einer Zusammenfassung nach § 97 Abs 2 oder in einem Protokoll nach § 96 Niederschlag findet): gerechnet in `StPO.Protokollierung.oghZugangZumInhalt` (Rechtsmittelverfahren).
 * RS0129161 (die kontradiktorische Vernehmung ist nicht Teil der ‚ganzen Hauptverhandlung‘ iSd § 281 Abs 1 Z 1a): Nichtigkeitsbeschwerde, nicht Gegenstand dieses Moduls.
 * RS0097569 (die fehlende anwaltliche Vertretung bei der Zeugenvernehmung durch den Untersuchungsrichter begründet keine Nichtigkeit): zur früheren Rechtslage (Untersuchungsrichter); heute folgt die Verteidigung bei der kontradiktorischen Vernehmung aus § 61 Abs 1 Z 5a (`StPO.Verteidiger`).
@@ -70,7 +70,7 @@ Alle 9 Rechtssätze zu § 165 abgefragt; RS0128501 steht bei § 156 und wird dor
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 45 Mutanten, 43 gültig, 41 getötet, 2 überlebt, 2 ungültig. Die 2 Überlebenden vertauschen nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke): `zulaessigkeit_beispiele_165`, `sachverstaendiger_beispiele_165`, `kein_entfall_der_befreiung`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 36 Mutanten, 34 gültig, 32 getötet, 2 überlebt, 2 ungültig. Die 2 Überlebenden vertauschen nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke): `zulaessigkeit_beispiele_165`, `sachverstaendiger_beispiele_165`, `kein_entfall_der_befreiung`.
 
 ## Nicht modelliert
 
@@ -227,11 +227,10 @@ def aufnahmeVerwahrung (zeugeInGeschlechtssphaereVerletzt anklageEingebracht : B
 def kopieAusfolgen (zeugeInGeschlechtssphaereVerletzt : Bool) : Ausgang :=
   if zeugeInGeschlechtssphaereVerletzt then .ausgeschlossen else .nichtGeregelt
 
-/-- § 165 Abs 6: Im Übrigen sind die Bestimmungen dieses Abschnitts (10. Abschnitt, §§ 151 bis 166) sinngemäß anzuwenden (`besteht` für die übrigen Bestimmungen des Abschnitts, soweit Abs 1 bis 5a nichts regeln); für Abs 1 bis 5a und für Bestimmungen außerhalb des Abschnitts `nichtGeregelt`.
+/-- § 165 Abs 6: Im Übrigen sind die Bestimmungen dieses Abschnitts (§§ 151 bis 166) sinngemäß anzuwenden (`besteht` für eine Bestimmung des Abschnitts, soweit Abs 1 bis 5a nichts regeln); für Abs 1 bis 5a selbst und für Bestimmungen außerhalb des Abschnitts `nichtGeregelt`. Welche Bestimmung zum Abschnitt gehört, ist Eingabe (keine Paragraphenzahl im Modell): Zum Abschnitt gehört auch § 157 (Recht zur Aussageverweigerung der Berufsgeheimnisträger), der in `RAO.Verschwiegenheit` steht und nicht Teil dieses Pakets ist; seine sinngemäße Anwendung ist hier nur als Verweis geführt, nicht gerechnet. Die ‚Sinngemäßheit‘ übernimmt die Voraussetzungen der jeweiligen Bestimmung; sie wird bei dieser gerechnet, nicht hier.
     * @key p165/abs6 -/
-def imUebrigenSinngemaess (paragraph : Nat) (inAbs1Bis5aGeregelt : Bool) : Ausgang :=
-  if inAbs1Bis5aGeregelt then .nichtGeregelt
-  else if 151 ≤ paragraph && paragraph ≤ 166 && paragraph != 165 then .besteht else .nichtGeregelt
+def imUebrigenSinngemaess (bestimmungDesAbschnitts inAbs1Bis5aGeregelt : Bool) : Ausgang :=
+  if bestimmungDesAbschnitts && !inAbs1Bis5aGeregelt then .besteht else .nichtGeregelt
 
 /-- Beispiele zu Abs 1: Zulässigkeit bei Besorgnis; die bloße Möglichkeit genügt, auch ohne gesteigerte Wahrscheinlichkeit; beides `nein` ergibt nichts; `offen` bleibt `offen`. -/
 theorem zulaessigkeit_beispiele_165 :
@@ -302,16 +301,17 @@ theorem aufnahme_beispiele_165 :
     kopieAusfolgen true = .ausgeschlossen ∧ kopieAusfolgen false = .nichtGeregelt := by
   decide
 
-/-- Beispiele zu Abs 6: Die übrigen Bestimmungen des Abschnitts (151 bis 166) gelten sinngemäß, soweit nichts geregelt ist; nicht für § 165 selbst und Bestimmungen außerhalb des Abschnitts. -/
+/-- Beispiele zu Abs 6: Die übrigen Bestimmungen des Abschnitts gelten sinngemäß, soweit Abs 1 bis 5a nichts regeln; nicht, wenn Abs 1 bis 5a die Frage regeln, und nicht für Bestimmungen außerhalb des Abschnitts. -/
 theorem im_uebrigen_beispiele :
-    imUebrigenSinngemaess 156 false = .besteht ∧ imUebrigenSinngemaess 161 false = .besteht ∧ imUebrigenSinngemaess 151 false = .besteht ∧ imUebrigenSinngemaess 166 false = .besteht ∧
-    imUebrigenSinngemaess 156 true = .nichtGeregelt ∧ imUebrigenSinngemaess 165 false = .nichtGeregelt ∧
-    imUebrigenSinngemaess 150 false = .nichtGeregelt ∧ imUebrigenSinngemaess 167 false = .nichtGeregelt := by
+    imUebrigenSinngemaess true false = .besteht ∧ imUebrigenSinngemaess true true = .nichtGeregelt ∧
+    imUebrigenSinngemaess false false = .nichtGeregelt ∧ imUebrigenSinngemaess false true = .nichtGeregelt := by
   decide
 
-/-- Brücke zu RS0118084 und RS0131839 (`ZeugenAussagepflichtBefreiung.entfallDerBefreiungDurchNeueErgebnisse`): Kein Entfall der Befreiung nach einer kontradiktorischen Vernehmung durch neue Ergebnisse. -/
+/-- Brücke zu RS0118084 und RS0131839 (`ZeugenAussagepflichtBefreiung.entfallDerBefreiungDurchNeueErgebnisse`): Die Befreiung eines besonders schutzbedürftigen Opfers nach einer kontradiktorischen Vernehmung (§ 156 Abs 1 Z 2, `aussagebefreiungOpfer`) besteht; neue Ergebnisse nach dieser Vernehmung lassen sie nicht entfallen (`ausgeschlossen`), ohne neue Ergebnisse stellt sich die Frage nicht. -/
 theorem kein_entfall_der_befreiung :
-    AustrianLawLean.StPO.ZeugenAussagepflichtBefreiung.entfallDerBefreiungDurchNeueErgebnisse = .ausgeschlossen := by
+    AustrianLawLean.StPO.ZeugenAussagepflichtBefreiung.aussagebefreiungOpfer .ja true .ja true true = .besteht ∧
+    AustrianLawLean.StPO.ZeugenAussagepflichtBefreiung.entfallDerBefreiungDurchNeueErgebnisse true = .ausgeschlossen ∧
+    AustrianLawLean.StPO.ZeugenAussagepflichtBefreiung.entfallDerBefreiungDurchNeueErgebnisse false = .nichtGeregelt := by
   decide
 
 /-- Brücke zu RS0097876 und § 161 Abs 1: Ist der Sachverständige beauftragt, obliegt ihm die Information nach Abs 5 und nach § 161 Abs 1 (heute Pflicht, früher ‚kann‘). -/

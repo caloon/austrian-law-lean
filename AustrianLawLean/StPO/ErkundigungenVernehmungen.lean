@@ -35,14 +35,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph (§ 151: 50 Treffer, § 152: 156 Treffer, § 153: 49 Treffer). Nicht abgefragt: VwGH und VfGH. Mehr als zehn Treffer: § 151 (40 Rechtssätze nicht abgefragt), § 152 (146 Rechtssätze nicht abgefragt), § 153 (39 Rechtssätze nicht abgefragt). Mehr als die Hälfte der gespeicherten Rechtssätze nennt die frühere Zählung der Zeugenvorschriften (§ 151 alt = heute § 155, § 152 alt = heute § 156 und § 157, § 153 alt = heute § 158); sie stehen bei den heutigen Paragraphen in `StPO.ZeugenAussagepflichtBefreiung`.
 * § 151, OGH **RS0129599** (`ECLI:AT:OGH0002:2013:RS0129599`, 17Os9/13x; 2025-02-25): »Wird eine Person nach fömlicher Information über ihre Stellung und ihre Rechte im Verfahren befragt, stellt dieser Vorgang gemäß der Legaldefinition des § 151 Z 2 StPO jedenfalls eine Vernehmung dar. Sinn und Schutzzweck des § 152 Abs 1 StPO (der darin normierten Nichtigkeitssanktion) liegen insbesondere darin, als Beschuldigte in Betracht kommende Personen über ihre Rechte nicht im Unklaren zu lassen.« Wird eine Person nach förmlicher Information über ihre Stellung und ihre Rechte im Verfahren befragt, ist das nach der Legaldefinition jedenfalls eine Vernehmung (`vernehmungNachInformation`); der Schutzzweck des § 152 Abs 1 (Nichtigkeit) ist, als Beschuldigte in Betracht kommende Personen über ihre Rechte nicht im Unklaren zu lassen.
-* § 152, OGH **RS0130417** (`ECLI:AT:OGH0002:2015:RS0130417`, 15Os112/15g; 2017-01-26): »Die Bestimmungen über Beweisaufnahmen nach der StPO stellen Verhaltensanordnungen an die verantwortlichen Organwalter dar. Erkundigungen (und andere Beweisaufnahmen im Ermittlungsverfahren) sind unter diesem Blickwinkel erst dann nichtig, wenn dem verantwortlichen Organwalter jene Tatsachengrundlage offenbar wird, auf die die Rechtsbegriffe der betreffenden Vorschrift abstellen.« Beweisaufnahmen und damit Erkundigungen sind erst dann nichtig, wenn dem verantwortlichen Organwalter jene Tatsachengrundlage offenbar wird, auf die die Rechtsbegriffe der Vorschrift abstellen (Lesart `rechtssatzEinschraenkend` in `umgehungsnichtigkeit`; Spannung zum Wortlaut ‚bei sonstiger Nichtigkeit‘).
-* § 153, OLG Graz **RG0000078** (`ECLI:AT:OLG0639:2012:RG0000078`, 10Bs440/11y; 2012-03-15): »Die Ladung des Beschuldigten unter Androhung der Vorführung für den Fall ungerechtfertigten Nichterscheinens durch die Kriminalpolizei über Anordnung der Staatsanwaltschaft stellt eine Zwangsmaßnahme nach der Strafprozessordnung dar, gegen die der Einspruch wegen Rechtsverletzung nach § 106 Abs 1 Z 2 StPO zulässig ist.« Die Ladung des Beschuldigten unter Androhung der Vorführung durch die Kriminalpolizei auf Anordnung der Staatsanwaltschaft ist eine Zwangsmaßnahme; der Einspruch nach § 106 Abs 1 Z 2 steht offen (Brücke `ladung_mit_androhung_einspruch`).
-* § 153, OLG Graz **RG0000079** (`ECLI:AT:OLG0639:2012:RG0000079`, 10Bs440/11y; 2012-03-15): »Der Beschuldigte im Ermittlungsverfahren hat kein subjektives Recht, von Staatsanwaltschaft oder Gericht angeordnete Ladungen der Kriminalpolizei oder Ladungen der Staatsanwaltschaft und des Gerichts ungerechtfertigt nicht zu befolgen; wohl aber steht es ihm im Rahmen seiner Vernehmung jederzeit frei, auszusagen oder die Aussage zu verweigern.« Der Beschuldigte im Ermittlungsverfahren hat kein subjektives Recht, angeordnete Ladungen ungerechtfertigt nicht zu befolgen; frei steht es ihm, bei der Vernehmung auszusagen oder die Aussage zu verweigern (`ladungBefolgenPflicht`, `aussageDesBeschuldigtenFrei`).
+* § 152, OGH **RS0130417** (`ECLI:AT:OGH0002:2015:RS0130417`, 15Os112/15g; 2017-01-26): »Die Bestimmungen über Beweisaufnahmen nach der StPO stellen Verhaltensanordnungen an die verantwortlichen Organwalter dar. Erkundigungen (und andere Beweisaufnahmen im Ermittlungsverfahren) sind unter diesem Blickwinkel erst dann nichtig, wenn dem verantwortlichen Organwalter jene Tatsachengrundlage offenbar wird, auf die die Rechtsbegriffe der betreffenden Vorschrift abstellen.« Beweisaufnahmen und damit Erkundigungen sind erst dann nichtig, wenn dem verantwortlichen Organwalter jene Tatsachengrundlage offenbar wird, auf die die Rechtsbegriffe der Vorschrift abstellen (Lesart über die Eingabe ‚Rechtssatz einschränkend‘ in `umgehungsnichtigkeit`; Spannung zum Wortlaut ‚bei sonstiger Nichtigkeit‘).
+* § 153, OLG Graz **RG0000078** (`ECLI:AT:OLG0639:2012:RG0000078`, 10Bs440/11y; 2012-03-15): »Die Ladung des Beschuldigten unter Androhung der Vorführung für den Fall ungerechtfertigten Nichterscheinens durch die Kriminalpolizei über Anordnung der Staatsanwaltschaft stellt eine Zwangsmaßnahme nach der Strafprozessordnung dar, gegen die der Einspruch wegen Rechtsverletzung nach § 106 Abs 1 Z 2 StPO zulässig ist.« Die Ladung des Beschuldigten unter Androhung der Vorführung durch die Kriminalpolizei auf Anordnung der Staatsanwaltschaft ist eine Zwangsmaßnahme; der Einspruch nach § 106 Abs 1 Z 2 steht offen (`einspruchGegenLadungMitAndrohung`, Satz `ladung_mit_androhung_einspruch`).
+* § 153, OLG Graz **RG0000079** (`ECLI:AT:OLG0639:2012:RG0000079`, 10Bs440/11y; 2012-03-15): »Der Beschuldigte im Ermittlungsverfahren hat kein subjektives Recht, von Staatsanwaltschaft oder Gericht angeordnete Ladungen der Kriminalpolizei oder Ladungen der Staatsanwaltschaft und des Gerichts ungerechtfertigt nicht zu befolgen; wohl aber steht es ihm im Rahmen seiner Vernehmung jederzeit frei, auszusagen oder die Aussage zu verweigern.« Der Beschuldigte im Ermittlungsverfahren hat kein subjektives Recht, angeordnete Ladungen ungerechtfertigt nicht zu befolgen; frei steht es ihm, bei der Vernehmung auszusagen oder die Aussage zu verweigern (`subjektivesRechtAufNichtbefolgen`, `ladungBefolgenPflicht`; der zweite Teil des Rechtssatzes ist nicht gerechnet, siehe dort).
 Gelesen und nicht übernommen (frühere Zählung, bei § 155 bis § 158 in `StPO.ZeugenAussagepflichtBefreiung` geführt oder dort als nicht übernommen): zu § 151 RS0098015, RS0097903, RS0053564, RS0097871, RS0054660, RS0097877, RS0112986, RS0097791 und RS0097797; zu § 152 RS0117928, RS0113610, RS0113818, RS0097509, RS0111315, RS0118084, RS0121050, RS0112987 und RS0097865; zu § 153 RS0097400, RS0097908, RS0096345, RS0117955, RS0098017, RS0097678, RS0097927 und RS0097615. 40 weitere Rechtssätze zu § 151, 146 zu § 152 und 39 zu § 153 sind nicht abgefragt.
 
 ## Spannungen
 
-**Spannung zwischen Wortlaut und Rechtssatz (RS0130417, § 152 Abs 1 Satz 2):** Der Text sagt: Die Vernehmungsbestimmungen dürfen durch Erkundigungen ‚bei sonstiger Nichtigkeit nicht umgangen werden‘. Der Rechtssatz RS0130417 macht die Nichtigkeit von der Tatsachengrundlage abhängig, die dem Organwalter offenbar wird. Das Modell führt beide Sichten: Der Wortlaut knüpft die Nichtigkeit an die Umgehung, der Rechtssatz zusätzlich an das Offenbarwerden (`umgehungsnichtigkeit`, Lesart über die Eingabe `rechtssatzEinschraenkend`: `nein` Wortlaut, `ja` Rechtssatz, `offen` bleibt `offen`, wenn die Sichten abweichen).
+**Spannung zwischen Wortlaut und Rechtssatz (RS0130417, § 152 Abs 1 Satz 2):** Der Text sagt: Die Vernehmungsbestimmungen dürfen durch Erkundigungen ‚bei sonstiger Nichtigkeit nicht umgangen werden‘. Der Rechtssatz RS0130417 macht die Nichtigkeit von der Tatsachengrundlage abhängig, die dem Organwalter offenbar wird. Das Modell führt beide Sichten: Der Wortlaut knüpft die Nichtigkeit an die Umgehung, der Rechtssatz zusätzlich an das Offenbarwerden (`umgehungsnichtigkeit`, Lesart über die Eingabe Eingabe ‚Rechtssatz einschränkend‘: `nein` Wortlaut, `ja` Rechtssatz, `offen` bleibt `offen`, wenn die Sichten abweichen).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -56,8 +56,8 @@ Gelesen und nicht übernommen (frühere Zählung, bei § 155 bis § 158 in `StPO
 
 ## Befunde
 
-* **Definitionen (`erkundigung_vernehmung_beispiele`, `vernehmung_nach_information_jedenfalls`):** Beide Teile der Definition sind nötig; wer nach förmlicher Information befragt wird, wird vernommen.
-* **Erkundigungen (`erkundigung_beispiele`, `umgehung_nichtigkeit_beispiele`):** Zweck, Hinweis auf die amtliche Stellung (außer bei verdeckter Ermittlung oder Offensichtlichkeit), keine Erzwingung ohne gesetzliche Pflicht, Amtsvermerk; Nichtigkeit bei Umgehung nach Wortlaut und nach Rechtssatz.
+* **Definitionen (`erkundigung_vernehmung_beispiele`):** Beide Teile der Definition sind nötig; wer nach förmlicher Information befragt wird, wird vernommen.
+* **Erkundigungen (`erkundigung_beispiele`, `umgehung_nichtigkeit_beispiele`):** Hinweis auf die amtliche Stellung (außer bei verdeckter Ermittlung oder Offensichtlichkeit), keine Erzwingung ohne gesetzliche Pflicht, Amtsvermerk; Nichtigkeit bei Umgehung nach Wortlaut und nach Rechtssatz.
 * **Vernehmung und Ladung (`vernehmung_beispiele_151`, `ladung_beispiele_151`, `ladung_mit_androhung_einspruch`):** Vorladung schriftlich in der Regel, Inhalt der Ladung (Mängelliste), Information von Beschuldigtem und Opfer, Pflicht zum Befolgen, Vorführung nur bei Androhung; Einspruch bei Androhung (RG0000078).
 * **Vorführung und Videovernehmung (`vorfuehrung_beispiele`, `videovernehmung_beispiele`):** Anordnung durch Staatsanwaltschaft oder Gericht bei Entziehen oder Beeinträchtigung von Beweismitteln, Kriminalpolizei bei Gefahr im Verzug oder frischer Tat; Vernehmung unter Verwendung technischer Einrichtungen, wenn der Aufenthaltsort außerhalb des Sprengels liegt, außer bei Zweckmäßigkeit der Ladung.
 
@@ -65,16 +65,20 @@ Gelesen und nicht übernommen (frühere Zählung, bei § 155 bis § 158 in `StPO
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 45 Mutanten, 42 gültig, 39 getötet, 3 überlebt, 3 ungültig. Die 3 Überlebenden vertauschen nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke): `amtsvermerk_wie_95`, `vernehmung_beispiele_151`, `ladung_mit_androhung_einspruch`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 55 Mutanten, 52 gültig, 49 getötet, 3 überlebt, 3 ungültig. Die 3 Überlebenden vertauschen nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke): `amtsvermerk_wie_95`, `vernehmung_beispiele_151`.
 
 ## Nicht modelliert
 
-Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Nicht abgebildet sind innerhalb der Stellen der Inhalt der Rechte nach §§ 50 und 70 (nur die Pflicht zur Information in der Ladung) und die Gründe der Zuständigkeit des Gerichts nach §§ 104, 105 und 107 (Eingabe).
+Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`) oder mit Grund ausgenommen:
+
+* @nicht-modelliert p153/abs1: Zweckbestimmung (‚Vernehmungen dienen der Aufklärung einer Straftat und der Beweisaufnahme‘): beschreibt die Funktion der Vernehmung, nennt weder Voraussetzung noch Rechtsfolge; die Abgrenzung der Vernehmung ist § 151 Z 2 (`istVernehmung`). Der erste Halbsatz des § 152 Abs 1 (Zweck der Erkundigungen) ist ebenso eine bloße Zweckbestimmung; Rechenregel ist dort nur die Nichtigkeit (`umgehungsnichtigkeit`).
+
+Nicht abgebildet sind innerhalb der Stellen der Inhalt der Rechte nach §§ 50 und 70 (nur die Pflicht zur Information in der Ladung) und die Gründe der Zuständigkeit des Gerichts nach §§ 104, 105 und 107 (Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 151, 152, 153 StPO, OGH RS0129599, RS0130417, OLG Graz RG0000078, RG0000079 | `erkundigung_vernehmung_beispiele`, `vernehmung_nach_information_jedenfalls`, `erkundigung_beispiele`, `umgehung_nichtigkeit_beispiele`, `amtsvermerk_wie_95`, `vernehmung_beispiele_151`, `ladung_beispiele_151`, `ladung_mit_androhung_einspruch`, `vorfuehrung_beispiele`, `videovernehmung_beispiele`
+-- Modultabelle: §§ 151, 152, 153 StPO, OGH RS0129599, RS0130417, OLG Graz RG0000078, RG0000079 | `erkundigung_vernehmung_beispiele`, `erkundigung_beispiele`, `umgehung_nichtigkeit_beispiele`, `amtsvermerk_wie_95`, `vernehmung_beispiele_151`, `ladung_beispiele_151`, `ladung_mit_androhung_einspruch`, `vorfuehrung_beispiele`, `videovernehmung_beispiele`
 
 namespace AustrianLawLean.StPO.ErkundigungenVernehmungen
 
@@ -92,7 +96,7 @@ def istErkundigung (verlangenVonAuskunft entgegennehmenEinerMitteilung : Bool) :
   if verlangenVonAuskunft && entgegennehmenEinerMitteilung then .besteht else .nichtGeregelt
 
 /-- § 151 Z 2: ‚Vernehmung‘ ist das Befragen von Personen nach förmlicher Information über ihre Stellung und ihre Rechte im Verfahren (`besteht`, wenn beide Teile vorliegen); sonst sagt die Definition nichts (`nichtGeregelt`).
-    Nach RS0129599 ist ein Vorgang, bei dem eine Person nach förmlicher Information befragt wird, ‚jedenfalls‘ eine Vernehmung: Das ist die Definition selbst (Satz `vernehmung_nach_information_jedenfalls`).
+    Nach RS0129599 ist ein Vorgang, bei dem eine Person nach förmlicher Information befragt wird, ‚jedenfalls‘ eine Vernehmung: Das ist die Definition selbst (keine weitere Rechenregel).
     * @key p151/t1/satz1
     * @key p151/z2 -/
 def istVernehmung (befragenVonPersonen foermlicheInformationUeberStellungUndRechte : Bool) : Ausgang :=
@@ -100,22 +104,8 @@ def istVernehmung (befragenVonPersonen foermlicheInformationUeberStellungUndRech
 
 /-! ## § 152: Erkundigungen -/
 
-/-- Wozu Erkundigungen dienen (§ 152 Abs 1 Satz 1): Aufklärung einer Straftat, Vorbereitung einer Beweisaufnahme oder etwas anderes. -/
-inductive Zweck where
-  | aufklaerungEinerStraftat
-  | vorbereitungEinerBeweisaufnahme
-  | beweisaufnahmeSelbst
-  | anderer
-  deriving DecidableEq, Repr
-
-/-- § 152 Abs 1 Satz 1: Erkundigungen dienen der Aufklärung einer Straftat und der Vorbereitung einer Beweisaufnahme (`besteht` für diese beiden Zwecke); für die Beweisaufnahme selbst und andere Zwecke sagt der Satz nichts (`nichtGeregelt`).
-    * @key p152/abs1 -/
-def erkundigungDientZu : Zweck → Ausgang
-  | .aufklaerungEinerStraftat | .vorbereitungEinerBeweisaufnahme => .besteht
-  | .beweisaufnahmeSelbst | .anderer => .nichtGeregelt
-
 /-- § 152 Abs 1 Satz 2 (‚bei sonstiger Nichtigkeit‘): Dürfen die Vernehmungsbestimmungen durch Erkundigungen nicht umgangen werden, ist die Erkundigung bei Umgehung nichtig (`besteht`: Nichtigkeit als Rechtsfolge; hinreichende Bedingung, sonst `nichtGeregelt`).
-    **Lesart (Spannung):** Nach dem Wortlaut genügt die Umgehung (`rechtssatzEinschraenkend` `nein`); nach RS0130417 ist die Erkundigung erst nichtig, wenn dem Organwalter die Tatsachengrundlage offenbar wird (`ja`: Umgehung und Offenbarwerden). Weichen die Sichten ab (`offen`), bleibt das Ergebnis `offen`, außer beide führen zur Nichtigkeit.
+    **Lesart (Spannung):** Nach dem Wortlaut genügt die Umgehung (Eingabe ‚Rechtssatz einschränkend‘ `nein`); nach RS0130417 ist die Erkundigung erst nichtig, wenn dem Organwalter die Tatsachengrundlage offenbar wird (`ja`: Umgehung und Offenbarwerden). Weichen die Sichten ab (`offen`), bleibt das Ergebnis `offen`, außer beide führen zur Nichtigkeit.
     * @key p152/abs1 -/
 def umgehungsnichtigkeit (rechtssatzEinschraenkend umgehungDerVernehmungsbestimmungen tatsachengrundlageOffenbar : Wertung) : Ausgang :=
   match rechtssatzEinschraenkend with
@@ -143,12 +133,6 @@ def amtsvermerkFestzuhalten (vonBedeutungFuerDasVerfahren : Wertung) : Ausgang :
   vonWertungHinreichend vonBedeutungFuerDasVerfahren
 
 /-! ## § 153: Vernehmungen -/
-
-/-- § 153 Abs 1: Vernehmungen dienen der Aufklärung einer Straftat und der Beweisaufnahme (`besteht` für diese Zwecke); für die Vorbereitung einer Beweisaufnahme (die Erkundigungen) und andere Zwecke sagt der Absatz nichts (`nichtGeregelt`).
-    * @key p153/abs1 -/
-def vernehmungDientZu : Zweck → Ausgang
-  | .aufklaerungEinerStraftat | .beweisaufnahmeSelbst => .besteht
-  | .vorbereitungEinerBeweisaufnahme | .anderer => .nichtGeregelt
 
 /-- § 153 Abs 2 Satz 1: Eine Person, die vernommen werden soll, ist in der Regel schriftlich vorzuladen: Ohne Ausnahmegrund besteht die Pflicht (`besteht`); mit einem Ausnahmegrund sagt der Satz nichts (`nichtGeregelt`); bei offenem Ausnahmegrund bleibt das Ergebnis `offen`.
     * @key p153/abs2/satz1 -/
@@ -187,18 +171,22 @@ def informationUeberRechteInDerLadung (g : Geladener) (bereitsZuvorInformiert : 
   | .andere => .nichtGeregelt
   | _ => if bereitsZuvorInformiert then .nichtGeregelt else .besteht
 
-/-- § 153 Abs 2 Satz 4 (erster Teil): Jedermann ist verpflichtet, eine solche Ladung zu befolgen (`besteht`). Der Beschuldigte hat kein subjektives Recht, Ladungen ungerechtfertigt nicht zu befolgen (RG0000079).
+/-- § 153 Abs 2 Satz 4 (erster Teil): Jedermann ist verpflichtet, eine solche Ladung (Satz 1 bis 3) zu befolgen (`besteht`, wenn eine Ladung nach Abs 2 ergangen ist); ohne Ladung sagt der Satz nichts (`nichtGeregelt`).
     * @key p153/abs2/satz4 -/
-def ladungBefolgenPflicht : Ausgang := .besteht
+def ladungBefolgenPflicht (ladungNachAbs2Ergangen : Bool) : Ausgang :=
+  if ladungNachAbs2Ergangen then .besteht else .nichtGeregelt
+
+/-- RG0000079 (erster Teil, zu § 153 Abs 2 Satz 4; OLG Graz, 2. Instanz): Der Beschuldigte im Ermittlungsverfahren hat kein subjektives Recht, angeordnete Ladungen „ungerechtfertigt“ nicht zu befolgen (`ausgeschlossen`, wenn er Beschuldigter ist und das Nichtbefolgen ungerechtfertigt wäre); für andere Geladene und für gerechtfertigtes Ausbleiben sagt der Rechtssatz nichts (`nichtGeregelt`). Der zweite Teil des Rechtssatzes (jederzeit frei, auszusagen oder die Aussage zu verweigern) ist hier nicht gerechnet: Er wiederholt § 164 Abs 1 Satz 3 und § 7 Abs 2 und hätte keine Eingabe.
+    * Rechtsprechung zu § 153 Abs 2 Satz 4 (OLG Graz RG0000079). -/
+def subjektivesRechtAufNichtbefolgen (g : Geladener) (nichtBefolgenUngerechtfertigt : Bool) : Ausgang :=
+  match g with
+  | .beschuldigter => if nichtBefolgenUngerechtfertigt then .ausgeschlossen else .nichtGeregelt
+  | .opfer | .andere => .nichtGeregelt
 
 /-- § 153 Abs 2 Satz 4 (zweiter Teil): Im Fall des ungerechtfertigten Ausbleibens kann vorgeführt werden, wenn dies in der Ladung ausdrücklich angedroht wurde (hinreichende Bedingung der Befugnis, `besteht`); fehlt die Androhung, sagt der Satz nichts (`nichtGeregelt`); ob das Ausbleiben ungerechtfertigt war, ist eine Wertung (`offen` bleibt `offen`).
     * @key p153/abs2/satz4 -/
 def vorfuehrungWegenAusbleibens (ausbleibenUngerechtfertigt : Wertung) (vorfuehrungInDerLadungAngedroht : Bool) : Ausgang :=
   if vorfuehrungInDerLadungAngedroht then vonWertungHinreichend ausbleibenUngerechtfertigt else .nichtGeregelt
-
-/-- RG0000079 (Zusatz): Im Rahmen seiner Vernehmung steht es dem Beschuldigten jederzeit frei, auszusagen oder die Aussage zu verweigern (`besteht`). Der Rechtssatz knüpft an § 153 Abs 2 Satz 4 an; die Aussagefreiheit selbst regelt § 164 Abs 1 Satz 3.
-    * Rechtsprechung zu § 153 Abs 2 Satz 4 (OLG Graz RG0000079). -/
-def aussageDesBeschuldigtenFrei : Ausgang := .besteht
 
 /-- § 153 Abs 3 Satz 1: Wer die Vorführung des Beschuldigten zur sofortigen Vernehmung anordnet: die Staatsanwaltschaft, in den Fällen der §§ 104, 105 und 107 das Gericht. -/
 def anordnendeStelleFuerVorfuehrung (fallDer104Und105Und107 : Bool) : Stelle :=
@@ -237,13 +225,8 @@ theorem erkundigung_vernehmung_beispiele :
     istVernehmung true true = .besteht ∧ istVernehmung true false = .nichtGeregelt ∧ istVernehmung false true = .nichtGeregelt := by
   decide
 
-/-- Nach RS0129599 ist das Befragen einer Person nach förmlicher Information über ihre Stellung und Rechte jedenfalls eine Vernehmung, gleichgültig, was die Stelle sonst nennt: Die Definition ist unabhängig von jeder weiteren Eingabe. -/
-theorem vernehmung_nach_information_jedenfalls : istVernehmung true true = .besteht := by decide
-
-/-- Beispiele zu § 152: Zweck, Hinweis auf die amtliche Stellung (nicht bei verdeckter Ermittlung, nicht bei Offensichtlichkeit, nicht für andere Stellen), keine Erzwingung ohne gesetzliche Verpflichtung, Amtsvermerk. -/
+/-- Beispiele zu § 152: Hinweis auf die amtliche Stellung (nicht bei verdeckter Ermittlung, nicht bei Offensichtlichkeit, nicht für andere Stellen), keine Erzwingung ohne gesetzliche Verpflichtung, Amtsvermerk. -/
 theorem erkundigung_beispiele :
-    erkundigungDientZu .aufklaerungEinerStraftat = .besteht ∧ erkundigungDientZu .vorbereitungEinerBeweisaufnahme = .besteht ∧
-    erkundigungDientZu .beweisaufnahmeSelbst = .nichtGeregelt ∧ erkundigungDientZu .anderer = .nichtGeregelt ∧
     hinweisAufAmtlicheStellung .kriminalpolizei false .nein = .besteht ∧ hinweisAufAmtlicheStellung .kriminalpolizei false .ja = .nichtGeregelt ∧
     hinweisAufAmtlicheStellung .kriminalpolizei true .nein = .nichtGeregelt ∧ hinweisAufAmtlicheStellung .kriminalpolizei false .offen = .offen ∧
     hinweisAufAmtlicheStellung .staatsanwaltschaft false .nein = .nichtGeregelt ∧
@@ -264,10 +247,8 @@ theorem amtsvermerk_wie_95 :
     AustrianLawLean.StPO.Protokollierung.vermerkMaengel ⟨false, true, true⟩ = [.nichtSchriftlich] := by
   decide
 
-/-- Beispiele zu § 153 Abs 1 und 2: Zweck, schriftliche Ladung in der Regel, Mängelliste, Information von Beschuldigtem und Opfer, Pflicht zum Befolgen, Vorführung nur bei Androhung. -/
+/-- Beispiele zu § 153 Abs 2: schriftliche Ladung in der Regel, Mängelliste, Information von Beschuldigtem und Opfer, Pflicht zum Befolgen, Vorführung nur bei Androhung. -/
 theorem vernehmung_beispiele_151 :
-    vernehmungDientZu .aufklaerungEinerStraftat = .besteht ∧ vernehmungDientZu .beweisaufnahmeSelbst = .besteht ∧
-    vernehmungDientZu .vorbereitungEinerBeweisaufnahme = .nichtGeregelt ∧ vernehmungDientZu .anderer = .nichtGeregelt ∧
     schriftlichVorzuladen .nein = .besteht ∧ schriftlichVorzuladen .ja = .nichtGeregelt ∧ schriftlichVorzuladen .offen = .offen := by
   decide
 
@@ -276,15 +257,24 @@ theorem ladung_beispiele_151 :
     ladungsMaengel true false true true true = [.gegenstandDerVernehmung] ∧ ladungsMaengel true true false false false = [.ort, .tag, .stunde] ∧
     informationUeberRechteInDerLadung .beschuldigter false = .besteht ∧ informationUeberRechteInDerLadung .opfer false = .besteht ∧
     informationUeberRechteInDerLadung .beschuldigter true = .nichtGeregelt ∧ informationUeberRechteInDerLadung .andere false = .nichtGeregelt ∧
-    ladungBefolgenPflicht = .besteht ∧ aussageDesBeschuldigtenFrei = .besteht ∧
+    ladungBefolgenPflicht true = .besteht ∧ ladungBefolgenPflicht false = .nichtGeregelt ∧
     vorfuehrungWegenAusbleibens .ja true = .besteht ∧ vorfuehrungWegenAusbleibens .ja false = .nichtGeregelt ∧
     vorfuehrungWegenAusbleibens .nein true = .nichtGeregelt ∧ vorfuehrungWegenAusbleibens .offen true = .offen := by
   decide
 
-/-- Brücke zu § 106 Abs 1 Z 2 (`EinspruchRechtsverletzung.einspruchsrecht`): Die Ladung des Beschuldigten unter Androhung der Vorführung ist nach RG0000078 eine Zwangsmaßnahme der Staatsanwaltschaft, die hoheitlich ausgeübt wird; wer behauptet, sie sei rechtswidrig, hat das Einspruchsrecht. -/
+/-- Brücke zu § 106 Abs 1 Z 2 (`EinspruchRechtsverletzung.einspruchsrecht`) und die Rechtsfolge aus RG0000078: Die Ladung des Beschuldigten unter Androhung der Vorführung für den Fall ungerechtfertigten Nichterscheinens durch die Kriminalpolizei über Anordnung der Staatsanwaltschaft ist eine Zwangsmaßnahme, also hoheitliche Befugnisausübung; wer behauptet, sie sei unter Verletzung der StPO angeordnet oder durchgeführt worden, hat den Einspruch (`besteht`). Fehlt die Anordnung der Staatsanwaltschaft oder die Androhung, sagt der Rechtssatz nichts (`nichtGeregelt`: aus seinem Fehlen folgt weder eine Zwangsmaßnahme noch ihr Gegenteil); ohne Behauptung entsteht kein Einspruchsrecht (`nichtGeregelt`).
+    * Rechtsprechung zu § 153 Abs 2 Satz 4 (OLG Graz RG0000078). -/
+def einspruchGegenLadungMitAndrohung (durchKriminalpolizeiAufAnordnungDerStaatsanwaltschaft ladungMitAndrohungDerVorfuehrung behauptetRechtswidrigeLadung : Bool) : Ausgang :=
+  if durchKriminalpolizeiAufAnordnungDerStaatsanwaltschaft && ladungMitAndrohungDerVorfuehrung then
+    AustrianLawLean.StPO.EinspruchRechtsverletzung.einspruchsrecht ⟨false, behauptetRechtswidrigeLadung, true⟩
+  else .nichtGeregelt
+
+/-- Beispiele zu RG0000078 und RG0000079: Die Ladung unter Androhung der Vorführung auf Anordnung der Staatsanwaltschaft ist eine Zwangsmaßnahme mit Einspruchsrecht bei behaupteter Rechtswidrigkeit; ohne Anordnung, ohne Androhung oder ohne Behauptung folgt daraus nichts. Der Beschuldigte hat kein subjektives Recht, ungerechtfertigt nicht zu erscheinen. -/
 theorem ladung_mit_androhung_einspruch :
-    AustrianLawLean.StPO.EinspruchRechtsverletzung.einspruchsrecht ⟨false, true, true⟩ = .besteht ∧
-    AustrianLawLean.StPO.EinspruchRechtsverletzung.einspruchsrecht ⟨false, false, true⟩ = .nichtGeregelt := by
+    einspruchGegenLadungMitAndrohung true true true = .besteht ∧ einspruchGegenLadungMitAndrohung true true false = .nichtGeregelt ∧
+    einspruchGegenLadungMitAndrohung false true true = .nichtGeregelt ∧ einspruchGegenLadungMitAndrohung true false true = .nichtGeregelt ∧
+    subjektivesRechtAufNichtbefolgen .beschuldigter true = .ausgeschlossen ∧ subjektivesRechtAufNichtbefolgen .beschuldigter false = .nichtGeregelt ∧
+    subjektivesRechtAufNichtbefolgen .opfer true = .nichtGeregelt := by
   decide
 
 /-- Beispiele zu § 153 Abs 3: Zuständige Stelle, Befugnis der Staatsanwaltschaft und des Gerichts bei Entziehen oder Beeinträchtigung, Befugnis der Kriminalpolizei bei Gefahr im Verzug und den Fällen der frischen Tat. -/

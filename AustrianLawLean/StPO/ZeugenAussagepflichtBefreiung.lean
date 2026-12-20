@@ -101,7 +101,7 @@ Zu § 154 und § 158 und § 159 sind alle Rechtssätze abgefragt; zu § 155 und 
 
 ## Spannungen
 
-**Spannung zwischen Wortlaut und Rechtssatz (RS0132443, § 156 Abs 2):** Der Text nimmt nur ‚eine erwachsene Person, die als Privatbeteiligte am Verfahren mitwirkt (§ 67)‘ von der Befreiung nach Abs 1 Z 1 aus. Der Rechtssatz RS0132443 wendet das analog auf erwachsene Personen an, die die Ermächtigung zur Strafverfolgung gegen den beschuldigten Angehörigen erteilt haben. Das Modell führt beide Sichten: Nach dem Wortlaut bleibt die Befreiung der Ermächtigenden (`rechtssatzAnalog` `nein`), nach dem Rechtssatz entfällt sie (`ja`); ohne Entscheidung der Lesart bleibt das Ergebnis `offen`.
+**Spannung zwischen Wortlaut und Rechtssatz (RS0132443, § 156 Abs 2):** Der Text nimmt nur ‚eine erwachsene Person, die als Privatbeteiligte am Verfahren mitwirkt (§ 67)‘ von der Befreiung nach Abs 1 Z 1 aus. Der Rechtssatz RS0132443 wendet das analog auf erwachsene Personen an, die die Ermächtigung zur Strafverfolgung gegen den beschuldigten Angehörigen erteilt haben. Das Modell führt beide Sichten: Nach dem Wortlaut bleibt die Befreiung der Ermächtigenden (Eingabe ‚Rechtssatz analog‘ `nein`), nach dem Rechtssatz entfällt sie (`ja`); ohne Entscheidung der Lesart bleibt das Ergebnis `offen`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -119,15 +119,15 @@ Zu § 154 und § 158 und § 159 sind alle Rechtssätze abgefragt; zu § 155 und 
 
 * **Zeuge (`zeuge_beispiele_154`, `gegenstand_der_aussage_beispiele`, `vertretung_beispiele_154`):** Der Beschuldigte des Verfahrens ist nicht Zeuge (RS0097675), die Aussagepflicht besteht, sie ist höchstpersönlich; Gegenstand sind Tatsachenwahrnehmungen und tatsächliche Prämissen.
 * **Verbote (`zeugenverbot_beispiele`, `entbindung_beispiele_154`, `untersuchung_beispiele_154`, `zeugenverbot_geistlicher_und_umgehung`):** Geistliche über Anvertrautes, Beamte über Geheimnisse (ohne Entbindung, nicht im Dienst der Strafrechtspflege oder bei Anzeigepflicht), Personen mit Zugang zu klassifizierten Informationen, Unfähige (erwiesen, gerichtlich ermittelt); die Vernehmung ist bei sonstiger Nichtigkeit unzulässig (Brücke zu § 144).
-* **Befreiung (`befreiung_beispiele_154`, `befreiung_ohne_altersgrenze`, `befreiung_opfer_beispiele`, `befreiung_teil_beispiele`, `befreiung_bleibt_beispiele`):** Angehörige nach § 72 StGB (Lebensgefährte nur bei Bestehen, erwachsene Privatbeteiligte ausgenommen, Lesart für Ermächtigende), besonders schutzbedürftige Opfer nach kontradiktorischer Vernehmung, Teilbefreiungen; kein Entfall bei neuen Ergebnissen.
-* **Verweigerung (`verweigerung_beispiele_154`):** Gründe nach § 158 Abs 1; Aussagepflicht trotz Weigerung nur, wenn die Aussage zwingend erforderlich ist.
+* **Befreiung (`befreiung_beispiele_154`, `befreiung_ohne_altersgrenze`, `befreiung_opfer_beispiele`, `befreiung_teil_beispiele`, `befreiung_bleibt_beispiele`):** Angehörige nach § 72 StGB (Lebensgefährte nur bei Bestehen, erwachsene Privatbeteiligte ausgenommen, Lesart für Ermächtigende), besonders schutzbedürftige Opfer, wenn eine kontradiktorische Vernehmung vorausgegangen ist und die Parteien Gelegenheit zur Teilnahme hatten (Bekanntgabe von Ort, Zeit und Gegenstand nur als Voraussetzung der Gelegenheit); Teilbefreiungen nach § 156 Abs 3 nur bei fehlender Trennungsmöglichkeit (notwendige Bedingung, keine hinreichende); kein Entfall bei neuen Ergebnissen.
+* **Verweigerung (`verweigerung_beispiele_154`):** Die drei Gründe nach § 158 Abs 1 als je eine Wertung; Aussagepflicht trotz Weigerung nur, wenn die Aussage zwingend erforderlich ist.
 * **Information und Nichtigkeit (`information_beispiele_154`, `nichtigkeit_beispiele_154`, `sachwalter_beispiele`):** Pflicht zur Information vor Beginn oder sobald die Anhaltspunkte bekannt werden; Glaubhaftmachung; Nichtigkeit der gesamten Aussage bei fehlendem ausdrücklichem Verzicht nach § 156 Abs 1 Z 1, des Teils bei verspäteter Information (nicht für Z 1 des § 157 und nicht für § 158); Protokoll zu vernichten.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. ‚Beamte‘ nach § 74 Abs 1 Z 4 bis 4c StGB, Angehörige nach § 72 StGB (hier die Beziehung `StGB.Koerperverletzung.Beziehung`) und die Verschwiegenheit nach § 18 Abs 1 des Informationsordnungsgesetzes liegen außerhalb des Moduls.
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 78 Mutanten, 64 gültig, 63 getötet, 1 überlebt, 14 ungültig. Der Überlebende vertauscht nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke zu einem Baustein außerhalb des Moduls): `gegenstand_der_aussage_beispiele`, `vertretung_beispiele_154`, `befreiung_teil_beispiele`, `befreiung_bleibt_beispiele`, `verweigerung_beispiele_154`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-06.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 85 Mutanten, 73 gültig, 70 getötet, 3 überlebt, 12 ungültig. Die 3 Überlebenden vertauschen nur die Operanden oder die Klammerung von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten oder der Satz ist eine Brücke zu einem Baustein außerhalb des Moduls): `gegenstand_der_aussage_beispiele`, `vertretung_beispiele_154`, `befreiung_teil_beispiele`.
 
 ## Nicht modelliert
 
@@ -265,45 +265,37 @@ def schutzbeduerftigAlsWertung : Ausgang → Wertung
   | .offen => .offen
   | _ => .nein
 
-/-- § 156 Abs 1 Z 2: Von der Pflicht zur Aussage sind besonders schutzbedürftige Opfer (§ 66a) befreit, wenn die Parteien Gelegenheit hatten, sich an einer vorausgegangenen kontradiktorischen Vernehmung zu beteiligen (§§ 165, 247) (`besteht`; hinreichende Bedingung, sonst `nichtGeregelt`). Die Gelegenheit setzt voraus, dass dem Beschuldigten nicht nur Ort und Zeit, sondern auch der Gegenstand der Befragung bekanntgegeben wurden (RS0128501); sonst entsteht keine Aussagebefreiung.
+/-- § 156 Abs 1 Z 2: Von der Pflicht zur Aussage sind besonders schutzbedürftige Opfer (§ 66a) befreit, wenn die Parteien Gelegenheit hatten, sich an einer vorausgegangenen kontradiktorischen Vernehmung zu beteiligen (§§ 165, 247) (`besteht`; hinreichende Bedingung, sonst `nichtGeregelt`). Eingaben: die Schutzbedürftigkeit (Wertung), dass eine kontradiktorische Vernehmung vorausgegangen ist (Tatsache), und ob die Parteien Gelegenheit zur Teilnahme hatten (Wertung). Die Gelegenheit setzt voraus, dass dem Beschuldigten nicht nur Ort und Zeit, sondern auch der Gegenstand der Befragung bekanntgegeben wurden (RS0128501): Fehlt eine Bekanntgabe, ist die Gelegenheit `nein`, die Befreiung also nicht begründet. Die Bekanntgaben sind nur Voraussetzung der Gelegenheit, ersetzen sie nicht.
     * @key p156/abs1/z2 -/
-def aussagebefreiungOpfer (besondersSchutzbeduerftig : Wertung) (ortUndZeitBekanntgegeben gegenstandDerBefragungBekanntgegeben : Bool) : Ausgang :=
-  vonWertungHinreichend (Wertung.und besondersSchutzbeduerftig (Wertung.ofBool (ortUndZeitBekanntgegeben && gegenstandDerBefragungBekanntgegeben)))
+def aussagebefreiungOpfer (besondersSchutzbeduerftig : Wertung) (kontradiktorischeVernehmungVorausgegangen : Bool)
+    (parteienHattenGelegenheitZurTeilnahme : Wertung) (ortUndZeitBekanntgegeben gegenstandDerBefragungBekanntgegeben : Bool) : Ausgang :=
+  let gelegenheit := Wertung.und parteienHattenGelegenheitZurTeilnahme (Wertung.ofBool (ortUndZeitBekanntgegeben && gegenstandDerBefragungBekanntgegeben))
+  vonWertungHinreichend (Wertung.und besondersSchutzbeduerftig (Wertung.und (Wertung.ofBool kontradiktorischeVernehmungVorausgegangen) gelegenheit))
 
-/-- RS0118084 und RS0131839 (zu § 156 Abs 1): Das Gesetz sieht keinen Entfall der Aussagebefreiung bei Hervorkommen neuer Ergebnisse nach einer kontradiktorischen Vernehmung vor, auch nicht, wenn sie eine Kontrollbeweisführung indizieren: Der Entfall der Befreiung aus diesem Grund ist `ausgeschlossen`. Das ist eine Konstante ohne Eingabe, weil die Rechtssätze den Entfall unabhängig von den neuen Ergebnissen ausschließen.
+/-- RS0118084 und RS0131839 (zu § 156 Abs 1): Das Gesetz sieht keinen Entfall der Aussagebefreiung bei Hervorkommen neuer Ergebnisse nach einer kontradiktorischen Vernehmung vor, auch nicht, wenn sie eine Kontrollbeweisführung indizieren: Der Entfall der Befreiung aus diesem Grund ist `ausgeschlossen`, wenn solche neuen Ergebnisse hervorgekommen sind; sonst stellt sich die Frage nicht (`nichtGeregelt`). Die Rechtssätze sagen nichts darüber, ob die Befreiung aus anderen Gründen entfällt.
     * Rechtsprechung zu § 156 Abs 1 (RS0118084, RS0131839). -/
-def entfallDerBefreiungDurchNeueErgebnisse : Ausgang := .ausgeschlossen
+def entfallDerBefreiungDurchNeueErgebnisse (neueErgebnisseNachKontradiktorischerVernehmung : Bool) : Ausgang :=
+  if neueErgebnisseNachKontradiktorischerVernehmung then .ausgeschlossen else .nichtGeregelt
 
-/-- § 156 Abs 3 Satz 1: Besteht die Befreiung im Verfahren gegen mehrere Beschuldigte nur gegenüber einem von ihnen, ist der Zeuge hinsichtlich der anderen nur dann befreit, wenn eine Trennung der Aussagen nicht möglich ist: Ist die Trennung möglich, besteht die Befreiung hinsichtlich der anderen nicht (`ausgeschlossen`); ist sie nicht möglich, besteht sie (`besteht`); offen bleibt `offen`.
+/-- § 156 Abs 3 Satz 1: Besteht die Befreiung im Verfahren gegen mehrere Beschuldigte nur gegenüber einem von ihnen, ist der Zeuge hinsichtlich der anderen „nur dann“ befreit, wenn eine Trennung der Aussagen nicht möglich ist: notwendige Bedingung. Ist die Trennung möglich, besteht die Befreiung hinsichtlich der anderen nicht (`ausgeschlossen`); ist sie nicht möglich, folgt daraus allein keine Befreiung (`nichtGeregelt`, die Befreiung hängt dann von den übrigen Voraussetzungen ab); offen bleibt `offen`.
     * @key p156/abs3/satz1 -/
 def befreiungHinsichtlichAndererBeschuldigter (trennungDerAussagenMoeglich : Wertung) : Ausgang :=
-  match trennungDerAussagenMoeglich with
-  | .ja => .ausgeschlossen
-  | .nein => .besteht
-  | .offen => .offen
+  vonWertungNotwendig (Wertung.nicht trennungDerAussagenMoeglich)
 
-/-- § 156 Abs 3 Satz 2: Gleiches gilt, wenn sich der Befreiungsgrund nur auf einen von mehreren Sachverhalten bezieht (partielle Zeugnisbefreiung nur bei fehlender Sonderungsmöglichkeit der Aussagekomplexe, RS0097865).
+/-- § 156 Abs 3 Satz 2: Gleiches gilt, wenn sich der Befreiungsgrund nur auf einen von mehreren Sachverhalten bezieht (partielle Zeugnisbefreiung nur bei fehlender Sonderungsmöglichkeit der Aussagekomplexe, RS0097865): notwendige Bedingung, wie in Satz 1.
     * @key p156/abs3/satz2 -/
 def befreiungHinsichtlichAndererSachverhalte (sonderungDerAussagekomplexeMoeglich : Wertung) : Ausgang :=
-  befreiungHinsichtlichAndererBeschuldigter sonderungDerAussagekomplexeMoeglich
+  vonWertungNotwendig (Wertung.nicht sonderungDerAussagekomplexeMoeglich)
 
 /-! ## § 158: Verweigerung einzelner Fragen -/
 
-/-- Die Gründe, einzelne Fragen zu verweigern (§ 158 Abs 1 Z 1 bis 3). -/
-inductive Verweigerungsgrund where
-  | schandeOderVermoegensnachteil
-  | geschlechtssphaere
-  | hoechstpersoenlicherLebensbereich
-  deriving DecidableEq, Repr
-
-/-- § 158 Abs 1 Satz 1 und Z 1 bis 3: Die Beantwortung einzelner Fragen können verweigern Personen, soweit sie ansonsten sich oder einen Angehörigen der Schande oder der Gefahr eines unmittelbaren und bedeutenden vermögensrechtlichen Nachteils aussetzen würden (Z 1), Personen, die in ihrer Geschlechtssphäre verletzt wurden oder werden konnten, soweit sie Einzelheiten zu offenbaren hätten, deren Schilderung sie für unzumutbar halten (Z 2), und Personen, soweit sie Umstände aus ihrem höchstpersönlichen Lebensbereich oder dem eines anderen zu offenbaren hätten (Z 3): hinreichende Bedingungen (`besteht`; sonst `nichtGeregelt`; offen bleibt `offen`). Die Voraussetzungen sind Wertungen als Eingaben.
+/-- § 158 Abs 1 Satz 1 und Z 1 bis 3: Die Beantwortung einzelner Fragen können verweigern Personen, soweit sie ansonsten sich oder einen Angehörigen der Schande oder der Gefahr eines unmittelbaren und bedeutenden vermögensrechtlichen Nachteils aussetzen würden (Z 1), Personen, die in ihrer Geschlechtssphäre verletzt wurden oder werden konnten, soweit sie Einzelheiten zu offenbaren hätten, deren Schilderung sie für unzumutbar halten (Z 2), und Personen, soweit sie Umstände aus ihrem höchstpersönlichen Lebensbereich oder dem eines anderen zu offenbaren hätten (Z 3). Jede Ziffer ist eine eigene Wertung als Eingabe; jede ist hinreichend (`besteht`, wenn eine zutrifft; sonst `nichtGeregelt`; offen bleibt `offen`, solange keine zutrifft und eine offen ist).
     * @key p158/abs1/satz1
     * @key p158/abs1/z1
     * @key p158/abs1/z2
     * @key p158/abs1/z3 -/
-def verweigerungEinzelnerFragen (g : Verweigerungsgrund) (voraussetzungenVorliegen : Wertung) : Ausgang :=
-  match g with
-  | .schandeOderVermoegensnachteil | .geschlechtssphaere | .hoechstpersoenlicherLebensbereich => vonWertungHinreichend voraussetzungenVorliegen
+def verweigerungEinzelnerFragen (z1SchandeOderVermoegensnachteil z2Geschlechtssphaere z3HoechstpersoenlicherLebensbereich : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.oder z1SchandeOderVermoegensnachteil (Wertung.oder z2Geschlechtssphaere z3HoechstpersoenlicherLebensbereich))
 
 /-- § 158 Abs 2: Die in Abs 1 angeführten Personen können trotz Weigerung zur Aussage verpflichtet werden, wenn dies wegen der besonderen Bedeutung ihrer Aussage für den Gegenstand des Verfahrens unerlässlich ist: Es kommt auf die zwingende Erforderlichkeit der Aussage zur Wahrheitsfindung an (RS0134020; hinreichende Bedingung der Befugnis, `besteht`; sonst `nichtGeregelt`).
     * @key p158/abs2 -/
@@ -438,30 +430,33 @@ theorem befreiung_ohne_altersgrenze :
     aussagebefreiungAngehoeriger .geradeLinie false 5 false false .nein = .besteht ∧ aussagebefreiungAngehoeriger .geradeLinie false 90 false false .nein = .besteht := by
   decide
 
-/-- Beispiele zu § 156 Abs 1 Z 2 und RS0128501: Besonders schutzbedürftiges Opfer, Gelegenheit nur bei Bekanntgabe von Ort, Zeit und Gegenstand der Befragung. Brücke zu `OpferSchutzInformation.besondersSchutzbeduerftig`: Ein minderjähriges Opfer ist besonders schutzbedürftig. -/
+/-- Beispiele zu § 156 Abs 1 Z 2 und RS0128501: Besonders schutzbedürftiges Opfer, vorausgegangene kontradiktorische Vernehmung, Gelegenheit der Parteien, nur bei Bekanntgabe von Ort, Zeit und Gegenstand der Befragung. Die Bekanntgaben allein genügen nicht (ohne Gelegenheit oder ohne vorausgegangene Vernehmung bleibt es `nichtGeregelt`). Brücke zu `OpferSchutzInformation.besondersSchutzbeduerftig`: Ein minderjähriges Opfer ist besonders schutzbedürftig. -/
 theorem befreiung_opfer_beispiele :
-    aussagebefreiungOpfer .ja true true = .besteht ∧ aussagebefreiungOpfer .ja true false = .nichtGeregelt ∧ aussagebefreiungOpfer .ja false true = .nichtGeregelt ∧
-    aussagebefreiungOpfer .nein true true = .nichtGeregelt ∧ aussagebefreiungOpfer .offen true true = .offen ∧
-    aussagebefreiungOpfer (schutzbeduerftigAlsWertung (AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig .nein .nein 15)) true true = .besteht ∧
-    aussagebefreiungOpfer (schutzbeduerftigAlsWertung (AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig .nein .nein 40)) true true = .nichtGeregelt ∧
+    aussagebefreiungOpfer .ja true .ja true true = .besteht ∧ aussagebefreiungOpfer .ja true .ja true false = .nichtGeregelt ∧ aussagebefreiungOpfer .ja true .ja false true = .nichtGeregelt ∧
+    aussagebefreiungOpfer .ja true .nein true true = .nichtGeregelt ∧ aussagebefreiungOpfer .ja false .ja true true = .nichtGeregelt ∧
+    aussagebefreiungOpfer .ja true .offen true true = .offen ∧
+    aussagebefreiungOpfer .nein true .ja true true = .nichtGeregelt ∧ aussagebefreiungOpfer .offen true .ja true true = .offen ∧
+    aussagebefreiungOpfer (schutzbeduerftigAlsWertung (AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig .nein .nein 15)) true .ja true true = .besteht ∧
+    aussagebefreiungOpfer (schutzbeduerftigAlsWertung (AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig .nein .nein 40)) true .ja true true = .nichtGeregelt ∧
     schutzbeduerftigAlsWertung .offen = .offen ∧ schutzbeduerftigAlsWertung .besteht = .ja ∧ schutzbeduerftigAlsWertung .nichtGeregelt = .nein ∧
-    aussagebefreiungOpfer (schutzbeduerftigAlsWertung (AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig .offen .nein 40)) true true = .offen := by
+    aussagebefreiungOpfer (schutzbeduerftigAlsWertung (AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig .offen .nein 40)) true .ja true true = .offen := by
   decide
 
-/-- Beispiele zu § 156 Abs 3: Trennung möglich nimmt die Befreiung hinsichtlich der anderen Beschuldigten und Sachverhalte; Unmöglichkeit lässt sie bestehen. -/
+/-- Beispiele zu § 156 Abs 3 („nur dann“, notwendige Bedingung): Ist die Trennung möglich, besteht die Befreiung hinsichtlich der anderen Beschuldigten und Sachverhalte nicht (`ausgeschlossen`); ist sie nicht möglich, folgt daraus allein keine Befreiung (`nichtGeregelt`). -/
 theorem befreiung_teil_beispiele :
-    befreiungHinsichtlichAndererBeschuldigter .ja = .ausgeschlossen ∧ befreiungHinsichtlichAndererBeschuldigter .nein = .besteht ∧ befreiungHinsichtlichAndererBeschuldigter .offen = .offen ∧
-    befreiungHinsichtlichAndererSachverhalte .ja = .ausgeschlossen ∧ befreiungHinsichtlichAndererSachverhalte .nein = .besteht ∧ befreiungHinsichtlichAndererSachverhalte .offen = .offen := by
+    befreiungHinsichtlichAndererBeschuldigter .ja = .ausgeschlossen ∧ befreiungHinsichtlichAndererBeschuldigter .nein = .nichtGeregelt ∧ befreiungHinsichtlichAndererBeschuldigter .offen = .offen ∧
+    befreiungHinsichtlichAndererSachverhalte .ja = .ausgeschlossen ∧ befreiungHinsichtlichAndererSachverhalte .nein = .nichtGeregelt ∧ befreiungHinsichtlichAndererSachverhalte .offen = .offen := by
   decide
 
-/-- RS0118084 und RS0131839: Die Befreiung entfällt nicht durch neue Ergebnisse nach der kontradiktorischen Vernehmung (Konstante, kein Entfaltungssatz zu einem Parameter). -/
-theorem befreiung_bleibt_beispiele : entfallDerBefreiungDurchNeueErgebnisse = .ausgeschlossen := by decide
+/-- RS0118084 und RS0131839: Die Befreiung entfällt nicht durch neue Ergebnisse nach der kontradiktorischen Vernehmung; ohne solche Ergebnisse stellt sich die Frage nicht. -/
+theorem befreiung_bleibt_beispiele :
+    entfallDerBefreiungDurchNeueErgebnisse true = .ausgeschlossen ∧ entfallDerBefreiungDurchNeueErgebnisse false = .nichtGeregelt := by decide
 
-/-- Beispiele zu § 158: Die drei Gründe, die Weigerung und die zwingend erforderliche Aussage. -/
+/-- Beispiele zu § 158: Jede der drei Ziffern begründet für sich die Weigerung; trifft keine zu, sagt § 158 Abs 1 nichts; die zwingend erforderliche Aussage nach Abs 2. -/
 theorem verweigerung_beispiele_154 :
-    verweigerungEinzelnerFragen .schandeOderVermoegensnachteil .ja = .besteht ∧ verweigerungEinzelnerFragen .geschlechtssphaere .ja = .besteht ∧
-    verweigerungEinzelnerFragen .hoechstpersoenlicherLebensbereich .ja = .besteht ∧ verweigerungEinzelnerFragen .geschlechtssphaere .nein = .nichtGeregelt ∧
-    verweigerungEinzelnerFragen .hoechstpersoenlicherLebensbereich .offen = .offen ∧
+    verweigerungEinzelnerFragen .ja .nein .nein = .besteht ∧ verweigerungEinzelnerFragen .nein .ja .nein = .besteht ∧
+    verweigerungEinzelnerFragen .nein .nein .ja = .besteht ∧ verweigerungEinzelnerFragen .nein .nein .nein = .nichtGeregelt ∧
+    verweigerungEinzelnerFragen .nein .nein .offen = .offen ∧ verweigerungEinzelnerFragen .offen .ja .nein = .besteht ∧
     aussagepflichtTrotzWeigerung .ja = .besteht ∧ aussagepflichtTrotzWeigerung .nein = .nichtGeregelt ∧ aussagepflichtTrotzWeigerung .offen = .offen := by
   decide
 
