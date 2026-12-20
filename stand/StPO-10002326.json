@@ -1739,6 +1739,46 @@
       "dateien": [
         "AustrianLawLean/StPO/AnzeigeBekanntmachung.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40092925",
+      "dateien": [
+        "AustrianLawLean/StPO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40050546",
+      "dateien": [
+        "AustrianLawLean/StPO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40124599",
+      "dateien": [
+        "AustrianLawLean/StPO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40124600",
+      "dateien": [
+        "AustrianLawLean/StPO/Beschluesse.lean"
+      ]
     }
   ],
   "judikatur": [
