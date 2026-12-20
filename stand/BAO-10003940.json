@@ -44,6 +44,7 @@
       "dateien": [
         "AustrianLawLean/BAO/Fristen.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean"
       ]
     },
@@ -147,7 +148,8 @@
       "dateien": [
         "AustrianLawLean/BAO/Saeumnis.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
-        "AustrianLawLean/FinStrG/Tatbestand.lean"
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
       ],
       "notiz": "nur Abs 1 Satz 1 und Abs 3 zitiert"
     },

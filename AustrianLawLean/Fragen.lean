@@ -1,3 +1,4 @@
+import AustrianLawLean.UStG.BinnenmarktUndEinfuhr
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Verschiebt die Oktoberrechnung einen Erwerb vom 31. August bis Oktober?
+    **Antwort:** Die Zeitregel begrenzt auf 15. September. -/
+theorem steuerfrage_steuertag1 :
+    AustrianLawLean.UStG.ErwerbEU.steuertag ⟨2026,8,31⟩ (some ⟨2026,10,5⟩) = some ⟨2026,9,15⟩ := by decide +kernel
+
+/-- **Frage:** Was gilt ohne Rechnung beim Erwerb am 31. Dezember?
+    **Antwort:** Der späteste Zeitpunkt fällt auf 15. Jänner des Folgejahres. -/
+theorem steuerfrage_steuertag2 :
+    AustrianLawLean.UStG.ErwerbEU.steuertag ⟨2026,12,31⟩ none = some ⟨2027,1,15⟩ := by decide +kernel
 
 end AustrianLawLean.Fragen
